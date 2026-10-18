@@ -143,10 +143,12 @@ export default async function Footer() {
                 {[
                   { href: "/", label: "হোম" },
                   { href: "/consultants", label: "ডাক্তার ও কনসালট্যান্টস" },
+                  { href: "/symptoms", label: "লক্ষণ দেখে ডাক্তার" },
                   { href: "/consultants/department/dental", label: "ডেন্টাল ও দাঁতের চিকিৎসা" },
                   { href: "/partner-hospitals/category/diagnostic", label: "ডায়াগনস্টিক ও টেস্ট ছাড়" },
                   { href: "/partner-hospitals", label: "পার্টনার হাসপাতাল" },
                   { href: "/emergency", label: "জরুরি সেবা" },
+                  { href: "/emergency/first-aid", label: "জরুরি প্রাথমিক চিকিৎসা প্রটোকল" },
                   { href: "/emergency/ambulances/register", label: "অ্যাম্বুলেন্স নিবন্ধন" },
                   { href: "/emergency/blood-donors/register", label: "রক্তদাতা নিবন্ধন" },
                   { href: "/health-tools", label: "হেলথ ক্যালকুলেটর" },

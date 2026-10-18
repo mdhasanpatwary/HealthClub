@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Siren, Calculator, BookOpen, ShoppingBag, Building2 } from "lucide-react";
+import { ChevronDown, Siren, Activity, Calculator, BookOpen, ShoppingBag, Building2 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +20,7 @@ export default function PublicHeaderNav() {
 
   const isServicesActive =
     isActive("/emergency") ||
+    isActive("/symptoms") ||
     isActive("/health-tools") ||
     isActive("/health-tips") ||
     isActive("/become-partner");
@@ -146,6 +147,27 @@ export default function PublicHeaderNav() {
                 </span>
                 <span className="block text-[11px] text-muted-foreground group-hover:text-foreground/80 dark:group-hover:text-slate-300 font-normal transition-colors truncate">
                   রক্তদাতা ও অ্যাম্বুলেন্স
+                </span>
+              </div>
+            </Link>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden">
+            <Link
+              href="/symptoms"
+              prefetch={false}
+              aria-current={isActive("/symptoms") ? "page" : undefined}
+              className="flex items-center gap-3 w-full p-2.5 rounded-xl transition-colors duration-150 hover:bg-teal-500/10 dark:hover:bg-teal-950/40 text-foreground group"
+            >
+              <div className="h-8 w-8 rounded-xl bg-teal-500/15 dark:bg-teal-500/25 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <Activity className="h-4 w-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="block text-xs font-bold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors truncate">
+                  লক্ষণ নির্দেশিকা
+                </span>
+                <span className="block text-[11px] text-muted-foreground group-hover:text-foreground/80 dark:group-hover:text-slate-300 font-normal transition-colors truncate">
+                  লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার
                 </span>
               </div>
             </Link>

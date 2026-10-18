@@ -459,4 +459,37 @@ model Product {
   @@map("products")
 }
 
+model Symptom {
+  id                         String   @id @default(uuid())
+  slug                       String   @unique
+  titleBn                    String   @map("title_bn")
+  titleEn                    String   @map("title_en")
+  popularQueryBn             String   @map("popular_query_bn")
+  queryAliases               Json     @map("query_aliases")
+  bodyPartBn                 String   @map("body_part_bn")
+  bodyPartCategory           String   @map("body_part_category")
+  blufAnswerBn               String   @db.Text @map("bluf_answer_bn")
+  specialtySlug              String   @map("specialty_slug")
+  specialtyNameBn            String   @map("specialty_name_bn")
+  specialtyNameEn            String   @map("specialty_name_en")
+  alternativeSpecialtySlug    String?  @map("alternative_specialty_slug")
+  alternativeSpecialtyNameBn  String?  @map("alternative_specialty_name_bn")
+  possibleCausesBn           Json     @map("possible_causes_bn")
+  initialActionsBn           Json     @map("initial_actions_bn")
+  redFlagsBn                 Json     @map("red_flags_bn")
+  emergencyActionTextBn      String   @db.Text @map("emergency_action_text_bn")
+  relatedTests               Json     @map("related_tests")
+  faqs                       Json
+  order                      Int      @default(0)
+  isActive                   Boolean  @default(true) @map("is_active")
+  createdAt                  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([slug], map: "symptoms_slug_idx")
+  @@index([bodyPartCategory], map: "symptoms_body_part_category_idx")
+  @@index([specialtySlug], map: "symptoms_specialty_slug_idx")
+  @@index([isActive], map: "symptoms_is_active_idx")
+  @@index([order], map: "symptoms_order_idx")
+  @@map("symptoms")
+}
 

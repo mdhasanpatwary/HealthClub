@@ -401,7 +401,8 @@ export const ModelName = {
   BloodDonor: 'BloodDonor',
   AmbulanceService: 'AmbulanceService',
   BlogPost: 'BlogPost',
-  Product: 'Product'
+  Product: 'Product',
+  Symptom: 'Symptom'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product"
+    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1753,6 +1754,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Symptom: {
+      payload: Prisma.$SymptomPayload<ExtArgs>
+      fields: Prisma.SymptomFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SymptomFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SymptomFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        findFirst: {
+          args: Prisma.SymptomFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SymptomFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        findMany: {
+          args: Prisma.SymptomFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+        }
+        create: {
+          args: Prisma.SymptomCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        createMany: {
+          args: Prisma.SymptomCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SymptomCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+        }
+        delete: {
+          args: Prisma.SymptomDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        update: {
+          args: Prisma.SymptomUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        deleteMany: {
+          args: Prisma.SymptomDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SymptomUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SymptomUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>[]
+        }
+        upsert: {
+          args: Prisma.SymptomUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomPayload>
+        }
+        aggregate: {
+          args: Prisma.SymptomAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSymptom>
+        }
+        groupBy: {
+          args: Prisma.SymptomGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SymptomGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SymptomCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SymptomCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2151,6 +2226,36 @@ export const ProductScalarFieldEnum = {
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+export const SymptomScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  titleBn: 'titleBn',
+  titleEn: 'titleEn',
+  popularQueryBn: 'popularQueryBn',
+  queryAliases: 'queryAliases',
+  bodyPartBn: 'bodyPartBn',
+  bodyPartCategory: 'bodyPartCategory',
+  blufAnswerBn: 'blufAnswerBn',
+  specialtySlug: 'specialtySlug',
+  specialtyNameBn: 'specialtyNameBn',
+  specialtyNameEn: 'specialtyNameEn',
+  alternativeSpecialtySlug: 'alternativeSpecialtySlug',
+  alternativeSpecialtyNameBn: 'alternativeSpecialtyNameBn',
+  possibleCausesBn: 'possibleCausesBn',
+  initialActionsBn: 'initialActionsBn',
+  redFlagsBn: 'redFlagsBn',
+  emergencyActionTextBn: 'emergencyActionTextBn',
+  relatedTests: 'relatedTests',
+  faqs: 'faqs',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2409,6 +2514,7 @@ export type GlobalOmitConfig = {
   ambulanceService?: Prisma.AmbulanceServiceOmit
   blogPost?: Prisma.BlogPostOmit
   product?: Prisma.ProductOmit
+  symptom?: Prisma.SymptomOmit
 }
 
 /* Types for Logging */

@@ -24,11 +24,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/emergency",
     "/emergency/hotlines",
+    "/emergency/first-aid",
     "/emergency/ambulances",
     "/emergency/ambulances/register",
     "/emergency/blood-donors",
     "/emergency/blood-donors/register",
     "/consultants",
+    "/symptoms",
     "/partner-hospitals",
     "/shop",
     "/blog",
@@ -54,11 +56,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     } else if (
       route === "/emergency" ||
       route === "/emergency/hotlines" ||
+      route === "/emergency/first-aid" ||
       route === "/emergency/ambulances" ||
       route === "/emergency/ambulances/register" ||
       route === "/emergency/blood-donors" ||
       route === "/emergency/blood-donors/register" ||
       route === "/consultants" ||
+      route === "/symptoms" ||
       route === "/doctor-registration"
     ) {
       priority = 0.95;

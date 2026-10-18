@@ -15,6 +15,7 @@ import {
   Truck,
   PhoneForwarded,
   ArrowRight,
+  HeartPulse,
 } from "lucide-react";
 import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
@@ -335,8 +336,8 @@ export default async function EmergencyPage() {
         {/* Navigation Tabs Bar */}
         <EmergencyTabsNav activeTab="overview" />
 
-        {/* 3 Quick Action Pathway Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+        {/* 4 Quick Action Pathway Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <Link
             href="/emergency/blood-donors"
             prefetch={true}
@@ -414,6 +415,33 @@ export default async function EmergencyPage() {
             </div>
             <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-amber-600">
               <span>সকল হটলাইন দেখুন</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/emergency/first-aid"
+            prefetch={true}
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-emerald-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <HeartPulse className="h-5 w-5" />
+                </span>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+                  ১০টি প্রটোকল
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-base text-foreground group-hover:text-emerald-600 transition-colors">
+                প্রাথমিক চিকিৎসা ও বিষক্রিয়া
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                সাপে কাটা, আগুনে পোড়া, পানিতে ডোবা সিপিআর ও রাসায়নিক বিষক্রিয়ার গাইড।
+              </p>
+            </div>
+            <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-emerald-600">
+              <span>ফার্স্ট এইড গাইড দেখুন</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>

@@ -2801,3 +2801,75 @@ This roadmap outlines the strategic localized content cluster required to achiev
     3. Integrated `tierFilter` state and automatic page reset in `AdminMembersPage` (`/admin/members/page.tsx`) with real-time paginated fetching.
     4. Enhanced table tier cells with clear visual status badges for Premium and Free members, and added contextual empty-state messages when no members match the selected filter.
     5. Maintained strict < 500-line limit across all touched files (322, 364, 330 lines) and verified 0 TypeScript (`tsc --noEmit`) and ESLint errors.
+
+---
+
+## 🏥 Phase 35: Total Medical Search Dominance (Symptoms, Diseases, Diagnostic Tests & E-E-A-T Protocols)
+
+- [x] **TODO-333**: **Symptom-to-Specialist & Clinical Red-Flag Search Hub (`/symptoms`)**
+  - **Priority**: High (P1 - High-Volume Symptom Queries, Clinical Intent Matching & AEO/GEO Dominance)
+  - **Files**: `src/app/symptoms/page.tsx`, `src/app/symptoms/components/SymptomNavigator.tsx`, `src/app/symptoms/components/SymptomCard.tsx`, `src/app/symptoms/symptomSeo.ts`, `src/data/symptomsData.ts`, `src/data/symptoms/`, `src/components/layout/PublicHeaderNav.tsx`, `src/components/layout/MobileNavPublicLinks.tsx`, `src/components/layout/Footer.tsx`, `src/app/sitemap.ts`
+  - **Details**:
+    1. Built a dedicated, SEO/AEO-optimized symptom directory and interactive search navigator at `/symptoms` indexing top Bengali health symptom queries (যেমন: বুকে চিনচিন ব্যথা, শ্বাসকষ্ট, পেটের ডানপাশে তীব্র ব্যথা, প্রস্রাবে জ্বালাপোড়া, মাথা ঘোরা ও বমি, শিশুর জ্বর, চুল পড়া, ইত্যাদি).
+    2. Provided Direct Answer Capsules (BLUF) under each symptom answering: সম্ভাব্য প্রাথমিক কারণ (Possible Causes), কোন বিশেষজ্ঞ ডাক্তার দেখাবেন (Matching Specialty & Department link to `/consultants/department/[slug]`), এবং প্রাথমিক করণীয়.
+    3. Included prominent "রেড-ফ্ল্যাগ লক্ষণ ও জরুরি সতর্কতা" (Red-Flag Emergency Triggers) indicating when patients must immediately call 24/7 ambulances or visit emergency hospitals with one-touch 999 calling.
+    4. Linked contextually to relevant diagnostic lab test pricing guides and partner diagnostic facilities adhering strictly to "১০-৩০% মেম্বার ছাড়" and Feni Sadar geographic scope.
+    5. Implemented comprehensive Schema.org JSON-LD graph (`MedicalWebPage`, `BreadcrumbList`, `MedicalCondition`, `FAQPage`) and speakable specifications.
+    6. Maintained strict < 500 lines per file modular architecture across all created and touched files with zero TypeScript (`tsc --noEmit`) and ESLint errors.
+
+- [x] **TODO-334**: **Emergency First-Aid, Poisoning & Trauma Protocols Hub (`/emergency/first-aid`)**
+  - **Priority**: High (P1 - Critical Public Health Utility, Zero-Click Voice Answers & E-E-A-T Authority)
+  - **Files**: `src/app/emergency/first-aid/page.tsx`, `src/app/emergency/first-aid/components/FirstAidProtocolCard.tsx`, `src/app/emergency/first-aid/components/EmergencyHotlineQuickBar.tsx`, `src/app/emergency/first-aid/components/FirstAidActionTable.tsx`, `src/app/emergency/first-aid/components/FirstAidNavigator.tsx`, `src/app/emergency/first-aid/components/FirstAidDoctorReviewerCard.tsx`, `src/app/emergency/first-aid/firstAidSeo.ts`, `src/data/firstAidData.ts`, `src/data/firstAid/`, `src/app/emergency/components/EmergencyTabsNav.tsx`, `src/app/emergency/page.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/MobileNavPublicLinks.tsx`, `src/app/sitemap.ts`
+  - **Details**:
+    1. Built dedicated Emergency Life-Safety & First-Aid Protocols Hub at `/emergency/first-aid` covering 10 acute life-safety conditions: সাপে কাটা (Snakebite Antivenom & Tourniquet myths), আগুনে পোড়া (Burn Care do's and don'ts), পানিতে ডোবা ও সিপিআর (Drowning CPR 30:2 ratio), হারপিক/কীটনাশক বিষক্রিয়া (Poisoning & forbidden vomiting), কুকুর/বিড়ালের কামড় (Rabies Vaccine Day 0, 3, 7, 28 schedule), ইলেকট্রিক শক (Electric Shock), শ্বাসরোধ (Choking Heimlich maneuver), তীব্র রক্তক্ষরণ (Severe Bleeding direct pressure & tourniquet), হিটস্ট্রোক (Heat Stroke cooling), এবং হাড় ভাঙা ও স্প্লিন্ট (Fracture immobilization).
+    2. Formatted step-by-step guidance in clean, high-density structured lists, direct answer capsules (BLUF 40-60 words), and an AEO/GEO quick-action comparison matrix (`FirstAidActionTable`) for instant voice search and Google position-zero featured snippets.
+    3. Prominently embedded 24/7 emergency direct-dial buttons (National 999, Health 16263, Feni Sadar Hospital Emergency 0331-74011) and ICU ambulance dispatch buttons via `EmergencyHotlineQuickBar`.
+    4. Included BMDC-registered doctor fact-checking attribution (`reviewedBy: Physician`, BMDC Reg: A-84291) adhering strictly to E-E-A-T standards with editorial policy links.
+    5. Injected comprehensive Schema.org JSON-LD graph (`MedicalWebPage`, `BreadcrumbList`, `HowTo` step schemas, `FAQPage`) with Speakable specifications.
+    6. Integrated `/emergency/first-aid` into `EmergencyTabsNav`, `EmergencyPage` pathway cards, `Footer.tsx`, `MobileNavPublicLinks.tsx`, and `sitemap.ts` (priority 0.95, daily frequency).
+    7. Maintained strict < 500-line modular architecture across all created and touched files with zero TypeScript (`tsc --noEmit`) and ESLint errors.
+
+- [ ] **TODO-335**: **Missing High-Volume Disease & Clinical Investigation Guides (Database-Driven Blog Posts)**
+  - **Priority**: High (P1 - High-Search Medical Topics, Long-Tail Query Coverage & Database Storage)
+  - **Files**: `scripts/seedBlogPostsToDb.ts`, `src/data/blog/posts/` (as seed references before DB migration), `prisma/schema.prisma`
+  - **Details**:
+    1. Research, write, and seed into the database (`BlogPost` table) the following high-volume, high-intent medical guides according to strict editorial policies:
+       - **PCOS, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ড চিকিৎসা ও হরমোন টেস্ট গাইড** (Gynecological endocrinology, ultrasound, diet, and specialist consultation).
+       - **হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট গাইড** (HBsAg, Anti-HCV, SGPT, FibroScan, overseas medical clearance, prevention).
+       - **ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন ব্যবস্থাপনা গাইড** (Uric acid normal ranges, purine-rich restricted food chart, rheumatologist consult).
+       - **কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা ও আধুনিক ফিজিওথেরাপি গাইড** (Spine MRI, posture ergonomics, non-surgical rehabilitation).
+       - **দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ গাইড** (Dental decay symptoms, root canal procedure steps, crown cost ranges).
+    2. Ensure every post strictly adheres to the pricing rule: show regular market price ranges (`regularPriceRangeBn`), and strictly show "১০-৩০% মেম্বার ছাড়" (NEVER fixed discounted Taka amounts).
+    3. Ensure geographic scope compliance: state clearly that Health Club partner discount facilities are located strictly in Feni Sadar.
+    4. Verify doctor fact-checking attribution (`reviewedBy`), BMDC references, and Direct Answer Capsules (BLUF).
+
+- [ ] **TODO-336**: **Dedicated Diagnostic Tests & Preparation Hub (`/tests`)**
+  - **Priority**: High (P1 - High-Intent Lab Test Queries, Test Cost Searches & Patient Guidance)
+  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/tests/components/TestCategoryFilter.tsx`, `src/app/tests/testsSeo.ts`, `src/data/diagnosticTestsCatalog.ts`, `src/components/layout/PublicHeaderNav.tsx`, `src/app/sitemap.ts`
+  - **Details**:
+    1. Build a high-performance, searchable diagnostic test catalog at `/tests` categorizing 50+ common pathology and radiology investigations (Pathology, Blood, Radiology/Imaging, Ultrasound, Cardiac, Endoscopy, Hormones, Culture/Biopsy).
+    2. For each test, provide:
+       - টেস্টের নাম ও প্রচলিত নাম (Bangla & English keywords)
+       - টেস্টের উদ্দেশ্য (Diagnostic Clinical Indication)
+       - টেস্টের পূর্বে প্রয়োজনীয় প্রস্তুতি (Fasting duration, water intake, medication pause)
+       - নিয়মিত বাজার মূল্য পরিসীমা (Regular Price Range in Feni Sadar)
+       - হেলথ ক্লাব সুবিধা ("১০-৩০% মেম্বার ছাড়")
+    3. Provide instant interactive search and filter chips by test type.
+    4. Interlink directly with relevant specialist doctor departments and Feni Sadar partner diagnostic centers (`/partner-hospitals`).
+    5. Render Schema.org JSON-LD (`MedicalWebPage`, `MedicalTest`, `BreadcrumbList`, `FAQPage`) and speakable selectors.
+
+- [ ] **TODO-337**: **Doctor Name Transliteration & Extended Physician Schema Rich Snippets**
+  - **Priority**: Medium (P2 - Doctor Name Brand Searches, Google Local Pack & AI Search Citations)
+  - **Files**: `src/lib/seo/doctorSchema.ts`, `src/data/doctorSeoData.ts`, `src/app/consultants/[slug]/page.tsx`, `src/components/consultants/DoctorProfileView.tsx`
+  - **Details**:
+    1. Enhance doctor SEO metadata generation to include phonetic Bangla-English transliteration variations (e.g., "Dr. Mohammad Hossain", "ডা. মোহাম্মদ হোসেন", "Dr Md Hossain Feni") in keywords and structured descriptions.
+    2. Expand `generateDoctorJsonLd` to inject richer Schema.org `Physician` attributes: `openingHoursSpecification` (visiting days & hours), `medicalSpecialty`, `address` (chamber address), `telephone` (serial hotline), and parent organization hospital affiliations.
+    3. Add a "কখন এই ডাক্তারের শরণাপন্ন হবেন?" (When to Consult This Specialist) bulleted section on `DoctorProfileView` containing target symptoms to boost page relevance in Google search results.
+
+- [ ] **TODO-338**: **Knowledge Base Synchronization for AI Engines (`public/llms.txt` & `public/llms-full.txt`)**
+  - **Priority**: Medium (P2 - Generative Engine Optimization for ChatGPT, Perplexity, Gemini & Claude)
+  - **Files**: `public/llms.txt`, `public/llms-full.txt`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`
+  - **Details**:
+    1. Update both `public/llms.txt` and `public/llms-full.txt` (and their dynamic route handlers) with structured summaries of the new `/symptoms` directory, `/emergency/first-aid` protocols, and `/tests` catalog.
+    2. Ensure generative AI web scrapers (`GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`, `GrokBot`) find authoritative, up-to-date, structured markdown on symptoms, test preparations, doctor chambers, and emergency hospital referral rules in Feni Sadar.
+

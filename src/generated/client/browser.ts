@@ -107,3 +107,8 @@ export type BlogPost = Prisma.BlogPostModel
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model Symptom
+ * 
+ */
+export type Symptom = Prisma.SymptomModel

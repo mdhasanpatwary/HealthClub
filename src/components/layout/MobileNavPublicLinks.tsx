@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Siren, Calculator, BookOpen, ShoppingBag, Building2 } from "lucide-react";
+import { Siren, Activity, Calculator, BookOpen, ShoppingBag, Building2, HeartPulse } from "lucide-react";
 
 interface MobileNavPublicLinksProps {
   pathname: string;
@@ -60,6 +60,30 @@ export function MobileNavPublicLinks({
               <Siren className="h-4 w-4" />
             </div>
             <span>জরুরি সেবা (রক্তদাতা ও অ্যাম্বুলেন্স)</span>
+          </Link>
+
+          <Link
+            href="/emergency/first-aid"
+            prefetch={false}
+            onClick={onClose}
+            className="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-500/5 hover:bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold"
+          >
+            <div className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+              <HeartPulse className="h-4 w-4" />
+            </div>
+            <span>জরুরি প্রাথমিক চিকিৎসা ও প্রটোকল</span>
+          </Link>
+
+          <Link
+            href="/symptoms"
+            prefetch={false}
+            onClick={onClose}
+            className="flex items-center gap-3 p-2.5 rounded-xl bg-teal-500/5 hover:bg-teal-500/10 border border-teal-500/20 text-teal-700 dark:text-teal-300 text-xs font-bold"
+          >
+            <div className="h-7 w-7 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center shrink-0">
+              <Activity className="h-4 w-4" />
+            </div>
+            <span>লক্ষণ নির্দেশিকা (লক্ষণ দেখে ডাক্তার)</span>
           </Link>
 
           <Link

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Truck, PhoneForwarded, LayoutGrid } from "lucide-react";
+import { Heart, Truck, PhoneForwarded, LayoutGrid, HeartPulse } from "lucide-react";
 
-export type EmergencyTabKey = "overview" | "donors" | "ambulances" | "hotlines";
+export type EmergencyTabKey = "overview" | "donors" | "ambulances" | "hotlines" | "first-aid";
 
 interface EmergencyTabsNavProps {
   activeTab: EmergencyTabKey;
@@ -43,11 +43,19 @@ export function EmergencyTabsNav({ activeTab }: EmergencyTabsNavProps) {
       activeColor: "text-amber-600 dark:text-amber-400 bg-background shadow-xs ring-1 ring-amber-500/20",
       iconColor: "text-amber-600",
     },
+    {
+      id: "first-aid" as const,
+      label: "প্রাথমিক চিকিৎসা",
+      href: "/emergency/first-aid",
+      icon: HeartPulse,
+      activeColor: "text-emerald-600 dark:text-emerald-400 bg-background shadow-xs ring-1 ring-emerald-500/20",
+      iconColor: "text-emerald-600",
+    },
   ];
 
   return (
     <nav aria-label="জরুরি সেবা নেভিগেশন ট্যাব" className="w-full">
-      <div className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-muted/80 backdrop-blur-xs rounded-2xl border border-border/60">
+      <div className="grid w-full grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-muted/80 backdrop-blur-xs rounded-2xl border border-border/60">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const Icon = tab.icon;

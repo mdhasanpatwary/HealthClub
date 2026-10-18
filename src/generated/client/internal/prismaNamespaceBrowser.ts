@@ -68,7 +68,8 @@ export const ModelName = {
   BloodDonor: 'BloodDonor',
   AmbulanceService: 'AmbulanceService',
   BlogPost: 'BlogPost',
-  Product: 'Product'
+  Product: 'Product',
+  Symptom: 'Symptom'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,6 +445,36 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const SymptomScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  titleBn: 'titleBn',
+  titleEn: 'titleEn',
+  popularQueryBn: 'popularQueryBn',
+  queryAliases: 'queryAliases',
+  bodyPartBn: 'bodyPartBn',
+  bodyPartCategory: 'bodyPartCategory',
+  blufAnswerBn: 'blufAnswerBn',
+  specialtySlug: 'specialtySlug',
+  specialtyNameBn: 'specialtyNameBn',
+  specialtyNameEn: 'specialtyNameEn',
+  alternativeSpecialtySlug: 'alternativeSpecialtySlug',
+  alternativeSpecialtyNameBn: 'alternativeSpecialtyNameBn',
+  possibleCausesBn: 'possibleCausesBn',
+  initialActionsBn: 'initialActionsBn',
+  redFlagsBn: 'redFlagsBn',
+  emergencyActionTextBn: 'emergencyActionTextBn',
+  relatedTests: 'relatedTests',
+  faqs: 'faqs',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
 
 
 export const SortOrder = {
