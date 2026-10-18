@@ -19,6 +19,7 @@ import {
 import { CLUSTER_NODES_PROCEDURES } from "./clusterNodesProcedures";
 import { CLUSTER_NODES_SURGERIES } from "./clusterNodesSurgeries";
 import { CLUSTER_NODES_HUBS } from "./clusterNodesHubs";
+import { CLUSTER_NODES_CLINICAL } from "./clusterNodesClinical";
 
 export type ClusterGroupId =
   | "hospitals"
@@ -429,6 +430,7 @@ export const FENI_CLUSTER_NODES: ClusterNode[] = [
     borderColor: "hover:border-amber-500/50",
     bgLight: "bg-amber-500/10",
   },
+  ...CLUSTER_NODES_CLINICAL,
 ];
 
 export function getClusterGroupIdBySlug(slug: string): ClusterGroupId {

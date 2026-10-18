@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Siren, Activity, Calculator, BookOpen, ShoppingBag, Building2, HeartPulse } from "lucide-react";
+import { Siren, Activity, FlaskConical, Calculator, BookOpen, ShoppingBag, Building2, HeartPulse } from "lucide-react";
 
 interface MobileNavPublicLinksProps {
   pathname: string;
@@ -84,6 +84,18 @@ export function MobileNavPublicLinks({
               <Activity className="h-4 w-4" />
             </div>
             <span>লক্ষণ নির্দেশিকা (লক্ষণ দেখে ডাক্তার)</span>
+          </Link>
+
+          <Link
+            href="/tests"
+            prefetch={false}
+            onClick={onClose}
+            className="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-500/5 hover:bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold"
+          >
+            <div className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+              <FlaskConical className="h-4 w-4" />
+            </div>
+            <span>ডায়াগনস্টিক টেস্ট হাব (টেস্টের প্রস্তুতি ও খরচ)</span>
           </Link>
 
           <Link

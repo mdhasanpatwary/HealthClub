@@ -10,6 +10,7 @@ import {
   SCHEMA_SPECIALTY_MAP,
   getSemanticKnowledgeGraphForDoctor,
 } from "./medicalEntityGraph";
+import { generateDoctorSeoAliases } from "./doctorTransliteration";
 
 export { SCHEMA_SPECIALTY_MAP } from "./medicalEntityGraph";
 
@@ -69,6 +70,25 @@ function parseDaysToSchemaDays(visitingDays?: string): SchemaDayOfWeek[] {
 }
 
 /**
+ * Converts Bengali digits to English digits
+ */
+function convertBnDigitsToEn(str: string): string {
+  const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return str.replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)));
+}
+
+/**
+ * Normalizes Bangladeshi phone numbers into Google & schema standard +880 format
+ */
+function formatBangladeshiPhoneIntl(phone: string): string {
+  const digits = phone.replace(/[^\d+]/g, "");
+  if (digits.startsWith("+880")) return digits;
+  if (digits.startsWith("880")) return `+${digits}`;
+  if (digits.startsWith("01")) return `+88${digits}`;
+  return phone.trim();
+}
+
+/**
  * Parses visiting hours string into opens/closes times for OpeningHoursSpecification
  */
 function parseVisitingHoursToTimes(visitingHours?: string): { opens: string; closes: string } {
@@ -76,18 +96,48 @@ function parseVisitingHoursToTimes(visitingHours?: string): { opens: string; clo
     return { opens: "16:00", closes: "21:00" };
   }
 
-  const lower = visitingHours.toLowerCase();
+  const normalized = convertBnDigitsToEn(visitingHours.toLowerCase());
 
-  // Match 24hr or standard time pattern e.g., "16:00 - 20:00" or "4:00 PM - 8:00 PM"
-  if (lower.includes("সকাল") || lower.includes("am") || lower.includes("morning")) {
+  // Extract explicit time intervals like "4:00 - 8:00" or "4 - 8 PM" or "বিকাল ৪টা - রাত ৮টা"
+  const timeRegex = /(?:(সকাল|দুপুর|বিকাল|সন্ধ্যা|রাত)\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|টা|টার)?\s*[-–toথেকে]+\s*(?:(সকাল|দুপুর|বিকাল|সন্ধ্যা|রাত)\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|টা|টার)?/i;
+  const match = normalized.match(timeRegex);
+
+  if (match) {
+    const startPeriod = match[1] || match[4] || "";
+    let startHour = parseInt(match[2], 10);
+    const startMin = match[3] || "00";
+
+    const endPeriod = match[5] || match[8] || "";
+    let endHour = parseInt(match[6], 10);
+    const endMin = match[7] || "00";
+
+    const isEveningStart = /বিকাল|সন্ধ্যা|রাত|pm/i.test(startPeriod);
+    const isEveningEnd = /বিকাল|সন্ধ্যা|রাত|pm/i.test(endPeriod);
+
+    if (isEveningStart && startHour < 12) startHour += 12;
+    if (isEveningEnd && endHour < 12) endHour += 12;
+
+    if (!startPeriod && isEveningEnd && startHour < 12) {
+      startHour += 12;
+    }
+
+    if (startHour >= 0 && startHour <= 23 && endHour >= 0 && endHour <= 23) {
+      return {
+        opens: `${String(startHour).padStart(2, "0")}:${startMin}`,
+        closes: `${String(endHour).padStart(2, "0")}:${endMin}`,
+      };
+    }
+  }
+
+  if (normalized.includes("সকাল") || normalized.includes("am") || normalized.includes("morning")) {
     return { opens: "09:00", closes: "14:00" };
   }
 
-  if (lower.includes("বিকাল") || lower.includes("রাত") || lower.includes("pm") || lower.includes("evening")) {
+  if (normalized.includes("বিকাল") || normalized.includes("রাত") || normalized.includes("pm") || normalized.includes("evening")) {
     return { opens: "16:00", closes: "21:00" };
   }
 
-  return { opens: "15:00", closes: "20:00" };
+  return { opens: "16:00", closes: "20:00" };
 }
 
 /**
@@ -101,6 +151,7 @@ export function generateDoctorJsonLd(
   const specialtyInfo = SCHEMA_SPECIALTY_MAP[doctor.department] || SCHEMA_SPECIALTY_MAP.other;
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
   const semanticGraph = getSemanticKnowledgeGraphForDoctor(doctor);
+  const transliterationAliases = generateDoctorSeoAliases(doctor.name, doctor.nameEn);
 
   // Format absolute image URL
   const rawImage = doctor.imageUrl?.trim();
@@ -110,12 +161,13 @@ export function generateDoctorJsonLd(
       : `${SITE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`
     : `${SITE_URL}/og-image.png`;
 
-  // Parse phone numbers
+  // Parse phone numbers with international prefix
   const phoneList = (doctor.serialPhone || "01898221111")
     .split(/[,/|]+/)
     .map((p: string) => p.trim())
     .filter(Boolean);
-  const primaryPhone = phoneList[0] || "01898221111";
+  const primaryPhoneIntl = formatBangladeshiPhoneIntl(phoneList[0] || "01898221111");
+  const allPhonesIntl = phoneList.map(formatBangladeshiPhoneIntl);
 
   const hospitalAffiliationName = doctor.partner?.name || doctor.chamberName || "ফেনী স্বাস্থ্যসেবা প্রতিষ্ঠান";
 
@@ -135,6 +187,40 @@ export function generateDoctorJsonLd(
   // Parse opening hours specification
   const schemaDays = parseDaysToSchemaDays(doctor.visitingDays);
   const { opens, closes } = parseVisitingHoursToTimes(doctor.visitingHours);
+
+  // Format rich street address with room number and chamber building
+  const chamberBuilding = doctor.chamberName ? doctor.chamberName.trim() : "";
+  const roomInfo = doctor.roomNo ? `রুম নং: ${doctor.roomNo.trim()}` : "";
+  const chamberDetail = doctor.chamberAddress ? doctor.chamberAddress.trim() : "";
+  const fullStreetAddress = [chamberBuilding, roomInfo, chamberDetail].filter(Boolean).join(", ") || "Feni Sadar, Feni";
+
+  const partnerUrl = doctor.partner?.slug
+    ? `${SITE_URL}/partner-hospitals/${encodeURIComponent(doctor.partner.slug)}`
+    : doctor.partner?.id
+      ? `${SITE_URL}/partner-hospitals/${encodeURIComponent(doctor.partner.id)}`
+      : undefined;
+
+  const affiliatedHospitalNode: Record<string, unknown> = {
+    "@type": doctor.partner?.category === "diagnostic" ? "DiagnosticLab" : "Hospital",
+    ...(partnerUrl ? { "@id": `${partnerUrl}#organization` } : {}),
+    name: hospitalAffiliationName,
+    ...(doctor.partner?.logoText ? { alternateName: doctor.partner.logoText } : {}),
+    ...(partnerUrl ? { url: partnerUrl } : {}),
+    telephone: doctor.partner?.phone ? formatBangladeshiPhoneIntl(doctor.partner.phone) : primaryPhoneIntl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: doctor.chamberAddress || doctor.partner?.address || "Feni Sadar, Feni",
+      addressLocality: "Feni Sadar",
+      addressRegion: "Chittagong Division",
+      postalCode: "3900",
+      addressCountry: "BD",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: "23.0159",
+      longitude: "91.3976",
+    },
+  };
 
   // 1. Breadcrumb Schema
   const breadcrumbsSchema = {
@@ -185,10 +271,10 @@ export function generateDoctorJsonLd(
     "@type": "Physician",
     "@id": `${profileUrl}#physician`,
     name: doctor.name,
-    ...(doctor.nameEn ? { alternateName: [doctor.nameEn] } : {}),
+    alternateName: transliterationAliases,
     url: profileUrl,
     image: imageUrl,
-    telephone: primaryPhone,
+    telephone: primaryPhoneIntl,
     jobTitle: doctor.designation || doctor.specialty,
     description: generateDoctorQuickSummary(doctor),
     priceRange: doctor.consultationFee || "৳৳",
@@ -197,12 +283,12 @@ export function generateDoctorJsonLd(
     isAcceptingNewPatients: doctor.isActive !== false,
     areaServed: {
       "@type": "AdministrativeArea",
-      name: "Feni District, Chittagong Division, Bangladesh",
+      name: "Feni Sadar, Feni District, Chittagong Division, Bangladesh",
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: doctor.chamberAddress || doctor.chamberName,
-      addressLocality: "Feni",
+      streetAddress: fullStreetAddress,
+      addressLocality: "Feni Sadar",
       addressRegion: "Chittagong Division",
       postalCode: "3900",
       addressCountry: "BD",
@@ -217,36 +303,27 @@ export function generateDoctorJsonLd(
       specialtyInfo.uri,
       {
         "@type": "MedicalSpecialty",
-        name: doctor.specialty,
-        alternateName: specialtyInfo.nameBn,
+        name: specialtyInfo.nameEn,
+        alternateName: [doctor.specialty, specialtyInfo.nameBn],
         description: clinicalFocus.bn,
+        relevantSpecialty: specialtyInfo.uri,
+        sameAs: specialtyInfo.uri,
       },
     ],
     recognizingAuthority: [semanticGraph.recognizingAuthority],
     knowsAbout: semanticGraph.knowsAbout,
     ...(alumniOfValue ? { alumniOf: alumniOfValue } : {}),
-    ...(doctor.partner?.name || doctor.chamberName
-      ? {
-          hospitalAffiliation: {
-            "@type": "MedicalOrganization",
-            name: hospitalAffiliationName,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: doctor.chamberAddress || doctor.partner?.address || "Feni Sadar, Feni",
-              addressLocality: "Feni",
-              addressRegion: "Chittagong Division",
-              postalCode: "3900",
-              addressCountry: "BD",
-            },
-            telephone: primaryPhone,
-            ...(doctor.partnerId
-              ? {
-                  url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(doctor.partner?.slug || doctor.partnerId)}`,
-                }
-              : {}),
-          },
-        }
-      : {}),
+    // Hospital Affiliations & Parent Organizations (TODO-337)
+    hospitalAffiliation: [affiliatedHospitalNode],
+    parentOrganization: affiliatedHospitalNode,
+    worksFor: affiliatedHospitalNode,
+    memberOf: {
+      "@type": "MedicalOrganization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Health Club (হেলথ ক্লাব)",
+      alternateName: "Health Club Feni",
+      url: SITE_URL,
+    },
     // Educational Credentials
     ...(doctor.degrees
       ? {
@@ -263,26 +340,7 @@ export function generateDoctorJsonLd(
           ],
         }
       : {}),
-    // Chamber / Hospital / Clinic Organization Affiliation
-    worksFor: {
-      "@type": "MedicalOrganization",
-      name: hospitalAffiliationName,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: doctor.chamberAddress || doctor.partner?.address || "Feni Sadar, Feni",
-        addressLocality: "Feni",
-        addressRegion: "Chittagong Division",
-        postalCode: "3900",
-        addressCountry: "BD",
-      },
-      telephone: primaryPhone,
-      ...(doctor.partnerId
-        ? {
-            url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(doctor.partner?.slug || doctor.partnerId)}`,
-          }
-        : {}),
-    },
-    // Opening Hours Specification
+    // Opening Hours Specification (TODO-337)
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -329,14 +387,14 @@ export function generateDoctorJsonLd(
       },
       ...semanticGraph.availableService,
     ],
-    // Contact Point for serial booking
-    contactPoint: {
+    // Contact Point for serial booking with all hotline lines
+    contactPoint: allPhonesIntl.map((phone, idx) => ({
       "@type": "ContactPoint",
-      telephone: primaryPhone,
-      contactType: "Appointment and serial booking",
-      areaServed: "Feni, Bangladesh",
+      telephone: phone,
+      contactType: idx === 0 ? "Appointment and Serial Booking" : "Alternative Serial Desk",
+      areaServed: "Feni Sadar, Feni District, Bangladesh",
       availableLanguage: ["bn", "en"],
-    },
+    })),
   };
 
   // 3. MedicalWebPage Schema (High relevance for Google AI & Medical search)
@@ -353,6 +411,7 @@ export function generateDoctorJsonLd(
       cssSelector: [
         "#doctor-quick-summary",
         ".geo-answer-capsule",
+        "#when-to-consult-bluf",
         "#faq-section",
         ".faq-answer",
         "#doctor-profile-header",

@@ -1,0 +1,335 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  FlaskConical,
+  Sparkles,
+  Clock,
+  ShieldCheck,
+  CheckCircle2,
+  Building2,
+  HelpCircle,
+  ArrowRight,
+  Stethoscope,
+  Info,
+} from "lucide-react";
+import JsonLd from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import {
+  SITE_URL,
+  DEFAULT_OG_IMAGES,
+  DEFAULT_TWITTER_IMAGES,
+} from "@/lib/siteConfig";
+import {
+  ALL_DIAGNOSTIC_TESTS,
+  getPopularDiagnosticTests,
+} from "@/data/diagnosticTestsCatalog";
+import { generateTestsHubJsonLd } from "./testsSeo";
+import { TestDirectory } from "./components/TestDirectory";
+
+export const revalidate = false; // Pure static SSG (zero ISR writes)
+
+export const metadata: Metadata = {
+  title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ, খরচ ও প্রস্তুতি নির্দেশিকা | হেলথ ক্লাব",
+  description:
+    "ফেনী সদরে সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন, লিপিড প্রোফাইল, আল্ট্রাসনোগ্রাম, ১.৫ টেসলা এমআরআই, সিটি স্ক্যান ও থাইরয়েড হরমোন টেস্টের বাজারদর, ফাস্টিং প্রস্তুতি ও মেম্বার ছাড় গাইড।",
+  alternates: {
+    canonical: `${SITE_URL}/tests`,
+  },
+  openGraph: {
+    title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ, খরচ ও প্রস্তুতি নির্দেশিকা - হেলথ ক্লাব",
+    description:
+      "৬০+ প্যাথলজি ও রেডিওলজি পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও ফেনী সদরের পার্টনার ল্যাব মেম্বার সুবিধা নির্দেশিকা।",
+    url: `${SITE_URL}/tests`,
+    siteName: "হেলথ ক্লাব (Health Club)",
+    type: "website",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও পরীক্ষার প্রস্তুতি নির্দেশিকা - হেলথ ক্লাব",
+    description:
+      "৬০+ প্যাথলজি ও রেডিওলজি পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও ফেনী সদরের পার্টনার ল্যাব মেম্বার সুবিধা নির্দেশিকা।",
+    images: DEFAULT_TWITTER_IMAGES,
+  },
+  keywords: [
+    "ডায়াগনস্টিক টেস্ট ক্যাটালগ",
+    "ফেনী ডায়াগনস্টিক টেস্ট খরচ",
+    "ব্লাড টেস্ট প্রস্তুতি",
+    "সিবিসি টেস্ট প্রাইস",
+    "আল্ট্রাসনোগ্রাম খালি পেটে",
+    "এমআরআই টেস্ট ফেনী",
+    "সিটি স্ক্যান খরচ",
+    "লিপিড প্রোফাইল ফাস্টিং",
+    "ইউরিন কালচার টেস্ট",
+    "থাইরয়েড হরমোন টেস্ট",
+    "এইচবিএ১সি ডায়াবেটিস পরীক্ষা",
+    "Health Club diagnostic catalog",
+    "Feni lab test price list",
+  ],
+};
+
+export default function TestsHubPage() {
+  const tests = ALL_DIAGNOSTIC_TESTS;
+  const jsonLdData = generateTestsHubJsonLd(tests);
+  const popularTests = getPopularDiagnosticTests();
+
+  return (
+    <>
+      <JsonLd data={jsonLdData} />
+
+      <main className="min-h-screen bg-background py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+          {/* Breadcrumbs */}
+          <Breadcrumbs
+            items={[
+              { label: "হোম", href: "/" },
+              { label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি নির্দেশিকা" },
+            ]}
+          />
+
+          {/* Hero Section with BLUF Direct Answer Capsule */}
+          <section className="space-y-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                <FlaskConical className="h-3.5 w-3.5" />
+                <span>ক্লিনিক্যাল ডায়াগনস্টিক ও ইনভেস্টিগেশন হাব</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
+                ডায়াগনস্টিক টেস্ট ক্যাটালগ ও{" "}
+                <span className="gradient-text">পরীক্ষার প্রস্তুতি নির্দেশিকা</span>
+              </h1>
+
+              <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+                রক্ত পরীক্ষা, এক্স-রে, আল্ট্রাসাউন্ড বা এমআরআই করার পূর্বে সঠিক ফাস্টিং ও প্রস্তুতি জানা নির্ভুল রিপোর্টের পূর্বশর্ত। জেনে নিন ৬০+ সাধারণ পরীক্ষার ক্লিনিক্যাল উদ্দেশ্য, প্রস্তুতি নিয়ম ও ফেনী সদরের নির্ভরযোগ্য খরচ নির্দেশিকা।
+              </p>
+            </div>
+
+            {/* Direct Answer Capsule (BLUF - Bottom Line Up Front for AI / GEO) */}
+            <div
+              id="tests-hub-bluf"
+              className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2 shadow-2xs"
+            >
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
+                <Sparkles className="h-4 w-4 shrink-0" />
+                <span>সরাসরি উত্তর (BLUF — Bottom Line Up Front):</span>
+              </div>
+              <p className="text-sm sm:text-base font-medium text-foreground/90 leading-relaxed">
+                ডায়াগনস্টিক পরীক্ষার নির্ভুলতা নিশ্চিত করতে ফাস্টিং রক্ত সুগারে ৮-১০ ঘণ্টা, লিপিড প্রোফাইলে ১০-১২ ঘণ্টা, পেটের আল্ট্রাসাউন্ডে ৬ ঘণ্টা খালি পেট ও পূর্ণ প্রস্রাবের বেগ এবং ভিডিও এন্ডোস্কোপিতে ৮ ঘণ্টা ফাস্টিং থাকা অপরিহার্য। তবে সাধারণ সিবিসি, ইসিজি বা থাইরয়েড টেস্টে কোনো ফাস্টিং প্রয়োজন নেই। হেলথ ক্লাব নিবন্ধিত রোগীরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারগুলোতে সকল প্যাথলজি ও রেডিওলজি পরীক্ষায় নিশ্চিত ১০-৩০% মেম্বার ছাড় পান।
+              </p>
+            </div>
+
+            {/* Essential Preparation Rules Summary Box */}
+            <div
+              id="tests-preparation-summary"
+              className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6 space-y-4 shadow-xs"
+            >
+              <div className="flex items-center gap-2 text-foreground font-bold text-base">
+                <Clock className="h-4 w-4 text-primary" />
+                <span>রোগীদের জন্য সাধারণ প্রস্তুতি নির্দেশিকা (General Lab Rules):</span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-1">
+                  <div className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5" />
+                    <span>খালি পেটে থাকা (Fasting)</span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed text-xs">
+                    ফাস্টিং ব্লাড সুগার ও লিপিড প্রোফাইলে রাত ১০টার পর পানি ছাড়া ভারী খাবার বন্ধ রাখুন। সকালে নাস্তার পূর্বে ল্যাবে রক্ত দিন।
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-teal-500/5 border border-teal-500/20 space-y-1">
+                  <div className="font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5" />
+                    <span>প্রস্রাবের চাপ (Full Bladder)</span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed text-xs">
+                    তলপেট ও গর্ভাবস্থার আল্ট্রাসাউন্ডের জন্য টেস্টের ১ ঘণ্টা আগে ৩-৪ গ্লাস পানি পান করে স্বাভাবিক প্রস্রাবের বেগ বজায় রাখুন।
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20 space-y-1">
+                  <div className="font-bold text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5" />
+                    <span>মেডিকেল ওষুধ সেবন</span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed text-xs">
+                    প্রেসার বা হার্টের নিয়মিত ওষুধ অল্প পানিতে খাওয়া যায়; তবে ডায়াবেটিসের ইনসুলিন বা বড়ি নাস্তার পর সুগারের ক্ষেত্রে সময়মতো নিন।
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Interactive Search & Filter Catalog Component */}
+          <section aria-label="ডায়াগনস্টিক টেস্ট ক্যাটালগ ও অনুসন্ধান">
+            <TestDirectory tests={tests} />
+          </section>
+
+          {/* High Information Density Structured Comparison Table for AI Search Engines (GEO) */}
+          <section
+            aria-label="জনপ্রিয় ডায়াগনস্টিক টেস্ট সারসংক্ষেপ ও খরচের তুলনা"
+            className="space-y-4"
+          >
+            <div className="space-y-1">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-primary" />
+                <span>জনপ্রিয় ডায়াগনস্টিক পরীক্ষা, প্রস্তুতি ও ফেনী সদরের খরচ তালিকা</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                ফেনী সদরের আধুনিক ডায়াগনস্টিক সেন্টারের নিয়মিত বাজার মূল্য পরিসীমা ও হেলথ ক্লাব মেম্বার সুবিধা সারসংক্ষেপ।
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border/80 overflow-hidden shadow-xs bg-card">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-muted/80 text-foreground font-bold border-b border-border/80">
+                    <tr>
+                      <th scope="col" className="p-3 sm:p-4">পরীক্ষার নাম (Test Name)</th>
+                      <th scope="col" className="p-3 sm:p-4">বিভাগ ও নমুনা</th>
+                      <th scope="col" className="p-3 sm:p-4">ক্লিনিক্যাল উদ্দেশ্য</th>
+                      <th scope="col" className="p-3 sm:p-4">পূর্ব প্রস্তুতি</th>
+                      <th scope="col" className="p-3 sm:p-4 text-right">বাজারদর (ফেনী সদর)</th>
+                      <th scope="col" className="p-3 sm:p-4 text-center">হেলথ ক্লাব সুবিধা</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/60">
+                    {popularTests.slice(0, 15).map((test) => (
+                      <tr key={test.id} className="hover:bg-muted/40 transition-colors">
+                        <td className="p-3 sm:p-4 font-semibold text-foreground">
+                          <div>{test.nameBn}</div>
+                          <div className="text-[11px] text-muted-foreground font-mono">
+                            {test.nameEn}
+                          </div>
+                        </td>
+                        <td className="p-3 sm:p-4 text-muted-foreground">
+                          <span className="font-medium text-foreground">{test.categoryNameBn}</span>
+                          <span className="block text-[11px]">{test.specimenTypeBn}</span>
+                        </td>
+                        <td className="p-3 sm:p-4 text-muted-foreground max-w-xs leading-relaxed">
+                          {test.indicationBn}
+                        </td>
+                        <td className="p-3 sm:p-4 text-muted-foreground max-w-xs">
+                          <span
+                            className={`inline-block font-semibold text-[11px] px-2 py-0.5 rounded-md ${
+                              test.fastingRequired
+                                ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                                : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                            }`}
+                          >
+                            {test.fastingRequired ? "ফাস্টিং প্রয়োজন" : "ফাস্টিং নেই"}
+                          </span>
+                          <span className="block text-[11px] mt-0.5">{test.preparationBn}</span>
+                        </td>
+                        <td className="p-3 sm:p-4 text-right font-mono font-bold text-foreground">
+                          {test.regularPriceRangeBn}
+                        </td>
+                        <td className="p-3 sm:p-4 text-center">
+                          {/* Strict compliance with pricing rule: NEVER show direct discounted taka amounts! */}
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                            {test.memberBenefitBn}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* Conversational FAQ Section for Voice / AEO & GEO */}
+          <section id="tests-faq-section" aria-label="সাধারণ প্রশ্নোত্তর" className="space-y-4">
+            <div className="space-y-1">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+                <HelpCircle className="h-5 w-5 text-primary" />
+                <span>ডায়াগনস্টিক টেস্ট ও পরীক্ষা সংক্রান্ত সাধারণ প্রশ্নোত্তর (FAQ)</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                ল্যাব টেস্টের পূর্ব প্রস্তুতি, ফাস্টিং ও মেম্বার ছাড় সংক্রান্ত সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের চিকিৎসাবিজ্ঞানের উত্তর।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>সিবিসি রক্তের পরীক্ষায় কি ফাস্টিং (খালি পেট) থাকতে হয়?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  না, কমপ্লিট ব্লাড কাউন্ট (CBC) টেস্টের জন্য খালি পেটে থাকার কোনো বাধ্যবাধকতা নেই। দিনের যেকোনো সময়ে স্বাভাবিক খাবার খেয়ে রক্ত দেওয়া যায়। তবে সাথে যদি ব্লাড সুগার বা লিপিড প্রোফাইল থাকে, তবে ফাস্টিং আবশ্যক।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>এমআরআই পরীক্ষার সময় মেটাল বা ধাতব জিনিস কেন নিষিদ্ধ?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ১.৫ টেসলা এমআরআই মেশিন শক্তিশালী চৌম্বক ক্ষেত্র তৈরি করে। পেসমেকার, কৃত্রিম ধাতব জয়েন্ট, ঘড়ি বা বেল্ট থাকলে তা ম্যাগনেটে আকৃষ্ট হয়ে মারাত্মক দুর্ঘটনার ঝুঁকি তৈরি করে এবং ছবির স্বচ্ছতা নষ্ট করে।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>হেলথ ক্লাব কার্ডে কোন কোন ডায়াগনস্টিক সেন্টারে মেম্বার ছাড় পাওয়া যায়?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টার ও হাসপাতালগুলোতে (যেমন: লাইফ কেয়ার, ইমপেরিয়াল নিউরোকেয়ার, নিরাময় ডায়াগনস্টিক, ফেনী ম্যাক্স ও প্যাসিফিক হেলথ কেয়ার) সকল প্যাথলজি ও রেডিওলজি পরীক্ষায় নিশ্চিত ১০-৩০% মেম্বার ছাড় পাওয়া যায়।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>ইউরিন কালচার টেস্টের আগে অ্যান্টিবায়োটিক বন্ধ রাখা কেন জরুরি?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  অ্যান্টিবায়োটিক চলমান অবস্থায় প্রস্রাবের নমুনা দিলে ওষুধ ব্যাকটেরিয়া মেরে ফেলে বা বৃদ্ধি স্তব্ধ করে দেয়, ফলে কালচার প্লেটে জীবাণু জন্মায় না এবং রিপোর্ট ভুল নেগেটিভ আসার আশঙ্কা তৈরি হয়।
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Membership Benefit & Doctor Referral CTA Banner */}
+          <section className="rounded-3xl border border-primary/20 bg-linear-to-br from-primary/10 via-background to-emerald-500/10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+            <div className="space-y-2 text-center md:text-left">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary/20 text-primary border border-primary/30">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>হেলথ ক্লাব ডিজিটাল মেম্বার কার্ড</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-foreground">
+                ফেনী সদরে টেস্ট খরচে সাশ্রয় করুন ১০-৩০% মেম্বার ছাড়
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
+                একটি হেলথ ক্লাব মেম্বারশিপে আপনি ও আপনার পরিবার ফেনী সদরের শীর্ষ ডায়াগনস্টিক ল্যাবগুলোতে বছরজুড়ে সকল প্যাথলজি ও রেডিওলজি টেস্টে নিশ্চিত মেম্বার ছাড় ও অগ্রাধিকার সিরিয়াল সুবিধা উপভোগ করতে পারবেন।
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <Link
+                href="/membership"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition-all shadow-sm group"
+              >
+                <span>মেম্বারশিপ গ্রহণ করুন</span>
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link
+                href="/consultants"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-border bg-background hover:bg-muted text-foreground font-bold text-sm transition-colors"
+              >
+                <Stethoscope className="h-4 w-4 text-primary" />
+                <span>বিশেষজ্ঞ ডাক্তার খুঁজুন</span>
+              </Link>
+            </div>
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}

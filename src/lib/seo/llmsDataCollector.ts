@@ -7,9 +7,14 @@ import {
   LlmsEmergencyItem,
   LlmsBloodDonorItem,
   LlmsBlogPostItem,
+  LlmsSymptomItem,
+  LlmsFirstAidItem,
   LlmsKnowledgeData,
 } from "./llmsTypes";
 
+import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
+import { SYMPTOMS_DATA } from "@/data/symptomsData";
+import { FIRST_AID_PROTOCOLS } from "@/data/firstAidData";
 import { FENI_LAB_TEST_PRICING } from "@/data/blog/posts/feniLabTestPricing";
 import { FENI_RADIOLOGY_TEST_PRICING } from "@/data/blog/posts/feniRadiologyPricing";
 import { FENI_ENDOSCOPY_COLONOSCOPY_PRICING } from "@/data/blog/posts/feniEndoscopyColonoscopyPricing";
@@ -22,9 +27,37 @@ import { generateDoctorSlug } from "@/lib/slugify";
 
 /**
  * Collects and normalizes 100+ diagnostic tests & clinical procedures in Feni.
+ * Prioritizes the dedicated /tests catalog with preparation rules and turnaround times.
  * Strict pricing rule: Always display 10-30% discount badge. Never show direct discounted Taka amounts.
  */
 export function collectDiagnosticTests(): LlmsTestItem[] {
+  const seen = new Set<string>();
+  const tests: LlmsTestItem[] = [];
+
+  // 1. Ingest structured catalog tests from /tests hub
+  for (const item of ALL_DIAGNOSTIC_TESTS) {
+    const key = (item.nameEn || item.nameBn || "").trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+
+    tests.push({
+      id: item.id,
+      slug: item.slug,
+      testNameBn: item.nameBn,
+      testNameEn: item.nameEn,
+      categoryBn: item.categoryNameBn || "ডায়াগনস্টিক পরীক্ষা",
+      regularPriceRangeBn: item.regularPriceRangeBn,
+      memberBenefitBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: item.turnaroundTimeBn,
+      preparationBn: item.preparationBn,
+      sampleTypeBn: item.specimenTypeBn,
+      indicationBn: item.indicationBn,
+      fastingRequired: item.fastingRequired,
+      popular: item.popular,
+    });
+  }
+
+  // 2. Complement with any legacy lab and radiology pricing items
   const rawList = [
     ...FENI_LAB_TEST_PRICING,
     ...FENI_RADIOLOGY_TEST_PRICING,
@@ -33,9 +66,6 @@ export function collectDiagnosticTests(): LlmsTestItem[] {
     ...(FENI_BIOPSY_FNAC_TEST_PRICING?.tests || []),
     ...(FENI_SEMEN_ANALYSIS_TEST_PRICING?.tests || []),
   ];
-
-  const seen = new Set<string>();
-  const tests: LlmsTestItem[] = [];
 
   for (const item of rawList) {
     const key = (item.testNameEn || item.testNameBn || "").trim().toLowerCase();
@@ -266,6 +296,65 @@ export async function collectBlogPosts(): Promise<LlmsBlogPostItem[]> {
 }
 
 /**
+ * Collects clinical symptoms from /symptoms directory.
+ */
+export function collectSymptoms(): LlmsSymptomItem[] {
+  return SYMPTOMS_DATA.map((s) => ({
+    id: s.id,
+    slug: s.slug,
+    titleBn: s.titleBn,
+    titleEn: s.titleEn,
+    popularQueryBn: s.popularQueryBn,
+    bodyPartBn: s.bodyPartBn,
+    bodyPartCategory: s.bodyPartCategory,
+    blufAnswerBn: s.blufAnswerBn,
+    specialtySlug: s.specialtySlug,
+    specialtyNameBn: s.specialtyNameBn,
+    specialtyNameEn: s.specialtyNameEn,
+    possibleCausesBn: s.possibleCausesBn,
+    initialActionsBn: s.initialActionsBn,
+    redFlagsBn: s.redFlagsBn,
+    emergencyActionTextBn: s.emergencyActionTextBn,
+    relatedTests: (s.relatedTests || []).map((t) => ({
+      testNameBn: t.testNameBn,
+      testNameEn: t.testNameEn,
+      purposeBn: t.purposeBn,
+      regularPriceRangeBn: t.regularPriceRangeBn,
+      memberDiscountBn: "১০-৩০% মেম্বার ছাড়",
+    })),
+  }));
+}
+
+/**
+ * Collects emergency first-aid protocols from /emergency/first-aid.
+ */
+export function collectFirstAidProtocols(): LlmsFirstAidItem[] {
+  return FIRST_AID_PROTOCOLS.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    category: p.category,
+    titleBn: p.titleBn,
+    titleEn: p.titleEn,
+    badgeBn: p.badgeBn,
+    severityLevel: p.severityLevel,
+    voiceSearchQueryBn: p.voiceSearchQueryBn,
+    searchAliases: p.searchAliases,
+    blufAnswerBn: p.blufAnswerBn,
+    blufAnswerEn: p.blufAnswerEn,
+    immediateActions: p.immediateActions.map((a) => ({
+      stepNumber: a.stepNumber,
+      titleBn: a.titleBn,
+      descriptionBn: a.descriptionBn,
+      isCritical: a.isCritical,
+    })),
+    prohibitedActions: p.prohibitedActions,
+    redFlagSymptoms: p.redFlagSymptoms,
+    localFacilityGuidance: p.localFacilityGuidance,
+    quickTableRows: p.quickTableRows,
+  }));
+}
+
+/**
  * Master aggregator for all platform data needed by llms.txt & llms-full.txt.
  */
 export async function collectLlmsKnowledgeData(): Promise<LlmsKnowledgeData> {
@@ -278,11 +367,15 @@ export async function collectLlmsKnowledgeData(): Promise<LlmsKnowledgeData> {
   ]);
 
   const tests = collectDiagnosticTests();
+  const symptoms = collectSymptoms();
+  const firstAidProtocols = collectFirstAidProtocols();
 
   return {
     doctors,
     partners,
     tests,
+    symptoms,
+    firstAidProtocols,
     ambulances,
     bloodDonors,
     blogPosts,

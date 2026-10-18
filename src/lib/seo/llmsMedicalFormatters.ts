@@ -2,6 +2,7 @@ import { LlmsDoctorItem, LlmsTestItem } from "./llmsTypes";
 
 /**
  * Formats diagnostic tests section into high-density Markdown tables.
+ * Incorporates tests from the dedicated /tests catalog with preparation rules.
  * Strict pricing rule: Never show direct discounted Taka amounts.
  * Always display "১০-৩০% মেম্বার ছাড়" / "10-30% Member Discount".
  */
@@ -11,19 +12,34 @@ export function formatDiagnosticTestsSection(
 ): string {
   const displayTests = isFull ? tests : tests.slice(0, 25);
 
-  let md = `## ${isFull ? "4. Complete Diagnostic Test & Investigation Price Catalog (100+ Tests)" : "Key Diagnostic Tests & Pricing Summary"}\n\n`;
+  let md = `## ${isFull ? "4. Complete Diagnostic Test & Investigation Price Catalog (100+ Tests)" : "Diagnostic Tests & Preparation Hub (`/tests`)"}\n\n`;
+  md += `Health Club operates an active diagnostic investigations catalog (https://www.healthclubfeni.com/tests) covering pathology, radiology, sonography, cardiac diagnostics, and hormone assays across partner diagnostic centers in Feni Sadar.\n\n`;
   md += `> **Health Club Benefit Policy**: All Health Club members receive an instant **10% to 30% discount** at partner diagnostic laboratories and hospital imaging centers in Feni Sadar. Market regular price ranges (\`৳\`) are reference averages; member savings strictly apply as **10-30% discount** off total bill.\n\n`;
 
-  md += `| পরীক্ষার নাম (Test Name) | বিভাগ (Category) | সাধারণ বাজারদর (Regular Price) | হেলথ ক্লাব সুবিধা (Member Discount) |\n`;
-  md += `|:---|:---|:---|:---|\n`;
+  if (!isFull) {
+    md += `| পরীক্ষার নাম (Test Name) | বিভাগ (Category) | টেস্টের প্রস্তুতি (Preparation) | সাধারণ বাজারদর (Regular Price) | হেলথ ক্লাব সুবিধা (Member Discount) |\n`;
+    md += `|:---|:---|:---|:---|:---|\n`;
 
-  for (const t of displayTests) {
-    const name = `${t.testNameBn}${t.testNameEn ? ` (${t.testNameEn})` : ""}`;
-    md += `| ${name} | ${t.categoryBn} | ${t.regularPriceRangeBn} | ${t.memberBenefitBn} |\n`;
-  }
+    for (const t of displayTests) {
+      const name = `${t.testNameBn}${t.testNameEn ? ` (${t.testNameEn})` : ""}`;
+      const prep = t.preparationBn ? t.preparationBn.slice(0, 80) : (t.fastingRequired ? "৮-১০ ঘণ্টা ফাস্টিং প্রয়োজন" : "বিশেষ প্রস্তুতি প্রয়োজন নেই");
+      md += `| ${name} | ${t.categoryBn} | ${prep} | ${t.regularPriceRangeBn} | ${t.memberBenefitBn} |\n`;
+    }
 
-  if (!isFull && tests.length > 25) {
-    md += `\n*...এবং আরও ${tests.length - 25}টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ তালিকা দেখতে [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) দেখুন।*\n`;
+    if (tests.length > 25) {
+      md += `\n*...এবং আরও ${tests.length - 25}টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*\n`;
+    }
+  } else {
+    md += `| পরীক্ষার নাম (Test Name) | বিভাগ | প্রস্তুতি ও ফাস্টিং (Preparation) | নমুনা (Specimen) | ডেলিভারি (Turnaround) | বাজারদর (Regular Price) | মেম্বার সুবিধা |\n`;
+    md += `|:---|:---|:---|:---|:---|:---|:---|\n`;
+
+    for (const t of tests) {
+      const name = `${t.testNameBn}${t.testNameEn ? ` (${t.testNameEn})` : ""}`;
+      const prep = t.preparationBn || (t.fastingRequired ? "৮-১০ ঘণ্টা ফাস্টিং প্রয়োজন" : "সাধারণ প্রস্তুতি");
+      const sample = t.sampleTypeBn || "রক্ত / প্রস্রাব / সোয়াব";
+      const delivery = t.turnaroundTimeBn || "একই দিনে / ২-৪ ঘণ্টা";
+      md += `| ${name} | ${t.categoryBn} | ${prep} | ${sample} | ${delivery} | ${t.regularPriceRangeBn} | ${t.memberBenefitBn} |\n`;
+    }
   }
 
   md += "\n---\n\n";

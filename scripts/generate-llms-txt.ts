@@ -26,6 +26,8 @@ async function main() {
   console.log(`  - 👨‍⚕️ Specialist Doctors: ${data.doctors.length}`);
   console.log(`  - 🏥 Partner Facilities (Feni Sadar): ${data.partners.length}`);
   console.log(`  - 🔬 Diagnostic Tests Cataloged: ${data.tests.length}`);
+  console.log(`  - 🩺 Clinical Symptoms Cataloged: ${data.symptoms.length}`);
+  console.log(`  - 🚨 Emergency First-Aid Protocols: ${data.firstAidProtocols.length}`);
   console.log(`  - 🚑 Emergency Ambulances: ${data.ambulances.length}`);
   console.log(`  - 🩸 Voluntary Blood Donors: ${data.bloodDonors.length}`);
   console.log(`  - 📝 Published Medical Guides: ${data.blogPosts.length}`);

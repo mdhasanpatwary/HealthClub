@@ -12,6 +12,10 @@ import {
   formatDiagnosticTestsSection,
   formatDoctorsSection,
 } from "./llmsMedicalFormatters";
+import {
+  formatSymptomsSection,
+  formatFirstAidSection,
+} from "./llmsClinicalFormatters";
 import { LlmsKnowledgeData } from "./llmsTypes";
 
 /**
@@ -27,6 +31,8 @@ export async function generateLlmsTxt(cachedData?: LlmsKnowledgeData): Promise<s
   output += formatCoreServicesSection();
   output += formatPartnersSection(data.partners, false);
   output += formatDiagnosticTestsSection(data.tests, false);
+  output += formatSymptomsSection(data.symptoms, false);
+  output += formatFirstAidSection(data.firstAidProtocols, false);
   output += formatDoctorsSection(data.doctors, false);
   output += formatEmergencySection(data.ambulances, data.bloodDonors, false);
   output += formatDirectAnswersSection();
@@ -49,6 +55,8 @@ export async function generateLlmsFullTxt(cachedData?: LlmsKnowledgeData): Promi
   output += formatPartnersSection(data.partners, true);
   output += formatDiagnosticTestsSection(data.tests, true);
   output += formatDoctorsSection(data.doctors, true);
+  output += formatSymptomsSection(data.symptoms, true);
+  output += formatFirstAidSection(data.firstAidProtocols, true);
   output += formatEmergencySection(data.ambulances, data.bloodDonors, true);
   output += formatDirectAnswersSection();
   output += formatCanonicalRoutesSection(data.blogPosts, true);

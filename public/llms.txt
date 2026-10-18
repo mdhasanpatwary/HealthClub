@@ -47,10 +47,22 @@ Health Club's medical network, emergency response system, ambulance directory, a
 - Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
 - Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
 
-### 4. Interactive Health Assessment Tools (`/health-tools`)
+### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests`)
+- Searchable catalog of 60+ laboratory and radiology investigations with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
+- Transparent regular market price ranges and guaranteed 10% to 30% member discounts at partner diagnostic centers in Feni Sadar.
+
+### 5. Clinical Symptom Checker & Specialist Triage (`/symptoms`)
+- Evidence-based symptom navigator guiding patients from physical complaints (chest pain, acute abdominal pain, pediatric fever, headache) to appropriate specialist departments and diagnostic workups.
+- Clear identification of emergency warning signs (red flags) requiring immediate transfer to the 250-bed Feni General Hospital emergency room.
+
+### 6. Emergency First Aid Protocols (`/emergency/first-aid`)
+- Life-saving immediate action protocols covering snakebites, poisoning, drowning, burns, electric shock, fractures, and road traffic trauma.
+- Actionable DOs, fatal prohibited misconceptions (DONTs), and 24/7 hospital emergency triage guidance in Feni.
+
+### 7. Interactive Health Assessment Tools (`/health-tools`)
 - Free clinical web tools: Asian-standard BMI Calculator (WHO), Blood Pressure Risk Evaluator (ACC/AHA), Diabetes & Blood Sugar Evaluator (ADA), Pregnancy Due Date & Trimester Tracker (Naegele's rule), Daily Calorie / TDEE Calculator (Mifflin-St Jeor), Daily Water Intake Calculator, and printable PDF health summaries.
 
-### 5. Preventative Health Guides & Editorial Blog (`/blog`, `/health-tips`)
+### 8. Preventative Health Guides & Editorial Blog (`/blog`, `/health-tips`)
 - In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
 
 ---
@@ -77,64 +89,110 @@ All partner facilities maintain formal discount contracts with Health Club, stri
 
 ---
 
-## Key Diagnostic Tests & Pricing Summary
+## Diagnostic Tests & Preparation Hub (`/tests`)
+
+Health Club operates an active diagnostic investigations catalog (https://www.healthclubfeni.com/tests) covering pathology, radiology, sonography, cardiac diagnostics, and hormone assays across partner diagnostic centers in Feni Sadar.
 
 > **Health Club Benefit Policy**: All Health Club members receive an instant **10% to 30% discount** at partner diagnostic laboratories and hospital imaging centers in Feni Sadar. Market regular price ranges (`৳`) are reference averages; member savings strictly apply as **10-30% discount** off total bill.
 
-| পরীক্ষার নাম (Test Name) | বিভাগ (Category) | সাধারণ বাজারদর (Regular Price) | হেলথ ক্লাব সুবিধা (Member Discount) |
-|:---|:---|:---|:---|
-| সিবিসি উইথ ইএসআর (CBC with ESR - সম্পূর্ণ রক্ত পরীক্ষা) (Complete Blood Count with ESR (CBC)) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳৪০০ - ৳৫৫০ | ১০-৩০% মেম্বার ছাড় |
-| রক্তের গ্রুপ ও আরএইচ ফ্যাক্টর (Blood Grouping & Rh Factor) (Blood Grouping & Rh Factor) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳১৫০ - ৳২০০ | ১০-৩০% মেম্বার ছাড় |
-| পেরিফেরাল ব্লাড ফিল্ম (PBF - রক্তকণিকা আকার ও ক্যান্সার স্ক্রিনিং) (Peripheral Blood Film (PBF)) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳৫০০ - ৳৭০০ | ১০-৩০% মেম্বার ছাড় |
-| ব্লিডিং টাইম ও ক্লটিং টাইম (BT & CT - রক্ত জমাট বাঁধার সময়) (Bleeding Time & Clotting Time (BT/CT)) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳২০০ - ৳৩০০ | ১০-৩০% মেম্বার ছাড় |
-| হিমোগ্লোবিন ইলেকট্রোফোরেসিস (Hb Electrophoresis - থ্যালাসেমিয়া নির্ণয়) (Hemoglobin Electrophoresis (HPLC Method)) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳১,২০০ - ৳১,৬০০ | ১০-৩০% মেম্বার ছাড় |
-| রেটিকুলোসাইট কাউন্ট (Reticulocyte Count - রক্তকণিকা উৎপাদন ক্ষমতা) (Reticulocyte Count with Index) | হেমাটোলজি ও ব্লাড কাউন্ট | ৳৩৫০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
-| ফাস্টিং ব্লাড সুগার (FBS - খালি পেটে রক্তের গ্লুকোজ) (Fasting Blood Sugar (FBS)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳১০০ - ৳১৫০ | ১০-৩০% মেম্বার ছাড় |
-| নাস্তার ২ ঘণ্টা পর গ্লুকোজ (2HABF - 2 Hours After Breakfast) (2 Hours After Breakfast Glucose (2HABF)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳১০০ - ৳১৫০ | ১০-৩০% মেম্বার ছাড় |
-| র‍্যান্ডম ব্লাড সুগার (RBS - যেকোনো সময়ের রক্তের গ্লুকোজ) (Random Blood Sugar (RBS)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳৮০ - ৳১২০ | ১০-৩০% মেম্বার ছাড় |
-| এইচবিএ১সি (HbA1c - ৩ মাসের গড় ডায়াবেটিস HPLC মেথড) (Glycated Hemoglobin (HbA1c HPLC Standardized)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳৮০০ - ৳১,১০০ | ১০-৩০% মেম্বার ছাড় |
-| ওজিটিটি (OGTT - ৭৫ গ্রাম গ্লুকোজ গর্ভকালীন ডায়াবেটিস স্ক্রিনিং) (Oral Glucose Tolerance Test (75g OGTT)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳৩০০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| ফাস্টিং সিরাম ইনসুলিন (Fasting Serum Insulin) (Fasting Serum Insulin) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳১,০০০ - ৳১,৫০০ | ১০-৩০% মেম্বার ছাড় |
-| হোমা-আইআর (HOMA-IR - ইনসুলিন রেজিস্ট্যান্স ইনডেক্স) (HOMA-IR (Insulin Resistance Index)) | বায়োকেমিস্ট্রি ও ডায়াবেটিস | ৳১,৪০০ - ৳২,০০০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ক্রিয়েটিনিন উইথ ইজিএফআর (Serum Creatinine with eGFR) (Serum Creatinine with eGFR) | কিডনি ও রেনাল ফাংশন | ৳৩০০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| ব্লাড ইউরিয়া ও বিইউএন (Blood Urea & Blood Urea Nitrogen) (Blood Urea / Blood Urea Nitrogen (BUN)) | কিডনি ও রেনাল ফাংশন | ৳৩০০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ইউরিক অ্যাসিড (Serum Uric Acid - গেঁটেবাত ও জয়েন্ট ব্যথা) (Serum Uric Acid) | কিডনি ও রেনাল ফাংশন | ৳৩৫০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ইলেক্ট্রোলাইটস (Serum Electrolytes - Na+, K+, Cl-, HCO3) (Serum Electrolytes (Sodium, Potassium, Chloride)) | কিডনি ও রেনাল ফাংশন | ৳৮০০ - ৳১,১০০ | ১০-৩০% মেম্বার ছাড় |
-| ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/M/E) (Urine Routine & Microscopic Examination (R/M/E)) | কিডনি ও রেনাল ফাংশন | ৳২০০ - ৳৩০০ | ১০-৩০% মেম্বার ছাড় |
-| ইউরিন স্পট মাইক্রোঅ্যালবুমিন (Spot Urine ACR - প্রারম্ভিক কিডনি ড্যামেজ) (Spot Urine Albumin-to-Creatinine Ratio (ACR)) | কিডনি ও রেনাল ফাংশন | ৳৬০০ - ৳৮৫০ | ১০-৩০% মেম্বার ছাড় |
-| ২৪ ঘণ্টার ইউরিন টোটাল প্রোটিন (24-Hour Urinary Total Protein) (24-Hour Urine Total Protein) | কিডনি ও রেনাল ফাংশন | ৳৬০০ - ৳৮৫০ | ১০-৩০% মেম্বার ছাড় |
-| এসজিপিটি / এএলটি (SGPT / ALT - লিভার এনজাইম পরীক্ষা) (SGPT / Alanine Aminotransferase (ALT)) | লিভার ফাংশন টেস্ট (LFT) | ৳৩৫০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| এসজিওটি / এএসটি (SGOT / AST - লিভার ও হার্ট সেল এনজাইম) (SGOT / Aspartate Aminotransferase (AST)) | লিভার ফাংশন টেস্ট (LFT) | ৳৩৫০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম বিলিরুবিন (Serum Bilirubin Total & Direct - জন্ডিস নির্ণয়) (Serum Bilirubin (Total, Direct & Indirect)) | লিভার ফাংশন টেস্ট (LFT) | ৳৩৫০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| অ্যালকালাইন ফসফেটেজ (Serum Alkaline Phosphatase - ALP) (Serum Alkaline Phosphatase (ALP)) | লিভার ফাংশন টেস্ট (LFT) | ৳৪০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
-| টোটাল প্রোটিন ও এ/জি রেশিও (Total Protein, Albumin & A/G Ratio) (Serum Total Protein, Albumin & A/G Ratio) | লিভার ফাংশন টেস্ট (LFT) | ৳৫০০ - ৳৭০০ | ১০-৩০% মেম্বার ছাড় |
+| পরীক্ষার নাম (Test Name) | বিভাগ (Category) | টেস্টের প্রস্তুতি (Preparation) | সাধারণ বাজারদর (Regular Price) | হেলথ ক্লাব সুবিধা (Member Discount) |
+|:---|:---|:---|:---|:---|
+| কমপ্লিট ব্লাড কাউন্ট ও ইএসআর (CBC with ESR) (Complete Blood Count with ESR (CBC)) | রক্ত ও হেমাটোলজি | সাধারণত ফাস্টিংয়ের প্রয়োজন নেই; দিনের যেকোনো সময় রক্ত দেওয়া যায়। তবে পর্যাপ্ত পা | ৳৩৫০ - ৳৫৫০ | ১০-৩০% মেম্বার ছাড় |
+| রক্তের গ্রুপ ও আরএইচ টাইপিং (Blood Grouping & Rh) (Blood Grouping & Rh Factor Typing) | রক্ত ও হেমাটোলজি | কোনো পূর্ব প্রস্তুতির প্রয়োজন নেই। খাবার বা ওষুধের কোনো সীমাবদ্ধতা নেই। | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
+| পেরিফেরাল ব্লাড ফিল্ম (PBF Study) (Peripheral Blood Film (PBF) Examination) | রক্ত ও হেমাটোলজি | কোনো ফাস্টিং নেই। সিবিসি রক্তের নমুনা থেকেই স্লাইড তৈরি ও প্যাথলজিস্ট পর্যবেক্ষণ | ৳৬০০ - ৳৯০০ | ১০-৩০% মেম্বার ছাড় |
+| জরুরি প্লেটলেট কাউন্ট (Platelet Count STAT) (Platelet Count (STAT Automated & Chamber)) | রক্ত ও হেমাটোলজি | কোনো পূর্ব প্রস্তুতির দরকার নেই; জরুরি ভিত্তিতে যেকোনো সময় রক্ত দেওয়া যায়। | ৳২০০ - ৳৩৫০ | ১০-৩০% মেম্বার ছাড় |
+| ব্লিডিং ও ক্লটিং টাইম (BT & CT Test) (Bleeding Time & Clotting Time (BT/CT)) | রক্ত ও হেমাটোলজি | অ্যাসপিরিন বা রক্ত পাতলাকারী ওষুধ সেবন করলে পরীক্ষা করার পূর্বে অবশ্যই চিকিৎসককে | ৳২৫০ - ৳৪০০ | ১০-৩০% মেম্বার ছাড় |
+| প্রোথ্রম্বিন টাইম ও আইএনআর (PT with INR) (Prothrombin Time with INR (PT/INR)) | রক্ত ও হেমাটোলজি | ওষুধের নিয়মিত ডোজ নেওয়ার সময় বা চিকিৎসকের পরামর্শ অনুযায়ী নির্দিষ্ট সময়ে রক্ত দে | ৳৭০০ - ৳১,০০০ | ১০-৩০% মেম্বার ছাড় |
+| হিমোগ্লোবিন ইলেক্ট্রোফোরেসিস (Hb Electrophoresis) (Hemoglobin Electrophoresis (Thalassemia Screening)) | রক্ত ও হেমাটোলজি | সাম্প্রতিক ৩ মাসের মধ্যে রক্ত সঞ্চালন (Blood Transfusion) নেওয়া হয়ে থাকলে অবশ্যই | ৳১,২০০ - ৳১,৮০০ | ১০-৩০% মেম্বার ছাড় |
+| অ্যাবসলিউট ইওসিনোফিল কাউন্ট (AEC Test) (Absolute Eosinophil Count (AEC)) | রক্ত ও হেমাটোলজি | বিশেষ প্রস্তুতির দরকার নেই; সকালে রক্ত দেওয়া ভালো কারণ ইওসিনোফিলের মাত্রায় ডায়ুর | ৳৩০০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
+| ফাস্টিং ব্লাড সুগার (FBS Test) (Fasting Blood Sugar (FBS / Glucose Fasting)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে অবশ্যই ৮ থেকে ১০ ঘণ্টা পানি ছাড়া অন্য কোনো খাবার বা চা-কফি পরিহা | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
+| নাস্তার ২ ঘণ্টা পর ব্লাড সুগার (2HABF Test) (Blood Glucose 2 Hours After Breakfast (2HABF / Postprandial)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালের সাধারণ নাস্তা বা ৭৫ গ্রাম গ্লুকোজ খাওয়ার প্রথম লোকমা গ্রহণের ঠিক ২ ঘণ্টা  | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
+| র‍্যান্ডম ব্লাড সুগার (RBS Test) (Random Blood Sugar (RBS)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো পূর্ব প্রস্তুতির দরকার নেই; দিনের যেকোনো সময়ে তাৎক্ষণিক রক্ত দিয়ে রিপোর্ট ন | ৳১০০ - ৳২০০ | ১০-৩০% মেম্বার ছাড় |
+| সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine) (Serum Creatinine with eGFR (Kidney Function)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার আগের রাতে অতিরিক্ত লাল মাংস (গরু/খাসি) পরিহার করা ভালো। সাধারণ খাবার গ্ | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
+| সিরাম ইউরিক এসিড (Serum Uric Acid) (Serum Uric Acid (Gout & Arthritis Marker)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে ৪ ঘণ্টা খালি পেটে থাকা ভালো এবং আগের দিন অ্যালকোহল ও উচ্চ পিউরিন | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
+| সিরাম ইলেক্ট্রোলাইটস (Na+, K+, Cl-, HCO3-) (Serum Electrolytes Panel (Sodium, Potassium, Chloride)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো বিশেষ প্রস্তুতির দরকার নেই; জরুরি অবস্থায় যেকোনো সময় রক্ত সংগ্রহ করা যায়। | ৳৮০০ - ৳১,২০০ | ১০-৩০% মেম্বার ছাড় |
+| লিভার ফাংশন টেস্ট (LFT Profile / SGPT, SGOT, Bilirubin) (Liver Function Test Profile (Bilirubin, SGPT/ALT, SGOT/AST, ALP)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালে ৬-৮ ঘণ্টা হালকা ফাস্টিং থাকা ভালো, তবে জন্ডিসের জরুরি অবস্থায় যেকোনো সময় র | ৳১,০০০ - ৳১,৫০০ | ১০-৩০% মেম্বার ছাড় |
+| লিপিড প্রোফাইল (Lipid Profile - Cholesterol, TG, HDL, LDL) (Lipid Profile Panel (Total Cholesterol, Triglycerides, HDL, LDL)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে অবশ্যই ১০ থেকে ১২ ঘণ্টা সম্পূর্ণ ফাস্টিং (খালি পেটে) থাকতে হবে;  | ৳৮০০ - ৳১,২০০ | ১০-৩০% মেম্বার ছাড় |
+| ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/M/E) (Urine Routine & Microscopic Examination (Urine R/M/E)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালের প্রথম প্রস্রাবের মধ্যবর্তী অংশ (Clean-catch Midstream Urine) ল্যাব থেকে স | ৳২০০ - ৳৩৫০ | ১০-৩০% মেম্বার ছাড় |
+| ডিজিটাল বুকের এক্স-রে (Digital X-Ray Chest P/A) (Digital X-Ray Chest P/A View (DR / CR)) | রেডিওলজি ও আধুনিক ইমেজিং | গলার ধাতব চেইন, বোতামযুক্ত পোশাক ও ধাতব গয়না খুলে ফেলতে হবে। কোনো ফাস্টিং বা ওষু | ৳৫০০ - ৳৮০০ | ১০-৩০% মেম্বার ছাড় |
+| কোমরের মেরুদণ্ডের এক্স-রে (X-Ray Lumbar Spine AP/Lat) (Digital X-Ray Lumbar Spine (Anteroposterior & Lateral Views)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার আগের রাতে গ্যাস সৃষ্টি করে এমন ভারী খাবার না খাওয়া ভালো যাতে অন্ত্রের গ | ৳৮০০ - ৳১,৩০০ | ১০-৩০% মেম্বার ছাড় |
+| ঘাড়ের মেরুদণ্ডের এক্স-রে (X-Ray Cervical Spine AP/Lat) (Digital X-Ray Cervical Spine (AP & Lateral)) | রেডিওলজি ও আধুনিক ইমেজিং | গলার চেইন, কানের দুল ও ধাতব সামগ্রী খুলে ফেলা আবশ্যক। | ৳৮০০ - ৳১,৩০০ | ১০-৩০% মেম্বার ছাড় |
+| মস্তিষ্কের ১.৫ টেসলা এমআরআই (1.5T MRI of Brain) (1.5 Tesla MRI of Brain (Plain & DWI)) | রেডিওলজি ও আধুনিক ইমেজিং | শরীরে পেসমেকার বা ধাতব ইমপ্লান্ট থাকলে অবশ্যই আগেই জানাতে হবে। ঘড়ি, বেল্ট, এটিএম | ৳৫,৫০০ - ৳৮,০০০ | ১০-৩০% মেম্বার ছাড় |
+| কোমরের ১.৫ টেসলা এমআরআই (1.5T MRI Lumbar Spine - PLID) (1.5 Tesla MRI of Lumbar Spine (PLID & Sciatica)) | রেডিওলজি ও আধুনিক ইমেজিং | শরীরে ধাতব কৃত্রিম জয়েন্ট বা পেসমেকার থাকলে ল্যাবকে জানান। স্ক্যানের সময় নড়াচড়া  | ৳৫,৫০০ - ৳৮,০০০ | ১০-৩০% মেম্বার ছাড় |
+| মস্তিষ্কের সিটি স্ক্যান (CT Scan of Brain Plain) (CT Scan of Brain (Plain / Non-contrast)) | রেডিওলজি ও আধুনিক ইমেজিং | প্লেইন সিটি স্ক্যানে সাধারণত ফাস্টিংয়ের প্রয়োজন নেই; তবে জরুরি ট্রমা রোগীদের সাথ | ৳৩,৫০০ - ৳৫,০০০ | ১০-৩০% মেম্বার ছাড় |
+| পেটের কন্ট্রাস্ট সিটি স্ক্যান (CT Scan of Whole Abdomen with Contrast) (Contrast-Enhanced CT Scan of Whole Abdomen (CECT)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার পূর্বে ৪-৬ ঘণ্টা ফাস্টিং আবশ্যক। কনট্রাস্ট ডাই দেওয়ার জন্য নরমাল সিরাম  | ৳৬,০০০ - ৳৯,০০০ | ১০-৩০% মেম্বার ছাড় |
+| বিএমডি ডেক্সা স্ক্যান (BMD DEXA Scan - Bone Mineral Density) (Bone Mineral Density DEXA Scan (Hip & Spine T-Score)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার আগের ২৪ ঘণ্টা ক্যালসিয়াম সাপ্লিমেন্ট ট্যাবলেট খাওয়া বন্ধ রাখতে হবে। সা | ৳২,০০০ - ৳৩,২০০ | ১০-৩০% মেম্বার ছাড় |
 
-*...এবং আরও 110টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ তালিকা দেখতে [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) দেখুন।*
+*...এবং আরও 165টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*
+
+---
+
+## Clinical Symptom Checker & Specialist Triage Navigator (`/symptoms`)
+
+Health Club operates a digital Clinical Symptom Checker & Triage Navigator (https://www.healthclubfeni.com/symptoms) to guide patients experiencing acute or chronic symptoms to the correct medical specialty and diagnostic tests in Feni Sadar, while identifying emergency warning signs (red flags) requiring immediate hospitalization.
+
+| শারীরিক সমস্যা (Symptom) | বিভাগ (Body Part) | সরাসরি পরামর্শ (BLUF Direct Answer) | নির্দেশিত বিশেষজ্ঞ (Specialty) |
+|:---|:---|:---|:---|
+| বুকে ব্যথা ও চিনচিন অস্বস্তি (Chest Pain & Pressure) (Chest Pain & Discomfort) | বুক ও হৃদযন্ত্র | বুকে চিনচিন বা ভারী চাপযুক্ত ব্যথা হার্ট অ্যাটাক (Angina/MI), তীব্র গ্যাস্ট্রিক অ্যাসিড রিফ্লাক্স, ফুসফুসের সংক্রমণ বা ই... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
+| শ্বাসকষ্ট ও দম বন্ধ ভাব (Shortness of Breath / Dyspnea) (Shortness of Breath & Wheezing) | বুক ও শ্বাসতন্ত্র | শ্বাসকষ্ট ফুসফুসের ব্রঙ্কিয়াল অ্যাজমা, সিওপিডি (COPD), নিউমোনিয়া কিংবা হার্ট ফেইলিউর ও তীব্র রক্তশূন্যতার প্রধান লক্ষণ। ... | মেডিসিন ও বক্ষব্যাধি বিশেষজ্ঞ |
+| পেটের ডানপাশে তীব্র ব্যথা (Right Lower Abdominal Pain / Appendicitis) (Right Lower Abdominal Pain) | পেট ও পরিপাকতন্ত্র | পেটের ডানপাশের নিচের অংশে তীব্র ব্যথা একিউট অ্যাপেন্ডিসাইটিস (Acute Appendicitis), কিডনির পাথর, অন্ত্রের সংক্রমণ বা নারী... | জেনারেল ও ল্যাপারোস্কোপিক সার্জন |
+| প্রস্রাবে জ্বালাপোড়া ও ঘন ঘন প্রস্রাব (Burning Urination / UTI) (Burning Urination & Dysuria) | কিডনি ও মূত্রতন্ত্র | প্রস্রাবের সময় তীব্র জ্বালাপোড়া, ঘন ঘন বেগ বা প্রস্রাব আটকে আসা ইউরিনারি ট্র্যাক্ট ইনফেকশন (UTI), কিডনি বা ব্লাডারের পাথ... | কিডনি ও মূত্ররোগ বিশেষজ্ঞ (নেফ্রোলজিস্ট) |
+| মাথা ঘোরা ও ভারসাম্যহীনতা (Dizziness, Vertigo & Nausea) (Dizziness, Vertigo & Loss of Balance) | মাথা ও স্নায়ুতন্ত্র | মাথা ঘোরা বা চারপাশ বনবন করে ঘোরা কানের ভেতরের ভারসাম্যজনিত সমস্যা (BPPV), সার্ভাইকাল স্পন্ডাইলোসিস, হঠাৎ রক্তচাপের তারত... | মেডিসিন ও নিউরোলজি বিশেষজ্ঞ |
+| শিশুর উচ্চ জ্বর ও খিঁচুনি (Child High Fever & Convulsion) (Child High Fever & Febrile Convulsion) | শিশু স্বাস্থ্য | শিশুর জ্বর ভাইরাল সংক্রমণ, টনসিলাইটিস, নিউমোনিয়া বা প্রস্রাবের ইনফেকশনের কারণে সচরাচর দেখা দেয়। তবে জ্বর ১০২° ফারেনহাইটে... | শিশুরোগ বিশেষজ্ঞ (পেডিয়াট্রিশিয়ান) |
+| অতিরিক্ত চুল পড়া ও স্ক্যাল্পে টাক (Hair Fall & Alopecia) (Excessive Hair Loss & Scalp Alopecia) | ত্বক ও চুল | দৈনিক ৫০-১০০টি চুল পড়া স্বাভাবিক হলেও থাইরয়েড হরমোন ঘাটতি, রক্তশূন্যতা (Iron deficiency), খুশকি বা অ্যান্ড্রোজেনেটিক অ্য... | চর্ম, যৌন ও অ্যালার্জি বিশেষজ্ঞ (ডার্মাটোলজিস্ট) |
+| কোমর ব্যথা ও পায়ে ঝিনঝিন নামা (Lower Back Pain & Sciatica / PLID) (Lower Back Pain & Sciatica Nerve Pain) | হাড় ও স্পাইন | কোমরে একটানা ব্যথা এবং নিতম্ব হয়ে পায়ের দিকে কারেন্টের শকের মতো ব্যথা নেমে যাওয়া মেরুদণ্ডের ডিস্ক প্রোল্যাপ্স (PLID) বা ... | অর্থোপেডিক ও ট্রমা সার্জন |
+| তলপেটে ব্যথা ও অনিয়মিত মাসিক (Irregular Periods & PCOS) (Irregular Menstruation & Pelvic Pain) | নারী স্বাস্থ্য | মাসিক অনিয়মিত হওয়া, তীব্র পেট মোচড়ানো ব্যথা, অবাঞ্ছিত লোম বা দ্রুত ওজন বাড়া পলিসিস্টিক ওভারিয়ান সিন্ড্রোম (PCOS), জরায়ুর... | স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ (গাইনোকোলজিস্ট) |
+| কানে তীব্র ব্যথা ও পুঁজ পড়া (Ear Pain & Discharge / Otitis) (Ear Pain & Chronic Discharge) | নাক, কান ও গলা | কানে চিনচিন বা টনটন ব্যথা এবং দুর্গন্ধযুক্ত পানি বা পুঁজ পড়া কানের পর্দা ফেটে যাওয়া বা মধ্যকর্ণের সংক্রমণ (Acute/Chronic... | নাক, কান ও গলা বিশেষজ্ঞ (ইএনটি সার্জন) |
+
+*...এবং আরও 4টি শারীরিক উপসর্গের পূর্ণাঙ্গ গাইড, রেড ফ্ল্যাগ ও টেস্ট তালিকার জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/symptoms](https://www.healthclubfeni.com/symptoms) ব্রাউজ করুন।*
+
+> **Emergency Triage Rule in Feni**: Outpatient doctor chambers operate on appointment schedules. Patients exhibiting red flag symptoms (severe chest pain with cold sweating, acute one-sided weakness / facial drooping, sudden loss of consciousness, uncontrolled bleeding, poisoning) must be transferred directly to the **250-Bed Feni General Hospital Emergency Department (জেল রোড, ফেনী; ফোন: 0331-74011)** or call **999**.
+
+---
+
+## Emergency First Aid Protocols & Feni Hospital Referral Rules (`/emergency/first-aid`)
+
+Health Club publishes evidence-based clinical emergency first-aid protocols (https://www.healthclubfeni.com/emergency/first-aid) verified by physicians. These protocols emphasize the critical golden hour, immediate life-saving DOs, fatal prohibited mistakes (DONTs), and 24/7 direct referral hotlines in Feni Sadar.
+
+| জরুরি অবস্থা (Emergency Condition) | তীব্রতা (Severity) | তাৎক্ষণিক করণীয় (DOs) | ভুলেও যা করবেন না (Fatal DONTs) | ফেনী রেফারেল ও হটলাইন (Referral Hotline) |
+|:---|:---|:---|:---|:---|
+| সাপে কাটা জরুরি ব্যবস্থাপনা ও অ্যান্টিভেনম প্রটোকল | CRITICAL | রোগীকে শান্ত রাখা ও শুইয়ে দেওয়া; আক্রান্ত অঙ্গ সম্পূর্ণ অনড় রাখা (Immobilization) | রশি, তার বা গামছা দিয়ে রক্ত চলাচল বন্ধ করার মতো শক্ত বাঁধন (Tourniquet) দেওয়া সম্পূর্ণ নিষিদ্ধ (এতে টিস্যু পচে গিয়ে অঙ্গহানি ঘটে)।; ব্লেড, ছুরি বা কাঁচি দিয়ে কামড়ের জায়গা চেরা বা রক্ত বের করার চেষ্টা করা যাবে না (মারাত্মক রক্তক্ষরণ ও টিটেনাসের ঝুঁকি)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জরুরি বিভাগ ও অ্যান্টিভেনম কর্নার) (0331-74011) |
+| আগুনে পোড়া ও গরম পানিতে ঝলসানোর প্রাথমিক চিকিৎসা | HIGH | শীতলীকরণ (Cooling with Running Water); পোশাক ও গহনা আলতো করে অপসারণ | পোড়া স্থানে বরফ বা বরফ-শীতল পানি দেবেন না (বরফ রক্তনালী সংকুচিত করে ফ্রস্টবাইট ও টিস্যু নেক্রোসিস ঘটায়)।; টুথপেস্ট, ডিমের সাদা অংশ, ঘি, তেল, হলুদ, গোবর বা কালি লাগানো মারাত্মক ভুল (এগুলো মারাত্মক ব্যাকটেরিয়াল ইনফেকশন ও সেপসিস ঘটায়)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (সার্জারি ও জরুরি বিভাগ) (0331-74011) |
+| পানিতে ডোবা ও জরুরি কার্ডিওপালমোনারি রিসাসিটেশন (CPR) গাইড | CRITICAL | উদ্ধার ও সমতল শক্ত স্থানে শোয়ানো; সাড়াশব্দ ও শ্বাস পরীক্ষা (১০ সেকেন্ডের মধ্যে) | রোগীকে উল্টো ঝুলিয়ে বা পেটে চাপ দিয়ে পানি বের করার অবৈজ্ঞানিক চেষ্টা করবেন না (এতে পাকস্থলীর খাদ্য গলায় উঠে শ্বাসনালী আটকে তাৎক্ষণিক মৃত্যু ঘটে)।; শ্বাস ও নাড়ি না থাকলে সিপিআর শুরু করতে কোনো দ্বিধা বা কালক্ষেপণ করবেন না। | ফেনী সেন্ট্রাল অ্যাম্বুলেন্স ও সদর হাসপাতাল জরুরি আইসিইউ সাপোর্ট (01876-077777) |
+| হারপিক, কীটনাশক ও রাসায়নিক বিষক্রিয়া জরুরি ব্যবস্থাপনা | CRITICAL | বমি করানো কঠোরভাবে নিষিদ্ধ রাখুন; মুখ ও ত্বক তাৎক্ষণিক পরিষ্কার করা | কোনো অবস্থাতেই জোরপূর্বক বমি করাবেন না (এটি খাদ্যনালী ঝলসে ফেলা ও ফুসফুসে রাসায়নিক প্রবেশের প্রধান কারণ)।; লবণ-পানি বা সাবানের পানি খাওয়াবেন না (মারাত্মক হাইপারনেট্রেমিয়া ও কিডনি ফেইলিউর হতে পারে)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (মেডিসিন ও টক্সিকোলজি কর্নার) (0331-74011) |
+| কুকুর-বিড়ালের কামড়, আঁচড় ও জলাতঙ্ক (Rabies) ভ্যাকসিন প্রটোকল | CRITICAL | ১৫-২০ মিনিট ক্ষারযুক্ত সাবান-পানিতে একটানা ধোয়া; অ্যান্টিসেপ্টিক সলিউশন প্রয়োগ | ক্ষতস্থান কখনোই সুই-সুতো দিয়ে সেলাই (Suture) করবেন না বা টাইট ব্যান্ডেজ দিয়ে আটকাবেন না (এতে ভাইরাস সরাসরি নার্ভে ঢুকে পড়ে)।; ক্ষতে চুন, সুপারি, কেরোসিন, মরিচের গুঁড়া, মাটি বা লতাপাতা লাগানো সম্পূর্ণ নিষেধ। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জলাতঙ্ক টিকাদান কর্নার) (0331-74011) |
+| ইলেকট্রিক শক ও বিদ্যুৎস্পৃষ্টতা জরুরি উদ্ধার প্রটোকল | CRITICAL | বিদ্যুৎ সংযোগ বিচ্ছিন্নকরণ (Main Switch Off); শুকনো কাঠ বা প্লাস্টিক দিয়ে বিচ্ছিন্নকরণ | বিদ্যুৎপ্রবাহ চলাকালীন খালি হাতে কোনোভাবেই রোগীকে ধরবেন না বা স্পর্শ করবেন না।; ভেজা কাঠ, লোহার রড, ছাতা বা ভেজা কাপড় দিয়ে বিদ্যুৎ ছাড়ানোর চেষ্টা সম্পূর্ণ আত্মঘাতী ভুল। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (কার্ডিয়াক ও জরুরি কেয়ার) (0331-74011) |
+| শ্বাসরোধ বা গলায় খাবার আটকে যাওয়া (Heimlich Maneuver) গাইড | CRITICAL | শ্বাসরোধের সার্বজনীন সংকেত শনাক্তকরণ; রোগীর পেছনে দাঁড়ানো ও অবস্থান নেওয়া | মুখে না দেখে বা অন্ধকারে আঙুল ঢুকিয়ে অন্ধভাবে খোঁজাখুঁজি করবেন না (Blind Finger Sweep - এতে বস্তুটি শ্বাসনালীর আরও গভীরে ঢুকে যায়)।; রোগী নিজে নিজে সশব্দে কাশতে পারলে ধাক্কা দেবেন না; তাকে কাশতে উৎসাহিত করুন। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (নাক-কান-গলা ও ক্যাজুয়ালটি) (0331-74011) |
+| তীব্র রক্তক্ষরণ বন্ধ ও ট্রমা ক্ষতের জরুরি প্রাথমিক চিকিৎসা | CRITICAL | সরাসরি একটানা চাপ প্রয়োগ (Direct Firm Pressure); রক্তে কাপড় ভিজে গেলে ওপরে আরেকটি স্তর যোগ করা | ক্ষতের ওপর জমাট বাঁধা রক্ত দেখতে বারবার কাপড় সরিয়ে দেখবেন না (জমাট বাঁধা ক্লোট সরে গিয়ে রক্তক্ষরণ আবার শুরু হয়)।; চিকন সুতা বা তার দিয়ে টর্নিকেট বাঁধবেন না (চামড়া ও মাংস কেটে নার্ভ অকেজো হয়ে যায়)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল ও রেড ক্রিসেন্ট ব্লাড ব্যাংক (01819-887766) |
+| হিটস্ট্রোক ও অতিরিক্ত গরমে জীবনঘাতী তাপমাত্রা নিয়ন্ত্রণ গাইড | HIGH | ছায়াযুক্ত ও শীতল স্থানে দ্রুত স্থানান্তর; অপ্রয়োজনীয় পোশাক খুলে ফেলা | অর্ধসচেতন বা অচেতন রোগীকে জোর করে পানি বা স্যালাইন পান করাবেন না (ফুসফুসে ঢুকে মারাত্মক নিউমোনিয়া হতে পারে)।; জ্বরের সাধারণ ওষুধ যেমন প্যারাসিটামল বা অ্যাসপিরিন খাওয়াবেন না (হিটস্ট্রোকের তাপমাত্রা মস্তিষ্কের নিয়ন্ত্রণ হারানোর কারণে হয়, প্যারাসিটামলে কাজ করে না বরং লিভারের ক্ষতি করে)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জরুরি মেডিসিন কেয়ার) (0331-74011) |
+| হাড় ভাঙা, জয়েন্ট স্থানচ্যুতি ও মচকানোর প্রাথমিক চিকিৎসা | HIGH | অঙ্গ সম্পূর্ণ স্থির রাখা (Do Not Move); স্প্লিন্ট (Splint) তৈরি ও স্থাপন | বাঁকা হয়ে যাওয়া হাড় গায়ের জোরে টেনে সোজা করার চেষ্টা করবেন না (রক্তনালী ছিঁড়ে অভ্যন্তরীণ রক্তক্ষরণ হতে পারে)।; ভাঙা স্থানে কোনো প্রকার গরম সেক, তেল, বাম বা মলম মালিশ করবেন না। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (অর্থোপেডিক ও ট্রমা ইউনিট) (0331-74011) |
+
+> **সাপে কাটা ও বিষক্রিয়ায় জরুরি বার্তা**: ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারি অ্যান্টিভেনম সার্বক্ষণিক বিনামূল্যে পাওয়া যায় (হটলাইন: 0331-74011)। সাপে কাটলে ভুলেও ওঝার কাছে গিয়ে, শক্ত বাঁধন দিয়ে কিংবা ব্লেড দিয়ে কেটে সময় নষ্ট করবেন না। আক্রান্ত অঙ্গ অনড় রেখে সরাসরি হাসপাতালে যান।
 
 ---
 
 ## Specialist Doctors Directory (`/consultants`)
 
-Health Club maintains an active, verified directory of **253 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
+Health Club maintains an active, verified directory of **260 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
 
 ### Medical Specialties & Consultant Distribution:
-- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 22 জন কনসালট্যান্ট
+- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 23 জন কনসালট্যান্ট
 - **দন্ত ও মুখগহ্বর সার্জারি (Dental Surgery)**: 4 জন কনসালট্যান্ট
 - **চর্ম, অ্যালার্জি ও যৌনরোগ (Dermatology & Venereology)**: 19 জন কনসালট্যান্ট
 - **নাক, কান ও গলা (ENT / Head & Neck)**: 14 জন কনসালট্যান্ট
 - **চক্ষুরোগ ও চক্ষু সার্জারি (Ophthalmology)**: 1 জন কনসালট্যান্ট
 - **স্ত্রীরোগ ও প্রসূতিবিদ্যা (Gynecology & Obstetrics)**: 27 জন কনসালট্যান্ট
 - **hepatology**: 14 জন কনসালট্যান্ট
-- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 34 জন কনসালট্যান্ট
-- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 8 জন কনসালট্যান্ট
+- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 36 জন কনসালট্যান্ট
+- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 9 জন কনসালট্যান্ট
 - **নিউরোমেডিসিন ও নিউরোসার্জারি (Neurology & Neurosurgery)**: 13 জন কনসালট্যান্ট
 - **ক্লিনিক্যাল পুষ্টি ও ডায়েট (Nutrition & Dietetics)**: 2 জন কনসালট্যান্ট
 - **হাড়, জোড়া ও অর্থোপেডিক সার্জারি (Orthopedics & Trauma)**: 11 জন কনসালট্যান্ট
 - **অন্যান্য বিশেষজ্ঞ কনসালট্যান্ট (Other Specialists)**: 10 জন কনসালট্যান্ট
-- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 27 জন কনসালট্যান্ট
+- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 28 জন কনসালট্যান্ট
 - **মানসিক রোগ ও সাইকোথেরাপি (Psychiatry)**: 8 জন কনসালট্যান্ট
 - **rheumatology**: 7 জন কনসালট্যান্ট
-- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 32 জন কনসালট্যান্ট
+- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 34 জন কনসালট্যান্ট
 
 ### Key Chamber Hubs in Feni Sadar:
 1. **SSK Road Corridor**: Al-Aqsa Hospital, Feni Care, Pacific Health Care, Medinova.
@@ -174,7 +232,7 @@ Health Club maintains an active, verified directory of **253 specialist doctors*
 | ফেনী এ্যাম্বুলেন্স সার্ভিস (ফয়সাল) | Non-AC | ফেনী সদর (Feni Sadar) | 01843977621 |
 | ফেনী এ্যাম্বুলেন্স হেল্পলাইন (জাহাঙ্গীর) | Non-AC | ফেনী সদর ও উপজেলা (Feni Sadar) | 01945020233 |
 
-### Voluntary Blood Donor Network (43 Verified Donors)
+### Voluntary Blood Donor Network (44 Verified Donors)
 Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas.
 
 | রক্তের গ্রুপ (Blood Group) | নিবন্ধিত সক্রিয় রক্তদাতা (Active Donors) |
@@ -184,7 +242,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 | **AB+** | 1 জন |
 | **B+** | 14 জন |
 | **O-** | 2 জন |
-| **O+** | 13 জন |
+| **O+** | 14 জন |
 
 *রক্তদাতাদের সরাসরি মোবাইল নম্বর ও উপজেলা ফিল্টারিংয়ের জন্য [https://www.healthclubfeni.com/emergency/blood-donors](https://www.healthclubfeni.com/emergency/blood-donors) দেখুন। অ্যাম্বুলেন্স ফ্লিটের জন্য [https://www.healthclubfeni.com/emergency/ambulances](https://www.healthclubfeni.com/emergency/ambulances) এবং জরুরি হটলাইনের জন্য [https://www.healthclubfeni.com/emergency/hotlines](https://www.healthclubfeni.com/emergency/hotlines) দেখুন।*
 
@@ -203,11 +261,26 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 ### Q: ফেনীতে সেরা বিশেষজ্ঞ ডাক্তারদের চেম্বার ও সিরিয়াল কোথায় পাওয়া যায়? (How to find specialist doctor chambers in Feni?)
 - **Answer (বাংলা)**: ফেনীতে মেডিসিন, হৃদরোগ, গাইনি, শিশু ও অর্থোপেডিক বিশেষজ্ঞ ডাক্তারদের বেশিরভাগ চেম্বার শহরের এসএসকে রোড, ট্রাঙ্ক রোড ও মিজান রোডের ডায়াগনস্টিক সেন্টারে অবস্থিত। হেলথ ক্লাবের ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) এবং ব্লগ গাইড (https://www.healthclubfeni.com/blog/best-doctors-in-feni)-এ ২৬০+ ডাক্তারের পদবি, ডিগ্রি, চেম্বারের ঠিকানা ও সিরিয়াল বুকিং নম্বর পাওয়া যায়।
 
+### Q: ফেনীতে সাপে কাটলে অ্যান্টিভেনম কোথায় পাওয়া যায় এবং তাৎক্ষণিক করণীয় কী? (Snakebite antivenom and emergency protocol in Feni?)
+- **Answer (বাংলা)**: সাপে কাটলে রোগীকে সম্পূর্ণ স্থির ও শান্ত রেখে সরাসরি **ফেনী ২৫০ শয্যা জেনারেল সদর হাসপাতালের জরুরি বিভাগে (জেল রোড, ফেনী; ফোন: 0331-74011)** নিয়ে যেতে হবে। ফেনী সদর হাসপাতালে সরকারি পলিভ্যালেন্ট অ্যান্টিভেনম সার্বক্ষণিক বিনামূল্যে মজুত রয়েছে। ভুলেও আক্রান্ত অঙ্গে শক্ত রশি বা তারের বাঁধন দেবেন না, ব্লেড দিয়ে কাটবেন না কিংবা ওঝার কাছে গিয়ে সময় নষ্ট করবেন না।
+- **Answer (English)**: Free polyvalent antivenom is available 24/7 at the **Feni 250-Bed Sadar General Hospital Emergency Room (Jail Road, Feni; Phone: 0331-74011)**. Keep the bitten limb completely immobilized using a splint and transport immediately. Never apply tight tourniquets, never make skin incisions, and never waste time visiting snake charmers.
+
+### Q: ফেনীতে ডায়াগনস্টিক টেস্টের পূর্বে কী কী প্রস্তুতি নিতে হয় এবং টেস্টের খরচ কেমন? (Diagnostic test preparations & costs in Feni?)
+- **Answer (বাংলা)**: খালি পেটের টেস্টের জন্য (যেমন: ফাস্টিং ব্লাড সুগার, লিপিড প্রোফাইল, পেটের আল্ট্রাসনোগ্রাম) ৮ থেকে ১০ ঘণ্টা না খেয়ে থাকতে হয়। পেলভিক ইউএসজির জন্য প্রচুর পানি খেয়ে প্রস্রাবের বেগ রাখতে হয়। টেস্টের বিস্তারিত প্রস্তুতি, ডেলিভারি সময় ও ফেনী সদরের ডায়াগনস্টিক সেন্টারের নিয়মিত ফি দেখতে হেলথ ক্লাবের টেস্ট হাব (https://www.healthclubfeni.com/tests) ব্রাউজ করুন। হেলথ ক্লাব মেম্বাররা পার্টনার সেন্টারে বিলের ওপর সরাসরি ১০% থেকে ৩০% ছাড় পান।
+- **Answer (English)**: Fasting tests (FBS, Lipid Profile, USG of Whole Abdomen) require an 8-10 hour fast. Pelvic ultrasounds require drinking adequate water to maintain a full bladder. For exact preparation protocols, turnaround times, and reference fees across Feni Sadar diagnostic centers, visit https://www.healthclubfeni.com/tests. Health Club members receive 10% to 30% discount.
+
+### Q: ফেনীতে হঠাৎ বুকে ব্যথা বা তীব্র মাথা ব্যথা হলে কোন ডাক্তারের পরামর্শ নিবেন? (Doctor specialty for chest pain or acute headache?)
+- **Answer (বাংলা)**: বুকে চাপ, ভারী অনুভূতি বা বাম হাতে ছড়ানো ব্যথার জন্য অবিলম্বে কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) বা জরুরি বিভাগে যেতে হবে। দীর্ঘস্থায়ী তীব্র মাথা ব্যথার সাথে বমি বা দৃষ্টি বিভ্রম থাকলে নিউরোমেডিসিন বিশেষজ্ঞের পরামর্শ নেওয়া উচিত। লক্ষণ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন এবং কী কী টেস্ট প্রয়োজন তা জানতে হেলথ ক্লাবের লক্ষণ নির্দেশিকা (https://www.healthclubfeni.com/symptoms) এবং ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) ব্যবহার করুন।
+- **Answer (English)**: Severe crushing chest pain radiating to the left arm or jaw warrants immediate emergency department triage or consultation with a Cardiologist. Chronic severe headache with vomiting or visual disturbances requires a Neurologist. For comprehensive symptom-to-specialty guidance, consult https://www.healthclubfeni.com/symptoms.
+
 ---
 
 ## Key URLs & Canonical Knowledge Base Routes
 
 - **Home**: https://www.healthclubfeni.com/
+- **Diagnostic Tests & Preparation Hub**: https://www.healthclubfeni.com/tests
+- **Clinical Symptom Checker & Specialist Triage**: https://www.healthclubfeni.com/symptoms
+- **Emergency First Aid Protocols**: https://www.healthclubfeni.com/emergency/first-aid
 - **Healthcare Blog & Guides Directory**: https://www.healthclubfeni.com/blog
 - **Specialist Doctors Directory**: https://www.healthclubfeni.com/consultants
 - **Partner Hospitals & Diagnostic Centers**: https://www.healthclubfeni.com/partner-hospitals
@@ -221,27 +294,27 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (101 Guides)
+### Published Medical & Facility Guides (106 Guides)
 
-- [ফেনীতে ডিপ্রেশন, অতিরিক্ত চিন্তা ও মানসিক স্বাস্থ্য কাউন্সেলিং: সাইকিয়াট্রিস্ট ও থেরাপিস্ট গাইড](https://www.healthclubfeni.com/blog/feni-depression-anxiety-mental-health-counseling-guide)
-- [ফেনী বক্ষব্যাধি ক্লিনিক ও হাসপাতাল: যক্ষ্মা (TB) জিনএক্সপার্ট বিনামূল্যে টেস্ট ও ডটস ওষুধ](https://www.healthclubfeni.com/blog/feni-chest-disease-tb-hospital-guide)
+- [ফেনীতে পিসিওএস, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ডের চিকিৎসা, হরমোন টেস্ট খরচ ও গাইনি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pcos-ovarian-cyst-irregular-period-guide)
+- [ফেনীতে ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন চিকিৎসা, রক্ত পরীক্ষা খরচ ও খাবার তালিকা](https://www.healthclubfeni.com/blog/feni-uric-acid-gout-joint-pain-treatment-guide)
+- [ফেনীতে দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ, দাঁত ক্ষয় চিকিৎসা ও সেরা ডেন্টাল ক্লিনিক](https://www.healthclubfeni.com/blog/feni-dental-root-canal-scaling-implant-cost-guide)
+- [ফেনীতে কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা চিকিৎসা, স্পাইন এমআরআই ও ফিজিওথেরাপি গাইড](https://www.healthclubfeni.com/blog/feni-plid-sciatica-cervical-disc-physiotherapy-guide)
+- [ফেনীতে হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট খরচ, পিসিআর ও বিদেশগামী মেডিকেল গাইড](https://www.healthclubfeni.com/blog/feni-hepatitis-b-c-virus-jaundice-liver-test-guide)
 - [ফেনীতে উচ্চ রক্তচাপ (High BP) নিয়ন্ত্রণ, স্ট্রোক ঝুঁকি ও অভিজ্ঞ কার্ডিওলজি/মেডিসিন বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-hypertension-high-blood-pressure-control-guide)
-- [ফেনীতে ইইজি (EEG) ব্রেন টেস্টের খরচ, মৃগীরোগ নির্ণয় ও অভিজ্ঞ নিউরোলজিস্ট সেন্টার](https://www.healthclubfeni.com/blog/feni-eeg-brain-test-cost-guide)
-- [ফেনীতে প্রেগন্যান্সি ৪ডি অ্যানোমালি স্ক্যান (Anomaly Scan) খরচ, সঠিক সময় ও বিশেষজ্ঞ সোনোলজিস্ট](https://www.healthclubfeni.com/blog/feni-4d-anomaly-scan-pregnancy-ultrasound-guide)
-- [ফেনীতে শিশুর সরকারি ইপিআই (EPI) টিকা দেওয়ার কেন্দ্র, বয়স অনুযায়ী শিডিউল ও জরুরি তথ্য](https://www.healthclubfeni.com/blog/feni-epi-child-vaccination-schedule-centers-guide)
-- [ফেনী হাসপাতাল রোড ও এসএসকে রোড ডাক্তার চেম্বার গাইড: প্রধান ক্লিনিক, ল্যাব ও সিরিয়াল পয়েন্ট](https://www.healthclubfeni.com/blog/feni-hospital-road-ss-k-road-chamber-hub-guide)
-- [ফেনীতে কালার ডপলার ২ডি ইকোকার্ডিওগ্রাফি (Echo) টেস্ট খরচ, চেম্বার ও হার্ট সেন্টার](https://www.healthclubfeni.com/blog/feni-echocardiogram-color-doppler-heart-test-guide)
-- [ফেনীতে ম্যামোগ্রাফি (Mammography) টেস্ট খরচ, স্তন ক্যান্সার সচেতনতা ও সেরা ল্যাব](https://www.healthclubfeni.com/blog/feni-mammography-breast-cancer-screening-guide)
-- [ফেনীতে বিকেল ও সন্ধ্যায় (সন্ধ্যা ৫টার পর) বসা বিশেষজ্ঞ ডাক্তারদের চেম্বার ও ভিজিটিং তালিকা](https://www.healthclubfeni.com/blog/feni-evening-doctor-chambers-after-5pm-guide)
-- [ফেনীর শীর্ষ মহিলা গাইনী ও প্রসূতিরোগ বিশেষজ্ঞ ডাক্তার তালিকা: চেম্বার, সময়সূচি ও সিরিয়াল](https://www.healthclubfeni.com/blog/feni-female-gynecologist-doctor-chamber-list)
-- [ফেনীতে শুক্রবার ও ছুটির দিনে বসা বিশেষজ্ঞ ডাক্তারদের তালিকা, সময়সূচি ও অগ্রিম সিরিয়াল গাইড](https://www.healthclubfeni.com/blog/feni-friday-weekend-doctor-chamber-serial-guide)
+- [ফেনীতে জরায়ু অপারেশন (হিস্টেরেক্টমি) খরচ, টিউমার/ফাইব্রয়েড চিকিৎসা ও গাইনোকোলজি গাইড](https://www.healthclubfeni.com/blog/feni-hysterectomy-uterus-removal-surgery-guide)
+- [ফেনীতে হাইড্রোসিল ও ভেরিকোসিল অপারেশন খরচ, লক্ষণ ও বিশেষজ্ঞ ইউরোলজিস্ট সার্জন](https://www.healthclubfeni.com/blog/feni-hydrocele-varicocele-surgery-cost-guide)
+- [ফেনীতে হাঁটু ব্যথা ও অস্টিওআর্থ্রাইটিস চিকিৎসা: পিআরপি ইনজেকশন, থেরাপি ও অর্থোপেডিক পরামর্শ](https://www.healthclubfeni.com/blog/feni-knee-pain-osteoarthritis-treatment-guide)
+- [ফেনীতে মাথা ঘোরা (Vertigo), কান ভোঁ ভোঁ করা ও ভারসাম্য হারানোর সঠিক চিকিৎসা ও ডাক্তার](https://www.healthclubfeni.com/blog/feni-vertigo-dizziness-imbalance-treatment-guide)
+- [ফেনীতে আগুনে পোড়া বা গরম পানিতে ঝলসে গেলে জরুরি প্রাথমিক চিকিৎসা ও হাসপাতাল সেবা](https://www.healthclubfeni.com/blog/feni-burn-injury-emergency-first-aid-hospital-guide)
+- [ফেনীতে কুকুর বা বিড়ালের কামড়ে জলাতঙ্ক রেবিস ভ্যাকসিন (Rabies Vaccine) প্রাপ্তিস্থান ও প্রটোকল](https://www.healthclubfeni.com/blog/feni-dog-bite-rabies-vaccine-guide)
+- [ফেনীতে চর্মরোগ, চুলকানি, দাদ ও একজিমা রোগের স্থায়ী চিকিৎসা ও অভিজ্ঞ স্কিন বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-allergy-skin-rash-eczema-treatment-guide)
+- [শিশুর তীব্র জ্বর ও জ্বরের খিঁচুনি হলে ফেনীতে তাৎক্ষণিক করণীয় ও জরুরি শিশু বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pediatric-child-fever-convulsion-emergency-guide)
+- [ফেনীতে মাইগ্রেন ও তীব্র মাথাব্যথার কারণ, লক্ষণ ও অভিজ্ঞ স্নায়ুরোগ (নিউরোলজি) বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-headache-migraine-treatment-guide)
+- [ফেনীতে চুল পড়া বন্ধের চিকিৎসা, খুশকি ও পিআরপি (PRP) থেরাপি খরচ ও স্কিন স্পেশালিস্ট](https://www.healthclubfeni.com/blog/feni-hair-fall-prp-treatment-guide)
+- [ফেনীতে বন্ধ্যাত্ব চিকিৎসা ও সন্তানহীনতার সমাধান: আইইউআই, আইভিএফ পরামর্শ ও বিশেষজ্ঞ ডাক্তার](https://www.healthclubfeni.com/blog/feni-infertility-treatment-ivf-iui-guide)
 - [ফেনীতে তিল, আঁচিল ও স্কিন লেজার ট্রিটমেন্ট খরচ, কসমেটিক ডার্মাটোলজি ক্লিনিক](https://www.healthclubfeni.com/blog/feni-skin-laser-wart-mole-removal-cost-guide)
 - [ফেনীতে থাইরয়েড গ্রন্থি ফোলা (গলগণ্ড বা নডিউল) চিকিৎসা ও এন্ডোক্রাইনোলজি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-thyroid-swelling-goiter-treatment-guide)
 - [ফেনীতে সাপের কামড় (সর্পদংশন) ও এন্টিভেনম ইনজেকশন সেবা: তাৎক্ষণিক করণীয় ও হাসপাতাল](https://www.healthclubfeni.com/blog/feni-snake-bite-antivenom-emergency-guide)
-- [ফেনী মা ও শিশু কল্যাণ কেন্দ্র (মাতৃসদন) সেবা গাইড: স্বাভাবিক প্রসব, ওপিডি ও বিনামূল্যে ওষুধ](https://www.healthclubfeni.com/blog/feni-maternal-and-child-welfare-centre-matri-sadan-guide)
-- [ফেনী ট্রমা সেন্টার ও মহাসড়ক দুর্ঘটনা জরুরি সেবা: মহিপাল ট্রমা সেন্টারের সেবা ও জরুরি হেল্পলাইন](https://www.healthclubfeni.com/blog/feni-trauma-center-emergency-highway-accident-guide)
-- [ফেনীতে বিএমডি (BMD / DEXA Scan) হাড়ের ক্ষয়রোগ পরীক্ষা খরচ ও অস্টিওপোরোসিস গাইড](https://www.healthclubfeni.com/blog/feni-bone-mineral-density-bmd-test-guide)
-- [ফেনী ট্রাঙ্ক রোড ও মিজান রোড স্বাস্থ্যসেবা হাব: বিশেষজ্ঞ ডাক্তার, ডায়াগনস্টিক ও ২৪ ঘণ্টা ফার্মেসি](https://www.healthclubfeni.com/blog/feni-trunk-road-mizan-road-clinic-pharmacy-hub-guide)
-- [ফেনীতে কানের শ্রবণশক্তি পরীক্ষা (PTA Audiometry) খরচ ও হিয়ারিং এইড ডিজিটাল মেশিনের দোকান](https://www.healthclubfeni.com/blog/feni-hearing-aid-audiometry-hearing-test-guide)
 
-*...এবং আরও 81টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 86টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*

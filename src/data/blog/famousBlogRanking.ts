@@ -44,7 +44,9 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "stroke-and-heart-attack-emergency-protocol-feni",
   "best-psychiatrists-in-feni",
   "best-dental-clinics-in-feni",
+  "feni-dental-root-canal-scaling-implant-cost-guide",
   "best-physiotherapy-centers-in-feni",
+  "feni-plid-sciatica-cervical-disc-physiotherapy-guide",
   "24-hour-pharmacy-in-feni",
   "laparoscopic-gallstone-and-hernia-surgery-guide-feni",
   "feni-doctor-serial-appointment-guide",
@@ -59,6 +61,7 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "feni-lipid-profile-cholesterol-test-guide",
   "feni-kidney-creatinine-urea-test-guide",
   "feni-liver-function-sgpt-test-guide",
+  "feni-hepatitis-b-c-virus-jaundice-liver-test-guide",
   "feni-urine-re-culture-test-guide",
 
   // 46-54: Specific Clinical Interventions & Home Care
@@ -69,6 +72,8 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "feni-appendix-appendectomy-surgery-cost-guide",
   "feni-tonsil-adenoid-surgery-cost-guide",
   "feni-hormone-test-fertility-guide",
+  "feni-pcos-ovarian-cyst-irregular-period-guide",
+  "feni-uric-acid-gout-joint-pain-treatment-guide",
   "feni-allergy-asthma-test-guide",
   "feni-biopsy-fnac-tumor-test-guide",
 

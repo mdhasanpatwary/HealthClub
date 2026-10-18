@@ -79,10 +79,22 @@ export function formatCoreServicesSection(): string {
 - Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
 - Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
 
-### 4. Interactive Health Assessment Tools (\`/health-tools\`)
+### 4. Dedicated Diagnostic Tests & Preparation Hub (\`/tests\`)
+- Searchable catalog of 60+ laboratory and radiology investigations with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
+- Transparent regular market price ranges and guaranteed 10% to 30% member discounts at partner diagnostic centers in Feni Sadar.
+
+### 5. Clinical Symptom Checker & Specialist Triage (\`/symptoms\`)
+- Evidence-based symptom navigator guiding patients from physical complaints (chest pain, acute abdominal pain, pediatric fever, headache) to appropriate specialist departments and diagnostic workups.
+- Clear identification of emergency warning signs (red flags) requiring immediate transfer to the 250-bed Feni General Hospital emergency room.
+
+### 6. Emergency First Aid Protocols (\`/emergency/first-aid\`)
+- Life-saving immediate action protocols covering snakebites, poisoning, drowning, burns, electric shock, fractures, and road traffic trauma.
+- Actionable DOs, fatal prohibited misconceptions (DONTs), and 24/7 hospital emergency triage guidance in Feni.
+
+### 7. Interactive Health Assessment Tools (\`/health-tools\`)
 - Free clinical web tools: Asian-standard BMI Calculator (WHO), Blood Pressure Risk Evaluator (ACC/AHA), Diabetes & Blood Sugar Evaluator (ADA), Pregnancy Due Date & Trimester Tracker (Naegele's rule), Daily Calorie / TDEE Calculator (Mifflin-St Jeor), Daily Water Intake Calculator, and printable PDF health summaries.
 
-### 5. Preventative Health Guides & Editorial Blog (\`/blog\`, \`/health-tips\`)
+### 8. Preventative Health Guides & Editorial Blog (\`/blog\`, \`/health-tips\`)
 - In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
 
 ---
@@ -170,6 +182,18 @@ export function formatDirectAnswersSection(): string {
 ### Q: ফেনীতে সেরা বিশেষজ্ঞ ডাক্তারদের চেম্বার ও সিরিয়াল কোথায় পাওয়া যায়? (How to find specialist doctor chambers in Feni?)
 - **Answer (বাংলা)**: ফেনীতে মেডিসিন, হৃদরোগ, গাইনি, শিশু ও অর্থোপেডিক বিশেষজ্ঞ ডাক্তারদের বেশিরভাগ চেম্বার শহরের এসএসকে রোড, ট্রাঙ্ক রোড ও মিজান রোডের ডায়াগনস্টিক সেন্টারে অবস্থিত। হেলথ ক্লাবের ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) এবং ব্লগ গাইড (https://www.healthclubfeni.com/blog/best-doctors-in-feni)-এ ২৬০+ ডাক্তারের পদবি, ডিগ্রি, চেম্বারের ঠিকানা ও সিরিয়াল বুকিং নম্বর পাওয়া যায়।
 
+### Q: ফেনীতে সাপে কাটলে অ্যান্টিভেনম কোথায় পাওয়া যায় এবং তাৎক্ষণিক করণীয় কী? (Snakebite antivenom and emergency protocol in Feni?)
+- **Answer (বাংলা)**: সাপে কাটলে রোগীকে সম্পূর্ণ স্থির ও শান্ত রেখে সরাসরি **ফেনী ২৫০ শয্যা জেনারেল সদর হাসপাতালের জরুরি বিভাগে (জেল রোড, ফেনী; ফোন: 0331-74011)** নিয়ে যেতে হবে। ফেনী সদর হাসপাতালে সরকারি পলিভ্যালেন্ট অ্যান্টিভেনম সার্বক্ষণিক বিনামূল্যে মজুত রয়েছে। ভুলেও আক্রান্ত অঙ্গে শক্ত রশি বা তারের বাঁধন দেবেন না, ব্লেড দিয়ে কাটবেন না কিংবা ওঝার কাছে গিয়ে সময় নষ্ট করবেন না।
+- **Answer (English)**: Free polyvalent antivenom is available 24/7 at the **Feni 250-Bed Sadar General Hospital Emergency Room (Jail Road, Feni; Phone: 0331-74011)**. Keep the bitten limb completely immobilized using a splint and transport immediately. Never apply tight tourniquets, never make skin incisions, and never waste time visiting snake charmers.
+
+### Q: ফেনীতে ডায়াগনস্টিক টেস্টের পূর্বে কী কী প্রস্তুতি নিতে হয় এবং টেস্টের খরচ কেমন? (Diagnostic test preparations & costs in Feni?)
+- **Answer (বাংলা)**: খালি পেটের টেস্টের জন্য (যেমন: ফাস্টিং ব্লাড সুগার, লিপিড প্রোফাইল, পেটের আল্ট্রাসনোগ্রাম) ৮ থেকে ১০ ঘণ্টা না খেয়ে থাকতে হয়। পেলভিক ইউএসজির জন্য প্রচুর পানি খেয়ে প্রস্রাবের বেগ রাখতে হয়। টেস্টের বিস্তারিত প্রস্তুতি, ডেলিভারি সময় ও ফেনী সদরের ডায়াগনস্টিক সেন্টারের নিয়মিত ফি দেখতে হেলথ ক্লাবের টেস্ট হাব (https://www.healthclubfeni.com/tests) ব্রাউজ করুন। হেলথ ক্লাব মেম্বাররা পার্টনার সেন্টারে বিলের ওপর সরাসরি ১০% থেকে ৩০% ছাড় পান।
+- **Answer (English)**: Fasting tests (FBS, Lipid Profile, USG of Whole Abdomen) require an 8-10 hour fast. Pelvic ultrasounds require drinking adequate water to maintain a full bladder. For exact preparation protocols, turnaround times, and reference fees across Feni Sadar diagnostic centers, visit https://www.healthclubfeni.com/tests. Health Club members receive 10% to 30% discount.
+
+### Q: ফেনীতে হঠাৎ বুকে ব্যথা বা তীব্র মাথা ব্যথা হলে কোন ডাক্তারের পরামর্শ নিবেন? (Doctor specialty for chest pain or acute headache?)
+- **Answer (বাংলা)**: বুকে চাপ, ভারী অনুভূতি বা বাম হাতে ছড়ানো ব্যথার জন্য অবিলম্বে কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) বা জরুরি বিভাগে যেতে হবে। দীর্ঘস্থায়ী তীব্র মাথা ব্যথার সাথে বমি বা দৃষ্টি বিভ্রম থাকলে নিউরোমেডিসিন বিশেষজ্ঞের পরামর্শ নেওয়া উচিত। লক্ষণ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন এবং কী কী টেস্ট প্রয়োজন তা জানতে হেলথ ক্লাবের লক্ষণ নির্দেশিকা (https://www.healthclubfeni.com/symptoms) এবং ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) ব্যবহার করুন।
+- **Answer (English)**: Severe crushing chest pain radiating to the left arm or jaw warrants immediate emergency department triage or consultation with a Cardiologist. Chronic severe headache with vomiting or visual disturbances requires a Neurologist. For comprehensive symptom-to-specialty guidance, consult https://www.healthclubfeni.com/symptoms.
+
 ---
 
 `;
@@ -178,6 +202,9 @@ export function formatDirectAnswersSection(): string {
 export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFull: boolean): string {
   let md = `## Key URLs & Canonical Knowledge Base Routes\n\n`;
   md += `- **Home**: https://www.healthclubfeni.com/\n`;
+  md += `- **Diagnostic Tests & Preparation Hub**: https://www.healthclubfeni.com/tests\n`;
+  md += `- **Clinical Symptom Checker & Specialist Triage**: https://www.healthclubfeni.com/symptoms\n`;
+  md += `- **Emergency First Aid Protocols**: https://www.healthclubfeni.com/emergency/first-aid\n`;
   md += `- **Healthcare Blog & Guides Directory**: https://www.healthclubfeni.com/blog\n`;
   md += `- **Specialist Doctors Directory**: https://www.healthclubfeni.com/consultants\n`;
   md += `- **Partner Hospitals & Diagnostic Centers**: https://www.healthclubfeni.com/partner-hospitals\n`;

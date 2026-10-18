@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/emergency/blood-donors/register",
     "/consultants",
     "/symptoms",
+    "/tests",
     "/partner-hospitals",
     "/shop",
     "/blog",
@@ -63,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       route === "/emergency/blood-donors/register" ||
       route === "/consultants" ||
       route === "/symptoms" ||
+      route === "/tests" ||
       route === "/doctor-registration"
     ) {
       priority = 0.95;

@@ -3,6 +3,10 @@ import { generalCareDepartments } from "./departments/generalCare";
 import { maternalHealthDepartments } from "./departments/maternalHealth";
 import { surgicalCareDepartments } from "./departments/surgicalCare";
 import { internalSpecialtiesDepartments } from "./departments/internalSpecialties";
+import {
+  generateDoctorSeoAliases,
+  generateDoctorTransliterationKeywords,
+} from "@/lib/seo/doctorTransliteration";
 
 export type { DepartmentSeoConfig };
 
@@ -262,11 +266,20 @@ export function formatDoctorMetaTitle(name: string, specialty: string): string {
 
 /**
  * Generates localized intent meta description for individual doctor profiles.
+ * Includes both Bengali and English transliterated names to capture dual-language searches.
  */
 export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
   const parts: string[] = [];
   const degreePart = doc.degrees ? `, ${doc.degrees.trim()}` : "";
-  parts.push(`${doc.name.trim()}, ${doc.specialty.trim()}${degreePart}।`);
+  const cleanNameBn = doc.name.trim();
+  const cleanNameEn = doc.nameEn?.trim();
+
+  // Bilingual name identification for Google & generative answer engines
+  const nameDisplay = cleanNameEn
+    ? `${cleanNameBn} (${cleanNameEn})`
+    : cleanNameBn;
+
+  parts.push(`${nameDisplay}, ${doc.specialty.trim()}${degreePart}।`);
 
   if (doc.chamberName) {
     const addr = doc.chamberAddress ? `, ${doc.chamberAddress.trim()}` : "";
@@ -288,6 +301,8 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
 
 /**
  * Generates comprehensive localized search keywords for doctor profiles.
+ * Incorporates phonetic Bangla-English transliteration variations (e.g. Dr. Mohammad Hossain,
+ * ডা. মোহাম্মদ হোসেন, Dr Md Hossain Feni) and long-tail symptom keywords.
  */
 export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
   const cleanName = doc.name.trim();
@@ -339,6 +354,15 @@ export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
     keywords.push(`${chamber} Feni`);
   }
 
+  // Phonetic Bangla-English transliteration variations (TODO-337)
+  const transliterationKeywords = generateDoctorTransliterationKeywords({
+    name: doc.name,
+    nameEn: doc.nameEn,
+    specialty: doc.specialty,
+    chamberName: doc.chamberName,
+  });
+  keywords.push(...transliterationKeywords);
+
   // High-converting long-tail symptom & disease keywords
   const symptoms = getDoctorSymptomKeywords(doc);
   for (const symptom of symptoms) {
@@ -352,6 +376,11 @@ export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
 
   return Array.from(new Set(keywords));
 }
+
+export {
+  generateDoctorSeoAliases,
+  generateDoctorTransliterationKeywords,
+};
 
 export {
   generateDoctorQuickSummary,

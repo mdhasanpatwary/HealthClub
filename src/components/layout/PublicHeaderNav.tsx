@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Siren, Activity, Calculator, BookOpen, ShoppingBag, Building2 } from "lucide-react";
+import { ChevronDown, Siren, Activity, FlaskConical, Calculator, BookOpen, ShoppingBag, Building2 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +21,7 @@ export default function PublicHeaderNav() {
   const isServicesActive =
     isActive("/emergency") ||
     isActive("/symptoms") ||
+    isActive("/tests") ||
     isActive("/health-tools") ||
     isActive("/health-tips") ||
     isActive("/become-partner");
@@ -168,6 +169,27 @@ export default function PublicHeaderNav() {
                 </span>
                 <span className="block text-[11px] text-muted-foreground group-hover:text-foreground/80 dark:group-hover:text-slate-300 font-normal transition-colors truncate">
                   লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার
+                </span>
+              </div>
+            </Link>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden">
+            <Link
+              href="/tests"
+              prefetch={false}
+              aria-current={isActive("/tests") ? "page" : undefined}
+              className="flex items-center gap-3 w-full p-2.5 rounded-xl transition-colors duration-150 hover:bg-emerald-500/10 dark:hover:bg-emerald-950/40 text-foreground group"
+            >
+              <div className="h-8 w-8 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <FlaskConical className="h-4 w-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="block text-xs font-bold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
+                  ডায়াগনস্টিক টেস্ট হাব
+                </span>
+                <span className="block text-[11px] text-muted-foreground group-hover:text-foreground/80 dark:group-hover:text-slate-300 font-normal transition-colors truncate">
+                  ৬০+ টেস্টের প্রস্তুতি ও খরচ
                 </span>
               </div>
             </Link>

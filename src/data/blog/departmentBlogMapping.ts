@@ -267,6 +267,11 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "feni-female-gynecologist-doctor-chamber-list": "gynecology",
   "feni-evening-doctor-chambers-after-5pm-guide": "medicine",
   "feni-hearing-aid-audiometry-hearing-test-guide": "ent",
+  "feni-pcos-ovarian-cyst-irregular-period-guide": "gynecology",
+  "feni-hepatitis-b-c-virus-jaundice-liver-test-guide": "medicine",
+  "feni-uric-acid-gout-joint-pain-treatment-guide": "orthopedics",
+  "feni-plid-sciatica-cervical-disc-physiotherapy-guide": "orthopedics",
+  "feni-dental-root-canal-scaling-implant-cost-guide": "dental",
 };
 
 /**

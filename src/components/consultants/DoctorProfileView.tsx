@@ -18,6 +18,7 @@ import { DoctorDepartmentFaq } from "./DoctorDepartmentFaq";
 import { DoctorProfileActions } from "./DoctorProfileActions";
 import { DoctorMemberBenefitHook } from "./DoctorMemberBenefitHook";
 import { DoctorPrescribedInvestigationCard } from "./DoctorPrescribedInvestigationCard";
+import { DoctorWhenToConsult } from "./DoctorWhenToConsult";
 import { getDoctorClinicalScope, getDoctorSymptomKeywords } from "@/data/doctorSeoData";
 
 interface DoctorProfileViewProps {
@@ -242,6 +243,9 @@ export default function DoctorProfileView({
                 </div>
               )}
             </section>
+
+            {/* When to Consult This Specialist (Target Symptoms & Clinical Guidance - TODO-337) */}
+            <DoctorWhenToConsult doctor={doctor} />
 
             {/* Chamber Visit Preparation, Serial Protocol & Emergency Warnings */}
             <DoctorClinicalGuidance doctor={doctor} />

@@ -9,13 +9,16 @@ import { BLOG_POSTS } from "../src/data/blog/blogPosts";
 import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
 
 async function main() {
-  // Check for the most recent complete backup file first (contains all 101 posts)
-  const defaultBackup = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-29.json");
-  const fallbackBackup = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-28.json");
+  // Check for the most recent complete backup file first (contains all 106 posts)
+  const defaultBackup = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
+  const fallbackBackup1 = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-29.json");
+  const fallbackBackup2 = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-28.json");
   const backupPath = fs.existsSync(defaultBackup)
     ? defaultBackup
-    : fs.existsSync(fallbackBackup)
-    ? fallbackBackup
+    : fs.existsSync(fallbackBackup1)
+    ? fallbackBackup1
+    : fs.existsSync(fallbackBackup2)
+    ? fallbackBackup2
     : null;
 
   if (backupPath) {

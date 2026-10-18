@@ -2829,47 +2829,83 @@ This roadmap outlines the strategic localized content cluster required to achiev
     6. Integrated `/emergency/first-aid` into `EmergencyTabsNav`, `EmergencyPage` pathway cards, `Footer.tsx`, `MobileNavPublicLinks.tsx`, and `sitemap.ts` (priority 0.95, daily frequency).
     7. Maintained strict < 500-line modular architecture across all created and touched files with zero TypeScript (`tsc --noEmit`) and ESLint errors.
 
-- [ ] **TODO-335**: **Missing High-Volume Disease & Clinical Investigation Guides (Database-Driven Blog Posts)**
+- [x] **TODO-335**: **Missing High-Volume Disease & Clinical Investigation Guides (Database-Driven Blog Posts)**
   - **Priority**: High (P1 - High-Search Medical Topics, Long-Tail Query Coverage & Database Storage)
-  - **Files**: `scripts/seedBlogPostsToDb.ts`, `src/data/blog/posts/` (as seed references before DB migration), `prisma/schema.prisma`
+  - **Files**: `scripts/seedBlogPostsToDb.ts`, `scripts/seedMissingClinicalGuides.ts`, `scripts/seedData/`, `src/data/blog/clusterNodes.ts`, `src/data/blog/clusterNodesClinical.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/data/blog/famousBlogRanking.ts`, `backups/blog_posts_backup_2026-10-18.json`
   - **Details**:
-    1. Research, write, and seed into the database (`BlogPost` table) the following high-volume, high-intent medical guides according to strict editorial policies:
-       - **PCOS, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ড চিকিৎসা ও হরমোন টেস্ট গাইড** (Gynecological endocrinology, ultrasound, diet, and specialist consultation).
-       - **হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট গাইড** (HBsAg, Anti-HCV, SGPT, FibroScan, overseas medical clearance, prevention).
-       - **ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন ব্যবস্থাপনা গাইড** (Uric acid normal ranges, purine-rich restricted food chart, rheumatologist consult).
-       - **কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা ও আধুনিক ফিজিওথেরাপি গাইড** (Spine MRI, posture ergonomics, non-surgical rehabilitation).
-       - **দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ গাইড** (Dental decay symptoms, root canal procedure steps, crown cost ranges).
-    2. Ensure every post strictly adheres to the pricing rule: show regular market price ranges (`regularPriceRangeBn`), and strictly show "১০-৩০% মেম্বার ছাড়" (NEVER fixed discounted Taka amounts).
-    3. Ensure geographic scope compliance: state clearly that Health Club partner discount facilities are located strictly in Feni Sadar.
-    4. Verify doctor fact-checking attribution (`reviewedBy`), BMDC references, and Direct Answer Capsules (BLUF).
+    1. Researched, authored, and seeded 5 comprehensive, high-volume clinical guides into PostgreSQL database (`BlogPost` table, bringing total posts to 106):
+       - `feni-pcos-ovarian-cyst-irregular-period-guide`: **PCOS, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ড চিকিৎসা ও হরমোন টেস্ট গাইড** (Gynecological endocrinology, pelvic ultrasound, FSH/LH/Prolactin/AMH panels, diet, reviewed by Health Club Medical Editorial Team).
+       - `feni-hepatitis-b-c-virus-jaundice-liver-test-guide`: **হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট গাইড** (HBsAg, Anti-HCV, SGPT/LFT, HBV DNA PCR, overseas GAMCA/Wafid medical screening, reviewed by Health Club Medical Editorial Team).
+       - `feni-uric-acid-gout-joint-pain-treatment-guide`: **ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন ব্যবস্থাপনা গাইড** (Serum uric acid normal ranges, acute gout attacks, restricted purine food chart, arthritis panel, reviewed by Health Club Medical Editorial Team).
+       - `feni-plid-sciatica-cervical-disc-physiotherapy-guide`: **কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা ও আধুনিক ফিজিওথেরাপি গাইড** (1.5T spine MRI, computerized pelvic/cervical traction, posture ergonomics, reviewed by Health Club Medical Editorial Team).
+       - `feni-dental-root-canal-scaling-implant-cost-guide`: **দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ গাইড** (Painless rotary RCT, tooth cavity symptoms, PFM/Zirconia crown costs, ultrasonic scaling, titanium dental implants, reviewed by Health Club Medical Editorial Team).
+    2. Strictly adhered to the pricing rule: displayed regular market reference price ranges (`regularPriceRangeBn`) and strictly "১০-৩০% মেম্বার ছাড়" text/badges (never fixed discounted Taka amounts).
+    3. Strictly enforced geographic scope: all partner facilities and discounts are located strictly in Feni Sadar (Life Care, Imperial Neurocare, Niramoy, Feni Max, Pacific Health Care, Mazumder Dental, Islamia Physiotherapy, Central Physiotherapy).
+    4. Engineered for GEO, AEO & SEO with Ethical Attribution: strictly reviewed by the Health Club Medical Editorial Team (`reviewedBy: Organization`), eliminating unconsented doctor name attributions while maintaining structured BLUF Direct Answer Capsules (`geoAnswerCapsule`), structured tables, preparation/booking steps, criteria guides, conversational FAQs, and authoritative clinical references (ACOG, WHO, AASLD, ACR, NICE, ADA, DGHS).
+    5. Maintained strict modularity: created modular cluster nodes in `clusterNodesClinical.ts` and kept every single file under the strict 500-line code limit with 0 TypeScript and ESLint errors.
 
-- [ ] **TODO-336**: **Dedicated Diagnostic Tests & Preparation Hub (`/tests`)**
+- [x] **TODO-336**: **Dedicated Diagnostic Tests & Preparation Hub (`/tests`)**
   - **Priority**: High (P1 - High-Intent Lab Test Queries, Test Cost Searches & Patient Guidance)
-  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/tests/components/TestCategoryFilter.tsx`, `src/app/tests/testsSeo.ts`, `src/data/diagnosticTestsCatalog.ts`, `src/components/layout/PublicHeaderNav.tsx`, `src/app/sitemap.ts`
+  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/tests/components/TestCategoryFilter.tsx`, `src/app/tests/components/TestCard.tsx`, `src/app/tests/testsSeo.ts`, `src/data/diagnosticTestsCatalog.ts`, `src/data/diagnosticTests/types.ts`, `src/data/diagnosticTests/bloodHematology.ts`, `src/data/diagnosticTests/pathologyBiochem.ts`, `src/data/diagnosticTests/radiologyImaging.ts`, `src/data/diagnosticTests/ultrasoundSonography.ts`, `src/data/diagnosticTests/cardiacTests.ts`, `src/data/diagnosticTests/hormonesEndocrine.ts`, `src/data/diagnosticTests/cultureEndoscopyBiopsy.ts`, `src/components/layout/PublicHeaderNav.tsx`, `src/components/layout/MobileNavPublicLinks.tsx`, `src/components/layout/Footer.tsx`, `src/app/sitemap.ts`
   - **Details**:
-    1. Build a high-performance, searchable diagnostic test catalog at `/tests` categorizing 50+ common pathology and radiology investigations (Pathology, Blood, Radiology/Imaging, Ultrasound, Cardiac, Endoscopy, Hormones, Culture/Biopsy).
-    2. For each test, provide:
-       - টেস্টের নাম ও প্রচলিত নাম (Bangla & English keywords)
-       - টেস্টের উদ্দেশ্য (Diagnostic Clinical Indication)
+    1. Built a high-performance, searchable diagnostic test catalog hub at `/tests` categorizing 60 common pathology and radiology investigations across 8 clinical categories (Blood & Hematology, Pathology & Biochemistry, Radiology & Advanced Imaging, Ultrasound & Sonography, Cardiac Investigations, Hormones & Endocrinology, Endoscopy & Gastroenterology, Culture, Biopsy & Serology).
+    2. For each test, provided:
+       - টেস্টের নাম ও প্রচলিত নাম (Bangla & English keywords/aliases)
+       - টেস্টের উদ্দেশ্য (Clinical Indication)
        - টেস্টের পূর্বে প্রয়োজনীয় প্রস্তুতি (Fasting duration, water intake, medication pause)
        - নিয়মিত বাজার মূল্য পরিসীমা (Regular Price Range in Feni Sadar)
-       - হেলথ ক্লাব সুবিধা ("১০-৩০% মেম্বার ছাড়")
-    3. Provide instant interactive search and filter chips by test type.
-    4. Interlink directly with relevant specialist doctor departments and Feni Sadar partner diagnostic centers (`/partner-hospitals`).
-    5. Render Schema.org JSON-LD (`MedicalWebPage`, `MedicalTest`, `BreadcrumbList`, `FAQPage`) and speakable selectors.
+       - হেলথ ক্লাব সুবিধা (Strictly "১০-৩০% মেম্বার ছাড়", never direct discounted Taka amounts)
+       - রিপোর্ট ডেলিভারি সময় ও স্পেসিমেন টাইপ (Turnaround time & Specimen type)
+    3. Provided instant interactive search, category filter pills, quick attribute toggles (জনপ্রিয় টেস্ট, ফাস্টিং প্রয়োজন), and counter badges via client components `TestDirectory`, `TestCategoryFilter`, and `TestCard`.
+    4. Interlinked each test card directly with relevant specialist doctor departments (`/consultants?department=...`) and Feni Sadar partner diagnostic centers (`/partner-hospitals`).
+    5. Engineered for AEO, GEO & SEO: React Server Component (RSC) rendering, BLUF Direct Answer Capsule (`#tests-hub-bluf`), essential patient preparation guide, comprehensive Schema.org JSON-LD graph (`MedicalWebPage`, `MedicalTest`, `BreadcrumbList`, `FAQPage`), and speakable selectors.
+    6. Integrated `/tests` across site navigation: `PublicHeaderNav.tsx` (Services dropdown), `MobileNavPublicLinks.tsx` (Services drawer), `Footer.tsx` (Quick Links), and `sitemap.ts` (0.95 priority, daily change frequency).
+    7. Maintained strict modularity: divided catalog into focused category modules under `src/data/diagnosticTests/`, keeping all 14 files strictly under the 500-line limit with 0 TypeScript and ESLint errors.
 
-- [ ] **TODO-337**: **Doctor Name Transliteration & Extended Physician Schema Rich Snippets**
+- [x] **TODO-337**: **Doctor Name Transliteration & Extended Physician Schema Rich Snippets**
   - **Priority**: Medium (P2 - Doctor Name Brand Searches, Google Local Pack & AI Search Citations)
-  - **Files**: `src/lib/seo/doctorSchema.ts`, `src/data/doctorSeoData.ts`, `src/app/consultants/[slug]/page.tsx`, `src/components/consultants/DoctorProfileView.tsx`
+  - **Files**: `src/lib/seo/doctorTransliteration.ts`, `src/lib/seo/doctorSchema.ts`, `src/data/doctorSeoData.ts`, `src/components/consultants/DoctorWhenToConsult.tsx`, `src/components/consultants/DoctorProfileView.tsx`, `src/app/consultants/[slug]/page.tsx`
   - **Details**:
-    1. Enhance doctor SEO metadata generation to include phonetic Bangla-English transliteration variations (e.g., "Dr. Mohammad Hossain", "ডা. মোহাম্মদ হোসেন", "Dr Md Hossain Feni") in keywords and structured descriptions.
-    2. Expand `generateDoctorJsonLd` to inject richer Schema.org `Physician` attributes: `openingHoursSpecification` (visiting days & hours), `medicalSpecialty`, `address` (chamber address), `telephone` (serial hotline), and parent organization hospital affiliations.
-    3. Add a "কখন এই ডাক্তারের শরণাপন্ন হবেন?" (When to Consult This Specialist) bulleted section on `DoctorProfileView` containing target symptoms to boost page relevance in Google search results.
+    1. Built a robust phonetic transliteration engine in `doctorTransliteration.ts` supporting bidirectional Bangla <-> English phonetic mapping, doctor honorific stripping ("ডা.", "ডাঃ", "ডাক্তার", "Dr.", "Doctor"), abbreviation resolution (Md / Mohammad, Hossain / Hussain, Chowdhury, Mazumder, etc.), and local search keyword combinations (`${alias} Feni`, `${alias} ফেনী`, `${alias} chamber`, `${alias} serial`, `${alias} appointment`).
+    2. Integrated transliterated variations into `doctorSeoData.ts`:
+       - Enhanced `formatDoctorMetaDescription` to include dual-language identification (Bengali name + English transliteration).
+       - Expanded `generateDoctorKeywords` to inject 100+ high-intent phonetic search combinations alongside long-tail symptoms.
+    3. Upgraded Schema.org `Physician` rich snippets in `generateDoctorJsonLd`:
+       - `alternateName`: Injected all phonetic transliteration aliases for search engine entity consolidation.
+       - `telephone`: Normalized serial hotline numbers to international `+880` format with multi-desk contact points.
+       - `address`: Formatted detailed `PostalAddress` including chamber building, room number, street address, and "Feni Sadar" locality.
+       - `medicalSpecialty`: Linked standard Schema.org specialty URIs (`InternalMedicine`, `Cardiovascular`, etc.) with rich bilingual descriptors.
+       - `hospitalAffiliation`, `parentOrganization` & `worksFor`: Formatted structured hospital/clinic organization entities from verified partner records with geographic coordinates.
+       - `openingHoursSpecification`: Enhanced hour parsing with Bengali digit conversion and time-interval extraction.
+       - `memberOf`: Associated physician with Health Club organization node.
+    4. Added the dedicated "কখন এই ডাক্তারের শরণাপন্ন হবেন?" (`DoctorWhenToConsult.tsx`) section on `DoctorProfileView`:
+       - BLUF Direct Answer Capsule (`#when-to-consult-bluf`) for voice assistants and AI summary citations.
+       - Structured bulleted list of target symptoms and clinical complaints tailored to the doctor's specialty.
+       - Clear guidance on when prompt specialist consultation is required (chronic symptoms, abnormal lab tests).
+       - Contextual links to related `/symptoms` directory guides and diagnostic investigations.
+       - Clear emergency triage disclaimer distinguishing outpatient chamber consultations from acute emergency hospitalizations in Feni Sadar.
+    5. Maintained strict modularity: created modular components keeping all files strictly below the 500-line code limit with 0 TypeScript and ESLint errors.
 
-- [ ] **TODO-338**: **Knowledge Base Synchronization for AI Engines (`public/llms.txt` & `public/llms-full.txt`)**
+- [x] **TODO-338**: **Knowledge Base Synchronization for AI Engines (`public/llms.txt` & `public/llms-full.txt`)**
   - **Priority**: Medium (P2 - Generative Engine Optimization for ChatGPT, Perplexity, Gemini & Claude)
-  - **Files**: `public/llms.txt`, `public/llms-full.txt`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`
+  - **Files**: `public/llms.txt`, `public/llms-full.txt`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`, `src/lib/seo/llmsTypes.ts`, `src/lib/seo/llmsDataCollector.ts`, `src/lib/seo/llmsClinicalFormatters.ts`, `src/lib/seo/llmsMedicalFormatters.ts`, `src/lib/seo/llmsFormatters.ts`, `src/lib/seo/llmsGenerator.ts`, `src/app/robots.ts`, `scripts/generate-llms-txt.ts`
   - **Details**:
-    1. Update both `public/llms.txt` and `public/llms-full.txt` (and their dynamic route handlers) with structured summaries of the new `/symptoms` directory, `/emergency/first-aid` protocols, and `/tests` catalog.
-    2. Ensure generative AI web scrapers (`GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`, `GrokBot`) find authoritative, up-to-date, structured markdown on symptoms, test preparations, doctor chambers, and emergency hospital referral rules in Feni Sadar.
+    1. Extended LLM knowledge base schema in `src/lib/seo/llmsTypes.ts` with `LlmsSymptomItem`, `LlmsSymptomTestItem`, `LlmsFirstAidItem`, `LlmsFirstAidStep`, `LlmsFirstAidFacility`, `LlmsFirstAidTableRow`, and extended `LlmsTestItem` with turnaround times, specimen types, fasting flags, and clinical indications.
+    2. Updated `src/lib/seo/llmsDataCollector.ts` to collect structured data from the diagnostic tests catalog (`ALL_DIAGNOSTIC_TESTS`), clinical symptoms catalog (`SYMPTOMS_DATA`), and emergency first-aid protocols (`FIRST_AID_PROTOCOLS`).
+    3. Created `src/lib/seo/llmsClinicalFormatters.ts` with `formatSymptomsSection` and `formatFirstAidSection`:
+       - Summary mode: High-density clinical symptoms triage table with BLUF advice, specialties, red flags, and Feni emergency rule; critical first-aid quick table with DOs, fatal DONTs, and Feni Sadar Hospital emergency hotline (`0331-74011`).
+       - Full mode: Complete symptoms catalog with differential causes, home care, red flags, and recommended diagnostic tests table with 10-30% discount text; complete first-aid protocols with step-by-step immediate actions, prohibited mistakes, red flags, local facility guidance in Feni Sadar, and Do/Don't matrices.
+    4. Enhanced `formatDiagnosticTestsSection` in `src/lib/seo/llmsMedicalFormatters.ts` with preparation guidelines, fasting requirements, specimen types, and delivery turnaround times.
+    5. Updated `src/lib/seo/llmsFormatters.ts` with `/tests`, `/symptoms`, and `/emergency/first-aid` core service sections, canonical routes, and 4 high-intent BLUF AI Direct Answer capsules (snakebite antivenom protocol in Feni Sadar, diagnostic test preparation/costs, symptom triage to doctors, and drowning/electric shock CPR in Feni).
+    6. Integrated clinical formatters into both `generateLlmsTxt` and `generateLlmsFullTxt` in `src/lib/seo/llmsGenerator.ts`.
+    7. Updated `src/app/robots.ts` to explicitly allow `/tests`, `/symptoms`, and `/emergency` across all AI scrapers (`GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`, `GrokBot`) and search engines.
+    8. Executed `npx tsx scripts/generate-llms-txt.ts` to sync static artifacts:
+       - `public/llms.txt`: 69.70 KB (40,686 chars)
+       - `public/llms-full.txt`: 651.41 KB (319,572 chars)
+    9. Verified dynamic route handlers (`/llms.txt` and `/llms-full.txt`) automatically serve dynamic RSC responses with 1-hour revalidation.
+    10. Refactored files for strict 500-line limit:
+        - Split `acuteProtocols.ts` into `acuteRescueProtocols.ts`.
+        - Split `traumaProtocols.ts` into `traumaWoundProtocols.ts`.
+        - Split `departmentDiagnosticData.ts` into `departmentDiagnosticDataSpecialties.ts`.
+    11. Ran `node scripts/audit-seo-aeo-geo.mjs` (passed 100% across all 935 files, zero 500-line violations, zero fixed Taka violations, 100% Feni Sadar geographic scope, 100% BLUF direct answers) and `npx tsc --noEmit` (passed with 0 errors).
 
