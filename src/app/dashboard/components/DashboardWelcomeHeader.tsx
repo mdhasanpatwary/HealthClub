@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, Clock, AlertTriangle, CreditCard } from "lucide-react";
@@ -117,7 +119,9 @@ export function DashboardWelcomeHeader({
       </div>
 
       {/* Inactive Premium Member Offline Payment Banner */}
-      {user.status === "inactive" && user.tier === "premium" && (
+      {(user.status === "inactive" || user.status === "pending_payment") &&
+        user.tier?.toLowerCase() === "premium" &&
+        !user.bkashTxnId && (
         <div className="bg-gradient-to-r from-rose-500/10 via-pink-500/5 to-amber-500/10 border-2 border-rose-500/30 dark:border-rose-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-in fade-in duration-200">
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="h-10 w-10 rounded-xl bg-[#e2125d] text-white flex items-center justify-center shrink-0 shadow-md font-bold text-xs">

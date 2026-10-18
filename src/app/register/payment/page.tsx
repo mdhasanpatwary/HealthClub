@@ -62,33 +62,27 @@ function PaymentForm() {
       const cachedUser = safeStorage.getItem<Member | null>("hc_current_user", null);
       const targetMemberId = paramMemberId || cachedUser?.id || "";
 
-      if (targetMemberId) {
-        try {
-          const m = await getMemberForPaymentAction(targetMemberId);
-          if (!isMounted) return;
-          if (m) {
-            setMember(m as Partial<Member>);
-            if (m.bkashSender) setSenderNumber(m.bkashSender);
-            if (m.bkashTxnId) setTransactionId(m.bkashTxnId);
-          } else if (cachedUser && cachedUser.id === targetMemberId) {
+      try {
+        const m = await getMemberForPaymentAction(targetMemberId || undefined);
+        if (!isMounted) return;
+        if (m) {
+          setMember(m as Partial<Member>);
+          if (m.bkashSender) setSenderNumber(m.bkashSender);
+          if (m.bkashTxnId) setTransactionId(m.bkashTxnId);
+        } else if (cachedUser && (cachedUser.id === targetMemberId || !targetMemberId)) {
+          setMember(cachedUser);
+        } else {
+          toast.error("মেম্বার তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার নিবন্ধন করুন।");
+        }
+      } catch {
+        if (isMounted) {
+          if (cachedUser && (cachedUser.id === targetMemberId || !targetMemberId)) {
             setMember(cachedUser);
           } else {
-            toast.error("মেম্বার তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার নিবন্ধন করুন।");
-          }
-        } catch {
-          if (isMounted) {
-            if (cachedUser && cachedUser.id === targetMemberId) {
-              setMember(cachedUser);
-            } else {
-              toast.error("সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।");
-            }
-          }
-        } finally {
-          if (isMounted) {
-            setLoading(false);
+            toast.error("সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।");
           }
         }
-      } else {
+      } finally {
         if (isMounted) {
           setLoading(false);
         }

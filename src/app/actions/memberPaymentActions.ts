@@ -20,9 +20,10 @@ export interface MemberPaymentInfo {
   discountAmount?: number;
 }
 
-export async function getMemberForPaymentAction(memberId: string): Promise<MemberPaymentInfo | null> {
+export async function getMemberForPaymentAction(memberId?: string): Promise<MemberPaymentInfo | null> {
   try {
-    const cleanId = memberId.trim();
+    const session = await getSessionUser();
+    const cleanId = (memberId || "").trim() || (session?.role === "user" ? session.userId : "");
     if (!cleanId) return null;
 
     const m = await prisma.member.findUnique({
@@ -42,10 +43,10 @@ export async function getMemberForPaymentAction(memberId: string): Promise<Membe
     if (!m) return null;
 
     // Verify session: only admin, the authenticated member themselves, or inactive/pending member loading payment info
-    const session = await getSessionUser();
     const isAuthorized =
       (session && (session.role === "admin" || session.userId === cleanId)) ||
       m.status === "inactive" ||
+      m.status === "pending_payment" ||
       m.status === "pending_approval";
 
     if (!isAuthorized) {
@@ -75,7 +76,8 @@ export async function submitBkashPaymentAction(
   bkashTxnId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const cleanId = memberId.trim();
+    const session = await getSessionUser();
+    const cleanId = (memberId || "").trim() || (session?.role === "user" ? session.userId : "");
     const cleanSender = bkashSender.trim();
     const cleanTxnId = bkashTxnId.trim().toUpperCase();
 
@@ -110,10 +112,10 @@ export async function submitBkashPaymentAction(
     }
 
     // Verify session: only admin, the authenticated member themselves, or inactive/pending member completing payment
-    const session = await getSessionUser();
     const isAuthorized =
       (session && (session.role === "admin" || session.userId === cleanId)) ||
       member.status === "inactive" ||
+      member.status === "pending_payment" ||
       member.status === "pending_approval";
 
     if (!isAuthorized) {

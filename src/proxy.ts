@@ -76,7 +76,14 @@ export async function proxy(req: NextRequest) {
       // 4. Authenticated users trying to access login/register routes → redirect to dashboards
       const isAuthRoute = authRoutes.some((r) => matchRoute(path, r));
       if (isAuthRoute) {
-        if (path === "/login/admin" || path === "/login/partner") {
+        if (
+          path === "/login/admin" ||
+          path === "/login/partner" ||
+          path === "/register/payment" ||
+          path.startsWith("/register/payment/") ||
+          path === "/register/verify-email" ||
+          path.startsWith("/register/verify-email/")
+        ) {
           return NextResponse.next();
         }
         if (session.role === "admin") {
