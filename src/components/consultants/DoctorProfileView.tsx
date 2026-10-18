@@ -218,6 +218,7 @@ export default function DoctorProfileView({
                     {doctor.department && doctor.department !== "other" && doctor.department !== "all" && (
                       <Link
                         href={`/consultants/department/${doctor.department}`}
+                        prefetch={false}
                         className="text-[11px] font-bold text-primary hover:underline"
                       >
                         {deptLabel} বিভাগ →
@@ -277,6 +278,7 @@ export default function DoctorProfileView({
                   </h3>
                   <Link
                     href="/consultants"
+                    prefetch={false}
                     className="text-[11px] font-bold text-primary hover:underline"
                   >
                     সকল দেখুন
@@ -288,6 +290,7 @@ export default function DoctorProfileView({
                     <Link
                       key={relDoc.id}
                       href={`/consultants/${encodeURIComponent(relDoc.slug || relDoc.id)}`}
+                      prefetch={false}
                       className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-muted/60 transition-colors border border-border/50 group"
                     >
                       <DoctorAvatar
@@ -316,6 +319,7 @@ export default function DoctorProfileView({
             <div className="pt-2">
               <Link
                 href="/consultants"
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />

@@ -36,6 +36,7 @@ export default function HospitalDoctorQuickLinks({
             </div>
             <Link
               href="/consultants"
+              prefetch={false}
               className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
             >
               <span>সকল ডাক্তার দেখুন</span>
@@ -54,6 +55,7 @@ export default function HospitalDoctorQuickLinks({
               <Link
                 key={hospital.id}
                 href={href}
+                prefetch={false}
                 className={cn(
                   "p-3 rounded-2xl border transition-all duration-200 group flex flex-col justify-between gap-2 shadow-2xs hover:shadow-xs",
                   hospital.isPartner
@@ -114,6 +116,7 @@ export default function HospitalDoctorQuickLinks({
               <Link
                 key={hospital.id}
                 href={href}
+                prefetch={false}
                 className={cn(
                   "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 border",
                   hospital.isPartner
@@ -213,6 +216,7 @@ export default function HospitalDoctorQuickLinks({
               <div className="pt-2 border-t border-border/50">
                 <Link
                   href={href}
+                  prefetch={false}
                   className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-muted hover:bg-primary hover:text-white transition-all duration-200"
                 >
                   <span className="flex items-center gap-1.5">

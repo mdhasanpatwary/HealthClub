@@ -12,7 +12,9 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        "Cache-Control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
+        "CDN-Cache-Control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400",
+        "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, stale-while-revalidate=86400",
         "X-Robots-Tag": "index, follow",
       },
     });

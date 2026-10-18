@@ -72,7 +72,7 @@ export function DepartmentDiagnosticGuides({
 
               <div>
                 <h3 className="font-heading font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors leading-snug">
-                  <Link href={`/blog/${test.slug}`} className="hover:underline">
+                  <Link href={`/blog/${test.slug}`} prefetch={false} className="hover:underline">
                     {test.testNameBn}
                   </Link>
                 </h3>
@@ -111,6 +111,7 @@ export function DepartmentDiagnosticGuides({
               {/* Action Link to Full Diagnostic Blog Post */}
               <Link
                 href={`/blog/${test.slug}`}
+                prefetch={false}
                 className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-muted hover:bg-primary/10 text-foreground hover:text-primary border border-border/70 hover:border-primary/30 text-xs font-semibold transition-all group-hover:gap-2"
               >
                 <span>{test.guideTitleBn} পড়ুন</span>
@@ -136,6 +137,7 @@ export function DepartmentDiagnosticGuides({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link
             href="/blog/feni-medical-test-price-list"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-background border border-border/80 hover:bg-muted text-xs font-bold text-foreground transition-colors"
           >
             <FileText className="h-3.5 w-3.5 text-primary" />
@@ -143,6 +145,7 @@ export function DepartmentDiagnosticGuides({
           </Link>
           <Link
             href="/membership"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-bold transition-all shadow-xs"
           >
             <span>ফ্রি মেম্বার কার্ড নিন</span>

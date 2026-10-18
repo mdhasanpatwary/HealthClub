@@ -74,7 +74,7 @@ export function DoctorPrescribedInvestigationCard({
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-heading font-bold text-xs sm:text-sm text-foreground">
-                  <Link href={`/blog/${test.slug}`} className="hover:text-primary hover:underline">
+                  <Link href={`/blog/${test.slug}`} prefetch={false} className="hover:text-primary hover:underline">
                     {test.testNameBn}
                   </Link>
                 </h3>
@@ -103,6 +103,7 @@ export function DoctorPrescribedInvestigationCard({
 
               <Link
                 href={`/blog/${test.slug}`}
+                prefetch={false}
                 aria-label={`${test.testNameBn} এর খরচ গাইড`}
                 className="hidden md:inline-flex items-center justify-center h-8 w-8 rounded-lg bg-muted hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors shrink-0"
               >
@@ -117,6 +118,7 @@ export function DoctorPrescribedInvestigationCard({
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
         <Link
           href="/blog/feni-medical-test-price-list"
+          prefetch={false}
           className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1.5"
         >
           <FileText className="h-3.5 w-3.5" />
@@ -126,6 +128,7 @@ export function DoctorPrescribedInvestigationCard({
 
         <Link
           href="/membership"
+          prefetch={false}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-bold transition-all shadow-xs shrink-0"
         >
           <Sparkles className="h-3.5 w-3.5" />

@@ -39,6 +39,7 @@ export default function HospitalSpecialtyCrossLinks({
         </div>
         <Link
           href="/consultants"
+          prefetch={false}
           className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
         >
           <span>ফেনীর সকল ডাক্তার</span>
@@ -58,6 +59,7 @@ export default function HospitalSpecialtyCrossLinks({
               <Link
                 key={dept.slug}
                 href={`/consultants/department/${dept.slug}`}
+                prefetch={false}
                 className="p-3 rounded-2xl bg-muted/40 hover:bg-primary/10 border border-border/80 hover:border-primary/40 transition-all duration-200 group flex items-center justify-between"
               >
                 <div>
@@ -85,6 +87,7 @@ export default function HospitalSpecialtyCrossLinks({
             <Link
               key={dept.slug}
               href={`/consultants/department/${dept.slug}`}
+              prefetch={false}
               className="px-3 py-1.5 rounded-xl text-xs font-medium bg-card hover:bg-muted border border-border/80 hover:border-primary/40 text-foreground transition-all"
             >
               <span>{dept.nameBn}</span>
@@ -92,6 +95,7 @@ export default function HospitalSpecialtyCrossLinks({
           ))}
           <Link
             href="/consultants"
+            prefetch={false}
             className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-primary/90 transition-colors shadow-2xs"
           >
             <span>সকল চেম্বার →</span>

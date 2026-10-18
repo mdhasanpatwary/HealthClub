@@ -42,7 +42,7 @@ export function DoctorPillarGuideCard({
 
           <div>
             <h3 className="font-heading text-base sm:text-lg font-bold text-foreground hover:text-primary transition-colors">
-              <Link href={`/blog/${guide.slug}`} className="hover:underline">
+              <Link href={`/blog/${guide.slug}`} prefetch={false} className="hover:underline">
                 {guide.titleBn}
               </Link>
             </h3>
@@ -54,6 +54,7 @@ export function DoctorPillarGuideCard({
 
         <Link
           href={`/blog/${guide.slug}`}
+          prefetch={false}
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm font-bold shadow-xs transition-all hover:gap-3 shrink-0 self-start md:self-auto"
         >
           <BookOpen className="h-4 w-4" />
