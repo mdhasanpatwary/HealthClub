@@ -176,7 +176,7 @@ export function LandingComparison() {
         {/* Action CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto pt-2">
           <Link
-            href="/register"
+            href="/register?plan=free"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold text-sm shadow-md transition-all"
           >
             <span>ফ্রি মেম্বার কার্ড নিন (৳০)</span>

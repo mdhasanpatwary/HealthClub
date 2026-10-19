@@ -26,6 +26,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getProductJsonLd } from "@/lib/seo/productSchema";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes, on-demand revalidation only)
+export const dynamicParams = false;
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -160,7 +161,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       priority
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-contain"
-                      unoptimized={(product.imageUrl || "").startsWith("data:")}
+                      unoptimized={true}
                     />
                   </div>
                 </div>

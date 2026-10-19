@@ -147,7 +147,7 @@ export default function SavingsCalculator() {
         </div>
 
         <Link
-          href="/register"
+          href="/register?plan=free"
           className={buttonVariants({
             size: "xl",
             className: "w-full",
@@ -290,7 +290,7 @@ export default function SavingsCalculator() {
 
           <div className="p-6 pt-0">
             <Link
-              href="/register"
+              href="/register?plan=free"
               className={buttonVariants({
                 size: "xl",
                 className: "w-full",

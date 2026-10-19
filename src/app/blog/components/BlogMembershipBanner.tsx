@@ -24,7 +24,7 @@ export function BlogMembershipBanner() {
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
         <Link
-          href="/register"
+          href="/register?plan=free"
           prefetch={false}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-bold shadow-xs hover:bg-primary/90 transition-all"
         >

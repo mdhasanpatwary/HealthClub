@@ -22,6 +22,7 @@ interface BlogPostPageProps {
 }
 
 export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const slugs = await getAllBlogSlugsAction();

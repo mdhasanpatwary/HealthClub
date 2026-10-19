@@ -56,7 +56,7 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
           <div className="text-xs text-muted-foreground truncate">{partner.email || partner.phone}</div>
         </div>
         <DropdownMenuSeparator />
-        
+
         <DropdownMenuItem
           render={<Link href="/partner/dashboard" />}
           className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
@@ -64,9 +64,9 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
           <LayoutDashboard className="h-4 w-4 text-primary" />
           <span>ড্যাশবোর্ড</span>
         </DropdownMenuItem>
-        
+
         <DropdownMenuSeparator />
-        
+
         <DropdownMenuItem
           onClick={handleLogout}
           variant="destructive"

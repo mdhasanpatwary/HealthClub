@@ -19,6 +19,7 @@ import { getDepartmentSeoConfig, getAllDepartmentSlugs, DOCTOR_DEPARTMENTS_SEO }
 import { generateConsultantDepartmentJsonLd, getHighDensityDepartmentFaqs } from "../../utils/consultantJsonLd";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ slug: string }>;

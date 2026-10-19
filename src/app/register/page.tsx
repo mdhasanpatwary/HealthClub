@@ -1,13 +1,13 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Heart, User, Phone, Lock, MapPin, Calendar, Briefcase,
-  ArrowRight, Star, ShieldCheck, Sparkles
+  ArrowRight, Sparkles, Check, Crown
 } from "lucide-react";
 import { addMemberAction } from "@/app/actions/memberActions";
 import {
@@ -27,6 +27,7 @@ function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const planParam = searchParams.get("plan");
+  const isPremiumParam = planParam === "premium";
 
   const {
     register,
@@ -41,7 +42,7 @@ function RegisterForm() {
       phone: "",
       email: "",
       password: "",
-      tier: (planParam === "premium" ? "premium" : "free"),
+      tier: (isPremiumParam ? "premium" : "free"),
       address: "",
       birthDate: "",
       profession: "",
@@ -52,6 +53,10 @@ function RegisterForm() {
   const selectedTier = useWatch({ control, name: "tier" });
   const [isPhotoUploading, setIsPhotoUploading] = useState(false);
   const [showMoreDetails, setShowMoreDetails] = useState(false);
+
+  useEffect(() => {
+    setValue("tier", isPremiumParam ? "premium" : "free", { shouldValidate: true });
+  }, [isPremiumParam, setValue]);
 
   const onSubmit = async (data: MemberRegistrationInput) => {
     try {
@@ -108,53 +113,68 @@ function RegisterForm() {
           </div>
         </div>
 
-        {/* Plan Selector */}
-        <div
-          role="radiogroup"
-          aria-label="মেম্বারশিপ প্ল্যান নির্বাচন করুন"
-          className="grid grid-cols-2 gap-3"
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={!isPremiumSelected}
-            onClick={() => setValue("tier", "free", { shouldValidate: true })}
-            className={`relative p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer ${
-              !isPremiumSelected
-                ? "border-primary bg-primary/5 dark:bg-primary/10 shadow-xs"
-                : "border-border/60 hover:border-primary/30"
-            }`}
-          >
-            {!isPremiumSelected && (
-              <div className="absolute top-2.5 right-2.5 h-4 w-4 rounded-full bg-primary flex items-center justify-center">
-                <Star className="h-2.5 w-2.5 text-white fill-white" />
+        {/* Single Plan Card — Shows only the requested plan to eliminate confusion */}
+        {!isPremiumSelected ? (
+          <div className="relative p-4 rounded-2xl border-2 border-primary bg-primary/5 dark:bg-primary/10 shadow-xs space-y-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-bold text-secondary dark:text-white">ফ্রি ডিজিটাল কার্ড</p>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">১০০% ফ্রি</span>
+                  </div>
+                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% নিশ্চিত মেম্বার ছাড় (৳০ ফি)</p>
+                </div>
               </div>
-            )}
-            <Star className={`h-4 w-4 mb-1.5 ${!isPremiumSelected ? "text-primary fill-primary/20" : "text-muted-foreground"}`} />
-            <p className="text-xs font-bold text-secondary dark:text-white">ফ্রি মেম্বার</p>
-            <p className="text-[11px] text-primary font-bold">১০-২৫% ছাড় (৳০ ফি)</p>
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={isPremiumSelected}
-            onClick={() => setValue("tier", "premium", { shouldValidate: true })}
-            className={`relative p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer ${
-              isPremiumSelected
-                ? "border-primary bg-primary/5 dark:bg-primary/10 shadow-xs"
-                : "border-border/60 hover:border-primary/30"
-            }`}
-          >
-            {isPremiumSelected && (
-              <div className="absolute top-2.5 right-2.5 h-4 w-4 rounded-full bg-primary flex items-center justify-center">
-                <ShieldCheck className="h-2.5 w-2.5 text-white" />
+              <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-xs">
+                <Check className="h-3.5 w-3.5 text-white" />
               </div>
-            )}
-            <ShieldCheck className={`h-4 w-4 mb-1.5 ${isPremiumSelected ? "text-primary" : "text-muted-foreground"}`} />
-            <p className="text-xs font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বার</p>
-            <p className="text-[11px] text-muted-foreground font-semibold">১৫-৩০% ছাড় ও প্রায়োরিটি</p>
-          </button>
-        </div>
+            </div>
+            <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
+              <span>✓ কোনো ফি বা পেমেন্ট ছাড়াই সাথে সাথে কার্ড চালু</span>
+              <Link
+                href="/register?plan=premium"
+                className="text-amber-600 dark:text-amber-400 font-semibold hover:underline inline-flex items-center gap-1"
+              >
+                <span>প্রিমিয়াম মেম্বারশিপ নিতে চান?</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="relative p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/5 dark:bg-amber-500/10 shadow-xs space-y-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Crown className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বারশিপ</p>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">বাৎসরিক ৳৫০০</span>
+                  </div>
+                  <p className="text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">১৫-৩০% সর্বোচ্চ ছাড় ও প্রায়োরিটি সুবিধা</p>
+                </div>
+              </div>
+              <div className="h-6 w-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-xs">
+                <Check className="h-3.5 w-3.5 text-white" />
+              </div>
+            </div>
+            <div className="pt-2 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
+              <span>✓ পরবর্তী ধাপে বিকাশ পেমেন্ট সম্পন্ন করতে হবে</span>
+              <Link
+                href="/register?plan=free"
+                className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
+              >
+                <span>১০০% ফ্রি কার্ড নিতে চান?</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5">
           {/* Core Essential 1: Name */}
@@ -302,7 +322,7 @@ function RegisterForm() {
               </div>
             ) : (
               <span className="flex items-center justify-center gap-2">
-                {isPremiumSelected ? "পরবর্তী ধাপে পেমেন্ট করুন" : "বিনামূল্যে মেম্বার কার্ড নিন (৳০)"}
+                {isPremiumSelected ? "পরবর্তী ধাপে পেমেন্ট করুন (৳৫০০)" : "বিনামূল্যে মেম্বার কার্ড নিন (৳০)"}
                 <ArrowRight className="h-4 w-4" />
               </span>
             )}

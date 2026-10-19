@@ -1,21 +1,16 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Search, MapPin, Stethoscope, X } from "lucide-react";
+import { Stethoscope } from "lucide-react";
 import { Doctor } from "@/services/db";
-import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { DoctorCard } from "./doctors/DoctorCard";
-import { SymptomHintChips } from "./doctors/SymptomHintChips";
-import { ChamberFilterChips } from "./doctors/ChamberFilterChips";
-import { AvailableTodayToggle } from "./doctors/AvailableTodayToggle";
-import { DepartmentFilterBar } from "./doctors/DepartmentFilterBar";
+import { DirectoryFilterBar } from "./doctors/DirectoryFilterBar";
 import { getDepartmentSeoConfig } from "@/data/doctorSeoData";
-import { FENI_UPAZILAS, detectUpazilaFromText } from "@/data/feniLocations";
+import { detectUpazilaFromText } from "@/data/feniLocations";
 import { getDoctorDiseaseKeywords } from "@/components/consultants/consultantData";
 import { matchesHospitalDoctor } from "@/data/feniHospitalsData";
 import { toBanglaNums } from "@/lib/utils";
@@ -35,9 +30,6 @@ const DepartmentSeoHero = dynamic(
 );
 const DoctorSerialModal = dynamic(
   () => import("./doctors/DoctorModals").then((m) => m.DoctorSerialModal)
-);
-const DoctorDetailsModal = dynamic(
-  () => import("./doctors/DoctorModals").then((m) => m.DoctorDetailsModal)
 );
 
 interface DoctorDirectoryProps {
@@ -119,7 +111,6 @@ export default function DoctorDirectory({
 
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [activeSerialDoctor, setActiveSerialDoctor] = useState<Doctor | null>(null);
-  const [activeDetailsDoctor, setActiveDetailsDoctor] = useState<Doctor | null>(null);
 
   const todayInfo = useMemo(() => getBangladeshDayInfo(), []);
 
@@ -215,7 +206,7 @@ export default function DoctorDirectory({
     const q = normalizeBengaliQuery(cleanedQuery);
 
     return doctorsWithUpazila.filter((doc) => {
-      // 1. Available Today check (either via toggle button OR search query keyword)
+      // 1. Available Today check
       if ((isAvailableTodayOnly || hasTodayIntent) && !doc.isAvailableToday) {
         return false;
       }
@@ -252,7 +243,6 @@ export default function DoctorDirectory({
   }, [doctorsWithUpazila, searchQuery, isAvailableTodayOnly, selectedDept, selectedUpazila, selectedChamber]);
 
   const displayedDoctors = limit ? filteredDoctors.slice(0, limit) : filteredDoctors.slice(0, visibleCount);
-
   const deptSeo = getDepartmentSeoConfig(selectedDept);
 
   return (
@@ -271,141 +261,40 @@ export default function DoctorDirectory({
         />
       )}
 
-      {/* Search Bar, Symptom Hint Chips & Available Today Toggle */}
-      <div className="space-y-3.5 max-w-2xl mx-auto">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input
-            type="text"
-            aria-label="ডাক্তারের নাম, লক্ষণ, রোগ, হাসপাতাল বা বিশেষজ্ঞতা দিয়ে খুঁজুন"
-            placeholder="ডাক্তারের নাম, লক্ষণ (যেমন: জন্ডিস, হাঁপানি), হাসপাতাল বা বিশেষজ্ঞতা দিয়ে খুঁজুন..."
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setVisibleCount(INITIAL_VISIBLE_COUNT);
-            }}
-            className="pl-12 pr-10 py-3.5 sm:py-6 text-sm sm:text-base rounded-2xl border-border/80 bg-background shadow-xs focus-visible:ring-primary"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => {
-                setSearchQuery("");
-                setVisibleCount(INITIAL_VISIBLE_COUNT);
-              }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-
-        {/* Quick Symptom & Disease Hint Chips */}
-        <SymptomHintChips
-          activeSearchQuery={searchQuery}
-          onSelectSymptom={(term) => {
-            setSearchQuery(term);
-            setVisibleCount(INITIAL_VISIBLE_COUNT);
-          }}
-          onClear={() => {
-            setSearchQuery("");
-            setVisibleCount(INITIAL_VISIBLE_COUNT);
-          }}
-        />
-
-        {/* Real-Time "Available Today" Filter Toggle */}
-        <div className="flex items-center justify-center pt-0.5">
-          <AvailableTodayToggle
-            isActive={isAvailableTodayOnly}
-            onToggle={() => {
-              setIsAvailableTodayOnly((prev) => !prev);
-              setVisibleCount(INITIAL_VISIBLE_COUNT);
-            }}
-            count={availableTodayCount}
-            dayNameBn={todayInfo.nameBn}
-          />
-        </div>
-      </div>
-
-      {/* Upazila / Area Location Filter Bar */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-primary" />
-            <span>উপজেলা / এলাকা অনুযায়ী খুঁজুন</span>
-          </span>
-          {(isAvailableTodayOnly || selectedUpazila !== "all" || selectedDept !== "all" || selectedChamber !== "all" || searchQuery) && (
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="text-xs text-primary hover:underline font-semibold cursor-pointer"
-            >
-              ফিল্টার মুছুন
-            </button>
-          )}
-        </div>
-
-        {/* Upazila Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 scrollbar-none sm:flex-wrap sm:justify-center">
-          {FENI_UPAZILAS.map((upz) => {
-            const isSelected = selectedUpazila === upz.id;
-            const count = upazilaCounts[upz.id] || 0;
-            const href = upz.id === "all" ? "/consultants" : `/consultants/location/${upz.id}`;
-            const pillClass = `flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              isSelected
-                ? "bg-primary text-white shadow-sm ring-2 ring-primary/20"
-                : "bg-background hover:bg-muted text-muted-foreground border border-border/80"
-            }`;
-            const pillContent = (
-              <>
-                <MapPin className={`h-3 w-3 ${isSelected ? "text-white" : "text-primary"}`} />
-                <span>{upz.nameBn}</span>
-                {count > 0 && (
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${isSelected ? "bg-white/30 text-white" : "bg-muted text-muted-foreground"}`}>
-                    {toBanglaNums(count)}
-                  </span>
-                )}
-              </>
-            );
-
-            if (!isDepartmentPage) {
-              return (
-                <Link key={upz.id} href={href} prefetch={false} className={pillClass}>
-                  {pillContent}
-                </Link>
-              );
-            }
-
-            return (
-              <button key={upz.id} type="button" aria-pressed={isSelected} onClick={() => handleUpazilaChange(upz.id)} className={pillClass}>
-                {pillContent}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Hospital / Clinic Chamber Filter Bar */}
-      <ChamberFilterChips
-        doctors={doctorsWithUpazila}
+      {/* Unified Modern Filter Bar */}
+      <DirectoryFilterBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setVisibleCount(INITIAL_VISIBLE_COUNT);
+        }}
+        onClearSearch={() => {
+          setSearchQuery("");
+          setVisibleCount(INITIAL_VISIBLE_COUNT);
+        }}
+        isAvailableTodayOnly={isAvailableTodayOnly}
+        onToggleAvailableToday={() => {
+          setIsAvailableTodayOnly((prev) => !prev);
+          setVisibleCount(INITIAL_VISIBLE_COUNT);
+        }}
+        availableTodayCount={availableTodayCount}
+        todayNameBn={todayInfo.nameBn}
+        selectedDept={selectedDept}
+        onDeptChange={handleDeptChange}
+        departmentCounts={departmentCounts}
+        selectedUpazila={selectedUpazila}
+        onUpazilaChange={handleUpazilaChange}
+        upazilaCounts={upazilaCounts}
         selectedChamber={selectedChamber}
         onSelectChamber={(chamberId) => {
           setSelectedChamber(chamberId);
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
-        onClear={() => {
-          setSelectedChamber("all");
-          setVisibleCount(INITIAL_VISIBLE_COUNT);
-        }}
-      />
-
-      {/* Department Filter Bar */}
-      <DepartmentFilterBar
-        selectedDept={selectedDept}
-        departmentCounts={departmentCounts}
-        onDeptChange={handleDeptChange}
+        totalFilteredCount={filteredDoctors.length}
+        totalDoctorsCount={doctorsWithUpazila.length}
+        onResetAll={handleResetFilters}
         isDepartmentPage={isDepartmentPage}
+        isLocationPage={isLocationPage}
       />
 
       {/* Doctors Grid */}
@@ -416,7 +305,6 @@ export default function DoctorDirectory({
               <DoctorCard
                 key={doc.id}
                 doctor={doc}
-                onDetailsClick={setActiveDetailsDoctor}
                 onSerialClick={setActiveSerialDoctor}
               />
             ))}
@@ -428,7 +316,7 @@ export default function DoctorDirectory({
               <Button
                 variant="outline"
                 onClick={() => setVisibleCount((prev) => prev + 9)}
-                className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer"
+                className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer shadow-xs"
               >
                 আরও ডাক্তার দেখুন ({toBanglaNums(filteredDoctors.length - displayedDoctors.length)} জন বাকি)
               </Button>
@@ -436,15 +324,15 @@ export default function DoctorDirectory({
           )}
         </div>
       ) : (
-        <Card className="p-8 sm:p-12 text-center rounded-2xl border-dashed border-2 border-border/80 bg-muted/10">
+        <Card className="p-8 sm:p-12 text-center rounded-3xl border-dashed border-2 border-border/80 bg-muted/10">
           <Stethoscope className="h-12 w-12 mx-auto text-muted-foreground/50 mb-3" />
           <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white mb-1">
             কোনো ডাক্তার পাওয়া যায়নি
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-4">
             {isAvailableTodayOnly
-              ? `আজ (${todayInfo.nameBn}) আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের নিয়মিত চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার রিসেট করুন।`
-              : "অনুগ্রহ করে অন্য কোনো কি-ওয়ার্ড বা বিভাগ দিয়ে পুনরায় চেষ্টা করুন।"}
+              ? `আজ (${todayInfo.nameBn}) আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার মুছুন।`
+              : "অনুগ্রহ করে অন্য কোনো কি-ওয়ার্ড, বিভাগ বা চেম্বার দিয়ে পুনরায় চেষ্টা করুন।"}
           </p>
           <Button
             variant="outline"
@@ -457,22 +345,11 @@ export default function DoctorDirectory({
         </Card>
       )}
 
-      {/* Modals */}
+      {/* Serial Dialing Modal */}
       {activeSerialDoctor && (
         <DoctorSerialModal
           doctor={activeSerialDoctor}
           onClose={() => setActiveSerialDoctor(null)}
-        />
-      )}
-
-      {activeDetailsDoctor && (
-        <DoctorDetailsModal
-          doctor={activeDetailsDoctor}
-          onClose={() => setActiveDetailsDoctor(null)}
-          onCallSerial={(doc) => {
-            setActiveDetailsDoctor(null);
-            setActiveSerialDoctor(doc);
-          }}
         />
       )}
     </div>

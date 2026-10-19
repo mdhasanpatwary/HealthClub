@@ -201,11 +201,10 @@ export function ProductTable({
                       />
                     )}
                     <span
-                      className={`text-xs font-medium ${
-                        product.inStock
+                      className={`text-xs font-medium ${product.inStock
                           ? "text-emerald-600 dark:text-emerald-400"
                           : "text-rose-500 font-semibold"
-                      }`}
+                        }`}
                     >
                       {product.inStock ? "ইন স্টক" : "স্টক আউট"}
                     </span>

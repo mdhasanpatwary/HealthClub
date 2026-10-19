@@ -2,6 +2,7 @@ import { Heart, ShieldCheck, Users, Award, Target, Zap } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata() {

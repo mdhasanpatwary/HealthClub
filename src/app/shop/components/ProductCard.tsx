@@ -73,11 +73,10 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="absolute right-3 top-3 z-20 pointer-events-none">
           <Badge
             variant={product.inStock ? "outline" : "destructive"}
-            className={`text-[10px] font-semibold shadow-sm backdrop-blur-xs ${
-              product.inStock
+            className={`text-[10px] font-semibold shadow-sm backdrop-blur-xs ${product.inStock
                 ? "bg-background/90 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
                 : "bg-destructive/95 text-white border-none"
-            }`}
+              }`}
           >
             {product.inStock ? "স্টকে আছে" : "স্টক আউট"}
           </Badge>

@@ -17,6 +17,7 @@ import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { toBanglaNums } from "@/lib/utils";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata(): Promise<Metadata> {

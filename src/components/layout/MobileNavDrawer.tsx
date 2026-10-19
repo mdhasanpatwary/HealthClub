@@ -259,7 +259,7 @@ export default function MobileNavDrawer({
                   লগইন
                 </Link>
                 <Link
-                  href="/register"
+                  href="/register?plan=free"
                   onClick={onClose}
                   className={buttonVariants({
                     className: "w-full text-xs font-bold",

@@ -2909,3 +2909,58 @@ This roadmap outlines the strategic localized content cluster required to achiev
         - Split `departmentDiagnosticData.ts` into `departmentDiagnosticDataSpecialties.ts`.
     11. Ran `node scripts/audit-seo-aeo-geo.mjs` (passed 100% across all 935 files, zero 500-line violations, zero fixed Taka violations, 100% Feni Sadar geographic scope, 100% BLUF direct answers) and `npx tsc --noEmit` (passed with 0 errors).
 
+- [x] **TODO-339**: **Doctor Directory UI & UX Modernization with 100% Crawlable SEO Architecture (`/consultants`)**
+  - **Priority**: High (P1 - Core User Experience, Conversion Funnel, SEO Link Equity & Visual Aesthetics)
+  - **Files**: `src/components/consultants/DepartmentSpecialtyGrid.tsx`, `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/DoctorDirectory.tsx`, `src/components/ui/doctors/DoctorCard.tsx`, `src/app/consultants/page.tsx`
+  - **Details**:
+    1. **Eliminated "Filter Clutter" while Preserving 100% Crawlable SEO `<Link>` Tags (`DirectoryFilterBar`)**:
+       - Consolidated filter clutter into a single elevated control center without losing search bot link discovery:
+         - Semantic `<Link href="/consultants/department/[slug]">` pills for primary departments.
+         - Accessible "সকল বিভাগ" modal listing all departments with `<Link>` tags, icons, and live doctor counts.
+         - Semantic `<Link href="/consultants/location/[upazila]">` location pills for all 6 Feni upazilas.
+         - Integrated search input with instant clear `X` button and popular symptom hints.
+         - Prominent "আজ চেম্বার খোলা" switch with pulsing green dot and live doctor counter.
+         - Active filter ribbon with dismissible tags (`[বিভাগ: মেডিসিন ✕]`, `[আজ চেম্বার খোলা ✕]`) and a single-click "ফিল্টার মুছুন" button.
+    2. **Dedicated Server-Rendered (RSC) Specialty & Location Topical Hub (`DepartmentSpecialtyGrid`)**:
+       - Created pure React Server Component on `/consultants` rendering full crawlable HTML cards (`<a href="...">`) for all 17 medical departments and 6 Feni upazilas.
+       - Guarantees search engine crawlers (Googlebot, Bingbot, GPTBot, PerplexityBot) full crawl depth and PageRank distribution without relying on client JavaScript execution.
+    3. **Doctor Card Redesign (`DoctorCard`)**:
+       - Removed cramped gray input-style designation box and clipped degrees text.
+       - Cleaned doctor identity typography: Name with hover effect, specialty, degrees, and designation formatted as professional credentials.
+       - Clean status badges: Real-time availability badge, room number, and verified partner chamber tags.
+       - Re-engineered chamber schedule block with clean hospital, visiting days, visiting hours, and consultation fee rows (no overflowing or truncated green boxes).
+       - Solved the split UX issue: Replaced the redundant duplicate modal with a direct "প্রোফাইল দেখুন" link to `/consultants/[slug]`, paired with an instant "সিরিয়াল কল" button for hotline dialing and membership benefit access.
+    4. **Page Header & Trust Ribbon (`/consultants/page.tsx`)**:
+       - Replaced 3 large vertical cards pushing content down with an elegant, compact trust & feature badge ribbon.
+       - Removed heavy outer gray container border to give the directory modern breathing room and premium aesthetics.
+    5. **Verified Compliance**:
+       - Verified 0 TypeScript errors with `npx tsc --noEmit`.
+       - Verified 100% SEO, AEO & GEO compliance across all 937 files via `node scripts/audit-seo-aeo-geo.mjs`.
+       - All touched and created files strictly remain under the 500-line limit.
+
+- [x] **TODO-340**: **Unambiguous Single-Plan Registration Form & Admin Member Tier Conversion (Free ⇄ Premium)**
+  - **Priority**: High (P1 - Core User Experience, Conversion Clarity & Admin Capability)
+  - **Files**: `src/app/register/page.tsx`, `src/app/actions/memberAdminActions.ts`, `src/app/admin/members/page.tsx`, `src/app/admin/components/MembersTab.tsx`, `src/app/admin/components/MemberDetailsDialog.tsx`, `src/components/layout/Header.tsx`, `src/components/layout/MobileNavDrawer.tsx`, `src/components/landing/LandingPricing.tsx`, `src/app/membership/page.tsx`, `src/components/landing/LandingComparison.tsx`, `src/components/landing/LandingHero.tsx`, `src/app/page.tsx`, `src/app/blog/components/MedicalTestPriceTable.tsx`, `src/app/blog/components/BlogPriceTable.tsx`, `src/app/blog/components/BlogMembershipBanner.tsx`, `src/components/ui/SavingsCalculator.tsx`
+  - **Details**:
+    1. **Eliminated Free vs Premium Confusion in Registration Funnel (`/register`)**:
+       - Updated all public "ফ্রি জয়েন করুন" and "ফ্রি কার্ড নিন" buttons across Header, Mobile Nav, Landing Hero, Pricing, Comparison, Membership, Blog CTA banners, and Savings Calculator to route to `/register?plan=free`.
+       - Replaced the confusing multi-choice radiogroup on `/register` with an unambiguous **Single Selected Plan Card**:
+         - Users arriving via free card buttons (or default) see strictly **ONE option**: "ফ্রি ডিজিটাল কার্ড (১০০% ফ্রি - ৳০ ফি • ১০-২৫% নিশ্চিত ছাড়)" with instant card activation and zero fee.
+         - Users arriving via premium links see strictly the Premium card with clear "বাৎসরিক ৳৫০০" pricing and button "পরবর্তী ধাপে পেমেন্ট করুন (৳৫০০)", removing any false assumption that premium is free.
+         - Users can switch between plans via contextual switch links without cluttering the primary choice.
+    2. **Admin Panel Member Tier Conversion (Free ⇄ Premium)**:
+       - Created `updateMemberTierAction(id, targetTier)` in `memberAdminActions.ts` allowing admins with `manage_members` permission to switch any member between free and premium.
+       - Upgrading to Premium automatically sets status to `active` and configures a 1-year valid subscription expiry date.
+       - Converting to Free sets status to `active` (as free cards need no payment) and cleans up renewal flags.
+       - Enhanced `updateMemberAction` so editing member tier in `MemberDialog` also manages status and dates accurately.
+       - Integrated quick tier toggle buttons (`ফ্রি করুন ⇄` / `প্রিমিয়াম করুন ⇄`) in the admin Member Table (`MembersTab.tsx`) and in the Member Details Modal (`MemberDetailsDialog.tsx`).
+    3. **Admin Member Status Filter (Active / Inactive / Pending)**:
+       - Added status filter pills (`সব স্ট্যাটাস`, `সক্রিয়`, `নিষ্ক্রিয়`, `পেন্ডিং`) with color-coded status badges and live item counters in [MembersTab.tsx](file:///Users/patwary/Projects/HealthClub/src/app/admin/components/MembersTab.tsx).
+       - Connected `statusFilter` state in [AdminMembersPage](file:///Users/patwary/Projects/HealthClub/src/app/admin/members/page.tsx) with `getPaginatedMembersAction` query parameters.
+       - Implemented combined multi-criteria filtering (Tier + Status + Debounced Search) resetting pagination smoothly to page 1.
+    4. **Verified Compliance**:
+       - `npx tsc --noEmit` passed with 0 errors.
+       - ESLint passed with 0 errors.
+       - All modified files strictly remain under the 500-line code limit.
+
+

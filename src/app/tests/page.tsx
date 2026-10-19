@@ -26,6 +26,7 @@ import {
 import { generateTestsHubJsonLd } from "./testsSeo";
 import { TestDirectory } from "./components/TestDirectory";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {

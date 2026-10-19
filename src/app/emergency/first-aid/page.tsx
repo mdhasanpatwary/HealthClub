@@ -11,6 +11,7 @@ import { getFirstAidMetadata, generateFirstAidHubJsonLd } from "./firstAidSeo";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { HeartPulse, ShieldAlert, Sparkles, Stethoscope, PhoneCall } from "lucide-react";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (revalidated on-demand)
 
 export async function generateMetadata() {

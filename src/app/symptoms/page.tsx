@@ -18,6 +18,7 @@ import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { generateSymptomsHubJsonLd } from "./symptomSeo";
 import { SymptomNavigator } from "./components/SymptomNavigator";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {

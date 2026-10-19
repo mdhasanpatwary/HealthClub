@@ -9,6 +9,7 @@ import {
   updateMemberAction,
   deleteMemberAction,
   updateMemberStatusAction,
+  updateMemberTierAction,
 } from "@/app/actions/memberAdminActions";
 import { addMemberAction } from "@/app/actions/memberActions";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,6 +28,7 @@ export default function AdminMembersPage() {
   const [pageSize, setPageSize] = useState(10);
   const [memberSearch, setMemberSearch] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | "free" | "premium">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive" | "pending_approval">("all");
   const debouncedSearch = useDebounce(memberSearch, 300);
 
   // Dialog States
@@ -51,6 +53,7 @@ export default function AdminMembersPage() {
         pageSize,
         search: debouncedSearch,
         tier: tierFilter !== "all" ? tierFilter : undefined,
+        status: statusFilter !== "all" ? statusFilter : undefined,
       });
       setMembers(membersRes.data);
       setTotalItems(membersRes.totalItems);
@@ -60,10 +63,15 @@ export default function AdminMembersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, debouncedSearch, tierFilter]);
+  }, [page, pageSize, debouncedSearch, tierFilter, statusFilter]);
 
   const handleTierFilterChange = (newTier: "all" | "free" | "premium") => {
     setTierFilter(newTier);
+    setPage(1);
+  };
+
+  const handleStatusFilterChange = (newStatus: "all" | "active" | "inactive" | "pending_approval") => {
+    setStatusFilter(newStatus);
     setPage(1);
   };
 
@@ -191,6 +199,43 @@ export default function AdminMembersPage() {
     }
   };
 
+  const handleToggleMemberTier = async (id: string, targetTier: "free" | "premium") => {
+    const member = members.find((m) => m.id === id) || (viewingMember?.id === id ? viewingMember : null);
+    const memberName = member?.name || "মেম্বার";
+
+    const confirmMessage = targetTier === "premium"
+      ? `আপনি কি নিশ্চিত যে "${memberName}" মেম্বারকে প্রিমিয়াম মেম্বারশিপে রূপান্তর করতে চান? (সক্রিয় স্ট্যাটাস ও ১ বছরের মেয়াদ কার্যকর হবে)`
+      : `আপনি কি নিশ্চিত যে "${memberName}" মেম্বারকে ফ্রি মেম্বার কার্ডে রূপান্তর করতে চান?`;
+
+    if (!confirm(confirmMessage)) return;
+
+    try {
+      const res = await updateMemberTierAction(id, targetTier);
+      if (res.success) {
+        toast.success(
+          targetTier === "premium"
+            ? `"${memberName}" সফলভাবে প্রিমিয়াম মেম্বার হিসেবে আপগ্রেড করা হয়েছে।`
+            : `"${memberName}" সফলভাবে ফ্রি মেম্বারে পরিবর্তন করা হয়েছে।`
+        );
+
+        if (viewingMember && viewingMember.id === id) {
+          setViewingMember({
+            ...viewingMember,
+            tier: targetTier,
+            status: "active",
+          });
+        }
+
+        await loadData();
+        notifyChange();
+      } else {
+        toast.error(res.error || "মেম্বারশিপ প্ল্যান পরিবর্তন করতে সমস্যা হয়েছে।");
+      }
+    } catch {
+      toast.error("মেম্বারশিপ প্ল্যান পরিবর্তন করতে সমস্যা হয়েছে।");
+    }
+  };
+
   const handleOpenEditMember = async (m: Member) => {
     setEditingMember(m);
     setNewMember({
@@ -268,6 +313,8 @@ export default function AdminMembersPage() {
         setMemberSearch={setMemberSearch}
         tierFilter={tierFilter}
         onTierFilterChange={handleTierFilterChange}
+        statusFilter={statusFilter}
+        onStatusFilterChange={handleStatusFilterChange}
         onNewMemberClick={() => {
           setEditingMember(null);
           setNewMember({
@@ -285,6 +332,7 @@ export default function AdminMembersPage() {
 
         onViewMemberClick={setViewingMember}
         onToggleStatus={handleToggleMemberStatus}
+        onToggleTier={handleToggleMemberTier}
         onEditClick={handleOpenEditMember}
         onDeleteClick={handleDeleteMember}
         loading={loading}
@@ -319,6 +367,7 @@ export default function AdminMembersPage() {
           viewingMember={viewingMember}
           onClose={() => setViewingMember(null)}
           onToggleStatus={handleToggleMemberStatus}
+          onToggleTier={handleToggleMemberTier}
           onEditClick={(m) => {
             setViewingMember(null);
             handleOpenEditMember(m);

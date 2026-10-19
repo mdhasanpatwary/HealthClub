@@ -26,6 +26,7 @@ import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export async function generateMetadata() {
@@ -244,7 +245,7 @@ export default async function Home() {
             বিনামূল্যে সদস্যতা নিন এবং নির্ধারিত হাসপাতাল ও ডায়াগনস্টিক সেন্টারে ১০-৩০% ছাড় উপভোগ করুন।
           </p>
           <Link
-            href="/register"
+            href="/register?plan=free"
             className={cn(
               buttonVariants({ size: "lg" }),
               "bg-white text-primary hover:bg-white/90 px-8 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"

@@ -63,7 +63,7 @@ export function LandingPricing() {
             </div>
             <div className="relative pt-8">
               <Link
-                href="/register"
+                href="/register?plan=free"
                 className={buttonVariants({
                   size: "lg",
                   className: "w-full",

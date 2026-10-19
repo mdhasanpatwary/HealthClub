@@ -29,6 +29,7 @@ import {
   EDITORIAL_FAQS,
 } from "./data/editorialPolicyData";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata(): Promise<Metadata> {

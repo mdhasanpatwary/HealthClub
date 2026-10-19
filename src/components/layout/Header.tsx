@@ -225,7 +225,7 @@ export default function Header() {
                   লগইন
                 </Link>
                 <Link
-                  href="/register"
+                  href="/register?plan=free"
                   className={buttonVariants({
                     size: "sm",
                     className: "rounded-xl font-bold shadow-xs",

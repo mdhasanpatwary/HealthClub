@@ -51,7 +51,7 @@ export function BlogPriceTable({
   const banner = conversionBanner || {
     text: defaultBannerText,
     buttonText: defaultButtonText,
-    href: "/register",
+    href: "/register?plan=free",
     variant: "button",
   };
 

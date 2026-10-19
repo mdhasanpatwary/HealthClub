@@ -22,6 +22,7 @@ import { generateConsultantLocationJsonLd, getHighDensityLocationFaqs } from "..
 import { HelpCircle } from "lucide-react";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ upazila: string }>;

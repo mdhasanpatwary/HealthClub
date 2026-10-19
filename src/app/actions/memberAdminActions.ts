@@ -256,24 +256,102 @@ export async function updateMemberAction(
     return false;
   }
   try {
+    const existing = await prisma.member.findUnique({
+      where: { id },
+      select: { tier: true, status: true, joinedDate: true },
+    });
+
+    const updateData: Prisma.MemberUpdateInput = {
+      name: member.name,
+      phone: member.phone,
+      email: member.email || null,
+      tier: member.tier,
+      address: member.address || null,
+      birthDate: member.birthDate ? new Date(member.birthDate) : null,
+      profession: member.profession || null,
+      profilePictureUrl: (await ensureStorageUrl(member.profilePictureUrl, "members", id)) || null,
+    };
+
+    if (existing && existing.tier !== member.tier) {
+      const now = new Date();
+      if (member.tier === "premium") {
+        updateData.status = "active";
+        const expiry = new Date(now);
+        expiry.setFullYear(now.getFullYear() + 1);
+        updateData.expiryDate = expiry;
+        updateData.renewalStatus = null;
+      } else if (member.tier === "free") {
+        if (existing.status === "inactive" || existing.status === "pending_approval") {
+          updateData.status = "active";
+        }
+        updateData.renewalStatus = "none";
+      }
+    }
+
     await prisma.member.update({
       where: { id },
-      data: {
-        name: member.name,
-        phone: member.phone,
-        email: member.email || null,
-        tier: member.tier,
-        address: member.address || null,
-        birthDate: member.birthDate ? new Date(member.birthDate) : null,
-        profession: member.profession || null,
-        profilePictureUrl: (await ensureStorageUrl(member.profilePictureUrl, "members", id)) || null,
-      },
+      data: updateData,
     });
     updateTag("admin-stats");
     return true;
   } catch (error) {
     logger.error("Error in updateMemberAction:", error);
     return false;
+  }
+}
+
+export async function updateMemberTierAction(
+  id: string,
+  targetTier: "free" | "premium"
+): Promise<{ success: boolean; error?: string }> {
+  if (!await verifyMemberAdmin("manage_members")) {
+    logger.warn("Unauthorized attempt to update member tier");
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+  }
+
+  try {
+    const member = await prisma.member.findUnique({ where: { id } });
+    if (!member) {
+      return { success: false, error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
+    }
+
+    const now = new Date();
+    const updateData: Prisma.MemberUpdateInput = {
+      tier: targetTier,
+    };
+
+    if (targetTier === "premium") {
+      updateData.status = "active";
+      if (!member.joinedDate || isNaN(new Date(member.joinedDate).getTime())) {
+        updateData.joinedDate = now;
+      }
+      const expiry = new Date(now);
+      expiry.setFullYear(now.getFullYear() + 1);
+      updateData.expiryDate = expiry;
+      updateData.renewalStatus = null;
+    } else {
+      if (member.status === "inactive" || member.status === "pending_approval") {
+        updateData.status = "active";
+      }
+      if (!member.joinedDate || isNaN(new Date(member.joinedDate).getTime())) {
+        updateData.joinedDate = now;
+      }
+      const expiry = new Date(now);
+      expiry.setFullYear(now.getFullYear() + 1);
+      updateData.expiryDate = expiry;
+      updateData.renewalStatus = "none";
+    }
+
+    await prisma.member.update({
+      where: { id },
+      data: updateData,
+    });
+
+    updateTag("admin-stats");
+    return { success: true };
+  } catch (error) {
+    logger.error("Error in updateMemberTierAction:", error);
+    return { success: false, error: "মেম্বারশিপ প্ল্যান আপডেট করতে সমস্যা হয়েছে।" };
   }
 }
 

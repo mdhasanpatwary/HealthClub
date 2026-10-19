@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on health tips updates)
 
 export async function generateMetadata() {

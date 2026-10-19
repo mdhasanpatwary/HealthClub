@@ -20,6 +20,7 @@ import { buildBecomePartnerJsonLd } from "./becomePartnerSeo";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { toBanglaNums } from "@/lib/utils";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata(): Promise<Metadata> {

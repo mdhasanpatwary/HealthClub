@@ -22,6 +22,7 @@ import {
 import { generatePartnerCategoryJsonLd, getHighDensityPartnerCategoryFaqs } from "../../utils/hospitalJsonLd";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ type: string }>;

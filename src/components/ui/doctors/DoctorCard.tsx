@@ -4,11 +4,11 @@ import React from "react";
 import Link from "next/link";
 import {
   PhoneCall, Calendar, Clock, MapPin, Building2,
-  ShieldCheck, Info, ChevronRight
+  ShieldCheck, ChevronRight
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Card } from "@/components/ui/card";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { DoctorAvatar } from "./DoctorAvatar";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { getUpazilaLabel } from "@/data/feniLocations";
@@ -23,20 +23,18 @@ interface DoctorCardProps {
 
 export function DoctorCard({
   doctor: doc,
-  variant = "directory",
-  onDetailsClick,
   onSerialClick,
 }: DoctorCardProps) {
-  const isDirectory = variant === "directory";
   const clinicalScopeTags = getDoctorClinicalScope(doc);
+  const profileUrl = `/consultants/${encodeURIComponent(doc.slug || doc.id)}`;
 
   return (
-    <Card className="h-full flex flex-col justify-between overflow-hidden rounded-2xl border-border/80 bg-card hover:shadow-lg transition-all duration-300 group hover:border-primary/40">
-      <div className="p-3.5 sm:p-4 pb-2 sm:pb-2.5 space-y-2.5 sm:space-y-3 flex-1 flex flex-col justify-between">
-        {/* Doctor Header (Image + Basic Info) */}
-        <div className="flex items-start gap-3">
+    <Card className="h-full flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card hover:border-primary/50 hover:shadow-md transition-all duration-200 group">
+      <div className="p-4 sm:p-4.5 pb-2.5 space-y-3 flex-1 flex flex-col justify-between">
+        {/* Doctor Header (Image + Identity) */}
+        <div className="flex items-start gap-3 sm:gap-3.5">
           <Link
-            href={`/consultants/${encodeURIComponent(doc.slug || doc.id)}`}
+            href={profileUrl}
             prefetch={false}
             tabIndex={-1}
             aria-hidden="true"
@@ -45,55 +43,44 @@ export function DoctorCard({
             <DoctorAvatar
               src={doc.imageUrl}
               alt={doc.name}
-              className="h-16 w-16 sm:h-18 sm:w-18"
+              className="h-16 w-16 sm:h-18 sm:w-18 rounded-2xl shadow-2xs"
             />
           </Link>
-          <div className="space-y-0.5 sm:space-y-1 min-w-0 flex-1">
-            <div className="min-w-0">
-              <Link
-                href={`/consultants/${encodeURIComponent(doc.slug || doc.id)}`}
-                prefetch={false}
-                className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white leading-snug line-clamp-2 hover:text-primary transition-colors"
-                title={doc.name}
-              >
-                {doc.name}
-              </Link>
-            </div>
-            <p
-              className="text-[11px] sm:text-xs font-semibold text-primary leading-tight line-clamp-2 break-words"
-              title={doc.specialty}
+          <div className="space-y-0.5 min-w-0 flex-1">
+            <Link
+              href={profileUrl}
+              prefetch={false}
+              className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white leading-snug line-clamp-1 hover:text-primary transition-colors block"
+              title={doc.name}
             >
+              {doc.name}
+            </Link>
+            <p className="text-xs font-bold text-primary leading-tight line-clamp-1" title={doc.specialty}>
               {doc.specialty}
             </p>
-            {doc.degrees ? (
-              <p
-                className="text-[11px] sm:text-xs text-muted-foreground leading-tight line-clamp-2 h-[2.4em] overflow-hidden break-words"
-                title={doc.degrees}
-              >
+            {doc.degrees && (
+              <p className="text-[11px] text-muted-foreground leading-tight line-clamp-1" title={doc.degrees}>
                 {doc.degrees}
               </p>
-            ) : null}
+            )}
+            {doc.designation && (
+              <p className="text-xs text-foreground/80 font-medium leading-tight line-clamp-1 pt-0.5" title={doc.designation}>
+                {doc.designation}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Designation & Availability Row */}
-        <div className="flex flex-col gap-1.5">
-          <div className="bg-muted/40 rounded-xl px-2.5 py-1.5 sm:py-2 text-xs text-muted-foreground min-h-10 flex items-center overflow-hidden">
-            <p
-              className="font-medium leading-tight line-clamp-2 overflow-hidden break-words"
-              title={doc.designation}
-            >
-              {doc.designation || "বিশেষজ্ঞ চিকিৎসক"}
-            </p>
-          </div>
-          <div className="flex items-center justify-between gap-1.5 flex-wrap">
-            <DoctorAvailabilityBadge doctor={doc} size="sm" />
+        {/* Status, Room & Partner Badges */}
+        <div className="flex items-center justify-between gap-1.5 flex-wrap pt-0.5">
+          <DoctorAvailabilityBadge doctor={doc} size="sm" />
+          <div className="flex items-center gap-1.5 shrink-0">
             {doc.roomNo && (
               <span className="inline-flex items-center text-[10px] font-semibold text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-md border border-border/60">
                 {`রুম #${doc.roomNo}`}
               </span>
             )}
-            {isDirectory && doc.partnerId && (
+            {doc.partnerId && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <span>পার্টনার চেম্বার</span>
@@ -107,55 +94,43 @@ export function DoctorCard({
           <DoctorNoticeBanner notice={doc.notice} compact />
         )}
 
-        {/* Clinical Scope & Symptoms Section */}
+        {/* Clinical Scope Chips (Top 2-3 tags) */}
         {clinicalScopeTags.length > 0 && (
-          <div className="pt-0.5" aria-label="চিকিৎসা পরিধি ও উপসর্গসমূহ">
-            <div className="flex flex-wrap gap-1 items-center" role="list">
-              {clinicalScopeTags.slice(0, 3).map((tag, idx) => (
-                <span
-                  key={idx}
-                  role="listitem"
-                  className="inline-flex items-center text-[10px] sm:text-[11px] font-medium text-muted-foreground/90 bg-muted/60 dark:bg-muted/40 hover:text-foreground px-2 py-0.5 rounded-md border border-border/50 truncate max-w-full"
-                  title={tag}
-                >
-                  <span className="w-1 h-1 rounded-full bg-primary/70 mr-1.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{tag}</span>
-                </span>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-1 items-center" role="list">
+            {clinicalScopeTags.slice(0, 3).map((tag, idx) => (
+              <span
+                key={idx}
+                role="listitem"
+                className="inline-flex items-center text-[10px] sm:text-[11px] font-medium text-muted-foreground bg-muted/60 dark:bg-muted/40 px-2 py-0.5 rounded-md border border-border/50 truncate max-w-full"
+                title={tag}
+              >
+                <span className="w-1 h-1 rounded-full bg-primary/70 mr-1.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{tag}</span>
+              </span>
+            ))}
           </div>
         )}
 
-        {/* Chamber Schedule & Address with Upazila Badge / Visiting Hours */}
-        <div className="space-y-1 text-xs pt-0.5">
-          {isDirectory && (
-            <>
-              <div className="flex items-center justify-between gap-2 text-foreground font-medium min-w-0">
-                <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary shrink-0" />
-                  <span className="flex-1 truncate leading-snug" title={doc.chamberName}>
-                    {doc.chamberName}
-                  </span>
-                </div>
-                {doc.resolvedUpazila && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                    <MapPin className="h-2.5 w-2.5" />
-                    {getUpazilaLabel(doc.resolvedUpazila)}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground min-w-0">
-                <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-muted-foreground/80 shrink-0" />
-                <span className="flex-1 truncate leading-snug" title={doc.chamberAddress}>
-                  {doc.chamberAddress}
-                </span>
-              </div>
-            </>
-          )}
+        {/* Chamber Schedule Card */}
+        <div className="rounded-xl border border-border/60 bg-muted/30 dark:bg-muted/15 p-2.5 space-y-1.5 text-xs">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1 text-foreground font-semibold">
+              <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+              <span className="truncate" title={doc.chamberName}>
+                {doc.chamberName}
+              </span>
+            </div>
+            {doc.resolvedUpazila && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
+                <MapPin className="h-2.5 w-2.5" />
+                {getUpazilaLabel(doc.resolvedUpazila)}
+              </span>
+            )}
+          </div>
 
-          <div className="flex items-center justify-between gap-1.5 text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-2.5 py-1.5 rounded-lg font-medium text-[11px] sm:text-xs overflow-hidden">
-            <div className="inline-flex items-center gap-1.5 truncate min-w-0 flex-1">
-              <Calendar className="h-3.5 w-3.5 shrink-0" />
+          <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40 text-[11px]">
+            <div className="flex items-center gap-1.5 text-foreground/85 min-w-0 flex-1 truncate">
+              <Calendar className="h-3 w-3 text-primary shrink-0" />
               <span className="truncate" title={doc.visitingDays}>
                 {doc.visitingDays}
               </span>
@@ -165,67 +140,37 @@ export function DoctorCard({
                 {doc.consultationFee}
               </span>
             )}
-            <span className="text-emerald-400/80 dark:text-emerald-600 shrink-0">•</span>
-            <div className="inline-flex items-center gap-1.5 truncate shrink-0 max-w-[45%]">
-              <Clock className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate" title={doc.visitingHours}>
-                {doc.visitingHours}
-              </span>
-            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
+            <Clock className="h-3 w-3 text-muted-foreground/70 shrink-0" />
+            <span className="truncate" title={doc.visitingHours}>
+              {doc.visitingHours}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="border-t border-border/60 bg-muted/20 p-2 sm:p-2.5 grid grid-cols-2 gap-2 mt-auto">
-        {isDirectory ? (
-          <>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => onDetailsClick?.(doc)}
-              aria-label={`বিস্তারিত - ${doc.name}`}
-              className="h-8 sm:h-9 text-xs font-semibold rounded-xl border-border/80 hover:bg-muted cursor-pointer"
-            >
-              <Info className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              বিস্তারিত
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => onSerialClick(doc)}
-              aria-label={`সিরিয়াল কল - ${doc.name}`}
-              className="h-8 sm:h-9 text-xs font-semibold rounded-xl bg-primary hover:bg-primary/90 text-white shadow-xs cursor-pointer"
-            >
-              <PhoneCall className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              সিরিয়াল কল
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button
-              size="sm"
-              onClick={() => onSerialClick(doc)}
-              aria-label={`সিরিয়াল নিন - ${doc.name}`}
-              className="h-8 sm:h-9 text-xs font-semibold rounded-xl bg-primary hover:bg-primary/90 text-white shadow-xs cursor-pointer"
-            >
-              <PhoneCall className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              সিরিয়াল নিন
-            </Button>
-            <Link
-              href={`/consultants/${encodeURIComponent(doc.slug || doc.id)}`}
-              prefetch={false}
-              aria-label={`প্রোফাইল - ${doc.name}`}
-              className={buttonVariants({
-                variant: "outline",
-                size: "sm",
-                className: "h-8 sm:h-9 text-xs font-semibold rounded-xl border-border/80 hover:bg-muted cursor-pointer flex items-center justify-center",
-              })}
-            >
-              <span>প্রোফাইল</span>
-              <ChevronRight className="h-3.5 w-3.5 ml-1 text-muted-foreground" aria-hidden="true" />
-            </Link>
-          </>
-        )}
+      {/* Action Buttons: Direct Profile Link + Serial Hotline */}
+      <div className="border-t border-border/60 bg-muted/15 p-2.5 sm:p-3 grid grid-cols-2 gap-2 mt-auto">
+        <Link
+          href={profileUrl}
+          prefetch={false}
+          aria-label={`প্রোফাইল দেখুন - ${doc.name}`}
+          className="inline-flex items-center justify-center gap-1 h-9 text-xs font-bold rounded-xl border border-border/80 bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+        >
+          <span>প্রোফাইল দেখুন</span>
+          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
+        </Link>
+        <Button
+          size="sm"
+          onClick={() => onSerialClick(doc)}
+          aria-label={`সিরিয়াল কল - ${doc.name}`}
+          className="h-9 text-xs font-bold rounded-xl bg-primary hover:bg-primary-dark text-white shadow-xs cursor-pointer"
+        >
+          <PhoneCall className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+          সিরিয়াল কল
+        </Button>
       </div>
     </Card>
   );

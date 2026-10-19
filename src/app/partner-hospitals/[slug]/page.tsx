@@ -14,6 +14,7 @@ import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
+export const dynamicParams = false;
 
 // Pre-render all active partner hospital pages at build time
 export async function generateStaticParams() {

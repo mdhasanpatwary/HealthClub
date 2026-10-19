@@ -12,6 +12,7 @@ import {
   getDigitalShippingDetails,
 } from "@/lib/seo/productSchema";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata() {
@@ -275,7 +276,7 @@ export default async function MembershipPage() {
             </div>
             <div className="relative pt-8">
               <Link
-                href="/register"
+                href="/register?plan=free"
                 className={buttonVariants({
                   size: "lg",
                   className: "w-full",

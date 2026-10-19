@@ -2,17 +2,20 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import DoctorDirectory from "@/components/ui/DoctorDirectory";
+import DepartmentSpecialtyGrid from "@/components/consultants/DepartmentSpecialtyGrid";
 import ConsultantsGuide from "@/components/consultants/ConsultantsGuide";
 import ConsultantsFAQ from "@/components/consultants/ConsultantsFAQ";
 import HospitalDoctorQuickLinks from "@/components/consultants/HospitalDoctorQuickLinks";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { detectUpazilaFromText } from "@/data/feniLocations";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight } from "lucide-react";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
 import { generateConsultantsDirectoryJsonLd } from "./utils/consultantJsonLd";
 
+export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on doctor updates)
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -79,6 +82,16 @@ export default async function ConsultantsPage() {
   // Fetch doctors server-side (cached with ISR)
   const doctors = await getDoctorsAction();
 
+  // Precompute department and upazila counts server-side for SEO directory links
+  const departmentCounts: Record<string, number> = {};
+  const upazilaCounts: Record<string, number> = {};
+  for (const doc of doctors) {
+    const dept = doc.department || "other";
+    departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
+    const upz = doc.upazila || (doc.chamberAddress ? detectUpazilaFromText(doc.chamberAddress) : "feni-sadar");
+    upazilaCounts[upz] = (upazilaCounts[upz] || 0) + 1;
+  }
+
   // Structured Data for Google Rich Snippets & AI Search Engines (AEO & Speakable Specification)
   const jsonLdData = generateConsultantsDirectoryJsonLd({
     pageUrl: `${SITE_URL}/consultants`,
@@ -114,53 +127,41 @@ export default async function ConsultantsPage() {
           </div>
         </div>
 
-        {/* Highlight Banner / Notice */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5" />
+        {/* Sleek Trust & Feature Highlights Ribbon */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
+            <div className="h-7 w-7 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">
-                যাচাইকৃত বিশেষজ্ঞ
-              </h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">
-                শীর্ষ হাসপাতাল ও মেডিকেল কলেজের চিকিৎসক
-              </p>
+              <span className="font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</span>
+              <span className="text-muted-foreground text-[11px] hidden sm:inline ml-1.5">• শীর্ষ হাসপাতাল ও অভিজ্ঞ চিকিৎসক</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <PhoneCall className="h-5 w-5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
+            <div className="h-7 w-7 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <PhoneCall className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">
-                সরাসরি সিরিয়াল সুবিধা
-              </h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">
-                এক ক্লিকেই সিরিয়াল নম্বরে কল করার সুযোগ
-              </p>
+              <span className="font-bold text-foreground">সরাসরি সিরিয়াল সুবিধা</span>
+              <span className="text-muted-foreground text-[11px] hidden sm:inline ml-1.5">• তাৎক্ষণিক হটলাইন কল</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <HeartHandshake className="h-5 w-5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
+            <div className="h-7 w-7 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <HeartHandshake className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">
-                মেম্বার ডিসকাউন্ট
-              </h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">
-                প্রেসক্রিপশন টেস্টে ১০-৩০% পর্যন্ত ছাড়
-              </p>
+              <span className="font-bold text-foreground">১০-৩০% মেম্বার ছাড়</span>
+              <span className="text-muted-foreground text-[11px] hidden sm:inline ml-1.5">• প্রেসক্রিপশন টেস্টে সাশ্রয়</span>
             </div>
           </div>
         </div>
 
         {/* Interactive Directory Component */}
-        <div className="sm:bg-muted/30 sm:border sm:border-border/80 sm:rounded-3xl sm:p-8">
+        <section aria-label="ডাক্তার ডিরেক্টরি ও অনুসন্ধান">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted/20 rounded-3xl" />}>
             <DoctorDirectory
               doctors={doctors}
@@ -168,7 +169,13 @@ export default async function ConsultantsPage() {
               initialUpazila="all"
             />
           </Suspense>
-        </div>
+        </section>
+
+        {/* Server-Rendered (RSC) Medical Departments & Upazila Directory Links for 100% SEO Crawlability */}
+        <DepartmentSpecialtyGrid
+          departmentCounts={departmentCounts}
+          upazilaCounts={upazilaCounts}
+        />
 
         {/* Dedicated "হাসপাতাল অনুযায়ী ডাক্তার" Navigation Grid */}
         <HospitalDoctorQuickLinks variant="grid" />

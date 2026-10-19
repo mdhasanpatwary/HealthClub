@@ -13,6 +13,7 @@ import {
 
 // Pre-rendered static pages; busted on-demand via updateTag("doctors") or revalidatePath
 export const revalidate = false;
+export const dynamicParams = false;
 
 // Pre-render all active doctor pages at build time so zero CPU is spent on first visit
 export async function generateStaticParams() {

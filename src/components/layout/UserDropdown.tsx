@@ -74,7 +74,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
           <div className="text-xs text-muted-foreground truncate">{user.email || user.phone}</div>
         </div>
         <DropdownMenuSeparator />
-        
+
         {isAdmin ? (
           <>
             {user.adminRole === "shop_owner" ? (
@@ -124,9 +124,9 @@ export default function UserDropdown({ user }: UserDropdownProps) {
             </DropdownMenuItem>
           </>
         )}
-        
+
         <DropdownMenuSeparator />
-        
+
         <DropdownMenuItem
           onClick={handleLogout}
           variant="destructive"

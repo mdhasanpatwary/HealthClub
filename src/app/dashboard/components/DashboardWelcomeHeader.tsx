@@ -122,35 +122,35 @@ export function DashboardWelcomeHeader({
       {(user.status === "inactive" || user.status === "pending_payment") &&
         user.tier?.toLowerCase() === "premium" &&
         !user.bkashTxnId && (
-        <div className="bg-gradient-to-r from-rose-500/10 via-pink-500/5 to-amber-500/10 border-2 border-rose-500/30 dark:border-rose-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-in fade-in duration-200">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="h-10 w-10 rounded-xl bg-[#e2125d] text-white flex items-center justify-center shrink-0 shadow-md font-bold text-xs">
-              bKash
+          <div className="bg-gradient-to-r from-rose-500/10 via-pink-500/5 to-amber-500/10 border-2 border-rose-500/30 dark:border-rose-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-in fade-in duration-200">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <div className="h-10 w-10 rounded-xl bg-[#e2125d] text-white flex items-center justify-center shrink-0 shadow-md font-bold text-xs">
+                bKash
+              </div>
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-bold text-secondary dark:text-white flex items-center gap-2">
+                  <span>পেমেন্ট সম্পন্ন করুন</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-extrabold uppercase tracking-wide">
+                    {statusConfig.inactive.label}
+                  </span>
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  আপনার প্রিমিয়াম মেম্বারশিপ সক্রিয় করতে বিকাশ পেমেন্ট সম্পন্ন করুন।
+                </p>
+              </div>
             </div>
-            <div className="space-y-0.5">
-              <h3 className="text-sm font-bold text-secondary dark:text-white flex items-center gap-2">
-                <span>পেমেন্ট সম্পন্ন করুন</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-extrabold uppercase tracking-wide">
-                  {statusConfig.inactive.label}
-                </span>
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                আপনার প্রিমিয়াম মেম্বারশিপ সক্রিয় করতে বিকাশ পেমেন্ট সম্পন্ন করুন।
-              </p>
-            </div>
+            <Link
+              href={`/register/payment?memberId=${user.id}`}
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "bg-[#e2125d] hover:bg-[#c00f4f] text-white font-bold shadow-md w-full sm:w-auto cursor-pointer shrink-0"
+              )}
+            >
+              <CreditCard className="h-4 w-4 mr-1.5" />
+              এখনই পরিশোধ করুন
+            </Link>
           </div>
-          <Link
-            href={`/register/payment?memberId=${user.id}`}
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "bg-[#e2125d] hover:bg-[#c00f4f] text-white font-bold shadow-md w-full sm:w-auto cursor-pointer shrink-0"
-            )}
-          >
-            <CreditCard className="h-4 w-4 mr-1.5" />
-            এখনই পরিশোধ করুন
-          </Link>
-        </div>
-      )}
+        )}
 
       {/* Pending Approval Banner */}
       {user.status === "pending_approval" && (
