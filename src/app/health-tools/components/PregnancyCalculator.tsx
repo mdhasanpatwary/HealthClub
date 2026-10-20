@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -42,6 +42,15 @@ export function PregnancyCalculator() {
   const [scanDays, setScanDays] = useState("0");
 
   const [result, setResult] = useState<PregnancyCalculationResult | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const scrollToResult = () => {
+    setTimeout(() => {
+      if (resultRef.current) {
+        resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }, 100);
+  };
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,6 +84,7 @@ export function PregnancyCalculator() {
 
       const calcResult = calculateEddFromLmp(lmp, cycle);
       setResult(calcResult);
+      scrollToResult();
       trackEvent("health_tool_used", {
         tool_name: "pregnancy_edd",
         result_status: `LMP_T${calcResult.trimester}`,
@@ -111,6 +121,7 @@ export function PregnancyCalculator() {
 
       const calcResult = calculateEddFromUltrasound(scan, weeks, days);
       setResult(calcResult);
+      scrollToResult();
       trackEvent("health_tool_used", {
         tool_name: "pregnancy_edd",
         result_status: `US_T${calcResult.trimester}`,
@@ -131,14 +142,14 @@ export function PregnancyCalculator() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Input Form Card */}
-      <Card className="lg:col-span-5 border border-border/80 bg-background shadow-sm rounded-3xl">
-        <CardContent className="p-5 sm:p-7 space-y-6">
+      <Card className="lg:col-span-5 border border-border/80 bg-background shadow-sm rounded-2xl sm:rounded-3xl">
+        <CardContent className="p-4 sm:p-7 space-y-5 sm:space-y-6">
           <div className="space-y-1">
-            <h3 className="text-lg font-heading font-black text-secondary dark:text-white flex items-center gap-2">
-              <Baby className="h-5 w-5 text-pink-600" />
+            <h3 className="text-base sm:text-lg font-heading font-black text-secondary dark:text-white flex items-center gap-2">
+              <Baby className="h-5 w-5 text-pink-600 shrink-0" />
               <span>গর্ভকালীন ক্যালকুলেটর (ইডিডি)</span>
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               শেষ মাসিকের তারিখ (LMP) বা আল্ট্রাসনোগ্রাম রিপোর্ট দিয়ে সম্ভাব্য প্রসবের তারিখ হিসাব করুন
             </p>
           </div>
@@ -146,24 +157,24 @@ export function PregnancyCalculator() {
           {/* Method Selection (LMP vs Ultrasound) */}
           <div className="space-y-2">
             <Label className="text-xs font-semibold text-muted-foreground">
-              গণনার পদ্ধতি
+              গণনার পদ্ধতি নির্বাচন করুন
             </Label>
-            <div className="grid grid-cols-2 gap-2 bg-muted p-1 rounded-2xl">
+            <div className="grid grid-cols-2 gap-2 bg-muted/60 p-1 rounded-2xl">
               <button
                 type="button"
                 onClick={() => setMethod("lmp")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[42px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center text-center ${
                   method === "lmp"
                     ? "bg-background text-pink-600 shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                শেষ মাসিকের তারিখ (LMP)
+                মাসিকের তারিখ (LMP)
               </button>
               <button
                 type="button"
                 onClick={() => setMethod("ultrasound")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[42px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center text-center ${
                   method === "ultrasound"
                     ? "bg-background text-pink-600 shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -180,7 +191,7 @@ export function PregnancyCalculator() {
                 {/* LMP Date Input */}
                 <div className="space-y-1.5">
                   <Label htmlFor="lmp-date" className="text-xs font-semibold">
-                    শেষ মাসিকের প্রথম দিন (LMP)
+                    শেষ মাসিকের প্রথম দিন (LMP) <span className="text-rose-500">*</span>
                   </Label>
                   <Input
                     id="lmp-date"
@@ -189,7 +200,7 @@ export function PregnancyCalculator() {
                     max={getTodayLocalDateString()}
                     onChange={(e) => setLmpDate(e.target.value)}
                     required
-                    className="cursor-pointer"
+                    className="h-11 sm:h-10 text-base sm:text-sm rounded-xl cursor-pointer"
                   />
                   <p className="text-[11px] text-muted-foreground">
                     আপনার শেষ পিরিয়ড শুরুর প্রথম তারিখটি দিন
@@ -198,21 +209,28 @@ export function PregnancyCalculator() {
 
                 {/* Average Cycle Length */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="cycle-length" className="text-xs font-semibold">
-                    মাসিক চক্রের গড় স্থায়ীত্ব (দিন)
-                  </Label>
-                  <Input
-                    id="cycle-length"
-                    type="number"
-                    min="20"
-                    max="45"
-                    value={cycleLength}
-                    placeholder="28"
-                    onChange={(e) => setCycleLength(e.target.value)}
-                  />
-                  <p className="text-[11px] text-muted-foreground">
-                    স্বাভাবিকভাবে মাসিক চক্র ২৮ দিনের হয়ে থাকে।
-                  </p>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="cycle-length" className="text-xs font-semibold">
+                      মাসিক চক্রের গড় স্থায়ীত্ব
+                    </Label>
+                    <span className="text-[11px] text-muted-foreground font-mono">স্বাভাবিক: ২৮ দিন</span>
+                  </div>
+                  <div className="relative">
+                    <Input
+                      id="cycle-length"
+                      type="number"
+                      inputMode="numeric"
+                      min="20"
+                      max="45"
+                      value={cycleLength}
+                      placeholder="28"
+                      onChange={(e) => setCycleLength(e.target.value)}
+                      className="h-11 sm:h-10 text-base sm:text-sm rounded-xl pr-14"
+                    />
+                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground pointer-events-none">
+                      দিন
+                    </span>
+                  </div>
                 </div>
               </>
             ) : (
@@ -220,7 +238,7 @@ export function PregnancyCalculator() {
                 {/* Ultrasound Date */}
                 <div className="space-y-1.5">
                   <Label htmlFor="scan-date" className="text-xs font-semibold">
-                    আল্ট্রাসনোগ্রাম করার তারিখ
+                    আল্ট্রাসনোগ্রাম করার তারিখ <span className="text-rose-500">*</span>
                   </Label>
                   <Input
                     id="scan-date"
@@ -229,51 +247,64 @@ export function PregnancyCalculator() {
                     max={getTodayLocalDateString()}
                     onChange={(e) => setScanDate(e.target.value)}
                     required
-                    className="cursor-pointer"
+                    className="h-11 sm:h-10 text-base sm:text-sm rounded-xl cursor-pointer"
                   />
                 </div>
 
                 {/* Gestational Age at Scan */}
                 <div className="space-y-1.5">
                   <Label className="text-xs font-semibold">
-                    রিপোর্ট অনুযায়ী গর্ভকালীন বয়স
+                    রিপোর্ট অনুযায়ী গর্ভকালীন বয়স <span className="text-rose-500">*</span>
                   </Label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                    <div className="relative">
                       <Input
                         id="scan-weeks"
                         aria-label="রিপোর্ট অনুযায়ী গর্ভকালীন বয়স (সপ্তাহ)"
                         type="number"
+                        inputMode="numeric"
                         min="4"
                         max="42"
-                        placeholder="সপ্তাহ (যেমন: ১২)"
+                        placeholder="১২"
                         value={scanWeeks}
                         onChange={(e) => setScanWeeks(e.target.value)}
                         required
+                        className="h-11 sm:h-10 text-base sm:text-sm rounded-xl pr-14"
                       />
+                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground pointer-events-none">
+                        সপ্তাহ
+                      </span>
                     </div>
-                    <div>
+                    <div className="relative">
                       <Input
                         id="scan-days"
                         aria-label="রিপোর্ট অনুযায়ী গর্ভকালীন বয়স (দিন)"
                         type="number"
+                        inputMode="numeric"
                         min="0"
                         max="6"
-                        placeholder="দিন (০-৬)"
+                        placeholder="০"
                         value={scanDays}
                         onChange={(e) => setScanDays(e.target.value)}
+                        className="h-11 sm:h-10 text-base sm:text-sm rounded-xl pr-12"
                       />
+                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground pointer-events-none">
+                        দিন
+                      </span>
                     </div>
                   </div>
                   <p className="text-[11px] text-muted-foreground">
-                    আল্ট্রাসনোগ্রাম রিপোর্টে উল্লেখিত Gestational Age (GA) সপ্তাহ ও দিন দিন
+                    আল্ট্রাসনোগ্রাম রিপোর্টে উল্লেখিত Gestational Age (GA) সপ্তাহ ও দিন লিখুন
                   </p>
                 </div>
               </>
             )}
 
             <div className="flex gap-2 pt-2">
-              <Button type="submit" className="flex-1 font-bold bg-pink-600 hover:bg-pink-700 text-white">
+              <Button
+                type="submit"
+                className="flex-1 h-11 sm:h-10 font-bold bg-pink-600 hover:bg-pink-700 text-white rounded-xl cursor-pointer"
+              >
                 <Calendar className="mr-2 h-4 w-4" />
                 প্রসবের তারিখ দেখুন
               </Button>
@@ -283,6 +314,7 @@ export function PregnancyCalculator() {
                   variant="outline"
                   onClick={handleReset}
                   size="icon"
+                  className="h-11 sm:h-10 w-11 sm:w-10 rounded-xl cursor-pointer shrink-0"
                   aria-label="ক্যালকুলেটর রিসেট করুন"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -293,8 +325,10 @@ export function PregnancyCalculator() {
         </CardContent>
       </Card>
 
-      {/* Result Display Card */}
-      <PregnancyResultView result={result} />
+      {/* Result Display Card wrapped with ref for smooth mobile auto-scroll */}
+      <div ref={resultRef} className="lg:col-span-7 scroll-mt-20">
+        <PregnancyResultView result={result} />
+      </div>
     </div>
   );
 }

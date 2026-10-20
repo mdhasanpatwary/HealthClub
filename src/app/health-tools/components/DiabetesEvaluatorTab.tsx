@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,6 +22,7 @@ import { trackEvent } from "@/lib/analytics";
 import { DiabetesResultView } from "./DiabetesResultView";
 
 export function DiabetesEvaluatorTab() {
+  const resultRef = useRef<HTMLDivElement>(null);
   const [context, setContext] = useState<GlucoseContext>("fasting");
   const [unit, setUnit] = useState<GlucoseUnit>("mmol");
   const [inputValue, setInputValue] = useState("5.2");
@@ -29,6 +30,12 @@ export function DiabetesEvaluatorTab() {
   const [result, setResult] = useState<GlucoseEvaluationResult | null>(() =>
     evaluateBloodGlucose(5.2, "fasting", "mmol")
   );
+
+  const scrollToResult = () => {
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 100);
+  };
 
   const handleUnitChange = (newUnit: GlucoseUnit) => {
     if (newUnit === unit || context === "hba1c") return;
@@ -86,6 +93,7 @@ export function DiabetesEvaluatorTab() {
       result_status: `GLUCOSE_${evaluation.category}_${context}`,
     });
     toast.success("রক্তের শর্করার মূল্যায়ন সম্পন্ন হয়েছে!");
+    scrollToResult();
   };
 
   const handleReset = () => {
@@ -100,19 +108,20 @@ export function DiabetesEvaluatorTab() {
     setUnit(u);
     setInputValue(val.toString());
     setResult(evaluateBloodGlucose(val, ctx, u));
+    scrollToResult();
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
       {/* Form Input Section */}
-      <Card className="lg:col-span-5 border border-border/80 bg-background shadow-sm rounded-3xl overflow-hidden">
-        <CardContent className="p-5 sm:p-7 space-y-6">
+      <Card className="lg:col-span-5 border border-border/80 bg-background shadow-xs rounded-2xl sm:rounded-3xl overflow-hidden">
+        <CardContent className="p-4 sm:p-7 space-y-5">
           <div className="space-y-1">
-            <h3 className="text-lg font-heading font-black text-secondary dark:text-white flex items-center gap-2">
-              <Activity className="h-5 w-5 text-primary" />
+            <h3 className="text-base sm:text-lg font-heading font-black text-secondary dark:text-white flex items-center gap-2">
+              <Activity className="h-5 w-5 text-primary shrink-0" />
               <span>রক্তের শর্করার তথ্য দিন</span>
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
               খালি পেট, খাওয়ার পর বা ৩ মাসের গড় (HbA1c) রিপোর্ট অনুযায়ী মান দিন।
             </p>
           </div>
@@ -128,11 +137,11 @@ export function DiabetesEvaluatorTab() {
                 onClick={() => handleContextChange("fasting")}
                 className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-left cursor-pointer ${
                   context === "fasting"
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
+                    ? "border-primary bg-primary/10 text-primary shadow-xs"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 }`}
               >
-                <div className="font-bold text-secondary dark:text-white">
+                <div className="font-bold text-secondary dark:text-white text-xs">
                   খালি পেটে (FBS)
                 </div>
                 <div className="text-[10px] text-muted-foreground">
@@ -145,11 +154,11 @@ export function DiabetesEvaluatorTab() {
                 onClick={() => handleContextChange("post_meal")}
                 className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-left cursor-pointer ${
                   context === "post_meal"
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
+                    ? "border-primary bg-primary/10 text-primary shadow-xs"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 }`}
               >
-                <div className="font-bold text-secondary dark:text-white">
+                <div className="font-bold text-secondary dark:text-white text-xs">
                   খাওয়ার ২ ঘণ্টা পর
                 </div>
                 <div className="text-[10px] text-muted-foreground">
@@ -162,11 +171,11 @@ export function DiabetesEvaluatorTab() {
                 onClick={() => handleContextChange("random")}
                 className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-left cursor-pointer ${
                   context === "random"
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
+                    ? "border-primary bg-primary/10 text-primary shadow-xs"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 }`}
               >
-                <div className="font-bold text-secondary dark:text-white">
+                <div className="font-bold text-secondary dark:text-white text-xs">
                   র‍্যান্ডম সুগার (RBS)
                 </div>
                 <div className="text-[10px] text-muted-foreground">
@@ -179,11 +188,11 @@ export function DiabetesEvaluatorTab() {
                 onClick={() => handleContextChange("hba1c")}
                 className={`p-2.5 rounded-xl text-xs font-bold border transition-all text-left cursor-pointer ${
                   context === "hba1c"
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
+                    ? "border-primary bg-primary/10 text-primary shadow-xs"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 }`}
               >
-                <div className="font-bold text-secondary dark:text-white">
+                <div className="font-bold text-secondary dark:text-white text-xs">
                   HbA1c টেস্ট (%)
                 </div>
                 <div className="text-[10px] text-muted-foreground">
@@ -205,7 +214,7 @@ export function DiabetesEvaluatorTab() {
                   onClick={() => handleUnitChange("mmol")}
                   className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     unit === "mmol"
-                      ? "border-primary bg-primary text-white shadow-sm"
+                      ? "border-primary bg-primary text-white shadow-xs"
                       : "border-border/80 hover:bg-muted text-muted-foreground"
                   }`}
                 >
@@ -218,7 +227,7 @@ export function DiabetesEvaluatorTab() {
                   onClick={() => handleUnitChange("mgdl")}
                   className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     unit === "mgdl"
-                      ? "border-primary bg-primary text-white shadow-sm"
+                      ? "border-primary bg-primary text-white shadow-xs"
                       : "border-border/80 hover:bg-muted text-muted-foreground"
                   }`}
                 >
@@ -230,18 +239,18 @@ export function DiabetesEvaluatorTab() {
           )}
 
           {/* Presets */}
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-muted-foreground">
-              উদাহরণ মান:
+              উদাহরণ মান (ট্যাপ করে দেখুন):
             </Label>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth pb-1 -mx-1 px-1 touch-pan-x">
               {context === "hba1c" ? (
                 <>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-primary/30 hover:bg-primary/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-primary/30 hover:bg-primary/10 cursor-pointer"
                     onClick={() => applyPreset(5.3, "hba1c", "mmol")}
                   >
                     5.3% (স্বাভাবিক)
@@ -250,7 +259,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-orange-500/30 hover:bg-orange-500/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-orange-500/30 hover:bg-orange-500/10 cursor-pointer"
                     onClick={() => applyPreset(6.0, "hba1c", "mmol")}
                   >
                     6.0% (প্রাক-ডায়াবেটিস)
@@ -259,7 +268,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-red-500/30 hover:bg-red-500/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-red-500/30 hover:bg-red-500/10 cursor-pointer"
                     onClick={() => applyPreset(7.8, "hba1c", "mmol")}
                   >
                     7.8% (ডায়াবেটিস)
@@ -271,7 +280,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-primary/30 hover:bg-primary/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-primary/30 hover:bg-primary/10 cursor-pointer"
                     onClick={() => applyPreset(unit === "mmol" ? 5.1 : 92, context, unit)}
                   >
                     {unit === "mmol" ? "5.1" : "92"} (স্বাভাবিক)
@@ -280,7 +289,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-orange-500/30 hover:bg-orange-500/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-orange-500/30 hover:bg-orange-500/10 cursor-pointer"
                     onClick={() => applyPreset(unit === "mmol" ? 6.4 : 115, "fasting", unit)}
                   >
                     {unit === "mmol" ? "6.4" : "115"} (প্রাক-ডায়াবেটিস)
@@ -289,7 +298,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-red-500/30 hover:bg-red-500/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-red-500/30 hover:bg-red-500/10 cursor-pointer"
                     onClick={() => applyPreset(unit === "mmol" ? 8.9 : 160, "fasting", unit)}
                   >
                     {unit === "mmol" ? "8.9" : "160"} (ডায়াবেটিস)
@@ -298,7 +307,7 @@ export function DiabetesEvaluatorTab() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="text-[11px] h-7 px-2.5 rounded-lg border-amber-600/30 hover:bg-amber-600/10 cursor-pointer"
+                    className="shrink-0 text-xs h-8 px-2.5 rounded-lg border-amber-600/30 hover:bg-amber-600/10 cursor-pointer"
                     onClick={() => applyPreset(unit === "mmol" ? 3.4 : 61, context, unit)}
                   >
                     {unit === "mmol" ? "3.4" : "61"} (লো সুগার)
@@ -321,28 +330,34 @@ export function DiabetesEvaluatorTab() {
                   {context === "hba1c" ? "%" : unit === "mmol" ? "mmol/L" : "mg/dL"}
                 </span>
               </div>
-              <Input
-                id="glucose-val"
-                type="number"
-                step="0.1"
-                min="0.5"
-                max={context === "hba1c" ? 25 : unit === "mmol" ? 50 : 900}
-                placeholder="যেমন: ৫.৫"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                required
-                className="font-mono text-base font-semibold"
-              />
+              <div className="relative">
+                <Input
+                  id="glucose-val"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.1"
+                  min="0.5"
+                  max={context === "hba1c" ? 25 : unit === "mmol" ? 50 : 900}
+                  placeholder="যেমন: ৫.৫"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  required
+                  className="h-11 sm:h-10 font-mono text-base sm:text-lg font-bold pr-16"
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-muted-foreground pointer-events-none">
+                  {context === "hba1c" ? "%" : unit === "mmol" ? "mmol/L" : "mg/dL"}
+                </span>
+              </div>
               <p className="text-[11px] text-muted-foreground">
                 কাঙ্ক্ষিত স্বাভাবিক মাত্রা: {result ? result.targetRangeBn : ""}
               </p>
             </div>
 
             {/* Buttons */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-2 pt-1 sm:pt-2">
               <Button
                 type="submit"
-                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md h-11 cursor-pointer"
+                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-xs h-11 text-sm sm:text-base cursor-pointer active:scale-[0.99] transition-transform"
               >
                 <Sparkles className="h-4 w-4 mr-2" />
                 <span>শর্করার মাত্রা মূল্যায়ন করুন</span>
@@ -363,7 +378,7 @@ export function DiabetesEvaluatorTab() {
       </Card>
 
       {/* Results Section */}
-      <div className="lg:col-span-7 space-y-6">
+      <div ref={resultRef} className="lg:col-span-7 space-y-6 scroll-mt-28">
         {result && (
           <DiabetesResultView
             result={result}

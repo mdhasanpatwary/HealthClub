@@ -203,106 +203,107 @@ export default function HealthToolsPage() {
       <JsonLd data={jsonLdData} />
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-cyan-500/5 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background py-8 sm:py-16 border-b border-border/60">
-        <div className="absolute -top-32 -right-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-16 -left-32 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl" />
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-cyan-500/5 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background py-6 sm:py-14 border-b border-border/60">
+        <div className="absolute -top-32 -right-32 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-32 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-3 sm:space-y-4">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] sm:text-xs font-bold">
             <Calculator className="h-3.5 w-3.5" />
             <span>স্মার্ট স্বাস্থ্য মূল্যায়ন টুলস</span>
           </div>
 
-          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white">
+          <h1 className="font-heading text-xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
             ইন্টারেক্টিভ হেলথ ক্যালকুলেটরস
           </h1>
 
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">
             আপনার শরীরের বিএমআই, রক্তচাপ ও ডায়াবেটিস রেঞ্জ, দৈনিক পানির প্রয়োজনীয়তা, ক্যালোরি চাহিদা ও গর্ভকালীন অগ্রগতি সহজে জেনে নিন।
           </p>
 
-          <div className="flex justify-center pt-2">
+          <div className="flex justify-center pt-1 sm:pt-2">
             <HealthReportExportButton />
           </div>
         </div>
       </div>
 
       {/* Main Hub Tabs */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-12">
-        <Tabs defaultValue="bmi" className="w-full space-y-8">
-          <div className="flex justify-center">
-            <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto p-1.5 bg-muted/80 rounded-2xl gap-1">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-12 pb-28 sm:pb-16">
+        <Tabs defaultValue="bmi" className="w-full space-y-6 sm:space-y-8">
+          {/* Mobile Sticky Tab Navigator */}
+          <div className="sticky top-14 min-[992px]:top-16 z-30 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 py-2 sm:py-0 bg-background/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-b sm:border-b-0 border-border/40 sm:flex sm:justify-center">
+            <TabsList className="flex justify-start sm:justify-center items-center overflow-x-auto overflow-y-hidden sm:overflow-visible no-scrollbar scroll-smooth w-full sm:grid sm:grid-cols-5 max-w-3xl sm:mx-auto h-auto group-data-horizontal/tabs:h-auto p-1.5 bg-muted/90 rounded-2xl gap-1.5 sm:gap-1 border border-border/60 shadow-xs touch-pan-x">
               <TabsTrigger
                 value="bmi"
-                className="rounded-xl text-xs sm:text-sm font-bold data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm flex items-center justify-center gap-1.5 py-2.5"
+                className="shrink-0 min-w-[100px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm"
               >
                 <Scale className="h-4 w-4 shrink-0" />
-                <span className="truncate">বিএমআই</span>
+                <span>বিএমআই</span>
               </TabsTrigger>
               <TabsTrigger
                 value="bp-diabetes"
-                className="rounded-xl text-xs sm:text-sm font-bold data-[state=active]:bg-background data-[state=active]:text-rose-600 data-[state=active]:shadow-sm flex items-center justify-center gap-1.5 py-2.5"
+                className="shrink-0 min-w-[125px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-rose-600 data-[state=active]:shadow-sm"
               >
                 <HeartPulse className="h-4 w-4 shrink-0" />
-                <span className="truncate">রক্তচাপ ও সুগার</span>
+                <span>রক্তচাপ ও সুগার</span>
               </TabsTrigger>
               <TabsTrigger
                 value="water"
-                className="rounded-xl text-xs sm:text-sm font-bold data-[state=active]:bg-background data-[state=active]:text-cyan-600 data-[state=active]:shadow-sm flex items-center justify-center gap-1.5 py-2.5"
+                className="shrink-0 min-w-[105px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-cyan-600 data-[state=active]:shadow-sm"
               >
                 <Droplet className="h-4 w-4 shrink-0" />
-                <span className="truncate">পানির চাহিদা</span>
+                <span>পানির চাহিদা</span>
               </TabsTrigger>
               <TabsTrigger
                 value="calories"
-                className="rounded-xl text-xs sm:text-sm font-bold data-[state=active]:bg-background data-[state=active]:text-orange-600 data-[state=active]:shadow-sm flex items-center justify-center gap-1.5 py-2.5"
+                className="shrink-0 min-w-[100px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-orange-600 data-[state=active]:shadow-sm"
               >
                 <Flame className="h-4 w-4 shrink-0" />
-                <span className="truncate">ক্যালোরি</span>
+                <span>ক্যালোরি</span>
               </TabsTrigger>
               <TabsTrigger
                 value="pregnancy"
-                className="rounded-xl text-xs sm:text-sm font-bold data-[state=active]:bg-background data-[state=active]:text-pink-600 data-[state=active]:shadow-sm flex items-center justify-center gap-1.5 py-2.5 col-span-2 sm:col-span-1"
+                className="shrink-0 min-w-[125px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-pink-600 data-[state=active]:shadow-sm"
               >
                 <Baby className="h-4 w-4 shrink-0" />
-                <span className="truncate">গর্ভকালীন ইডিডি</span>
+                <span>গর্ভকালীন ইডিডি</span>
               </TabsTrigger>
             </TabsList>
           </div>
 
-          <TabsContent value="bmi" className="pt-2">
+          <TabsContent value="bmi" className="pt-1 sm:pt-2 outline-none">
             <BmiCalculator />
           </TabsContent>
 
-          <TabsContent value="bp-diabetes" className="pt-2">
+          <TabsContent value="bp-diabetes" className="pt-1 sm:pt-2 outline-none">
             <BpDiabetesEvaluator />
           </TabsContent>
 
-          <TabsContent value="water" className="pt-2">
+          <TabsContent value="water" className="pt-1 sm:pt-2 outline-none">
             <WaterIntakeCalculator />
           </TabsContent>
 
-          <TabsContent value="calories" className="pt-2">
+          <TabsContent value="calories" className="pt-1 sm:pt-2 outline-none">
             <CalorieCalculator />
           </TabsContent>
 
-          <TabsContent value="pregnancy" className="pt-2">
+          <TabsContent value="pregnancy" className="pt-1 sm:pt-2 outline-none">
             <PregnancyCalculator />
           </TabsContent>
         </Tabs>
 
         {/* Doctor Consultation Banner */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4 text-center sm:text-left">
-            <div className="h-14 w-14 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0 shadow-md">
-              <Stethoscope className="h-7 w-7" />
+        <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br sm:bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xs">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4 text-center sm:text-left">
+            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0 shadow-md">
+              <Stethoscope className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
             <div className="space-y-1">
               <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white">
                 বিশেষজ্ঞ ডাক্তারের পরামর্শ প্রয়োজন?
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                মেডিসিন, ডায়াবেটিস ও পুষ্টি বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল দেখুন ও ডিসকাউন্ট সুবিধায় সেবা নিন।
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                মেডিসিন, ডায়াবেটিস ও পুষ্টি বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল দেখুন ও মেম্বার ডিসকাউন্টে সেবা নিন।
               </p>
             </div>
           </div>
@@ -310,7 +311,7 @@ export default function HealthToolsPage() {
             href="/consultants"
             className={buttonVariants({
               size: "lg",
-              className: "shrink-0 w-full sm:w-auto font-bold",
+              className: "shrink-0 w-full sm:w-auto font-bold h-11 text-sm shadow-sm",
             })}
           >
             <span>ডাক্তারদের তালিকা দেখুন</span>

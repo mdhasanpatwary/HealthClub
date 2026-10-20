@@ -27,66 +27,66 @@ export function BpResultView({ result }: BpResultViewProps) {
   if (!result) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Main Result Card */}
       <Card
-        className={`border shadow-sm rounded-3xl overflow-hidden transition-all duration-300 ${result.bgColor} ${result.borderColor}`}
+        className={`border shadow-xs rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 ${result.bgColor} ${result.borderColor}`}
       >
-        <CardContent className="p-5 sm:p-7 space-y-6">
+        <CardContent className="p-4 sm:p-7 space-y-5">
           {/* Header Badge & Category */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <span className="text-[11px] uppercase tracking-wider font-bold text-muted-foreground">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-muted-foreground">
                 ক্লিনিক্যাল ফলাফল
               </span>
-              <h4 className="text-xl sm:text-2xl font-heading font-black text-secondary dark:text-white">
+              <h4 className="text-lg sm:text-2xl font-heading font-black text-secondary dark:text-white leading-tight">
                 {result.titleBn}
               </h4>
             </div>
-            <Badge className={`${result.badgeBg} font-bold text-xs py-1.5 px-3 rounded-full shrink-0 shadow-sm`}>
+            <Badge className={`${result.badgeBg} font-bold text-xs py-1 px-3 rounded-full shrink-0 self-start sm:self-auto shadow-xs`}>
               {result.badgeBn}
             </Badge>
           </div>
 
           {/* Numbers Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/60 text-center">
-              <span className="text-[11px] text-muted-foreground font-medium block">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-background/80 backdrop-blur-xs border border-border/60 text-center">
+              <span className="text-[10px] sm:text-[11px] text-muted-foreground font-medium block">
                 সিস্টোলিক
               </span>
-              <div className="text-xl sm:text-2xl font-black font-mono text-secondary dark:text-white">
+              <div className="text-lg sm:text-2xl font-black font-mono text-secondary dark:text-white">
                 {toBanglaNums(result.systolic)}
-                <span className="text-xs font-normal text-muted-foreground ml-1">mmHg</span>
+                <span className="text-[10px] sm:text-xs font-normal text-muted-foreground ml-1">mmHg</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/60 text-center">
-              <span className="text-[11px] text-muted-foreground font-medium block">
+            <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-background/80 backdrop-blur-xs border border-border/60 text-center">
+              <span className="text-[10px] sm:text-[11px] text-muted-foreground font-medium block">
                 ডায়াস্টোলিক
               </span>
-              <div className="text-xl sm:text-2xl font-black font-mono text-secondary dark:text-white">
+              <div className="text-lg sm:text-2xl font-black font-mono text-secondary dark:text-white">
                 {toBanglaNums(result.diastolic)}
-                <span className="text-xs font-normal text-muted-foreground ml-1">mmHg</span>
+                <span className="text-[10px] sm:text-xs font-normal text-muted-foreground ml-1">mmHg</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/60 text-center">
-              <span className="text-[11px] text-muted-foreground font-medium block">
+            <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-background/80 backdrop-blur-xs border border-border/60 text-center">
+              <span className="text-[10px] sm:text-[11px] text-muted-foreground font-medium block">
                 পালস প্রেসার
               </span>
-              <div className="text-xl sm:text-2xl font-black font-mono text-secondary dark:text-white">
+              <div className="text-lg sm:text-2xl font-black font-mono text-secondary dark:text-white">
                 {toBanglaNums(result.pulsePressure)}
-                <span className="text-xs font-normal text-muted-foreground ml-1">mmHg</span>
+                <span className="text-[10px] sm:text-xs font-normal text-muted-foreground ml-1">mmHg</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/60 text-center">
-              <span className="text-[11px] text-muted-foreground font-medium block">
+            <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-background/80 backdrop-blur-xs border border-border/60 text-center">
+              <span className="text-[10px] sm:text-[11px] text-muted-foreground font-medium block">
                 গড় ধমনী চাপ
               </span>
-              <div className="text-xl sm:text-2xl font-black font-mono text-secondary dark:text-white">
+              <div className="text-lg sm:text-2xl font-black font-mono text-secondary dark:text-white">
                 {toBanglaNums(result.meanArterialPressure)}
-                <span className="text-xs font-normal text-muted-foreground ml-1">mmHg</span>
+                <span className="text-[10px] sm:text-xs font-normal text-muted-foreground ml-1">mmHg</span>
               </div>
             </div>
           </div>
@@ -98,7 +98,7 @@ export function BpResultView({ result }: BpResultViewProps) {
 
           {/* Visual BP Spectrum Bar */}
           <div className="space-y-1.5 pt-1">
-            <div className="flex justify-between text-[10px] font-bold text-muted-foreground">
+            <div className="flex justify-between text-[9px] sm:text-[10px] font-bold text-muted-foreground px-0.5">
               <span>লো</span>
               <span>স্বাভাবিক</span>
               <span>উত্তোলিত</span>
@@ -106,7 +106,7 @@ export function BpResultView({ result }: BpResultViewProps) {
               <span>স্টেজ ২</span>
               <span>ক্রাইসিস</span>
             </div>
-            <div className="h-3.5 w-full bg-muted rounded-full overflow-hidden flex gap-0.5 p-0.5 border border-border/80">
+            <div className="h-3 sm:h-3.5 w-full bg-muted rounded-full overflow-hidden flex gap-0.5 p-0.5 border border-border/80">
               <div
                 className={`h-full flex-1 rounded-l-full ${
                   result.category === "hypotension" ? "bg-sky-500 ring-2 ring-sky-300" : "bg-sky-400/40"
@@ -143,20 +143,20 @@ export function BpResultView({ result }: BpResultViewProps) {
       </Card>
 
       {/* Interactive Clinical Guidance Sub-Tabs */}
-      <Card className="border border-border/80 bg-background shadow-sm rounded-3xl overflow-hidden">
-        <CardContent className="p-5 sm:p-7 space-y-6">
+      <Card className="border border-border/80 bg-background shadow-xs rounded-2xl sm:rounded-3xl overflow-hidden">
+        <CardContent className="p-4 sm:p-7 space-y-5">
           {/* Sub-tab Switchers */}
-          <div className="flex border-b border-border/80 pb-3 gap-2 overflow-x-auto scrollbar-none">
+          <div className="flex border-b border-border/80 pb-2.5 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth -mx-1 px-1 touch-pan-x">
             <button
               type="button"
               onClick={() => setActiveSubTab("action")}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                 activeSubTab === "action"
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
-              <HeartHandshake className="h-4 w-4" />
+              <HeartHandshake className="h-3.5 w-3.5" />
               <span>অ্যাকশন প্ল্যান</span>
             </button>
 
@@ -256,7 +256,7 @@ export function BpResultView({ result }: BpResultViewProps) {
                 href="/consultants"
                 className={buttonVariants({
                   size: "sm",
-                  className: "w-full sm:w-auto text-xs font-bold shrink-0",
+                  className: "w-full sm:w-auto text-xs font-bold shrink-0 h-10 px-4",
                 })}
               >
                 <span>ফেনীতে ডাক্তার খুঁজুন</span>

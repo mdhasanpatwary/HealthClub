@@ -91,7 +91,7 @@ export function HealthReportInputForm({
             placeholder="যেমন: মেম্বার"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="h-8 sm:h-9 text-xs"
+            className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
           />
         </div>
         <div className="space-y-1">
@@ -100,24 +100,26 @@ export function HealthReportInputForm({
           </Label>
           <Input
             type="number"
+            inputMode="numeric"
             min="5"
             max="120"
+            placeholder="৩০"
             value={age}
             onChange={(e) => setAge(e.target.value)}
-            className="h-8 sm:h-9 text-xs"
+            className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
           />
         </div>
         <div className="space-y-1">
           <Label className="text-[11px] sm:text-xs font-semibold">
             লিঙ্গ
           </Label>
-          <div className="grid grid-cols-2 gap-1 bg-muted p-0.5 rounded-lg h-8 sm:h-9 items-center">
+          <div className="grid grid-cols-2 gap-1 bg-muted p-1 rounded-xl h-10 sm:h-9 items-center">
             <button
               type="button"
               onClick={() => setGender("male")}
-              className={`text-[11px] sm:text-xs py-1 rounded-md font-semibold transition-all cursor-pointer ${
+              className={`text-xs py-1 rounded-lg font-semibold transition-all cursor-pointer h-full flex items-center justify-center ${
                 gender === "male"
-                  ? "bg-background text-primary shadow-xs"
+                  ? "bg-background text-primary shadow-xs font-bold"
                   : "text-muted-foreground"
               }`}
             >
@@ -126,9 +128,9 @@ export function HealthReportInputForm({
             <button
               type="button"
               onClick={() => setGender("female")}
-              className={`text-[11px] sm:text-xs py-1 rounded-md font-semibold transition-all cursor-pointer ${
+              className={`text-xs py-1 rounded-lg font-semibold transition-all cursor-pointer h-full flex items-center justify-center ${
                 gender === "female"
-                  ? "bg-background text-pink-600 shadow-xs"
+                  ? "bg-background text-pink-600 shadow-xs font-bold"
                   : "text-muted-foreground"
               }`}
             >
@@ -145,18 +147,18 @@ export function HealthReportInputForm({
             <Label className="text-[11px] sm:text-xs font-semibold">
               উচ্চতা
             </Label>
-            <div className="inline-flex text-[9px] bg-muted rounded p-0.5">
+            <div className="inline-flex text-[10px] bg-muted/80 rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => setUnit("ft")}
-                className={`px-1.5 py-0.5 rounded cursor-pointer ${unit === "ft" ? "bg-background text-primary font-bold shadow-xs" : "text-muted-foreground"}`}
+                className={`px-2 py-0.5 rounded-md cursor-pointer font-medium ${unit === "ft" ? "bg-background text-primary font-bold shadow-xs" : "text-muted-foreground"}`}
               >
                 ft/in
               </button>
               <button
                 type="button"
                 onClick={() => setUnit("cm")}
-                className={`px-1.5 py-0.5 rounded cursor-pointer ${unit === "cm" ? "bg-background text-primary font-bold shadow-xs" : "text-muted-foreground"}`}
+                className={`px-2 py-0.5 rounded-md cursor-pointer font-medium ${unit === "cm" ? "bg-background text-primary font-bold shadow-xs" : "text-muted-foreground"}`}
               >
                 cm
               </button>
@@ -166,26 +168,29 @@ export function HealthReportInputForm({
             <div className="grid grid-cols-2 gap-1.5">
               <Input
                 type="number"
+                inputMode="numeric"
                 placeholder="ফুট"
                 value={feet}
                 onChange={(e) => setFeet(e.target.value)}
-                className="h-8 sm:h-9 text-xs"
+                className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
               />
               <Input
                 type="number"
+                inputMode="numeric"
                 placeholder="ইঞ্চি"
                 value={inches}
                 onChange={(e) => setInches(e.target.value)}
-                className="h-8 sm:h-9 text-xs"
+                className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
               />
             </div>
           ) : (
             <Input
               type="number"
+              inputMode="decimal"
               placeholder="cm"
               value={cm}
               onChange={(e) => setCm(e.target.value)}
-              className="h-8 sm:h-9 text-xs"
+              className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
             />
           )}
         </div>
@@ -196,11 +201,12 @@ export function HealthReportInputForm({
           </Label>
           <Input
             type="number"
+            inputMode="decimal"
             step="0.5"
-            placeholder="kg"
+            placeholder="যেমন: ৬৫"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
-            className="h-8 sm:h-9 text-xs"
+            className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
           />
         </div>
       </div>
@@ -223,7 +229,7 @@ export function HealthReportInputForm({
               key={lvl.id}
               type="button"
               onClick={() => setActivityLevel(lvl.id)}
-              className={`py-1.5 px-2 rounded-xl text-center border font-medium transition-all cursor-pointer ${
+              className={`min-h-[38px] py-1.5 px-2 rounded-xl text-center border font-medium transition-all cursor-pointer flex items-center justify-center ${
                 activityLevel === lvl.id
                   ? "bg-primary/10 border-primary text-primary font-bold shadow-xs"
                   : "border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground"
@@ -245,17 +251,19 @@ export function HealthReportInputForm({
           <div className="grid grid-cols-2 gap-1.5">
             <Input
               type="number"
+              inputMode="numeric"
               placeholder="Sys"
               value={systolic}
               onChange={(e) => setSystolic(e.target.value)}
-              className="h-8 sm:h-9 text-xs"
+              className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
             />
             <Input
               type="number"
+              inputMode="numeric"
               placeholder="Dia"
               value={diastolic}
               onChange={(e) => setDiastolic(e.target.value)}
-              className="h-8 sm:h-9 text-xs"
+              className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
             />
           </div>
         </div>
@@ -271,18 +279,19 @@ export function HealthReportInputForm({
               onClick={() =>
                 setGlucoseContext((prev) => (prev === "fasting" ? "post_meal" : "fasting"))
               }
-              className="text-[9px] text-primary hover:underline font-semibold cursor-pointer"
+              className="text-[10px] text-primary hover:underline font-semibold cursor-pointer"
             >
               {glucoseContext === "fasting" ? "খালি পেট" : "খাওয়ার পর"}
             </button>
           </div>
           <Input
             type="number"
+            inputMode="decimal"
             step="0.1"
             placeholder="5.5"
             value={glucose}
             onChange={(e) => setGlucose(e.target.value)}
-            className="h-8 sm:h-9 text-xs"
+            className="h-10 sm:h-9 text-base sm:text-xs rounded-xl"
           />
         </div>
       </div>
@@ -292,7 +301,7 @@ export function HealthReportInputForm({
         <Button
           type="button"
           onClick={() => setMobileTab("preview")}
-          className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold py-2 rounded-xl text-xs gap-1.5 cursor-pointer"
+          className="w-full h-11 bg-secondary hover:bg-secondary/90 text-white font-bold py-2 rounded-xl text-xs sm:text-sm gap-1.5 cursor-pointer"
         >
           <span>রিপোর্ট প্রিভিউ ও প্রিন্ট দেখুন</span>
           <Eye className="h-3.5 w-3.5" />
