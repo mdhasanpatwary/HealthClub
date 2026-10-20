@@ -35,8 +35,19 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   // Dermatology
   "dr-fatematuz-zohra-antara": "dr-fatematuj-johra-ontra",
 
-  // Gastroenterology
+  // Gastroenterology & Hepatology
   "dr-ashim-kumar-saha": "assoc-prof-dr-osim-kumar-saha",
+  "dr-asim-kumar-saha": "assoc-prof-dr-osim-kumar-saha",
+  "osim-kumar-saha": "assoc-prof-dr-osim-kumar-saha",
+
+  // Medicine & Internal Care
+  "dr-zobayer-hossain": "dr-jobayer-hossain-tarek",
+  "dr-jobayer-hossain": "dr-jobayer-hossain-tarek",
+  "dr-zobayer-hossain-tarek": "dr-jobayer-hossain-tarek",
+  "zobayer-hossain": "dr-jobayer-hossain-tarek",
+
+  // Gynecology
+  "dr-nilufa-sultana-feni": "dr-nilufa-sultana",
 
   // Psychiatry
   "dr-mohammad-shahadat-hossain": "asst-prof-dr-mohammad-shahadat-hossain",
@@ -67,6 +78,17 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "dr-shmishtha-de-2": "dr-shmishtha-de",
 
   // Pediatrics
+  "dr-gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+  "gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+  "dr-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+  "dr-arman-bin-abdullah": "asst-prof-dr-arman-bin-abdullah",
+  "arman-bin-abdullah": "asst-prof-dr-arman-bin-abdullah",
+  "dr-jahangir-alam": "assoc-prof-dr-jahanggir-alam",
+  "jahangir-alam": "assoc-prof-dr-jahanggir-alam",
+  "concept-plus-dr-jahangir-alam": "assoc-prof-dr-jahanggir-alam",
+  "dr-bimal-chandra-das": "prof-dr-biml-chandra-das",
+  "dr-bimal": "prof-dr-biml-chandra-das",
+  "bimal-chandra-das": "prof-dr-biml-chandra-das",
   "dr-md-ziauddin-ahmed": "dr-piyas-kanti-pal",
   "dr-jannatul-ferdous-2": "dr-jannatul-ferdous",
 

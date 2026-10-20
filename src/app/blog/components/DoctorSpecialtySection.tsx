@@ -78,6 +78,10 @@ const DEPARTMENT_ICONS: Record<string, React.ElementType> = {
   "general-psychiatry": Brain,
   "child-adolescent-psychiatry": Sparkles,
   "addiction-counseling-psychiatry": ShieldCheck,
+  "gynae-obs-opd": UserCheck,
+  "pediatrics-opd": Baby,
+  "medicine-cardiology-opd": Stethoscope,
+  "surgery-ortho-ent-eye-opd": Activity,
 };
 
 export function DoctorSpecialtySection({
@@ -168,6 +172,50 @@ export function DoctorSpecialtySection({
                       `ফেনীর অভিজ্ঞ ${group.departmentNameBn || group.departmentNameEn} বিশেষজ্ঞ চিকিৎসকদের চেম্বার ও বিস্তারিত তালিকা।`}
                   </p>
                 </div>
+              </div>
+
+              {/* Structured Doctor Schedule & Roster Table */}
+              <div className="overflow-x-auto rounded-xl border border-border/70 bg-card shadow-xs">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-muted/70 text-foreground font-semibold border-b border-border">
+                    <tr>
+                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">ডাক্তার ও পদবি</th>
+                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">বিশেষত্ব ও ডিগ্রি</th>
+                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">রুম / চেম্বার</th>
+                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">সময়সূচি</th>
+                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right">ভিজিট / টিকেট</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/60">
+                    {(group.doctors || []).map((doc) => (
+                      <tr key={`table-${doc.id}`} className="hover:bg-muted/30 transition-colors">
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3">
+                          <Link
+                            href={doc.consultantProfileUrl || `/consultants/${doc.id}`}
+                            prefetch={false}
+                            className="font-semibold text-foreground hover:text-primary transition-colors block"
+                          >
+                            {doc.nameBn}
+                          </Link>
+                          <span className="text-[11px] text-primary font-medium block">{doc.designationBn}</span>
+                        </td>
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3">
+                          <span className="text-foreground block">{doc.specialtyBn}</span>
+                          <span className="text-[11px] text-muted-foreground block line-clamp-1">{doc.degreesBn}</span>
+                        </td>
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground whitespace-nowrap">
+                          {doc.chamberAddressBn.split(",")[0]}
+                        </td>
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground whitespace-nowrap">
+                          {doc.visitingHoursBn}
+                        </td>
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                          {doc.consultationFeeBn}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
 
               {/* Doctor Cards */}

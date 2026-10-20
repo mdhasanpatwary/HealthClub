@@ -278,6 +278,9 @@ export function generateDoctorJsonLd(
     jobTitle: doctor.designation || doctor.specialty,
     description: generateDoctorQuickSummary(doctor),
     priceRange: doctor.consultationFee || "৳৳",
+    feesAndCommissionsSpecification: doctor.consultationFee
+      ? `নতুন রোগী ও ফলোআপ কনসালটেশন ফি: ${doctor.consultationFee}`
+      : "চেম্বারের নিয়মিত নির্ধারিত ভিজিট ফি প্রযোজ্য",
     currenciesAccepted: "BDT",
     paymentAccepted: "Cash, bKash, Nagad, Rocket, Mobile Banking",
     isAcceptingNewPatients: doctor.isActive !== false,

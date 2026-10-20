@@ -3,17 +3,17 @@ import { FENI_SADAR_DOCTOR_GROUPS } from "./feniSadarProfiles";
 
 export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
   slug: "feni-sadar-hospital-guide",
-  titleBn: "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতাল সম্পূর্ণ গাইড ২০২৬: বহির্বিভাগ (OPD), জরুরি ও ভর্তি প্রক্রিয়া",
-  titleEn: "Feni 250-Bed General Hospital Complete Guide (2026) - OPD Schedule, Emergency Care, Admission & Diagnostics",
+  titleBn: "ফেনী সদর হাসপাতাল ডাক্তারের তালিকা ২০২৬: গাইনি, শিশু ও বহির্বিভাগ (OPD) টিকেট গাইড",
+  titleEn: "Feni Sadar Hospital Doctor List (2026): OPD Specialist Schedule, Gynae, Child & Ticket Guide",
   excerptBn:
-    "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগ (OPD) টিকেট সিস্টেম (৳১০), ডাক্তার শিডিউল, ইনডোর ভর্তি ও কেবিন ভাড়া, ২৪/৭ জরুরি বিভাগ, অ্যান্টিভেনম, বিনামূল্যে ওষুধ বিতরণ ও ডায়ালাইসিস সেবার পূর্ণাঙ্গ গাইড।",
+    "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগ (OPD) ডাক্তারের তালিকা, গাইনি ও শিশু বিশেষজ্ঞ শিডিউল, মাত্র ১০ টাকার টিকেট নিয়ম, ২৪/৭ জরুরি বিভাগ ও ইনডোর ভর্তি সেবার পূর্ণাঙ্গ গাইড ২০২৬।",
   excerptEn:
-    "Comprehensive guide to Feni 250-Bed District General Hospital: ৳10 outdoor OPD tickets, doctor schedules, indoor admission, cabins, 24/7 ER trauma care, snake antivenom, free medicines, and subsidized hemodialysis.",
+    "Comprehensive guide to Feni Sadar Hospital: OPD specialist doctor list (gynae, child, medicine, surgery), ৳10 outdoor tickets, 24/7 ER emergency hotline, indoor admission & diagnostics.",
   category: "hospital-guide",
   categoryNameBn: "হাসপাতাল ও ক্লিনিক গাইড",
   categoryNameEn: "Hospital & Clinic Guides",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-19",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -24,35 +24,81 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
     avatarUrl: "/images/member-card-logo.webp",
   },
   coverImage: "/images/blog/feni-sadar-hospital-guide.webp",
-  coverImageAlt: "Feni 250-Bed General District Hospital Guide 2026 - Health Club",
+  coverImageAlt: "Feni Sadar Hospital Doctor List OPD Schedule & Ticket Guide 2026 - Health Club",
   tags: [
-    "ফেনী সদর হাসপাতাল",
-    "feni 250 bed general hospital",
-    "ফেনী সদর হাসপাতাল ডাক্তার তালিকা",
-    "ফেনী সরকারি হাসপাতাল বহির্বিভাগ",
+    "ফেনী সদর হাসপাতাল ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল ডাক্তার লিস্ট",
+    "ফেনী হাসপাতালের তালিকা",
+    "ফেনী সদর হাসপাতাল আউটডোর টিকেট",
     "ফেনী সদর হাসপাতাল জরুরি বিভাগ",
-    "ফেনী সদর হাসপাতাল টিকেট কাউন্টার",
-    "ফেনী হাসপাতাল ডায়ালাইসিস",
-    "ফেনী সদর হাসপাতাল কেবিন ভাড়া",
+    "feni sadar hospital doctor list",
     "Health Club Feni Hospital",
   ],
   metaKeywords: [
-    "feni 250 bed general hospital",
-    "ফেনী সদর হাসপাতাল",
-    "ফেনী সদর হাসপাতাল ডাক্তার তালিকা",
-    "ফেনী সরকারি হাসপাতাল বহির্বিভাগ সময়সূচী",
+    "ফেনী সদর হাসপাতাল ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল ডাক্তার লিস্ট",
+    "ফেনী হাসপাতালের তালিকা",
+    "ফেনী সদর হাসপাতাল আউটডোর টিকেট",
+    "ফেনী সদর হাসপাতাল বহির্বিভাগ সময়সূচী",
     "ফেনী সদর হাসপাতাল জরুরি বিভাগ",
-    "ফেনী সদর হাসপাতাল টিকেট কাউন্টার",
-    "ফেনী সরকারি হাসপাতাল সেবা ও খরচ",
     "feni sadar hospital doctor list",
-    "feni govt hospital opd timing",
-    "feni sadar hospital emergency number",
-  
-    "feni sadar hospital",
-    "feni government hospital",
+    "feni sadar hospital gynae doctor list",
+    "feni sadar hospital child specialist doctor list",
+    "feni 250 bed general hospital",
     "sadar hospital opd ticket schedule",
-    "feni sadar hospital emergency",
+    "feni sadar hospital emergency number",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগে (OPD) মাত্র ১০ টাকার সরকারি টিকেটে গাইনি, শিশু, মেডিসিন, সার্জারি, অর্থোপেডিক, চক্ষু ও ইএনটি বিশেষজ্ঞ ডাক্তার দেখানো যায়। বহির্বিভাগ শুক্রবার ব্যতীত প্রতিদিন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত খোলা থাকে। সেন্ট্রাল টিকিট কাউন্টার সকাল ৮:০০ থেকে দুপুর ১:০০ পর্যন্ত চালু থাকে এবং হাসপাতালের জরুরি বিভাগ (ER হটলাইন: 0331-74011 / 01730-324785) সার্বক্ষণিক ২৪/৭ খোলা থাকে।",
+    directAnswerEn:
+      "Feni 250-Bed District General Hospital provides outpatient (OPD) specialist consultations across gynecology, pediatrics, medicine, surgery, and orthopedics for a ৳10 government ticket. OPD operates Saturday through Thursday from 8:30 AM to 2:30 PM (ticket counters open 8:00 AM to 1:00 PM), while the 24/7 emergency room (ER hotline: 0331-74011 / 01730-324785) remains open round-the-clock.",
+    quickTakeawaysBn: [
+      "বহির্বিভাগ ও জরুরি টিকিট ফি মাত্র ১০ টাকা; ইনডোর সাধারণ বেড ভর্তি ফি মাত্র ১৫ টাকা (বিনামূল্যে ওষুধ ও খাবার)।",
+      "গাইনি, শিশু, মেডিসিন ও সার্জারির বিসিএস কনসালটেন্ট চিকিৎসকরা বহির্বিভাগে নিয়মিত রোগী দেখেন।",
+      "শুক্রবার ও সরকারি ছুটির দিনে বহির্বিভাগ বন্ধ থাকলেও জরুরি বিভাগ ও ট্রমা সেন্টার ২৪ ঘণ্টা দিন-রাত খোলা থাকে।",
+      "সাপের কামড়ের সরকারি পলিভ্যালেন্ট অ্যান্টিভেনম ও জলাতঙ্কের ভ্যাকসিন জরুরি বিভাগে সম্পূর্ণ বিনামূল্যে প্রদান করা হয়।",
+      "হাসপাতালে পরীক্ষা সাময়িক অনুপলব্ধ থাকলে হেলথ ক্লাব কার্ডে পার্টনার ডায়াগনস্টিকে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "বহির্বিভাগ (OPD) বিশেষজ্ঞ ডাক্তার টিকিট",
+        serviceNameEn: "Outpatient (OPD) Specialist Ticket",
+        regularPriceRangeBn: "৳১০ (সরকারি ফি)",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "জরুরি বিভাগ (ER) টিকিট ও প্রাথমিক ট্রমা কেয়ার",
+        serviceNameEn: "24/7 Emergency Room (ER) Ticket",
+        regularPriceRangeBn: "৳১০ (সরকারি ফি)",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ইনডোর সাধারণ ওয়ার্ডে ভর্তি (বেড, খাবার ও ওষুধ)",
+        serviceNameEn: "General Indoor Ward Admission",
+        regularPriceRangeBn: "৳১৫ (সরকারি ফি)",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "পেয়িং কেবিন ভাড়া (দৈনিক রেট)",
+        serviceNameEn: "Paying Cabin (AC / Non-AC Daily)",
+        regularPriceRangeBn: "৳৩৭৫ - ৳৭০০ / দিন",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "সরকারি কিডনি হিমোডায়ালাইসিস সেশন",
+        serviceNameEn: "Subsidized Hemodialysis Session",
+        regularPriceRangeBn: "৳৪০০ - ৳৫০০ / সেশন",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn:
+      "ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল সরকারি স্বাস্থ্য অধিদপ্তরের (DGHS) অধীন পরিচালিত। রেফারেল ডায়াগনস্টিক পরীক্ষার ক্ষেত্রে ফেনী সদর পার্টনার সেন্টারে হেলথ ক্লাব মেম্বার ছাড় প্রযোজ্য।",
+  },
   keyHighlightsBn: [
     "মাত্র ১০ টাকার সরকারি টিকেটে মেডিসিন, সার্জারি, গাইনি, শিশু, চক্ষু, ইএনটি ও অর্থোপেডিক বিশেষজ্ঞ ডাক্তারদের বহির্বিভাগ কনসালটেশন।",
     "ঢাকা-চট্টগ্রাম মহাসড়কের মহিপাল ট্রানজিটের জরুরি ট্রমা ও সড়ক দুর্ঘটনায় নিচতলায় সার্বক্ষণিক ২৪/৭ জরুরি বিভাগ (ER) সেবা।",
@@ -176,7 +222,7 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
     services: [
       {
         name: "জরুরি বিভাগ (ER Hotline 24/7)",
-        phone: "01730-324785",
+        phone: "01730-324785, 0331-74011",
         note: "২৪ ঘণ্টা দিন-রাত সার্বক্ষণিক জরুরি চিকিৎসা, ট্রমা ও সাপের অ্যান্টিভেনম",
       },
       {
@@ -311,44 +357,44 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
   },
   faqs: [
     {
-      questionBn: "ফেনী সদর হাসপাতালের বহির্বিভাগে ডাক্তার দেখানোর সময়সূচি কী এবং টিকেটের ফি কত?",
-      questionEn: "What is the OPD schedule and consultation ticket fee at Feni 250-Bed General Hospital?",
+      questionBn: "ফেনী সদর হাসপাতালে ডাক্তার দেখানোর টিকিট ফি কত এবং আউটডোর টিকিট কাউন্টার সময়সূচি কী?",
+      questionEn: "What is the OPD consultation ticket fee and ticket counter schedule at Feni Sadar Hospital?",
       answerBn:
-        "ফেনী ২৫০ শয্যা জেনারেল হাসপাতালের বহির্বিভাগ (OPD) শুক্রবার ও সরকারি ছুটির দিন ব্যতীত প্রতিদিন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত খোলা থাকে। নিচতলার সেন্ট্রাল টিকেট কাউন্টার থেকে মাত্র ১০ টাকার সরকারি ফি দিয়ে মেডিসিন, সার্জারি, গাইনি, শিশু, চক্ষু, ইএনটি, চর্ম ও অর্থোপেডিক বিভাগের টিকিট সংগ্রহ করা যায়। টিকিট কাউন্টার সকাল ৮:০০ থেকে দুপুর ১:০০ পর্যন্ত খোলা থাকে।",
+        "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগে (OPD) ডাক্তার দেখানোর সরকারি টিকিট ফি মাত্র ১০ টাকা। নিচতলার সেন্ট্রাল টিকিট কাউন্টার (কাউন্টার ১ থেকে ৪) থেকে শুক্রবার ও সরকারি ছুটির দিন ব্যতীত প্রতিদিন সকাল ৮:০০ থেকে দুপুর ১:০০ পর্যন্ত টিকিট সংগ্রহ করা যায়। বহির্বিভাগের চিকিৎসকরা সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত মেডিসিন, সার্জারি, গাইনি, শিশু, চক্ষু, অর্থোপেডিক ও ইএনটি বিভাগে রোগী দেখেন।",
       answerEn:
-        "The Outpatient Department (OPD) at Feni 250-Bed District General Hospital operates Saturday through Thursday from 8:30 AM to 2:30 PM (closed Fridays and public holidays). Patients can obtain consultation tickets for just ৳10 from the ground floor central ticket counters (open 8:00 AM to 1:00 PM) for general medicine, surgery, gynecology, pediatrics, eye, ENT, dermatology, and orthopedics.",
+        "The consultation ticket fee for the Outpatient Department (OPD) at Feni Sadar Hospital is strictly ৳10. Central ticket counters on the ground floor operate Saturday through Thursday from 8:00 AM to 1:00 PM (closed Fridays and public holidays), while specialist doctors conduct OPD consultations from 8:30 AM to 2:30 PM.",
+    },
+    {
+      questionBn: "ফেনী সদর হাসপাতালে গাইনি ও প্রসূতি বহির্বিভাগে ডাক্তার কীভাবে দেখাবেন?",
+      questionEn: "How to consult Gynecology & Obstetrics specialist doctors at Feni Sadar Hospital OPD?",
+      answerBn:
+        "হাসপাতালের নিচতলার মহিলা টিকিট কাউন্টার থেকে ১০ টাকার গাইনি বহির্বিভাগ টিকিট কেটে ২য় তলায় গাইনি ও অ্যান্টিনেটাল কেয়ার ইউনিটে (রুম ২১১ ও ২১২) যেতে হবে। সেখানে বিসিএস গাইনি বিশেষজ্ঞ ও সার্জন ডা. রোকেয়া বেগম, ডা. নিলুফা সুলতানা ও ডা. নাসরিন আক্তার বানু নিয়মিত গর্ভবতী মায়েদের প্রসবপূর্ব চেকআপ, নরমাল প্রসব ও জরায়ুর চিকিৎসা প্রদান করেন।",
+      answerEn:
+        "Patients purchase a ৳10 gynecology OPD ticket from the ground floor female counter and proceed to the 2nd Floor Gynae & ANC OPD (Rooms 211 & 212). BCS consultant gynecologists provide antenatal care, normal delivery planning, and gynecological care from 8:30 AM to 2:30 PM.",
+    },
+    {
+      questionBn: "ফেনী সদর হাসপাতালে শিশু বিশেষজ্ঞ ডাক্তার কোন সময়ে বসেন এবং স্ক্যানু (SCANU) সুবিধা কেমন?",
+      questionEn: "When are pediatric specialists available at Feni Sadar Hospital OPD and how is the SCANU facility?",
+      answerBn:
+        "শিশু স্বাস্থ্য বহির্বিভাগে বিসিএস কনসালটেন্ট শিশু বিশেষজ্ঞ ডা. মো. মোজাম্মেল হোসাইন, ডা. মোজাম্মেল হক ও ডা. মোঃ আসিফুল আমিন প্রতিদিন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত নিচতলার শিশু রুমে (রুম ১০৫, ১০৬ ও ১০৭) রোগী দেখেন। এছাড়া অসুস্থ ও অপুষ্ট নবজাতকদের জন্য নিচতলায় বিশেষায়িত নিবিড় পরিচর্যা ইউনিট (SCANU) সার্বক্ষণিক ২৪ ঘণ্টা চালু রয়েছে।",
+      answerEn:
+        "Consultant pediatricians conduct outpatient examinations from 8:30 AM to 2:30 PM in ground-floor pediatric rooms 105, 106, and 107. Additionally, a specialized Special Care Newborn Unit (SCANU) operates 24/7 for critically ill, premature, or jaundiced neonates.",
+    },
+    {
+      questionBn: "শুক্রবার ও সরকারি ছুটির দিনে কি ফেনী সদর হাসপাতাল বহির্বিভাগ খোলা থাকে?",
+      questionEn: "Is Feni Sadar Hospital OPD open on Fridays and public holidays?",
+      answerBn:
+        "না, শুক্রবার এবং সরকারি ছুটির দিনে সদর হাসপাতালের বহির্বিভাগ (OPD) ও রুটিন টিকিট কাউন্টার বন্ধ থাকে। তবে হাসপাতালের নিচতলার জরুরি বিভাগ (ER), ট্রমা ড্রেসিং এবং জরুরি ওটি ২৪ ঘণ্টা দিন-রাত সার্বক্ষণিক খোলা থাকে। ছুটির দিনে যেকোনো জরুরি শারীরিক সমস্যায় সরাসরি জরুরি বিভাগে ১০ টাকার টিকিটে চিকিৎসা নেওয়া যায়।",
+      answerEn:
+        "No, the regular Outpatient Department (OPD) and ticket counters are closed on Fridays and national holidays. However, the ground-floor Emergency Room (ER), trauma center, and emergency OT operate 24/7 round-the-clock without interruption.",
     },
     {
       questionBn: "জরুরি বিভাগে সাপের কামড়ের অ্যান্টিভেনম ও কুকুরের কামড়ের জলাতঙ্ক টিকা কি পাওয়া যায়?",
       questionEn: "Are snake antivenom and post-exposure rabies vaccines available at the emergency department?",
       answerBn:
-        "হ্যাঁ, ফেনী সদর হাসপাতালের নিচতলার জরুরি বিভাগে বিষাক্ত সাপের কামড়ের (রাসেলস ভাইপার, কেউটে ও গোখরা) পলিভ্যালেন্ট অ্যান্টিভেনম এবং কুকুর, বিড়াল বা বানরের কামড়ে জলাতঙ্ক প্রতিরোধী অ্যান্টি-র‌্যাবিস ভ্যাকসিন (ARV) সম্পূর্ণ বিনামূল্যে ২৪ ঘণ্টা দিন-রাত সরকারি সরবরাহে মজুত থাকে। সাপে কামড়ালে ওঝার কাছে না গিয়ে সরাসরি জরুরি বিভাগে উপস্থিত হয়ে চিকিৎসা নেওয়া জীবন রক্ষায় অপরিহার্য।",
+        "হ্যাঁ, ফেনী সদর হাসপাতালের নিচতলার জরুরি বিভাগে বিষাক্ত সাপের কামড়ের (রাসেলস ভাইপার, কেউটে ও গোখরা) পলিভ্যালেন্ট অ্যান্টিভেনম এবং কুকুর, বিড়াল বা বানরের কামড়ে জলাতঙ্ক প্রতিরোধী অ্যান্টি-র‌্যাবিস ভ্যাকসিন (ARV) সম্পূর্ণ বিনামূল্যে ২৪ ঘণ্টা দিন-রাত সরকারি সরবরাহে মজুত থাকে। জরুরি হটলাইন: 01730-324785 অথবা 0331-74011।",
       answerEn:
-        "Yes, the 24/7 Emergency Room at Feni Sadar Hospital maintains a round-the-clock stock of polyvalent snake antivenom (effective against Russell's viper, krait, and cobra bites) as well as anti-rabies vaccines (ARV) for dog, cat, or monkey bites. Both life-saving emergency biologics are administered completely free of charge under government healthcare protocols.",
-    },
-    {
-      questionBn: "ইনডোর সাধারণ ওয়ার্ডে ভর্তি এবং পেয়িং কেবিনের সুযোগ-সুবিধা ও খরচ কেমন?",
-      questionEn: "What is the indoor general ward admission fee and paying cabin availability?",
-      answerBn:
-        "হাসপাতালে বিশেষজ্ঞ ডাক্তারের পরামর্শে মাত্র ১৫ টাকার টিকিট দিয়ে ইনডোর সাধারণ বেডে ভর্তি হওয়া যায়। সাধারণ বেডে থাকা, দিনে তিন বেলা সরকারি পুষ্টিকর খাদ্য এবং স্টক অনুযায়ী প্রয়োজনীয় ওষুধ সম্পূর্ণ বিনামূল্যে প্রদান করা হয়। এছাড়া রোগীদের জন্য রয়েছে পেয়িং কেবিন (নন-এসি দৈনিক ভাড়া প্রায় ৩৭৫ টাকা এবং এসি কেবিন দৈনিক ভাড়া প্রায় ৭০০ টাকা)। কেবিন খালি থাকা সাপেক্ষে তত্ত্বাবধায়ক বা আরএমও অফিসে আবেদন করে বরাদ্দ নিতে হয়।",
-      answerEn:
-        "Patients can be admitted to the indoor general wards upon physician recommendation for a nominal ৳15 admission ticket. General ward beds include free hospital lodging, three nutritious daily meals, and essential pharmaceuticals from hospital stocks. In addition, paying cabins (non-AC at approximately ৳375/day and AC at approximately ৳700/day) are available subject to room vacancies upon application to the Superintendent or RMO.",
-    },
-    {
-      questionBn: "হাসপাতালের কিডনি ডায়ালাইসিস ইউনিটে কীভাবে রেজিস্ট্রেশন করবেন এবং খরচ কত?",
-      questionEn: "How can kidney patients register for hemodialysis sessions and what are the subsidized costs?",
-      answerBn:
-        "ফেনী সদর হাসপাতালের ২য় তলায় ১০ শয্যা বিশিষ্ট আধুনিক কিডনি ডায়ালাইসিস ইউনিট পরিচালিত হচ্ছে। এখানে নেফ্রোলজিস্টের প্রেসক্রিপশন ও হেপাটাইটিস স্ক্রিনিং রিপোর্ট জমা দিয়ে রেজিস্ট্রেশন করতে হয়। বেসরকারি ক্লিনিকে প্রতি সেশনে ৩,০০০ থেকে ৪,৫০০ টাকা ব্যয় হলেও সদর হাসপাতালে সরকারি ভর্তুকিতে প্রতি সেশনের ইউজার ফি মাত্র ৪০০ থেকে ৫০০ টাকার মধ্যে। শিফট অনুযায়ী রোগীদের নিয়মিত ডায়ালিসিস শিডিউল প্রদান করা হয়।",
-      answerEn:
-        "The hospital operates a modern 10-bed hemodialysis unit on the 2nd floor under dedicated nephrology supervision. Patients register by submitting a consultant nephrologist prescription and mandatory viral hepatitis serology screens (HBsAg, Anti-HCV). While private commercial clinics charge ৳3,000 to ৳4,500 per session, the government hospital charges a subsidized nominal user fee of only ৳400 to ৳500 per session.",
-    },
-    {
-      questionBn: "বহির্বিভাগে ডাক্তার দেখানোর পর প্রেসক্রিপশনের সরকারি ওষুধ কীভাবে বিনামূল্যে সংগ্রহ করবেন?",
-      questionEn: "How do outpatient patients collect free government medicines from the central dispensary?",
-      answerBn:
-        "বহির্বিভাগের চিকিৎসক প্রেসক্রিপশনে সরকারি জেনেরিক ওষুধ লিখে দিলে সেই প্রেসক্রিপশন নিয়ে নিচতলার সেন্ট্রাল ডিসপেনসারি ড্রাগ কাউন্টারে জমা দিতে হয়। কাউন্টারের ফার্মাসিস্ট প্রেসক্রিপশনে সিল দিয়ে সরকারি স্টকে থাকা অ্যান্টিবায়োটিক, অ্যান্টি-আলসারেন্ট, প্যারাসিটামল, উচ্চ রক্তচাপ, ডায়াবেটিস, ভিটামিন ও খাবার স্যালাইন বিনামূল্যে সরবরাহ করেন।",
-      answerEn:
-        "When an OPD physician writes a government prescription, patients present the slip to the ground floor central dispensary drug counter. The hospital pharmacist verifies the slip, stamps the records, and dispenses essential government-stocked medications—including antibiotics, antacids, paracetamol, antihypertensives, oral hypoglycemics, vitamins, and ORS—entirely free of charge.",
+        "Yes, the 24/7 Emergency Room at Feni Sadar Hospital maintains a round-the-clock stock of polyvalent snake antivenom as well as anti-rabies vaccines (ARV). Both life-saving emergency biologics are administered completely free of charge. Hotline: 01730-324785 / 0331-74011.",
     },
     {
       questionBn: "হাসপাতালে কোনো পরীক্ষা বা টেস্টের ব্যবস্থা না থাকলে সাশ্রয়ী খরচে টেস্ট করানোর উপায় কী?",

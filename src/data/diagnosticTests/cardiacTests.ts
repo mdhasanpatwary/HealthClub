@@ -50,6 +50,11 @@ export const CARDIAC_TESTS: DiagnosticTestItem[] = [
       "2D Echo",
       "হার্ট আল্ট্রাসাউন্ড",
       "হৃদযন্ত্রের ইকো",
+      "ইকো টেস্ট করতে কত টাকা লাগে",
+      "ইকো টেস্টের খরচ",
+      "ইকোকার্ডিওগ্রাফি খরচ",
+      "Echo test cost",
+      "2D Echo price",
     ],
     category: "cardiac",
     categoryNameBn: "কার্ডিয়াক ও হৃদরোগ পরীক্ষা",
@@ -68,6 +73,12 @@ export const CARDIAC_TESTS: DiagnosticTestItem[] = [
     relevantDepartmentNameBn: "হৃদরোগ বিভাগ",
     popular: true,
     faqs: [
+      {
+        qBn: "ইকো টেস্ট করতে কত টাকা লাগে এবং হেলথ ক্লাব সুবিধা কী?",
+        aBn: "ফেনী সদর পার্টনার ডায়াগনস্টিক সেন্টারে ২ডি কালার ডপলার ইকোকার্ডিওগ্রাফির নিয়মিত ফি সাধারণত ৳১,৮০০ থেকে ৳২,৮০০ টাকা। হেলথ ক্লাব মেম্বারশিপ কার্ড দেখালে টেস্টটিতে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+        qEn: "How much does an Echo test cost and what is the Health Club benefit?",
+        aEn: "In Feni Sadar, a 2D color Doppler echocardiogram typically costs between ৳1,800 and ৳2,800. Health Club members receive a 10-30% discount at partner diagnostic centers.",
+      },
       {
         qBn: "ইজেকশন ফ্র্যাকশন (EF) কত থাকা স্বাভাবিক?",
         aBn: "একজন সুস্থ মানুষের হার্টের স্বাভাবিক ইজেকশন ফ্র্যাকশন সাধারণত ৫৫% থেকে ৭০% এর মধ্যে থাকে। ৫০% এর কম হলে হার্ট ফেইলিউর বা দুর্বল পাম্পিং বোঝায়।",

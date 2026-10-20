@@ -1,5 +1,5 @@
 import { Doctor, Partner } from "@/services/db";
-import { Sparkles, MapPin, Calendar, Phone, Percent, ShieldCheck } from "lucide-react";
+import { Sparkles, MapPin, Calendar, Phone, Percent, ShieldCheck, CreditCard } from "lucide-react";
 import { generateDoctorQuickSummary } from "@/data/doctorFaqData";
 
 interface DoctorQuickSummaryProps {
@@ -38,7 +38,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
       </p>
 
       {/* Quick Signal Feature Badges */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-border/60">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1 border-t border-border/60">
         <div className="flex items-center gap-2 p-2 rounded-xl bg-background/80 border border-border/50">
           <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
@@ -59,6 +59,16 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
           </div>
         </div>
 
+        <div className="flex items-center gap-2 p-2 rounded-xl bg-amber-500/10 border border-amber-500/25">
+          <CreditCard className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+          <div className="min-w-0">
+            <span className="text-[10px] text-amber-800 dark:text-amber-300 block">ভিজিট ফি</span>
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 truncate block">
+              {doctor.consultationFee || "চেম্বারের নিয়মিত ফি"}
+            </span>
+          </div>
+        </div>
+
         <div className="flex items-center gap-2 p-2 rounded-xl bg-background/80 border border-border/50">
           <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
@@ -69,7 +79,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+        <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 col-span-2 sm:col-span-1">
           <Percent className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <div className="min-w-0">
             <span className="text-[10px] text-emerald-800 dark:text-emerald-300 block">টেস্ট ডিসকাউন্ট</span>

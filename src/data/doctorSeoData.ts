@@ -156,6 +156,8 @@ export const DEPARTMENT_SYMPTOM_KEYWORDS_MAP: Record<string, string[]> = {
     "মাড়ি ফোলা ও ইনফেকশন",
     "আক্কেল দাঁতের ব্যথা",
     "রুট ক্যানেল ও ফিলিং",
+    "dentist feni",
+    "দাঁতের ডাক্তার ফেনী",
   ],
   diabetes: [
     "অনিয়ন্ত্রিত ডায়াবেটিস ও সুগার",
@@ -318,6 +320,9 @@ export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
     `${cleanName} chamber`,
     `${cleanName} feni`,
     `${cleanName} visiting time`,
+    `${cleanName} ভিজিট কত`,
+    `${cleanName} visit fee`,
+    `${cleanName} ফিস কত`,
     `${cleanSpec} ডাক্তার ফেনী`,
     `ফেনীতে ${cleanSpec} বিশেষজ্ঞ`,
     "ফেনী ডাক্তার সিরিয়াল নাম্বার",
@@ -337,15 +342,28 @@ export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
       `${cleanNameEn} serial`,
       `${cleanNameEn} appointment`,
       `${cleanNameEn} chamber`,
-      `${cleanNameEn} visiting time`
+      `${cleanNameEn} visiting time`,
+      `${cleanNameEn} visit fee`,
+      `${cleanNameEn} consultation fee`
     );
     if (chamber) {
       keywords.push(`${cleanNameEn} ${chamber}`);
+      keywords.push(`${chamber} ${cleanNameEn}`);
     }
   }
 
   if (doc.department) {
     keywords.push(doc.department);
+  }
+
+  if (doc.department === "dental" || /দাঁত|ডেন্টাল|dental/i.test(cleanSpec)) {
+    keywords.push(
+      "dentist feni",
+      "dentist in feni",
+      "dental doctor feni",
+      "ফেনী ডেন্টাল ডাক্তার",
+      "ফেনীতে ভালো ডেন্টিস্ট"
+    );
   }
 
   if (chamber) {

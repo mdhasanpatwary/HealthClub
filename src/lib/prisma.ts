@@ -54,7 +54,8 @@ const isLocalDb = Boolean(
   connectionString &&
     (connectionString.includes("localhost") ||
       connectionString.includes("127.0.0.1") ||
-      connectionString.includes(".local"))
+      connectionString.includes(".local") ||
+      connectionString.includes("sslmode=disable"))
 );
 
 const poolKey = `${connectionString}_ssl:${!isLocalDb}`;

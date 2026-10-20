@@ -6,18 +6,18 @@ import { FENI_TONSIL_CENTERS } from "./feniTonsilCenters";
 export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
   slug: "feni-tonsil-adenoid-surgery-cost-guide",
   titleBn:
-    "ফেনীতে টনসিল ও এডিনয়েড অপারেশন খরচ, আধুনিক পদ্ধতি ও ইএনটি বিশেষজ্ঞ সার্জন ২০২৬",
+    "টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬: কোবলেশন পদ্ধতি, খরচ ও সেরা ইএনটি সার্জন",
   titleEn:
-    "Tonsil & Adenoid Surgery Cost in Feni: Modern Coblation/Dissection, Recovery & ENT Surgeons 2026",
+    "Tonsillectomy Surgery Cost in Feni (2026): Coblation vs Dissection Packages & Top ENT Surgeons",
   excerptBn:
-    "ফেনীতে শিশুদের টনসিল ও এডিনয়েড অপারেশন খরচ (Tonsil & Adenoid Surgery Cost in Feni), কোবলেশন প্লাজমা বনাম প্রথাগত কোল্ড ডিসেকশন পদ্ধতি, স্লিপ অ্যাপনিয়া ও নাক ডাকার লক্ষণ, রিকভারি ডায়েট, শীর্ষ ইএনটি হাসপাতাল, সার্জন তালিকা এবং হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়ের পূর্ণাঙ্গ মেডিকেল গাইড।",
+    "টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬ (Tonsil Surgery Cost 2026): আধুনিক কোবলেশন প্লাজমা বনাম কোল্ড ডিসেকশন পদ্ধতি, শিশুদের এডিনয়েড সার্জারি খরচ (৳১২,০০০ - ৳৩৫,০০০), রিকভারি ডায়েট ও সেরা ইএনটি বিশেষজ্ঞ সার্জন তালিকা এবং হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
-    "Comprehensive medical guide to tonsillectomy and adenoidectomy costs in Feni Sadar: modern coblation plasma vs conventional cold knife surgery, pediatric sleep apnea, recovery timeline, ENT surgeons, and 10-30% Health Club member discounts.",
+    "Comprehensive 2026 medical cost guide for tonsillectomy and adenoidectomy in Feni: coblation plasma vs conventional cold knife surgery, pediatric sleep apnea, recovery timeline, ENT surgeons, and 10-30% Health Club member discounts.",
   category: "procedure-guide",
   categoryNameBn: "সার্জারি ও ইএনটি চিকিৎসা",
   categoryNameEn: "ENT Surgery & Procedures",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-09-28",
+  modifiedDate: "2026-10-19",
   readTimeBn: "১৪ মিনিট পাঠ",
   readTimeEn: "14 min read",
   author: {
@@ -31,8 +31,12 @@ export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
   coverImageAlt:
     "Tonsillectomy and Adenoid Surgery in Feni Sadar 2026",
   tags: [
-    "টনসিল অপারেশন খরচ ফেনী",
+    "টনসিল অপারেশন করতে কত টাকা খরচ হয়",
+    "টনসিল অপারেশন খরচ ২০২৬",
+    "টনসিল অপারেশন খরচ কত",
+    "ফেনীতে টনসিল অপারেশন খরচ",
     "এডিনয়েড সার্জারি ফেনী",
+    "কোবলেশন টনসিল সার্জারি খরচ",
     "টনসিল ডাক্তার ফেনী",
     "Tonsil surgery cost in Feni",
     "Tonsillectomy price Feni",
@@ -40,6 +44,9 @@ export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
     "Best ENT surgeons in Feni",
   ],
   metaKeywords: [
+    "টনসিল অপারেশন করতে কত টাকা খরচ হয়",
+    "টনসিল অপারেশন খরচ ২০২৬",
+    "টনসিল অপারেশন খরচ কত",
     "tonsil surgery cost in feni",
     "adenoid surgery price in feni",
     "tonsillectomy cost feni sadar",
@@ -63,8 +70,48 @@ export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
     "এডিনয়েড বৃদ্ধির কারণে শিশুদের মুখ দিয়ে শ্বাস নেওয়া, রাতে বিকট নাক ডাকা, স্লিপ অ্যাপনিয়া (OSA) এবং কানে পানি জমা বা গ্লু ইয়ার (Glue Ear) হতে পারে।",
     "অপারেশনের আগে শিশুর রক্তের জমাট বাঁধার ক্ষমতা নিশ্চিত করতে বিটি, সিটি ও পিটি-আইএনআর (BT/CT, PT-INR) এবং জেনারেল অ্যানেস্থেসিয়া ফিটনেস পরীক্ষা বাধ্যতামূলক।",
     "ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারিভাবে মাত্র ১০ টাকার টিকিটে অভিজ্ঞ আবাসিক ইএনটি সার্জনদের পরামর্শ ও নামমাত্র খরচে টনসিল অপারেশনের সুযোগ রয়েছে।",
-    "হেলথ ক্লাবের ডিজিটাল মেম্বার কার্ডধারীরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে প্রি-অপারেটিভ রক্ত পরীক্ষা ও এক্স-রেতে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় পেয়ে থাকেন।",
+    "হেলথ ক্লাবের ডিজিটাল মেম্বার কার্ডধারীরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে প্রি-অপারেটিভ রক্ত পরীক্ষা ও এক্স-রেতে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়) পেয়ে থাকেন।",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "২০২৬ সালে বাংলাদেশে ও ফেনী সদরে টনসিল অপারেশন করতে সাধারণত ১২,০০০ থেকে ৩৫,০০০ টাকা খরচ হয়। প্রথাগত কোল্ড নাইফ ডিসেকশন পদ্ধতিতে প্যাকেজ খরচ ১২,০০০ থেকে ১৮,০০০ টাকা এবং আধুনিক রক্তপাতহীন কম ব্যথাদায়ক কোবলেশন প্লাজমা পদ্ধতিতে খরচ ২৫,০০০ থেকে ৩৫,০০০ টাকা। এছাড়া শিশুদের টনসিল ও এডিনয়েড যৌথ অপারেশনে (T&A Package) খরচ ২২,০০০ থেকে ৩৪,০০০ টাকা। সরকারি ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে মাত্র ১০ টাকার বহির্বিভাগ টিকিটে নামমাত্র সরকারি খরচে অপারেশন সম্ভব। হেলথ ক্লাবের মেম্বার কার্ডে প্রি-অপারেটিভ রক্ত পরীক্ষা ও এক্স-রেতে সরাসরি ১০-৩০% মেম্বার ছাড় প্রযোজ্য।",
+    directAnswerEn:
+      "In 2026, tonsillectomy surgery in Bangladesh and Feni typically costs between BDT 12,000 and 18,000 for conventional cold knife dissection, and BDT 25,000 to 35,000 for advanced low-pain coblation plasma surgery. Combined tonsil & adenoid (T&A) procedures range from BDT 22,000 to 34,000. Subsidized care is available at Feni Sadar Hospital for a 10 BDT OPD ticket.",
+    quickTakeawaysBn: [
+      "প্রথাগত কোল্ড ডিসেকশন প্যাকেজ: ৳১২,০০০ - ৳১৮,০০০ (সুপ্রতিষ্ঠিত ও সাশ্রয়ী পদ্ধতি)।",
+      "আধুনিক কোবলেশন প্লাজমা সার্জারি: ৳২৫,০০০ - ৳৩৫,০০০ (রক্তপাতহীন, কম ব্যথা ও দ্রুত খাবার খাওয়ার সুযোগ)।",
+      "যৌথ টনসিল ও এডিনয়েড (T&A): ৳২২,০০০ - ৳৩৪,০০০ (শিশুদের নাক ডাকা ও স্লিপ অ্যাপনিয়া দূরীকরণ)।",
+      "হেলথ ক্লাব মেম্বার সুবিধা: ফেনী সদরের পার্টনার সেন্টারে প্রি-অপারেটিভ বিটি/সিটি, সিবিসি ও এক্স-রেতে ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "কনভেনশনাল কোল্ড নাইফ ডিসেকশন টনসিলেক্টমি",
+        serviceNameEn: "Conventional Cold Knife Dissection Tonsillectomy",
+        regularPriceRangeBn: "৳১২,০০০ - ৳১৮,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "আধুনিক কোবলেশন প্লাজমা টনসিলেক্টমি (লো-পেইন)",
+        serviceNameEn: "Coblation Plasma-Assisted Tonsillectomy",
+        regularPriceRangeBn: "৳২৫,০০০ - ৳৩৫,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কম্বাইন্ড টনসিলেক্টমি ও এডিনয়েডেক্টমি (T&A)",
+        serviceNameEn: "Combined Tonsillectomy & Adenoidectomy",
+        regularPriceRangeBn: "৳২২,০০০ - ৳৩৪,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "সরকারি সদর হাসপাতালে টনসিল অপারেশন",
+        serviceNameEn: "Government Subsidized Tonsillectomy at Sadar Hospital",
+        regularPriceRangeBn: "৳২,০০০ - ৳৫,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn:
+      "মেডিকেল তথ্য পর্যালোচনা: হেলথ ক্লাব ইএনটি ও পেডিয়াট্রিক সার্জারি এডিটোরিয়াল বোর্ড কর্তৃক সর্বশেষ আপডেটকৃত (অক্টোবর ২০২৬)।",
+  },
   introParagraphsBn: [
     "মানবদেহের গলার দুই পাশে অবস্থিত ডিম্বাকৃতির দুটি লিম্ফয়েড টিস্যু হলো **টনসিল (Palatine Tonsils)** এবং নাকের পেছনের অংশে গলার উপরিভাগে অবস্থিত টিস্যুটি হলো **এডিনয়েড (Adenoids)**। শৈশবে এগুলো শরীরের রোগ প্রতিরোধ ব্যবস্থার প্রথম প্রতিরক্ষা বলয় হিসেবে কাজ করে। তবে ঘন ঘন ব্যাকটেরিয়া বা ভাইরাসের আক্রমণে টনসিল ও এডিনয়েড দীর্ঘমেয়াদি সংক্রমণের কেন্দ্রস্থলে (Chronic Focus of Infection) পরিণত হলে উপকারের চেয়ে অপকারই বেশি হয়। ফেনী জেলার শিশু ও অভিভাবকদের মধ্যে টনসিল ও এডিনয়েডের প্রদাহ অন্যতম সাধারণ স্বাস্থ্য উদ্বেগ। তীব্র গলাব্যথা, খাবার গিলতে কষ্ট, ঢোক গিলতে গিয়ে কানের দিকে ব্যথা ছড়িয়ে পড়া এবং উচ্চমাত্রার জ্বরের পাশাপাশি শিশুদের ক্ষেত্রে রাতে বিকট শব্দে নাক ডাকা ও মুখ হাঁ করে ঘুমানো এডিনয়েড বৃদ্ধির প্রধান সতর্কবার্তা।",
     "টনসিল ফুলে গেলেই অপারেশন করতে হয় না; প্রাথমিক ও তীব্র ইনফেকশনে অ্যান্টিবায়োটিক ও ব্যথানাশক ওষুধ দিয়ে চিকিৎসা করা হয়। কিন্তু যখন ইনফেকশন বারবার ফিরে আসে এবং ওষুধের কার্যকারিতা নষ্ট হয়, তখন চিকিৎসাবিজ্ঞানের সর্বজনস্বীকৃত **প্যারাডাইস ক্রাইটেরিয়া (Paradise Criteria)** অনুযায়ী অপারেশনের সিদ্ধান্ত নেওয়া হয়। অর্থাৎ এক বছরে ৭ বারের বেশি, পরপর দুই বছর প্রতি বছর ৫ বার করে অথবা পরপর তিন বছর প্রতি বছর ৩ বার বা তার বেশি তীব্র টনসিলাইটিসের আক্রমণ ঘটলে অপারেশনের মাধ্যমে টনসিল অপসারণ (Tonsillectomy) করা অত্যন্ত জরুরি হয়ে পড়ে। এছাড়া টনসিলের পেছনে পুঁজ জমে ফোঁড়া তৈরি হওয়া (Peritonsillar Abscess / Quinsy) কিংবা টনসিল অতিরিক্ত বড় হয়ে শ্বাসনালী সংকুচিত করে ফেলাও জরুরি অপারেশনের প্রধান কারণ।",
@@ -128,12 +175,12 @@ export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
   },
   faqs: [
     {
-      questionBn: "ফেনীতে টনসিল ও এডিনয়েড অপারেশন করাতে মোট কত খরচ হয়?",
-      questionEn: "What is the total cost of tonsil and adenoid surgery in Feni?",
+      questionBn: "টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬ সালে?",
+      questionEn: "How much does tonsil and adenoid surgery cost in 2026?",
       answerBn:
-        "ফেনী সদর উপজেলায় প্রথাগত কোল্ড ডিসেকশন পদ্ধতিতে টনসিল অপারেশনের সাধারণ প্যাকেজ খরচ ১২,০০০ থেকে ১৮,০০০ টাকার মধ্যে হয়ে থাকে। আধুনিক রক্তপাতহীন কোবলেশন প্লাজমা টনসিলেক্টমিতে মোট ব্যয় হয় প্রায় ২৫,০০০ থেকে ৩৫,০০০ টাকা। এছাড়া টনসিল ও এডিনয়েড উভয়ই একসাথে অপারেশন (T&A Package) করালে মোট খরচ ২২,০০০ থেকে ৩৪,০০০ টাকা পর্যন্ত হতে পারে। হেলথ ক্লাবের মেম্বাররা প্রি-অপারেটিভ রক্ত পরীক্ষা ও এক্স-রেতে ১০% থেকে ৩০% ছাড় পান।",
+        "২০২৬ সালে বাংলাদেশে ও ফেনী সদরে প্রথাগত কোল্ড ডিসেকশন পদ্ধতিতে টনসিল অপারেশনের সাধারণ প্যাকেজ খরচ ১২,০০০ থেকে ১৮,০০০ টাকার মধ্যে হয়ে থাকে। আধুনিক রক্তপাতহীন কোবলেশন প্লাজমা টনসিলেক্টমিতে মোট ব্যয় হয় প্রায় ২৫,০০০ থেকে ৩৫,০০০ টাকা। এছাড়া শিশুদের টনসিল ও এডিনয়েড উভয়ই একসাথে অপারেশন (T&A Package) করালে মোট খরচ ২২,০০০ থেকে ৩৪,০০০ টাকা পর্যন্ত হতে পারে। ফেনী সদর হাসপাতালে সরকারি নামমাত্র খরচে ও হেলথ ক্লাব মেম্বার কার্ডে প্রি-অপারেটিভ রক্ত পরীক্ষা ও এক্স-রেতে সরাসরি ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
       answerEn:
-        "In Feni Sadar, conventional cold knife tonsillectomy typically costs between BDT 12,000 and 18,000. Advanced coblation plasma tonsillectomy ranges from BDT 25,000 to 35,000, while a combined tonsil and adenoid (T&A) package costs BDT 22,000 to 34,000. Health Club members receive 10% to 30% discounts on pre-operative tests.",
+        "In 2026, conventional cold knife tonsillectomy in Bangladesh and Feni typically costs between BDT 12,000 and 18,000. Advanced coblation plasma tonsillectomy ranges from BDT 25,000 to 35,000, while a combined tonsil and adenoid (T&A) package costs BDT 22,000 to 34,000. Health Club members receive 10% to 30% discounts on pre-operative tests.",
     },
     {
       questionBn: "টনসিল অপারেশন কি পুরোপুরি নিরাপদ? এটি করালে কি শরীরের রোগ প্রতিরোধ ক্ষমতা কমে যায়?",

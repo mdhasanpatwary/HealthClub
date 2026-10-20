@@ -7,9 +7,9 @@ export const FENI_TONSIL_SURGERY_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে টনসিল ও এডিনয়েড অপারেশন খরচ, আধুনিক পদ্ধতি ও মেম্বার ছাড় ২০২৬",
+  titleBn: "টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬: প্যাকেজ খরচ ও মেম্বার ছাড়",
   subtitleBn:
-    "ফেনী সদর উপজেলার অনুমোদিত ইএনটি হাসপাতাল ও ক্লিনিকে কোল্ড ডিসেকশন, আধুনিক কোবলেশন ও মাইক্রোডিভ্রাইডার টনসিল-এডিনয়েড সার্জারি, প্রি-অপারেটিভ রক্ত পরীক্ষা এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
+    "ফেনী সদর উপজেলার অনুমোদিত ইএনটি হাসপাতালে কোল্ড ডিসেকশন, আধুনিক কোবলেশন ও মাইক্রোডিভ্রাইডার টনসিল-এডিনয়েড সার্জারি, প্রি-অপারেটিভ রক্ত পরীক্ষা এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
   titleEn: "Tonsil & Adenoid Surgery Price Guide in Feni (2026)",
   subtitleEn:
     "Comprehensive pricing guide for tonsillectomy, coblation adenoid surgery, pre-operative blood profiling, and 10-30% Health Club member discounts in Feni Sadar.",

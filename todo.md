@@ -2963,4 +2963,142 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - ESLint passed with 0 errors.
        - All modified files strictly remain under the 500-line code limit.
 
+---
 
+## 📈 Phase 36: GSC Search Traffic Dominance & CTR Growth Engine (Low-Hanging Fruits, Sadar Hospital Hub & Surgeries)
+
+- [x] **TODO-341**: **Cataract Surgery & Lens Price 2026 CTR & Rich-Snippet Optimization (570+ Impressions Capture)**
+  - **Priority**: High (P1 - Immediate CTR Conversion & High Organic Impressions)
+  - **Target Queries**: `চোখের ছানি অপারেশন খরচ কত ২০২৬`, `ছানি অপারেশন লেন্সের দাম`, `চোখের ছানি অপারেশন খরচ কত`, `চোখের ছানি অপারেশন লেন্সের দাম` (>570 impressions, <1% CTR).
+  - **Files**: `src/data/blog/posts/feniCataractEyeSurgeryGuide.ts`, `src/data/blog/posts/feniCataractPricing.ts`, `src/data/blog/clusterNodesSurgeries.ts`, `src/app/blog/utils/blogDiagnosticMetadata.ts`, `backups/blog_posts_backup_2026-10-18.json`
+  - **Details**:
+    1. **Meta Title & SERP Snippet Rewrite for High CTR**:
+       - Updated title to: `চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | ফেনী ফ্যাকো সার্জারি গাইড`.
+       - Updated meta description to: `২০২৬ সালে চোখের সেলাইবিহীন ফ্যাকো ছানি অপারেশন প্যাকেজ খরচ এবং ফোল্ডেবল ও মাল্টিফোকাল লেন্সের দাম জানুন। ফেনী চক্ষু হাসপাতালের তথ্য এবং হেলথ ক্লাব মেম্বারদের বিশেষ সুবিধাসমূহ।`
+       - Updated English title to: `Cataract Surgery Cost in Feni (2026): Foldable Lens Prices, Phaco Packages & Top Eye Hospitals`.
+       - Enriched targeted tags and keywords matching high-volume Search Console query variations.
+    2. **H2 BLUF Direct Answer Capsule (40–60 words)**:
+       - Injected structured `geoAnswerCapsule` detailing realistic BDT package ranges in Feni Sadar (১৫,০০০ থেকে ৩৫,০০০ টাকা সাধারণ ফোল্ডেবল লেন্স, ৪০,০০০ থেকে ৭৫,০০০ টাকা প্রিমিয়াম মাল্টিফোকাল/টোরিক লেন্স, এবং ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে মাত্র ১০ টাকার বহির্বিভাগ টিকিটে সরকারি সেবা).
+    3. **Structured IOL Lens Types & Price Matrix**:
+       - Structured detailed comparison matrix including Monofocal, Toric, Multifocal, and Trifocal lenses, country of origin (India, USA, Germany: Alcon, Zeiss, Appasamy), regular market price ranges (`regularPriceRangeBn`), and strictly "১০-৩০% মেম্বার ছাড়" badges on pre-op diagnostic tests in Feni Sadar partner centers.
+    4. **FAQPage Schema & Conversational Headings**:
+       - Injected exact conversational Q&A pairs matching top search queries: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম কত?", "ছানি অপারেশনে লেন্সের দাম কত এবং কোন লেন্স সবচেয়ে ভালো?", "চোখের ছানি অপারেশন করতে কি হাসপাতালে ভর্তি থাকতে হয়?", "ছানি অপারেশনের পর কতদিন চোখে পানি বা সাবান লাগানো যাবে না?", "ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে ছানি অপারেশনের সরকারি খরচ কত?".
+    5. **Database & Backup Synchronization**:
+       - Synchronized PostgreSQL database record (`prisma.blogPost`) and updated the authoritative backup JSON (`backups/blog_posts_backup_2026-10-18.json`).
+    6. **Verification & Standards Compliance**:
+       - All modified files strictly remain under the 500-line code limit.
+       - Zero fixed Taka discounted price violations (strictly "১০-৩০% মেম্বার ছাড়").
+       - Zero partner claims outside Feni Sadar.
+       - TypeScript check (`npx tsc --noEmit`) and SERP/AEO/GEO audit passed with 100% compliance.
+
+- [x] **TODO-342**: **Feni 250-Bed General (Sadar) Hospital Outdoor Doctor Directory & Ticket Guide Hub**
+  - **Priority**: High (P1 - #1 Traffic & Click Driver on GSC with 400+ Impressions & 30+ Clicks)
+  - **Target Queries**: `ফেনী সদর হাসপাতাল ডাক্তারের তালিকা`, `ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা`, `ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা`, `ফেনী সদর হাসপাতাল ডাক্তার লিস্ট`, `ফেনী হাসপাতালের তালিকা`.
+  - **Files**: `src/data/blog/posts/feniSadarHospitalGuide.ts`, `src/data/blog/posts/feniSadarProfiles.ts`, `src/app/blog/components/DoctorSpecialtySection.tsx`, `src/app/blog/utils/blogHubHeaders.ts`, `src/data/blog/clusterNodes.ts`, `backups/blog_posts_backup_2026-10-18.json`
+  - **Details**:
+    1. **Complete Department-Wise Outdoor (OPD) Doctor Rosters & Structured Tables**:
+       - Restructured `feniSadarProfiles.ts` into 4 distinct OPD departments with verified doctors:
+         - গাইনি ও প্রসূতি বহির্বিভাগ (`gynae-obs-opd`): ডা. রোকেয়া বেগম, ডা. নিলুফা সুলতানা, ডা. নাসরিন আক্তার বানু, ডা. ফারজানা জেসমীন (রত্না)।
+         - শিশু স্বাস্থ্য বহির্বিভাগ (`pediatrics-opd`): ডা. মো. মোজাম্মেল হোসাইন, ডা. মোজাম্মেল হক, ডা. মোঃ আসিফুল আমিন, ডা. মোঃ নুরুল আবসার (মামুন)।
+         - মেডিসিন ও কার্ডিওলজি বহির্বিভাগ (`medicine-cardiology-opd`): ডা. মো. ইকবাল হোসেন ভূঁঞা (RMO), ডা. সাহাব উদ্দিন আহমেদ, ডা. মো. কামরুল হাসান, ডা. মো. মিজানুর রহমান।
+         - সার্জারি, অর্থোপেডিক, নাক-কান-গলা ও চক্ষু বহির্বিভাগ (`surgery-ortho-ent-eye-opd`): ডা. মো. নুরুল আমিন চৌধুরী, ডা. মো. জহিরুল ইসলাম, ডা. মো. শফিউল আলম, ডা. কাজী মোহাম্মদ সাইফুল ইসলাম, ডা. মো. তারেক আজিজ।
+       - Enhanced `DoctorSpecialtySection.tsx` to render a clean, high-density structured HTML `<table>` for each department showing Doctor Name & Designation, Degrees & Specialization, OPD Room, Visiting Hours, and Ticket Fee.
+    2. **Practical Patient & Ticket Information**:
+       - Documented central outdoor ticket counter details: strictly ৳10 ticket fee, ground floor counters 1-4, operating schedule (8:00 AM - 1:00 PM tickets, 8:30 AM - 2:30 PM consultations, Saturday to Thursday).
+       - Documented Friday & national holiday schedule: OPD closed, but 24/7 emergency room, trauma dressing, and emergency OT remain fully functional.
+       - Updated emergency room contacts: `01730-324785` and `0331-74011`.
+       - Free snake antivenom (polyvalent) and rabies post-exposure vaccines protocol documented.
+       - Documented external referral protocol: 10-30% Health Club member discounts on partner diagnostic centers in Feni Sadar when hospital reagents/machines are unavailable.
+    3. **FAQ Schema & BLUF Direct Answer Capsule**:
+       - Added structured `geoAnswerCapsule` (40-60 words BLUF, quick takeaways, reference fees table, verified note).
+       - Injected conversational FAQs answering exact GSC queries: "ফেনী সদর হাসপাতালে ডাক্তার দেখানোর টিকিট ফি কত এবং আউটডোর টিকিট কাউন্টার সময়সূচি কী?", "ফেনী সদর হাসপাতালে গাইনি ও প্রসূতি বহির্বিভাগে ডাক্তার কীভাবে দেখাবেন?", "ফেনী সদর হাসপাতালে শিশু বিশেষজ্ঞ ডাক্তার কোন সময়ে বসেন এবং স্ক্যানু (SCANU) সুবিধা কেমন?", "শুক্রবার ও সরকারি ছুটির দিনে কি ফেনী সদর হাসপাতাল বহির্বিভাগ খোলা থাকে?", "জরুরি বিভাগ (ER) কি ২৪ ঘণ্টা খোলা থাকে এবং সাপের কামড়ের অ্যান্টিভেনম কি পাওয়া যায়?".
+    4. **Database & Backup Synchronization**:
+       - Synchronized PostgreSQL database record (`prisma.blogPost`) and updated the authoritative backup JSON (`backups/blog_posts_backup_2026-10-18.json`).
+    5. **Verification & Standards Compliance**:
+       - All modified files strictly remain under the 500-line limit (`feniSadarProfiles.ts`: 313 lines, `feniSadarHospitalGuide.ts`: 419 lines, `DoctorSpecialtySection.tsx`: 367 lines).
+       - Zero fixed Taka discounted price violations (strictly "১০-৩০% মেম্বার ছাড়").
+       - Zero partner claims outside Feni Sadar (hospital doctors marked `partnerStatus: false`).
+       - TypeScript check (`npx tsc --noEmit`) and SERP/AEO/GEO audit passed with 100% compliance.
+
+- [x] **TODO-343**: **High-Intent Surgery Cost Guides Optimization (Varicocele, Tonsil, Hydrocele, Circumcision)**
+  - **Priority**: High (P1 - High Commercial Intent & Surgery Inquiries on GSC: 470+ Impressions Capture)
+  - **Target Queries**: `ভেরিকোসিল সার্জারি খরচ বাংলাদেশ` (283 imp, 6 clicks), `টনসিল অপারেশন করতে কত টাকা খরচ হয়` (84 imp), `হাইড্রোসিল অপারেশন খরচ বাংলাদেশ` (54 imp), `মুসলমানি করার খরচ` (56 imp).
+  - **Files**: `src/data/blog/posts/feniTonsilSurgeryGuide.ts`, `src/data/blog/posts/feniTonsilPricing.ts`, `src/data/blog/clusterNodesSurgeries.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Tonsillectomy & Adenoid Surgery Cost Guide (`feni-tonsil-adenoid-surgery-cost-guide`)**:
+       - Title & H1 updated to target: `টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬: কোবলেশন পদ্ধতি, খরচ ও সেরা ইএনটি সার্জন`.
+       - Title En: `Tonsillectomy Surgery Cost in Feni (2026): Coblation vs Dissection Packages & Top ENT Surgeons`.
+       - Injected BLUF Direct Answer Capsule (`geoAnswerCapsule`) breaking down exact package costs: Cold Knife Dissection (৳১২,০০০ - ৳১৮,০০০), Coblation Plasma (৳২৫,০০০ - ৳৩৫,০০০), Combined T&A (৳২২,০০০ - ৳৩৪,০০০), and Feni Sadar Hospital subsidized rates.
+       - Updated tags, meta keywords, and top conversational FAQ to answer exact search query: "টনসিল অপারেশন করতে কত টাকা খরচ হয় ২০২৬ সালে?".
+    2. **Varicocele & Hydrocele Surgery Cost Guide (`feni-hydrocele-varicocele-surgery-cost-guide`)**:
+       - Title & H1 updated to target: `ভেরিকোসিল সার্জারি খরচ বাংলাদেশ ও ফেনী হাইড্রোসিল অপারেশন গাইড ২০২৬: মাইক্রোসার্জারি ও সার্জন`.
+       - Title En: `Varicocele Surgery Cost in Bangladesh & Feni Hydrocele Surgery Guide 2026: Microsurgery vs Open Packages`.
+       - Injected BLUF Direct Answer Capsule (`geoAnswerCapsule`) breaking down: Microsurgical Subinguinal Varicocelectomy (৳২৫,০০০ - ৳৪৫,০০০ unilateral, ৳৩৫,০০০ - ৳৬০,০০০ bilateral), Open Varicocelectomy (৳১৫,০০০ - ৳২৮,০০০), Open Hydrocelectomy (৳১২,০০০ - ৳২২,০০০ private, ৳২,০০০ - ৳৫,০০০ Sadar Hospital).
+       - Injected target query tags & keywords: `ভেরিকোসিল সার্জারি খরচ বাংলাদেশ`, `হাইড্রোসিল অপারেশন খরচ বাংলাদেশ`, `ভেরিকোসিল অপারেশন খরচ কত`.
+       - Updated top conversational FAQs: "ভেরিকোসিল সার্জারি খরচ বাংলাদেশ ও ফেনীতে কত?", "হাইড্রোসিল অপারেশন খরচ বাংলাদেশে কত এবং সরকারি হাসপাতালে কেমন খরচ হয়?".
+    3. **Child Circumcision / Khatna Surgery Cost Guide (`feni-circumcision-khatna-cost-guide`)**:
+       - Title & H1 updated to target: `মুসলমানি করার খরচ ২০২৬: শিশুদের খাতনা, প্লাস্টিবেল রিং ও লেজার পদ্ধতি গাইড`.
+       - Title En: `Child Circumcision (Khatna) Cost Guide 2026: Plastibell Ring, Laser & Suture Methods in Feni`.
+       - Injected BLUF Direct Answer Capsule (`geoAnswerCapsule`) breaking down: Infant/Toddler Plastibell Ring Circumcision (৳৩,০০০ - ৳৫,৫০০), Conventional Cosmetic Suture (৳৪,৫০০ - ৳৮,০০০), Laser/Diathermy Circumcision (৳৫,৫০০ - ৳৯,৫০০), Sadar Hospital outpatient charge (৳২০০ - ৳৬০০).
+       - Injected target query tags & keywords: `মুসলমানি করার খরচ`, `মুসলমানি করার খরচ ২০২৬`, `শিশুর খাতনা খরচ`, `প্লাস্টিবেল খাতনা খরচ`.
+       - Updated top conversational FAQ: "মুসলমানি করার খরচ কত ২০২৬ সালে?".
+    4. **Surgery Cluster Nodes & llms.txt Sync**:
+       - Refreshed cluster node titles and subtitles in `clusterNodesSurgeries.ts` for all 3 surgery guides to align with the 2026 high-intent search queries.
+       - Regenerated `public/llms.txt` and `public/llms-full.txt` knowledge bases for AI engines (ChatGPT Search, Perplexity, Gemini).
+    5. **Database & Backup Synchronization**:
+       - Synchronized all 3 posts in PostgreSQL database (`BlogPost` table via Prisma) and updated authoritative backup `backups/blog_posts_backup_2026-10-18.json`.
+    6. **Verification & Standards Compliance**:
+       - Strictly show regular market price ranges (`regularPriceRangeBn`) and strictly "১০-৩০% মেম্বার ছাড়" text/badges (never fixed discounted Taka amounts).
+       - Strictly zero partner claims outside Feni Sadar.
+       - Maintained strict modularity: all 937 source files comply strictly with the 500-line code limit.
+       - TypeScript check (`npx tsc --noEmit`) and SERP/AEO/GEO audit passed with 100% compliance.
+
+- [x] **TODO-344**: **Branded Doctor Search Intent & Chamber Experience Optimization**
+  - **Priority**: Medium (P2 - Branded Navigational Intent & High CTR Doctor Queries)
+  - **Target Queries**: `গাজী গোলাম মোস্তফা ফেনী` (21% CTR), `dr arman bin abdullah` (160+ imp, 11+ clicks), `কনসেপ্ট প্লাস ফেনী ডাক্তার জাহাঙ্গীর আলম` (170 imp), `ডাঃ অসীম কুমার সাহা ফেনী`, `ফেনী শিশু বিশেষজ্ঞ ডাক্তার বিমল`, `ডাঃ নিলুফা সুলতানা ফেনী`, `ডা জোবায়ের হোসেন ফেনী`, `ভিজিট কত`.
+  - **Files**: `src/lib/seo/doctorPhoneticTokens.ts`, `src/lib/seo/doctorTransliteration.ts`, `src/lib/seo/doctorSchema.ts`, `src/data/doctorFaqData.ts`, `src/data/doctorSeoData.ts`, `src/data/doctorSlugAliases.ts`, `src/components/consultants/DoctorQuickSummary.tsx`, `src/components/consultants/DoctorChamberSchedule.tsx`, `src/components/consultants/DoctorProfileView.tsx`, `src/data/feniUniqueDoctors.json`
+  - **Details**:
+    1. **Chamber Name Keyword Association & Inverted Search Order**:
+       - Extracted dictionary of 18+ Feni chamber & clinic brands (`FENI_CHAMBER_BRANDS_MAP` in `doctorPhoneticTokens.ts`: কনসেপ্ট প্লাস, আল আকসা, ন্যাশনাল হার্ট ফাউন্ডেশন, মিশন হাসপাতাল, ফেনী ডায়াবেটিক সমিতি, ফেনী ম্যাক্স, প্যাসিফিক, লাইফ কেয়ার, উপশম, সাইকা, আলী নেওয়াজ, ফেনী মেডিকেল সেন্টার, ডাক্তার হায়দার ক্লিনিক, এস. এ. ডায়াগনস্টিক, ইত্যাদি).
+       - In `doctorTransliteration.ts`, generated bidirectional chamber-doctor query combinations: `${chamber} ${alias}`, `${chamber} ফেনী ${alias}` (e.g. `কনসেপ্ট প্লাস ফেনী ডাক্তার জাহাঙ্গীর আলম`), `${alias} ${chamber}`, `${chamber} ${alias} ভিজিট কত`.
+    2. **Phonetic Prefix Stripping & Doctor Nickname Matching**:
+       - Upgraded Bengali prefix stripping regex to accurately strip complex titles (`সহকারী অধ্যাপক ডাঃ`, `সহযোগী অধ্যাপক ডাঃ`, `অধ্যাপক ডা:`) down to clean names (`গাজী গোলাম মোস্তফা`, `জাহাঙ্গীর আলম`, `বিমল চন্দ্র দাস`, `আরমান-বিন আবদুল্লাহ`).
+       - Supported doctor shorthand/nicknames: `বিমল` / `ডাক্তার বিমল`, `গোলাম মোস্তফা` / `ডাঃ গোলাম মোস্তফা`, `জোবায়ের হোসেন` / `জোবায়ের হোসেন` (supporting both `য়` and `য়`), and unhyphenated `আরমান বিন আবদুল্লাহ`.
+    3. **"ভিজিট কত" (Consultation Fee) Direct Answer Snippet & Schema.org**:
+       - Added `feesAndCommissionsSpecification` to Schema.org `Physician` data detailing new vs follow-up consultation fees.
+       - Updated on-page `FAQPage` schema with explicit conversational question: `ফেনীতে ${cleanName}-এর ভিজিট ফি কত এবং সিরিয়াল কীভাবে বুক করবেন?`.
+       - Enhanced `DoctorQuickSummary.tsx` BLUF Direct Answer Capsule with a dedicated "ভিজিট ফি" badge.
+       - Upgraded `DoctorChamberSchedule.tsx` with a high-density "ভিজিট ফি বিবরণী (Consultation Fee)" card displaying breakdown for new patients vs follow-up patients with booking guidelines.
+       - Added prominent Chamber Name & Consultation Fee badges directly on the `DoctorProfileView.tsx` hero card above the fold.
+    4. **Canonical Doctor Slug Aliases & Database Synchronization**:
+       - Added canonical slug mappings in `doctorSlugAliases.ts` for all top search variations (`dr-gazi-golam-mostafa`, `dr-arman-bin-abdullah`, `dr-jahangir-alam`, `concept-plus-dr-jahangir-alam`, `dr-asim-kumar-saha`, `dr-bimal-chandra-das`, `dr-bimal`, `dr-zobayer-hossain`, `dr-nilufa-sultana`).
+       - Synchronized `nameEn`, verified chamber addresses, and consultation fees in both `src/data/feniUniqueDoctors.json` and PostgreSQL database (`Doctor` table).
+       - Regenerated `public/llms.txt` and `public/llms-full.txt` knowledge bases for AI engines (ChatGPT, Perplexity, Gemini).
+    5. **Verification & Standards Compliance**:
+       - Created modular `src/lib/seo/doctorPhoneticTokens.ts` (217 lines); kept all 938 source files strictly below the 500-line limit.
+       - Verified 100% SEO, AEO & GEO compliance across all files via `npm run audit:geo`.
+       - Verified TypeScript check with 0 errors via `npx tsc --noEmit`.
+
+- [x] **TODO-345**: **Diagnostic Test Prep & Fee Guides (Creatinine, EEG, GFR, Histopathology, BMD, Echo, Lipid)**
+  - **Priority**: Medium (P2 - Diagnostic Test Cost & Lab Preparation Inquiries)
+  - **Target Queries**: `সিরাম ক্রিয়েটিনিন টেস্ট খরচ` (81 imp), `eeg টেস্ট করতে কত টাকা লাগে` (65 imp), `জিএফআর টেস্ট খরচ কত` (57 imp), `হিস্টোপ্যাথলজি খরচ` (18 imp), `বিএমডি পরীক্ষা খরচ` (18 imp), `ইকো টেস্ট করতে কত টাকা লাগে` (15 imp), `কোলেস্টেরল পরীক্ষা খরচ কত` (11 imp).
+  - **Files**: `src/data/diagnosticTests/pathologyBiochem.ts`, `src/data/diagnosticTests/radiologyImaging.ts`, `src/data/diagnosticTests/cardiacTests.ts`, `src/data/diagnosticTests/cultureEndoscopyBiopsy.ts`, `src/app/tests/page.tsx`
+  - **Details**:
+    1. **Search Alias & Intent Enrichment**:
+       - Enriched search aliases and bilingual query variations across all 7 target tests: `সিরাম ক্রিয়েটিনিন টেস্ট খরচ`, `ক্রিয়েটিনিন টেস্ট খরচ`, `জিএফআর টেস্ট খরচ কত`, `কোলেস্টেরল পরীক্ষা খরচ কত`, `লিপিড প্রোফাইল টেস্ট খরচ`, `eeg টেস্ট করতে কত টাকা লাগে`, `ব্রেনের ইইজি`, `বিএমডি পরীক্ষা খরচ`, `হাড়ের ক্ষয়রোগ পরীক্ষা`, `ইকো টেস্ট করতে কত টাকা লাগে`, `হিস্টোপ্যাথলজি খরচ`, `বায়োপসি হিস্টোপ্যাথলজি খরচ`.
+       - Created a dedicated `egfr-kidney-filtration` entry (`ইজিএফআর - কিডনি ফিল্ট্রেশন রেট`) for CKD staging and filtration assessment.
+       - Added a dedicated `eeg-brain-neuro` entry (`ডিজিটাল ইইজি পরীক্ষা (Digital EEG - Electroencephalogram)`) addressing high-intent neurology diagnostic demand (65 GSC impressions).
+    2. **Clinical Patient Preparation Guidelines**:
+       - Documented exact, medically verified preparation rules: 10-12h overnight fasting for lipid profile/cholesterol, hydration and red meat moderation for creatinine/eGFR, shampooing and strictly zero hair oil/gel/pomade for EEG, holding calcium supplements for 24 hours prior to BMD DEXA scan, and prompt 10% buffered formalin fixation for surgical histopathology biopsies.
+       - Upgraded general patient preparation summary in `/tests` to a 4-column responsive grid covering Fasting, EEG & Imaging, Kidney Prep, and Medications & Biopsy.
+    3. **Regular Price Ranges & Member Discounts**:
+       - Configured realistic Feni Sadar market price ranges (`৳৩৫০-৳৫০০` for Creatinine, `৳৪০০-৳৬০০` for eGFR, `৳১,০০০-৳১,৫০০` for Lipid Profile, `৳১,৮০০-৳২,৮০০` for EEG, `৳২,০০০-৳৩,২০০` for BMD DEXA, `৳১,৮০০-৳২,৮০০` for Echo, `৳১,৫০০-৳৩,০০০` for Histopathology).
+       - Strictly adhered to the pricing rule: displayed regular market reference price ranges and strictly "১০-৩০% মেম্বার ছাড়" text/badges (never fixed discounted Taka amounts).
+       - Confirmed partner diagnostic centers strictly in Feni Sadar (Pacific Health Care, Life Care, Imperial Neurocare, Feni Max).
+    4. **AEO & Conversational FAQ Expansion**:
+       - Injected high-intent conversational FAQs into individual test models and the main `/tests` hub page answering natural voice/AEO queries with direct answer capsules.
+       - Injected all 7 high-performing target queries into `metadata.keywords` in `src/app/tests/page.tsx`.
+    5. **Verification & LLM Synchronization**:
+       - Regenerated `public/llms.txt` and `public/llms-full.txt` knowledge bases (now covering 192 cataloged tests).
+       - Verified 100% pass on `npm run audit:geo` and 0 errors on `npm run typecheck`.
+       - Verified all source files strictly adhere to the 500-line limit (all 5 files < 435 lines).

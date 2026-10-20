@@ -55,6 +55,13 @@ export const metadata: Metadata = {
   keywords: [
     "ডায়াগনস্টিক টেস্ট ক্যাটালগ",
     "ফেনী ডায়াগনস্টিক টেস্ট খরচ",
+    "সিরাম ক্রিয়েটিনিন টেস্ট খরচ",
+    "eeg টেস্ট করতে কত টাকা লাগে",
+    "জিএফআর টেস্ট খরচ কত",
+    "হিস্টোপ্যাথলজি খরচ",
+    "বিএমডি পরীক্ষা খরচ",
+    "ইকো টেস্ট করতে কত টাকা লাগে",
+    "কোলেস্টেরল পরীক্ষা খরচ কত",
     "ব্লাড টেস্ট প্রস্তুতি",
     "সিবিসি টেস্ট প্রাইস",
     "আল্ট্রাসনোগ্রাম খালি পেটে",
@@ -127,37 +134,47 @@ export default function TestsHubPage() {
             >
               <div className="flex items-center gap-2 text-foreground font-bold text-base">
                 <Clock className="h-4 w-4 text-primary" />
-                <span>রোগীদের জন্য সাধারণ প্রস্তুতি নির্দেশিকা (General Lab Rules):</span>
+                <span>রোগীদের জন্য সাধারণ প্রস্তুতি নির্দেশিকা (Clinical Preparation Rules):</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
                 <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-1">
                   <div className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                     <Info className="h-3.5 w-3.5" />
                     <span>খালি পেটে থাকা (Fasting)</span>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xs">
-                    ফাস্টিং ব্লাড সুগার ও লিপিড প্রোফাইলে রাত ১০টার পর পানি ছাড়া ভারী খাবার বন্ধ রাখুন। সকালে নাস্তার পূর্বে ল্যাবে রক্ত দিন।
+                    লিপিড প্রোফাইলে ১০-১২ ঘণ্টা এবং ফাস্টিং সুগারে ৮-১০ ঘণ্টা ফাস্টিং আবশ্যক। শুধু সাধারণ পানি পান করা যাবে।
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-teal-500/5 border border-teal-500/20 space-y-1">
-                  <div className="font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
+                <div className="p-3.5 rounded-xl bg-purple-500/5 border border-purple-500/20 space-y-1">
+                  <div className="font-bold text-purple-700 dark:text-purple-400 flex items-center gap-1.5">
                     <Info className="h-3.5 w-3.5" />
-                    <span>প্রস্রাবের চাপ (Full Bladder)</span>
+                    <span>ইইজি ও ইমেজিং (EEG & X-Ray)</span>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xs">
-                    তলপেট ও গর্ভাবস্থার আল্ট্রাসাউন্ডের জন্য টেস্টের ১ ঘণ্টা আগে ৩-৪ গ্লাস পানি পান করে স্বাভাবিক প্রস্রাবের বেগ বজায় রাখুন।
+                    ইইজির আগে শ্যাম্পু দিয়ে তেলমুক্ত চুল শুকিয়ে আসুন। এক্স-রে ও এমআরআই-এর পূর্বে সব ধাতব গয়না ও বেল্ট খুলে রাখুন।
                   </p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20 space-y-1">
                   <div className="font-bold text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
                     <Info className="h-3.5 w-3.5" />
-                    <span>মেডিকেল ওষুধ সেবন</span>
+                    <span>কিডনি ও জিএফআর (Kidney Prep)</span>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-xs">
-                    প্রেসার বা হার্টের নিয়মিত ওষুধ অল্প পানিতে খাওয়া যায়; তবে ডায়াবেটিসের ইনসুলিন বা বড়ি নাস্তার পর সুগারের ক্ষেত্রে সময়মতো নিন।
+                    ক্রিয়েটিনিন ও জিএফআরের আগে অতিরিক্ত রেড মিট পরিহার করুন এবং স্বাভাবিক পানি পান করে ল্যাবে রক্ত দিন।
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-teal-500/5 border border-teal-500/20 space-y-1">
+                  <div className="font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5" />
+                    <span>ওষুধ ও বায়োপসি (Meds & Biopsy)</span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed text-xs">
+                    বিএমডি স্ক্যানের ২৪ ঘণ্টা আগে ক্যালসিয়াম ট্যাবলেট বন্ধ রাখুন। সার্জিক্যাল বায়োপসি দ্রুত ১০% ফরমালিনে পাঠাতে হয়।
                   </p>
                 </div>
               </div>
@@ -292,6 +309,36 @@ export default function TestsHubPage() {
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   অ্যান্টিবায়োটিক চলমান অবস্থায় প্রস্রাবের নমুনা দিলে ওষুধ ব্যাকটেরিয়া মেরে ফেলে বা বৃদ্ধি স্তব্ধ করে দেয়, ফলে কালচার প্লেটে জীবাণু জন্মায় না এবং রিপোর্ট ভুল নেগেটিভ আসার আশঙ্কা তৈরি হয়।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>EEG টেস্ট করতে কত টাকা লাগে এবং কী কী প্রস্তুতি প্রয়োজন?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ফেনী সদরে ডিজিটাল ইইজি পরীক্ষার নিয়মিত বাজার খরচ সাধারণত ৳১,৮০০ থেকে ৳২,৮০০ টাকা। হেলথ ক্লাব মেম্বাররা ডিজিটাল কার্ড দেখালে নির্ধারিত ১০-৩০% মেম্বার ছাড় পান। পরীক্ষার আগের রাতে শ্যাম্পু দিয়ে চুল তেলমুক্ত ও পরিষ্কার রাখা আবশ্যক।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>সিরাম ক্রিয়েটিনিন, জিএফআর ও কোলেস্টেরল পরীক্ষা খরচ কত?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ফেনীতে সিরাম ক্রিয়েটিনিন টেস্ট খরচ ৳৩৫০-৳৫০০, জিএফআর (eGFR) ৳৪০০-৳৬০০ এবং কোলেস্টেরল ও লিপিড প্রোফাইল টেস্টের নিয়মিত খরচ ৳১,০০০-৳১,৫০০ টাকা। হেলথ ক্লাব মেম্বারশিপে প্রতিটিতে নিশ্চিত ১০-৩০% মেম্বার ছাড় পাওয়া যায়।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>ইকো টেস্ট, হিস্টোপ্যাথলজি ও বিএমডি পরীক্ষা করতে কত খরচ হয়?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ২ডি কালার ডপলার ইকো টেস্টে খরচ হয় ৳১,৮০০-৳২,৮০০, হিস্টোপ্যাথলজি বায়োপসিতে ৳১,৫০০-৳৩,০০০ এবং বিএমডি ডেক্সা স্ক্যানে খরচ হয় ৳২,০০০-৳৩,২০০ টাকা। ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বাররা ১০-৩০% ছাড় পান।
                 </p>
               </div>
             </div>

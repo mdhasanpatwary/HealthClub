@@ -817,14 +817,15 @@
     "degrees": "এমবিবিএস,বিসিএস (স্বাস্থ্য),ডিসিএইচ,এমডি(শিশু)",
     "designation": "অধ্যাপক,আব্দুল মালেক উকিল মেডিকেল কলেজ ও হাসপাতাল, নোয়াখালী,BMDC Reg No-A23463",
     "chamberName": "উপশম জেনারেল হাসপাতাল",
-    "chamberAddress": "মহিপাল, ফেনী",
+    "chamberAddress": "মহিপাল, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 05",
     "visitingDays": "প্রতিদিন",
     "visitingHours": "বিকাল ৪টা থেকে রাত ৮টা",
     "serialPhone": "01864846888",
     "consultationFee": "৳৭০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2026-08-03-6a70bcd0ac915.png",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Prof. Dr. Bimal Chandra Das"
   },
   {
     "id": "doc_fenir_119",
@@ -834,14 +835,15 @@
     "degrees": "এমবিবিএস,এফসিপিএস (শিশু)",
     "designation": "সহযোগী , অধ্যাপক,নোয়াখালী মেডিকেল কলেজ ও হাসপাতাল, নোয়াখালী., BMDC Reg No-A31449",
     "chamberName": "কনসেপ্ট প্লাস ডায়াগনস্টিক সেন্টার",
-    "chamberAddress": "কুমিল্লা বাসস্ট্যান্ড, মহিপাল, ফেনী",
+    "chamberAddress": "কুমিল্লা বাসস্ট্যান্ড, মহিপাল, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 04",
     "visitingDays": "প্রতিদিন",
     "visitingHours": "বিকাল ৩টা থেকে সন্ধ্যা ৭টা",
     "serialPhone": "01869865543",
     "consultationFee": "৳৬০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-09-29-68da4fc31d484.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Jahangir Alam"
   },
   {
     "id": "doc_fenir_696",
@@ -851,14 +853,15 @@
     "degrees": "এম.বি.বি.এস (এস.বি.এম.সি), বি.সি.এস (স্বাস্থ্য),ডি.সি.এইচ (শিশু স্বাস্থ্য)",
     "designation": "সহকারী , অধ্যাপক (শিশু বিভাগ) নোয়াখালী মেডিকেল কলেজ, নোয়াখালী",
     "chamberName": "আলী নেওয়াজ মেডিকেল হল",
-    "chamberAddress": "ট্রাঙ্ক রোড, ফেনী",
+    "chamberAddress": "ট্রাঙ্ক রোড, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 47",
     "visitingDays": "বুধবার, শুক্রবার, বৃহস্পতিবার",
     "visitingHours": "বিকাল 8টা থেকে রাত ৯টা",
     "serialPhone": "01711338149",
     "consultationFee": "৳৮০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-10-21-68f78aa1f3240.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Gazi Golam Mostafa"
   },
   {
     "id": "doc_fenir_392",
@@ -1089,14 +1092,15 @@
     "degrees": "এম বি বি এস ; বি সি এস ( স্বাস্থ্য ) এফ সি পি এস ( গাইনী এন্ড অবস্ ) প্রসূতি , স্ত্রীরোগ বিশেষজ্ঞ ও সার্জন ২৫০ শয্যা বিশিষ্ট আধুনিক সদর হাসপাতাল , ফেনী।",
     "designation": "বিশেষজ্ঞ চিকিৎসক",
     "chamberName": "সাইকা হেলথ কেয়ার",
-    "chamberAddress": "ট্রাঙ্ক রোড, ফেনী",
+    "chamberAddress": "ট্রাঙ্ক রোড, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 26",
     "visitingDays": "মঙ্গলবার, সোমবার, বুধবার, শনিবার",
     "visitingHours": "বিকাল ৪টা - সন্ধ্যা ৬টা",
     "serialPhone": "01971351270",
     "consultationFee": "৳৫০০ - ৳১,০০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-10-06-68e3530c2416d.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Nilufa Sultana"
   },
   {
     "id": "doc_fenir_723",
@@ -1394,15 +1398,16 @@
     "department": "pediatrics",
     "degrees": "এমবিবিএস; বিসিএস (স্বাস্থ্য) ডিসিএইচ; এফসিপিএস",
     "designation": "কনসালটেন্ট (বি এস এম এম ইউ)(শিশু),BMDC Reg No-A 49491",
-    "chamberName": "এস. এ. ডায়াগনস্টিক সেন্টার এস.এস.কে রোড ফেনী",
-    "chamberAddress": "ফেনী সদর, ফেনী",
+    "chamberName": "এস. এ. ডায়াগনস্টিক সেন্টার",
+    "chamberAddress": "এস.এস.কে রোড, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 32",
     "visitingDays": "বৃহস্পতিবার, মঙ্গলবার, রবিবার",
     "visitingHours": "বিকাল ৫টা থেকে রাত ৮টা",
     "serialPhone": "01714046577",
     "consultationFee": "৳৫০০ - ৳১,০০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-10-01-68dc6e57ab8ec.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Arman Bin Abdullah"
   },
   {
     "id": "doc_fenir_577",
@@ -2483,14 +2488,15 @@
     "degrees": "এমবিবিএস ; বিসিএস ( স্বাস্থ্য ) ; এফসিপিএস ( মেডিসিন ) ; ট্রেনিং ফেলো , গ্যাষ্ট্রোএন্টারোলজী ( চায়না ও থাইল্যান্ড )",
     "designation": "সহকারী , অধ্যাপক ( মেডিসিন বিভাগ ) কুমিল্লা মেডিকেল কলেজ হাসপাতাল কুমিল্লা ।BMDC Reg No-A 30540",
     "chamberName": "ফেনী ম্যাক্স ডায়াগনস্টিক সেন্টার",
-    "chamberAddress": "বড় মসজিদের উত্তর পাশে, ফেনী",
+    "chamberAddress": "বড় মসজিদের উত্তর পাশে, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 23",
     "visitingDays": "প্রতিদিন",
     "visitingHours": "বিকাল ৩টা - সন্ধ্যা ৬টা",
     "serialPhone": "01849933222",
     "consultationFee": "৳৮০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-09-28-68d9226f024e6.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Asim Kumar Saha"
   },
   {
     "id": "doc_fenir_303",
@@ -2822,15 +2828,16 @@
     "department": "medicine",
     "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এমডি (মেডিসিন), সার্টিফাইড ডায়াবেটোলজিস্ট (বারডেম), বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয়, ঢাকা। (এক্স)",
     "designation": "বিশেষজ্ঞ চিকিৎসক",
-    "chamberName": "ফেনী মেডিকেল সেন্টার জহিরিয়া মসজিদের পশ্চিম পাশে এস.এস.কে রোড ফেনী",
-    "chamberAddress": "ফেনী সদর, ফেনী",
+    "chamberName": "ফেনী মেডিকেল সেন্টার",
+    "chamberAddress": "জহিরিয়া মসজিদের পশ্চিম পাশে, এস.এস.কে রোড, ফেনী সদর, ফেনী",
     "roomNo": "রুম নং: 10",
     "visitingDays": "শনিবার, সোমবার, রবিবার, বৃহস্পতিবার, বুধবার",
     "visitingHours": "বিকাল ৪টা- রাত ৮টা",
     "serialPhone": "01841925695",
     "consultationFee": "৳৭০০",
     "imageUrl": "https://fenirdoctor.com/storage/doctor/doctor-2025-10-07-68e538c824d7a.jpg",
-    "isActive": true
+    "isActive": true,
+    "nameEn": "Dr. Zobayer Hossain Tarek"
   },
   {
     "id": "doc_fenir_889",

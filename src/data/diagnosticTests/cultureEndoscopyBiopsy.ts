@@ -313,8 +313,12 @@ export const CULTURE_BIOPSY_TESTS: DiagnosticTestItem[] = [
     aliases: [
       "Histopathology",
       "হিস্টোপ্যাথলজি",
+      "হিস্টোপ্যাথলজি খরচ",
+      "হিস্টোপ্যাথলজি টেস্ট খরচ কত",
       "বায়োপসি পরীক্ষা",
+      "বায়োপসি হিস্টোপ্যাথলজি খরচ",
       "Biopsy tissue test",
+      "histopathology test cost",
       "ক্যান্সার টিস্যু পরীক্ষা",
     ],
     category: "culture_biopsy",
@@ -334,6 +338,12 @@ export const CULTURE_BIOPSY_TESTS: DiagnosticTestItem[] = [
     relevantDepartmentNameBn: "সার্জারি ও হিস্টোপ্যাথলজি বিভাগ",
     popular: true,
     faqs: [
+      {
+        qBn: "ফেনীতে হিস্টোপ্যাথলজি খরচ কত এবং হেলথ ক্লাব মেম্বার সুবিধা কীভাবে পাবেন?",
+        aBn: "ফেনী সদর পার্টনার ডায়াগনস্টিক ল্যাবে নমুনার আকার (ছোট, মাঝারি বা বড় স্পেসিমেন) অনুযায়ী হিস্টোপ্যাথলজি বায়োপসি পরীক্ষার নিয়মিত খরচ সাধারণত ৳১,৫০০ থেকে ৳৩,০০০ টাকা। হেলথ ক্লাব মেম্বাররা নির্ধারিত ১০-৩০% ছাড় সুবিধা পান।",
+        qEn: "How much does a histopathology test cost in Feni and how does member discount work?",
+        aEn: "In Feni Sadar partner pathology centers, routine surgical histopathology tests typically range from ৳1,500 to ৳3,000 depending on specimen size. Registered Health Club members receive an exclusive 10-30% discount.",
+      },
       {
         qBn: "হিস্টোপ্যাথলজি রিপোর্ট পেতে এক সপ্তাহ সময় কেন লাগে?",
         aBn: "টিস্যুকে ফিক্সেশন, ডিহাইড্রেশন, প্যারাফিন ওয়াক্স ব্লকে বসানো, পাতলা স্লাইসে কাটা ও বিশেষ স্টেইনিং সম্পন্ন করতে কয়েকটি বৈজ্ঞানিক ধাপ অতিক্রম করতে হয়।",

@@ -7,10 +7,10 @@ export const FENI_CATARACT_SURGERY_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে চোখের ছানি অপারেশন (ফ্যাকো সার্জারি), আইওএল লেন্সের দাম ও মেম্বার ছাড় ২০২৬",
+  titleBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | প্যাকেজ মূল্যতালিকা",
   subtitleBn:
     "ফেনী সদর উপজেলার চক্ষু হাসপাতাল ও অনুমোদিত ক্লিনিকে আধুনিক ফ্যাকো ছানি অপারেশন, ফোল্ডেবল ও প্রিমিয়াম আইওএল লেন্স, প্রি-অপারেটিভ ডায়াগনস্টিক এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
-  titleEn: "Cataract & Phaco Eye Surgery Price Guide in Feni (2026)",
+  titleEn: "Cataract Surgery Cost in Feni & Foldable Lens Price Guide (2026)",
   subtitleEn:
     "Comprehensive guide to cataract surgery, foldable IOL lenses, pre-operative biometry costs, and 10-30% Health Club member discounts in Feni Sadar.",
   tests: [

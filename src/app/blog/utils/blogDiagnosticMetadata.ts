@@ -157,7 +157,7 @@ export const DIAGNOSTIC_TOC_MAP: Record<string, DiagnosticTocTitles> = {
     matrixTitle: "একনজরে শীর্ষ চক্ষু হাসপাতাল ও ফ্যাকো সেন্টারের তুলনা",
     reviewsTitle: "শীর্ষ চক্ষু হাসপাতাল ও ফ্যাকো সার্জারি সেন্টার পর্যালোচনা",
     reviewsSubtitle: "প্রতিটি সেন্টারের আধুনিক ফ্যাকো মেশিন, বায়োমেট্রি, ফোল্ডেবল আইওএল লেন্স, ঠিকানা ও মেম্বার ছাড়ের তথ্য।",
-    priceGuideTitle: "ছানি অপারেশন (ফ্যাকো) ও লেন্সের মূল্যতালিকা ও ছাড়",
+    priceGuideTitle: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | প্যাকেজ মূল্যতালিকা",
     selectionGuideTitle: "সঠিক ও নির্ভরযোগ্য চক্ষু হাসপাতাল ও সার্জন নির্বাচনের উপায়",
   },
   "feni-tonsil-adenoid-surgery-cost-guide": {

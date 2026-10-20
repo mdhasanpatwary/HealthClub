@@ -108,7 +108,8 @@ Health Club operates an active diagnostic investigations catalog (https://www.he
 | ফাস্টিং ব্লাড সুগার (FBS Test) (Fasting Blood Sugar (FBS / Glucose Fasting)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে অবশ্যই ৮ থেকে ১০ ঘণ্টা পানি ছাড়া অন্য কোনো খাবার বা চা-কফি পরিহা | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
 | নাস্তার ২ ঘণ্টা পর ব্লাড সুগার (2HABF Test) (Blood Glucose 2 Hours After Breakfast (2HABF / Postprandial)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালের সাধারণ নাস্তা বা ৭৫ গ্রাম গ্লুকোজ খাওয়ার প্রথম লোকমা গ্রহণের ঠিক ২ ঘণ্টা  | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
 | র‍্যান্ডম ব্লাড সুগার (RBS Test) (Random Blood Sugar (RBS)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো পূর্ব প্রস্তুতির দরকার নেই; দিনের যেকোনো সময়ে তাৎক্ষণিক রক্ত দিয়ে রিপোর্ট ন | ৳১০০ - ৳২০০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine) (Serum Creatinine with eGFR (Kidney Function)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার আগের রাতে অতিরিক্ত লাল মাংস (গরু/খাসি) পরিহার করা ভালো। সাধারণ খাবার গ্ | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
+| সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine) (Serum Creatinine with eGFR (Kidney Function)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার আগের রাতে অতিরিক্ত লাল মাংস (গরু/খাসি) পরিহার করা ভালো। স্বাভাবিক পানি  | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
+| ইজিএফআর টেস্ট - কিডনি ছাঁকন ক্ষমতা (eGFR Test) (eGFR Test (Estimated Glomerular Filtration Rate)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার ২৪ ঘণ্টা পূর্বে অতিরিক্ত লাল মাংস পরিহার করুন। বয়স, লিঙ্গ ও ওজন নির্ভুল | ৳৪০০ - ৳৬০০ | ১০-৩০% মেম্বার ছাড় |
 | সিরাম ইউরিক এসিড (Serum Uric Acid) (Serum Uric Acid (Gout & Arthritis Marker)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে ৪ ঘণ্টা খালি পেটে থাকা ভালো এবং আগের দিন অ্যালকোহল ও উচ্চ পিউরিন | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
 | সিরাম ইলেক্ট্রোলাইটস (Na+, K+, Cl-, HCO3-) (Serum Electrolytes Panel (Sodium, Potassium, Chloride)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো বিশেষ প্রস্তুতির দরকার নেই; জরুরি অবস্থায় যেকোনো সময় রক্ত সংগ্রহ করা যায়। | ৳৮০০ - ৳১,২০০ | ১০-৩০% মেম্বার ছাড় |
 | লিভার ফাংশন টেস্ট (LFT Profile / SGPT, SGOT, Bilirubin) (Liver Function Test Profile (Bilirubin, SGPT/ALT, SGOT/AST, ALP)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালে ৬-৮ ঘণ্টা হালকা ফাস্টিং থাকা ভালো, তবে জন্ডিসের জরুরি অবস্থায় যেকোনো সময় র | ৳১,০০০ - ৳১,৫০০ | ১০-৩০% মেম্বার ছাড় |
@@ -121,9 +122,8 @@ Health Club operates an active diagnostic investigations catalog (https://www.he
 | কোমরের ১.৫ টেসলা এমআরআই (1.5T MRI Lumbar Spine - PLID) (1.5 Tesla MRI of Lumbar Spine (PLID & Sciatica)) | রেডিওলজি ও আধুনিক ইমেজিং | শরীরে ধাতব কৃত্রিম জয়েন্ট বা পেসমেকার থাকলে ল্যাবকে জানান। স্ক্যানের সময় নড়াচড়া  | ৳৫,৫০০ - ৳৮,০০০ | ১০-৩০% মেম্বার ছাড় |
 | মস্তিষ্কের সিটি স্ক্যান (CT Scan of Brain Plain) (CT Scan of Brain (Plain / Non-contrast)) | রেডিওলজি ও আধুনিক ইমেজিং | প্লেইন সিটি স্ক্যানে সাধারণত ফাস্টিংয়ের প্রয়োজন নেই; তবে জরুরি ট্রমা রোগীদের সাথ | ৳৩,৫০০ - ৳৫,০০০ | ১০-৩০% মেম্বার ছাড় |
 | পেটের কন্ট্রাস্ট সিটি স্ক্যান (CT Scan of Whole Abdomen with Contrast) (Contrast-Enhanced CT Scan of Whole Abdomen (CECT)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার পূর্বে ৪-৬ ঘণ্টা ফাস্টিং আবশ্যক। কনট্রাস্ট ডাই দেওয়ার জন্য নরমাল সিরাম  | ৳৬,০০০ - ৳৯,০০০ | ১০-৩০% মেম্বার ছাড় |
-| বিএমডি ডেক্সা স্ক্যান (BMD DEXA Scan - Bone Mineral Density) (Bone Mineral Density DEXA Scan (Hip & Spine T-Score)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার আগের ২৪ ঘণ্টা ক্যালসিয়াম সাপ্লিমেন্ট ট্যাবলেট খাওয়া বন্ধ রাখতে হবে। সা | ৳২,০০০ - ৳৩,২০০ | ১০-৩০% মেম্বার ছাড় |
 
-*...এবং আরও 165টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*
+*...এবং আরও 167টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*
 
 ---
 
@@ -296,14 +296,14 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 
 ### Published Medical & Facility Guides (106 Guides)
 
-- [ফেনীতে পিসিওএস, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ডের চিকিৎসা, হরমোন টেস্ট খরচ ও গাইনি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pcos-ovarian-cyst-irregular-period-guide)
 - [ফেনীতে ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন চিকিৎসা, রক্ত পরীক্ষা খরচ ও খাবার তালিকা](https://www.healthclubfeni.com/blog/feni-uric-acid-gout-joint-pain-treatment-guide)
 - [ফেনীতে দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ, দাঁত ক্ষয় চিকিৎসা ও সেরা ডেন্টাল ক্লিনিক](https://www.healthclubfeni.com/blog/feni-dental-root-canal-scaling-implant-cost-guide)
 - [ফেনীতে কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা চিকিৎসা, স্পাইন এমআরআই ও ফিজিওথেরাপি গাইড](https://www.healthclubfeni.com/blog/feni-plid-sciatica-cervical-disc-physiotherapy-guide)
 - [ফেনীতে হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট খরচ, পিসিআর ও বিদেশগামী মেডিকেল গাইড](https://www.healthclubfeni.com/blog/feni-hepatitis-b-c-virus-jaundice-liver-test-guide)
-- [ফেনীতে উচ্চ রক্তচাপ (High BP) নিয়ন্ত্রণ, স্ট্রোক ঝুঁকি ও অভিজ্ঞ কার্ডিওলজি/মেডিসিন বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-hypertension-high-blood-pressure-control-guide)
+- [ফেনীতে পিসিওএস, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ডের চিকিৎসা, হরমোন টেস্ট খরচ ও গাইনি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pcos-ovarian-cyst-irregular-period-guide)
+- [ফেনী বক্ষব্যাধি ক্লিনিক ও হাসপাতাল: যক্ষ্মা (TB) জিনএক্সপার্ট বিনামূল্যে টেস্ট ও ডটস ওষুধ](https://www.healthclubfeni.com/blog/feni-chest-disease-tb-hospital-guide)
 - [ফেনীতে জরায়ু অপারেশন (হিস্টেরেক্টমি) খরচ, টিউমার/ফাইব্রয়েড চিকিৎসা ও গাইনোকোলজি গাইড](https://www.healthclubfeni.com/blog/feni-hysterectomy-uterus-removal-surgery-guide)
-- [ফেনীতে হাইড্রোসিল ও ভেরিকোসিল অপারেশন খরচ, লক্ষণ ও বিশেষজ্ঞ ইউরোলজিস্ট সার্জন](https://www.healthclubfeni.com/blog/feni-hydrocele-varicocele-surgery-cost-guide)
+- [ভেরিকোসিল সার্জারি খরচ বাংলাদেশ ও ফেনী হাইড্রোসিল অপারেশন গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-hydrocele-varicocele-surgery-cost-guide)
 - [ফেনীতে হাঁটু ব্যথা ও অস্টিওআর্থ্রাইটিস চিকিৎসা: পিআরপি ইনজেকশন, থেরাপি ও অর্থোপেডিক পরামর্শ](https://www.healthclubfeni.com/blog/feni-knee-pain-osteoarthritis-treatment-guide)
 - [ফেনীতে মাথা ঘোরা (Vertigo), কান ভোঁ ভোঁ করা ও ভারসাম্য হারানোর সঠিক চিকিৎসা ও ডাক্তার](https://www.healthclubfeni.com/blog/feni-vertigo-dizziness-imbalance-treatment-guide)
 - [ফেনীতে আগুনে পোড়া বা গরম পানিতে ঝলসে গেলে জরুরি প্রাথমিক চিকিৎসা ও হাসপাতাল সেবা](https://www.healthclubfeni.com/blog/feni-burn-injury-emergency-first-aid-hospital-guide)

@@ -84,16 +84,41 @@ export function DoctorChamberSchedule({ doctor }: DoctorChamberScheduleProps) {
           </div>
         </div>
 
-        {/* Consultation Fee */}
+        {/* Consultation Fee & Visit Breakdown */}
         {doctor.consultationFee && (
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
-            <div className="flex items-center gap-2.5 text-xs font-bold text-amber-800 dark:text-amber-300">
-              <CreditCard className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-              <span>পরামর্শ ফি</span>
+          <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+                <CreditCard className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span>ভিজিট ফি বিবরণী (Consultation Fee)</span>
+              </div>
+              <span className="font-heading font-extrabold text-base sm:text-lg text-amber-700 dark:text-amber-300">
+                {doctor.consultationFee}
+              </span>
             </div>
-            <span className="font-heading font-bold text-sm sm:text-base text-amber-700 dark:text-amber-300">
-              {doctor.consultationFee}
-            </span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+              <div className="p-2.5 rounded-xl bg-background/80 border border-border/50 space-y-0.5">
+                <span className="text-[10px] text-muted-foreground block font-semibold">নতুন রোগী কনসালটেশন</span>
+                <span className="font-bold text-foreground block">
+                  {doctor.consultationFee.includes("-")
+                    ? doctor.consultationFee.split("-")[1].trim()
+                    : doctor.consultationFee}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-background/80 border border-border/50 space-y-0.5">
+                <span className="text-[10px] text-muted-foreground block font-semibold">পুরাতন / ফলোআপ রোগী</span>
+                <span className="font-bold text-foreground block">
+                  {doctor.consultationFee.includes("-")
+                    ? `${doctor.consultationFee.split("-")[0].trim()} (বা চেম্বার নিয়ম)`
+                    : "চেম্বারের নিয়মানুযায়ী নির্ধারিত ফলোআপ ছাড়"}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-muted-foreground/90 leading-relaxed">
+              * চেম্বারের সরাসরি হটলাইনে কল দিয়ে সিরিয়াল নিশ্চিত করে নির্ধারিত সময়ে উপস্থিত হওয়ার পরামর্শ দেওয়া হচ্ছে।
+            </p>
           </div>
         )}
       </div>

@@ -130,6 +130,20 @@ export default function DoctorProfileView({
                   <span>{doctor.designation}</span>
                 </div>
               )}
+
+              {/* Chamber & Consultation Fee Hero Badges */}
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-0.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-muted/60 border border-border/50 text-foreground font-semibold">
+                  <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>{doctor.chamberName}{doctor.roomNo ? ` (${doctor.roomNo})` : ""}</span>
+                </span>
+                {doctor.consultationFee && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-300 font-bold">
+                    <span>ভিজিট ফি:</span>
+                    <span>{doctor.consultationFee}</span>
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Quick Action Buttons (Desktop Sidebar / CTA) */}
