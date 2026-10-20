@@ -31,7 +31,9 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
           alt={post.coverImageAlt || title}
           fill
           priority={priority}
+          fetchPriority={priority ? "high" : "auto"}
           loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
           quality={60}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"

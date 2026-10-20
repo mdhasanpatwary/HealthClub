@@ -86,7 +86,7 @@ export function BlogArticleHeader({
             priority
             loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             quality={65}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 896px"
             className="object-cover"

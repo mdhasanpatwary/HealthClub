@@ -28,7 +28,19 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "4mb",
     },
-    optimizePackageImports: ["lucide-react", "sonner", "@base-ui/react"],
+    optimizePackageImports: [
+      "lucide-react",
+      "sonner",
+      "@base-ui/react",
+      "@base-ui/react/button",
+      "@base-ui/react/dialog",
+      "@base-ui/react/input",
+      "@base-ui/react/menu",
+      "@base-ui/react/select",
+      "@base-ui/react/switch",
+      "@base-ui/react/tabs",
+      "recharts",
+    ],
     cpus: 4,
     staticGenerationRetryCount: 2,
     staticGenerationMaxConcurrency: 4,
@@ -75,6 +87,7 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
       { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
       { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+      { key: "Vary", value: "Accept-Encoding" },
     ];
 
     const publicRouteSources = [
@@ -107,10 +120,12 @@ const nextConfig: NextConfig = {
     ];
 
     return [
-      // Static media assets: robots tag
+      // Next.js content-hashed static chunks — safe to cache forever at Cloudflare edge
       {
-        source: "/_next/static/media/:path*",
+        source: "/_next/static/:path*",
         headers: [
+          ...immutableStaticHeaders,
+          // Noindex: these are hashed assets not meaningful to crawlers
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
