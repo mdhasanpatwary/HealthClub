@@ -138,7 +138,7 @@ export function BlogStickyActionBar({
   return (
     <aside
       aria-label="মোবাইল কুইক কনভার্সন বার"
-      className={`fixed bottom-0 left-0 right-0 z-50 min-[992px]:hidden bg-background/95 backdrop-blur-xl border-t border-border/80 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 ease-out pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] pt-2 px-3 sm:px-4 ${
+      className={`fixed bottom-0 left-0 right-0 z-50 min-[992px]:hidden bg-background/95 backdrop-blur-xl border-t border-border/80 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 ease-out pb-[max(0.5rem,var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))] pt-2 px-3 sm:px-4 ${
         isVisible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-full opacity-0 pointer-events-none"

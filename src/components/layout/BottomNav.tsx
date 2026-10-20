@@ -77,10 +77,11 @@ export default function BottomNav() {
   return (
     <>
       <nav
+        data-bottom-nav
         aria-label="Mobile Bottom Navigation"
         className="fixed bottom-0 left-0 right-0 z-40 min-[992px]:hidden bg-background/98 supports-[backdrop-filter]:backdrop-blur-xs border-t border-border/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-300"
       >
-        <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2 pb-[env(safe-area-inset-bottom,0px)]">
+        <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2 pb-[var(--safe-area-bottom,env(safe-area-inset-bottom,0px))]">
           {/* 1. Home Tab */}
           <Link
             href="/"
@@ -205,7 +206,7 @@ export default function BottomNav() {
           />
 
           {/* Bottom Sheet Drawer */}
-          <div className="relative w-full max-w-lg bg-background dark:bg-slate-900 border-t border-border rounded-t-3xl p-4 sm:p-6 shadow-2xl z-10 animate-in slide-in-from-bottom-6 duration-300 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
+          <div className="relative w-full max-w-lg bg-background dark:bg-slate-900 border-t border-border rounded-t-3xl p-4 sm:p-6 shadow-2xl z-10 animate-in slide-in-from-bottom-6 duration-300 pb-[calc(1.5rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))]">
             {/* Handle bar */}
             <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mb-4" />
 

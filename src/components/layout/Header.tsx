@@ -134,7 +134,8 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top,0px)] transition-all duration-300 ${
+        data-header
+        className={`sticky top-0 z-50 w-full pt-[var(--safe-area-top,env(safe-area-inset-top,0px))] transition-all duration-300 ${
           scrolled
             ? "border-b border-border/60 bg-background/95 sm:bg-background/80 backdrop-blur-xs sm:backdrop-blur-xl shadow-xs"
             : "border-b border-transparent bg-background/95 sm:bg-background/60 backdrop-blur-xs sm:backdrop-blur-md"

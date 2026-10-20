@@ -269,8 +269,21 @@ export default async function RootLayout({
             }}
           />
         )}
+        {/* Detect Facebook and other In-App Browsers to prevent duplicate safe-area spacing */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+                if (/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Barcelon/i.test(ua)) {
+                  document.documentElement.classList.add('in-app-browser');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
       </head>
-      <body className="font-sans antialiased bg-background text-foreground min-h-screen flex flex-col">
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Skip to Main Content Link for Keyboard / Screen Reader users */}
         <a
           href="#main-content"

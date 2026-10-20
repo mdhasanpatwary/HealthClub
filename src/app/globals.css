@@ -93,8 +93,9 @@
   --shadow-card-hover: 0 4px 24px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.06);
   --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(255, 255, 255, 0.5);
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
 }
-
 
 .dark {
   --background: #0a0f1e;
@@ -194,19 +195,21 @@ label {
   touch-action: manipulation;
 }
 
-/* Safe area padding utilities */
+/* Safe area utilities (handles native Safari and resets for In-App Browsers) */
+html.in-app-browser {
+  --safe-area-top: 0px !important;
+  --safe-area-bottom: 0px !important;
+}
 .safe-bottom,
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
+.pb-safe { padding-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)); }
+.pt-safe { padding-top: var(--safe-area-top, env(safe-area-inset-top, 0px)); }
+.mb-safe { margin-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)); }
 
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
+html.in-app-browser header[data-header],
+html.in-app-browser header.sticky { padding-top: 0 !important; }
 
-.mb-safe {
-  margin-bottom: env(safe-area-inset-bottom, 0px);
-}
+html.in-app-browser nav[data-bottom-nav] > div,
+html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
 
 /* Horizontal scroll helper */
 .scroll-x {

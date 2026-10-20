@@ -3102,3 +3102,22 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Regenerated `public/llms.txt` and `public/llms-full.txt` knowledge bases (now covering 192 cataloged tests).
        - Verified 100% pass on `npm run audit:geo` and 0 errors on `npm run typecheck`.
        - Verified all source files strictly adhere to the 500-line limit (all 5 files < 435 lines).
+
+- [x] **TODO-346**: **In-App Browser (Facebook/Instagram/Messenger) Header & Bottom Bar Spacing Fix**
+  - **Priority**: High (P1 - Core Mobile UX, Social In-App WebViews & Referral Traffic)
+  - **Issue**: Visiting the site from Facebook (FB In-App Browser / WebView) showed excessive empty spacing at the sticky header and bottom navigation bar due to `viewport-fit: cover` leaking physical hardware safe area insets (`env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`) into an already padded native app shell.
+  - **Files**: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/layout/Header.tsx`, `src/components/layout/BottomNav.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/InstallAppBanner.tsx`, `src/app/blog/components/BlogReadingProgress.tsx`, `src/app/blog/components/BlogStickyActionBar.tsx`
+  - **Details**:
+    1. **Synchronous In-App Browser Detection**:
+       - Injected a zero-CLS, synchronous inline detection script in `<head>` (`src/app/layout.tsx`) detecting Meta in-app browsers (`/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Barcelon/i`).
+       - Immediately tags `<html>` with the `.in-app-browser` class before first paint, preventing any layout shift (CLS: 0).
+    2. **Dynamic CSS Safe-Area Custom Properties**:
+       - Defined `--safe-area-top` and `--safe-area-bottom` on `:root` falling back to native `env(...)`.
+       - Scoped `html.in-app-browser` to zero out both safe areas (`--safe-area-top: 0px !important; --safe-area-bottom: 0px !important;`) and explicitly reset `padding-top: 0 !important` on sticky header and `padding-bottom: 0 !important` on bottom nav.
+    3. **Dynamic Viewport Height**:
+       - Upgraded root `<body>` from `min-h-screen` (`100vh`) to `min-h-screen min-h-dvh` to ensure full height strictly adapts to dynamic collapsible in-app browser chrome.
+    4. **Component Modernization**:
+       - Migrated all sticky and fixed elements (`Header`, `BottomNav`, `Footer`, `InstallAppBanner`, `BlogReadingProgress`, `BlogStickyActionBar`) to reference `var(--safe-area-*)`.
+    5. **Verification**:
+       - Verified 0 errors on `npm run typecheck` and 0 warnings on `npm run lint`.
+       - Confirmed all edited files strictly respect the 500-line limit.
