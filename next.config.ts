@@ -119,16 +119,22 @@ const nextConfig: NextConfig = {
       "/robots.txt",
     ];
 
+    const isProd = process.env.NODE_ENV === "production";
+
     return [
-      // Next.js content-hashed static chunks — safe to cache forever at Cloudflare edge
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          ...immutableStaticHeaders,
-          // Noindex: these are hashed assets not meaningful to crawlers
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
+      // Next.js content-hashed static chunks — safe to cache forever at Cloudflare edge (production only to preserve dev Fast Refresh)
+      ...(isProd
+        ? [
+            {
+              source: "/_next/static/:path*",
+              headers: [
+                ...immutableStaticHeaders,
+                // Noindex: these are hashed assets not meaningful to crawlers
+                { key: "X-Robots-Tag", value: "noindex, nofollow" },
+              ],
+            },
+          ]
+        : []),
       {
         source: "/images/:path*",
         headers: immutableStaticHeaders,
