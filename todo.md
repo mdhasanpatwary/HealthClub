@@ -3126,7 +3126,7 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ## 📈 Phase 34: SEO, AEO & GEO Expansion — Traffic & Impression Growth Strategy
 
-- [ ] **TODO-347**: **High-Impression Diagnostic Blogs CTR & SERP Elevation (17,000+ Impression Goldmine)**
+- [x] **TODO-347**: **High-Impression Diagnostic Blogs CTR & SERP Elevation (17,000+ Impression Goldmine)**
   - **Priority**: High (P1 - Immediate Organic Click Multiplier from Existing High-Impression Pages)
   - **Target Pages & Search Console Metrics**:
     - `feni-urine-re-culture-test-guide` (3,264 imp, 7 clicks, CTR: 0.21%)
@@ -3137,71 +3137,148 @@ This roadmap outlines the strategic localized content cluster required to achiev
     - `feni-endoscopy-colonoscopy-test-cost-guide` (1,110 imp, 7 clicks, CTR: 0.63%)
     - `feni-tonsil-adenoid-surgery-cost-guide` (982 imp, 10 clicks, CTR: 1.02%)
     - `feni-x-ray-digital-dr-cost-guide` (900 imp, 10 clicks, CTR: 1.11%)
-    - `feni-echocardiogram-color-doppler-heart-test-guide` (876 imp, 7 clicks, CTR: 0.80%)
-  - **Files**: `src/data/blog/posts/feniUrineTestGuide.ts`, `src/data/blog/posts/feniCbcBloodTestGuide.ts`, `src/data/blog/posts/feniKidneyTestGuide.ts`, `src/data/blog/posts/feniThyroidTestGuide.ts`, `src/data/blog/posts/feniCataractEyeSurgeryGuide.ts`, `src/data/blog/posts/feniEndoscopyColonoscopyGuide.ts`, `src/data/blog/posts/feniTonsilSurgeryGuide.ts`, `src/data/blog/posts/feniXRayGuide.ts`, `src/data/blog/posts/feniCardiacTestGuide.ts`, PostgreSQL `blog_posts` table
+    - `feni-echocardiogram-color-doppler-heart-test-guide` (876 imp, 7 clicks, CTR: 0.80%) & `feni-cardiac-ecg-echo-ett-test-guide`
+  - **Files**: `src/data/blog/posts/feniUrineTestGuide.ts`, `src/data/blog/posts/feniCbcBloodTestGuide.ts`, `src/data/blog/posts/feniKidneyTestGuide.ts`, `src/data/blog/posts/feniThyroidTestGuide.ts`, `src/data/blog/posts/feniCataractEyeSurgeryGuide.ts`, `src/data/blog/posts/feniEndoscopyColonoscopyGuide.ts`, `src/data/blog/posts/feniTonsilSurgeryGuide.ts`, `src/data/blog/posts/feniXRayGuide.ts`, `src/data/blog/posts/feniCardiacTestGuide.ts`, `backups/blog_posts_backup_2026-10-18.json`, `scripts/syncTargetPostsToBackupAndDb.ts`, `scripts/seedBlogPostsToDb.ts`, PostgreSQL `blog_posts` table
   - **Details**:
     1. **SERP Snippet & Title Optimization**:
-       - Rewrite meta titles with high-CTR hooks: current year (`২০২৬`), exact test cost range (`খরচ ও ফি তালিকা`), verified diagnostic labs (`সেরা ল্যাব`), and member benefit indication (`১০-৩০% মেম্বার ছাড়`).
-       - Optimize meta descriptions (140-160 chars) with concrete price ranges and immediate helpline/serial CTA.
+       - Rewrote meta titles across all 9 target diagnostic guides incorporating high-CTR hooks: current year (`২০২৬`), exact test fee scope (`খরচ ও ফি তালিকা`), verified diagnostic labs/hospitals (`সেরা ল্যাব/হাসপাতাল`), and clear benefit badge (`১০-৩০% মেম্বার ছাড়`).
+       - Formatted concise 140–160 character meta descriptions with realistic market fee ranges in BDT and direct phone CTA (`01886-763849`).
     2. **Direct Answer Capsule (BLUF) Injection**:
-       - Add a 40–50 word concise direct answer capsule immediately below the first H2 of each guide to dominate Google Featured Snippets and Generative AI Overviews (Gemini, ChatGPT Search, Perplexity).
-    3. **Compliance with Pricing & Partner Rules**:
-       - Retain standard market price range references (`regularPriceRangeBn`) and strictly display `"১০-৩০% মেম্বার ছাড়"` badges (never fixed discounted Taka amounts).
-       - Maintain partner hospital/diagnostic claims strictly within Feni Sadar.
-    4. **Verification**:
-       - Run `npm run audit:geo` and `npx tsc --noEmit` to ensure 100% schema and typing consistency.
+       - Integrated structured `geoAnswerCapsule` objects containing `directAnswerBn` (40-60 word factual answer), `directAnswerEn`, `quickTakeawaysBn` (4 punchy bullets), `referenceFees` (high-contrast reference fee table with canonical properties `serviceNameBn`, `regularPriceRangeBn`, `discountBadgeBn`), and `verifiedNoteBn`.
+       - Updated opening paragraph of `introParagraphsBn` under the first H2 with a bottom-line-up-front (BLUF) direct response for AI search engines (ChatGPT, Perplexity, Gemini, Google AI Overviews).
+    3. **Compliance with Pricing & Partner Boundary Rules**:
+       - Retained standard regular market price ranges (`regularPriceRangeBn`) and strictly communicated savings via `"১০-৩০% মেম্বার ছাড়"` badges (zero fixed or calculated discounted Taka amounts).
+       - Confirmed partner healthcare facility mentions strictly stay within Feni Sadar boundaries.
+    4. **Database & Backup Persistence**:
+       - Updated all records in `backups/blog_posts_backup_2026-10-18.json` and synchronized to PostgreSQL (`blog_posts` table via Prisma upsert) with `geoAnswerCapsule` stored inside `contentPayload`.
+       - Fixed Prisma adapter SSL dynamic loading in sync and seeding scripts.
+    5. **Verification & Audit**:
+       - Ran `npm run audit:geo`: 100% compliance across all 939 source files (0 over 500 lines), 106 medical guides, 229 doctor profiles, 0 pricing violations, and 64 live SERP crawls.
+       - Ran `npx tsc --noEmit`: 0 TypeScript compilation errors. All 9 post files maintained between 247 and 274 lines.
 
-- [ ] **TODO-348**: **Doctor Profile & Department URL Deduplication & 301 Redirect Consolidation**
+- [x] **TODO-348**: **Doctor Profile & Department URL Deduplication & 301 Redirect Consolidation**
   - **Priority**: Medium (P2 - Link Equity & Crawl Budget Optimization)
   - **Issue**: Google has indexed duplicate Bengali-transliterated URLs alongside English slugs (e.g. `consultants/সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ-নিপা` vs `consultants/asst-odhyapika-dr-arefin-arif-nipa` and `consultants/ডা-রাজু-চন্দ্র-সরকার`), splitting page rank and clicks.
-  - **Files**: `src/proxy.ts`, `src/app/consultants/[slug]/page.tsx`, `src/data/doctorSlugAliases.ts`, `src/app/consultants/department/[department]/page.tsx`
+  - **Files**: `src/proxy.ts`, `src/app/consultants/[slug]/page.tsx`, `src/data/doctorSlugAliases.ts`, `src/app/consultants/department/[slug]/page.tsx`, `src/app/consultants/department/[slug]/components/DepartmentIntroCapsule.tsx`, `src/app/consultants/department/[slug]/components/DepartmentChamberBookingGuide.tsx`, `src/data/departments/maternalHealth.ts`, `src/data/departments/surgicalCare.ts`, `src/data/departments/generalCare.ts`, `src/data/departments/internalSpecialties.ts`, `src/app/actions/doctorQueryActions.ts`, `src/app/consultants/utils/consultantJsonLd.ts`
   - **Details**:
-    1. **Strict 301 Redirect for Bengali Doctor Slugs**:
-       - Ensure all Bengali-encoded doctor URL requests permanently redirect (`301`) to their canonical English slug.
+    1. **Strict 301 Permanent Redirect for Bengali Doctor & Department Slugs**:
+       - Added fast-path Edge redirect in `src/proxy.ts` matching `/consultants/:path*`: catches raw UTF-8 Bengali slugs, URI-encoded Bengali slugs (`%E0%A6...`), legacy aliases, and Bengali department URLs before auth/session decoding, issuing immediate HTTP `301` permanent redirects to canonical English slugs (`NextResponse.redirect(url, 301)`).
+       - In `src/data/doctorSlugAliases.ts`: Added explicit Bengali aliases (e.g. `"সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ-নিপা": "asst-odhyapika-dr-arefin-arif-nipa"`, `"ডা-রাজু-চন্দ্র-সরকার": "dr-raju-chandra-sarkar"`), comprehensive `DEPARTMENT_SLUG_ALIASES` mapping, and exported pure resolver functions `resolveCanonicalDoctorSlug` and `resolveCanonicalDepartmentSlug`.
+       - In `src/app/consultants/[slug]/page.tsx`: Enabled `dynamicParams = true` for ungenerated slug fallback, and hooked `resolveCanonicalDoctorSlug` in both `generateMetadata` and `DoctorDetailPage` to permanently redirect (301) to canonical English URLs.
+       - In `src/app/actions/doctorQueryActions.ts`: Enhanced `fetchDbDoctorByIdOrSlug` with `resolveCanonicalDoctorSlug` integration.
     2. **Department Landing Page Enrichment (`/consultants/department/*`)**:
-       - Currently getting hundreds of impressions (`ent`: 570, `pediatrics`: 469, `gynecology`: 472, `dermatology`: 693).
-       - Add high-density intro capsules, chamber booking instructions, and Schema.org `FAQPage` to department index pages.
+       - High-Density Direct Answer Capsule (`DepartmentIntroCapsule.tsx`): Built responsive RSC component featuring `#overview` and `.geo-answer-capsule` declaring explicit entities ("Health Club", "Feni Sadar", BMDC-registered doctors), chamber zones (SSK Road, Trunk Road, Shahid Shahidulla Kaiser Road), consultation fee ranges (৳৫০০-৳১,০০০), and strictly "১০-৩০% মেম্বার ছাড়" on diagnostic tests.
+       - Chamber Booking Guide (`DepartmentChamberBookingGuide.tsx`): Built 4-step patient instruction workflow (`#dept-booking-guide`) detailing doctor selection, direct chamber desk call without middleman fees, prescription/report file preparation, and member diagnostic discount redemption.
+       - High-Density Curated FAQs: Enriched department FAQ knowledge bases for high-impression specialties in `maternalHealth.ts` (`gynecology`), `surgicalCare.ts` (`ent`), `generalCare.ts` (`pediatrics`), and `internalSpecialties.ts` (`dermatology`).
+       - Schema.org & Speakable Consolidation: Synchronized `generateConsultantDepartmentJsonLd` with `speakable` selectors (`#overview`, `#dept-booking-guide`, `#dept-heading`, `.geo-answer-capsule`, `.faq-answer`) and structured `FAQPage` rich snippets.
+    3. **Verification & Audit**:
+       - Ran `npm run typecheck`: 0 TypeScript compilation errors.
+       - Ran `npm run audit:geo`: 100% compliance across all 941 source files (0 over 500 lines), 106 medical guides, 229 doctor profiles, 0 pricing violations, and 64 live SERP crawls.
 
-- [ ] **TODO-349**: **Diagnostic-to-Consultant Cross-Linking & Reverse Traffic Funnel**
+- [x] **TODO-349**: **Diagnostic-to-Consultant Cross-Linking & Reverse Traffic Funnel**
   - **Priority**: High (P1 - User Retention, Bounce Rate Reduction & Conversion Growth)
   - **Target Workflow**: Connect high-traffic test readers directly to relevant specialist doctors.
-  - **Files**: `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/blog/departmentBlogMapping.ts`, `src/components/blog/BlogRelatedDoctorsCard.tsx`
+  - **Files**: `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/blog/departmentBlogMapping.ts`, `src/data/blog/diagnosticReferralMapping.ts`, `src/components/blog/BlogRelatedDoctorsCard.tsx`
   - **Details**:
     1. **Specialist Doctor Referral Callouts in Test Guides**:
-       - Urine R/E & Creatinine guides -> Direct interactive card linking to Feni Kidney & Urology Specialists (`best-kidney-doctors-in-feni`, `/consultants/department/nephrology`).
-       - Thyroid TSH & HbA1c guides -> Direct link to Feni Diabetes & Hormone Specialists (`best-diabetes-doctors-in-feni`, `/consultants/department/diabetes`).
-       - Cataract Phaco Surgery -> Direct link to Feni Eye Specialists (`best-eye-specialists-in-feni`, `/consultants/department/eye`).
-       - Endoscopy/Colonoscopy -> Direct link to Feni Medicine & Gastro Specialists (`best-medicine-doctor-in-feni`).
-       - ECG/Echo/ETT -> Direct link to Feni Cardiologists (`best-cardiologists-in-feni`, `/consultants/department/cardiology`).
-    2. **Actionable Call-to-Action (CTA)**:
-       - Embed prominent *"রিপোর্ট দেখানোর জন্য ফেনীর বিশেষজ্ঞ ডাক্তার খুঁজছেন?"* card with 1-click serial assistance.
+       - Built comprehensive `DiagnosticDoctorReferral` engine in `diagnosticReferralMapping.ts` and re-exported via `departmentBlogMapping.ts` covering 14 clinical departments and all diagnostic/procedure guides.
+       - Implemented exact high-intent pairings:
+         - Urine R/E & Creatinine guides -> Direct interactive card linking to Feni Kidney & Urology Specialists (`best-kidney-doctors-in-feni`, `/consultants/department/nephrology`).
+         - Thyroid TSH & HbA1c guides -> Direct link to Feni Diabetes & Hormone Specialists (`best-diabetes-doctors-in-feni`, `/consultants/department/diabetes`).
+         - Cataract Phaco Surgery -> Direct link to Feni Eye Specialists (`best-eye-specialists-in-feni`, `/consultants/department/eye`).
+         - Endoscopy/Colonoscopy -> Direct link to Feni Medicine & Gastro Specialists (`best-medicine-doctor-in-feni`, `/consultants/department/medicine`).
+         - ECG/Echo/ETT -> Direct link to Feni Cardiologists (`best-cardiologists-in-feni`, `/consultants/department/cardiology`).
+    2. **Actionable Call-to-Action (CTA) & Roster Component**:
+       - Built modern, premium RSC component `BlogRelatedDoctorsCard.tsx` featuring:
+         - Prominent *"রিপোর্ট দেখানোর জন্য ফেনীর বিশেষজ্ঞ ডাক্তার খুঁজছেন?"* heading with BMDC trust verification badge.
+         - Contextual clinical symptoms & report warning checklist (e.g., protein in urine, elevated creatinine, HbA1c ≥ 6.5%, TSH fluctuations, cataract blurriness, peptic ulcer, chest pain).
+         - High-converting dual CTA buttons linking to the live department directory and curated blog pillar guide.
+         - Verified active doctors preview cards from live database with chamber locations in Feni Sadar, visiting schedules, and 1-click serial phone triggers.
+         - 1-Click Serial Assistance hotline (`01886-763849`) and dedicated WhatsApp consultation link with pre-filled Bengali message.
+         - Strict compliance with pricing rules (strictly "১০-৩০% মেম্বার ছাড়", never direct discounted Taka amounts).
+    3. **Integrated Seamlessly in BlogPostDetailView**:
+       - Rendered `BlogRelatedDoctorsCard` for non-doctor diagnostic, surgery, and clinical articles while preserving `BlogLiveDoctorRoster` for doctor guides.
+       - Maintained strict modularity: all 4 affected files (`departmentBlogMapping.ts`, `diagnosticReferralMapping.ts`, `BlogRelatedDoctorsCard.tsx`, `BlogPostDetailView.tsx`) remain strictly below 500 lines.
+       - Verified with `npm run typecheck` (0 errors) and `npm run audit:geo` (100% pass across all 943 source files).
 
-- [ ] **TODO-350**: **New High-Intent Local Healthcare Guides (100% Non-Duplicate Topics)**
+- [x] **TODO-350**: **New High-Intent Local Healthcare Guides (100% Non-Duplicate Topics)**
   - **Priority**: Medium (P2 - Untapped High-Volume Search Niches in Feni)
-  - **Verification Against Existing Production Posts**: Confirmed none of these 3 topics exist in the current 106-post repository.
-  - **Topics**:
+  - **Verification Against Existing Production Posts**: Confirmed none of these 3 topics exist in the previous 106-post repository. Total posts increased to 109.
+  - **Topics & Implementation**:
     1. `feni-gamca-wafid-medical-center-abroad-test-guide`:
        - **Title**: ফেনীতে বিদেশগামী মেডিকেল টেস্ট (GAMCA / Wafid): অনুমোদিত মেডিকেল সেন্টার তালিকা, টেস্ট ফি, স্লিপ বুকিং ও আনফিট প্রতিরোধের নিয়ম ২০২৬
-       - **Intent**: Huge demand from Middle-East expat workers in Feni/Noakhali district.
+       - **Details**: Full coverage of Wafid ($10 USD) slip generation, random center assignment, pre-medical screening in Feni Sadar (HBsAg, Anti-HCV, VDRL/TPHA, Digital DR Chest X-ray, urine sugar/protein), causes of permanent UNFIT status in GCC database, and 10-30% Health Club member discounts at verified partner labs.
     2. `feni-andho-kalyan-samity-eye-hospital-guide`:
        - **Title**: ফেনী অন্ধ কল্যাণ সমিতি চক্ষু হাসপাতাল: ছানি অপারেশন, চোখের পাওয়ার পরীক্ষা, ওপিডি টিকেট ও ডাক্তার তালিকা ২০২৬
-       - **Intent**: The most frequented charitable eye hospital in Feni with massive direct branded searches.
+       - **Details**: Masterpara charitable eye care institution, ৳৫০-৳১০০ OPD consultation tickets, computerized refraction power check, sutureless SICS and modern Phaco cataract surgery packages with foldable American/Indian IOL lenses, non-contact tonometry glaucoma screening, and Zakat assistance for underprivileged patients.
     3. `feni-heart-foundation-hospital-guide`:
        - **Title**: ফেনী ন্যাশনাল হার্ট ফাউন্ডেশন হাসপাতাল: সিসিইউ, ইকো, ইটিটি, কার্ডিওলজিস্ট ডাক্তার ও জরুরি হৃদরোগ সেবা ২০২৬
-       - **Intent**: Major cardiac care institution on SSK Road / Rampur.
-  - **Implementation Standards**: Database-driven storage (`BlogPost` table / backup JSON), strict 10-30% member discount text (no direct discounted Taka amounts), Feni Sadar geographic restriction, and strict 500-line code limit.
+       - **Details**: Rampur SSK road cardiac center, 24/7 cardiac emergency, CCU bed charges with bedside cardiac monitors & defibrillators, 2D Color Doppler Echo, ETT treadmill tests, rapid Troponin-I testing, Golden Hour heart attack stabilization, and referral protocol.
+  - **Implementation Standards & Verification**:
+    - **Database-Driven Storage**: Successfully upserted all 3 posts into PostgreSQL `BlogPost` table and synchronized `backups/blog_posts_backup_2026-10-18.json` (109 posts).
+    - **Pricing Rules**: Strictly enforced percentage discount text/badges (`১০-৩০% মেম্বার ছাড়`) with zero direct discounted Taka amounts.
+    - **Geographic Scope**: Confirmed all partner facilities strictly within Feni Sadar.
+    - **GEO, AEO & SEO**: Added structured BLUF Direct Answer Capsules (`geoAnswerCapsule`), verified clinical sources, conversational FAQs, cluster nodes (`clusterNodesClinical.ts`), priority rankings (`famousBlogRanking.ts`), department mappings (`departmentBlogMapping.ts`), and doctor referrals (`diagnosticReferralMapping.ts`).
+    - **LLM Knowledge Bases**: Regenerated `public/llms.txt` and `public/llms-full.txt` incorporating all 109 published medical guides.
+    - **Quality Assurance**: 100% pass on `tsc --noEmit` (0 errors) and `npm run audit:geo` (100% compliance across all 947 source files).
 
-- [ ] **TODO-351**: **Interactive Diagnostic Test Cost & Member Savings Calculator Feature**
+- [x] **TODO-351**: **Interactive Diagnostic Test Cost & Member Savings Calculator Feature**
   - **Priority**: Medium (P2 - Viral Tool, Engagement & Membership Acquisition)
-  - **Files**: `src/components/tools/DiagnosticCostCalculator.tsx`, `src/app/tools/test-calculator/page.tsx`, `src/data/diagnosticTestData.ts`
+  - **Files**: `src/components/tools/DiagnosticCostCalculator.tsx`, `src/components/tools/test-calculator/CalculatorSummaryCard.tsx`, `src/components/tools/test-calculator/CalculatorSelectedTable.tsx`, `src/app/tools/test-calculator/page.tsx`, `src/app/tools/test-calculator/testCalculatorSeo.ts`, `src/data/diagnosticTestData.ts`, `src/app/tests/page.tsx`, `src/app/health-tools/page.tsx`, `src/app/sitemap.ts`
   - **Details**:
-    1. **Multi-Test Selector**: Allow users to select multiple common tests (e.g. CBC + Urine R/E + Serum Creatinine + Lipid Profile + SGPT).
-    2. **Dynamic Cost Breakdown**: Displays standard Feni Sadar market price range vs 10-30% Health Club member savings.
-    3. **Conversion Callout**: Highlights annual family savings and includes 1-click "মেম্বারশিপ নিন" CTA.
+    1. **Dynamic Diagnostic Test Data & Presets Engine (`src/data/diagnosticTestData.ts`)**:
+       - Built a robust Bengali numeral range parser converting Bengali string ranges (e.g. `৳৩৫০ - ৳৫৫০`) into structured numeric ranges (`minPrice`, `maxPrice`).
+       - Modeled 6 pre-curated 1-click popular health checkup packages: সাধারণ স্বাস্থ্য স্ক্রিনিং (General Health), ডায়াবেটিস ও কিডনি কেয়ার (Diabetes & Kidney), হার্ট ও লিপিড প্রোফাইল (Cardiac & Lipid), গর্ভকালীন রুটিন প্যানেল (Antenatal Care), জ্বর ও ইনফেকশন স্ক্রিনিং (Fever & Infection), and এক্সিকিউটিভ ফুল বডি মাস্টার (Executive Master).
+       - Implemented `calculateTestSavings` accurately calculating min/max regular market totals, 10-30% member savings, and 2.5x-3.5x annual family savings projections.
+    2. **Interactive Multi-Test Selector Component (`src/components/tools/DiagnosticCostCalculator.tsx`)**:
+       - 1-Click checkup preset package selector bar with intuitive medical icons and test counts.
+       - Category filter tabs (সব টেস্ট, রক্ত, বায়োকেমিস্ট্রি, এক্স-রে/এমআরআই, আল্ট্রাসাউন্ড, কার্ডিয়াক, হরমোন, এন্ডোস্কোপি, কালচার/বায়োপসি).
+       - Real-time bilingual instant search matching Bengali names, English names, and medical aliases (`CBC`, `ESR`, `Creatinine`, `সুগার`, `লিপিড`, `আল্ট্রাসাউন্ড`).
+       - Interactive test card grid with checkboxes, instant inclusion/exclusion, regular price tags, and percentage discount indicators.
+    3. **Dynamic Cost Breakdown & Conversion Summary Card (`src/components/tools/test-calculator/`)**:
+       - `CalculatorSelectedTable.tsx`: Clean tabular view of selected tests with fasting indicators, Feni Sadar regular market prices, strictly `১০-৩০% মেম্বার ছাড়` badges (zero fixed discounted Taka amounts), and quick removal/clear-all actions.
+       - `CalculatorSummaryCard.tsx`: Displays Feni Sadar regular market totals, `১০-৩০% মেম্বার সুবিধা` status, immediate estimated member savings range, annual family savings projection, 1-click `মেম্বারশিপ নিন` (৳৫০০/বছর) CTA button, hotline serial link, and Feni Sadar partner verification notice.
+    4. **Dedicated SEO, AEO & GEO Optimized Landing Page (`src/app/tools/test-calculator/page.tsx`)**:
+       - Fully crawlable React Server Component with static site generation (`force-static`, `revalidate = false`).
+       - BLUF Direct Answer Capsule (`#test-calculator-bluf`) optimized for Google Gemini, ChatGPT, Perplexity, and Copilot AI summarization.
+       - 4-step clear visual guide on claiming discounts at partner facilities (প্রেসক্রিপশন নিন → কার্ড সক্রিয় করুন → ল্যাবে কার্ড দেখান → ১০-৩০% ছাড় পান).
+       - Verified Feni Sadar partner centers banner linking directly to `/partner-hospitals`.
+       - Schema.org JSON-LD graph in `testCalculatorSeo.ts`: `BreadcrumbList`, `WebApplication`, `HowTo`, and `FAQPage` matching on-page FAQs.
+    5. **Sitewide Integration & Discovery**:
+       - Integrated promotional callout banner inside `/tests` (Diagnostic Hub) linking directly to the test calculator.
+       - Added diagnostic calculator banner inside `/health-tools` (Health Tools Hub).
+       - Registered `/tools/test-calculator` in `src/app/sitemap.ts` with 0.95 priority and daily change frequency.
+    6. **Quality Assurance**:
+       - Strict compliance with the 500-line code limit across all created and edited files.
+       - 100% pass on TypeScript (`tsc --noEmit`, 0 errors), ESLint (0 errors, 0 warnings in modified files), and `npm run audit:geo` (100% compliance across all 953 project files).
 
-- [ ] **TODO-352**: **"Today's Available Doctors" (আজকের ডাক্তার) Chamber Schedule Filter**
+- [x] **TODO-352**: **"Today's Available Doctors" (আজকের ডাক্তার) & Day-of-Week Chamber Schedule Filter**
   - **Priority**: Medium (P2 - Real-Time Patient Need & Day-Wise Search Capture)
-  - **Files**: `src/components/consultants/DoctorDirectory.tsx`, `src/app/consultants/page.tsx`, `src/lib/dateUtils.ts`
+  - **Files**: `src/lib/dateUtils.ts`, `src/components/ui/doctors/DayScheduleFilter.tsx`, `src/components/ui/doctors/AllDepartmentsModal.tsx`, `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/DoctorDirectory.tsx`, `src/app/consultants/page.tsx`, `src/components/consultants/ConsultantsFAQ.tsx`
   - **Details**:
-    1. **Day-of-Week Quick Filter**: Add filter pills for "আজকের ডাক্তার", "শুক্রবার বসা ডাক্তার", "শনিবার", etc.
-    2. **Chamber Timing Matching**: Filter doctors matching `visitingDays` in the database to answer the #1 common local inquiry: *"আজকে কোন কোন ডাক্তার চেম্বারে আছেন?"*.
+    1. **Robust Day-of-Week & Date Intent Utilities (`src/lib/dateUtils.ts`)**:
+       - Exported `DoctorDayFilter` type (`"all" | "today" | 0 | 1 | 2 | 3 | 4 | 5 | 6`).
+       - Modeled `BD_WEEK_DAYS` ordered according to Bangladesh calendar work week sequence: Saturday (শনিবার, 6) through Friday (শুক্রবার, 5).
+       - Implemented `parseDoctorDayFilterParam` supporting URL search query params (`?day=today`, `?day=friday`, `?day=fri`, `?day=5`, etc.) with backward compatibility for `?today=true` and `?available=today`.
+       - Implemented `extractDoctorDayIntent` providing natural language search extraction (e.g. typing or speaking "শুক্রবার ডাক্তার", "আজকের মেডিসিন", "শনিবার ডাক্তার" automatically activates schedule filters).
+       - Provided `getDoctorDayFilterLabel` for human-readable Bengali active filter badges.
+    2. **Dedicated Chamber Schedule Filter Ribbon (`src/components/ui/doctors/DayScheduleFilter.tsx`)**:
+       - Built a high-aesthetics, responsive horizontal day filter ribbon matching the platform design system.
+       - Pills included:
+         - "সকল দিন" with total doctor count.
+         - "আজ ({todayNameBn}) চেম্বার খোলা" with real-time animated pulse dot and today's available doctor count.
+         - "শুক্রবার (ছুটির দিন / ভিজিটিং)" highlighted with a star icon for Dhaka/Chittagong visiting professors.
+         - Saturday through Thursday pills in weekly sequence with dynamic count badges and "(আজ)" indicator for the current day.
+    3. **Single-Pass Weekly Schedule Matrix & Performance Optimization (`src/components/ui/DoctorDirectory.tsx`)**:
+       - Computed `dayCounts` in a single unified pass alongside department, upazila, and today counts.
+       - Synchronized URL parameters, active filter chips with 1-click removal `(X)`, and conversational empty state messages referencing the active day.
+       - Maintained strict modularity by extracting `AllDepartmentsModal.tsx`, keeping `DirectoryFilterBar.tsx` (445 lines) and `DoctorDirectory.tsx` (401 lines) well below the 500-line limit.
+    4. **SEO, AEO & FAQ Alignment (`src/app/consultants/page.tsx`, `src/components/consultants/ConsultantsFAQ.tsx`)**:
+       - Added Friday and day-schedule conversational search keywords to page metadata.
+       - Synchronized FAQ section with conversational guidance on Friday visiting specialists and the day-of-week schedule filter.
+    5. **Quality Assurance**:
+       - 100% pass on TypeScript (`tsc --noEmit`, 0 errors).
+       - 100% pass on ESLint (`yarn lint`, 0 errors, 0 warnings across all files).
+       - 100% pass on SERP, AEO & GEO Audit (`npm run audit:geo`, all 955 source files strictly under 500 lines).
+       - Successful production build (`yarn build`, 492/492 static pages generated).
+

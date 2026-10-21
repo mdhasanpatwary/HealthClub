@@ -73,19 +73,18 @@ All partner facilities maintain formal discount contracts with Health Club, stri
 
 | প্রতিষ্ঠানের নাম (Organization Name) | ধরণ (Category) | ঠিকানা (Address) | হেলথ ক্লাব ছাড় (Discount) | যোগাযোগ (Phone) |
 |:---|:---|:---|:---|:---|
-| City Pharma & Mart | ফার্মেসি (Pharmacy) | জিরো পয়েন্ট ট্রাংক রোড,ফেনী।  নবী হোটেল এর উত্তর পাশে। | ৫-১০% মেম্বার ছাড় | 01733-993374 |
-| আল-আকসা হাসপাতাল লিঃ ফেনী | হাসপাতাল (Hospital) | খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী। ৩৯০০ | ১০-২৫% মেম্বার ছাড় | 01815076266 |
-| ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার | ডায়াগনস্টিক (Diagnostic) | ফেনী কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801888750099 |
-| ইসলামিয়া  ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার | হাসপাতাল (Hospital) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, (জসিম ম্যানশন), এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01828071865 |
-| এম রহমান মেডিকেল স্টোর | ফার্মেসি (Pharmacy) | বড় মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড-ফেনী | ৫-১০% মেম্বার ছাড় | 01768382725 |
 | ঢাকা ফার্মেসি | ফার্মেসি (Pharmacy) | ফেনী কেন্দ্রিয় বড় জামে মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড, ফেনী | ৫-১০% মেম্বার ছাড় | 01813943945 |
-| নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার | ডায়াগনস্টিক (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী | ১০-৩০% মেম্বার ছাড় | 01815583960 |
-| প্যাসিফিক হেলথ কেয়ার সেন্টার | ডায়াগনস্টিক (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট-ফেনী | ১০-৩০% মেম্বার ছাড় | +8801711365956 |
-| ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার | ডায়াগনস্টিক (Diagnostic) | জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | 01816660616 |
 | ফেনী কেয়ার হসপিটাল | হাসপাতাল (Hospital) | এসএসকে রোড স্টার লাইন বাস টার্মিনালের সামনে, ফেনী | ১০-৩০% মেম্বার ছাড় | 01806968140 |
 | মজুমদার ডেন্টাল ক্লিনিক | হাসপাতাল (Hospital) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01912887888 |
+| এম রহমান মেডিকেল স্টোর | ফার্মেসি (Pharmacy) | বড় মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড-ফেনী | ৫-১০% মেম্বার ছাড় | 01768382725 |
+| প্যাসিফিক হেলথ কেয়ার সেন্টার | ডায়াগনস্টিক (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট-ফেনী | ১০-৩০% মেম্বার ছাড় | +8801711365956 |
+| ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার | ডায়াগনস্টিক (Diagnostic) | জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | 01816660616 |
 | লাইফ কেয়ার ডায়াগনস্টিক সেন্টার | ডায়াগনস্টিক (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদের পূর্ব পাশে, গ্র্যান্ড ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801882462650 |
+| ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার | ডায়াগনস্টিক (Diagnostic) | ফেনী কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801888750099 |
+| নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার | ডায়াগনস্টিক (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী | ১০-৩০% মেম্বার ছাড় | 01815583960 |
+| ইসলামিয়া  ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার | হাসপাতাল (Hospital) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, (জসিম ম্যানশন), এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01828071865 |
 | সেন্ট্রাল ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার| | হাসপাতাল (Hospital) | সাইকা প্লাস এর বিপরীতে দিদার টাইলস্ এর পাশের গলি সুজাত ম্যানশন, এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01855202526 |
+| আল-আকসা হাসপাতাল লিঃ ফেনী | হাসপাতাল (Hospital) | খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী। ৩৯০০ | ১০-২৫% মেম্বার ছাড় | 01815076266 |
 
 ---
 
@@ -173,26 +172,26 @@ Health Club publishes evidence-based clinical emergency first-aid protocols (htt
 
 ## Specialist Doctors Directory (`/consultants`)
 
-Health Club maintains an active, verified directory of **260 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
+Health Club maintains an active, verified directory of **253 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
 
 ### Medical Specialties & Consultant Distribution:
-- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 23 জন কনসালট্যান্ট
+- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 22 জন কনসালট্যান্ট
 - **দন্ত ও মুখগহ্বর সার্জারি (Dental Surgery)**: 4 জন কনসালট্যান্ট
 - **চর্ম, অ্যালার্জি ও যৌনরোগ (Dermatology & Venereology)**: 19 জন কনসালট্যান্ট
 - **নাক, কান ও গলা (ENT / Head & Neck)**: 14 জন কনসালট্যান্ট
 - **চক্ষুরোগ ও চক্ষু সার্জারি (Ophthalmology)**: 1 জন কনসালট্যান্ট
 - **স্ত্রীরোগ ও প্রসূতিবিদ্যা (Gynecology & Obstetrics)**: 27 জন কনসালট্যান্ট
 - **hepatology**: 14 জন কনসালট্যান্ট
-- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 36 জন কনসালট্যান্ট
-- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 9 জন কনসালট্যান্ট
+- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 34 জন কনসালট্যান্ট
+- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 8 জন কনসালট্যান্ট
 - **নিউরোমেডিসিন ও নিউরোসার্জারি (Neurology & Neurosurgery)**: 13 জন কনসালট্যান্ট
 - **ক্লিনিক্যাল পুষ্টি ও ডায়েট (Nutrition & Dietetics)**: 2 জন কনসালট্যান্ট
 - **হাড়, জোড়া ও অর্থোপেডিক সার্জারি (Orthopedics & Trauma)**: 11 জন কনসালট্যান্ট
 - **অন্যান্য বিশেষজ্ঞ কনসালট্যান্ট (Other Specialists)**: 10 জন কনসালট্যান্ট
-- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 28 জন কনসালট্যান্ট
+- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 27 জন কনসালট্যান্ট
 - **মানসিক রোগ ও সাইকোথেরাপি (Psychiatry)**: 8 জন কনসালট্যান্ট
 - **rheumatology**: 7 জন কনসালট্যান্ট
-- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 34 জন কনসালট্যান্ট
+- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 32 জন কনসালট্যান্ট
 
 ### Key Chamber Hubs in Feni Sadar:
 1. **SSK Road Corridor**: Al-Aqsa Hospital, Feni Care, Pacific Health Care, Medinova.
@@ -232,7 +231,7 @@ Health Club maintains an active, verified directory of **260 specialist doctors*
 | ফেনী এ্যাম্বুলেন্স সার্ভিস (ফয়সাল) | Non-AC | ফেনী সদর (Feni Sadar) | 01843977621 |
 | ফেনী এ্যাম্বুলেন্স হেল্পলাইন (জাহাঙ্গীর) | Non-AC | ফেনী সদর ও উপজেলা (Feni Sadar) | 01945020233 |
 
-### Voluntary Blood Donor Network (44 Verified Donors)
+### Voluntary Blood Donor Network (43 Verified Donors)
 Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas.
 
 | রক্তের গ্রুপ (Blood Group) | নিবন্ধিত সক্রিয় রক্তদাতা (Active Donors) |
@@ -242,7 +241,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 | **AB+** | 1 জন |
 | **B+** | 14 জন |
 | **O-** | 2 জন |
-| **O+** | 14 জন |
+| **O+** | 13 জন |
 
 *রক্তদাতাদের সরাসরি মোবাইল নম্বর ও উপজেলা ফিল্টারিংয়ের জন্য [https://www.healthclubfeni.com/emergency/blood-donors](https://www.healthclubfeni.com/emergency/blood-donors) দেখুন। অ্যাম্বুলেন্স ফ্লিটের জন্য [https://www.healthclubfeni.com/emergency/ambulances](https://www.healthclubfeni.com/emergency/ambulances) এবং জরুরি হটলাইনের জন্য [https://www.healthclubfeni.com/emergency/hotlines](https://www.healthclubfeni.com/emergency/hotlines) দেখুন।*
 
@@ -294,27 +293,27 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (106 Guides)
+### Published Medical & Facility Guides (109 Guides)
 
+- [ফেনী ন্যাশনাল হার্ট ফাউন্ডেশন হাসপাতাল: সিসিইউ, ইকো, ইটিটি, কার্ডিওলজিস্ট ডাক্তার ও জরুরি হৃদরোগ সেবা ২০২৬](https://www.healthclubfeni.com/blog/feni-heart-foundation-hospital-guide)
+- [ফেনী অন্ধ কল্যাণ সমিতি চক্ষু হাসপাতাল: ছানি অপারেশন, চোখের পাওয়ার পরীক্ষা, ওপিডি টিকেট ও ডাক্তার তালিকা ২০২৬](https://www.healthclubfeni.com/blog/feni-andho-kalyan-samity-eye-hospital-guide)
+- [ফেনীতে বিদেশগামী মেডিকেল টেস্ট (GAMCA / Wafid): অনুমোদিত মেডিকেল সেন্টার তালিকা, টেস্ট ফি, স্লিপ বুকিং ও আনফিট প্রতিরোধের নিয়ম ২০২৬](https://www.healthclubfeni.com/blog/feni-gamca-wafid-medical-center-abroad-test-guide)
 - [ফেনীতে ইউরিক এসিড, গেঁটেবাত (Gout) ও জয়েন্ট পেইন চিকিৎসা, রক্ত পরীক্ষা খরচ ও খাবার তালিকা](https://www.healthclubfeni.com/blog/feni-uric-acid-gout-joint-pain-treatment-guide)
-- [ফেনীতে দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ, দাঁত ক্ষয় চিকিৎসা ও সেরা ডেন্টাল ক্লিনিক](https://www.healthclubfeni.com/blog/feni-dental-root-canal-scaling-implant-cost-guide)
-- [ফেনীতে কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা চিকিৎসা, স্পাইন এমআরআই ও ফিজিওথেরাপি গাইড](https://www.healthclubfeni.com/blog/feni-plid-sciatica-cervical-disc-physiotherapy-guide)
 - [ফেনীতে হেপাটাইটিস বি ও সি ভাইরাস, জন্ডিস ও লিভার টেস্ট খরচ, পিসিআর ও বিদেশগামী মেডিকেল গাইড](https://www.healthclubfeni.com/blog/feni-hepatitis-b-c-virus-jaundice-liver-test-guide)
+- [ফেনীতে কোমর ও ঘাড়ের ডিস্ক প্রোল্যাপ্স (PLID), সায়াটিকা চিকিৎসা, স্পাইন এমআরআই ও ফিজিওথেরাপি গাইড](https://www.healthclubfeni.com/blog/feni-plid-sciatica-cervical-disc-physiotherapy-guide)
 - [ফেনীতে পিসিওএস, ওভারিয়ান সিস্ট ও অনিয়মিত পিরিয়ডের চিকিৎসা, হরমোন টেস্ট খরচ ও গাইনি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pcos-ovarian-cyst-irregular-period-guide)
-- [ফেনী বক্ষব্যাধি ক্লিনিক ও হাসপাতাল: যক্ষ্মা (TB) জিনএক্সপার্ট বিনামূল্যে টেস্ট ও ডটস ওষুধ](https://www.healthclubfeni.com/blog/feni-chest-disease-tb-hospital-guide)
-- [ফেনীতে জরায়ু অপারেশন (হিস্টেরেক্টমি) খরচ, টিউমার/ফাইব্রয়েড চিকিৎসা ও গাইনোকোলজি গাইড](https://www.healthclubfeni.com/blog/feni-hysterectomy-uterus-removal-surgery-guide)
-- [ভেরিকোসিল সার্জারি খরচ বাংলাদেশ ও ফেনী হাইড্রোসিল অপারেশন গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-hydrocele-varicocele-surgery-cost-guide)
-- [ফেনীতে হাঁটু ব্যথা ও অস্টিওআর্থ্রাইটিস চিকিৎসা: পিআরপি ইনজেকশন, থেরাপি ও অর্থোপেডিক পরামর্শ](https://www.healthclubfeni.com/blog/feni-knee-pain-osteoarthritis-treatment-guide)
-- [ফেনীতে মাথা ঘোরা (Vertigo), কান ভোঁ ভোঁ করা ও ভারসাম্য হারানোর সঠিক চিকিৎসা ও ডাক্তার](https://www.healthclubfeni.com/blog/feni-vertigo-dizziness-imbalance-treatment-guide)
-- [ফেনীতে আগুনে পোড়া বা গরম পানিতে ঝলসে গেলে জরুরি প্রাথমিক চিকিৎসা ও হাসপাতাল সেবা](https://www.healthclubfeni.com/blog/feni-burn-injury-emergency-first-aid-hospital-guide)
-- [ফেনীতে কুকুর বা বিড়ালের কামড়ে জলাতঙ্ক রেবিস ভ্যাকসিন (Rabies Vaccine) প্রাপ্তিস্থান ও প্রটোকল](https://www.healthclubfeni.com/blog/feni-dog-bite-rabies-vaccine-guide)
-- [ফেনীতে চর্মরোগ, চুলকানি, দাদ ও একজিমা রোগের স্থায়ী চিকিৎসা ও অভিজ্ঞ স্কিন বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-allergy-skin-rash-eczema-treatment-guide)
-- [শিশুর তীব্র জ্বর ও জ্বরের খিঁচুনি হলে ফেনীতে তাৎক্ষণিক করণীয় ও জরুরি শিশু বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-pediatric-child-fever-convulsion-emergency-guide)
-- [ফেনীতে মাইগ্রেন ও তীব্র মাথাব্যথার কারণ, লক্ষণ ও অভিজ্ঞ স্নায়ুরোগ (নিউরোলজি) বিশেষজ্ঞ](https://www.healthclubfeni.com/blog/feni-headache-migraine-treatment-guide)
+- [ফেনীতে দাঁতের রুট ক্যানাল, স্কেলিং ও ডেন্টাল ইমপ্ল্যান্ট খরচ, দাঁত ক্ষয় চিকিৎসা ও সেরা ডেন্টাল ক্লিনিক](https://www.healthclubfeni.com/blog/feni-dental-root-canal-scaling-implant-cost-guide)
 - [ফেনীতে চুল পড়া বন্ধের চিকিৎসা, খুশকি ও পিআরপি (PRP) থেরাপি খরচ ও স্কিন স্পেশালিস্ট](https://www.healthclubfeni.com/blog/feni-hair-fall-prp-treatment-guide)
+- [ফেনীতে মাথা ঘোরা (Vertigo), কান ভোঁ ভোঁ করা ও ভারসাম্য হারানোর সঠিক চিকিৎসা ও ডাক্তার](https://www.healthclubfeni.com/blog/feni-vertigo-dizziness-imbalance-treatment-guide)
 - [ফেনীতে বন্ধ্যাত্ব চিকিৎসা ও সন্তানহীনতার সমাধান: আইইউআই, আইভিএফ পরামর্শ ও বিশেষজ্ঞ ডাক্তার](https://www.healthclubfeni.com/blog/feni-infertility-treatment-ivf-iui-guide)
+- [ভেরিকোসিল সার্জারি খরচ বাংলাদেশ ও ফেনী হাইড্রোসিল অপারেশন গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-hydrocele-varicocele-surgery-cost-guide)
 - [ফেনীতে তিল, আঁচিল ও স্কিন লেজার ট্রিটমেন্ট খরচ, কসমেটিক ডার্মাটোলজি ক্লিনিক](https://www.healthclubfeni.com/blog/feni-skin-laser-wart-mole-removal-cost-guide)
-- [ফেনীতে থাইরয়েড গ্রন্থি ফোলা (গলগণ্ড বা নডিউল) চিকিৎসা ও এন্ডোক্রাইনোলজি বিশেষজ্ঞ গাইড](https://www.healthclubfeni.com/blog/feni-thyroid-swelling-goiter-treatment-guide)
-- [ফেনীতে সাপের কামড় (সর্পদংশন) ও এন্টিভেনম ইনজেকশন সেবা: তাৎক্ষণিক করণীয় ও হাসপাতাল](https://www.healthclubfeni.com/blog/feni-snake-bite-antivenom-emergency-guide)
+- [ফেনীতে কানের শ্রবণশক্তি পরীক্ষা (PTA Audiometry) খরচ ও হিয়ারিং এইড ডিজিটাল মেশিনের দোকান](https://www.healthclubfeni.com/blog/feni-hearing-aid-audiometry-hearing-test-guide)
+- [ফেনীতে শুক্রবার ও ছুটির দিনে বসা বিশেষজ্ঞ ডাক্তারদের তালিকা, সময়সূচি ও অগ্রিম সিরিয়াল গাইড](https://www.healthclubfeni.com/blog/feni-friday-weekend-doctor-chamber-serial-guide)
+- [ফেনী ট্রাঙ্ক রোড ও মিজান রোড স্বাস্থ্যসেবা হাব: বিশেষজ্ঞ ডাক্তার, ডায়াগনস্টিক ও ২৪ ঘণ্টা ফার্মেসি](https://www.healthclubfeni.com/blog/feni-trunk-road-mizan-road-clinic-pharmacy-hub-guide)
+- [ফেনীতে ম্যামোগ্রাফি (Mammography) টেস্ট খরচ, স্তন ক্যান্সার সচেতনতা ও সেরা ল্যাব](https://www.healthclubfeni.com/blog/feni-mammography-breast-cancer-screening-guide)
+- [ফেনীতে বিএমডি (BMD / DEXA Scan) হাড়ের ক্ষয়রোগ পরীক্ষা খরচ ও অস্টিওপোরোসিস গাইড](https://www.healthclubfeni.com/blog/feni-bone-mineral-density-bmd-test-guide)
+- [ফেনী ট্রমা সেন্টার ও মহাসড়ক দুর্ঘটনা জরুরি সেবা: মহিপাল ট্রমা সেন্টারের সেবা ও জরুরি হেল্পলাইন](https://www.healthclubfeni.com/blog/feni-trauma-center-emergency-highway-accident-guide)
+- [ফেনী মা ও শিশু কল্যাণ কেন্দ্র (মাতৃসদন) সেবা গাইড: স্বাভাবিক প্রসব, ওপিডি ও বিনামূল্যে ওষুধ](https://www.healthclubfeni.com/blog/feni-maternal-and-child-welfare-centre-matri-sadan-guide)
 
-*...এবং আরও 86টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 89টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*

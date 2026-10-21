@@ -13,9 +13,12 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "feni-medical-test-price-list",
   "feni-sadar-hospital-guide",
   "feni-diabetic-hospital-guide",
+  "feni-andho-kalyan-samity-eye-hospital-guide",
+  "feni-heart-foundation-hospital-guide",
   "feni-ambulance-and-oxygen-service-guide",
   "feni-blood-bank-and-donors-guide",
   "feni-health-club-membership-discount-guide",
+  "feni-gamca-wafid-medical-center-abroad-test-guide",
 
   // 10-18: Most-Searched Specialist Doctors & Advanced Diagnostic Scans
   "best-medicine-doctor-in-feni",

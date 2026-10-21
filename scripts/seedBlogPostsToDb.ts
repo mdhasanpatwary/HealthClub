@@ -1,14 +1,14 @@
 import dotenv from "dotenv";
-dotenv.config({ path: ".env.local" });
 dotenv.config();
+dotenv.config({ path: ".env.local", override: true });
 
 import fs from "fs";
 import path from "path";
-import { prisma } from "../src/lib/prisma";
 import { BLOG_POSTS } from "../src/data/blog/blogPosts";
 import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
 
 async function main() {
+  const { prisma } = await import("../src/lib/prisma");
   // Check for the most recent complete backup file first (contains all 106 posts)
   const defaultBackup = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
   const fallbackBackup1 = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-29.json");
@@ -36,6 +36,19 @@ async function main() {
       delete postData.id;
       delete postData.createdAt;
       delete postData.updatedAt;
+      delete postData.content;
+      delete postData.geoAnswerCapsule;
+
+      if (post.geoAnswerCapsule) {
+        const payloadObj =
+          typeof postData.contentPayload === "object" && postData.contentPayload !== null
+            ? (postData.contentPayload as Record<string, unknown>)
+            : {};
+        postData.contentPayload = {
+          ...payloadObj,
+          geoAnswerCapsule: post.geoAnswerCapsule,
+        };
+      }
 
       await prisma.blogPost.upsert({
         where: { slug },
@@ -114,6 +127,7 @@ async function main() {
 
   const totalInDb = await prisma.blogPost.count();
   console.log(`✅ Seeding complete! Total BlogPost rows in database: ${totalInDb}`);
+  await prisma.$disconnect?.();
 }
 
 main()
@@ -121,7 +135,6 @@ main()
     console.error("❌ Error seeding blog posts:", err);
     process.exit(1);
   })
-  .finally(async () => {
-    await prisma.$disconnect?.();
+  .then(() => {
     process.exit(0);
   });

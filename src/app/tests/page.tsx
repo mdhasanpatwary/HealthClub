@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Stethoscope,
   Info,
+  Calculator,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -125,6 +126,30 @@ export default function TestsHubPage() {
               <p className="text-sm sm:text-base font-medium text-foreground/90 leading-relaxed">
                 ডায়াগনস্টিক পরীক্ষার নির্ভুলতা নিশ্চিত করতে ফাস্টিং রক্ত সুগারে ৮-১০ ঘণ্টা, লিপিড প্রোফাইলে ১০-১২ ঘণ্টা, পেটের আল্ট্রাসাউন্ডে ৬ ঘণ্টা খালি পেট ও পূর্ণ প্রস্রাবের বেগ এবং ভিডিও এন্ডোস্কোপিতে ৮ ঘণ্টা ফাস্টিং থাকা অপরিহার্য। তবে সাধারণ সিবিসি, ইসিজি বা থাইরয়েড টেস্টে কোনো ফাস্টিং প্রয়োজন নেই। হেলথ ক্লাব নিবন্ধিত রোগীরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারগুলোতে সকল প্যাথলজি ও রেডিওলজি পরীক্ষায় নিশ্চিত ১০-৩০% মেম্বার ছাড় পান।
               </p>
+            </div>
+
+            {/* Interactive Calculator Callout Banner */}
+            <div className="rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+              <div className="flex items-center gap-3 text-center sm:text-left">
+                <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Calculator className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-foreground">
+                    একাধিক টেস্টের মোট খরচ ও মেম্বার সাশ্রয় হিসাব করতে চান?
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    আমাদের ইন্টারেক্টিভ ডায়াগনস্টিক ক্যালকুলেটরে এক ক্লিকে টেস্ট সিলেক্ট করে ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/tools/test-calculator"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors w-full sm:w-auto justify-center"
+              >
+                <span>ক্যালকুলেটর ওপেন করুন</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
             {/* Essential Preparation Rules Summary Box */}

@@ -255,6 +255,7 @@ export function generateConsultantDepartmentJsonLd(options: {
           ".geo-answer-capsule",
           ".faq-answer",
           "#overview",
+          "#dept-booking-guide",
           "#dept-heading",
         ],
       },

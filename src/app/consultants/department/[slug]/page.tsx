@@ -17,9 +17,12 @@ import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { getDepartmentSeoConfig, getAllDepartmentSlugs, DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 import { generateConsultantDepartmentJsonLd, getHighDensityDepartmentFaqs } from "../../utils/consultantJsonLd";
+import { resolveCanonicalDepartmentSlug } from "@/data/doctorSlugAliases";
+import { DepartmentIntroCapsule } from "./components/DepartmentIntroCapsule";
+import { DepartmentChamberBookingGuide } from "./components/DepartmentChamberBookingGuide";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -34,6 +37,12 @@ export async function generateMetadata({ params }: PageProps) {
   if (!slug || slug === "all" || slug === "other") {
     permanentRedirect("/consultants");
   }
+
+  const canonicalDept = resolveCanonicalDepartmentSlug(slug);
+  if (canonicalDept && canonicalDept !== slug) {
+    permanentRedirect(`/consultants/department/${encodeURIComponent(canonicalDept)}`);
+  }
+
   const deptSeo = getDepartmentSeoConfig(slug);
 
   if (!deptSeo) {
@@ -71,6 +80,12 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
   if (!slug || slug === "all" || slug === "other") {
     permanentRedirect("/consultants");
   }
+
+  const canonicalDept = resolveCanonicalDepartmentSlug(slug);
+  if (canonicalDept && canonicalDept !== slug) {
+    permanentRedirect(`/consultants/department/${encodeURIComponent(canonicalDept)}`);
+  }
+
   const deptSeo = getDepartmentSeoConfig(slug);
 
   if (!deptSeo) {
@@ -134,6 +149,14 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
           )}
         </div>
 
+        {/* High-Density GEO / BLUF Direct Answer Capsule */}
+        <div className="max-w-4xl mx-auto">
+          <DepartmentIntroCapsule
+            deptSeo={deptSeo}
+            doctorCount={deptDoctors.length}
+          />
+        </div>
+
         {/* Highlight Feature Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
           <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
@@ -166,6 +189,9 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
             </div>
           </div>
         </div>
+
+        {/* Chamber Booking Step-by-Step Instructions */}
+        <DepartmentChamberBookingGuide departmentNameBn={deptSeo.nameBn} />
 
         {/* Interactive Doctor Directory with pre-selected department */}
         <div className="sm:bg-muted/30 sm:border sm:border-border/80 sm:rounded-3xl sm:p-8">

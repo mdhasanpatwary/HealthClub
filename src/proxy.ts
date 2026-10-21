@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { decrypt } from "@/lib/session";
 import { canAccessAdminRoute } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
+import {
+  resolveCanonicalDoctorSlug,
+  resolveCanonicalDepartmentSlug,
+} from "@/data/doctorSlugAliases";
 
 const protectedRoutes = ["/dashboard", "/admin", "/profile", "/partner"];
 const adminRoutes = ["/admin"];
@@ -15,6 +19,47 @@ const matchRoute = (path: string, route: string) => {
 export async function proxy(req: NextRequest) {
   try {
     const path = req.nextUrl.pathname;
+
+    // Fast-path 301 permanent redirect for doctor profile & department URL deduplication (TODO-348)
+    if (path.startsWith("/consultants/")) {
+      const subPath = path.slice("/consultants/".length);
+
+      // Handle department aliases & Bengali-encoded department slugs
+      if (subPath.startsWith("department/") || subPath === "department") {
+        if (subPath === "department" || subPath === "department/") {
+          const redirectUrl = new URL("/consultants", req.nextUrl);
+          redirectUrl.search = req.nextUrl.search;
+          return NextResponse.redirect(redirectUrl, 301);
+        }
+        const deptSegment = subPath.replace(/^department\//, "").replace(/\/.*$/, "");
+        const canonicalDept = resolveCanonicalDepartmentSlug(deptSegment);
+        if (canonicalDept) {
+          const redirectUrl = new URL(
+            `/consultants/department/${encodeURIComponent(canonicalDept)}`,
+            req.nextUrl
+          );
+          redirectUrl.search = req.nextUrl.search;
+          return NextResponse.redirect(redirectUrl, 301);
+        }
+        return NextResponse.next();
+      }
+
+      // Handle doctor slug aliases & Bengali-encoded doctor slugs
+      if (subPath && !subPath.includes("/")) {
+        const canonicalDoctor = resolveCanonicalDoctorSlug(subPath);
+        if (canonicalDoctor) {
+          const redirectUrl = new URL(
+            `/consultants/${encodeURIComponent(canonicalDoctor)}`,
+            req.nextUrl
+          );
+          redirectUrl.search = req.nextUrl.search;
+          return NextResponse.redirect(redirectUrl, 301);
+        }
+      }
+
+      // Clean canonical consultant URL: serve directly with 0 auth/JWT CPU overhead
+      return NextResponse.next();
+    }
 
     // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
     const userAgent = req.headers.get("user-agent") || "";
@@ -115,5 +160,6 @@ export const config = {
     "/profile/:path*",
     "/login/:path*",
     "/register/:path*",
+    "/consultants/:path*",
   ],
 };

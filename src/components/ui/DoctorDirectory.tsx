@@ -16,9 +16,15 @@ import { matchesHospitalDoctor } from "@/data/feniHospitalsData";
 import { toBanglaNums } from "@/lib/utils";
 import {
   isDoctorAvailableToday,
-  extractTodayIntent,
+  isAvailableOnDay,
   getBangladeshDayInfo,
 } from "@/lib/doctorAvailability";
+import {
+  DoctorDayFilter,
+  parseDoctorDayFilterParam,
+  getDoctorDayFilterLabel,
+  extractDoctorDayIntent,
+} from "@/lib/dateUtils";
 import {
   getChamberSearchAliases,
   getSpecialtySearchAliases,
@@ -77,20 +83,26 @@ export default function DoctorDirectory({
     searchParams?.get("hospital") ||
     initialChamber ||
     "all";
+  const dayQueryParam = parseDoctorDayFilterParam(searchParams?.get("day"));
   const todayQueryParam =
     searchParams?.get("today") === "true" ||
     searchParams?.get("available") === "today";
+  const initialDayFilter: DoctorDayFilter = todayQueryParam
+    ? "today"
+    : dayQueryParam !== "all"
+    ? dayQueryParam
+    : "all";
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDept, setSelectedDept] = useState(initialDept || "all");
   const [selectedUpazila, setSelectedUpazila] = useState(initialUpazila || "all");
   const [selectedChamber, setSelectedChamber] = useState(chamberQueryParam);
-  const [isAvailableTodayOnly, setIsAvailableTodayOnly] = useState(todayQueryParam);
+  const [selectedDay, setSelectedDay] = useState<DoctorDayFilter>(initialDayFilter);
 
   const [prevInitialDept, setPrevInitialDept] = useState(initialDept);
   const [prevInitialUpazila, setPrevInitialUpazila] = useState(initialUpazila);
   const [prevChamberParam, setPrevChamberParam] = useState(chamberQueryParam);
-  const [prevTodayParam, setPrevTodayParam] = useState(todayQueryParam);
+  const [prevDayParam, setPrevDayParam] = useState(initialDayFilter);
 
   if (initialDept !== prevInitialDept) {
     setPrevInitialDept(initialDept);
@@ -104,9 +116,9 @@ export default function DoctorDirectory({
     setPrevChamberParam(chamberQueryParam);
     setSelectedChamber(chamberQueryParam);
   }
-  if (todayQueryParam !== prevTodayParam) {
-    setPrevTodayParam(todayQueryParam);
-    setIsAvailableTodayOnly(todayQueryParam);
+  if (initialDayFilter !== prevDayParam) {
+    setPrevDayParam(initialDayFilter);
+    setSelectedDay(initialDayFilter);
   }
 
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
@@ -136,7 +148,7 @@ export default function DoctorDirectory({
   };
 
   const handleResetFilters = () => {
-    setIsAvailableTodayOnly(false);
+    setSelectedDay("all");
     if (isDepartmentPage) {
       setSelectedUpazila("all");
       setSelectedChamber("all");
@@ -177,16 +189,27 @@ export default function DoctorDirectory({
     });
   }, [doctors]);
 
-  // Single-pass computation of department, upazila, and available-today counts
-  const { departmentCounts, upazilaCounts, availableTodayCount } = useMemo(() => {
+  // Single-pass computation of department, upazila, available-today, and weekly day counts
+  const { departmentCounts, upazilaCounts, availableTodayCount, dayCounts } = useMemo(() => {
     const deptMap: Record<string, number> = { all: doctorsWithUpazila.length };
     const upzMap: Record<string, number> = { all: doctorsWithUpazila.length };
+    const dayMap: Record<string, number> = {
+      all: doctorsWithUpazila.length,
+      today: 0,
+      "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0,
+    };
     let availableCount = 0;
 
     for (let i = 0; i < doctorsWithUpazila.length; i++) {
       const doc = doctorsWithUpazila[i];
       if (doc.isAvailableToday) {
         availableCount++;
+        dayMap.today++;
+      }
+      for (let d = 0; d < 7; d++) {
+        if (isAvailableOnDay(doc.visitingDays, d)) {
+          dayMap[String(d)]++;
+        }
       }
       const dept = doc.department || "other";
       deptMap[dept] = (deptMap[dept] || 0) + 1;
@@ -197,18 +220,29 @@ export default function DoctorDirectory({
       upzMap[upz] = (upzMap[upz] || 0) + 1;
     }
 
-    return { departmentCounts: deptMap, upazilaCounts: upzMap, availableTodayCount: availableCount };
+    return {
+      departmentCounts: deptMap,
+      upazilaCounts: upzMap,
+      availableTodayCount: availableCount,
+      dayCounts: dayMap,
+    };
   }, [doctorsWithUpazila]);
 
   const filteredDoctors = useMemo(() => {
     const rawQ = searchQuery.trim();
-    const { hasTodayIntent, cleanedQuery } = extractTodayIntent(rawQ);
+    const { detectedDay, cleanedQuery } = extractDoctorDayIntent(rawQ);
     const q = normalizeBengaliQuery(cleanedQuery);
 
+    // Active day filter: prioritize explicit button selection, but fallback to detected search intent
+    const activeDayFilter: DoctorDayFilter =
+      selectedDay !== "all" ? selectedDay : (detectedDay || "all");
+
     return doctorsWithUpazila.filter((doc) => {
-      // 1. Available Today check
-      if ((isAvailableTodayOnly || hasTodayIntent) && !doc.isAvailableToday) {
-        return false;
+      // 1. Day of Week / Today Schedule check
+      if (activeDayFilter === "today") {
+        if (!doc.isAvailableToday) return false;
+      } else if (typeof activeDayFilter === "number") {
+        if (!isAvailableOnDay(doc.visitingDays, activeDayFilter)) return false;
       }
 
       // 2. Search query check
@@ -240,7 +274,7 @@ export default function DoctorDirectory({
 
       return matchesSearch && matchesDept && matchesUpazila && matchesChamber;
     });
-  }, [doctorsWithUpazila, searchQuery, isAvailableTodayOnly, selectedDept, selectedUpazila, selectedChamber]);
+  }, [doctorsWithUpazila, searchQuery, selectedDay, selectedDept, selectedUpazila, selectedChamber]);
 
   const displayedDoctors = limit ? filteredDoctors.slice(0, limit) : filteredDoctors.slice(0, visibleCount);
   const deptSeo = getDepartmentSeoConfig(selectedDept);
@@ -272,13 +306,20 @@ export default function DoctorDirectory({
           setSearchQuery("");
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
-        isAvailableTodayOnly={isAvailableTodayOnly}
+        isAvailableTodayOnly={selectedDay === "today"}
         onToggleAvailableToday={() => {
-          setIsAvailableTodayOnly((prev) => !prev);
+          setSelectedDay((prev) => (prev === "today" ? "all" : "today"));
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
         availableTodayCount={availableTodayCount}
         todayNameBn={todayInfo.nameBn}
+        selectedDay={selectedDay}
+        onSelectDay={(day) => {
+          setSelectedDay(day);
+          setVisibleCount(INITIAL_VISIBLE_COUNT);
+        }}
+        dayCounts={dayCounts}
+        todayDayIndex={todayInfo.index}
         selectedDept={selectedDept}
         onDeptChange={handleDeptChange}
         departmentCounts={departmentCounts}
@@ -330,8 +371,10 @@ export default function DoctorDirectory({
             কোনো ডাক্তার পাওয়া যায়নি
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            {isAvailableTodayOnly
+            {selectedDay === "today"
               ? `আজ (${todayInfo.nameBn}) আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার মুছুন।`
+              : selectedDay !== "all"
+              ? `${getDoctorDayFilterLabel(selectedDay, todayInfo.nameBn)} আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার মুছুন।`
               : "অনুগ্রহ করে অন্য কোনো কি-ওয়ার্ড, বিভাগ বা চেম্বার দিয়ে পুনরায় চেষ্টা করুন।"}
           </p>
           <Button

@@ -188,3 +188,103 @@ export function formatArticleDate(
     return `${toBnNum(day)} ${BN_MONTH_NAMES[monthIdx]}, ${toBnNum(year)}`;
   }
 }
+
+export type DoctorDayFilter = "all" | "today" | 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface DayOption {
+  index: number; // 0=Sunday ... 6=Saturday
+  nameBn: string;
+  shortBn: string;
+  slug: string;
+  aliases: string[];
+}
+
+/**
+ * Bangladesh weekly calendar sequence starting from Saturday (Work week start) to Friday (Weekend).
+ */
+export const BD_WEEK_DAYS: DayOption[] = [
+  { index: 6, nameBn: "শনিবার", shortBn: "শনি", slug: "saturday", aliases: ["শনিবার", "শনি", "saturday", "sat"] },
+  { index: 0, nameBn: "রবিবার", shortBn: "রবি", slug: "sunday", aliases: ["রবিবার", "রবি", "sunday", "sun"] },
+  { index: 1, nameBn: "সোমবার", shortBn: "সোম", slug: "monday", aliases: ["সোমবার", "সোম", "monday", "mon"] },
+  { index: 2, nameBn: "মঙ্গলবার", shortBn: "মঙ্গল", slug: "tuesday", aliases: ["মঙ্গলবার", "মঙ্গল", "tuesday", "tue"] },
+  { index: 3, nameBn: "বুধবার", shortBn: "বুধ", slug: "wednesday", aliases: ["বুধবার", "বুধ", "wednesday", "wed"] },
+  { index: 4, nameBn: "বৃহস্পতিবার", shortBn: "বৃহস্পতি", slug: "thursday", aliases: ["বৃহস্পতিবার", "বৃহস্পতি", "thursday", "thu"] },
+  { index: 5, nameBn: "শুক্রবার", shortBn: "শুক্র", slug: "friday", aliases: ["শুক্রবার", "শুক্র", "friday", "fri"] },
+];
+
+/**
+ * Parses query param string (e.g. "today", "friday", "fri", "5", "saturday") into a DoctorDayFilter
+ */
+export function parseDoctorDayFilterParam(param?: string | null): DoctorDayFilter {
+  if (!param) return "all";
+  const trimmed = param.trim().toLowerCase();
+  if (trimmed === "today") return "today";
+  if (trimmed === "all") return "all";
+
+  // Check if numeric index 0-6
+  const num = parseInt(trimmed, 10);
+  if (!isNaN(num) && num >= 0 && num <= 6) {
+    return num as 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  }
+
+  // Check slug / aliases
+  for (const day of BD_WEEK_DAYS) {
+    if (day.slug === trimmed || day.aliases.includes(trimmed)) {
+      return day.index as 0 | 1 | 2 | 3 | 4 | 5 | 6;
+    }
+  }
+
+  return "all";
+}
+
+/**
+ * Returns human-readable Bengali label for an active DoctorDayFilter
+ */
+export function getDoctorDayFilterLabel(filter: DoctorDayFilter, todayNameBn?: string): string {
+  if (filter === "all") return "সকল দিন";
+  if (filter === "today") return todayNameBn ? `আজ (${todayNameBn})` : "আজকের চেম্বার";
+  const found = BD_WEEK_DAYS.find((d) => d.index === filter);
+  return found ? found.nameBn : "সকল দিন";
+}
+
+/**
+ * Detects if a search query contains day-of-week or today intent (e.g. "শুক্রবার ডাক্তার", "আজকের মেডিসিন")
+ * and extracts the detected DoctorDayFilter along with the stripped query string.
+ */
+export function extractDoctorDayIntent(query: string): {
+  detectedDay: DoctorDayFilter | null;
+  cleanedQuery: string;
+} {
+  const trimmed = query.trim();
+  if (!trimmed) {
+    return { detectedDay: null, cleanedQuery: "" };
+  }
+
+  // 1. Check today intent
+  const todayRegex = /(?:^|\s)(আজকের|আজকে|আজ|today)(?:\s|$)/gi;
+  if (todayRegex.test(trimmed)) {
+    const cleaned = trimmed.replace(todayRegex, " ").replace(/\s+/g, " ").trim();
+    return { detectedDay: "today", cleanedQuery: cleaned };
+  }
+
+  // 2. Check Friday intent (high local search volume: "শুক্রবার", "শুক্রবারের", "শুক্রবার বসা", "friday")
+  const fridayRegex = /(?:^|\s)(শুক্রবার(?:ের)?|শুক্র|friday|fri)(?:\s|$)/gi;
+  if (fridayRegex.test(trimmed)) {
+    const cleaned = trimmed.replace(fridayRegex, " ").replace(/\s+/g, " ").trim();
+    return { detectedDay: 5, cleanedQuery: cleaned };
+  }
+
+  // 3. Check other days of week
+  for (const day of BD_WEEK_DAYS) {
+    if (day.index === 5) continue; // Already checked Friday
+    for (const alias of day.aliases) {
+      const dayRegex = new RegExp(`(?:^|\\s)(${alias}(?:ের)?)(?:\\s|$)`, "gi");
+      if (dayRegex.test(trimmed)) {
+        const cleaned = trimmed.replace(dayRegex, " ").replace(/\s+/g, " ").trim();
+        return { detectedDay: day.index as 0 | 1 | 2 | 3 | 4 | 5 | 6, cleanedQuery: cleaned };
+      }
+    }
+  }
+
+  return { detectedDay: null, cleanedQuery: trimmed };
+}

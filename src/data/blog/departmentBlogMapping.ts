@@ -7,13 +7,21 @@ export interface DepartmentPillarGuide {
   department: string;
 }
 
+export type { DiagnosticDoctorReferral } from "./diagnosticReferralMapping";
+export {
+  DEFAULT_DIAGNOSTIC_REFERRAL,
+  DEPARTMENT_REFERRAL_MAP,
+  SPECIFIC_TEST_REFERRAL_MAP,
+  getDiagnosticDoctorReferral,
+} from "./diagnosticReferralMapping";
+
 /**
  * Mapping from doctor department IDs to high-authority blog pillar guides.
  * Used on doctor profile pages for contextual internal linking.
  */
 export const DEPARTMENT_PILLAR_MAP: Record<string, DepartmentPillarGuide> = {
   medicine: {
-    slug: "best-medicine-doctors-in-feni",
+    slug: "best-medicine-doctor-in-feni",
     titleBn: "ফেনীর সেরা মেডিসিন ডাক্তার তালিকা ও চেম্বার গাইড ২০২৬",
     subtitleBn: "জ্বর, ডায়াবেটিস, প্রেশার ও সাধারণ মেডিসিন বিশেষজ্ঞদের চেম্বার ও সিরিয়াল হটলাইন।",
     badgeBn: "মেডিসিন স্পেশাল গাইড",
@@ -185,11 +193,12 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "best-skin-specialists-in-feni": "dermatology",
   "best-kidney-doctors-in-feni": "nephrology",
   "best-medicine-doctors-in-feni": "medicine",
+  "best-medicine-doctor-in-feni": "medicine",
   "best-dental-clinics-in-feni": "dental",
   "best-physiotherapy-in-feni": "orthopedics",
   "feni-cardiac-ecg-echo-ett-test-guide": "cardiology",
   "feni-stroke-cardiac-guide": "cardiology",
-  "feni-endoscopy-colonoscopy-test-cost-guide": "surgery",
+  "feni-endoscopy-colonoscopy-test-cost-guide": "medicine",
   "feni-normal-delivery-and-cesarean-cost-guide": "gynecology",
   "feni-laser-piles-fistula-guide": "surgery",
   "feni-laparoscopic-gallstone-hernia-guide": "surgery",
@@ -197,6 +206,9 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "feni-pregnancy-ultrasonography-guide": "gynecology",
   "feni-diabetic-hospital-guide": "diabetes",
   "feni-sadar-hospital-guide": "medicine",
+  "feni-andho-kalyan-samity-eye-hospital-guide": "eye",
+  "feni-heart-foundation-hospital-guide": "cardiology",
+  "feni-gamca-wafid-medical-center-abroad-test-guide": "medicine",
   "feni-icu-ccu-nicu-guide": "pediatrics",
   "feni-full-body-health-checkup-guide": "medicine",
   "feni-ct-scan-and-mri-test-price-guide": "neurology",

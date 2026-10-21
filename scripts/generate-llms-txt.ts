@@ -1,8 +1,8 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config();
+dotenv.config({ path: ".env.local", override: true });
 import fs from "fs";
 import path from "path";
-import { prisma } from "../src/lib/prisma";
-import { collectLlmsKnowledgeData } from "../src/lib/seo/llmsDataCollector";
 import { generateLlmsTxt, generateLlmsFullTxt } from "../src/lib/seo/llmsGenerator";
 
 /**
@@ -14,13 +14,17 @@ import { generateLlmsTxt, generateLlmsFullTxt } from "../src/lib/seo/llmsGenerat
  *   npx tsx scripts/generate-llms-txt.ts
  */
 async function main() {
+  const { prisma } = await import("../src/lib/prisma");
+  const { collectLlmsKnowledgeData } = await import("../src/lib/seo/llmsDataCollector");
+
   console.log("=================================================");
   console.log("🤖 Health Club — Dynamic LLM Knowledge Sync Pipeline");
   console.log("=================================================");
 
-  const startTime = Date.now();
-  console.log("Fetching live directory data from PostgreSQL and local catalogs...");
-  const data = await collectLlmsKnowledgeData();
+  try {
+    const startTime = Date.now();
+    console.log("Fetching live directory data from PostgreSQL and local catalogs...");
+    const data = await collectLlmsKnowledgeData();
 
   console.log(`\n📊 Data Collection Summary:`);
   console.log(`  - 👨‍⚕️ Specialist Doctors: ${data.doctors.length}`);
@@ -59,8 +63,11 @@ async function main() {
   console.log(
     `  - public/llms-full.txt: ${(llmsFullTxtStats.size / 1024).toFixed(2)} KB (${llmsFullTxtContent.length} chars)`
   );
-  console.log(`\n⏱️ Execution time: ${Date.now() - startTime}ms`);
-  console.log("=================================================");
+  const durationSec = ((Date.now() - startTime) / 1000).toFixed(2);
+  console.log(`⏱️ Completed in ${durationSec}s\n`);
+  } finally {
+    await prisma.$disconnect();
+  }
 }
 
 main()
@@ -68,9 +75,6 @@ main()
     console.error("❌ Fatal error generating LLM knowledge bases:", err);
     process.exit(1);
   })
-  .finally(async () => {
-    if (prisma) {
-      await prisma.$disconnect();
-    }
+  .finally(() => {
     process.exit(0);
   });

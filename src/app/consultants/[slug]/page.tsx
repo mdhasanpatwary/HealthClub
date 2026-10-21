@@ -10,10 +10,11 @@ import {
   formatDoctorMetaDescription,
   generateDoctorKeywords,
 } from "@/data/doctorSeoData";
+import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 
 // Pre-rendered static pages; busted on-demand via updateTag("doctors") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 // Pre-render all active doctor pages at build time so zero CPU is spent on first visit
 export async function generateStaticParams() {
@@ -29,6 +30,13 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
+  const canonicalSlug = resolveCanonicalDoctorSlug(slug);
+  if (canonicalSlug) {
+    permanentRedirect(`/consultants/${encodeURIComponent(canonicalSlug)}`);
+  }
+
   const doctor = await getDoctorByIdAction(slug);
   // Public pages are always served in Bengali ("bn") — same as all list pages.
   if (!doctor) {
@@ -95,6 +103,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DoctorDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
+  const canonicalSlug = resolveCanonicalDoctorSlug(slug);
+  if (canonicalSlug) {
+    permanentRedirect(`/consultants/${encodeURIComponent(canonicalSlug)}`);
+  }
+
   const doctor = await getDoctorByIdAction(slug);
 
   if (!doctor) {

@@ -94,4 +94,189 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
 
   // Nutrition
   "sayma-akter-2": "sayma-akter",
+
+  // Explicit Bengali Doctor Slugs (Google Indexed URL Deduplication & 301 Consolidation)
+  "সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ-নিপা": "asst-odhyapika-dr-arefin-arif-nipa",
+  "সহকারী-অধ্যাপিকা-ডাঃ-আরেফিন-আরিফ-নিপা": "asst-odhyapika-dr-arefin-arif-nipa",
+  "সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ-(নিপা)": "asst-odhyapika-dr-arefin-arif-nipa",
+  "সহকারী-অধ্যাপিকা-ডাঃ-আরেফিন-আরিফ-(নিপা)": "asst-odhyapika-dr-arefin-arif-nipa",
+  "সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ": "asst-odhyapika-dr-arefin-arif-nipa",
+  "সহকারী-অধ্যাপিকা-ডাঃ-আরেফিন-আরিফ": "asst-odhyapika-dr-arefin-arif-nipa",
+  "ডা-রাজু-চন্দ্র-সরকার": "dr-raju-chandra-sarkar",
+  "ডাঃ-রাজু-চন্দ্র-সরকার": "dr-raju-chandra-sarkar",
+  "ডা-রাজু-চন্দ্র-সরকার-২": "dr-raju-chandra-sarkar",
+  "ডাঃ-রাজু-চন্দ্র-সরকার-২": "dr-raju-chandra-sarkar",
 };
+
+/**
+ * Dictionary mapping legacy English and Bengali department slugs
+ * to their verified canonical department slugs in Health Club.
+ */
+export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
+  // ENT
+  "ent-head-neck": "ent",
+  "ইএনটি": "ent",
+  "নাক-কান-গলা": "ent",
+  "নাক-কান-গলা-ও-হেড-নেক-সার্জন": "ent",
+
+  // Pediatrics
+  "pediatrics-child": "pediatrics",
+  "শিশু": "pediatrics",
+  "শিশু-রোগ": "pediatrics",
+  "শিশু-ও-নবজাতক": "pediatrics",
+  "শিশু-ও-নবজাতক-রোগ-বিশেষজ্ঞ": "pediatrics",
+
+  // Gynecology
+  "gynecology-obstetrics": "gynecology",
+  "গাইনী": "gynecology",
+  "গাইনি": "gynecology",
+  "স্ত্রী-রোগ": "gynecology",
+  "গাইনী-ও-প্রসূতি": "gynecology",
+  "গাইনী-ও-প্রসূতি-বিশেষজ্ঞ": "gynecology",
+
+  // Dermatology
+  "dermatology-venereology": "dermatology",
+  "চর্ম": "dermatology",
+  "চর্ম-ও-যৌন": "dermatology",
+  "চর্ম-এলার্জি-ও-যৌনরোগ": "dermatology",
+  "চর্ম-এলার্জি-ও-যৌনরোগ-বিশেষজ্ঞ": "dermatology",
+
+  // Medicine
+  "general-medicine": "medicine",
+  "মেডিসিন": "medicine",
+  "মেডিসিন-বিশেষজ্ঞ": "medicine",
+
+  // Cardiology
+  "cardiology-heart": "cardiology",
+  "কার্ডিওলজি": "cardiology",
+  "হৃদরোগ": "cardiology",
+  "কার্ডিওলজি-ও-হৃদরোগ-বিশেষজ্ঞ": "cardiology",
+
+  // Eye
+  "ophthalmology-eye": "eye",
+  "চক্ষু": "eye",
+  "চোখ": "eye",
+  "চক্ষু-বিশেষজ্ঞ": "eye",
+
+  // Orthopedics
+  "orthopedics-trauma": "orthopedics",
+  "হাড়-জোড়া": "orthopedics",
+  "অর্থোপেডিকস": "orthopedics",
+
+  // Surgery
+  "general-laparoscopic-surgery": "surgery",
+  "সার্জারি": "surgery",
+  "জেনারেল-সার্জারি": "surgery",
+
+  // Nephrology
+  "nephrology-kidney": "nephrology",
+  "কিডনি": "nephrology",
+  "কিডনি-রোগ": "nephrology",
+
+  // Hepatology
+  "gastroenterology-liver": "hepatology",
+  "হেপাটোলজি": "hepatology",
+  "লিভার": "hepatology",
+  "গ্যাস্ট্রোএন্টারোলজি": "hepatology",
+
+  // Dental
+  "dental-care": "dental",
+  "ডেন্টাল": "dental",
+  "দাঁত": "dental",
+
+  // Diabetes
+  "diabetes-endocrinology": "diabetes",
+  "diabetes-hormone": "diabetes",
+  "ডায়াবেটিস": "diabetes",
+  "ডায়াবেটিস": "diabetes",
+  "থাইরয়েড": "diabetes",
+  "হরমোন": "diabetes",
+
+  // Psychiatry
+  "psychiatry-mental": "psychiatry",
+  "মনোরোগ": "psychiatry",
+  "মানসিক-রোগ": "psychiatry",
+
+  // Nutrition
+  "nutrition-diet": "nutrition",
+  "পুষ্টি": "nutrition",
+  "ডায়েট": "nutrition",
+};
+
+import { generateDoctorSlug } from "@/lib/slugify";
+
+/**
+ * Resolves a requested doctor slug (which may be a legacy alias, Bengali-encoded string,
+ * or raw Bengali name) to its verified canonical English slug.
+ * Returns the canonical slug if a redirect is required, or null if the slug is already canonical.
+ */
+export function resolveCanonicalDoctorSlug(rawSlug: string): string | null {
+  if (!rawSlug) return null;
+
+  let decoded = rawSlug;
+  try {
+    decoded = decodeURIComponent(rawSlug);
+  } catch {
+    // Keep raw
+  }
+
+  const normalizedDecoded = decoded.toLowerCase().trim();
+  const normalizedRaw = rawSlug.toLowerCase().trim();
+
+  // 1. Direct dictionary match in DOCTOR_SLUG_ALIASES
+  const directMatch =
+    DOCTOR_SLUG_ALIASES[normalizedDecoded] ||
+    DOCTOR_SLUG_ALIASES[normalizedRaw];
+  if (directMatch) {
+    return directMatch !== normalizedRaw && directMatch !== normalizedDecoded
+      ? directMatch
+      : null;
+  }
+
+  // 2. Check for Bengali characters or Bengali URL encoding
+  const hasBengali = /[\u0980-\u09FF]/.test(decoded) || /%E0%A[67]/i.test(rawSlug);
+  if (hasBengali) {
+    const transliterated = generateDoctorSlug(decoded);
+    if (transliterated) {
+      const aliasTarget = DOCTOR_SLUG_ALIASES[transliterated] || transliterated;
+      return aliasTarget !== normalizedRaw && aliasTarget !== normalizedDecoded
+        ? aliasTarget
+        : null;
+    }
+  }
+
+  // 3. Trailing "-2" pattern resolution if not in dictionary
+  if (normalizedDecoded.endsWith("-2")) {
+    const baseCandidate = normalizedDecoded.replace(/-2$/, "");
+    return DOCTOR_SLUG_ALIASES[baseCandidate] || baseCandidate;
+  }
+
+  return null;
+}
+
+/**
+ * Resolves a requested department slug to its canonical English slug.
+ * Returns the canonical department slug if a redirect is required, or null if already canonical.
+ */
+export function resolveCanonicalDepartmentSlug(rawSlug: string): string | null {
+  if (!rawSlug) return null;
+
+  let decoded = rawSlug;
+  try {
+    decoded = decodeURIComponent(rawSlug);
+  } catch {
+    // Keep raw
+  }
+
+  const normalizedDecoded = decoded.toLowerCase().trim();
+  const normalizedRaw = rawSlug.toLowerCase().trim();
+
+  const match =
+    DEPARTMENT_SLUG_ALIASES[normalizedDecoded] ||
+    DEPARTMENT_SLUG_ALIASES[normalizedRaw];
+  if (match) {
+    return match !== normalizedRaw && match !== normalizedDecoded ? match : null;
+  }
+
+  return null;
+}

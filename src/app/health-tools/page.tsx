@@ -7,7 +7,7 @@ import { PregnancyCalculator } from "./components/PregnancyCalculator";
 import { BpDiabetesEvaluator } from "./components/BpDiabetesEvaluator";
 import { HealthReportExportButton } from "./components/HealthReportExportButton";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Calculator, Scale, Droplet, Flame, Baby, HeartPulse, Stethoscope, ArrowRight } from "lucide-react";
+import { Calculator, Scale, Droplet, Flame, Baby, HeartPulse, Stethoscope, ArrowRight, FlaskConical } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -291,6 +291,36 @@ export default function HealthToolsPage() {
             <PregnancyCalculator />
           </TabsContent>
         </Tabs>
+
+        {/* Diagnostic Test Cost & Savings Calculator Promo Banner */}
+        <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary/15 via-emerald-500/10 to-card border border-primary/25 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xs">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4 text-center sm:text-left">
+            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0 shadow-md">
+              <FlaskConical className="h-6 w-6 sm:h-7 sm:w-7" />
+            </div>
+            <div className="space-y-1">
+              <span className="inline-block px-2 py-0.5 rounded-md bg-primary/20 text-primary text-[10px] sm:text-xs font-bold uppercase">
+                নতুন ইন্টারেক্টিভ ফিচার
+              </span>
+              <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white">
+                ডায়াগনস্টিক টেস্ট খরচ ও মেম্বার সাশ্রয় ক্যালকুলেটর
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
+                আপনার প্রেসক্রিপশনের টেস্টগুলো সিলেক্ট করে ফেনী সদরের নির্ভরযোগ্য ল্যাব বাজারদর ও হেলথ ক্লাব কার্ডের ১০-৩০% মেম্বার সাশ্রয় এবং বার্ষিক পারিবারিক লাভ হিসাব করুন।
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/tools/test-calculator"
+            className={buttonVariants({
+              size: "lg",
+              className: "shrink-0 w-full sm:w-auto font-bold h-11 text-sm bg-primary text-white hover:bg-primary/90 shadow-md",
+            })}
+          >
+            <span>টেস্ট খরচ হিসাব করুন</span>
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </div>
 
         {/* Doctor Consultation Banner */}
         <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br sm:bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xs">

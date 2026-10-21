@@ -14,7 +14,7 @@ import {
   DOCTOR_CARD_SELECT_FIELDS,
   type PrismaDoctorRecord,
 } from "@/lib/doctorFormat";
-import { DOCTOR_SLUG_ALIASES } from "@/data/doctorSlugAliases";
+import { DOCTOR_SLUG_ALIASES, resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 
 const DOCTORS_TAG = "doctors";
 
@@ -146,7 +146,9 @@ const fetchDbDoctorByIdOrSlug = unstable_cache(
       }
 
       const normalizedKey = decoded.toLowerCase().trim();
+      const canonicalFromResolver = resolveCanonicalDoctorSlug(idOrSlug);
       const resolvedSlug =
+        canonicalFromResolver ||
         DOCTOR_SLUG_ALIASES[normalizedKey] ||
         DOCTOR_SLUG_ALIASES[idOrSlug.toLowerCase().trim()] ||
         decoded;

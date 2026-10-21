@@ -21,6 +21,7 @@ import { BlogCard } from "./BlogCard";
 import { BlogClusterMesh } from "./BlogClusterMesh";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BlogLiveDoctorRoster } from "./BlogLiveDoctorRoster";
+import { BlogRelatedDoctorsCard } from "@/components/blog/BlogRelatedDoctorsCard";
 import { Doctor } from "@/services/db";
 import { getDiagnosticTocTitles } from "@/app/blog/utils/blogDiagnosticMetadata";
 import { getHospitalTocTitles } from "./BlogTocList";
@@ -72,6 +73,11 @@ export function BlogPostDetailView({
     post.category === "doctor-guide" ||
     (post.doctorGroups && post.doctorGroups.length > 0) ||
     post.slug.includes("doctor")
+  );
+  const isEmergencyOnlyArticle = Boolean(
+    post.slug === "feni-ambulance-and-oxygen-service-guide" ||
+    post.slug === "feni-blood-bank-and-donors-guide" ||
+    post.slug === "24-hour-pharmacy-in-feni"
   );
 
   const sectionNumbers = getBlogSectionNumbers(post);
@@ -183,11 +189,21 @@ export function BlogPostDetailView({
                 />
               )}
 
-              {/* Dynamic Live Doctor Roster from Database */}
-              {liveDoctors && liveDoctors.length > 0 && (
+              {/* Dynamic Live Doctor Roster for Doctor Articles */}
+              {isDoctorArticle && liveDoctors && liveDoctors.length > 0 && (
                 <BlogLiveDoctorRoster
                   doctors={liveDoctors}
                   department={liveDepartment}
+                />
+              )}
+
+              {/* Diagnostic-to-Consultant Cross-Linking & Reverse Traffic Funnel (TODO-349) */}
+              {!isDoctorArticle && !isEmergencyOnlyArticle && (
+                <BlogRelatedDoctorsCard
+                  postSlug={post.slug}
+                  postTitleBn={title}
+                  liveDoctors={liveDoctors}
+                  departmentId={liveDepartment}
                 />
               )}
 
