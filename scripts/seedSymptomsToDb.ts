@@ -1,12 +1,19 @@
 import dotenv from "dotenv";
-dotenv.config({ path: ".env.local" });
-dotenv.config();
+
+const isRemote = process.argv.includes("--remote");
+if (isRemote) {
+  dotenv.config({ path: ".env" });
+} else {
+  dotenv.config({ path: ".env.local" });
+  dotenv.config();
+}
 
 import { SYMPTOMS_DATA } from "../src/data/symptomsData";
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma");
-  console.log(`Starting seeding of ${SYMPTOMS_DATA.length} symptoms to database...`);
+  const target = isRemote ? "REMOTE SUPABASE" : "LOCAL POSTGRES";
+  console.log(`Starting seeding of ${SYMPTOMS_DATA.length} symptoms to ${target} database...`);
 
   let count = 0;
   for (let index = 0; index < SYMPTOMS_DATA.length; index++) {
