@@ -3121,3 +3121,87 @@ This roadmap outlines the strategic localized content cluster required to achiev
     5. **Verification**:
        - Verified 0 errors on `npm run typecheck` and 0 warnings on `npm run lint`.
        - Confirmed all edited files strictly respect the 500-line limit.
+
+---
+
+## 📈 Phase 34: SEO, AEO & GEO Expansion — Traffic & Impression Growth Strategy
+
+- [ ] **TODO-347**: **High-Impression Diagnostic Blogs CTR & SERP Elevation (17,000+ Impression Goldmine)**
+  - **Priority**: High (P1 - Immediate Organic Click Multiplier from Existing High-Impression Pages)
+  - **Target Pages & Search Console Metrics**:
+    - `feni-urine-re-culture-test-guide` (3,264 imp, 7 clicks, CTR: 0.21%)
+    - `feni-blood-test-cbc-cost-guide` (2,531 imp, 6 clicks, CTR: 0.24%)
+    - `feni-kidney-creatinine-urea-test-guide` (2,283 imp, 5 clicks, CTR: 0.22%)
+    - `feni-thyroid-tsh-test-cost-guide` (2,256 imp, 7 clicks, CTR: 0.31%)
+    - `feni-cataract-phaco-eye-surgery-cost-guide` (2,206 imp, 17 clicks, CTR: 0.77%)
+    - `feni-endoscopy-colonoscopy-test-cost-guide` (1,110 imp, 7 clicks, CTR: 0.63%)
+    - `feni-tonsil-adenoid-surgery-cost-guide` (982 imp, 10 clicks, CTR: 1.02%)
+    - `feni-x-ray-digital-dr-cost-guide` (900 imp, 10 clicks, CTR: 1.11%)
+    - `feni-echocardiogram-color-doppler-heart-test-guide` (876 imp, 7 clicks, CTR: 0.80%)
+  - **Files**: `src/data/blog/posts/feniUrineTestGuide.ts`, `src/data/blog/posts/feniCbcBloodTestGuide.ts`, `src/data/blog/posts/feniKidneyTestGuide.ts`, `src/data/blog/posts/feniThyroidTestGuide.ts`, `src/data/blog/posts/feniCataractEyeSurgeryGuide.ts`, `src/data/blog/posts/feniEndoscopyColonoscopyGuide.ts`, `src/data/blog/posts/feniTonsilSurgeryGuide.ts`, `src/data/blog/posts/feniXRayGuide.ts`, `src/data/blog/posts/feniCardiacTestGuide.ts`, PostgreSQL `blog_posts` table
+  - **Details**:
+    1. **SERP Snippet & Title Optimization**:
+       - Rewrite meta titles with high-CTR hooks: current year (`২০২৬`), exact test cost range (`খরচ ও ফি তালিকা`), verified diagnostic labs (`সেরা ল্যাব`), and member benefit indication (`১০-৩০% মেম্বার ছাড়`).
+       - Optimize meta descriptions (140-160 chars) with concrete price ranges and immediate helpline/serial CTA.
+    2. **Direct Answer Capsule (BLUF) Injection**:
+       - Add a 40–50 word concise direct answer capsule immediately below the first H2 of each guide to dominate Google Featured Snippets and Generative AI Overviews (Gemini, ChatGPT Search, Perplexity).
+    3. **Compliance with Pricing & Partner Rules**:
+       - Retain standard market price range references (`regularPriceRangeBn`) and strictly display `"১০-৩০% মেম্বার ছাড়"` badges (never fixed discounted Taka amounts).
+       - Maintain partner hospital/diagnostic claims strictly within Feni Sadar.
+    4. **Verification**:
+       - Run `npm run audit:geo` and `npx tsc --noEmit` to ensure 100% schema and typing consistency.
+
+- [ ] **TODO-348**: **Doctor Profile & Department URL Deduplication & 301 Redirect Consolidation**
+  - **Priority**: Medium (P2 - Link Equity & Crawl Budget Optimization)
+  - **Issue**: Google has indexed duplicate Bengali-transliterated URLs alongside English slugs (e.g. `consultants/সহকারী-অধ্যাপিকা-ডা-আরেফিন-আরিফ-নিপা` vs `consultants/asst-odhyapika-dr-arefin-arif-nipa` and `consultants/ডা-রাজু-চন্দ্র-সরকার`), splitting page rank and clicks.
+  - **Files**: `src/proxy.ts`, `src/app/consultants/[slug]/page.tsx`, `src/data/doctorSlugAliases.ts`, `src/app/consultants/department/[department]/page.tsx`
+  - **Details**:
+    1. **Strict 301 Redirect for Bengali Doctor Slugs**:
+       - Ensure all Bengali-encoded doctor URL requests permanently redirect (`301`) to their canonical English slug.
+    2. **Department Landing Page Enrichment (`/consultants/department/*`)**:
+       - Currently getting hundreds of impressions (`ent`: 570, `pediatrics`: 469, `gynecology`: 472, `dermatology`: 693).
+       - Add high-density intro capsules, chamber booking instructions, and Schema.org `FAQPage` to department index pages.
+
+- [ ] **TODO-349**: **Diagnostic-to-Consultant Cross-Linking & Reverse Traffic Funnel**
+  - **Priority**: High (P1 - User Retention, Bounce Rate Reduction & Conversion Growth)
+  - **Target Workflow**: Connect high-traffic test readers directly to relevant specialist doctors.
+  - **Files**: `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/blog/departmentBlogMapping.ts`, `src/components/blog/BlogRelatedDoctorsCard.tsx`
+  - **Details**:
+    1. **Specialist Doctor Referral Callouts in Test Guides**:
+       - Urine R/E & Creatinine guides -> Direct interactive card linking to Feni Kidney & Urology Specialists (`best-kidney-doctors-in-feni`, `/consultants/department/nephrology`).
+       - Thyroid TSH & HbA1c guides -> Direct link to Feni Diabetes & Hormone Specialists (`best-diabetes-doctors-in-feni`, `/consultants/department/diabetes`).
+       - Cataract Phaco Surgery -> Direct link to Feni Eye Specialists (`best-eye-specialists-in-feni`, `/consultants/department/eye`).
+       - Endoscopy/Colonoscopy -> Direct link to Feni Medicine & Gastro Specialists (`best-medicine-doctor-in-feni`).
+       - ECG/Echo/ETT -> Direct link to Feni Cardiologists (`best-cardiologists-in-feni`, `/consultants/department/cardiology`).
+    2. **Actionable Call-to-Action (CTA)**:
+       - Embed prominent *"রিপোর্ট দেখানোর জন্য ফেনীর বিশেষজ্ঞ ডাক্তার খুঁজছেন?"* card with 1-click serial assistance.
+
+- [ ] **TODO-350**: **New High-Intent Local Healthcare Guides (100% Non-Duplicate Topics)**
+  - **Priority**: Medium (P2 - Untapped High-Volume Search Niches in Feni)
+  - **Verification Against Existing Production Posts**: Confirmed none of these 3 topics exist in the current 106-post repository.
+  - **Topics**:
+    1. `feni-gamca-wafid-medical-center-abroad-test-guide`:
+       - **Title**: ফেনীতে বিদেশগামী মেডিকেল টেস্ট (GAMCA / Wafid): অনুমোদিত মেডিকেল সেন্টার তালিকা, টেস্ট ফি, স্লিপ বুকিং ও আনফিট প্রতিরোধের নিয়ম ২০২৬
+       - **Intent**: Huge demand from Middle-East expat workers in Feni/Noakhali district.
+    2. `feni-andho-kalyan-samity-eye-hospital-guide`:
+       - **Title**: ফেনী অন্ধ কল্যাণ সমিতি চক্ষু হাসপাতাল: ছানি অপারেশন, চোখের পাওয়ার পরীক্ষা, ওপিডি টিকেট ও ডাক্তার তালিকা ২০২৬
+       - **Intent**: The most frequented charitable eye hospital in Feni with massive direct branded searches.
+    3. `feni-heart-foundation-hospital-guide`:
+       - **Title**: ফেনী ন্যাশনাল হার্ট ফাউন্ডেশন হাসপাতাল: সিসিইউ, ইকো, ইটিটি, কার্ডিওলজিস্ট ডাক্তার ও জরুরি হৃদরোগ সেবা ২০২৬
+       - **Intent**: Major cardiac care institution on SSK Road / Rampur.
+  - **Implementation Standards**: Database-driven storage (`BlogPost` table / backup JSON), strict 10-30% member discount text (no direct discounted Taka amounts), Feni Sadar geographic restriction, and strict 500-line code limit.
+
+- [ ] **TODO-351**: **Interactive Diagnostic Test Cost & Member Savings Calculator Feature**
+  - **Priority**: Medium (P2 - Viral Tool, Engagement & Membership Acquisition)
+  - **Files**: `src/components/tools/DiagnosticCostCalculator.tsx`, `src/app/tools/test-calculator/page.tsx`, `src/data/diagnosticTestData.ts`
+  - **Details**:
+    1. **Multi-Test Selector**: Allow users to select multiple common tests (e.g. CBC + Urine R/E + Serum Creatinine + Lipid Profile + SGPT).
+    2. **Dynamic Cost Breakdown**: Displays standard Feni Sadar market price range vs 10-30% Health Club member savings.
+    3. **Conversion Callout**: Highlights annual family savings and includes 1-click "মেম্বারশিপ নিন" CTA.
+
+- [ ] **TODO-352**: **"Today's Available Doctors" (আজকের ডাক্তার) Chamber Schedule Filter**
+  - **Priority**: Medium (P2 - Real-Time Patient Need & Day-Wise Search Capture)
+  - **Files**: `src/components/consultants/DoctorDirectory.tsx`, `src/app/consultants/page.tsx`, `src/lib/dateUtils.ts`
+  - **Details**:
+    1. **Day-of-Week Quick Filter**: Add filter pills for "আজকের ডাক্তার", "শুক্রবার বসা ডাক্তার", "শনিবার", etc.
+    2. **Chamber Timing Matching**: Filter doctors matching `visitingDays` in the database to answer the #1 common local inquiry: *"আজকে কোন কোন ডাক্তার চেম্বারে আছেন?"*.

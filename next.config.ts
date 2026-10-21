@@ -109,7 +109,14 @@ const nextConfig: NextConfig = {
       "/shop/:path*",
       "/about-us",
       "/contact",
+      "/become-partner",
+      "/become-partner/:path*",
       "/doctor-registration",
+      "/symptoms",
+      "/symptoms/:path*",
+      "/tests",
+      "/tests/:path*",
+      "/verify/:path*",
       "/editorial-policy",
       "/privacy-policy",
       "/terms-conditions",
@@ -117,6 +124,7 @@ const nextConfig: NextConfig = {
       "/llms-full.txt",
       "/sitemap.xml",
       "/robots.txt",
+      "/manifest.webmanifest",
     ];
 
     const isProd = process.env.NODE_ENV === "production";
