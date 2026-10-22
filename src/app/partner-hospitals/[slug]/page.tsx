@@ -14,14 +14,16 @@ import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 // Pre-render all active partner hospital pages at build time
 export async function generateStaticParams() {
   const partners = await getPartnersAction();
-  return partners.map((p) => ({
-    slug: p.slug || p.id,
-  }));
+  return partners
+    .filter((p) => p.isPartner !== false && p.slug && p.slug.trim().length > 2)
+    .map((p) => ({
+      slug: p.slug || p.id,
+    }));
 }
 
 interface PageProps {
@@ -39,6 +41,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {
     permanentRedirect("/blog/feni-sadar-hospital-guide");
+  }
+
+  if (decodedParam === "city-pharma-mart") {
+    permanentRedirect("/partner-hospitals");
   }
 
   if (
@@ -140,6 +146,10 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
 
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {
     permanentRedirect("/blog/feni-sadar-hospital-guide");
+  }
+
+  if (decodedParam === "city-pharma-mart") {
+    permanentRedirect("/partner-hospitals");
   }
 
   if (

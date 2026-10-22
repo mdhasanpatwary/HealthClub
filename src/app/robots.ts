@@ -11,6 +11,8 @@ import { SITE_URL } from "@/lib/siteConfig";
 const DISALLOWED_PATHS = [
   "/api",
   "/api/*",
+  "/cdn-cgi",
+  "/cdn-cgi/*",
 ];
 
 const ALLOWED_PATHS = [

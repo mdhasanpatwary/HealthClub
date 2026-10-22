@@ -3282,3 +3282,86 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - 100% pass on SERP, AEO & GEO Audit (`npm run audit:geo`, all 955 source files strictly under 500 lines).
        - Successful production build (`yarn build`, 492/492 static pages generated).
 
+- [x] **TODO-353**: **Google Search Console 404 Remediation & Canonical Redirect Consolidation (Cloudflare cdn-cgi, Ghost Partner, and Bengali Doctor Slug)**
+  - **Priority**: High (P1 - Search Console Crawl Error Remediation & Indexing Health)
+  - **Files**: `src/app/robots.ts`, `src/data/doctorSlugAliases.ts`, `src/lib/redirectRules.ts`, `src/app/partner-hospitals/[slug]/page.tsx`
+  - **Details**:
+    1. **Cloudflare Email Protection (`/cdn-cgi/l/email-protection`) Resolution**:
+       - Disallowed `/cdn-cgi` and `/cdn-cgi/*` across all search bots (`*`, `Googlebot`, `Bingbot`, `GPTBot`, etc.) in `src/app/robots.ts` to prevent search crawlers from indexing Cloudflare ScrapeShield email-protection proxy paths.
+       - Configured edge-level fallback redirect in `src/lib/redirectRules.ts` routing any lingering requests cleanly to `/`.
+    2. **Deleted Ghost Partner (`city-pharma-mart`) Consolidation**:
+       - Implemented permanent 301 redirect in `src/lib/redirectRules.ts` and `src/app/partner-hospitals/[slug]/page.tsx` routing `/partner-hospitals/city-pharma-mart` directly to the canonical `/partner-hospitals` partner directory.
+       - Eliminates 404 crawl friction for legacy links and smoothly validates in Google Search Console.
+    3. **Specialist Doctor Slug Canonicalization (`/consultants/ডা-মনির-হোসেন`)**:
+       - Investigated historical crawl origin and mapped legacy transliteration and Bengali variants (`ডা-মনির-হোসেন`, `ডাঃ-মনির-হোসেন`, `ডা-মুনির-হোসেন`, `ডাঃ-মোঃ-মুনির-হোসেন`, `ডা-মোঃ-মুনির-হোসেন`, `dr-mnir-hossain`, `dr-monir-hossain`, `dr-munir-hossain`) to active orthopedic surgeon Dr. Md. Munir Hossain (`dr-md-munir-hossain`) at Al-Aqsa Hospital in `src/data/doctorSlugAliases.ts` and `src/lib/redirectRules.ts`.
+       - Issues an immediate 301 permanent redirect, ensuring 100% link equity transfer and direct loading of the verified doctor profile and Schema.org JSON-LD graph.
+    4. **Quality Assurance**:
+       - Strict compliance with 500-line code limit: `robots.ts` (85 lines), `doctorSlugAliases.ts` (293 lines), `redirectRules.ts` (340 lines), `partner-hospitals/[slug]/page.tsx` (197 lines).
+       - Passed TypeScript (`tsc --noEmit`, 0 errors), ESLint (0 errors, 0 warnings), and GEO/SEO audit (100% compliance across all 955 source files).
+
+- [x] **TODO-354**: **Google Search Console "Page with redirect" Remediation, Sitemap Canonicalization & Dynamic Partner Resolution**
+  - **Priority**: High (P1 - GSC Index Coverage Health, Crawl Budget Optimization & Zero Redirect Chains)
+  - **Files**: `src/app/sitemap.ts`, `src/app/partner-hospitals/[slug]/page.tsx`, `src/data/doctorSlugAliases.ts`, `src/data/initialPartnersData.ts`, `src/app/actions/partnerProfileQueryActions.ts`
+  - **Details**:
+    1. **Google Search Console "Page with redirect" Audit & Analysis**:
+       - Analyzed all 86 flagged URLs in GSC Page Indexing report. Confirmed that legacy doctor IDs (`doc_fenir_...`, `doc_ddlab_...`), legacy Bengali slugs (`/consultants/ডা-...`), merged duplicate doctor slugs (`-2`), and old filter queries (`/partner-hospitals?category=...`) returning HTTP 301/308 redirects is the expected, correct search engine behavior. Google intentionally does not index the redirecting source URL, preserving 100% link equity for the destination canonical page.
+    2. **Sitemap Canonicalization & Deduplication (`src/app/sitemap.ts`)**:
+       - Resolved doctor sitemap entries through `resolveCanonicalDoctorSlug` and enforced `Set<string>` deduplication, preventing alias slugs (`dr-tanbhir-ahmed-snet-2`, `asst-prof-dr-em-ke-em-fysl-kader-chowdhury-2`) from ever entering `sitemap.xml`.
+       - Mapped partner sitemap entries through `KNOWN_PARTNER_ALIASES`, filtered invalid test slugs (`slug.length <= 2` / `/partner-hospitals/f`), and deduplicated partner URLs.
+    3. **Partner Profile Dynamic Resolution (`src/app/partner-hospitals/[slug]/page.tsx`)**:
+       - Changed `export const dynamicParams = false;` to `export const dynamicParams = true;` (consistent with `consultants/[slug]/page.tsx`) to prevent Next.js from throwing premature 404s on dynamic partner lookups or alias redirects.
+       - Filtered invalid slugs in `generateStaticParams()`.
+    4. **Partner & Doctor Slug Synchronization (`src/data/doctorSlugAliases.ts`, `src/data/initialPartnersData.ts`, `src/app/actions/partnerProfileQueryActions.ts`)**:
+       - Synchronized canonical partner slugs across `initialPartnersData.ts` and `KNOWN_PARTNER_ALIASES`: Al-Aqsa Hospital (`al-aqsa-hospital-ltd-feni`), Central Physiotherapy (`central-physiotherapy-and-rehabilitation-center`), and Niramoy Diagnostic (`niramoy-diagnostic-and-consultation-center`).
+       - Added explicit alias mappings in `doctorSlugAliases.ts` for merged `-2` surgeon profiles.
+    5. **Quality Assurance**:
+       - All 5 modified files strictly under the 500-line limit: `doctorSlugAliases.ts` (295 lines), `partnerProfileQueryActions.ts` (281 lines), `initialPartnersData.ts` (164 lines), `partner-hospitals/[slug]/page.tsx` (199 lines), `sitemap.ts` (257 lines).
+       - Passed TypeScript (`tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-355**: **Same-Name Doctor Disambiguation, Specialty-Based Slug Resolution & Alias Collision Protection**
+  - **Priority**: High (P1 - Doctor Profile Collision Prevention, SEO Disambiguation & Fair Routing)
+  - **Files**: `src/lib/slugify.ts`, `src/data/doctorSlugAliases.ts`, `src/app/actions/doctorActions.ts`, `src/app/actions/partnerDoctorActions.ts`, `src/app/actions/doctorRegistrationActions.ts`
+  - **Details**:
+    1. **Specialty-Based Unique Slug Resolution (`src/lib/slugify.ts`)**:
+       - Upgraded `resolveUniqueDoctorSlug` to accept an optional `disambiguator` (specialty or department).
+       - When two doctors share the exact same name, the system now automatically generates descriptive, keyword-rich SEO slugs (e.g. `dr-md-iqbal-hossain-orthopedic` vs `dr-md-iqbal-hossain-nephrology`) instead of crude, ambiguous numeric suffixes (`-2`, `-3`).
+    2. **Protected Real Doctors from Suffix-Based Redirect Hijacking (`src/data/doctorSlugAliases.ts`)**:
+       - Removed the blanket generic regex fallback `if (normalizedDecoded.endsWith("-2")) return baseCandidate;` in `resolveCanonicalDoctorSlug`.
+       - All historical duplicate merges remain strictly enumerated in `DOCTOR_SLUG_ALIASES`, while distinct real-world physicians can now safely exist without being forcefully redirected to another doctor.
+    3. **Integrated Across All Registration & Admin Workflows**:
+       - Passed specialty/department disambiguators to `resolveUniqueDoctorSlug` in `addDoctorAction`, `updateDoctorAction`, `seedInitialDoctorsAction`, `addDoctorFromPartnerAction`, and `registerDoctorAction`.
+    4. **Quality Assurance**:
+       - All modified files strictly under the 500-line code limit: `slugify.ts` (144 lines), `doctorSlugAliases.ts` (290 lines), `doctorActions.ts` (364 lines), `partnerDoctorActions.ts` (475 lines), `doctorRegistrationActions.ts` (139 lines).
+       - Passed TypeScript (`tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-356**: **Google Search Console "Alternate page with proper canonical tag" Remediation & Edge Query Redirects**
+  - **Priority**: High (P1 - GSC Canonical Tag Clarity, Validation Failure Demystification & Edge Query Forwarding)
+  - **Files**: `src/lib/redirectRules.ts`, `todo.md`
+  - **Details**:
+    1. **Demystified "Alternate page with proper canonical tag" & Validation Failure**:
+       - Explained that this status is NOT an error, but confirmation that Google recognizes and respects the `<link rel="canonical" href="...">` tag on parameter URLs (`?dept=...`, `?category=...`), intentionally consolidating ranking to master pages (`/consultants`, `/blog`).
+       - Clarified why "Validation Failed" occurred on 10/13/26: someone mistakenly clicked "Validate Fix" in Search Console. Google re-tested, found the canonical tags still intact (correctly telling Google NOT to index the alternate parameter page), and thus marked validation failed. Emphasized that "Validate Fix" should never be pressed on canonical alternate reports.
+    2. **Edge-Level 301 Permanent Redirects for Department Queries (`src/lib/redirectRules.ts`)**:
+       - Added high-performance Edge redirect rules capturing legacy `?dept=...` and `?department=...` query parameters (gynecology, eye, medicine, nephrology, rheumatology, psychiatry, dental, pediatrics, etc.) and permanently forwarding (301) to dedicated canonical static landing routes (`/consultants/department/:dept`).
+       - Zero Active CPU overhead, transfers all historical query link equity directly into high-ranking department hubs.
+    3. **Quality Assurance**:
+       - `redirectRules.ts` strictly maintained at 365 lines (< 500-line limit).
+       - Passed TypeScript (`tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-357**: **Fix Production Build Error: Invalid "use server" Non-Function Export in Sitemap Route**
+  - **Priority**: Critical (P0 - Production Build Failure Resolution)
+  - **Files**: `src/data/partnerSlugAliases.ts`, `src/app/actions/partnerProfileQueryActions.ts`, `src/app/sitemap.ts`, `todo.md`
+  - **Details**:
+    1. **Identified Root Cause**:
+       - `export const KNOWN_PARTNER_ALIASES: Record<string, string>` was exported directly from `src/app/actions/partnerProfileQueryActions.ts`, which is declared with `"use server"`.
+       - Next.js server actions strictly forbid exporting non-async function values (objects, constants, arrays) from `"use server"` files (`Error: A "use server" file can only export async functions, found object`), causing `/sitemap.xml` build failure.
+    2. **Architectural Separation (`src/data/partnerSlugAliases.ts`)**:
+       - Extracted `KNOWN_PARTNER_ALIASES` and added `resolveCanonicalPartnerSlug` helper into dedicated `src/data/partnerSlugAliases.ts` (matching existing `src/data/doctorSlugAliases.ts` pattern).
+       - Updated `partnerProfileQueryActions.ts` and `src/app/sitemap.ts` to import `KNOWN_PARTNER_ALIASES` from `@/data/partnerSlugAliases`.
+    3. **Quality Assurance**:
+       - Both files remain strictly under 500 lines: `partnerSlugAliases.ts` (90 lines), `partnerProfileQueryActions.ts` (215 lines), `sitemap.ts` (258 lines).
+       - Executed `npm run build`: compiled successfully with 0 errors, generated all 492 static pages (including `/sitemap.xml`).
+

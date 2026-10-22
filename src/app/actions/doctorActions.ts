@@ -174,7 +174,8 @@ export async function addDoctorAction(
     const baseSlug = doctor.slug?.trim()
       ? sanitizeDoctorSlug(doctor.slug)
       : generateDoctorSlug(doctor.name, doctor.nameEn || undefined) || `doc-${newDocId.replace(/^doc_/, "")}`;
-    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug);
+    const disambiguator = doctor.specialty || doctor.department || undefined;
+    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
 
     const d = await prisma.doctor.create({
       data: {
@@ -229,9 +230,10 @@ export async function updateDoctorAction(
 
   try {
     let finalSlug: string | undefined = undefined;
+    const disambiguator = doctor.specialty || doctor.department || undefined;
     if (doctor.slug && doctor.slug.trim()) {
       const sanitized = sanitizeDoctorSlug(doctor.slug);
-      finalSlug = await resolveUniqueDoctorSlug(prisma, sanitized, id);
+      finalSlug = await resolveUniqueDoctorSlug(prisma, sanitized, id, disambiguator);
     } else if (doctor.name) {
       const current = await prisma.doctor.findUnique({
         where: { id },
@@ -241,7 +243,8 @@ export async function updateDoctorAction(
         finalSlug = await resolveUniqueDoctorSlug(
           prisma,
           generateDoctorSlug(doctor.name, doctor.nameEn || undefined),
-          id
+          id,
+          disambiguator
         );
       }
     }
@@ -317,7 +320,7 @@ export async function seedDoctorsAction(): Promise<{ success: boolean; count?: n
     const dataWithSlugs = await Promise.all(
       initialDoctors.map(async (doc) => {
         const baseSlug = doc.slug || generateDoctorSlug(doc.name, doc.nameEn) || `doc-${doc.id.replace(/^doc_/, "")}`;
-        const uniqueSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, doc.id);
+        const uniqueSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, doc.id, doc.specialty || doc.department);
         return {
           id: doc.id,
           slug: uniqueSlug,

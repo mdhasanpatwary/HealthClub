@@ -12,6 +12,8 @@ import { getAllUpazilaSlugs } from "@/data/feniLocations";
 import { getAllPartnerCategorySlugs } from "@/data/partnerCategorySeoData";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
+import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
+import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
 
 import { parseArticleDate, STATIC_FALLBACK_DATE as STATIC_LAST_MODIFIED } from "@/lib/dateUtils";
@@ -117,50 +119,69 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Dynamic doctor profiles
+  // Dynamic doctor profiles (strictly canonical, deduplicated, zero redirects)
   let doctorEntries: MetadataRoute.Sitemap = [];
   try {
     const doctors = await getDoctorsAction();
-    doctorEntries = doctors
-      .filter((doc) => doc.isActive !== false)
-      .map((doc) => {
-        const doctorSlug = doc.slug ? encodeURIComponent(doc.slug) : doc.id;
-        const url = `${baseUrl}/consultants/${doctorSlug}`;
-        const lastModified =
-          doc.createdAt && !isNaN(new Date(doc.createdAt).getTime())
-            ? new Date(doc.createdAt)
-            : STATIC_LAST_MODIFIED;
+    const seenDoctorUrls = new Set<string>();
 
-        return {
-          url,
-          lastModified,
-          changeFrequency: "daily",
-          priority: 0.85,
-        };
+    for (const doc of doctors) {
+      if (doc.isActive === false) continue;
+      const rawSlug = (doc.slug || doc.id || "").trim();
+      if (!rawSlug) continue;
+
+      const canonicalSlug = resolveCanonicalDoctorSlug(rawSlug) || rawSlug;
+      const doctorSlug = encodeURIComponent(canonicalSlug);
+      const url = `${baseUrl}/consultants/${doctorSlug}`;
+      if (seenDoctorUrls.has(url)) continue;
+      seenDoctorUrls.add(url);
+
+      const lastModified =
+        doc.createdAt && !isNaN(new Date(doc.createdAt).getTime())
+          ? new Date(doc.createdAt)
+          : STATIC_LAST_MODIFIED;
+
+      doctorEntries.push({
+        url,
+        lastModified,
+        changeFrequency: "daily",
+        priority: 0.85,
       });
+    }
   } catch (error) {
     logger.error("Error fetching doctors in sitemap:", error);
     doctorEntries = [];
   }
 
-  // Dynamic partner hospital, diagnostic lab & clinic profiles
+  // Dynamic partner hospital, diagnostic lab & clinic profiles (strictly canonical, deduplicated)
   let partnerEntries: MetadataRoute.Sitemap = [];
   try {
     const partners = await getPartnersAction();
-    partnerEntries = partners.map((partner) => {
-      const url = `${baseUrl}/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`;
+    const seenPartnerUrls = new Set<string>();
+
+    for (const partner of partners) {
+      if (partner.isPartner === false) continue;
+      const rawSlug = (partner.slug || partner.id || "").trim();
+      // Filter out invalid single-character anomalies or empty slugs
+      if (!rawSlug || rawSlug.length <= 2) continue;
+
+      const canonicalSlug = KNOWN_PARTNER_ALIASES[rawSlug] || rawSlug;
+      const url = `${baseUrl}/partner-hospitals/${encodeURIComponent(canonicalSlug)}`;
+      if (seenPartnerUrls.has(url)) continue;
+      seenPartnerUrls.add(url);
+
       const lastModified =
         partner.createdAt && !isNaN(new Date(partner.createdAt).getTime())
           ? new Date(partner.createdAt)
           : STATIC_LAST_MODIFIED;
 
-      return {
+      partnerEntries.push({
         url,
         lastModified,
         changeFrequency: "daily",
         priority: 0.85,
-      };
-    });
+      });
+    }
   } catch (error) {
     logger.error("Error fetching partners in sitemap:", error);
     partnerEntries = [];

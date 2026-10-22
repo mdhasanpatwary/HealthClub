@@ -66,6 +66,8 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
 
   // Surgery
   "dr-md-saiful-islam-surgeon": "dr-md-harun-or-rshid",
+  "dr-tanbhir-ahmed-snet-2": "dr-tanbhir-ahmed-snet",
+  "asst-prof-dr-em-ke-em-fysl-kader-chowdhury-2": "asst-prof-dr-em-ke-em-fysl-kader-chowdhury",
 
   // ENT
   "dr-md-saiful-islam-ent": "dr-asif-uddin",
@@ -106,6 +108,17 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "ডাঃ-রাজু-চন্দ্র-সরকার": "dr-raju-chandra-sarkar",
   "ডা-রাজু-চন্দ্র-সরকার-২": "dr-raju-chandra-sarkar",
   "ডাঃ-রাজু-চন্দ্র-সরকার-২": "dr-raju-chandra-sarkar",
+
+  // Orthopedics - Dr. Md. Munir Hossain
+  "ডা-মনির-হোসেন": "dr-md-munir-hossain",
+  "ডাঃ-মনির-হোসেন": "dr-md-munir-hossain",
+  "ডা-মুনির-হোসেন": "dr-md-munir-hossain",
+  "ডাঃ-মুনির-হোসেন": "dr-md-munir-hossain",
+  "ডাঃ-মোঃ-মুনির-হোসেন": "dr-md-munir-hossain",
+  "ডা-মোঃ-মুনির-হোসেন": "dr-md-munir-hossain",
+  "dr-mnir-hossain": "dr-md-munir-hossain",
+  "dr-monir-hossain": "dr-md-munir-hossain",
+  "dr-munir-hossain": "dr-md-munir-hossain",
 };
 
 /**
@@ -243,12 +256,6 @@ export function resolveCanonicalDoctorSlug(rawSlug: string): string | null {
         ? aliasTarget
         : null;
     }
-  }
-
-  // 3. Trailing "-2" pattern resolution if not in dictionary
-  if (normalizedDecoded.endsWith("-2")) {
-    const baseCandidate = normalizedDecoded.replace(/-2$/, "");
-    return DOCTOR_SLUG_ALIASES[baseCandidate] || baseCandidate;
   }
 
   return null;

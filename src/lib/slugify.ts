@@ -90,19 +90,47 @@ export function sanitizeDoctorSlug(customSlug: string): string {
 
 /**
  * Resolves a unique slug for a doctor by checking against existing doctor slugs in Prisma.
- * If a collision is found with another doctor, appends -2, -3, etc.
+ * If a collision is found with another doctor, first attempts specialty/department disambiguation
+ * (e.g. dr-md-iqbal-hossain-orthopedic) before falling back to numeric counters (-2, -3).
  */
 export async function resolveUniqueDoctorSlug(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   prismaClient: any,
   baseSlug: string,
-  currentDoctorId?: string
+  currentDoctorId?: string,
+  disambiguator?: string
 ): Promise<string> {
   const cleanBase = baseSlug || `doctor-${Date.now().toString(36)}`;
   let candidate = cleanBase;
-  let counter = 2;
 
+  const existingFirst = await prismaClient.doctor.findUnique({
+    where: { slug: candidate },
+    select: { id: true },
+  });
+
+  if (!existingFirst || (currentDoctorId && existingFirst.id === currentDoctorId)) {
+    return candidate;
+  }
+
+  // Collision detected! If disambiguator (specialty/department) is provided, try specialty-based slug first
+  if (disambiguator && disambiguator.trim()) {
+    const cleanDisambiguator = generateDoctorSlug(disambiguator);
+    if (cleanDisambiguator && !cleanBase.includes(cleanDisambiguator)) {
+      const specializedCandidate = `${cleanBase}-${cleanDisambiguator}`;
+      const existingSpecialized = await prismaClient.doctor.findUnique({
+        where: { slug: specializedCandidate },
+        select: { id: true },
+      });
+
+      if (!existingSpecialized || (currentDoctorId && existingSpecialized.id === currentDoctorId)) {
+        return specializedCandidate;
+      }
+    }
+  }
+
+  let counter = 2;
   while (true) {
+    candidate = `${cleanBase}-${counter}`;
     const existing = await prismaClient.doctor.findUnique({
       where: { slug: candidate },
       select: { id: true },
@@ -112,7 +140,6 @@ export async function resolveUniqueDoctorSlug(
       return candidate;
     }
 
-    candidate = `${cleanBase}-${counter}`;
     counter++;
   }
 }

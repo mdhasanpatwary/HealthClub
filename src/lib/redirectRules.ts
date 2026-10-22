@@ -315,4 +315,51 @@ export const staticRedirects: NextRedirectList = [
     destination: "/emergency/blood-donors",
     permanent: true,
   },
+  // Edge-level permanent redirects for legacy consultant department queries (0 Active CPU)
+  {
+    source: "/consultants",
+    has: [
+      {
+        type: "query",
+        key: "dept",
+        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|urology)",
+      },
+    ],
+    destination: "/consultants/department/:dept",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [
+      {
+        type: "query",
+        key: "department",
+        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|urology)",
+      },
+    ],
+    destination: "/consultants/department/:dept",
+    permanent: true,
+  },
+  // Legacy partner & Cloudflare resolution redirects
+  {
+    source: "/partner-hospitals/city-pharma-mart",
+    destination: "/partner-hospitals",
+    permanent: true,
+  },
+  {
+    source: "/cdn-cgi/l/email-protection",
+    destination: "/",
+    permanent: false,
+  },
+  // Doctor Munir Hossain legacy transliteration variants
+  {
+    source: "/consultants/dr-mnir-hossain",
+    destination: "/consultants/dr-md-munir-hossain",
+    permanent: true,
+  },
+  {
+    source: "/consultants/dr-monir-hossain",
+    destination: "/consultants/dr-md-munir-hossain",
+    permanent: true,
+  },
 ];

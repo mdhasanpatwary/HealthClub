@@ -79,7 +79,8 @@ export async function submitDoctorRegistrationAction(
 
     const newDocId = `doc_${crypto.randomUUID().slice(0, 8)}`;
     const baseSlug = generateDoctorSlug(data.name, data.nameEn || undefined) || `doc-${newDocId.replace(/^doc_/, "")}`;
-    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug);
+    const disambiguator = data.specialty.trim() || data.department || undefined;
+    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
 
     const bmdcNote = `[নতুন রেজিস্ট্রেশন আবেদন] BMDC নং: ${data.bmdcNo} | ভেরিফিকেশন মোবাইল: ${cleanContactPhone}${data.notice ? ` | নোট: ${data.notice}` : ""}`;
 

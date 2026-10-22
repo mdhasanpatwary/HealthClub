@@ -33,7 +33,7 @@ export const initialPartners: Partner[] = [
   },
   {
     id: "p_b6383465-388d-4c4a-b806-eff03b6d7c51",
-    slug: "niramoy-diagnostic-consultation-center",
+    slug: "niramoy-diagnostic-and-consultation-center",
     name: "নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার",
     category: "diagnostic",
     address: "জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী",
@@ -124,7 +124,7 @@ export const initialPartners: Partner[] = [
   },
   {
     id: "p_6e4ee249-31f1-49f3-8ba5-c23191adcf06",
-    slug: "al-aqsa-hospital-feni",
+    slug: "al-aqsa-hospital-ltd-feni",
     name: "আল-আকসা হাসপাতাল লিঃ ফেনী",
     category: "hospital",
     address: "খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী। ৩৯০০",
@@ -137,7 +137,7 @@ export const initialPartners: Partner[] = [
   },
   {
     id: "p_6cf545c7-f2a2-4b4c-80bc-8c792c8d5374",
-    slug: "central-physiotherapy-rehabilitation-center",
+    slug: "central-physiotherapy-and-rehabilitation-center",
     name: "সেন্ট্রাল ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার|",
     category: "hospital",
     address: "সাইকা প্লাস এর বিপরীতে দিদার টাইলস্ এর পাশের গলি সুজাত ম্যানশন, এস.এস.কে রোড, ফেনী।",

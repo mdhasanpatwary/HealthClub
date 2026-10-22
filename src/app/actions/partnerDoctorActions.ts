@@ -321,7 +321,8 @@ export async function addPartnerDoctorAction(
 
     const newDocId = `doc_${crypto.randomUUID().slice(0, 8)}`;
     const baseSlug = generateDoctorSlug(input.name.trim(), input.nameEn?.trim()) || `doc-${newDocId.replace(/^doc_/, "")}`;
-    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug);
+    const disambiguator = input.specialty.trim() || input.department.trim() || undefined;
+    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
     const created = await prisma.doctor.create({
       data: {
         id: newDocId,
