@@ -9,11 +9,11 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getHomepageJsonLd } from "@/lib/seo/homepageSchema";
 import FAQSection from "@/components/landing/FAQSection";
 import {
-  LazyPartnerDirectorySection,
   LazySavingsCalculatorSection,
   LazyTestimonialsSection,
   LazyContactFormSection,
 } from "@/components/landing/LazyLandingComponents";
+import { HomepagePartnerGrid } from "@/components/landing/HomepagePartnerGrid";
 
 import { LandingHero } from "@/components/landing/LandingHero";
 import { LandingStats } from "@/components/landing/LandingStats";
@@ -200,7 +200,7 @@ export default async function Home() {
             </Link>
           </div>
 
-          <LazyPartnerDirectorySection partners={homepagePartners} />
+          <HomepagePartnerGrid partners={homepagePartners} />
         </div>
       </section>
 

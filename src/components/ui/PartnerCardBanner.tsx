@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import type { Partner } from "@/services/db";
+
+interface PartnerCardBannerProps {
+  partner: Partner;
+  fallbackImage: string;
+}
+
+export default function PartnerCardBanner({
+  partner,
+  fallbackImage,
+}: PartnerCardBannerProps) {
+  const targetSrc = partner.imageUrl || fallbackImage;
+  const [imgSrc, setImgSrc] = useState(targetSrc);
+  const [prevTargetSrc, setPrevTargetSrc] = useState(targetSrc);
+
+  if (targetSrc !== prevTargetSrc) {
+    setPrevTargetSrc(targetSrc);
+    setImgSrc(targetSrc);
+  }
+
+  return (
+    <Image
+      src={imgSrc}
+      alt={partner.name}
+      fill
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      onError={() => setImgSrc(fallbackImage)}
+      className="object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+  );
+}

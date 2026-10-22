@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Clock, Hospital, ShieldAlert, Pill, HeartHandshake, ChevronRight } from "lucide-react";
 import { Partner } from "@/services/db";
@@ -9,39 +5,12 @@ import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDiscount, cn } from "@/lib/utils";
 import { getUpazilaLabel } from "@/data/feniLocations";
+import PartnerCardBanner from "@/components/ui/PartnerCardBanner";
 
 interface PartnerCardProps {
   partner: Partner & { resolvedUpazila?: string };
   t?: (key: string) => string;
   className?: string;
-}
-
-function PartnerCardBanner({
-  partner,
-  fallbackImage,
-}: {
-  partner: Partner;
-  fallbackImage: string;
-}) {
-  const targetSrc = partner.imageUrl || fallbackImage;
-  const [imgSrc, setImgSrc] = useState(targetSrc);
-  const [prevTargetSrc, setPrevTargetSrc] = useState(targetSrc);
-
-  if (targetSrc !== prevTargetSrc) {
-    setPrevTargetSrc(targetSrc);
-    setImgSrc(targetSrc);
-  }
-
-  return (
-    <Image
-      src={imgSrc}
-      alt={partner.name}
-      fill
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-      onError={() => setImgSrc(fallbackImage)}
-      className="object-cover group-hover:scale-105 transition-transform duration-500"
-    />
-  );
 }
 
 export default function PartnerCard({ partner, className }: PartnerCardProps) {

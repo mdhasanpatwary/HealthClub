@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Heart, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import HeroCardWrapper from "./HeroCardWrapper";
+import MemberCard from "@/components/ui/MemberCard";
 import type { Member } from "@/services/db";
 
 interface LandingHeroProps {
@@ -104,8 +104,8 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
           </div>
 
           {/* Right Digital Card Visual Column */}
-          <div className="lg:col-span-5 flex justify-center">
-            <HeroCardWrapper demoMember={sampleMember} priority={true} />
+          <div className="lg:col-span-5 flex justify-center w-full">
+            <MemberCard member={sampleMember} priority={true} />
           </div>
         </div>
       </div>

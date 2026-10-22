@@ -61,8 +61,8 @@ export default function Header() {
         setPartner(currentPartner);
       }
 
-      // If user is not yet in client safe storage, attempt session recovery from server cookie
-      if (!currentUser && !currentPartner) {
+      // If user is not yet in client safe storage, attempt session recovery only if a session cookie exists
+      if (!currentUser && !currentPartner && typeof document !== "undefined" && document.cookie.includes("session=")) {
         getCurrentSessionMemberAction()
           .then((sessionMember) => {
             if (isMounted && sessionMember) {

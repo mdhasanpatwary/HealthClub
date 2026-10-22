@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 type Theme = "light" | "dark";
 
@@ -21,7 +20,6 @@ export function ThemeProvider({
   initialTheme: Theme;
 }) {
   const [theme, setThemeState] = useState<Theme>(initialTheme);
-  const router = useRouter();
 
   // Sync theme with document class only if it actually differs from server-rendered HTML
   useEffect(() => {
@@ -48,8 +46,6 @@ export function ThemeProvider({
     } else {
       root.classList.remove("dark");
     }
-    
-    router.refresh();
   };
 
   const toggleTheme = () => {

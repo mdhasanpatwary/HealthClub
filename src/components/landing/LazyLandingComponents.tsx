@@ -6,9 +6,7 @@ import {
   SavingsCalculatorSkeleton,
   TestimonialSkeleton,
   ContactFormSkeleton,
-  PartnerGridSkeleton,
 } from "@/components/ui/skeleton";
-import type { Partner } from "@/services/db";
 import type { PublicContactSettings } from "@/app/actions/systemSettingsActions";
 
 const SavingsCalculator = dynamic(() => import("@/components/ui/SavingsCalculator"), {
@@ -25,18 +23,6 @@ const ContactForm = dynamic(() => import("@/components/landing/ContactForm"), {
   loading: () => <ContactFormSkeleton />,
   ssr: false,
 });
-
-const PartnerDirectory = dynamic(() => import("@/components/ui/PartnerDirectory"), {
-  loading: () => <PartnerGridSkeleton count={6} mobileCount={3} />,
-});
-
-export function LazyPartnerDirectorySection({ partners }: { partners: Partner[] }) {
-  return (
-    <LazyHydrate fallback={<PartnerGridSkeleton count={6} mobileCount={3} />}>
-      <PartnerDirectory partners={partners} limit={6} mobileLimit={3} showFilters={false} />
-    </LazyHydrate>
-  );
-}
 
 export function LazySavingsCalculatorSection() {
   return (
