@@ -14,7 +14,7 @@ import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 
 // Pre-rendered static pages; busted on-demand via updateTag("doctors") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = true;
+export const dynamicParams = false; // All valid doctors pre-rendered at build; unknown slugs get 404 (saves ISR reads)
 
 // Pre-render all active doctor pages at build time so zero CPU is spent on first visit
 export async function generateStaticParams() {
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const pageTitle = formatDoctorMetaTitle(doctor.name, doctor.specialty);
-  const ogTitle = `${pageTitle} - হেলথ ক্লাব`;
+  const ogTitle = `${pageTitle} | হেলথ ক্লাব`;
   const pageDesc = formatDoctorMetaDescription(doctor);
   const keywords = generateDoctorKeywords(doctor);
 

@@ -3,7 +3,7 @@
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidatePath } from "next/cache";
+import { unstable_cache, updateTag } from "next/cache";
 import { hasAdminPermission } from "@/lib/permissions";
 import { systemSettingsSchema } from "@/lib/validations/settings";
 
@@ -43,9 +43,10 @@ export async function updateSystemSettingAction(key: string, value: string): Pro
       update: { value },
       create: { key, value },
     });
-    // Bust the cache so the new value is visible immediately
+    // Bust the unstable_cache so the new value is visible immediately.
+    // Tag-based invalidation is sufficient — avoids nuclear revalidatePath("/", "layout")
+    // which would invalidate CDN cache for all 450+ pages and spike ISR reads.
     updateTag(SYSTEM_SETTINGS_TAG);
-    revalidatePath("/", "layout");
     return true;
   } catch (error) {
     logger.error(`Error updating system setting '${key}':`, error);
@@ -225,8 +226,9 @@ export async function updateMultipleSystemSettingsAction(
     );
 
     await prisma.$transaction(operations);
+    // Tag-based invalidation only — avoids nuclear revalidatePath("/", "layout")
+    // which would invalidate CDN cache for all 450+ pages and spike ISR reads.
     updateTag(SYSTEM_SETTINGS_TAG);
-    revalidatePath("/", "layout");
 
     return { success: true, message: "সকল সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে।" };
   } catch (error) {

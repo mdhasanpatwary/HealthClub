@@ -7,12 +7,12 @@ export const FENI_CBC_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে সিবিসি রক্তের পরীক্ষা ও হেমাটোলজি ল্যাব টেস্টের খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "সিবিসি রক্তের পরীক্ষা (CBC & ESR) ও প্লাটিলেট টেস্ট খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে সিবিসি, প্লাটিলেট ও আনুষঙ্গিক রক্ত পরীক্ষার সাধারণ বাজারদর বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
-  titleEn: "Complete Blood Count (CBC) & Hematology Test Price Guide in Feni (2026)",
+    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে সিবিসি, প্লাটিলেট ও আনুষঙ্গিক রক্ত পরীক্ষার সাধারণ বাজারদর বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+  titleEn: "Complete Blood Count (CBC) & Hematology Test Price Guide in Bangladesh (2026)",
   subtitleEn:
-    "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar pathology laboratories.",
+    "Comprehensive comparison of regular market fees, national laboratory benchmarks, and 10-30% Health Club member discounts across Feni Sadar pathology laboratories.",
   tests: [
     // ১. কমপ্লিট ব্লাড কাউন্ট ও রুটিন হেমাটোলজি
     {

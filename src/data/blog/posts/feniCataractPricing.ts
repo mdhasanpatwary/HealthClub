@@ -7,12 +7,12 @@ export const FENI_CATARACT_SURGERY_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | প্যাকেজ মূল্যতালিকা",
+  titleBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | ফ্যাকো প্যাকেজ মূল্যতালিকা",
   subtitleBn:
-    "ফেনী সদর উপজেলার চক্ষু হাসপাতাল ও অনুমোদিত ক্লিনিকে আধুনিক ফ্যাকো ছানি অপারেশন, ফোল্ডেবল ও প্রিমিয়াম আইওএল লেন্স, প্রি-অপারেটিভ ডায়াগনস্টিক এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
-  titleEn: "Cataract Surgery Cost in Feni & Foldable Lens Price Guide (2026)",
+    "বাংলাদেশ ও ফেনী সদর উপজেলার চক্ষু হাসপাতালে আধুনিক ফ্যাকো ছানি অপারেশন, ইন্ডিয়ান বনাম আমেরিকান ফোল্ডেবল আইওএল লেন্সের দাম এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
+  titleEn: "Cataract Surgery Cost in Bangladesh & IOL Lens Price Guide (2026)",
   subtitleEn:
-    "Comprehensive guide to cataract surgery, foldable IOL lenses, pre-operative biometry costs, and 10-30% Health Club member discounts in Feni Sadar.",
+    "Comprehensive guide to phaco cataract surgery packages, foldable IOL lenses, government hospital rates, and 10-30% Health Club member discounts.",
   tests: [
     {
       testNameBn: "কনভেনশনাল এসআইসিএস ছানি অপারেশন (SICS with Rigid PMMA Non-Foldable IOL)",

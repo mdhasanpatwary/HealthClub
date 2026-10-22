@@ -7,12 +7,12 @@ export const FENI_THYROID_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে থাইরয়েড টেস্ট ও হরমোন পরীক্ষার খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "থাইরয়েড টেস্ট (TSH, FT3, FT4) ও হরমোন পরীক্ষার খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে টিএসএইচ, ফ্রি টি৪, ফ্রি টি৩ ও অ্যান্টিবডি ল্যাব টেস্টের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
-  titleEn: "Thyroid Hormone Test (TSH, FT3, FT4) Price Guide in Feni (2026)",
+    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক ল্যাবে টিএসএইচ, ফ্রি টি৪, ফ্রি টি৩ ও অ্যান্টিবডি টেস্টের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+  titleEn: "Thyroid Hormone Test (TSH, FT3, FT4) Price Guide in Bangladesh (2026)",
   subtitleEn:
-    "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar hormone and clinical chemistry laboratories.",
+    "Comprehensive comparison of regular market fees, national hospital benchmarks, and 10-30% Health Club member discounts across Feni Sadar hormone laboratories.",
   tests: [
     // ১. থাইরয়েড বেসিক ও ফুল হরমোন প্রোফাইল
     {

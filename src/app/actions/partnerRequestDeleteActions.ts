@@ -17,7 +17,7 @@ function revalidateRequestCaches() {
     revalidateTag("homepage-partners", "max");
     revalidateTag("admin-stats", "max");
     revalidatePath("/partner-hospitals");
-    revalidatePath("/");
+    // Removed: revalidatePath("/") — homepage is force-static, tag-based cache handles updates.
     revalidatePath("/admin/partners");
     revalidatePath("/admin/partner-requests");
     revalidatePath("/dashboard");

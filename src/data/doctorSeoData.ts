@@ -46,6 +46,7 @@ export interface DoctorMetadataSource {
   visitingHours?: string | null;
   serialPhone?: string | null;
   department?: string | null;
+  consultationFee?: string | null;
 }
 
 export const DEPARTMENT_SYMPTOM_KEYWORDS_MAP: Record<string, string[]> = {
@@ -258,12 +259,12 @@ export function getDoctorSymptomKeywords(doc: {
 
 /**
  * Generates high-converting local intent meta title for individual doctor profiles.
- * Pattern: "{Name} - {Specialty} | চেম্বার, ভিজিটিং সময় ও সিরিয়াল ফেনী"
+ * Formula: "{Name} - {Specialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬"
  */
 export function formatDoctorMetaTitle(name: string, specialty: string): string {
   const cleanName = (name || "").trim();
   const cleanSpecialty = (specialty || "").trim();
-  return `${cleanName} - ${cleanSpecialty} | চেম্বার, ভিজিটিং সময় ও সিরিয়াল ফেনী`;
+  return `${cleanName} - ${cleanSpecialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`;
 }
 
 /**
@@ -284,14 +285,20 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
   parts.push(`${nameDisplay}, ${doc.specialty.trim()}${degreePart}।`);
 
   if (doc.chamberName) {
+    const cleanChamber = doc.chamberName.replace(/^[ :\/\-]+/, "").trim();
     const addr = doc.chamberAddress ? `, ${doc.chamberAddress.trim()}` : "";
-    parts.push(`চেম্বার: ${doc.chamberName.trim()}${addr}।`);
+    parts.push(`চেম্বার: ${cleanChamber}${addr}।`);
   }
 
   if (doc.visitingDays || doc.visitingHours) {
     const days = doc.visitingDays?.trim() || "";
-    const hours = doc.visitingHours?.trim() ? ` (${doc.visitingHours.trim()})` : "";
+    const cleanHours = (doc.visitingHours || "").replace(/^[ :\/\-]+/, "").trim();
+    const hours = cleanHours ? ` (${cleanHours})` : "";
     parts.push(`রোগী দেখার সময় ও শিডিউল: ${days}${hours}।`);
+  }
+
+  if (doc.consultationFee) {
+    parts.push(`ভিজিট ফি: ${doc.consultationFee.trim()}।`);
   }
 
   if (doc.serialPhone) {

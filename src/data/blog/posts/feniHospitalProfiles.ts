@@ -64,7 +64,7 @@ export const FENI_HOSPITAL_PROFILES: HospitalReviewItem[] = [
     icuAvailable: true,
     emergency24x7: true,
     partnerStatus: true,
-    partnerDiscountBn: "হেলথ ক্লাব কার্ডে সর্বোচ্চ ২৫% পর্যন্ত বিশেষ ছাড়",
+    partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerProfileSlug: "al-aqsa-hospital-feni",
     mapQuery: "Al-Aqsa Hospital Trunk Road Feni",
   },

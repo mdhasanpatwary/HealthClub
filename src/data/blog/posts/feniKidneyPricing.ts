@@ -7,12 +7,12 @@ export const FENI_KIDNEY_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে সিরাম ক্রিয়েটিনিন ও কিডনি টেস্টের (RFT/KFT) খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "কিডনি টেস্ট ও সিরাম ক্রিয়েটিনিন (KFT/RFT) পরীক্ষার খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে সিরাম ক্রিয়েটিনিন, ইউরিয়া, বিইউএন, ইউরিক অ্যাসিড, ইলেক্ট্রোলাইটস ও ইউরিন মাইক্রোঅ্যালবুমিনের নিয়মিত বাজার ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
-  titleEn: "Kidney Function & Creatinine Test Price Guide in Feni (2026)",
+    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টারে সিরাম ক্রিয়েটিনিন, ইউরিয়া, ইউরিক এসিড, ইলেক্ট্রোলাইট ও ইউরিন মাইক্রোঅ্যালবুমিনের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+  titleEn: "Kidney Function & Creatinine Test Price Guide in Bangladesh (2026)",
   subtitleEn:
-    "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar clinical chemistry and nephrology laboratories.",
+    "Comprehensive comparison of regular market fees, national hospital benchmarks, and 10-30% Health Club member discounts across Feni Sadar nephrology laboratories.",
   tests: [
     // ১. প্রাথমিক কিডনি ফাংশন ও মেটাবলিক মার্কার
     {

@@ -62,6 +62,7 @@ import { FENI_BIOPSY_FNAC_TUMOR_TEST_GUIDE } from "./posts/feniBiopsyFnacGuide";
 import { FENI_CATARACT_EYE_SURGERY_GUIDE } from "./posts/feniCataractEyeSurgeryGuide";
 import { FENI_TONSIL_ADENOID_SURGERY_GUIDE } from "./posts/feniTonsilSurgeryGuide";
 import { FENI_APPENDIX_SURGERY_GUIDE } from "./posts/feniAppendixSurgeryGuide";
+import { FENI_PRIVATE_HOSPITALS_GUIDE } from "./posts/feniPrivateHospitalsGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -70,6 +71,7 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  FENI_PRIVATE_HOSPITALS_GUIDE,
   FENI_APPENDIX_SURGERY_GUIDE,
   FENI_TONSIL_ADENOID_SURGERY_GUIDE,
   FENI_CATARACT_EYE_SURGERY_GUIDE,

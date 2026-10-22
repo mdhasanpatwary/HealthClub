@@ -35,8 +35,9 @@ function revalidateDoctorCaches(doctorSlug?: string) {
     revalidateTag(PARTNERS_TAG, "max");
     revalidateTag("admin-stats", "max");
     revalidatePath("/consultants");
+    // Removed: revalidatePath("/partner-hospitals/[slug]", "page") — was invalidating ALL partner pages.
+    // Tag-based invalidation via PARTNERS_TAG handles partner page cache busting.
     revalidatePath("/partner-hospitals");
-    revalidatePath("/partner-hospitals/[slug]", "page");
     revalidatePath("/partner/dashboard");
     revalidatePath("/partner/dashboard/doctors");
     revalidatePath("/admin/doctors");

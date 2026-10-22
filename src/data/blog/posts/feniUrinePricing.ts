@@ -7,12 +7,12 @@ export const FENI_URINE_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে প্রস্রাব পরীক্ষা (Urine R/E ও Culture) খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "ইউরিন টেস্ট (Urine R/E ও কালচার) এবং প্রস্রাব পরীক্ষার খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও মাইক্রোবায়োলজি ল্যাবে ইউরিন রুটিন (R/M/E), ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (C/S), মাইক্রোঅ্যালবুমিন ও ইউটিআই প্যানেলের নিয়মিত বাজার ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
-  titleEn: "Urine Routine (R/E) & Culture Test Price Guide in Feni (2026)",
+    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক ল্যাবে ইউরিন রুটিন (R/M/E), ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (C/S), মাইক্রোঅ্যালবুমিন ও ইউটিআই টেস্টের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+  titleEn: "Urine Routine (R/E) & Culture Test Price Guide in Bangladesh (2026)",
   subtitleEn:
-    "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar clinical pathology and microbiology laboratories.",
+    "Comprehensive comparison of regular market fees, national hospital benchmarks, and 10-30% Health Club member discounts across Feni Sadar clinical pathology and microbiology laboratories.",
   tests: [
     // ১. রুটিন প্রস্রাব ও প্রাথমিক মাইক্রোস্কোপিক স্ক্রিনিং
     {

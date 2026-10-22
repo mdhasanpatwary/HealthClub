@@ -332,8 +332,8 @@ export async function saveBlogPostAction(data: unknown) {
     revalidatePath("/blog");
     revalidatePath(`/blog/${post.slug}`);
     revalidatePath("/admin/blogs");
-    revalidatePath("/");
-    revalidatePath("/sitemap.xml");
+    // Removed: revalidatePath("/") and revalidatePath("/sitemap.xml") — homepage is force-static
+    // and sitemap uses tag-based cache; these were causing unnecessary ISR reads.
 
     // Immediately ping search engines (Bing, Yandex, IndexNow network)
     notifyBlogUpdatedToIndexNow(post.slug).catch((indexNowErr) => {
@@ -372,8 +372,7 @@ export async function deleteBlogPostAction(slug: string) {
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/admin/blogs");
-    revalidatePath("/");
-    revalidatePath("/sitemap.xml");
+    // Removed: revalidatePath("/") and revalidatePath("/sitemap.xml") — unnecessary ISR reads.
 
     // Immediately notify search engines of removal and directory updates
     submitUrlsToIndexNow([

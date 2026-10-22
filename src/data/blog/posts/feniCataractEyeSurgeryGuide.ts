@@ -8,18 +8,18 @@ import {
 export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
   slug: "feni-cataract-phaco-eye-surgery-cost-guide",
   titleBn:
-    "ফেনীতে চোখের ছানি অপারেশন খরচ ও লেন্সের দাম ২০২৬: ফ্যাকো সার্জারি ও সেরা চক্ষু হাসপাতাল (১০-৩০% মেম্বার ছাড়)",
+    "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম: ফ্যাকো সার্জারি প্যাকেজ ও চক্ষু হাসপাতাল তালিকা | হেলথ ক্লাব",
   titleEn:
-    "Cataract Surgery Cost in Feni (2026): Foldable Lens Prices, Phaco Packages & Top Eye Hospitals",
+    "Cataract Surgery Cost in Bangladesh (2026): Phaco Packages, Foldable IOL Lens Prices & Eye Hospitals",
   excerptBn:
-    "২০২৬ সালে ফেনীতে ফ্যাকো ছানি অপারেশন খরচ ৳১৫,০০০-৳৩৫,০০০ ও লেন্সের দাম ৳৮,০০০-৳৭৫,০০০। সেরা চক্ষু হাসপাতাল, বিশেষজ্ঞ সার্জন ও বায়োমেট্রি। হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড় ও সিরিয়াল: 01886-763849।",
+    "২০২৬ সালে বাংলাদেশে চোখের ছানি অপারেশন (ফ্যাকো সার্জারি) খরচ ৳১৫,০০০-৳৩৫,০০০ এবং লেন্সের দাম ৳৮,০০০-৳৭৫,০০০। সরকারি হাসপাতালে ছানি অপারেশন নামমাত্র খরচে। ইন্ডিয়ান ও আমেরিকান ফোল্ডেবল লেন্সের তালিকা। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to cataract eye surgery in Feni: Phaco packages (৳15,000-৳35,000), foldable/multifocal IOL lens prices (৳8,000-৳75,000), top eye hospitals, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to cataract surgery cost in Bangladesh: Phaco packages (৳15,000-৳35,000), foldable IOL lens prices (৳8,000-৳75,000), government hospital rates, top eye surgeons, and 10-30% Health Club member discounts: 01886-763849.",
   category: "procedure-guide",
   categoryNameBn: "সার্জারি ও চক্ষু চিকিৎসা",
   categoryNameEn: "Eye Surgery & Procedures",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-21",
+  modifiedDate: "2026-10-22",
   readTimeBn: "১৩ মিনিট পাঠ",
   readTimeEn: "13 min read",
   author: {
@@ -31,45 +31,46 @@ export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
   },
   coverImage: "/images/blog/best-eye-specialists-feni.webp",
   coverImageAlt:
-    "Cataract Surgery Cost and Foldable Lens Prices in Feni Sadar 2026",
+    "Cataract Surgery Cost and Foldable IOL Lens Prices in Bangladesh and Feni Sadar 2026",
   tags: [
     "চোখের ছানি অপারেশন খরচ কত ২০২৬",
     "ছানি অপারেশন লেন্সের দাম",
     "চোখের ছানি অপারেশন খরচ কত",
     "চোখের ছানি অপারেশন লেন্সের দাম",
+    "চোখের ছানি অপারেশন করতে কত টাকা লাগে",
+    "ফ্যাকো সার্জারির খরচ কত",
+    "বাংলাদেশে চোখের ছানি অপারেশন খরচ কত ২০২৬",
     "ফেনীতে চোখের ছানি অপারেশন খরচ",
-    "ফ্যাকো সার্জারি ফেনী",
     "চোখের লেন্সের দাম ফেনী",
     "ফেনী চক্ষু হাসপাতাল ডাক্তার লিস্ট",
-    "Cataract surgery cost in Feni 2026",
-    "Phaco eye surgery price Feni",
+    "Cataract surgery cost Bangladesh",
     "Foldable IOL lens price Bangladesh",
-    "Best eye surgeons in Feni",
   ],
   metaKeywords: [
     "চোখের ছানি অপারেশন খরচ কত ২০২৬",
     "ছানি অপারেশন লেন্সের দাম",
     "চোখের ছানি অপারেশন খরচ কত",
     "চোখের ছানি অপারেশন লেন্সের দাম",
+    "চোখের ছানি অপারেশন করতে কত টাকা লাগে",
+    "ফ্যাকো সার্জারির খরচ কত",
+    "বাংলাদেশে চোখের ছানি অপারেশন খরচ কত ২০২৬",
+    "ছানি অপারেশন খরচ",
+    "ফাকো চোখের সার্জারির খরচ",
+    "চোখে ছানি পড়ার চিকিৎসা খরচ",
+    "ঢাকায় ছানি অপারেশন খরচ",
     "ফেনীতে চোখের ছানি অপারেশন খরচ",
-    "ফ্যাকো সার্জারি ফেনী",
-    "চোখের লেন্সের দাম কত",
     "ফেনী চক্ষু হাসপাতাল ডাক্তার লিস্ট",
-    "cataract surgery cost in feni 2026",
+    "cataract surgery cost in bangladesh 2026",
     "phaco surgery cost in feni",
     "foldable iol lens price bangladesh",
     "eye cataract operation price feni sadar",
-    "multifocal iol cost feni",
-    "feni eye hospital cataract",
-    "feni vision eye hospital",
-    "al ahad eye hospital feni",
     "best eye surgeons in feni",
     "health club feni eye surgery discount",
   ],
   keyHighlightsBn: [
-    "২০২৬ সালে ফেনী সদর উপজেলায় আধুনিক সেলাইবিহীন ফ্যাকো ছানি অপারেশনের (Phaco Surgery) প্যাকেজ খরচ সাধারণত ফোল্ডেবল লেন্সের ব্র্যান্ড ও প্রকারভেদে ১৫,০০০ থেকে ৩৫,০০০ টাকার মধ্যে হয়ে থাকে।",
+    "২০২৬ সালে বাংলাদেশে আধুনিক সেলাইবিহীন ফ্যাকো ছানি অপারেশনের (Phaco Surgery) প্যাকেজ খরচ সাধারণত ফোল্ডেবল লেন্সের ব্র্যান্ড ও প্রকারভেদে ১৫,০০০ থেকে ৩৫,০০০ টাকার মধ্যে হয়ে থাকে।",
     "আইওএল লেন্সের দাম: স্ট্যান্ডার্ড মনোফোকাল লেন্স ১৫,০০০ - ৩৫,০০০ টাকা, টোরিক লেন্স ৩৮,০০০ - ৫৫,০০০ টাকা, মাল্টিফোকাল লেন্স ৫০,০০০ - ৭৫,০০০ টাকা এবং ট্রাইফোকাল লেন্স ৭৫,০০০ - ১,১০,০০০ টাকা।",
-    "প্রথাগত এসআইসিএস (SICS) পদ্ধতিতে অন-ফোল্ডেবল পিএমএমএ শক্ত লেন্স প্রতিস্থাপনে মোট ব্যয় হয় প্রায় ৮,০০০ থেকে ১২,০০০ টাকা।",
+    "প্রথাগত এসআইসিএস (SICS) পদ্ধতিতে অন-ফোল্ডেবল পিএমএমএ শক্ত লেন্স প্রতিস্থাপনে মোট ব্যয় হয় প্রায় ৮,০০০ থেকে ১২,০০০ টাকা (সরকারি হাসপাতালে নামমাত্র চার্জে সম্পন্ন হয়)।",
     "আধুনিক ফ্যাকো সার্জারি সম্পূর্ণ সেলাইবিহীন, রক্তপাতহীন এবং চোখে ড্রপ দিয়ে মাত্র ১৫ থেকে ২০ মিনিটে সম্পন্ন করা হয়; অপারেশনের ২ ঘণ্টার মধ্যেই রোগী বাড়ি ফিরতে পারেন (ডে-কেয়ার সার্জারি)।",
     "ছানি অপারেশনের আগে চোখের সঠিক লেন্সের পাওয়ার নির্ধারণে এ-স্ক্যান বায়োমেট্রি (A-Scan Biometry) ও কর্নিয়াল কেরাটোমেট্রি পরীক্ষা করা বাধ্যতামূলক।",
     "ডায়াবেটিস ও উচ্চ রক্তচাপের রোগীদের ক্ষেত্রে রক্তে সুগারের মাত্রা (FBS < ৮ mmol/L) এবং কার্ডিয়াক ফিটনেস ক্লিয়ারেন্স নিশ্চিত করে অপারেশন করা হয়।",
@@ -78,9 +79,9 @@ export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
   ],
   geoAnswerCapsule: {
     directAnswerBn:
-      "২০২৬ সালে বাংলাদেশে আধুনিক সেলাইবিহীন ফ্যাকো ছানি অপারেশনের প্যাকেজ খরচ সাধারণত ফোল্ডেবল লেন্সের ব্র্যান্ড ও প্রকারভেদে ১৫,০০০ থেকে ৩৫,০০০ টাকার মধ্যে হয়ে থাকে। প্রথাগত এসআইসিএস পদ্ধতিতে খরচ হয় ৮,০০০ থেকে ১২,০০০ টাকা। প্রিমিয়াম মাল্টিফোকাল, টোরিক বা ট্রাইফোকাল লেন্সের ক্ষেত্রে মোট প্যাকেজ খরচ ৪০,০০০ থেকে ৭৫,০০০ টাকা পর্যন্ত হতে পারে। এছাড়া সরকারি ফেনী সদর হাসপাতালে মাত্র ১০ টাকার টিকিটে নামমাত্র সরকারি খরচে ছানি অপারেশনের সুযোগ রয়েছে। প্রি-অপারেটিভ বায়োমেট্রি ও রক্ত পরীক্ষায় হেলথ ক্লাব কার্ডে ১০-৩০% মেম্বার ছাড় প্রযোজ্য।",
+      "২০২৬ সালে বাংলাদেশে আধুনিক সেলাইবিহীন ফ্যাকো ছানি অপারেশনের প্যাকেজ খরচ সাধারণত ফোল্ডেবল লেন্সের ধরনভেদে ১৫,০০০ থেকে ৩৫,০০০ টাকার মধ্যে হয়ে থাকে। ইন্ডিয়ান ফোল্ডেবল লেন্স প্যাকেজ ১৫,০০০ - ২২,০০০ টাকা, আমেরিকান বা ইউরোপীয় হাইড্রোফোবিক মনোফোকাল লেন্স (Alcon AcrySof/Zeiss) ২২,০০০ - ৩৫,০০০ টাকা এবং চশমামুক্ত প্রিমিয়াম মাল্টিফোকাল/ট্রাইফোকাল লেন্স প্যাকেজ ৫০,০০০ - ৭৫,০০০+ টাকা। প্রথাগত এসআইসিএস পদ্ধতিতে খরচ হয় ৮,০০০ থেকে ১২,০০০ টাকা। সরকারি জেনারেল হাসপাতালে নামমাত্র সরকারি খরচে ছানি অপারেশন করা যায়। প্রি-অপারেটিভ রক্ত পরীক্ষা ও বায়োমেট্রিতে হেলথ ক্লাব কার্ডে ১০-৩০% মেম্বার ছাড় প্রযোজ্য (হেল্পলাইন: 01886-763849)।",
     directAnswerEn:
-      "In 2026, modern sutureless phaco cataract surgery in Bangladesh ranges from BDT 15,000 to 35,000 for standard foldable monofocal IOLs, and BDT 40,000 to 75,000 for premium Toric, Multifocal, or Trifocal lenses. Government cataract surgery is available at Feni Sadar Hospital for a 10-Taka OPD ticket.",
+      "In 2026, modern sutureless phaco cataract surgery in Bangladesh ranges from BDT 15,000 to 35,000 for standard foldable monofocal IOLs (Indian: ৳15k-22k, US/EU: ৳22k-35k), and BDT 50,000 to 75,000+ for premium Toric or Multifocal lenses. Conventional SICS costs BDT 8,000 to 12,000. Subsidized government cataract surgery is available at district general hospitals. Health Club members receive 10-30% discounts on pre-operative diagnostics.",
     referenceFees: [
       {
         serviceNameBn: "স্ট্যান্ডার্ড ফ্যাকো সার্জারি (ইন্ডিয়ান ফোল্ডেবল লেন্স)",
@@ -193,12 +194,12 @@ export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
         "In 2026, modern sutureless phaco cataract surgery packages in Feni Sadar typically range from BDT 15,000 to 35,000 depending on the foldable IOL lens brand. Conventional SICS costs BDT 8,000 to 12,000, while premium Toric or Multifocal lenses range from BDT 40,000 to 75,000. Health Club members receive 10% to 30% discounts on preoperative diagnostics.",
     },
     {
-      questionBn: "ছানি অপারেশনে লেন্সের দাম কত এবং কোন লেন্স সবচেয়ে ভালো?",
+      questionBn: "ছানি অপারেশন লেন্সের দাম কত ও চোখে কোন লেন্স লাগানো সবচেয়ে ভালো?",
       questionEn: "How much do cataract IOL lenses cost and which lens is the best?",
       answerBn:
-        "ছানি অপারেশনের প্যাকেজে ইন্ডিয়ান হাইড্রোফিলিক ফোল্ডেবল লেন্সের খরচ ১৫,০০০ - ২২,০০০ টাকা, আমেরিকান বা ইউরোপীয় হাইড্রোফোবিক মনোফোকাল লেন্স (Alcon AcrySof/Zeiss) ২২,০০০ - ৩৫,০০০ টাকা, টোরিক লেন্স ৩৮,০০০ - ৫৫,০০০ টাকা এবং মাল্টিফোকাল/ট্রাইফোকাল লেন্স ৫০,০০০ - ৭৫,০০০+ টাকা হয়ে থাকে। দূরের দৃষ্টি স্পষ্ট করতে আমেরিকান হাইড্রোফোবিক মনোফোকাল লেন্স সবচেয়ে নিরাপদ ও জনপ্রিয়; তবে যারা চশমা ছাড়া পড়তে ও মোবাইল ব্যবহার করতে চান তাদের জন্য মাল্টিফোকাল লেন্স সেরা।",
+        "ছানি অপারেশনের ক্ষেত্রে আইওএল (IOL) লেন্সের দাম মূলত ব্র্যান্ড ও প্রযুক্তির ওপর নির্ভর করে: ১. ইন্ডিয়ান হাইড্রোফিলিক ফোল্ডেবল লেন্স (প্যাকেজ খরচ ১৫,০০০ - ২২,০০০ টাকা, শুধু লেন্স ৬,০০০ - ১০,০০০ টাকা); ২. আমেরিকান বা ইউরোপীয় হাইড্রোফোবিক মনোফোকাল লেন্স (Alcon AcrySof / Johnson & Johnson Tecnis - প্যাকেজ ২২,০০০ - ৩৫,০০০ টাকা, শুধু লেন্স ১২,০০০ - ২০,০০০ টাকা); ৩. সিলিন্ড্রিক্যাল পাওয়ার সংশোধনে টোরিক লেন্স (৩৮,০০০ - ৫৫,০০০ টাকা); এবং ৪. চশমামুক্ত ট্রাইফোকাল/মাল্টিফোকাল লেন্স (৫০,০০০ - ৭৫,০০০+ টাকা)। দীর্ঘস্থায়ী নিরাপদ ও স্পষ্ট দৃষ্টির জন্য ইউএসএ হাইড্রোফোবিক মনোফোকাল লেন্স সবচেয়ে নির্ভরযোগ্য।",
       answerEn:
-        "Foldable lens packages cost BDT 15,000-22,000 for Indian lenses, BDT 22,000-35,000 for US/EU hydrophobic monofocals (Alcon/Zeiss), BDT 38,000-55,000 for Toric, and BDT 50,000-75,000+ for Multifocal/Trifocal IOLs. US hydrophobic monofocals are most reliable for clear distance vision, while multifocals offer spectacle-free near and distance vision.",
+        "Cataract IOL lens prices depend on technology: Indian foldable lenses (packages BDT 15k-22k), US/EU hydrophobic monofocals like Alcon AcrySof (packages BDT 22k-35k), Toric lenses (BDT 38k-55k), and premium Trifocal/Multifocal IOLs (BDT 50k-75k+). US hydrophobic monofocal IOLs are widely regarded as the safest standard for long-term optical clarity.",
     },
     {
       questionBn: "চোখের ছানি অপারেশন করতে কি হাসপাতালে ভর্তি থাকতে হয়?",

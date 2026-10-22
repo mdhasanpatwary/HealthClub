@@ -3365,3 +3365,86 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Both files remain strictly under 500 lines: `partnerSlugAliases.ts` (90 lines), `partnerProfileQueryActions.ts` (215 lines), `sitemap.ts` (258 lines).
        - Executed `npm run build`: compiled successfully with 0 errors, generated all 492 static pages (including `/sitemap.xml`).
 
+- [x] **TODO-358**: **GSC Zero-Click High-Impression Test Guides CTR & Meta Optimization (CBC, Kidney, Urine, Thyroid)**
+  - **Priority**: High (P1 - GSC Zero-Click Conversion, National Intent Alignment & CTR Growth)
+  - **Files**: `src/data/blog/posts/feniCbcBloodTestGuide.ts`, `src/data/blog/posts/feniCbcPricing.ts`, `src/data/blog/posts/feniKidneyPricing.ts`, `src/data/blog/posts/feniKidneyTestGuide.ts`, `src/data/blog/posts/feniUrinePricing.ts`, `src/data/blog/posts/feniUrineTestGuide.ts`, `src/data/blog/posts/feniThyroidPricing.ts`, `src/data/blog/posts/feniThyroidTestGuide.ts`
+  - **Details**:
+    1. **CTR & Title Tag Optimization for High-Impression Keywords**:
+       - **CBC Blood Test (1,450+ impressions, 0 clicks)**: Optimized `titleBn` to `সিবিসি টেস্ট খরচ কত ২০২৬: বাংলাদেশে CBC পরীক্ষার মূল্য, ল্যাব তালিকা ও স্বাভাবিক মান | হেলথ ক্লাব`, updating metaKeywords (`সিবিসি টেস্ট খরচ`, `সিবিসি পরীক্ষার মূল্য`, `বাংলাদেশে সিবিসি পরীক্ষার মূল্য`, `cbc পরীক্ষা কত টাকা`) and setting benchmarks for general labs (৳৩৫০-৳৬০০), Popular/Ibn Sina (৳৫০০-৳৭০০), and government hospitals (৳১৫০-৳২০০).
+       - **Kidney & Creatinine (850+ impressions)**: Optimized `titleBn` to `কিডনি টেস্ট খরচ কত ২০২৬: সিরাম ক্রিয়েটিনিন ও KFT পরীক্ষার মূল্য তালিকা ও প্রস্তুতি | হেলথ ক্লাব`, targeting `কিডনি টেস্ট খরচ কত`, `ক্রিয়েটিনিন টেস্ট খরচ`, `কিডনি টেস্ট নাম এন্ড প্রাইস`, `সিরাম ক্রিয়েটিনিন টেস্ট কত টাকা`, `kft টেস্ট খরচ`.
+       - **Urine R/E & Culture (820+ impressions)**: Optimized `titleBn` to `ইউরিন টেস্ট খরচ কত ২০২৬: Urine R/E ও কালচার পরীক্ষার মূল্য এবং রিপোর্ট বোঝার উপায় | হেলথ ক্লাব`, targeting `ইউরিন টেস্ট খরচ`, `urine rme test খরচ কত`, `প্রস্রাব পরীক্ষা কত টাকা লাগে`, `ইউরিন কালচার টেস্ট কি`, `প্রস্রাব r/e পরীক্ষা`.
+       - **Thyroid & TSH (630+ impressions)**: Optimized `titleBn` to `থাইরয়েড টেস্ট খরচ কত ২০২৬: T3, T4, TSH ও FT4 পরীক্ষার মূল্য এবং সরকারি রেট | হেলথ ক্লাব`, targeting `থাইরয়েড টেস্ট খরচ কত`, `tsh টেস্ট খরচ কত`, `থাইরয়েড পরীক্ষা করতে কত টাকা লাগে`, `ft4 টেস্ট খরচ কত`.
+    2. **National Intent + Local Discount Balance**:
+       - Standardized all 4 guides to present realistic national laboratory benchmarks (পপুলার, ইবনে সিনা, সরকারি জেনারেল হাসপাতাল) alongside Feni Sadar private facility market averages and strictly text-based **10-30% Health Club member discounts**.
+    3. **AEO BLUF Direct Answer Capsules**:
+       - Upgraded `geoAnswerCapsule.directAnswerBn` across all guides to deliver concise 40-60 word answers immediately answering "খরচ কত", reference ranges, and fasting requirements for Google AI Overviews and answer boxes.
+    4. **Quality Assurance**:
+       - All 8 modified files strictly maintained below the 500-line limit: `feniCbcPricing.ts` (159 lines), `feniCbcBloodTestGuide.ts` (254 lines), `feniKidneyPricing.ts` (134 lines), `feniKidneyTestGuide.ts` (264 lines), `feniUrinePricing.ts` (134 lines), `feniUrineTestGuide.ts` (265 lines), `feniThyroidPricing.ts` (132 lines), `feniThyroidTestGuide.ts` (261 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-359**: **Cataract Surgery Guide Enhancement: IOL Lens Pricing & Specification Breakdown**
+  - **Priority**: High (P1 - High-Value Surgical Intent & Commercial Query Conversion)
+  - **Files**: `src/data/blog/posts/feniCataractEyeSurgeryGuide.ts`, `src/data/blog/posts/feniCataractPricing.ts`, `todo.md`
+  - **Details**:
+    1. **Target Unserved High-Volume Lens Queries (800+ Impressions)**:
+       - Optimized `titleBn` to `চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম: ফ্যাকো সার্জারি প্যাকেজ ও চক্ষু হাসপাতাল তালিকা | হেলথ ক্লাব`, perfectly matching the top queries: `চোখের ছানি অপারেশন খরচ কত ২০২৬` (317 imp), `ছানি অপারেশন লেন্সের দাম` (133 imp), `চোখের ছানি অপারেশন লেন্সের দাম` (112 imp), `চোখের ছানি অপারেশন খরচ কত` (107 imp), `চোখের ছানি অপারেশন করতে কত টাকা লাগে` (50 imp), and `ফ্যাকো সার্জারির খরচ কত` (22 imp).
+    2. **Structured IOL Lens Pricing Breakdown**:
+       - Standardized lens packages: Indian Foldable Monofocal (৳১৫,০০০ - ৳২২,০০০, standalone lens ৳৬,০০০ - ৳১০,০০০), US/European Hydrophobic Monofocal - Alcon AcrySof / Johnson & Johnson Tecnis (৳২২,০০০ - ৳৩৫,০০০, standalone lens ৳১২,০০০ - ৳২০,০০০), Toric Astigmatism Correction (৳৩৮,০০০ - ৳৫৫,০০০), and spectacle-independent Multifocal / Trifocal IOLs (৳৫০,০০০ - ৳৭৫,০০০+).
+       - Explicitly benchmarked subsidized government hospital charges (Feni 250-bed hospital OPD ticket ৳10 with nominal surgery charges) vs private specialized eye centers (Feni Eye Hospital, Feni Vision Eye Hospital, Al-Ahad).
+    3. **AEO BLUF Answer Capsule & Conversational FAQs**:
+       - Updated BLUF direct answer capsule in `geoAnswerCapsule` to provide immediate, definitive package and lens pricing.
+       - Upgraded conversational FAQ `ছানি অপারেশন লেন্সের দাম কত ও চোখে কোন লেন্স লাগানো সবচেয়ে ভালো?` answering exact user search intent.
+    4. **Quality Assurance**:
+       - Both files remain strictly under 500 lines: `feniCataractPricing.ts` (145 lines), `feniCataractEyeSurgeryGuide.ts` (276 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-360**: **Feni Top Private Hospitals & Diagnostic Centers Doctor Directory Guides**
+  - **Priority**: High (P1 - Hospital Search Intent & High-Volume Query Capture)
+  - **Files**: `src/data/blog/posts/feniPrivateHospitalsGuide.ts`, `src/data/blog/posts/feniPrivateHospitalProfiles.ts`, `src/data/blog/posts/feniPrivateHospitalProfilesPart1.ts`, `src/data/blog/posts/feniPrivateHospitalProfilesPart2.ts`, `src/data/blog/blogPosts.ts`, `src/data/feniHospitalsData.ts`, `src/data/blog/posts/best10HospitalsInFeni.ts`, `src/data/blog/posts/feniHospitalProfiles.ts`, `todo.md`
+  - **Details**:
+    1. **Target Unserved Private Hospital Doctor Roster Queries (500+ Impressions)**:
+       - Created dedicated comprehensive guide `feni-private-hospital-doctor-list` (`feniPrivateHospitalsGuide.ts`) with title `ফেনীর শীর্ষ প্রাইভেট হাসপাতাল ও ডায়াগনস্টিক ডাক্তার তালিকা ২০২৬: ভাইটাল ১ ও ২, ফেনী ক্লিনিক, সাইকা প্লাস ও সিরিয়াল নম্বর | হেলথ ক্লাব`.
+       - Explicitly targets top unserved GSC queries: `ভাইটাল ২ ফেনী ডাক্তার লিস্ট` (145 imp), `ভাইটাল ১` (66 imp), `ভাইটাল রিসার্চ ইউনিট ২` (11 imp), `ফেনী ক্লিনিক ডাক্তার লিস্ট` (122 imp), `ফেনী ক্লিনিক সিরিয়াল নাম্বার` (36 imp), `ফেনী ক্লিনিক কোথায়` (10 imp), `সাইকা প্লাস ফেনী ডাক্তারের তালিকা` (63 imp), `শেভরন ফেনী ডাক্তার তালিকা` (55 imp), `নিরাময় ডায়াগনস্টিক সেন্টার ফেনী` (50 imp), `আল আকসা হাসপাতাল ফেনী ডাক্তার লিস্ট` (25 imp, 4 clicks), and `ফেনী আল কেমী হাসপাতাল ডাক্তার তালিকা` (29 imp).
+    2. **Modular Doctor Roster Architecture**:
+       - Structured specialist consulting rosters across 7 major private institutions in Feni Sadar:
+         - **Vital Research Unit 1 & Unit 2 (ভাইটাল ১ ও ২)**: Pediatrics (Dr. Gazi Golam Mostafa, Dr. Jahangir Alam, Dr. Bimal Chandra Das), Medicine & Cardiology (Dr. Arman Bin Abdullah); serial: 01819-866412, 01814-386008.
+         - **Feni Clinic (ফেনী ক্লিনিক)**: Gynae (Dr. Nasrin Akter Shimu), Pediatrics (Dr. Sharmila Chowdhury), Cardiology (Dr. Golam Sadruddin), Laparoscopic Surgery (Dr. Md. Kamruzzaman); serial: 01711984629, 01786665377.
+         - **Saika Plus (সাইকা প্লাস)**: Pediatrics (Dr. Morjina Begum), Gynae (Dr. Nilufa Sultana), Nephrology (Dr. Tanvir Mahmud); serial: 01971351270, 01896187742.
+         - **Chevron Clinical Lab Feni (শেভরন ফেনী)**: Dermatology (Prof. Dr. Md. Habibur Rahman), Cardiology (Dr. Md. Mofazzal Haque Raihan), Nephrology (Dr. Joydeb Saha); serial: 01866980873.
+         - **Niramoy Diagnostic (নিরাময়)**: Gynae (Dr. Mumtahena Amir), Neurology (Dr. Dewan Mushfiqur Rahman), Cardiology (Dr. Humayun Kabir); serial: 01824908173.
+         - **Al Kemi Hospital (আল কেমী)**: Pediatric Surgery (Dr. Sheikh Muhammad Abdullah), Neuromedicine (Dr. Sami M. Adnan), ENT (Dr. Mohammad Saleh Uddin Shiblu); serial: 01839994132.
+         - **Al-Aqsa Hospital (আল-আকসা - Partner)**: Internal Medicine (Dr. Mostafa Kamal), Gynae (Dr. Umme Salma); serial: 01815076266.
+    3. **Directory Expansion & Discount Compliance**:
+       - Added `vital-research`, `saika-plus`, and `chevron-feni` to `FENI_HOSPITALS_DIRECTORY` in `src/data/feniHospitalsData.ts`.
+       - Standardized partner discount display to strictly `১০-৩০% মেম্বার ছাড়` in `best10HospitalsInFeni.ts` and `feniHospitalProfiles.ts`.
+       - Split roster into modular `Part1` (282 lines) and `Part2` (294 lines), maintaining `feniPrivateHospitalProfiles.ts` (8 lines) and `feniPrivateHospitalsGuide.ts` (194 lines) well below the 500-line strict limit.
+    4. **Quality Assurance**:
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-361**: **High-Volume Doctor Profile SEO & Chamber Serial Intent Optimization**
+  - **Priority**: Medium-High (P2 - Branded Doctor Query Optimization & High CTR Conversion)
+  - **Files**: `src/data/doctorSeoData.ts`, `src/app/consultants/[slug]/page.tsx`, `src/data/feniUniqueDoctors.json`, `todo.md`
+  - **Details**:
+    1. **Standardized High-Converting Meta Title Formula**:
+       - Updated `formatDoctorMetaTitle` in `src/data/doctorSeoData.ts` to strictly match high-intent GSC search queries:
+         - Formula: `[ডাক্তারের নাম] - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`
+       - Covers exact name, specialty, location ("ফেনী"), chamber location intent, visit fee intent ("ভিজিট ফি"), serial phone intent ("সিরিয়াল নম্বর"), and freshness ("২০২৬").
+    2. **Enriched Direct Answer Meta Descriptions**:
+       - Updated `formatDoctorMetaDescription` and `DoctorMetadataSource` to include `consultationFee` (`ভিজিট ফি: ৳৮০০।`), clean leading colons/slashes from chamber names and visiting hours, and highlight direct serial booking numbers.
+    3. **High-Volume Search Console Doctor Data Enrichment**:
+       - Populated missing `nameEn` and cleaned messy chamber/hours data in `src/data/feniUniqueDoctors.json` for top queried physicians:
+         - Prof. Dr. A.S.M. Waliullah (`doc_fenir_392`): added `nameEn: "Prof. Dr. A.S.M. Waliullah"` and cleaned chamber to `"ডাক্তার হায়দার ক্লিনিক, ডাক্তার পাড়া, ফেনী"`.
+         - Asst. Prof. Dr. Md. Ashikur Rahman (`doc_fenir_594`): added `nameEn: "Asst. Prof. Dr. Md. Ashikur Rahman"`, `bmdcRegNo: "A-6292"`, and cleaned chamber/hours.
+         - Dr. Md. Iqbal Hossain (`doc_fenir_535`): added `nameEn: "Dr. Md. Iqbal Hossain"`, `bmdcRegNo: "A-72802"`, and cleaned chamber.
+         - Dr. Iqbal Hossain Bhuiyan (`doc_ddlab_36`): added `nameEn: "Dr. Iqbal Hossain Bhuiyan"`.
+         - Dr. Asim Kumar Chowdhury (`doc_fenir_491`): added `nameEn: "Dr. Asim Kumar Chowdhury"`.
+       - These additions directly empower GEO crawlers (`llms.txt`, `llms-full.txt`), JSON-LD `Physician` schema transliterations, and Google Search results.
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `doctorSeoData.ts` (415 lines), `page.tsx` (142 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+

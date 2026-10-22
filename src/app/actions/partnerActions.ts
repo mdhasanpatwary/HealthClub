@@ -151,6 +151,7 @@ export async function getPaginatedPartnersAdminAction(
 
 function revalidatePartnerCaches(slugOrId?: string) {
   try {
+    // Tag-based invalidation handles unstable_cache consumers (listing pages, homepage, etc.)
     updateTag(PARTNERS_TAG);
     updateTag(DOCTORS_TAG);
     updateTag("homepage-partners");
@@ -159,10 +160,12 @@ function revalidatePartnerCaches(slugOrId?: string) {
     revalidateTag(DOCTORS_TAG, "max");
     revalidateTag("homepage-partners", "max");
     revalidateTag("admin-stats", "max");
+
+    // Only revalidate the specific partner page that changed (not all partner slug pages).
+    // Removed: revalidatePath("/partner-hospitals/[slug]", "page") — was invalidating ALL partner pages at once.
+    // Removed: revalidatePath("/consultants") — DOCTORS_TAG tag covers consultant listing cache.
+    // Removed: revalidatePath("/") — homepage is force-static and uses tag-based cache.
     revalidatePath("/partner-hospitals");
-    revalidatePath("/partner-hospitals/[slug]", "page");
-    revalidatePath("/consultants");
-    revalidatePath("/");
     revalidatePath("/admin/partners");
     revalidatePath("/dashboard");
     revalidatePath("/partner/dashboard/doctors");

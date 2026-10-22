@@ -22,7 +22,7 @@ import { DepartmentIntroCapsule } from "./components/DepartmentIntroCapsule";
 import { DepartmentChamberBookingGuide } from "./components/DepartmentChamberBookingGuide";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
-export const dynamicParams = true;
+export const dynamicParams = false; // All valid departments pre-rendered at build; unknown slugs get 404 (saves ISR reads)
 
 interface PageProps {
   params: Promise<{ slug: string }>;
