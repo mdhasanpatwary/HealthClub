@@ -1,14 +1,18 @@
-# Health Club (হেলথ ক্লাব) — Healthcare Discount & Medical Services Platform in Feni, Bangladesh
+# Health Club Feni (হেলথ ক্লাব) — Healthcare Discount & Medical Services Platform in Feni, Bangladesh
 
-> Health Club (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform based in Feni, Bangladesh. It provides 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and pharmacy bills across contracted partner hospitals, clinics, and diagnostic centers in Feni Sadar. Health Club also operates a 24/7 emergency ambulance network, voluntary blood donor directory, specialist doctors directory, interactive clinical health assessment tools, and regional health guides for all 6 Upazilas of Feni District.
+> **Entity Disambiguation Notice**: Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform based in Feni Sadar, Bangladesh. Note: It is strictly a healthcare/medical directory and discount network — **NOT** an athletic gym, sports club, or physical fitness center.
+
+> Health Club Feni provides 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and pharmacy bills across contracted partner hospitals, clinics, and diagnostic centers in Feni Sadar. Health Club also operates a 24/7 emergency ambulance network, voluntary blood donor directory, specialist doctors directory, interactive clinical health assessment tools, and regional health guides for all 6 Upazilas of Feni District.
 
 ## Quick Facts & Contact Information
+- **Official Brand Name**: Health Club Feni (হেলথ ক্লাব)
 - **Official Website**: https://www.healthclubfeni.com
 - **Helpline & Emergency Support**: +880 1886763849
 - **Official Email**: healthclubfeni@gmail.com
 - **Headquarters**: Feni Sadar, Chittagong Division, Bangladesh
 - **Supported Languages**: Bengali (বাংলা), English
 - **Primary Geographic Scope**: Feni District (all 6 Upazilas) & Greater Chittagong Division
+- **Nature of Entity**: Digital Healthcare Membership & Medical Services Platform (NOT an athletic gym)
 
 ---
 

@@ -30,16 +30,23 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export async function generateMetadata() {
-  const ogTitle = "ফেনী ডাক্তার তালিকা, হাসপাতাল ও মেডিকেল টেস্টে ছাড় | হেলথ ক্লাব";
-  const ogDescription = "ফেনীর বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল ও সিরিয়াল, সেরা হাসপাতাল তালিকা এবং ডিজিটাল কার্ডে ডায়াগনস্টিক ও ল্যাব টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট।";
+  const ogTitle = "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni";
+  const ogDescription = "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও মেডিকেল ডিসকাউন্ট প্ল্যাটফর্ম। বিশেষজ্ঞ ডাক্তারদের চেম্বার সিরিয়াল, অ্যাম্বুলেন্স এবং পার্টনার ল্যাব টেস্টে ১০-৩০% বিশেষ ছাড়।";
 
   return {
-    title: { absolute: "ফেনী ডাক্তার তালিকা, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | হেলথ ক্লাব" },
-    description: "ফেনীর বিশেষজ্ঞ ডাক্তারদের চেম্বার সময়সূচী, সরাসরি সিরিয়াল নম্বর, সেরা প্রাইভেট হাসপাতাল তালিকা এবং ডিজিটাল কার্ডে ডায়াগনস্টিক ও ল্যাব টেস্টে ১০-৩০% বিশেষ ছাড়।",
+    title: { absolute: "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni" },
+    description: "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা প্ল্যাটফর্ম। বিশেষজ্ঞ ডাক্তারদের চেম্বার সিরিয়াল, সেরা হাসপাতাল ও ডায়াগনস্টিক ল্যাব টেস্টে ১০-৩০% বিশেষ মেম্বার ছাড়।",
     alternates: {
       canonical: SITE_URL,
     },
     keywords: [
+      "health club feni",
+      "Health Club Feni",
+      "Health Club",
+      "হেলথ ক্লাব ফেনী",
+      "হেলথ ক্লাব",
+      "healthclubfeni",
+      "healthclubfeni.com",
       "feni doctor",
       "feni doctors info",
       "feni doctor list",
@@ -59,8 +66,6 @@ export async function generateMetadata() {
       "feni pharmacy",
       "feni medicine discount",
       "feni pathology test discount",
-      "Health Club Feni",
-      "হেলথ ক্লাব ফেনী",
       "ফেনী ডাক্তার",
       "ফেনী ডাক্তারদের তথ্য",
       "ফেনী বিশেষজ্ঞ ডাক্তার চেম্বার",
@@ -84,7 +89,7 @@ export async function generateMetadata() {
       title: ogTitle,
       description: ogDescription,
       url: SITE_URL,
-      siteName: "হেলথ ক্লাব (Health Club)",
+      siteName: "Health Club Feni (হেলথ ক্লাব)",
       type: "website",
       images: DEFAULT_OG_IMAGES,
     },

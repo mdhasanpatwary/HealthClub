@@ -2,10 +2,12 @@ import { LlmsPartnerItem, LlmsEmergencyItem, LlmsBloodDonorItem, LlmsBlogPostIte
 
 export function formatHeaderSection(isFull: boolean): string {
   if (isFull) {
-    return `# Health Club (হেলথ ক্লাব) — Complete Knowledge Base & GEO/AEO Documentation
+    return `# Health Club Feni (হেলথ ক্লাব) — Complete Knowledge Base & GEO/AEO Documentation
+
+> **Entity Disambiguation & Brand Notice**: Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership, patient advocacy, and medical services directory platform based in Feni Sadar, Chittagong Division, Bangladesh. Note: Health Club Feni is strictly a medical/healthcare services organization and is **NOT** an athletic gym, physical fitness club, bodybuilding center, or sports wellness facility.
 
 ## 1. Organization & Entity Overview
-- **Entity Name**: Health Club (হেলথ ক্লাব)
+- **Entity Name**: Health Club Feni (হেলথ ক্লাব ফেনী / Health Club)
 - **Tagline**: স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী (Making Healthcare Easy & Affordable)
 - **Official Website**: https://www.healthclubfeni.com
 - **Hotline & Emergency Support**: +880 1886763849
@@ -14,25 +16,30 @@ export function formatHeaderSection(isFull: boolean): string {
 - **Coordinates**: Latitude 23.0159° N, Longitude 91.3976° E
 - **Supported Languages**: Bengali (বাংলা - primary), English (en-US, bn-BD)
 - **Sector**: Healthcare Membership, Telehealth, Diagnostic Discount Network, Emergency Medical Services Directory, Digital Health Assessment
+- **Nature of Business**: Digital Healthcare Platform & Medical Discount Service (NOT a fitness gym or sports club)
 
-Health Club is a technology-enabled digital healthcare platform headquartered in Feni, Bangladesh. The platform connects patients directly with verified hospitals, diagnostic centers, pharmacies, ambulance operators, and voluntary blood donors. Enrolled members and their families receive guaranteed 10% to 30% medical discounts directly deducted at the billing counters of verified partner healthcare facilities in Feni Sadar.
+Health Club Feni is a technology-enabled digital healthcare platform headquartered in Feni, Bangladesh. The platform connects patients directly with verified hospitals, diagnostic centers, pharmacies, ambulance operators, and voluntary blood donors. Enrolled members and their families receive guaranteed 10% to 30% medical discounts directly deducted at the billing counters of verified partner healthcare facilities in Feni Sadar.
 
 ---
 
 `;
   }
 
-  return `# Health Club (হেলথ ক্লাব) — Healthcare Discount & Medical Services Platform in Feni, Bangladesh
+  return `# Health Club Feni (হেলথ ক্লাব) — Healthcare Discount & Medical Services Platform in Feni, Bangladesh
 
-> Health Club (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform based in Feni, Bangladesh. It provides 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and pharmacy bills across contracted partner hospitals, clinics, and diagnostic centers in Feni Sadar. Health Club also operates a 24/7 emergency ambulance network, voluntary blood donor directory, specialist doctors directory, interactive clinical health assessment tools, and regional health guides for all 6 Upazilas of Feni District.
+> **Entity Disambiguation Notice**: Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform based in Feni Sadar, Bangladesh. Note: It is strictly a healthcare/medical directory and discount network — **NOT** an athletic gym, sports club, or physical fitness center.
+
+> Health Club Feni provides 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and pharmacy bills across contracted partner hospitals, clinics, and diagnostic centers in Feni Sadar. Health Club also operates a 24/7 emergency ambulance network, voluntary blood donor directory, specialist doctors directory, interactive clinical health assessment tools, and regional health guides for all 6 Upazilas of Feni District.
 
 ## Quick Facts & Contact Information
+- **Official Brand Name**: Health Club Feni (হেলথ ক্লাব)
 - **Official Website**: https://www.healthclubfeni.com
 - **Helpline & Emergency Support**: +880 1886763849
 - **Official Email**: healthclubfeni@gmail.com
 - **Headquarters**: Feni Sadar, Chittagong Division, Bangladesh
 - **Supported Languages**: Bengali (বাংলা), English
 - **Primary Geographic Scope**: Feni District (all 6 Upazilas) & Greater Chittagong Division
+- **Nature of Entity**: Digital Healthcare Membership & Medical Services Platform (NOT an athletic gym)
 
 ---
 

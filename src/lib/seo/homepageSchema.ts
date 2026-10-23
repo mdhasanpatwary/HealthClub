@@ -19,6 +19,9 @@ export function getHomepageJsonLd({ hotline }: HomepageSchemaParams = {}) {
       "@type": ["EmergencyService", "MedicalBusiness"],
       "@id": `${SITE_URL}/#emergency-service`,
       name: "হেলথ ক্লাব জরুরি স্বাস্থ্য সেবা ও ডিরেক্টরি (ফেনী)",
+      alternateName: ["Health Club Feni", "হেলথ ক্লাব ফেনী"],
+      description: "Health Club Feni (হেলথ ক্লাব): ফেনীর জরুরি স্বাস্থ্যসেবা, অ্যাম্বুলেন্স, রক্তদাতা ও বিশেষজ্ঞ ডাক্তার ডিরেক্টরি।",
+      disambiguatingDescription: "Health Club Feni (healthclubfeni.com) is an emergency health service directory and medical discount network in Feni, Bangladesh. Note: It is strictly a medical/healthcare organization, NOT an athletic gym or physical fitness club.",
       url: `${SITE_URL}/emergency`,
       image: `${SITE_URL}/og-image.png`,
       telephone: formattedTel,
@@ -109,10 +112,18 @@ export function getHomepageJsonLd({ hotline }: HomepageSchemaParams = {}) {
       mainEntity: [
         {
           "@type": "Question",
-          name: "হেলথ ক্লাব মেম্বারশিপ কীভাবে কাজ করে?",
+          name: "হেলথ ক্লাব ফেনী (Health Club Feni) কী এবং এটি কীভাবে কাজ করে?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "হেলথ ক্লাব একটি মেম্বারশিপ ভিত্তিক স্বাস্থ্য সুবিধা প্ল্যাটফর্ম। আমাদের সদস্য হয়ে আপনি আমাদের পার্টনার হাসপাতাল, ডায়াগনস্টিক সেন্টার এবং ফার্মেসিতে ডিজিটাল আইডি কার্ড দেখিয়ে বিশেষ ছাড় পেতে পারেন।",
+            text: "Health Club Feni (হেলথ ক্লাব) হলো ফেনী জেলার একটি ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ডিসকাউন্ট প্ল্যাটফর্ম (healthclubfeni.com)। এটি কোনো জিম বা ফিটনেস সেন্টার নয়; বরং আমাদের মেম্বার হয়ে আপনি ফেনীর শীর্ষ পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে ১০-৩০% বিশেষ ছাড়, বিশেষজ্ঞ ডাক্তার সিরিয়াল, অ্যাম্বুলেন্স এবং জরুরি স্বাস্থ্য সেবা সহজে পেতে পারেন।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is Health Club Feni?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Health Club Feni (healthclubfeni.com) is a digital healthcare membership platform and medical directory in Feni Sadar, Bangladesh. It provides 10-30% discounts at partner hospitals and diagnostic centers, doctor serial appointments, and 24/7 ambulance contacts. It is strictly a healthcare service and NOT an athletic gym or physical fitness club.",
           },
         },
         {

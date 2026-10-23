@@ -6,12 +6,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata() {
-  const ogTitle = "আমাদের সম্পর্কে - হেলথ ক্লাব";
-  const ogDesc = "চিকিৎসা ব্যয় সাশ্রয়ে হেলথ ক্লাবের উদ্যোগ ও লক্ষ্য সম্পর্কে বিস্তারিত জানুন।";
+  const ogTitle = "আমাদের সম্পর্কে - হেলথ ক্লাব ফেনী | Health Club Feni";
+  const ogDesc = "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ব্যয় সাশ্রয়ের নির্ভরযোগ্য প্ল্যাটফর্ম। আমাদের লক্ষ্য, ভিশন ও পরিচিতি সম্পর্কে জানুন।";
 
   return {
-    title: "আমাদের সম্পর্কে - ভিশন ও মিশন",
-    description: "হেলথ ক্লাবের লক্ষ্য, আমাদের ভিশন এবং কীভাবে আমরা চিকিৎসা খরচ কমিয়ে এনে দেশব্যাপী স্বাস্থ্যসেবা সহজলভ্য করছি তা জানুন।",
+    title: "আমাদের সম্পর্কে - পরিচিতি ও লক্ষ্য | Health Club Feni",
+    description: "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ছাড় প্ল্যাটফর্ম। আমাদের ভিশন, লক্ষ্য এবং কীভাবে আমরা সাধারণ মানুষের স্বাস্থ্যসেবা সহজলভ্য করছি তা জানুন।",
     alternates: {
       canonical: `${SITE_URL}/about-us`,
     },
@@ -19,7 +19,7 @@ export async function generateMetadata() {
       title: ogTitle,
       description: ogDesc,
       url: `${SITE_URL}/about-us`,
-      siteName: "হেলথ ক্লাব (Health Club)",
+      siteName: "Health Club Feni (হেলথ ক্লাব)",
       type: "website",
       images: DEFAULT_OG_IMAGES,
     },
@@ -79,9 +79,10 @@ export default async function AboutUsPage() {
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      "name": "হেলথ ক্লাব সম্পর্কে",
+      "name": "হেলথ ক্লাব ফেনী সম্পর্কে - About Health Club Feni",
       "url": `${SITE_URL}/about-us`,
-      "description": "হেলথ ক্লাব একটি সহজ ডিজিটাল মেম্বারশিপ প্ল্যাটফর্ম, যা সাধারণ পরিবারগুলোর সাথে নামকরা পার্টনার হাসপাতালের সরাসরি সেতুবন্ধন তৈরি করে।"
+      "description": "Health Club Feni (হেলথ ক্লাব ফেনী) একটি ডিজিটাল স্বাস্থ্যসেবা প্ল্যাটফর্ম, যা সাধারণ রোগীদের সাথে ফেনীর সেরা পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারের সেতুবন্ধন তৈরি করে ১০-৩০% মেম্বার ছাড় নিশ্চিত করে।",
+      "disambiguatingDescription": "Health Club Feni (healthclubfeni.com) is a digital healthcare membership and medical directory based in Feni Sadar, Bangladesh. It is strictly a healthcare and medical savings organization and is NOT an athletic gym, fitness center, or sports club."
     }
   ];
 
@@ -112,6 +113,24 @@ export default async function AboutUsPage() {
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
+
+        {/* Entity Disambiguation & Direct Answer Capsule (GEO / AEO) */}
+        <section aria-labelledby="entity-overview-heading" className="bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">
+            ব্র্যান্ড পরিচিতি ও লক্ষ্য (Brand Overview)
+          </div>
+          <h2 id="entity-overview-heading" className="font-heading text-xl sm:text-2xl font-bold text-secondary dark:text-white">
+            হেলথ ক্লাব ফেনী (Health Club Feni) কী?
+          </h2>
+          <p className="text-sm sm:text-base text-secondary/90 dark:text-slate-200 leading-relaxed">
+            <strong>হেলথ ক্লাব ফেনী (Health Club Feni)</strong> হলো ফেনী জেলার একটি ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ডিসকাউন্ট নেটওয়ার্ক (healthclubfeni.com)। এটি কোনো শরীরচর্চা কেন্দ্র, জিম বা স্পোর্টস ক্লাব নয়; বরং এটি সাধারণ মানুষের চিকিৎসা ব্যয় সাশ্রয়ে ফেনী সদরের শীর্ষ প্রাইভেট হাসপাতাল ও ডায়াগনস্টিক ল্যাব টেস্টে <strong>১০-৩০% বিশেষ মেম্বার ছাড়</strong>, বিশেষজ্ঞ ডাক্তার সিরিয়াল, অ্যাম্বুলেন্স এবং রক্তদাতা খোঁজার একটি সমন্বিত সামাজিক স্বাস্থ্য উদ্যোগ।
+          </p>
+          <div className="border-t border-emerald-200/60 dark:border-emerald-800/40 pt-3">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <strong>Entity Disambiguation Notice:</strong> Health Club Feni (healthclubfeni.com) is a digital healthcare membership, patient advocacy, and medical directory platform based in Feni Sadar, Bangladesh. Note: It is strictly a medical/healthcare services organization — <strong>NOT</strong> an athletic gym, physical fitness club, bodybuilding center, or sports wellness facility.
+            </p>
+          </div>
+        </section>
 
         {/* Story Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
