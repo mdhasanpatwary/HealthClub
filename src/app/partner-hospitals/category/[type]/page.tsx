@@ -103,9 +103,9 @@ export default async function PartnerCategoryPage({ params }: PageProps) {
         {/* Breadcrumbs */}
         <Breadcrumbs
           items={[
-            { label: "হোম", href: "/" },
-            { label: "পার্টনার প্রতিষ্ঠান", href: "/partner-hospitals" },
-            { label: seo.nameBn },
+            { label: "হোম", labelEn: "Home", href: "/" },
+            { label: "পার্টনার প্রতিষ্ঠান", labelEn: "Partner Facilities", href: "/partner-hospitals" },
+            { label: seo.nameBn, labelEn: seo.nameEn },
           ]}
         />
 

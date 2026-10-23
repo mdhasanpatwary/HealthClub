@@ -3447,4 +3447,119 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
 
+- [x] **TODO-362**: **Bilingual & English Intent Meta Title & Description Architecture (Doctor Profiles, Departments & Hospitals)**
+  - **Priority**: High (P1 - English Search SERP CTR & Immediate Query Impression Capture)
+  - **Files**: `src/data/doctorSeoData.ts`, `src/app/consultants/[slug]/page.tsx`, `src/app/consultants/department/[slug]/page.tsx`, `src/app/partner-hospitals/[slug]/page.tsx`, `src/data/departments/*.ts`, `todo.md`
+  - **Details**:
+    1. **Doctor Profile Bilingual Meta Title Formula**:
+       - Upgraded `formatDoctorMetaTitle` in `src/data/doctorSeoData.ts` to dynamically incorporate English transliterations when `nameEn` exists:
+         - Formula: `[ডাক্তারের নাম] ([Doctor Name En]) - [স্পেশালিটি] ফেনী | চেম্বার ও সিরিয়াল ২০২৬`.
+       - Updated `formatDoctorMetaDescription` to add English chamber and serial snippet when `nameEn` exists.
+       - Enriched `generateDoctorKeywords` with department-level high-intent English queries (`best child specialist in feni`, `best gynecologist in feni`, `best medicine specialist in feni`, `best cardiologist in feni`, `ent specialist feni`, `skin specialist doctor feni`, etc.).
+       - Passed `doctor.nameEn` into `formatDoctorMetaTitle` in `src/app/consultants/[slug]/page.tsx`.
+    2. **Department Meta Title & Description Hybrid Formula**:
+       - Updated `/consultants/department/[slug]/page.tsx` to combine `metaTitleBn` with `metaTitleEn` into high-ranking SERP titles:
+         - Formula: `[বাংলা ডিপার্টমেন্ট নাম] ফেনী | [English Title/Specialty] | সিরিয়াল ২০২৬`.
+       - Updated meta descriptions to feature English search intent and serial hotline snippet.
+    3. **Partner Hospital Bilingual Metadata**:
+       - Updated `/partner-hospitals/[slug]/page.tsx` to match against `FENI_HOSPITALS_DIRECTORY` and generate bilingual meta titles and descriptions:
+         - Formula: `[হাসপাতালের নাম] ফেনী | [Hospital Name En] - Doctor List & Serial ২০২৬`.
+       - Added English search keyword variations (`[Hospital Name] doctor list`, `[Hospital Name] serial number`, `[Hospital Name] location`, `best hospital in feni`).
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `doctorSeoData.ts` (487 lines), `partner-hospitals/[slug]/page.tsx` (221 lines), `consultants/[slug]/page.tsx` (142 lines), `consultants/department/[slug]/page.tsx` (334 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-363**: **Consultant & Department Directory Bilingual Headings, Content Pills & FAQ Schema**
+  - **Priority**: High (P1 - AEO/GEO Answer Engine Snippets & English Query Relevance)
+  - **Files**: `src/app/consultants/department/[slug]/page.tsx`, `src/app/consultants/department/[slug]/components/DepartmentIntroCapsule.tsx`, `src/app/consultants/utils/consultantJsonLd.ts`, `src/lib/seo/doctorSchema.ts`, `todo.md`
+  - **Details**:
+    1. **Bilingual Headings & Clinical Scope Display**:
+       - Added English specialty subtitle directly below `h1` in `src/app/consultants/department/[slug]/page.tsx` using `deptSeo.heroHeadlineEn`.
+       - Rendered bilingual clinical scope pills combining `clinicalScopeBn` and `clinicalScopeEn` so search engine crawlers and LLMs index medical symptom mappings in both languages.
+       - Added English subtitle context to the direct answer capsule H2 in `DepartmentIntroCapsule.tsx` (`({deptSeo.nameEn} Specialist Doctors & Chamber Guide in Feni)`).
+       - Added English subtitle to FAQ section heading (`Frequently Asked Questions (FAQ) about {deptSeo.nameEn} in Feni`).
+    2. **Bilingual Q&A in Department FAQ Accordion & FAQPage Schema**:
+       - Updated `getHighDensityDepartmentFaqs` in `consultantJsonLd.ts` to include bilingual conversational questions and direct English answer snippets for doctor serial, consultation fees, and diagnostic test discounts.
+       - Synchronized `FAQPage` JSON-LD schema with bilingual question and answer entries.
+    3. **Doctor Schema Entity Transliteration**:
+       - In `generateDoctorJsonLd` (`src/lib/seo/doctorSchema.ts`), set `name` to `doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name` across Physician schema and BreadcrumbList, with full English transliteration aliases in `alternateName`.
+       - Updated doctor `ItemList` entries in `consultantJsonLd.ts` to display bilingual doctor names.
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `department/[slug]/page.tsx` (352 lines), `DepartmentIntroCapsule.tsx` (93 lines), `consultantJsonLd.ts` (417 lines), `doctorSchema.ts` (460 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-364**: **High-Volume Diagnostic Test Pricing & Medical Guides Bilingual Search Optimization**
+  - **Priority**: High (P1 - Diagnostic Pricing Impressions & Featured Snippets Capture)
+  - **Files**: `src/app/blog/[slug]/page.tsx`, `src/app/blog/components/BlogArticleHeader.tsx`, `src/app/blog/components/DiagnosticPriceTable.tsx`, `src/app/blog/components/MedicalTestPriceTable.tsx`, `src/app/blog/utils/blogJsonLd.ts`, `todo.md`
+  - **Details**:
+    1. **Target Top High-Impression Search Console Queries**:
+       - Targeted top unserved English impressions: `CBC Test Price in Bangladesh` (563+ imp), `Kidney Function Test Price` / `Creatinine Test Cost` (300+ imp), `HbA1c Test Cost in BD` (230+ imp), `Thyroid Profile / TSH Test Price` (190+ imp), `Urine RME Test Cost` (200+ imp), `Cataract Surgery Cost in BD` (330+ imp), `Varicocele Surgery Cost` (350+ imp).
+    2. **Bilingual Content & Metadata Engineering**:
+       - Updated `src/app/blog/[slug]/page.tsx` to automatically append high-demand English search phrases (`${primaryEnPart} in Bangladesh`, `${primaryEnPart} price`, `${primaryEnPart} cost`, `${primaryEnPart} Feni`) to `allKeywords` and provide a dual-language meta description snippet.
+       - Rendered `post.titleEn` directly below `h1` in `BlogArticleHeader.tsx` so search spiders and AI crawlers immediately index the English title and keywords.
+       - Added bilingual column headers in `DiagnosticPriceTable.tsx` and `MedicalTestPriceTable.tsx` (`Test Name & Category`, `Regular Price BDT`, `Member Benefit`, `Delivery Time`), with inline English test name rendering (`item.testNameEn`).
+       - Strictly preserved Health Club discount rules (`১০-৩০% মেম্বার ছাড়` / `10-30% Member Discount`).
+    3. **Bilingual FAQ Schema Injection**:
+       - Updated `generateBlogJsonLd` in `src/app/blog/utils/blogJsonLd.ts` to inject conversational English question and answer pairs into Schema.org `FAQPage` nodes for zero-click answer snippets.
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `page.tsx` (213 lines), `BlogArticleHeader.tsx` (135 lines), `DiagnosticPriceTable.tsx` (79 lines), `MedicalTestPriceTable.tsx` (254 lines), `blogJsonLd.ts` (478 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-365**: **Partner Hospitals & Private Diagnostic Centers English Search Intent & Entity Expansion**
+  - **Priority**: Medium-High (P2 - Local Pack & Branded Hospital Query Dominance)
+  - **Files**: `src/data/feniHospitalsData.ts`, `src/app/partner-hospitals/[slug]/page.tsx`, `src/components/partner-hospitals/HospitalProfileView.tsx`, `src/components/partner-hospitals/HospitalDoctorRoster.tsx`, `src/components/partner-hospitals/HospitalDiscountsSection.tsx`, `src/lib/seo/partnerSchema.ts`, `todo.md`
+  - **Details**:
+    1. **Entity Transliteration & English Hospital Directory**:
+       - Verified all partner hospitals and private clinics in Feni Sadar have valid `nameEn`, English address, and English department listings via `FENI_HOSPITALS_DIRECTORY`.
+       - Rendered English hospital name (`nameEn`) directly below H1 in `HospitalProfileView.tsx` with bilingual hospital type badge.
+    2. **Bilingual Section Headings in Hospital Profiles**:
+       - Updated `HospitalDoctorRoster.tsx` with bilingual heading and subtitle: `ডাক্তারদের তালিকা ও শিডিউল | Specialist Doctor Roster & Chamber Timings` and English consultation timing guidance.
+       - Updated `HospitalDiscountsSection.tsx` with bilingual heading and subtitle: `ডায়াগনস্টিক টেস্ট ও সুবিধা | Diagnostic Test Facilities & Discounts`, while strictly preserving the `১০-৩০% মেম্বার ছাড়` rule.
+    3. **Hospital JSON-LD Schema Bilingual Representation**:
+       - In `generatePartnerJsonLd` (`src/lib/seo/partnerSchema.ts`), enriched `facilitySchema` and `breadcrumbSchema` with bilingual `name` (`[Hospital Name] ([Name En])`), alternate name aliases, and English `medicalSpecialty` extracted from active doctor roster.
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `[slug]/page.tsx` (139 lines), `HospitalProfileView.tsx` (162 lines), `HospitalDoctorRoster.tsx` (187 lines), `HospitalDiscountsSection.tsx` (112 lines), `partnerSchema.ts` (410 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-366**: **Bilingual Knowledge Base & AI Engine Optimization (`llms.txt`, `llms-full.txt` & AI Citations)**
+  - **Priority**: Medium (P2 - Generative Engine Optimization for ChatGPT, Perplexity, Gemini, Grok)
+  - **Files**: `src/lib/seo/llmsFormatters.ts`, `src/lib/seo/llmsMedicalFormatters.ts`, `src/lib/seo/llmsTypes.ts`, `src/lib/seo/llmsDataCollector.ts`, `src/lib/seo/llmsGenerator.ts`, `public/llms.txt`, `public/llms-full.txt`, `todo.md`
+  - **Details**:
+    1. **Bilingual Entity Standardization in LLM Files**:
+       - Updated `formatDoctorsSection` in `src/lib/seo/llmsMedicalFormatters.ts` so physician listings follow bilingual formatting:
+         - Heading format: `#### Dr. [Name En] (ডাঃ [Name Bn])` with English qualifications, designation, and appointment serial labels.
+       - Updated `formatPartnersSection` in `src/lib/seo/llmsFormatters.ts` to output bilingual organization names (`[Name Bn] ([Name En])`), category, and discount labels (`১০-৩০% মেম্বার ছাড় (10-30% Discount)`).
+       - Added robust fallbacks in `src/lib/seo/llmsDataCollector.ts` to `FENI_HOSPITALS_DIRECTORY` and `BLOG_POSTS` when offline or database TLS is disconnected.
+    2. **Dedicated English Healthcare Index for Feni**:
+       - Added `formatEnglishHealthcareIndexSection` to `src/lib/seo/llmsFormatters.ts` rendering `## Feni Healthcare Directory & Doctor Serial Index (English Summary)`:
+         - Fact-checked index covering top specialist departments, consultant fee benchmarks (৳500–৳1,500), hospital hubs (Feni Sadar Hospital, Al-Aqsa, Feni Care), diagnostic fee ranges, and 24/7 emergency response numbers.
+       - Integrated into both `generateLlmsTxt` and `generateLlmsFullTxt`.
+    3. **Automated Synchronization**:
+       - Ran `npx tsx scripts/generate-llms-txt.ts` successfully generating updated `public/llms.txt` (74.8 KB) and `public/llms-full.txt` (637.2 KB).
+    4. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `llmsFormatters.ts` (311 lines), `llmsMedicalFormatters.ts` (141 lines), `llmsDataCollector.ts` (414 lines), `llmsGenerator.ts` (68 lines), `llmsTypes.ts` (156 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-367**: **Bilingual Internal Linking & Cross-Entity Search Anchor Matrix**
+  - **Priority**: Medium (P2 - Crawl Depth, Link Equity & Topical Authority)
+  - **Files**: `src/components/common/DepartmentLinkPills.tsx`, `src/components/ui/Breadcrumbs.tsx`, `src/components/blog/BlogRelatedDoctorsCard.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/app/blog/utils/blogJsonLd.ts`, `src/app/consultants/utils/consultantJsonLd.ts`, `src/app/consultants/department/[slug]/page.tsx`, `src/app/consultants/location/[upazila]/page.tsx`, `src/app/partner-hospitals/utils/hospitalJsonLd.ts`, `src/app/partner-hospitals/category/[type]/page.tsx`, `src/app/symptoms/page.tsx`, `src/app/symptoms/symptomSeo.ts`, `src/app/blog/page.tsx`, `src/app/editorial-policy/page.tsx`, `todo.md`
+  - **Details**:
+    1. **Contextual Bilingual Link Badges & Reverse Traffic Funnel**:
+       - Created reusable, server-rendered `src/components/common/DepartmentLinkPills.tsx` generating crawlable bilingual department anchor pills (`[বিভাগ] ([Specialty Name])`) linking to `/consultants/department/[slug]`.
+       - Rendered `DepartmentLinkPills` within `BlogPostDetailView.tsx` right beneath the topic cluster navigation mesh.
+       - Upgraded `BlogRelatedDoctorsCard.tsx` with high-density English anchor phrases (`Looking for a specialist? View [Specialty] Doctors in Feni ([বিভাগ নাম])`) and bilingual department badges (`[বিভাগ] • [Specialty] Specialists`).
+    2. **BreadcrumbList Schema Bilingual Optimization**:
+       - Enhanced `BreadcrumbItem` in `src/components/ui/Breadcrumbs.tsx` to accept `labelEn` and automatically emit bilingual names (`[Label] ([LabelEn])`) in Schema.org `BreadcrumbList` JSON-LD.
+       - Synchronized `BreadcrumbList` JSON-LD schemas and visual breadcrumbs across `/blog/*`, `/consultants/*`, `/consultants/department/*`, `/consultants/location/*`, `/partner-hospitals/category/*`, `/symptoms`, and `/editorial-policy`.
+    3. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `DepartmentLinkPills.tsx` (78 lines), `Breadcrumbs.tsx` (97 lines), `BlogRelatedDoctorsCard.tsx` (335 lines), `BlogPostDetailView.tsx` (483 lines), `blogJsonLd.ts` (479 lines), `consultantJsonLd.ts` (418 lines), `editorial-policy/page.tsx` (467 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+
 

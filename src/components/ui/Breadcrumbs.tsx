@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 
 export interface BreadcrumbItem {
   label: string;
+  labelEn?: string;
   href?: string;
 }
 
@@ -35,10 +36,14 @@ export function Breadcrumbs({
               : `${SITE_URL}${item.href.startsWith("/") ? "" : "/"}${item.href}`
             : undefined;
 
+          const displayName = item.labelEn
+            ? `${item.label} (${item.labelEn})`
+            : item.label;
+
           return {
             "@type": "ListItem",
             position: index + 1,
-            name: item.label,
+            name: displayName,
             ...(itemUrl ? { item: itemUrl } : {}),
           };
         }),

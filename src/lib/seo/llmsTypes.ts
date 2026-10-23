@@ -36,8 +36,10 @@ export interface LlmsPartnerItem {
   id: string;
   slug?: string | null;
   name: string;
+  nameEn?: string | null;
   category: string;
   address: string;
+  addressEn?: string | null;
   discount: string;
   phone: string;
   emergencyPhone?: string | null;

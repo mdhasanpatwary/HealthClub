@@ -58,10 +58,10 @@ export function DiagnosticPriceTable({
       subtitle={pricingData.subtitleBn}
       items={items}
       columnHeaders={{
-        item: isProcedure ? "অপারেশন / পরীক্ষার নাম ও বিবরণ" : "পরীক্ষার নাম ও বিভাগ",
-        regularPrice: "সাধারণ বাজারদর",
-        benefit: "হেলথ ক্লাব মেম্বার সুবিধা",
-        duration: isProcedure ? "সার্জারি / রিপোর্ট সময়" : "রিপোর্ট সময়",
+        item: isProcedure ? "অপারেশন / পরীক্ষার নাম ও বিবরণ (Procedure / Test Name)" : "পরীক্ষার নাম ও বিভাগ (Test Name & Category)",
+        regularPrice: "সাধারণ বাজারদর (Regular Price BDT)",
+        benefit: "মেম্বার সুবিধা (Member Benefit)",
+        duration: isProcedure ? "সার্জারি / রিপোর্ট সময় (Duration)" : "রিপোর্ট সময় (Turnaround Time)",
       }}
       conversionBanner={{
         title: isProcedure

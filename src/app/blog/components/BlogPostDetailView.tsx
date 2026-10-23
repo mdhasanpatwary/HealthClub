@@ -20,6 +20,7 @@ import { BlogShareBar } from "./BlogShareBar";
 import { BlogCard } from "./BlogCard";
 import { BlogClusterMesh } from "./BlogClusterMesh";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { DepartmentLinkPills } from "@/components/common/DepartmentLinkPills";
 import { BlogLiveDoctorRoster } from "./BlogLiveDoctorRoster";
 import { BlogRelatedDoctorsCard } from "@/components/blog/BlogRelatedDoctorsCard";
 import { Doctor } from "@/services/db";
@@ -103,9 +104,9 @@ export function BlogPostDetailView({
 
           <Breadcrumbs
             items={[
-              { label: "হোম", href: "/" },
-              { label: "ব্লগ", href: "/blog" },
-              { label: title },
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "ব্লগ", labelEn: "Healthcare Blog", href: "/blog" },
+              { label: title, labelEn: post.titleEn },
             ]}
           />
         </div>
@@ -430,6 +431,11 @@ export function BlogPostDetailView({
         {/* Feni Healthcare Topic Cluster Navigation Mesh */}
         <section aria-label="ফেনী স্বাস্থ্যসেবা গাইড নেটওয়ার্ক">
           <BlogClusterMesh currentSlug={post.slug} />
+        </section>
+
+        {/* Feni Specialist Doctor Departments Internal Link Pills */}
+        <section aria-label="ফেনী বিশেষজ্ঞ ডাক্তার বিভাগসমূহ">
+          <DepartmentLinkPills activeDepartment={liveDepartment} />
         </section>
 
         {/* Related Posts */}

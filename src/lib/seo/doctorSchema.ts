@@ -250,7 +250,7 @@ export function generateDoctorJsonLd(
             {
               "@type": "ListItem",
               position: 4,
-              name: doctor.name,
+              name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
               item: profileUrl,
             },
           ]
@@ -258,7 +258,7 @@ export function generateDoctorJsonLd(
             {
               "@type": "ListItem",
               position: 3,
-              name: doctor.name,
+              name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
               item: profileUrl,
             },
           ]),
@@ -270,8 +270,12 @@ export function generateDoctorJsonLd(
     "@context": "https://schema.org",
     "@type": "Physician",
     "@id": `${profileUrl}#physician`,
-    name: doctor.name,
-    alternateName: transliterationAliases,
+    name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
+    alternateName: [
+      doctor.name,
+      ...(doctor.nameEn ? [doctor.nameEn] : []),
+      ...transliterationAliases,
+    ],
     url: profileUrl,
     image: imageUrl,
     telephone: primaryPhoneIntl,

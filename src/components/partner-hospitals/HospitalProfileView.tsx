@@ -24,6 +24,7 @@ import HospitalDiscountsSection from "./HospitalDiscountsSection";
 import HospitalDoctorRoster from "./HospitalDoctorRoster";
 import HospitalSpecialtyCrossLinks from "./HospitalSpecialtyCrossLinks";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import HospitalContactSidebar from "./HospitalContactSidebar";
 import HospitalGalleryModal from "./HospitalGalleryModal";
 import HospitalSocialLinks from "./HospitalSocialLinks";
@@ -78,6 +79,11 @@ export default function HospitalProfileView({
         return <HeartHandshake className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500" />;
     }
   };
+
+  const matchedDir = FENI_HOSPITALS_DIRECTORY.find(
+    (item) => item.partnerSlug === partner.slug || item.id === partner.id
+  );
+  const nameEn = matchedDir?.nameEn || "";
 
   return (
     <div className="bg-background min-h-screen py-4 sm:py-8 lg:py-10">
@@ -157,6 +163,11 @@ export default function HospitalProfileView({
             <div className="space-y-1.5 min-w-0 flex-1">
               <h1 id="partner-profile-header" className="text-xl sm:text-2xl md:text-3xl font-extrabold text-secondary dark:text-white font-heading tracking-tight leading-snug">
                 {partner.name}
+                {nameEn && (
+                  <span className="block text-sm sm:text-base font-medium text-muted-foreground mt-0.5 sm:mt-1">
+                    {nameEn}
+                  </span>
+                )}
               </h1>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5 text-muted-foreground">

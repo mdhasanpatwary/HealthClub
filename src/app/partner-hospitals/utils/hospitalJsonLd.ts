@@ -126,8 +126,8 @@ export function generatePartnerHospitalsHubJsonLd(options: {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "হোম", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার", item: pageUrl },
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার (Partner Hospitals & Diagnostics Feni)", item: pageUrl },
       ],
     },
     {
@@ -223,9 +223,9 @@ export function generatePartnerCategoryJsonLd(options: {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "হোম", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "পার্টনার প্রতিষ্ঠান", item: `${SITE_URL}/partner-hospitals` },
-        { "@type": "ListItem", position: 3, name: seo.nameBn, item: pageUrl },
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "পার্টনার প্রতিষ্ঠান (Partner Facilities)", item: `${SITE_URL}/partner-hospitals` },
+        { "@type": "ListItem", position: 3, name: `${seo.nameBn} (${seo.nameEn})`, item: pageUrl },
       ],
     },
     {

@@ -91,19 +91,19 @@ export function generateBlogJsonLd(
         {
           "@type": "ListItem",
           position: 1,
-          name: "হোম",
+          name: "হোম (Home)",
           item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "ব্লগ",
+          name: "ব্লগ ও স্বাস্থ্য গাইড (Healthcare Blog)",
           item: `${SITE_URL}/blog`,
         },
         {
           "@type": "ListItem",
           position: 3,
-          name: title,
+          name: post.titleEn ? `${title} (${post.titleEn})` : title,
           item: pageUrl,
         },
       ],
@@ -452,14 +452,22 @@ export function generateBlogJsonLd(
       "@type": "FAQPage",
       "@id": `${pageUrl}#faq`,
       isPartOf: { "@id": `${pageUrl}#webpage` },
-      mainEntity: highDensityFaqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.questionBn,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answerBn,
-        },
-      })),
+      mainEntity: highDensityFaqs.map((faq) => {
+        const questionName = faq.questionEn
+          ? `${faq.questionBn} (${faq.questionEn})`
+          : faq.questionBn;
+        const answerText = faq.answerEn
+          ? `${faq.answerBn} ${faq.answerEn}`
+          : faq.answerBn;
+        return {
+          "@type": "Question",
+          name: questionName,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answerText,
+          },
+        };
+      }),
     });
   }
 

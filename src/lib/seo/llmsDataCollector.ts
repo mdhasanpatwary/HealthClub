@@ -23,6 +23,7 @@ import { FENI_BIOPSY_FNAC_TEST_PRICING } from "@/data/blog/posts/feniBiopsyFnacP
 import { FENI_SEMEN_ANALYSIS_TEST_PRICING } from "@/data/blog/posts/feniSemenAnalysisPricing";
 import { INITIAL_AMBULANCES, INITIAL_BLOOD_DONORS } from "@/data/emergencyData";
 import fallbackDoctors from "@/data/feniUniqueDoctors.json";
+import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { generateDoctorSlug } from "@/lib/slugify";
 
 /**
@@ -178,17 +179,37 @@ export async function collectPartners(): Promise<LlmsPartnerItem[]> {
       });
 
       if (dbPartners.length > 0) {
-        return dbPartners.map((p) => ({
-          ...p,
-          upazila: p.upazila || "feni-sadar",
-        }));
+        return dbPartners.map((p) => {
+          const match = FENI_HOSPITALS_DIRECTORY.find(
+            (h) =>
+              (p.slug && h.partnerSlug === p.slug) ||
+              h.nameBn === p.name ||
+              h.searchAliases.some((alias) => p.name.toLowerCase().includes(alias.toLowerCase()))
+          );
+          return {
+            ...p,
+            nameEn: match?.nameEn || null,
+            upazila: p.upazila || "feni-sadar",
+          };
+        });
       }
     }
   } catch (error) {
-    logger.warn("[LLMS] Error fetching partners from DB:", error);
+    logger.warn("[LLMS] Error fetching partners from DB, using verified directory fallback:", error);
   }
 
-  return [];
+  // Fallback to verified local partner directory in Feni Sadar
+  return FENI_HOSPITALS_DIRECTORY.filter((h) => h.isPartner).map((h) => ({
+    id: h.id,
+    slug: h.partnerSlug || h.id,
+    name: h.nameBn,
+    nameEn: h.nameEn,
+    category: h.categoryBn.includes("হাসপাতাল") ? "hospital" : "diagnostic",
+    address: h.addressBn,
+    discount: h.memberDiscountBn || "১০-৩০% মেম্বার ছাড়",
+    phone: "+880 1886763849",
+    upazila: "feni-sadar",
+  }));
 }
 
 /**
@@ -289,10 +310,18 @@ export async function collectBlogPosts(): Promise<LlmsBlogPostItem[]> {
       }
     }
   } catch (error) {
-    logger.warn("[LLMS] Error fetching blog posts from DB:", error);
+    logger.warn("[LLMS] Error fetching blog posts from DB, using static catalog fallback:", error);
   }
 
-  return [];
+  // Fallback to static published blog guides
+  const { BLOG_POSTS } = await import("@/data/blog/blogPosts");
+  return BLOG_POSTS.map((p) => ({
+    slug: p.slug,
+    titleBn: p.titleBn,
+    titleEn: p.titleEn,
+    category: p.category,
+    publishedDate: p.publishedDate,
+  }));
 }
 
 /**

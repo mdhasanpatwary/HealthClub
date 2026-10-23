@@ -96,9 +96,9 @@ export default async function UpazilaDoctorLandingPage({ params }: PageProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         <Breadcrumbs
           items={[
-            { label: "হোম", href: "/" },
-            { label: "বিশেষজ্ঞ ডাক্তার", href: "/consultants" },
-            { label: seo.nameBn },
+            { label: "হোম", labelEn: "Home", href: "/" },
+            { label: "বিশেষজ্ঞ ডাক্তার", labelEn: "Specialist Doctors", href: "/consultants" },
+            { label: seo.nameBn, labelEn: seo.nameEn },
           ]}
         />
 

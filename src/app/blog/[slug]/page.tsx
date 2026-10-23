@@ -41,11 +41,26 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   // If titleBn does not have English letters, append primary English keywords from titleEn
   const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(post.titleBn);
-  const primaryEnPart = (post.titleEn || "").split(" - ")[0].split(":")[0].trim();
+  const primaryEnPart = (post.titleEn || "")
+    .replace(/\s*-\s*Health Club\s*$/i, "")
+    .split(" - ")[0]
+    .split(":")[0]
+    .trim();
   const pageTitle = hasEnglishInTitle
     ? post.titleBn
     : `${post.titleBn} (${primaryEnPart})`;
-  const description = post.excerptBn;
+
+  // Dual-language description: if excerptBn lacks English, append concise English search summary
+  const hasEnglishInExcerpt = /[a-zA-Z]{4,}/.test(post.excerptBn);
+  const englishSummary = post.excerptEn
+    ? post.excerptEn.trim()
+    : primaryEnPart
+    ? `Guide to ${primaryEnPart} in Feni, Bangladesh. Check test prices, normal ranges & member discounts.`
+    : "";
+  const description = hasEnglishInExcerpt || !englishSummary
+    ? post.excerptBn
+    : `${post.excerptBn} (${englishSummary})`;
+
   const fullBrandTitle = `${pageTitle} | হেলথ ক্লাব`;
 
   const ogImageUrl = post.coverImage?.startsWith("http")
@@ -67,6 +82,16 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       ...(post.tags || []),
       post.titleEn,
       post.categoryNameEn,
+      ...(primaryEnPart
+        ? [
+            primaryEnPart,
+            `${primaryEnPart} in Bangladesh`,
+            `${primaryEnPart} price`,
+            `${primaryEnPart} cost`,
+            `${primaryEnPart} Feni`,
+            `${primaryEnPart} 2026`,
+          ]
+        : []),
     ])
   ).filter(Boolean);
 

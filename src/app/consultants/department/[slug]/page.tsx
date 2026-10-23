@@ -51,16 +51,30 @@ export async function generateMetadata({ params }: PageProps) {
 
   const canonicalUrl = `${SITE_URL}/consultants/department/${deptSeo.slug}`;
 
+  // Hybrid Bilingual Title: Combines primary Bengali search query with high-volume English specialty & location intent
+  // e.g. "ফেনী মেডিসিন বিশেষজ্ঞ ডাক্তার তালিকা | Best Medicine Specialist Doctors in Feni | সিরিয়াল ২০২৬"
+  const cleanBnPrefix = deptSeo.metaTitleBn.split(" | ")[0].replace(/\s*-\s*হেলথ ক্লাব\s*$/i, "").trim();
+  const cleanEnPart = deptSeo.metaTitleEn
+    ? deptSeo.metaTitleEn.replace(/\s*-\s*Health Club\s*$/i, "").split(" | ")[0].trim()
+    : `Best ${deptSeo.nameEn} in Feni`;
+
+  const pageTitle = `${cleanBnPrefix} | ${cleanEnPart} | সিরিয়াল ২০২৬`;
+
+  // Hybrid Description: Bengali core + English search intent snippet
+  const pageDesc = deptSeo.metaDescriptionEn
+    ? `${deptSeo.metaDescriptionBn} Find verified ${deptSeo.nameEn} doctors in Feni with chamber schedules & direct serial numbers.`
+    : deptSeo.metaDescriptionBn;
+
   return {
-    title: deptSeo.metaTitleBn,
-    description: deptSeo.metaDescriptionBn,
+    title: pageTitle,
+    description: pageDesc,
     keywords: deptSeo.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: deptSeo.metaTitleBn,
-      description: deptSeo.metaDescriptionBn,
+      title: pageTitle,
+      description: pageDesc,
       url: canonicalUrl,
       siteName: "হেলথ ক্লাব (Health Club)",
       type: "website",
@@ -68,8 +82,8 @@ export async function generateMetadata({ params }: PageProps) {
     },
     twitter: {
       card: "summary_large_image",
-      title: deptSeo.metaTitleBn,
-      description: deptSeo.metaDescriptionBn,
+      title: pageTitle,
+      description: pageDesc,
       images: DEFAULT_TWITTER_IMAGES,
     },
   };
@@ -115,9 +129,9 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
         {/* Semantic Breadcrumbs */}
         <Breadcrumbs
           items={[
-            { label: "হোম", href: "/" },
-            { label: "বিশেষজ্ঞ ডাক্তার", href: "/consultants" },
-            { label: deptSeo.nameBn },
+            { label: "হোম", labelEn: "Home", href: "/" },
+            { label: "বিশেষজ্ঞ ডাক্তার", labelEn: "Specialist Doctors", href: "/consultants" },
+            { label: deptSeo.nameBn, labelEn: deptSeo.nameEn },
           ]}
         />
 
@@ -126,9 +140,17 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
             <Stethoscope className="h-3.5 w-3.5" />
             <span>{deptSeo.heroBadgeBn}</span>
+            {deptSeo.heroBadgeEn && (
+              <span className="text-muted-foreground font-normal">| {deptSeo.heroBadgeEn}</span>
+            )}
           </div>
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white tracking-tight">
             {deptSeo.heroHeadlineBn}
+            {deptSeo.heroHeadlineEn && (
+              <span className="block text-base sm:text-xl font-medium text-muted-foreground mt-1.5 sm:mt-2">
+                {deptSeo.heroHeadlineEn}
+              </span>
+            )}
           </h1>
           <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             {deptSeo.introDescriptionBn}
@@ -137,14 +159,17 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
           {/* Clinical Scope Pills */}
           {deptSeo.clinicalScopeBn && deptSeo.clinicalScopeBn.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-2">
-              {deptSeo.clinicalScopeBn.map((item, idx) => (
-                <span
-                  key={idx}
-                  className="px-2.5 py-1 rounded-lg bg-muted text-[11px] sm:text-xs font-medium text-foreground border border-border/60"
-                >
-                  {item}
-                </span>
-              ))}
+              {deptSeo.clinicalScopeBn.map((item, idx) => {
+                const enItem = deptSeo.clinicalScopeEn?.[idx];
+                return (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 rounded-lg bg-muted text-[11px] sm:text-xs font-medium text-foreground border border-border/60"
+                  >
+                    {item} {enItem ? <span className="text-muted-foreground font-normal">({enItem})</span> : null}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>
@@ -270,7 +295,14 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
           <div className="max-w-4xl mx-auto space-y-4 pt-4">
             <div className="flex items-center gap-2 text-foreground font-bold text-lg sm:text-xl">
               <HelpCircle className="h-5 w-5 text-primary" />
-              <h2 id="dept-heading">{deptSeo.nameBn} সংক্রান্ত সাধারণ জিজ্ঞাসা ও উত্তর</h2>
+              <h2 id="dept-heading">
+                {deptSeo.nameBn} সংক্রান্ত সাধারণ জিজ্ঞাসা ও উত্তর
+                {deptSeo.nameEn && (
+                  <span className="block text-xs sm:text-sm font-normal text-muted-foreground mt-0.5">
+                    Frequently Asked Questions (FAQ) about {deptSeo.nameEn} in Feni
+                  </span>
+                )}
+              </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {departmentFaqs.map((faq, i) => (

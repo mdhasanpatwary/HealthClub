@@ -98,10 +98,10 @@ export default function HospitalDiscountsSection({ partner }: HospitalDiscountsS
   }
 
   const categoryDiscountTitle = isPharmacy
-    ? "ফার্মেসি পণ্যের ছাড় তালিকা"
+    ? "ফার্মেসি পণ্যের ছাড় তালিকা | Pharmacy Discounts"
     : isDiagnostic
-    ? "ডায়াগনস্টিক টেস্টের ছাড় তালিকা"
-    : "বিভাগভিত্তিক মেম্বার ডিসকাউন্ট তালিকা";
+    ? "ডায়াগনস্টিক টেস্টের ছাড় তালিকা | Diagnostic Test Discounts"
+    : "বিভাগভিত্তিক মেম্বার ডিসকাউন্ট তালিকা | Member Hospital Discounts";
 
   const discountAvailTitle = isPharmacy
     ? "কীভাবে এই ফার্মেসিতে ডিসকাউন্ট পাবেন?"

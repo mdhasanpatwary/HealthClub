@@ -17,13 +17,13 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
       {
         "@type": "ListItem",
         position: 1,
-        name: "হোম",
+        name: "হোম (Home)",
         item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "লক্ষণ নির্দেশিকা ও বিশেষজ্ঞ ডাক্তার",
+        name: "লক্ষণ নির্দেশিকা ও বিশেষজ্ঞ ডাক্তার (Symptom Checker & Specialist Triage)",
         item: pageUrl,
       },
     ],

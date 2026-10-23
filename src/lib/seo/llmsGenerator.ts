@@ -4,6 +4,7 @@ import {
   formatGeographicSection,
   formatCoreServicesSection,
   formatPartnersSection,
+  formatEnglishHealthcareIndexSection,
   formatEmergencySection,
   formatDirectAnswersSection,
   formatCanonicalRoutesSection,
@@ -30,6 +31,7 @@ export async function generateLlmsTxt(cachedData?: LlmsKnowledgeData): Promise<s
   output += formatGeographicSection();
   output += formatCoreServicesSection();
   output += formatPartnersSection(data.partners, false);
+  output += formatEnglishHealthcareIndexSection();
   output += formatDiagnosticTestsSection(data.tests, false);
   output += formatSymptomsSection(data.symptoms, false);
   output += formatFirstAidSection(data.firstAidProtocols, false);
@@ -53,6 +55,7 @@ export async function generateLlmsFullTxt(cachedData?: LlmsKnowledgeData): Promi
   output += formatGeographicSection();
   output += formatCoreServicesSection();
   output += formatPartnersSection(data.partners, true);
+  output += formatEnglishHealthcareIndexSection();
   output += formatDiagnosticTestsSection(data.tests, true);
   output += formatDoctorsSection(data.doctors, true);
   output += formatSymptomsSection(data.symptoms, true);

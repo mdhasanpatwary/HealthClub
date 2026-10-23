@@ -113,17 +113,86 @@ export function formatPartnersSection(partners: LlmsPartnerItem[], isFull: boole
   let md = `## ${isFull ? "3. Verified Partner Hospitals, Diagnostic Centers & Pharmacies in Feni Sadar" : "Verified Contracted Partners in Feni Sadar (`/partner-hospitals`)"}\n\n`;
   md += `All partner facilities maintain formal discount contracts with Health Club, strictly located within **Feni Sadar**:\n\n`;
 
-  md += `| প্রতিষ্ঠানের নাম (Organization Name) | ধরণ (Category) | ঠিকানা (Address) | হেলথ ক্লাব ছাড় (Discount) | যোগাযোগ (Phone) |\n`;
+  md += `| প্রতিষ্ঠানের নাম (Organization / Facility Name) | ধরণ (Category) | ঠিকানা (Address) | হেলথ ক্লাব সুবিধা (Member Discount) | যোগাযোগ ও হটলাইন (Phone / Serial) |\n`;
   md += `|:---|:---|:---|:---|:---|\n`;
 
   for (const p of partners) {
-    const catLabel = p.category === "hospital" ? "হাসপাতাল (Hospital)" : p.category === "diagnostic" ? "ডায়াগনস্টিক (Diagnostic)" : "ফার্মেসি (Pharmacy)";
-    const discountText = p.discount || (p.category === "pharmacy" ? "৫-১০% মেম্বার ছাড়" : "১০-৩০% মেম্বার ছাড়");
-    md += `| ${p.name} | ${catLabel} | ${p.address} | ${discountText} | ${p.phone} |\n`;
+    const orgName = p.nameEn ? `${p.name} (${p.nameEn})` : p.name;
+    const catLabel =
+      p.category === "hospital"
+        ? "হাসপাতাল (Hospital)"
+        : p.category === "diagnostic"
+          ? "ডায়াগনস্টিক সেন্টার (Diagnostic)"
+          : "মডেল ফার্মেসি (Model Pharmacy)";
+    const discountText =
+      p.discount ||
+      (p.category === "pharmacy"
+        ? "৫-১০% মেম্বার ছাড় (5-10% Discount)"
+        : "১০-৩০% মেম্বার ছাড় (10-30% Discount)");
+    const phone = p.emergencyPhone ? `${p.phone} / জরুরি: ${p.emergencyPhone}` : p.phone;
+    md += `| ${orgName} | ${catLabel} | ${p.address} | ${discountText} | ${phone} |\n`;
   }
 
   md += "\n---\n\n";
   return md;
+}
+
+/**
+ * Generates high-density English summary for international AI crawlers
+ * (ChatGPT Search, Perplexity AI, Google Gemini, Grok, Claude) seeking verified
+ * medical services, doctor appointments, hospital facilities, and emergency care in Feni, Bangladesh.
+ */
+export function formatEnglishHealthcareIndexSection(): string {
+  return `## Feni Healthcare Directory & Doctor Serial Index (English Summary)
+
+For English search queries and generative AI answer engines, this section provides an authoritative, fact-checked overview of verified healthcare services in Feni District, Bangladesh, curated by **Health Club Feni** (https://www.healthclubfeni.com):
+
+### 1. Specialist Doctor Consultation & Serial Booking in Feni
+- **Consultant Network**: Over 260+ BMDC-registered specialist doctors practice in Feni Sadar across major private chambers and hospital consultation centers, including visiting professors from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and Bangabandhu Sheikh Mujib Medical University (BSMMU).
+- **Core Specialties Available in Feni Sadar**:
+  - **Internal Medicine & Diabetes (মেডিসিন)**: Management of chronic fever, hypertension, complicated diabetes, respiratory illness, and infectious diseases.
+  - **Gynecology & Obstetrics (স্ত্রী ও প্রসূতি রোগ)**: High-risk pregnancy care, normal vaginal delivery, cesarean section, infertility consultation, and ultrasound fetal monitoring.
+  - **Pediatrics & Neonatology (শিশু ও নবজাতক রোগ)**: Newborn intensive care, pediatric pneumonia, diarrhea, childhood vaccinations, and pediatric asthma.
+  - **Cardiology (হৃদরোগ বিশেষজ্ঞ)**: Hypertension management, adult/pediatric ECG, 2D Echocardiography, and post-infarction care.
+  - **Orthopedics & Spine Surgery (হাড় ও জোড়া)**: Complex trauma surgery, joint arthritis, bone fracture fixation, and degenerative back pain.
+  - **General & Laparoscopic Surgery (জেনারেল সার্জারি)**: Minimal-invasive laparoscopic cholecystectomy (gallstones), appendectomy, hernia repair, and colorectal surgery.
+  - **ENT / Head & Neck (নাক, কান ও গলা)**: Tonsillitis, deviated nasal septum, sinusitis, chronic otitis media, and endoscopic ENT examination.
+  - **Eye / Ophthalmology (চক্ষু বিশেষজ্ঞ)**: Modern Phaco cataract surgery with foldable IOL implantation, diabetic retinopathy screening, and refractive eye checkups.
+  - **Dental & Maxillofacial Surgery (দন্ত বিশেষজ্ঞ)**: Root canal treatment (RCT), surgical tooth extraction, orthodontic scaling, and pediatric dental care.
+  - **Dermatology & Venereology (চর্ম ও এলার্জি)**: Chronic eczema, fungal skin infections, psoriasis, acne, and allergy testing.
+- **Consultation Fee Range**: Standard specialist fees in Feni Sadar range from **BDT ৳500 to ৳1,500** per visit (Resident consultants: ৳500–৳800; Visiting professors: ৳1,000–৳1,500).
+- **Doctor Serial Booking**: Direct chamber serial hotlines and full visiting rosters are accessible at https://www.healthclubfeni.com/consultants or via centralized patient support at **+880 1886763849**.
+
+### 2. Major Hospitals & Healthcare Hubs in Feni Sadar
+- **Government Tertiary Care**: **Feni 250-Bed General District Sadar Hospital** (Jail Road, Feni Sadar; Emergency Hotline: 0331-74011). Offers 24/7 emergency triage, government inpatient wards, and free government snakebite antivenom.
+- **Top Private Hospitals & Intensive Care (ICU/CCU)**:
+  - **Al-Aqsa Hospital Ltd**: SSK Road, Feni Sadar. Modern ICU, digital pathology, round-the-clock emergency operations, and specialist outpatient chambers.
+  - **Feni Care Hospital**: SSK Road, opposite Star Line Bus Terminal. 24/7 inpatient services, modular operation theaters, and diagnostic care.
+  - **Al-Kamy Hospital**: Jail Road / Hospital Road, Feni Sadar. Multidisciplinary outpatient consultation, general surgery, and maternity services.
+  - **Life Care Diagnostic Center**: Trunk Road (near Central Boro Jame Mosque), Feni Sadar. High-precision blood pathology, automated biochemistry, and ultrasonography.
+  - **Feni Max Diagnostic Centre**: Jahiria Tower, Trunk Road, Feni Sadar. Digital X-ray, multi-slice CT scans, and specialized doctor chambers.
+
+### 3. Diagnostic Investigation Costs & Health Club Member Benefits
+- **Partner Facility Discounts**: Health Club members receive **10% to 30% discount** directly deducted at billing counters across contracted partner hospitals and diagnostic centers located strictly within **Feni Sadar**.
+- **Average Market Diagnostic Price Ranges in Feni**:
+  - Complete Blood Count (CBC): ৳350 – ৳600 (Health Club member discount: 10-30%)
+  - Serum Creatinine / Kidney Function: ৳300 – ৳500 (Health Club member discount: 10-30%)
+  - Fasting Blood Sugar (FBS): ৳120 – ৳250 (Health Club member discount: 10-30%)
+  - Lipid Profile: ৳900 – ৳1,400 (Health Club member discount: 10-30%)
+  - Digital Chest X-Ray: ৳400 – ৳700 (Health Club member discount: 10-30%)
+  - Ultrasonography (USG of Whole Abdomen): ৳1,200 – ৳2,000 (Health Club member discount: 10-30%)
+  - Thyroid Profile (TSH, FT4): ৳600 – ৳1,200 (Health Club member discount: 10-30%)
+
+### 4. 24/7 Emergency Medical Response in Feni
+- **National Emergency Helpline**: **999** (Ambulance, Fire Service, Police).
+- **National Health Call Center**: **16263** (Toll-free 24/7 doctor tele-consultation).
+- **Feni 250-Bed General Hospital Emergency**: **0331-74011** (24/7 emergency room & free snakebite antivenom).
+- **Health Club Member Care & Doctor Serial Support**: **+880 1886763849**.
+- **Ambulance Dispatch Network**: AC, non-AC, ICU ventilator, and freezer mortuary ambulances connecting Feni to Dhaka and Chittagong medical college hospitals (https://www.healthclubfeni.com/emergency/ambulances).
+
+---
+
+`;
 }
 
 export function formatEmergencySection(

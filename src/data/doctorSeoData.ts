@@ -259,11 +259,21 @@ export function getDoctorSymptomKeywords(doc: {
 
 /**
  * Generates high-converting local intent meta title for individual doctor profiles.
- * Formula: "{Name} - {Specialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬"
+ * Supports dual-language recognition: captures high-volume English searches (e.g. "Dr. Arman Bin Abdullah Feni")
+ * alongside primary Bengali search intent.
  */
-export function formatDoctorMetaTitle(name: string, specialty: string): string {
+export function formatDoctorMetaTitle(
+  name: string,
+  specialty: string,
+  nameEn?: string | null
+): string {
   const cleanName = (name || "").trim();
   const cleanSpecialty = (specialty || "").trim();
+  const cleanNameEn = (nameEn || "").trim();
+
+  if (cleanNameEn && !cleanName.toLowerCase().includes(cleanNameEn.toLowerCase())) {
+    return `${cleanName} (${cleanNameEn}) - ${cleanSpecialty} ফেনী | চেম্বার ও সিরিয়াল ২০২৬`;
+  }
   return `${cleanName} - ${cleanSpecialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`;
 }
 
@@ -303,6 +313,10 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
 
   if (doc.serialPhone) {
     parts.push(`ফেনীতে সরাসরি সিরিয়াল নিতে কল করুন: ${doc.serialPhone.trim()}।`);
+  }
+
+  if (cleanNameEn) {
+    parts.push(`Chamber schedule & serial booking for ${cleanNameEn} in Feni.`);
   }
 
   return parts.join(" ");
@@ -363,13 +377,71 @@ export function generateDoctorKeywords(doc: DoctorMetadataSource): string[] {
     keywords.push(doc.department);
   }
 
-  if (doc.department === "dental" || /দাঁত|ডেন্টাল|dental/i.test(cleanSpec)) {
+  const dept = doc.department || "";
+  if (dept === "dental" || /দাঁত|ডেন্টাল|dental/i.test(cleanSpec)) {
     keywords.push(
       "dentist feni",
       "dentist in feni",
       "dental doctor feni",
+      "feni dental doctor list",
       "ফেনী ডেন্টাল ডাক্তার",
       "ফেনীতে ভালো ডেন্টিস্ট"
+    );
+  } else if (dept === "pediatrics" || /শিশু|child|pediatric/i.test(cleanSpec)) {
+    keywords.push(
+      "best child specialist in feni",
+      "feni shishu doctor list",
+      "child specialist feni",
+      "pediatrician in feni",
+      "child doctor in feni"
+    );
+  } else if (dept === "gynecology" || /গাইনী|স্ত্রী রোগ|gynae|obs/i.test(cleanSpec)) {
+    keywords.push(
+      "best gynecologist in feni",
+      "feni gynecologist doctor list",
+      "gynae doctor feni",
+      "lady doctor in feni"
+    );
+  } else if (dept === "medicine" || /মেডিসিন|medicine/i.test(cleanSpec)) {
+    keywords.push(
+      "best medicine specialist in feni",
+      "medicine doctor in feni",
+      "feni medicine doctor list",
+      "internal medicine doctor feni"
+    );
+  } else if (dept === "cardiology" || /হৃদরোগ|হার্ট|cardio/i.test(cleanSpec)) {
+    keywords.push(
+      "best cardiologist in feni",
+      "heart specialist in feni",
+      "feni cardiologist list"
+    );
+  } else if (dept === "ent" || /নাক কান গলা|ent/i.test(cleanSpec)) {
+    keywords.push(
+      "ent specialist feni",
+      "ent doctor in feni",
+      "ear nose throat doctor feni"
+    );
+  } else if (dept === "dermatology" || /চর্ম|যৌন|skin|derma/i.test(cleanSpec)) {
+    keywords.push(
+      "skin specialist doctor feni",
+      "dermatologist in feni",
+      "feni skin doctor list"
+    );
+  } else if (dept === "orthopedics" || /অর্থোপেডিক|হাড়|ortho/i.test(cleanSpec)) {
+    keywords.push(
+      "orthopedic doctor feni",
+      "bone specialist in feni"
+    );
+  } else if (dept === "eye" || /চক্ষু|চোখ|eye/i.test(cleanSpec)) {
+    keywords.push(
+      "eye specialist doctor feni",
+      "eye doctor in feni",
+      "feni eye hospital doctor list"
+    );
+  } else if (dept === "gastroliver" || /গ্যাস্ট্রোলিভার|পেট|liver|gastro/i.test(cleanSpec)) {
+    keywords.push(
+      "gastroenterologist in feni",
+      "gastroliver specialist feni"
     );
   }
 

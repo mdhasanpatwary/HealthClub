@@ -147,14 +147,14 @@ export default function HospitalDoctorRoster({ doctors, partner }: HospitalDocto
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base sm:text-lg font-bold text-secondary dark:text-white font-heading">
-              চেম্বার ও বিশেষজ্ঞ ডাক্তার তালিকা
+              চেম্বার ও বিশেষজ্ঞ ডাক্তার তালিকা | Specialist Doctor Roster
             </h2>
             <Badge variant="secondary" className="font-bold text-xs bg-primary/10 text-primary border-primary/20">
               {toBanglaNums(doctors.length)} জন ডাক্তার
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {partner.name}-এ নিয়মিত চেম্বার ও রোগী দেখার শিডিউল
+            {partner.name}-এ নিয়মিত চেম্বার শিডিউল (Doctor Schedule & Visiting Hours)
           </p>
         </div>
 

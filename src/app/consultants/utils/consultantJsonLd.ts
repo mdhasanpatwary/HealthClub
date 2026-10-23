@@ -52,7 +52,7 @@ export function getHighDensityDepartmentFaqs(
   deptSeo: DepartmentSeoConfig
 ): ConsultantFaqItem[] {
   const existing: ConsultantFaqItem[] = (deptSeo.faqs || []).map((f) => ({
-    question: f.qBn,
+    question: f.qEn ? `${f.qBn} (${f.qEn})` : f.qBn,
     answer: f.aBn,
     questionEn: f.qEn,
     answerEn: f.aEn,
@@ -60,19 +60,26 @@ export function getHighDensityDepartmentFaqs(
 
   const existingQs = new Set(existing.map((f) => f.question.toLowerCase()));
   const deptName = deptSeo.nameBn;
+  const deptNameEn = deptSeo.nameEn;
 
   const supplemental: ConsultantFaqItem[] = [
     {
-      question: `ফেনীতে ${deptName} বিশেষজ্ঞ ডাক্তারের সিরিয়াল কীভাবে পাওয়া যায়?`,
-      answer: `হেলথ ক্লাবের ${deptName} ডিরেক্টরিতে তালিকাভুক্ত চিকিৎসকের প্রোফাইলে গিয়ে সরাসরি চেম্বারের অফিসিয়াল সিরিয়াল নাম্বারে কল করুন। কোনো প্রকার মধ্যস্বত্বভোগী বা বাড়তি ফি ছাড়াই বিনামূল্যে সিরিয়াল বুক করা যায়।`,
+      question: `ফেনীতে ${deptName} বিশেষজ্ঞ ডাক্তারের সিরিয়াল কীভাবে পাওয়া যায়? (${deptNameEn} Doctor Serial in Feni)`,
+      answer: `হেলথ ক্লাবের ${deptName} ডিরেক্টরিতে তালিকাভুক্ত চিকিৎসকের প্রোফাইলে গিয়ে সরাসরি চেম্বারের অফিসিয়াল সিরিয়াল নাম্বারে কল করুন। কোনো প্রকার মধ্যস্বত্বভোগী বা বাড়তি ফি ছাড়াই বিনামূল্যে সিরিয়াল বুক করা যায়। Call official chamber hotlines for ${deptNameEn} doctors in Feni directly.`,
+      questionEn: `How to get ${deptNameEn} doctor serial in Feni?`,
+      answerEn: `View verified ${deptNameEn} specialists in Feni on Health Club and call the chamber serial hotline directly.`,
     },
     {
-      question: `ফেনীতে ${deptName} বিশেষজ্ঞ চিকিৎসকের ভিজিট বা কনসালটেশন ফি কত?`,
-      answer: `ফেনী সদরে ${deptName} বিশেষজ্ঞ চিকিৎসকদের চেম্বার ফি সাধারণত ৫০০ টাকা থেকে ১,৫০০ টাকার মধ্যে থাকে। বিএমডিসি নিবন্ধিত বিশেষজ্ঞ ও অধ্যাপকদের ভিজিট ফি চেম্বারের নিয়ম অনুযায়ী নির্ধারিত হয়।`,
+      question: `ফেনীতে ${deptName} বিশেষজ্ঞ চিকিৎসকের ভিজিট বা কনসালটেশন ফি কত? (${deptNameEn} Doctor Consultation Fee in Feni)`,
+      answer: `ফেনী সদরে ${deptName} বিশেষজ্ঞ চিকিৎসকদের চেম্বার ফি সাধারণত ৫০০ টাকা থেকে ১,৫০০ টাকার মধ্যে থাকে। বিএমডিসি নিবন্ধিত বিশেষজ্ঞ ও অধ্যাপকদের ভিজিট ফি চেম্বারের নিয়ম অনুযায়ী নির্ধারিত হয়। The typical consultation fee ranges between ৳500 and ৳1,500.`,
+      questionEn: `What is the consultation fee for ${deptNameEn} doctors in Feni?`,
+      answerEn: `The consultation fee for experienced BMDC-registered ${deptNameEn} doctors in Feni typically ranges from ৳500 to ৳1,500.`,
     },
     {
-      question: `${deptName} চিকিৎসকের পরামর্শে প্যাথলজি ও ডায়াগনস্টিক টেস্টে কি ছাড় পাওয়া যায়?`,
-      answer: `হ্যাঁ, বিশেষজ্ঞ ডাক্তারের প্রেসক্রিপশন অনুযায়ী ফেনী সদরের পার্টনার ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবগুলোতে হেলথ ক্লাব মেম্বাররা ১০% থেকে ৩০% পর্যন্ত তাৎক্ষণিক ছাড় সুবিধা পেয়ে থাকেন।`,
+      question: `${deptName} চিকিৎসকের পরামর্শে প্যাথলজি ও ডায়াগনস্টিক টেস্টে কি ছাড় পাওয়া যায়? (Diagnostic Test Discount for ${deptNameEn})`,
+      answer: `হ্যাঁ, বিশেষজ্ঞ ডাক্তারের প্রেসক্রিপশন অনুযায়ী ফেনী সদরের পার্টনার ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবগুলোতে হেলথ ক্লাব মেম্বাররা ১০% থেকে ৩০% পর্যন্ত তাৎক্ষণিক ছাড় সুবিধা পেয়ে থাকেন। Health Club members receive 10-30% discount on prescribed tests at partner facilities.`,
+      questionEn: `Are diagnostic test discounts available for ${deptNameEn} patients in Feni?`,
+      answerEn: `Yes, Health Club members enjoy 10% to 30% discount on all diagnostic investigations prescribed by ${deptNameEn} specialists at contracted partner centers in Feni Sadar.`,
     },
     {
       question: `কখন একজন রোগীর দ্রুত ${deptName} বিশেষজ্ঞ চিকিৎসকের পরামর্শ নেওয়া উচিত?`,
@@ -170,8 +177,8 @@ export function generateConsultantsDirectoryJsonLd(options: {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "হোম", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "ডাক্তার ও কনসালট্যান্টস", item: pageUrl },
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "ডাক্তার ও কনসালট্যান্টস (Specialist Doctors Feni)", item: pageUrl },
       ],
     },
     {
@@ -208,7 +215,7 @@ export function generateConsultantsDirectoryJsonLd(options: {
         position: index + 1,
         item: {
           "@type": "Physician",
-          name: doc.name,
+          name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
           image: doc.imageUrl || `${SITE_URL}/og-image.png`,
           medicalSpecialty: doc.specialty,
           jobTitle: doc.designation,
@@ -264,9 +271,9 @@ export function generateConsultantDepartmentJsonLd(options: {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "হোম", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "বিশেষজ্ঞ ডাক্তার", item: `${SITE_URL}/consultants` },
-        { "@type": "ListItem", position: 3, name: deptSeo.nameBn, item: pageUrl },
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "বিশেষজ্ঞ ডাক্তার (Specialist Doctors)", item: `${SITE_URL}/consultants` },
+        { "@type": "ListItem", position: 3, name: `${deptSeo.nameBn} (${deptSeo.nameEn})`, item: pageUrl },
       ],
     },
     {
@@ -306,7 +313,7 @@ export function generateConsultantDepartmentJsonLd(options: {
         position: index + 1,
         item: {
           "@type": "Physician",
-          name: doc.name,
+          name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
           image: doc.imageUrl || `${SITE_URL}/og-image.png`,
           medicalSpecialty: doc.specialty,
           jobTitle: doc.designation,
@@ -361,9 +368,9 @@ export function generateConsultantLocationJsonLd(options: {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "হোম", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "বিশেষজ্ঞ ডাক্তার", item: `${SITE_URL}/consultants` },
-        { "@type": "ListItem", position: 3, name: upzSeo.nameBn, item: pageUrl },
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "বিশেষজ্ঞ ডাক্তার (Specialist Doctors)", item: `${SITE_URL}/consultants` },
+        { "@type": "ListItem", position: 3, name: `${upzSeo.nameBn} (${upzSeo.nameEn})`, item: pageUrl },
       ],
     },
     {

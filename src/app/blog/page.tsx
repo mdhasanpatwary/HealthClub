@@ -112,13 +112,13 @@ export default async function BlogPage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "হোম",
+            name: "হোম (Home)",
             item: SITE_URL,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "ব্লগ",
+            name: "স্বাস্থ্য ব্লগ ও মেডিকেল গাইড (Healthcare Blog & Medical Guides)",
             item: `${SITE_URL}/blog`,
           },
         ],

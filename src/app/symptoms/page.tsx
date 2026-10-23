@@ -74,8 +74,8 @@ export default async function SymptomsHubPage() {
           {/* Breadcrumbs */}
           <Breadcrumbs
             items={[
-              { label: "হোম", href: "/" },
-              { label: "লক্ষণ নির্দেশিকা ও বিশেষজ্ঞ ডাক্তার" },
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "লক্ষণ নির্দেশিকা ও বিশেষজ্ঞ ডাক্তার", labelEn: "Symptom Checker & Specialist Triage" },
             ]}
           />
 

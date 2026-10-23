@@ -17,6 +17,7 @@ import { toBanglaNums } from "@/lib/utils";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { getDiagnosticDoctorReferral } from "@/data/blog/departmentBlogMapping";
+import { DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 
 export interface BlogRelatedDoctorsCardProps {
   postSlug: string;
@@ -40,6 +41,8 @@ export function BlogRelatedDoctorsCard({
   className = "",
 }: BlogRelatedDoctorsCardProps) {
   const referral = getDiagnosticDoctorReferral(postSlug, departmentId);
+  const deptSeo = DOCTOR_DEPARTMENTS_SEO[referral.departmentId];
+  const deptNameEn = deptSeo?.nameEn || "Specialist";
 
   // Deduplicate doctors by normalized name to guarantee distinct doctor cards
   const uniqueDoctors: Doctor[] = [];
@@ -83,7 +86,7 @@ export function BlogRelatedDoctorsCard({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-500/30 shadow-2xs">
             <Stethoscope className="h-3.5 w-3.5 text-primary" />
-            <span>{referral.badgeBn}</span>
+            <span>{referral.badgeBn} • {deptNameEn} Specialists</span>
           </span>
 
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-muted/80 text-[11px] font-semibold text-muted-foreground border border-border/60">
@@ -110,6 +113,7 @@ export function BlogRelatedDoctorsCard({
             {referral.headingBn}
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1.5">
+            <span className="font-semibold text-foreground/90">Looking for a specialist? View {deptNameEn} Doctors in Feni.</span>{" "}
             {referral.subheadingBn}
           </p>
         </div>
@@ -149,8 +153,8 @@ export function BlogRelatedDoctorsCard({
               <UserCheck className="h-4 w-4" />
             </div>
             <div className="text-left min-w-0">
-              <span className="block text-xs uppercase tracking-wider text-primary-foreground/80 font-medium">
-                বিশেষজ্ঞ ডিরেক্টরি
+              <span className="block text-xs uppercase tracking-wider text-primary-foreground/90 font-medium truncate">
+                View {deptNameEn} Doctors in Feni
               </span>
               <span className="block text-xs sm:text-sm font-bold truncate">
                 সকল {referral.departmentNameBn} ডাক্তার (

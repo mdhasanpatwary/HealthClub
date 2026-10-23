@@ -26,6 +26,11 @@ export function DepartmentIntroCapsule({
             </span>
             <h2 className="text-sm sm:text-base font-bold text-foreground font-heading">
               ফেনী সদরে {deptSeo.nameBn} কনসালটেশন ও অ্যাপয়েন্টমেন্ট গাইড
+              {deptSeo.nameEn && (
+                <span className="block text-xs font-medium text-muted-foreground mt-0.5">
+                  ({deptSeo.nameEn} Specialist Doctors & Chamber Guide in Feni)
+                </span>
+              )}
             </h2>
           </div>
         </div>

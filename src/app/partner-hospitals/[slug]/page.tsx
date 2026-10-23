@@ -11,6 +11,7 @@ import {
 import { getPartnerReviewsAction } from "@/app/actions/reviewActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
+import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
@@ -73,10 +74,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? "ডায়াগনস্টিক সেন্টার"
       : "ফার্মেসি";
 
-  const pageTitle = `${partner.name} (${categoryLabel}, ফেনী) | মেম্বার ডিসকাউন্ট, সেবা ও ডাক্তার শিডিউল`;
-  const ogTitle = `${partner.name} (${categoryLabel}, ফেনী) | মেম্বার ডিসকাউন্ট, সেবা ও ডাক্তার শিডিউল - হেলথ ক্লাব`;
+  const categoryEn =
+    partner.category === "hospital"
+      ? "Hospital"
+      : partner.category === "diagnostic"
+      ? "Diagnostic Center"
+      : "Pharmacy";
 
-  const pageDesc = `${partner.name}, ${partner.address}, ফেনী। হেলথ ক্লাব মেম্বার কার্ডে পান ${partner.discount}। আধুনিক স্বাস্থ্যসেবা, বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল ও হটলাইন: ${partner.phone}।`;
+  const matchedDir = FENI_HOSPITALS_DIRECTORY.find(
+    (item) => item.partnerSlug === partner.slug || item.id === partner.id
+  );
+  const cleanNameEn = matchedDir?.nameEn || "";
+  const enPart = cleanNameEn
+    ? cleanNameEn
+    : `${partner.name} ${categoryEn} Feni`;
+
+  // High-converting bilingual title capturing both Bengali and English local searches
+  const pageTitle = `${partner.name} ফেনী | ${enPart} - Doctor List & Serial ২০২৬`;
+  const ogTitle = `${partner.name} (${categoryLabel}, ফেনী) | ${enPart} - হেলথ ক্লাব`;
+
+  const pageDesc = `${partner.name}, ${partner.address}, ফেনী। হেলথ ক্লাব মেম্বার কার্ডে পান ${partner.discount}। Find ${enPart} doctor list, chamber timings, diagnostic test discount & direct phone serial: ${partner.phone}।`;
 
   const canonicalSlug = encodeURIComponent(partner.slug || partner.id);
   const canonicalUrl = `${SITE_URL}/partner-hospitals/${canonicalSlug}`;
@@ -99,6 +116,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: [
       partner.name,
       partner.address,
+      enPart,
+      `${enPart} doctor list`,
+      `${enPart} serial number`,
+      `${enPart} location`,
       `${partner.name} feni`,
       `${partner.name} phone number`,
       `${partner.name} doctors list`,
@@ -106,6 +127,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `${partner.name} discount`,
       "feni hospital discount",
       "feni diagnostic center",
+      "best hospital in feni",
       "Health Club partner hospital",
       "ফেনী হাসপাতাল",
       "ফেনী ডায়াগনস্টিক সেন্টার",

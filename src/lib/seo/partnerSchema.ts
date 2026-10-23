@@ -2,6 +2,7 @@ import { Partner, Doctor, DepartmentDiscount, Review, PartnerReviewStats, parseP
 import { SITE_URL } from "@/lib/siteConfig";
 import { getSemanticKnowledgeGraphForPartner } from "./medicalEntityGraph";
 import { generatePartnerFaqSchema } from "./partnerFaqSchema";
+import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 
 export interface PartnerJsonLdOptions {
   partner: Partner;
@@ -164,6 +165,18 @@ export function generatePartnerJsonLd({
       ? "ডায়াগনস্টিক সেন্টার"
       : "ফার্মেসি";
 
+  const matchedDir = FENI_HOSPITALS_DIRECTORY.find(
+    (item) => item.partnerSlug === partner.slug || item.id === partner.id
+  );
+  const nameEn = matchedDir?.nameEn || "";
+  const facilityName = nameEn ? `${partner.name} (${nameEn})` : partner.name;
+  const alternateNames = [
+    partner.name,
+    ...(nameEn ? [nameEn, `${nameEn} Feni`] : []),
+    `${partner.name} (${categoryConfig.nameBn})`,
+    ...(matchedDir?.searchAliases || []),
+  ];
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -189,7 +202,7 @@ export function generatePartnerJsonLd({
       {
         "@type": "ListItem",
         position: 4,
-        name: partner.name,
+        name: facilityName,
         item: profileUrl,
       },
     ],
@@ -228,8 +241,8 @@ export function generatePartnerJsonLd({
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", ...categoryConfig.schemaType],
     "@id": `${profileUrl}#facility`,
-    name: partner.name,
-    alternateName: `${partner.name} (${categoryConfig.nameBn})`,
+    name: facilityName,
+    alternateName: Array.from(new Set(alternateNames)),
     url: profileUrl,
     image: imageUrl,
     logo: imageUrl,
@@ -311,9 +324,12 @@ export function generatePartnerJsonLd({
     // Chamber Doctors / Medical Staff
     ...(doctors.length > 0
       ? {
+          medicalSpecialty: Array.from(
+            new Set(doctors.map((d) => d.specialty).filter(Boolean))
+          ),
           employee: doctors.map((doc) => ({
             "@type": "Physician",
-            name: doc.name,
+            name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
             jobTitle: doc.specialty,
             url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
             telephone: doc.serialPhone,

@@ -91,7 +91,7 @@ export function formatDoctorsSection(
     md += `### Medical Specialties & Consultant Distribution:\n`;
     for (const [dept, count] of Object.entries(deptCounts)) {
       const label = DEPT_LABELS_BN[dept] || dept;
-      md += `- **${label}**: ${count} জন কনসালট্যান্ট\n`;
+      md += `- **${label}**: ${count} জন কনসালট্যান্ট (${count} Specialist Doctors)\n`;
     }
 
     md += `\n### Key Chamber Hubs in Feni Sadar:\n`;
@@ -117,16 +117,18 @@ export function formatDoctorsSection(
     md += `### ${label} (${docList.length} জন)\n\n`;
 
     for (const d of docList) {
-      const engName = d.nameEn ? ` / ${d.nameEn}` : "";
-      md += `#### ${d.name}${engName}\n`;
-      if (d.degrees) md += `- **ডিগ্রি / যোগ্যতা**: ${d.degrees}\n`;
-      if (d.designation) md += `- **পদবি ও প্রতিষ্ঠান**: ${d.designation}\n`;
-      if (d.specialty) md += `- **বিশেষজ্ঞতা**: ${d.specialty}\n`;
-      md += `- **চেম্বার**: ${d.chamberName || "ফেনী সদর"}${d.chamberAddress ? `, ${d.chamberAddress}` : ""}\n`;
-      if (d.visitingDays) md += `- **সাক্ষাতের দিন**: ${d.visitingDays}\n`;
-      if (d.visitingHours) md += `- **সময়**: ${d.visitingHours}\n`;
-      if (d.serialPhone) md += `- **সিরিয়াল হটলাইন**: ${d.serialPhone}\n`;
-      if (d.slug) md += `- **প্রোফাইল লিংক**: https://www.healthclubfeni.com/consultants/${d.slug}\n`;
+      const docHeading = d.nameEn
+        ? `#### ${d.nameEn.startsWith("Dr.") ? d.nameEn : `Dr. ${d.nameEn}`} (${d.name})`
+        : `#### ${d.name}`;
+      md += `${docHeading}\n`;
+      if (d.degrees) md += `- **ডিগ্রি ও যোগ্যতা (Qualifications)**: ${d.degrees}\n`;
+      if (d.designation) md += `- **পদবি ও প্রতিষ্ঠান (Designation)**: ${d.designation}\n`;
+      if (d.specialty) md += `- **বিশেষজ্ঞতা (Specialty)**: ${d.specialty}\n`;
+      md += `- **চেম্বার (Chamber)**: ${d.chamberName || "ফেনী সদর"}${d.chamberAddress ? `, ${d.chamberAddress}` : ""}\n`;
+      if (d.visitingDays) md += `- **সাক্ষাতের দিন (Visiting Days)**: ${d.visitingDays}\n`;
+      if (d.visitingHours) md += `- **সময় (Visiting Hours)**: ${d.visitingHours}\n`;
+      if (d.serialPhone) md += `- **সিরিয়াল হটলাইন (Appointment Serial)**: ${d.serialPhone}\n`;
+      if (d.slug) md += `- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/${d.slug}\n`;
       md += `\n`;
     }
   }

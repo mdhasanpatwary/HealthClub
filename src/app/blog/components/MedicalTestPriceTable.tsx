@@ -174,16 +174,16 @@ export function MedicalTestPriceTable({
               <thead className="bg-muted/80 text-foreground font-bold border-b border-border/80">
                 <tr>
                   <th scope="col" className="py-3.5 px-3 sm:px-4 min-w-[220px]">
-                    পরীক্ষার নাম ও বিভাগ
+                    পরীক্ষার নাম ও বিভাগ (Test Name & Category)
                   </th>
                   <th scope="col" className="py-3.5 px-3 sm:px-4 whitespace-nowrap text-center">
-                    সাধারণ বাজারদর
+                    সাধারণ বাজারদর (Regular Price)
                   </th>
                   <th scope="col" className="py-3.5 px-3 sm:px-4 whitespace-nowrap text-center">
-                    হেলথ ক্লাব মেম্বার সুবিধা
+                    মেম্বার সুবিধা (Member Benefit)
                   </th>
                   <th scope="col" className="py-3.5 px-3 sm:px-4 whitespace-nowrap text-center">
-                    রিপোর্ট সময়
+                    রিপোর্ট সময় (Delivery Time)
                   </th>
                 </tr>
               </thead>
@@ -193,6 +193,11 @@ export function MedicalTestPriceTable({
                     <td className="py-3 px-3 sm:px-4">
                       <span className="font-semibold text-foreground block">
                         {item.testNameBn}
+                        {item.testNameEn && (
+                          <span className="text-muted-foreground font-normal text-xs ml-1.5">
+                            ({item.testNameEn})
+                          </span>
+                        )}
                       </span>
                       <span className="text-[11px] text-muted-foreground inline-block mt-0.5">
                         {item.categoryBn}

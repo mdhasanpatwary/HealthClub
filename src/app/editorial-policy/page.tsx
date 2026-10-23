@@ -83,13 +83,13 @@ export default async function EditorialPolicyPage() {
         {
           "@type": "ListItem",
           position: 1,
-          name: "হোম",
+          name: "হোম (Home)",
           item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "এডিটোরিয়াল নীতিমালা",
+          name: "এডিটোরিয়াল নীতিমালা (Editorial Policy)",
           item: `${SITE_URL}/editorial-policy`,
         },
       ],
@@ -147,8 +147,8 @@ export default async function EditorialPolicyPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs sm:text-sm text-muted-foreground">
           <Breadcrumbs
             items={[
-              { label: "হোম", href: "/" },
-              { label: "এডিটোরিয়াল নীতিমালা" },
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "এডিটোরিয়াল নীতিমালা", labelEn: "Editorial Policy" },
             ]}
           />
           <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-primary font-medium">
