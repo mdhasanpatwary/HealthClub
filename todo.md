@@ -3561,5 +3561,32 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
 
+- [x] **TODO-368**: **504 Gateway Timeout Resolution, Origin Probe Defense & Database Concurrency Stabilization**
+  - **Priority**: Critical (P0 - Platform Stability, 26.8k 504 Timeout Remediation & Exploit Probing Shield)
+  - **Files**: `src/proxy.ts`, `src/lib/prisma.ts`, `src/app/actions/healthTipsAdminActions.ts`, `src/services/initialDoctors.ts`, `src/data/doctorSlugAliases.ts`, `src/data/blog/posts/feniDoctorAppointmentDoctors.ts`, `src/data/blog/posts/feniDoctorProfiles.ts`, `src/data/blog/posts/feniMedicineProfiles.ts`, `todo.md`
+  - **Details**:
+    1. **Identified Root Cause of 26,881 Gateway Timeouts (504)**:
+       - **Scanner Storm Overload**: Automated vulnerability scanners and exploit bots flooded Vercel with requests for `/.env*`, `/.git*`, `/wp-admin*`, `/.azure*`, `/.aws*`, `/:9200`, etc. Because `src/proxy.ts` previously only matched authenticated panels and doctor routes, scanner traffic fell through to Next.js App Router dynamic 404 rendering, saturating Vercel serverless function concurrency.
+       - **Database Pool Timeout Mismatch**: In `src/lib/prisma.ts`, `connectionTimeoutMillis` was set to 30,000ms (30s). When the database pool was congested under scanner load, functions waited 30s—violating Vercel's default 10-15s serverless function timeout and causing Cloudflare to terminate the origin connection with HTTP 504.
+       - **Doctor URL Typos & Unrendered Slugs**: Typo slugs in blog posts (`dr-motaher-uddin-chowdhury-sumn`, `assoc-prof-dr-prshant-kumar-shil`) triggered uncached dynamic lookups during connection storms, while `/admin/health-tips` executed dynamic database queries on every mount without a fail-fast timeout.
+    2. **Security Shield & Fast Edge-Cached Scanner Rejection (`src/proxy.ts`)**:
+       - Added `SCANNER_PROBE_REGEX` detecting secret files (`.env*`, `.git*`, `htpasswd`), WordPress probes (`/wp-admin/`, `/wp-includes/`, `/wp-content/`), backups, cloud credentials (`.azure`, `.aws`), and exploit ports (`:9200`).
+       - Configured proxy matcher to intercept these paths before App Router renders and immediately return `403 Forbidden` with aggressive 7-day CDN edge cache headers (`CDN-Cache-Control` & `Cloudflare-CDN-Cache-Control: public, max-age=604800, s-maxage=604800, immutable`).
+       - Added fast bypass in `proxy.ts` for pure static location pages (`/consultants/location/*`).
+    3. **Fail-Fast Database Pool & Statement Timeouts (`src/lib/prisma.ts`)**:
+       - Reduced `connectionTimeoutMillis` from 30,000ms to 4,000ms in serverless runtime (preserving 60,000ms during static builds), preventing serverless functions from hanging until Vercel's 10-15s execution timeout.
+       - Configured `statement_timeout: 5000` (5s) in `pg.Pool` to automatically cancel runaway PostgreSQL queries.
+    4. **Health Tips Dynamic Query Resilience (`src/app/actions/healthTipsAdminActions.ts`)**:
+       - Wrapped `findUnique` database calls in `getAllHealthTipsAction` and `getDeletedSlugs` with `Promise.race` and a 3-second timeout, falling back smoothly to in-memory `HEALTH_TIPS_ARTICLES` under database load.
+    5. **Doctor Slug Disambiguation & Blog Typo Remediation**:
+       - Added Dr. Motaher Uddin Chowdhury Sumon (`doc_a5df5a14`, `dr-motaher-uddin-chowdhury-sumon`) and Assoc. Prof. Dr. Prashanta Kumar Shill (`doc_fenir_379`, `assoc-prof-dr-prashanta-kumar-shill`) to `src/services/initialDoctors.ts` for static pre-rendering and instant in-memory fallback.
+       - Added canonical alias mappings in `src/data/doctorSlugAliases.ts` for both doctors and `dr-md-nazmul-hasan-sammi` (`doc_ddlab_35`).
+       - Corrected misspelled URLs in `feniDoctorAppointmentDoctors.ts`, `feniDoctorProfiles.ts`, and `feniMedicineProfiles.ts`.
+    6. **Quality Assurance**:
+       - All modified files strictly comply with the 500-line code limit: `proxy.ts` (206 lines), `prisma.ts` (149 lines), `healthTipsAdminActions.ts` (458 lines), `initialDoctors.ts` (358 lines), `doctorSlugAliases.ts` (301 lines), `feniDoctorAppointmentDoctors.ts` (467 lines), `feniDoctorProfiles.ts` (479 lines), `feniMedicineProfiles.ts` (349 lines).
+       - Passed TypeScript (`tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+
 
 

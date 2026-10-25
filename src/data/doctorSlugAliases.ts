@@ -24,6 +24,14 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "dr-md-kamrul-hasan-medicine": "dr-md-kamrul-hasan",
   "dr-md-kamrul-hasan-2": "dr-md-kamrul-hasan",
   "dr-md-rashedul-hasan-2": "dr-md-rashedul-hasan",
+  "dr-motaher-uddin-chowdhury-sumn": "dr-motaher-uddin-chowdhury-sumon",
+  "doc_a5df5a14": "dr-motaher-uddin-chowdhury-sumon",
+  "dr-motaher-uddin-chowdhury": "dr-motaher-uddin-chowdhury-sumon",
+  "assoc-prof-dr-prshant-kumar-shil": "assoc-prof-dr-prashanta-kumar-shill",
+  "doc_fenir_379": "assoc-prof-dr-prashanta-kumar-shill",
+  "dr-prashanta-kumar-shill": "assoc-prof-dr-prashanta-kumar-shill",
+  "dr-prashanta-kumar-shil": "assoc-prof-dr-prashanta-kumar-shill",
+  "assoc-prof-dr-prashanta-kumar-shil": "assoc-prof-dr-prashanta-kumar-shill",
 
   // Diabetes & Endocrinology
   "dr-md-kabir-hossain-endocrinologist": "dr-md-kabir-hossain",
@@ -55,6 +63,9 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
 
   // Cardiology
   "dr-md-nizam-uddin-cardiologist": "dr-muhammad-belal-hossain",
+  "doc_ddlab_35": "dr-md-nazmul-hasan-sammi",
+  "dr-md-nazmul-hasan": "dr-md-nazmul-hasan-sammi",
+  "dr-nazmul-hasan-sammi": "dr-md-nazmul-hasan-sammi",
 
   // Neurology
   "dr-md-nazmul-hasan-neurologist": "dr-osim-kumar-chowdhury",

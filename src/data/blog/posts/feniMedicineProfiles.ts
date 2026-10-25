@@ -86,7 +86,7 @@ export const FENI_MEDICINE_GROUPS: DoctorSpecialtyGroup[] = [
         visitingHoursBn: "বিকাল ৪:০০ টা - রাত ৮:০০ টা",
         serialPhone: "01822479666",
         consultationFeeBn: "৳৮০০",
-        consultantProfileUrl: "/consultants/assoc-prof-dr-prshant-kumar-shil",
+        consultantProfileUrl: "/consultants/assoc-prof-dr-prashanta-kumar-shill",
         featuredBadgeBn: "সহযোগী অধ্যাপক (মেডিসিন)",
         partnerStatus: false,
         rank: 4,

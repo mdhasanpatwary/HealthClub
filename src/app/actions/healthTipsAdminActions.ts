@@ -21,9 +21,15 @@ async function verifyAdmin(): Promise<boolean> {
 
 async function getDeletedSlugs(): Promise<string[]> {
   try {
-    const setting = await prisma.systemSetting.findUnique({
-      where: { key: DELETED_SLUGS_SETTING_KEY },
-    });
+    const setting = await Promise.race([
+      prisma.systemSetting.findUnique({
+        where: { key: DELETED_SLUGS_SETTING_KEY },
+      }),
+      new Promise<null>((_, reject) =>
+        setTimeout(() => reject(new Error("Deleted slugs DB timeout")), 3000)
+      ),
+    ]).catch(() => null);
+
     if (!setting?.value) return [];
     const parsed = JSON.parse(setting.value);
     return Array.isArray(parsed) ? parsed : [];
@@ -141,8 +147,16 @@ export const getAllHealthTipsAction = unstable_cache(
         return HEALTH_TIPS_ARTICLES;
       }
 
-      const setting = await prisma.systemSetting.findUnique({
-        where: { key: ARTICLES_SETTING_KEY },
+      const setting = await Promise.race([
+        prisma.systemSetting.findUnique({
+          where: { key: ARTICLES_SETTING_KEY },
+        }),
+        new Promise<null>((_, reject) =>
+          setTimeout(() => reject(new Error("Health tips DB timeout")), 3000)
+        ),
+      ]).catch((err) => {
+        logger.warn("Health tips DB fetch timed out or failed, falling back to static:", err);
+        return null;
       });
 
       if (!setting?.value) {

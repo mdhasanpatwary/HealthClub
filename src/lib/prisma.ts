@@ -32,16 +32,20 @@ const maxPoolSize = process.env.PG_MAX_POOL_SIZE
   : 10;
 
 // Connection timeout:
-// 60s during build and 30s during runtime gives sufficient headroom for WAN latency and peak queue bursts.
+// 60s during build (SSG headroom) and 4s during serverless runtime.
+// Failing fast (4s) prevents serverless executions from hanging until Vercel 10-15s timeout / 504 Gateway Timeout.
 const connectionTimeoutMillis = process.env.PG_CONNECTION_TIMEOUT_MS
   ? parseInt(process.env.PG_CONNECTION_TIMEOUT_MS, 10)
   : isBuild
   ? 60_000
-  : 30_000;
+  : 4_000;
 
 // Idle timeout:
 // 60s during build preserves warm TLS connections across static page generations; 20s in runtime.
 const idleTimeoutMillis = isBuild ? 60_000 : 20_000;
+
+// Statement timeout: cancels queries running longer than 5s in production runtime to prevent hung functions
+const statementTimeoutMillis = isBuild ? 60_000 : 5_000;
 
 // Log diagnostic warning if production runtime is configured with direct port 5432 instead of transaction pooler
 if (isProduction && connectionString && connectionString.includes(":5432")) {
@@ -77,6 +81,7 @@ if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
     max: maxPoolSize,
     idleTimeoutMillis,
     connectionTimeoutMillis,
+    statement_timeout: statementTimeoutMillis,
     keepAlive: true,             // Send TCP keep-alive packets to prevent Supabase/AWS dropping idle connections
     keepAliveInitialDelayMillis: 10_000,
     ssl: isLocalDb ? false : { rejectUnauthorized: false },

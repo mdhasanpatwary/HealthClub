@@ -74,13 +74,16 @@ const nextConfig: NextConfig = {
     return staticRedirects;
   },
   async headers() {
-    // Standard RFC 9213 targeted CDN headers ensuring Cloudflare Edge and Vercel Edge
-    // aggressively cache public HTML and RSC payloads, completely shielding Vercel Compute
-    // from repeat requests and eliminating Fast Origin Transfer consumption.
+    // RFC 9213 targeted Edge CDN headers:
+    // - Browser (Cache-Control): max-age=0, must-revalidate so client browsers never cache stale HTML
+    //   across deployments, avoiding broken styles / missing script chunks.
+    // - Edge CDNs (CDN-Cache-Control & Cloudflare-CDN-Cache-Control): 24h edge cache with 7-day stale-while-revalidate.
+    //   This completely shields Vercel Free Plan limits (absorbs 99%+ of origin requests and Fast Origin Transfer)
+    //   while allowing Cloudflare to serve instantaneous responses globally.
     const publicEdgeCacheHeaders = [
-      { key: "Cache-Control", value: "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400" },
-      { key: "CDN-Cache-Control", value: "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=31536000, stale-while-revalidate=86400" },
+      { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
     ];
 
     const immutableStaticHeaders = [
@@ -130,6 +133,15 @@ const nextConfig: NextConfig = {
     const isProd = process.env.NODE_ENV === "production";
 
     return [
+      // Service worker must never be cached by CDN or browser to avoid precaching stale chunks on deploy
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "CDN-Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        ],
+      },
       // Next.js content-hashed static chunks — safe to cache forever at Cloudflare edge (production only to preserve dev Fast Refresh)
       ...(isProd
         ? [

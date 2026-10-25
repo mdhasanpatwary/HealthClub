@@ -44,7 +44,7 @@ export const FENI_DOCTOR_APPOINTMENT_DOCTOR_GROUPS: DoctorSpecialtyGroup[] = [
         visitingHoursBn: "বিকাল ৫:০০ টা - রাত ৯:০০ টা",
         serialPhone: "01711365956",
         consultationFeeBn: "৳৬০০ - ৳৮০০",
-        consultantProfileUrl: "/consultants/dr-motaher-uddin-chowdhury-sumn",
+        consultantProfileUrl: "/consultants/dr-motaher-uddin-chowdhury-sumon",
         featuredBadgeBn: "মেডিসিন ও ডায়াবেটিস",
         partnerStatus: true,
         rank: 2,

@@ -16,12 +16,36 @@ const matchRoute = (path: string, route: string) => {
   return path === route || path.startsWith(route + "/");
 };
 
+// Fast regex identifying scanner probes, sensitive environment files, and common exploit paths
+const SCANNER_PROBE_REGEX =
+  /(^\/(\.env|\.git|\.azure|\.aws|\.vscode|wp-admin|wp-includes|wp-content|wp-login\.php|backup|\.?htpasswd|\.htaccess|phpmyadmin|adminer))|(\.(env|git|bak|sql|config|credentials|asp|aspx|jsp|php|cgi)$)|(:9200)/i;
+
+const PROBE_BLOCK_HEADERS = {
+  "Content-Type": "text/plain",
+  "Cache-Control": "public, max-age=604800, s-maxage=604800, immutable",
+  "CDN-Cache-Control": "public, max-age=604800, s-maxage=604800, immutable",
+  "Cloudflare-CDN-Cache-Control": "public, max-age=604800, s-maxage=604800, immutable",
+};
+
 export async function proxy(req: NextRequest) {
   try {
     const path = req.nextUrl.pathname;
 
+    // Fast-drop scanner, exploit probing & vulnerability scans with edge-cached 403 response
+    if (SCANNER_PROBE_REGEX.test(path)) {
+      return new NextResponse("Access Denied", {
+        status: 403,
+        headers: PROBE_BLOCK_HEADERS,
+      });
+    }
+
     // Fast-path 301 permanent redirect for doctor profile & department URL deduplication (TODO-348)
     if (path.startsWith("/consultants/")) {
+      // Pure SSG landing pages bypass slug resolver directly with 0 CPU
+      if (path.startsWith("/consultants/location/")) {
+        return NextResponse.next();
+      }
+
       const subPath = path.slice("/consultants/".length);
 
       // Handle department aliases & Bengali-encoded department slugs
@@ -161,5 +185,21 @@ export const config = {
     "/login/:path*",
     "/register/:path*",
     "/consultants/:path*",
+    // Scanner, secret probing & common vulnerability exploit patterns
+    "/(.*\\.env.*)",
+    "/(.*\\.git.*)",
+    "/(.*\\.azure.*)",
+    "/(.*\\.aws.*)",
+    "/(.*\\.vscode.*)",
+    "/(.*htpasswd.*)",
+    "/wp-admin/:path*",
+    "/wp-includes/:path*",
+    "/wp-content/:path*",
+    "/wp-login.php",
+    "/backup/:path*",
+    "/(.*:9200.*)",
+    "/(.*\\.php$)",
+    "/(.*\\.sql$)",
+    "/(.*\\.bak$)",
   ],
 };
