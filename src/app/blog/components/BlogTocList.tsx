@@ -192,6 +192,7 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
   const isHomeCare = currentSlug === "home-sample-collection-and-nursing-service-in-feni";
   const isOxygen = currentSlug === "feni-oxygen-cylinder-refill-and-home-rent-guide";
   const isDengueTyphoid = currentSlug === "dengue-and-typhoid-test-cost-management-guide-feni";
+  const isMasterList = currentSlug === "feni-hospital-and-clinic-list";
   return {
     overviewTitle: isIcu
       ? "কী ও কেন: ফেনীতে আইসিইউ ও লাইফ সাপোর্ট কী এবং কেন প্রয়োজন?"
@@ -203,6 +204,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কী ও কেন: ফেনীতে জরুরি অক্সিজেন ও হোম ভেন্টিলেটর কী এবং কেন প্রয়োজন?"
       : isDengueTyphoid
       ? "কী ও কেন: ফেনীতে ডেঙ্গু ও টাইফয়েড কী এবং কেন দ্রুত পরীক্ষা প্রয়োজন?"
+      : isMasterList
+      ? "কী ও কেন: ফেনীর স্বাস্থ্য পরিকাঠামো ও হাসপাতাল ডিরেক্টরি প্রেক্ষাপট"
       : "কী ও কেন: ফেনী জেলার স্বাস্থ্যসেবা ও পটভূমি কী এবং কেন গুরুত্বপূর্ণ?",
     matrixTitle: isIcu
       ? "কোথায় করাবেন: একনজরে শীর্ষ আইসিইউ ও এনআইসিইউ সুবিধা তুলনা"
@@ -214,6 +217,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় পাবেন: একনজরে শীর্ষ অক্সিজেন ও ভেন্টিলেটর সুবিধা তুলনা"
       : isDengueTyphoid
       ? "কোথায় করাবেন: একনজরে শীর্ষ জ্বর চিকিৎসা সুবিধা তুলনা"
+      : isMasterList
+      ? "কোথায় চিকিৎসা নেবেন: একনজরে ফেনীর সকল হাসপাতাল ও ক্লিনিকের তালিকা (৫০+ প্রতিষ্ঠান)"
       : "কোথায় করাবেন: একনজরে সেরা ১০ হাসপাতালের সুবিধা তুলনা",
     reviewsTitle: isIcu
       ? "কোথায় সেবা পাবেন: শীর্ষ আইসিইউ, সিসিইউ ও নিওনেটাল হাসপাতালের পর্যালোচনা"
@@ -225,6 +230,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় সেবা পাবেন: শীর্ষ অক্সিজেন ও হোম ভেন্টিলেটর প্রদানকারী প্রতিষ্ঠানের পর্যালোচনা"
       : isDengueTyphoid
       ? "কোথায় সেবা পাবেন: শীর্ষ ডেঙ্গু ও টাইফয়েড চিকিৎসাকেন্দ্রের পর্যালোচনা"
+      : isMasterList
+      ? "কোথায় সেবা পাবেন: ফেনীর প্রধান হাসপাতাল ও চিকিৎসাকেন্দ্রের বিস্তারিত পর্যালোচনা"
       : "কোথায় সেবা পাবেন: সেরা ১০ হাসপাতালের বিস্তারিত পর্যালোচনা",
     priceGuideId: isIcu
       ? "critical-care-price-guide"

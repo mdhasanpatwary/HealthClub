@@ -3587,6 +3587,29 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed TypeScript (`tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
 
-
-
-
+- [x] **TODO-369**: **Feni Hospital & Clinic Master Directory Guide (60+ Healthcare Facilities, AEO/GEO BLUF, Schema & Partner Discount Standards)**
+  - **Priority**: High (P1 - Master Pillar Healthcare Directory, Search/Ask/Generative Engine Dominance & Competitor Disruption)
+  - **Target Slug**: `/blog/feni-hospital-and-clinic-list`
+  - **Files**: `scripts/seedData/feniHospitalTablePart1.ts`, `scripts/seedData/feniHospitalTablePart2.ts`, `scripts/seedData/feniHospitalDirectoryTable.ts`, `scripts/seedData/feniHospitalDirectoryReviews.ts`, `scripts/seedData/feniHospitalAndClinicList.ts`, `scripts/seedFeniHospitalListPost.ts`, `src/app/blog/components/HospitalComparisonTable.tsx`, `src/app/blog/components/BlogSpecializedSections.tsx`, `src/app/blog/components/BlogTocList.tsx`, `src/data/blog/clusterNodes.ts`, `backups/blog_posts_backup_2026-10-18.json`, `todo.md`
+  - **Details**:
+    1. **Analyzed Competitor Architecture & Disruption Strategy**:
+       - Evaluated `http://whereindoctor.com/2024/07/hospital-and-clinic-list-of-feni.html` (53 raw unverified table rows, outdated contact numbers, no direct answer capsules, zero structured E-E-A-T or schema markup, non-responsive table layouts).
+       - Engineered an authoritative, database-driven Master Pillar guide cataloging **60+ private hospitals, government health centers, and diagnostic institutions** in Feni Sadar with accurate zone classifications (SSK Road, Trunk Road, Hospital Mor, Rampur, Jail Road, Mizan Road, Academy Road).
+    2. **GEO & AEO Conversational Direct Answer Structure (BLUF)**:
+       - Structured a 52-word Bengali direct answer capsule (`geoAnswerCapsule.directAnswerBn`) immediately answering *"ফেনীতে কয়টি হাসপাতাল ও ক্লিনিক আছে এবং জরুরি যোগাযোগ নম্বর কী?"* for Google AI Overviews, Perplexity, and ChatGPT Search citations.
+       - Built 6 natural conversational voice query FAQ items (`BlogFAQItem[]`) covering 24-hour emergency care, diagnostic test discounts, ambulance contacts, Friday specialist chamber schedules, government hospital low-cost admissions, and ICU/NICU facilities.
+       - Added complete `FAQPage`, `MedicalWebPage`, and `BreadcrumbList` JSON-LD schema with full `speakable` selectors.
+    3. **Partner Facility Verification & Strict Discount Compliance**:
+       - Maintained strict geographic integrity: all verified facilities are located within **Feni Sadar**.
+       - Marked only verified, contracted partner facilities with `partnerStatus: true` and standardized text-based member discount badges: `"১০-৩০% মেম্বার ছাড়"` or `"১০-২৫% মেম্বার ছাড়"` (zero direct discounted Taka amounts in pricing tables).
+       - Non-partner facilities are designated with `partnerStatus: false` and `"নরমাল রেট / প্রযোজ্য নয়"`.
+    4. **Database-Driven Architecture & File Limit Compliance**:
+       - Stored entire guide in PostgreSQL via Prisma (`BlogPost` model) with row count synchronized to 110 blog posts in `backups/blog_posts_backup_2026-10-18.json`.
+       - Split large datasets into modular seed files strictly under 500 lines: `feniHospitalTablePart1.ts` (331 lines), `feniHospitalTablePart2.ts` (332 lines), `feniHospitalDirectoryTable.ts` (12 lines), `feniHospitalDirectoryReviews.ts` (363 lines), `feniHospitalAndClinicList.ts` (285 lines).
+       - Dynamic Table UI enhancements in `HospitalComparisonTable.tsx` allowing custom titles and item count displays for large datasets (>10 items).
+    5. **AI Knowledge Base Synchronization (`public/llms.txt` & `public/llms-full.txt`)**:
+       - Ran `npm run llms:generate`, updating knowledge bases with the new guide for AI search engine indexing.
+    6. **Quality Assurance**:
+       - All modified and newly authored files strictly adhere to the <500-line limit.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).

@@ -4,16 +4,21 @@ import { CheckCircle2, XCircle, ShieldCheck } from "lucide-react";
 
 interface HospitalComparisonTableProps {
   items: HospitalComparisonItem[];
+  titleBn?: string;
 }
 
 export function HospitalComparisonTable({
   items,
+  titleBn,
 }: HospitalComparisonTableProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
-          একনজরে ফেনীর সেরা ১০টি হাসপাতালের তুলনামূলক তালিকা
+          {titleBn ||
+            (items.length > 10
+              ? `একনজরে ফেনীর সকল হাসপাতাল ও ক্লিনিকের তুলনামূলক তালিকা (${toBanglaNums(items.length)}টি প্রতিষ্ঠান)`
+              : "একনজরে ফেনীর সেরা ১০টি হাসপাতালের তুলনামূলক তালিকা")}
         </h3>
         <span className="text-xs text-muted-foreground hidden sm:inline">
           ডানে স্ক্রোল করে বিস্তারিত দেখুন →
