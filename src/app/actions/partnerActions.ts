@@ -45,7 +45,6 @@ import { generatePartnerSlug, sanitizePartnerSlug, resolveUniquePartnerSlug } fr
 import { ensureStorageUrl } from "@/services/storageService";
 
 const PARTNERS_TAG = "partners";
-const DOCTORS_TAG = "doctors";
 
 async function verifyPartnerAdmin(): Promise<boolean> {
   const session = await getSessionUser();
@@ -153,17 +152,16 @@ function revalidatePartnerCaches(slugOrId?: string) {
   try {
     // Tag-based invalidation handles unstable_cache consumers (listing pages, homepage, etc.)
     updateTag(PARTNERS_TAG);
-    updateTag(DOCTORS_TAG);
     updateTag("homepage-partners");
     updateTag("admin-stats");
     revalidateTag(PARTNERS_TAG, "max");
-    revalidateTag(DOCTORS_TAG, "max");
     revalidateTag("homepage-partners", "max");
     revalidateTag("admin-stats", "max");
 
     // Only revalidate the specific partner page that changed (not all partner slug pages).
+    // Note: Hospital edits MUST NEVER bust DOCTORS_TAG (avoids cascading doctor profile regenerations & ISR writes).
     // Removed: revalidatePath("/partner-hospitals/[slug]", "page") — was invalidating ALL partner pages at once.
-    // Removed: revalidatePath("/consultants") — DOCTORS_TAG tag covers consultant listing cache.
+    // Removed: revalidatePath("/consultants") — doctors have independent cache tags.
     // Removed: revalidatePath("/") — homepage is force-static and uses tag-based cache.
     revalidatePath("/partner-hospitals");
     revalidatePath("/admin/partners");

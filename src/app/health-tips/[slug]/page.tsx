@@ -29,7 +29,7 @@ import { getArticleIsoDate, formatArticleDate } from "@/lib/dateUtils";
 
 // Pure static SSG: busted on-demand via updateTag("health-tips")
 export const revalidate = false;
-export const dynamicParams = true; // Allow newly added health tips from admin to render on demand
+export const dynamicParams = false; // Pure static SSG (all health tips pre-rendered at build time; saves ISR writes)
 
 
 // Pre-render all health tip article pages at build time

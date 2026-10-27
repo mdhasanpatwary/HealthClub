@@ -82,6 +82,7 @@ const nextConfig: NextConfig = {
     //   while allowing Cloudflare to serve instantaneous responses globally.
     const publicEdgeCacheHeaders = [
       { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
       { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
     ];
@@ -148,7 +149,9 @@ const nextConfig: NextConfig = {
             {
               source: "/_next/static/:path*",
               headers: [
-                ...immutableStaticHeaders,
+                { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+                { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
+                { key: "Vary", value: "Accept-Encoding" },
                 // Noindex: these are hashed assets not meaningful to crawlers
                 { key: "X-Robots-Tag", value: "noindex, nofollow" },
               ],

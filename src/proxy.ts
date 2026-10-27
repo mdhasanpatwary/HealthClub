@@ -6,6 +6,7 @@ import {
   resolveCanonicalDoctorSlug,
   resolveCanonicalDepartmentSlug,
 } from "@/data/doctorSlugAliases";
+import { resolveCanonicalPartnerSlug } from "@/data/partnerSlugAliases";
 
 const protectedRoutes = ["/dashboard", "/admin", "/profile", "/partner"];
 const adminRoutes = ["/admin"];
@@ -27,6 +28,23 @@ const PROBE_BLOCK_HEADERS = {
   "Cloudflare-CDN-Cache-Control": "public, max-age=604800, s-maxage=604800, immutable",
 };
 
+/**
+ * Fast detection of malformed paths, file extensions, or injection characters
+ * that would otherwise fall through to Next.js App Router dynamic rendering and cause durable ISR writes on 404.
+ */
+function isMalformedSlug(slug: string): boolean {
+  return (
+    slug.includes(".") ||
+    slug.includes(";") ||
+    slug.includes(":") ||
+    slug.includes("<") ||
+    slug.includes(">") ||
+    slug.includes('"') ||
+    slug.includes("'") ||
+    slug.includes("\\")
+  );
+}
+
 export async function proxy(req: NextRequest) {
   try {
     const path = req.nextUrl.pathname;
@@ -39,6 +57,53 @@ export async function proxy(req: NextRequest) {
       });
     }
 
+    // Fast-path 301 permanent redirect for partner hospital URL deduplication & aliases (shields App Router & ISR)
+    if (path.startsWith("/partner-hospitals/")) {
+      // Pure SSG category pages bypass slug resolver directly with 0 CPU
+      if (path.startsWith("/partner-hospitals/category/")) {
+        return NextResponse.next();
+      }
+
+      const subPath = path.slice("/partner-hospitals/".length);
+
+      // Fast-drop malformed file extensions, traversal or probe patterns
+      if (isMalformedSlug(subPath)) {
+        return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
+      }
+
+      if (subPath === "city-pharma-mart") {
+        const redirectUrl = new URL("/partner-hospitals", req.nextUrl);
+        redirectUrl.search = req.nextUrl.search;
+        return NextResponse.redirect(redirectUrl, 301);
+      }
+
+      if (subPath === "feni-sadar-hospital" || subPath === "feni-sadar-hospital-guide") {
+        const redirectUrl = new URL("/blog/feni-sadar-hospital-guide", req.nextUrl);
+        redirectUrl.search = req.nextUrl.search;
+        return NextResponse.redirect(redirectUrl, 301);
+      }
+
+      if (subPath.startsWith("blog/")) {
+        const redirectUrl = new URL(`/${subPath}`, req.nextUrl);
+        redirectUrl.search = req.nextUrl.search;
+        return NextResponse.redirect(redirectUrl, 301);
+      }
+
+      if (subPath && !subPath.includes("/")) {
+        const canonicalPartner = resolveCanonicalPartnerSlug(subPath);
+        if (canonicalPartner) {
+          const redirectUrl = new URL(
+            `/partner-hospitals/${encodeURIComponent(canonicalPartner)}`,
+            req.nextUrl
+          );
+          redirectUrl.search = req.nextUrl.search;
+          return NextResponse.redirect(redirectUrl, 301);
+        }
+      }
+
+      return NextResponse.next();
+    }
+
     // Fast-path 301 permanent redirect for doctor profile & department URL deduplication (TODO-348)
     if (path.startsWith("/consultants/")) {
       // Pure SSG landing pages bypass slug resolver directly with 0 CPU
@@ -47,6 +112,11 @@ export async function proxy(req: NextRequest) {
       }
 
       const subPath = path.slice("/consultants/".length);
+
+      // Fast-drop malformed file extensions, traversal or probe patterns
+      if (isMalformedSlug(subPath)) {
+        return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
+      }
 
       // Handle department aliases & Bengali-encoded department slugs
       if (subPath.startsWith("department/") || subPath === "department") {
@@ -82,6 +152,15 @@ export async function proxy(req: NextRequest) {
       }
 
       // Clean canonical consultant URL: serve directly with 0 auth/JWT CPU overhead
+      return NextResponse.next();
+    }
+
+    // Fast-drop malformed blog slugs to prevent 404 ISR writes
+    if (path.startsWith("/blog/")) {
+      const subPath = path.slice("/blog/".length);
+      if (isMalformedSlug(subPath)) {
+        return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
+      }
       return NextResponse.next();
     }
 
@@ -185,6 +264,8 @@ export const config = {
     "/login/:path*",
     "/register/:path*",
     "/consultants/:path*",
+    "/partner-hospitals/:path*",
+    "/blog/:path*",
     // Scanner, secret probing & common vulnerability exploit patterns
     "/(.*\\.env.*)",
     "/(.*\\.git.*)",

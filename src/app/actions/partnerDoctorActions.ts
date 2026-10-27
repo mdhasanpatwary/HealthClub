@@ -16,7 +16,6 @@ import {
 } from "@/lib/doctorFormat";
 
 const DOCTORS_TAG = "doctors";
-const PARTNERS_TAG = "partners";
 
 async function getAuthenticatedPartnerId(): Promise<string | null> {
   const session = await getSessionUser();
@@ -29,15 +28,11 @@ async function getAuthenticatedPartnerId(): Promise<string | null> {
 function revalidateDoctorCaches(doctorSlug?: string) {
   try {
     updateTag(DOCTORS_TAG);
-    updateTag(PARTNERS_TAG);
     updateTag("admin-stats");
     revalidateTag(DOCTORS_TAG, "max");
-    revalidateTag(PARTNERS_TAG, "max");
     revalidateTag("admin-stats", "max");
     revalidatePath("/consultants");
-    // Removed: revalidatePath("/partner-hospitals/[slug]", "page") — was invalidating ALL partner pages.
-    // Tag-based invalidation via PARTNERS_TAG handles partner page cache busting.
-    revalidatePath("/partner-hospitals");
+    // Removed: updateTag(PARTNERS_TAG) / revalidatePath("/partner-hospitals") — doctor updates must not bust partner hospital caches
     revalidatePath("/partner/dashboard");
     revalidatePath("/partner/dashboard/doctors");
     revalidatePath("/admin/doctors");

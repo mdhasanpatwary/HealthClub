@@ -32,11 +32,10 @@ export async function GET(request: NextRequest) {
   }
 
   if (!path && !tag) {
-    // Default broad refresh if none specified
+    // Default safe refresh for top listing tags only (never wildcard slug routes)
     revalidateTag("partners", "max");
     revalidateTag("doctors", "max");
     revalidatePath("/partner-hospitals");
-    revalidatePath("/partner-hospitals/[slug]", "page");
     revalidatePath("/consultants");
     results["default_purge"] = true;
   }

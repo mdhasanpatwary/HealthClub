@@ -26,7 +26,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getProductJsonLd } from "@/lib/seo/productSchema";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes, on-demand revalidation only)
-export const dynamicParams = true; // Allow newly added products from admin to render on demand
+export const dynamicParams = false; // All valid products pre-rendered at build; unknown slugs get 404 (saves ISR writes)
 
 
 interface ProductPageProps {

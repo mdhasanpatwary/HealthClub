@@ -3754,3 +3754,31 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Geographic boundary strictly maintained within Feni Sadar contracted facilities.
        - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-376**: **Vercel ISR Write Unit Optimization & Edge Shielding (404/Probe Drop, Cross-Tag Decoupling & CDN Headers)**
+  - **Priority**: Critical (P0 - Elimination of Excessive Vercel ISR Write Metering & Durable Storage Bloat)
+  - **Files**: `src/proxy.ts`, `src/app/actions/partnerActions.ts`, `src/app/actions/partnerDoctorActions.ts`, `src/app/api/revalidate/route.ts`, `src/app/health-tips/[slug]/page.tsx`, `src/app/shop/[slug]/page.tsx`, `next.config.ts`, `todo.md`
+  - **Details**:
+    1. **Identified Root Causes of Oct 25-26 ISR Write Surge**:
+       - Re-enabling `dynamicParams = true` across dynamic routes treated dynamic `notFound()` executions as cacheable ISR writes on Vercel durable storage, triggering persistent writes for bot probes, typos, and renamed hospital slugs.
+       - Huge payload multiplier: rich blog posts (~1.5 MB) and doctor profiles (~700 KB) cost ~187 and ~85 ISR write units per single write respectively (at 8 KB per unit).
+       - Cross-tag cache invalidation: updating any partner hospital in `partnerActions.ts` was invalidating `DOCTORS_TAG`, causing cascading background doctor page regenerations.
+    2. **Edge Proxy Shielding & Canonical Redirects (`src/proxy.ts`)**:
+       - Added `isMalformedSlug` detecting injection characters (`;`, `:`, `<`, `>`, quotes, backslashes) or file extensions (`.php`, `.env`, `.git`) on dynamic paths (`/consultants/`, `/partner-hospitals/`, `/blog/`).
+       - Configured immediate edge-cached 404 responses with `PROBE_BLOCK_HEADERS` (7-day cache), intercepting scanner probes and malformed URLs before Next.js App Router executes (0 CPU, 0 ISR writes).
+       - Added edge-level 301 canonical redirects for partner hospital aliases (`resolveCanonicalPartnerSlug`), legacy URLs (`city-pharma-mart`, `feni-sadar-hospital`), and `/partner-hospitals/blog/*`.
+       - Expanded `config.matcher` to include `/partner-hospitals/:path*` and `/blog/:path*`.
+    3. **Decoupled Cross-Tag Cache Invalidation**:
+       - Removed `DOCTORS_TAG` invalidations from `revalidatePartnerCaches` in `src/app/actions/partnerActions.ts`.
+       - Removed `PARTNERS_TAG` and `/partner-hospitals` revalidations from `revalidateDoctorCaches` in `src/app/actions/partnerDoctorActions.ts`.
+       - Removed wildcard `revalidatePath("/partner-hospitals/[slug]", "page")` from default purge in `src/app/api/revalidate/route.ts`.
+    4. **Disabled Dynamic Params on Pure Static Dynamic Routes**:
+       - Set `dynamicParams = false` on `src/app/health-tips/[slug]/page.tsx` and `src/app/shop/[slug]/page.tsx`.
+    5. **Optimized Vercel Edge CDN Headers & Cleared Build Warnings (`next.config.ts`)**:
+       - Added `Vercel-CDN-Cache-Control` header (`s-maxage=86400, stale-while-revalidate=604800`) to maximize Vercel Edge caching efficiency.
+       - Removed custom `Cache-Control` override from `/_next/static/:path*`, eliminating Next.js build warning while preserving Cloudflare CDN immutable caching.
+    6. **Compliance & Quality Assurance**:
+       - All modified files strictly remain below the 500-line limit: `proxy.ts` (286 lines), `partnerActions.ts` (476 lines), `partnerDoctorActions.ts` (470 lines), `route.ts` (48 lines), `health-tips/[slug]/page.tsx` (338 lines), `shop/[slug]/page.tsx` (322 lines), `next.config.ts` (191 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`yarn lint`, 0 errors, 0 warnings).
+       - Passed Next.js production build (`yarn build`, 500/500 static pages).
