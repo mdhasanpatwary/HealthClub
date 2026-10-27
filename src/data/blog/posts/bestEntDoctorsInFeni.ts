@@ -3,8 +3,8 @@ import { FENI_ENT_GROUPS } from "./feniEntProfiles";
 
 export const BEST_ENT_DOCTORS_IN_FENI: BlogPost = {
   slug: "best-ent-doctors-in-feni",
-  titleBn: "ফেনীর সেরা নাক, কান ও গলা (ইএনটি) বিশেষজ্ঞ ডাক্তার ২০২৬ | Best ENT Specialists in Feni",
-  titleEn: "Best ENT (Ear, Nose, Throat) Specialists in Feni (2026) - Chamber Schedules, Tonsil & Sinus Surgery Guide",
+  titleBn: "ফেনী নাক কান গলা বিশেষজ্ঞ ডাক্তার ২০২৬: সেরা ইএনটি ও কানের ডাক্তার তালিকা | Best ENT Doctor in Feni",
+  titleEn: "Best ENT Specialists in Feni (2026) - Ear, Nose, Throat Doctor List, Chamber Schedules & Sinus Surgery Guide",
   excerptBn:
     "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত নাক, কান ও গলা বিশেষজ্ঞ এবং হেড-নেক সার্জনদের তালিকা, কানের পর্দা ফুটো অপারেশন, টনসিল ও সাইনাস চিকিৎসা, অডিওমেট্রি টেস্ট ও চেম্বার সিরিয়ালের পূর্ণাঙ্গ গাইড।",
   excerptEn:
@@ -13,7 +13,7 @@ export const BEST_ENT_DOCTORS_IN_FENI: BlogPost = {
   categoryNameBn: "ইএনটি ও নাক-কান-গলা কেয়ার গাইড",
   categoryNameEn: "ENT & Head-Neck Care",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-27",
   readTimeBn: "১৪ মিনিট পাঠ",
   readTimeEn: "14 min read",
   author: {
@@ -26,20 +26,26 @@ export const BEST_ENT_DOCTORS_IN_FENI: BlogPost = {
   coverImage: "/images/blog/best-ent-doctors-feni.webp",
   coverImageAlt: "Best ENT Specialists in Feni Directory 2026 - Health Club",
   tags: [
+    "ফেনী নাক কান গলা বিশেষজ্ঞ ডাক্তার",
+    "নাক কান গলা বিশেষজ্ঞ ডাক্তার ফেনী জেলা",
+    "ফেনীতে ভালো নাক কান গলার ডাক্তার",
+    "best ent doctor in feni",
     "ফেনী নাক কান গলা ডাক্তার",
     "ফেনীর সেরা ইএনটি ডাক্তার",
+    "ফেনী কানের ডাক্তার",
+    "ফেনী টনসিল ডাক্তার",
     "feni ent doctor list",
-    "ফেনী টনসিল অপারেশন",
-    "ফেনী সাইনাস চিকিৎসা",
-    "ফেনী কানের পর্দা ফুটো অপারেশন",
-    "feni ear nose throat specialist",
-    "ফেনী অডিওমেট্রি টেস্ট",
     "Health Club Feni ENT",
   ],
   metaKeywords: [
+    "ফেনী নাক কান গলা বিশেষজ্ঞ ডাক্তার",
+    "নাক কান গলা বিশেষজ্ঞ ডাক্তার ফেনী জেলা",
+    "ফেনীতে ভালো নাক কান গলার ডাক্তার",
+    "best ent doctor in feni",
     "feni ent doctor",
     "ফেনীর সেরা নাক কান গলা বিশেষজ্ঞ ডাক্তার",
-    "feni ear nose throat specialist",
+    "ফেনী কানের ডাক্তার",
+    "ফেনী টনসিল ডাক্তার",
     "টনসিল অপারেশন ফেনী",
     "ফেনী সাইনাস চিকিৎসা",
     "ফেনী কানের পর্দা ফুটো অপারেশন",
@@ -47,16 +53,64 @@ export const BEST_ENT_DOCTORS_IN_FENI: BlogPost = {
     "ফেনী কানের ডাক্তার সিরিয়াল",
     "ফেনী ইএনটি সার্জন",
     "ফেনী অডিওমেট্রি টেস্ট খরচ",
-    "feni head neck surgeon",
-  
-    "best ent specialists in feni",
-    "ent doctor in feni",
     "ear nose throat doctor in feni",
-    "ent surgeon in feni",
+    "ent doctor in feni",
     "sinus specialist doctor feni",
     "tonsil specialist in feni",
-    "feni ent doctor chamber",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীতে শীর্ষ নাক, কান ও গলা (ENT) বিশেষজ্ঞ সার্জনদের মধ্যে রয়েছেন ডা. মো. আসিফ উদ্দিন (ইউনাইটেড মেডিকেল সেন্টার), সহযোগী অধ্যাপক ডা. মো. মজিবুর রহমান মিয়াজী (ইস্কয়ার ল্যাব), ডা. মো. আবদুল কুদ্দুছ সোহাগ (ডিডি ল্যাব মহিপাল), ডা. মহিন উদ্দিন রাজু (ইউনাইটেড মেডিকেল সেন্টার), সহকারী অধ্যাপক ডা. আবুল কালাম আজাদ (ফেনী মেডিকেল সেন্টার) এবং সহযোগী অধ্যাপক ডা. হাসান হাফিজুর রহমান (নিরাময় মেডিকেল সেন্টার)। বিশেষজ্ঞ ভিজিট ফি সাধারণত ৳৭০০-৳১,০০০ এবং ফেনী সদর হাসপাতালে ৳১০ সরকারি টিকেটে বহির্বিভাগ সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered ENT & Head-Neck specialists in Feni include Dr. Md. Asif Uddin (United Medical Center), Assoc. Prof. Dr. Md. Mojibur Rahman Miajee (Esquire Lab), Dr. Md. Abdul Kuddus Sohag (DD Lab Mohipal), Dr. Mohin Uddin Raju (United Medical Center), Asst. Prof. Dr. Abul Kalam Azad (Feni Medical Center), and Assoc. Prof. Dr. Hasan Hafizur Rahman (Niramoy Medical Center). Specialist consultation fees range from ৳700 to ৳1,000.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান ইএনটি ডাক্তারদের চেম্বার মূলত এসএসকে রোড (জহিরিয়া মসজিদ সংলগ্ন), ট্রাঙ্ক রোড এবং মহিপাল এলাকায় অবস্থিত।",
+      "কানের পর্দা ফুটো মেরামত (Tympanoplasty), আধুনিক টনসিলেক্টমি এবং এন্ডোস্কোপিক সাইনাস সার্জারি (FESS) সফলভাবে ফেনীতে সম্পন্ন হচ্ছে।",
+      "কটন বাড বা কাঠি দিয়ে কান খোঁচানো মারাত্মক ক্ষতিকর; আধুনিক ওটোমাইক্রোস্কোপিক সাকশনে সম্পূর্ণ ব্যথাহীনভাবে কান পরিষ্কার করা যায়।",
+      "ফেনী সদর হাসপাতালের বহির্বিভাগে সকাল ৮:৩০ থেকে মাত্র ১০ টাকার সরকারি টিকেটে ইএনটি কনসালটেন্ট দেখানো যায়।",
+      "হেলথ ক্লাব কার্ডধারীরা পার্টনার ডায়াগনস্টিক সেন্টারে পিউর টোন অডিওমেট্রি, টিম্প্যানোমেট্রি ও সাইনাস এক্স-রেতে ১০-৩০% মেম্বার ছাড় পাবেন।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "ইএনটি স্পেশালিস্ট কনসালটেশন ফি",
+        serviceNameEn: "ENT Specialist Consultation Fee",
+        regularPriceRangeBn: "৳৭০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "পিউর টোন অডিওমেট্রি (শ্রবণ পরীক্ষা - PTA)",
+        serviceNameEn: "Pure Tone Audiometry (PTA)",
+        regularPriceRangeBn: "৳৮০০ - ৳১,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "টিম্প্যানোমেট্রি (কানের পর্দা ও মধ্যকর্ণের চাপ)",
+        serviceNameEn: "Tympanometry & Acoustic Reflex",
+        regularPriceRangeBn: "৳৬০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডিজিটাল সাইনাস এক্স-রে (X-Ray PNS Water's View)",
+        serviceNameEn: "Digital X-Ray PNS Water's View",
+        regularPriceRangeBn: "৳৫০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডায়াগনস্টিক নেজাল এন্ডোস্কোপি (DNE)",
+        serviceNameEn: "Diagnostic Nasal Endoscopy (DNE)",
+        regularPriceRangeBn: "৳১,২০০ - ৳২,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ভিডিও ল্যারিঙ্গোস্কপি (VLS - স্বরযন্ত্র ও গলা)",
+        serviceNameEn: "Video Laryngoscopy (VLS)",
+        regularPriceRangeBn: "৳১,৫০০ - ৳২,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn:
+      "সকল ইএনটি বিশেষজ্ঞ চিকিৎসক বিএমডিসি (BMDC) নিবন্ধিত। হেলথ ক্লাব মেম্বারশিপ কার্ডে ফেনী সদর পার্টনার ডায়াগনস্টিকে অডিওমেট্রি, এক্স-রে ও এন্ডোস্কপিতে ১০-৩০% ছাড় প্রযোজ্য।",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ ১২ জন বিএমডিসি নিবন্ধিত নাক, কান ও গলা বিশেষজ্ঞ এবং হেড-নেক সার্জনদের (MS ENT, FCPS, DLO, বিএসএমএমইউ ও ডিএমসি) হালনাগাদ চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন।",
     "কানের পর্দা ফুটো হওয়া (Perforated Eardrum) ও দীর্ঘমেয়াদী কান পাকা রোগে (CSOM) আধুনিক দাগহীন মাইক্রোসার্জারি (Tympanoplasty) এবং শ্রবণশক্তি পুনরুদ্ধারের বৈজ্ঞানিক গাইডলাইন।",
@@ -237,6 +291,14 @@ export const BEST_ENT_DOCTORS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনী জেলায় সেরা নাক কান গলা (ইএনটি) বিশেষজ্ঞ ডাক্তার কারা এবং চেম্বার কোথায়?",
+      questionEn: "Who are the best ENT specialists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনী জেলায় অভিজ্ঞ ও শীর্ষ নাক, কান ও গলা বিশেষজ্ঞ এবং হেড-নেক সার্জনদের মধ্যে প্রধান হলেন: ডা. মো. আসিফ উদ্দিন (ইউনাইটেড মেডিকেল সেন্টার, এসএসকে রোড, হটলাইন: 01824-917777), সহযোগী অধ্যাপক ডা. মো. মজিবুর রহমান মিয়াজী (ইস্কয়ার ল্যাব, হটলাইন: 01829-542754), ডা. মো. আবদুল কুদ্দুছ সোহাগ (ডিডি ল্যাব মহিপাল, হটলাইন: 01898-221111), ডা. মহিন উদ্দিন রাজু (ইউনাইটেড মেডিকেল সেন্টার), সহকারী অধ্যাপক ডা. আবুল কালাম আজাদ (ফেনী মেডিকেল সেন্টার, হটলাইন: 01841-925695) এবং সহযোগী অধ্যাপক ডা. হাসান হাফিজুর রহমান (নিরাময় মেডিকেল সেন্টার জিরো পয়েন্ট, হটলাইন: 01815-583960)। এছাড়া ফেনী সদর হাসপাতালের বহির্বিভাগে সকাল ৮:৩০ থেকে মাত্র ১০ টাকার টিকেটে কনসালটেন্ট দেখানো যায়।",
+      answerEn:
+        "The leading BMDC-registered ENT specialists in Feni include Dr. Md. Asif Uddin (United Medical Center, SSK Road, Hotline: 01824-917777), Assoc. Prof. Dr. Md. Mojibur Rahman Miajee (Esquire Lab, Hotline: 01829-542754), Dr. Md. Abdul Kuddus Sohag (DD Lab Mohipal, Hotline: 01898-221111), Dr. Mohin Uddin Raju (United Medical Center), Asst. Prof. Dr. Abul Kalam Azad (Feni Medical Center, Hotline: 01841-925695), and Assoc. Prof. Dr. Hasan Hafizur Rahman (Niramoy Medical Center, Hotline: 01815-583960). In addition, outpatient consultation is available at Feni Sadar Hospital for a ৳10 ticket.",
+    },
     {
       questionBn: "কানের পর্দা ফুটো হলে কি সবসময় অপারেশনের প্রয়োজন হয় এবং কীভাবে মেরামত করা হয়?",
       questionEn: "Does a perforated eardrum always require surgery and how is it repaired?",

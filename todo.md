@@ -3613,3 +3613,144 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - All modified and newly authored files strictly adhere to the <500-line limit.
        - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-370**: **GSC Insight Optimization: Health Club Member Savings CTA & Probashi Family Healthcare Concierge**
+  - **Priority**: High (P1 - Monetization & Conversion, Converting 100% Non-Branded Organic Traffic into Health Club Members)
+  - **Files**: `src/components/blog/MemberSavingsCardCTA.tsx`, `src/components/common/ProbashiFamilyBanner.tsx`, `src/app/blog/components/BlogMembershipBanner.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `todo.md`
+  - **Details**:
+    1. **High-Converting Member Savings CTA Component (`MemberSavingsCardCTA.tsx`)**:
+       - Built a dedicated, responsive member card CTA component strictly adhering to the `১০-৩০% মেম্বার ছাড়` directive (no fixed or calculated discounted Taka amounts).
+       - Features value propositions tailored for Feni Sadar partner hospitals (Al-Aqsa Hospital, Pacific Healthcare, etc.), free 1-minute digital health card creation (`/register?plan=free`), direct counter discount guarantee, and zero hidden charges.
+    2. **Middle East Expatriate (Probashi) Family Healthcare Concierge (`ProbashiFamilyBanner.tsx`)**:
+       - Tailored specifically for organic traffic coming from Saudi Arabia (2%), UAE (1%), and Oman searching for healthcare in Feni for their families back home.
+       - Integrated universal WhatsApp concierge link with pre-filled context message (`getWhatsAppUniversalUrl`) for 1-click serial assistance and direct telephone hotline link.
+    3. **Seamless Article Integration (`BlogMembershipBanner.tsx` & `BlogPostDetailView.tsx`)**:
+       - Upgraded `BlogMembershipBanner.tsx` to composite both components cleanly with source slug and title attributes.
+       - Integrated into `BlogPostDetailView.tsx` right after the selection guide, ensuring 100% non-branded organic readers encounter the conversion funnel across all articles.
+    4. **Quality Assurance**:
+       - All modified and new files strictly adhere to the <500-line code limit: `MemberSavingsCardCTA.tsx` (118 lines), `ProbashiFamilyBanner.tsx` (124 lines), `BlogMembershipBanner.tsx` (24 lines), `BlogPostDetailView.tsx` (477 lines).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-371**: **GSC Insight Optimization: Feni Sadar Hospital OPD & Specialist Chamber Master Upgrade**
+  - **Priority**: High (P1 - Search Intent Dominance for Sadar Hospital Doctor Lists & OPD Schedules)
+  - **Files**: `src/data/blog/posts/feniSadarHospitalGuide.ts`, `src/data/blog/posts/feniSadarProfiles.ts`, `todo.md`
+  - **Details**:
+    1. **Addressed Top Trending GSC Hospital & Doctor Queries**:
+       - Targeted high-growth search queries: *"ফেনী সদর হাসপাতাল ডাক্তারের তালিকা"*, *"ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা"*, *"ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা"*, *"ফেনী সদর হাসপাতাল আউটডোর ডাক্তার তালিকা"*, *"feni sadar hospital doctor list"*, *"feni shishu doctor list"*.
+       - Updated meta keywords, tags, title attributes, and introductory contextual overviews.
+    2. **Structured Morning OPD & Evening Private Chamber Cross-Linking**:
+       - Updated `feniSadarProfiles.ts` to enrich doctor items with `consultantProfileUrl` pointing directly to canonical profile routes (`/consultants/[slug]`).
+       - Enriched Pediatricians roster: linked Asst. Prof. Dr. Md. Mozammel Hossain (`/consultants/asst-prof-dr-md-mojammel-hossain`, evening at New Ibn Sina), Dr. Md. Asiful Amin (`/consultants/dr-md-asiful-amin`, evening at Feni Medical Center), and Asst. Prof. Dr. Md. Nurul Absar Mamun (`/consultants/asst-prof-dr-md-nurul-absar-mamun`, evening at Concept Hospital).
+       - Enriched Gynecologists roster: linked Dr. Nilufa Sultana (`/consultants/dr-nilufa-sultana`, evening at Saika Health Care) and added Asst. Prof. Dr. Asma Akter (`/consultants/asst-prof-dr-asma-akter`, evening at DD Lab Mohipal).
+       - Enriched Medicine/Cardiology roster: added Asst. Prof. Dr. Golam Sadruddin Shamim (`/consultants/asst-prof-dr-golam-sdruddin-shamim`, evening at Feni Clinic Trunk Road).
+       - Added new outpatient specialty group: `dermatology-opd` (চর্ম ও যৌন রোগ বহির্বিভাগ) featuring Dr. Dalia Khanom (`/consultants/dr-daliya-khanm`, morning chamber at United Medical Center).
+    3. **AEO & GEO Direct Answer BLUF & Conversational FAQs**:
+       - Refined `geoAnswerCapsule.directAnswerBn` (45 words) concisely answering morning OPD timings (8:30 AM - 2:30 PM), ticket counter hours (8:00 AM - 1:00 PM, ৳10), 24/7 ER hotline (`01730-324785` / `0331-74011`), and afternoon private chamber availability in Feni Sadar.
+       - Upgraded and added conversational FAQs targeting GSC queries verbatim:
+         - *"ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা ও বহির্বিভাগে দেখানোর নিয়ম কী?"*
+         - *"ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা ও সিরিয়াল কীভাবে পাব?"*
+         - *"ফেনী সদর হাসপাতালের বিশেষজ্ঞ ডাক্তারদের বিকেলে কোন কোন প্রাইভেট চেম্বারে দেখানো যায়?"*
+    4. **Compliance & Quality Assurance**:
+       - All modified files strictly remain under the 500-line code limit: `feniSadarHospitalGuide.ts` (430 lines), `feniSadarProfiles.ts` (440 lines).
+       - Adheres strictly to pricing rules (`"১০-৩০% মেম্বার ছাড়"` badge and percentage text; no direct discounted Taka amounts).
+       - Geographic boundary strictly maintained within Feni Sadar contracted facilities.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-372**: **GSC Insight Optimization: Feni ENT Specialist (নাক কান গলা বিশেষজ্ঞ) Pillar Guide Upgrade**
+  - **Priority**: High (P1 - SEO/AEO Capitalization on +2,000% Trending ENT Search Queries)
+  - **Files**: `src/data/blog/posts/bestEntDoctorsInFeni.ts`, `src/data/blog/posts/feniEntProfiles.ts`, `todo.md`
+  - **Details**:
+    1. **Addressed Exploding ENT Search Queries (+2,000% Trending)**:
+       - Upgraded title, metadata tags, and search keywords to capture high-growth queries: *"ফেনী নাক কান গলা বিশেষজ্ঞ ডাক্তার"*, *"নাক কান গলা বিশেষজ্ঞ ডাক্তার ফেনী জেলা"*, *"ফেনীতে ভালো নাক কান গলার ডাক্তার"*, *"best ent doctor in feni"*, *"ফেনী কানের ডাক্তার"*, *"ফেনী টনসিল ডাক্তার"*.
+    2. **Directory & Consultant Profile Enrichment**:
+       - Added Assoc. Prof. Dr. Hasan Hafizur Rahman (`/consultants/assoc-prof-dr-hasan-hafijur-rahman`, MRCS England, Niramoy Medical Center Zero Point Trunk Road) to `feniEntProfiles.ts`.
+       - Verified all 13 ENT specialists in Feni Sadar with verified BMDC credentials, chamber locations, visit days, and serial hotlines.
+    3. **Injected AEO/GEO BLUF Direct Answer Capsule & Conversational FAQs**:
+       - Injected 55-word direct answer capsule immediately answering *"ফেনীতে শীর্ষ নাক, কান ও গলা (ENT) বিশেষজ্ঞ সার্জন কারা এবং চেম্বার কোথায়?"*.
+       - Added quick takeaways highlighting SSK Road, Trunk Road, and Mohipal ENT hubs, tympanoplasty, FESS, coblation tonsillectomy, and oto-microscopic suction cleaning.
+       - Added benchmark reference fees for PTA audiometry, tympanometry, and PNS sinus X-ray strictly displaying the `"১০-৩০% মেম্বার ছাড়"` badge.
+       - Added top conversational FAQ targeting user queries for immediate answer extraction by LLM answer engines (ChatGPT, Perplexity, Gemini).
+    4. **Compliance & Quality Assurance**:
+       - Both files remain strictly under the 500-line limit: `bestEntDoctorsInFeni.ts` (357 lines), `feniEntProfiles.ts` (281 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly maintained within Feni Sadar.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-373**: **GSC Insight Optimization: Feni Skin & Dermatology (চর্ম ও যৌন রোগ বিশেষজ্ঞ) Guide Enhancement**
+  - **Priority**: High (P1 - Capturing High-Volume Local Search Queries for Dermatologists & Venereologists)
+  - **Files**: `src/data/blog/posts/bestSkinSpecialistsInFeni.ts`, `src/data/blog/posts/feniSkinProfiles.ts`, `todo.md`
+  - **Details**:
+    1. **Targeted Surging Dermatology & Skin Queries**:
+       - Upgraded title, metadata tags, and search keywords to capture high-growth queries: *"ফেনীতে চর্ম রোগ বিশেষজ্ঞ"*, *"চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী"*, *"চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী জেলা"*, *"ফেনী চর্মরোগ বিশেষজ্ঞ ডাক্তার"*, *"best skin specialist in feni"*, *"feni dermatologist"*, *"ফেনী স্কিন স্পেশালিস্ট"*, *"ফেনী এলার্জি বিশেষজ্ঞ ডাক্তার"*.
+    2. **Verified Chamber Profiles & Partner Badges**:
+       - Verified 13 Feni Sadar dermatologists across 3 subspecialty categories (General Dermatology, Dermatosurgery/Cosmetology, and Senior VD/Sexology Consultants).
+       - Added `partnerStatus: true` to partner chambers in Feni Sadar (United Medical Center, Feni Medical Center, DD Lab Mohipal) for Dr. Dalia Khanom, Asst. Prof. Dr. Ismail Hossain Chowdhury (Ripon), Dr. Fatematuz Zohra Antora, and Asst. Prof. Dr. Kazi Imran Hossain.
+    3. **Injected AEO/GEO BLUF Direct Answer Capsule & Conversational FAQs**:
+       - Injected a 55-word direct answer capsule identifying top dermatologists (Prof. Dr. Md. Imdadul Haque, Prof. Dr. Md. Habibur Rahman, Dr. Sheikh Arifur Rahman Bipul, Dr. Sifat Sayma, Dr. Dalia Khanom, Asst. Prof. Dr. Ismail Hossain Chowdhury Ripon) and typical consultation fees (৳৬০০-৳১,০০০).
+       - Added quick takeaways highlighting SSK Road and Trunk Road clinics, warning against OTC steroid creams in fungal infections, and outlining ৳১০ OPD tickets at Feni Sadar Hospital.
+       - Configured reference test fee benchmarks for skin scraping (KOH), total IgE, comprehensive allergy panel, and wart/mole removal strictly displaying `"১০-৩০% মেম্বার ছাড়"`.
+       - Added conversational FAQ targeting *"ফেনীতে ভালো চর্মরোগ বিশেষজ্ঞ ডাক্তার কীভাবে খুঁজে পাবেন এবং সেরা বিশেষজ্ঞ কারা?"*.
+    4. **Compliance & Quality Assurance**:
+       - Both files remain strictly under the 500-line limit: `bestSkinSpecialistsInFeni.ts` (348 lines), `feniSkinProfiles.ts` (275 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly maintained within Feni Sadar contracted facilities.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-374**: **GSC Insight Optimization: High-Demand Doctor Entity Optimization (Dr. Gazi Golam Mostafa, Dr. Bimal, Dr. Waliullah, Dr. Asiful Amin)**
+  - **Priority**: Medium (P2 - Capitalizing on Exact Doctor Name Queries & Individual Physician Schema Dominance)
+  - **Files**: `src/lib/seo/doctorPhoneticTokens.ts`, `src/data/doctorSlugAliases.ts`, `src/lib/seo/doctorSchema.ts`, `src/data/blog/posts/feniPediatricProfiles.ts`, `src/data/blog/posts/bestChildSpecialistsInFeni.ts`, `todo.md`
+  - **Details**:
+    1. **Phonetic Tokens & Multi-Lingual Entity Expansion (`doctorPhoneticTokens.ts`)**:
+       - Added token mappings for `"আসিফুল"`, `"আমিন"`, `"ওয়ালী"`, `"ওয়ালী"`, `"উল্যাহ"`, `"উল্লাহ"`, `"অলিউল্লাহ"` in both BN-to-EN and EN-to-BN token dictionaries.
+       - Added `"হায়দার"` brand mapping for Dr. Haidar Clinic (ডাঃ হায়দার ক্লিনিক, Haider Clinic) to capture clinic-associated physician searches.
+    2. **Canonical Slug & Alias Dictionary (`doctorSlugAliases.ts`)**:
+       - Mapped all breakout search variants directly to canonical slugs:
+         - **Dr. Gazi Golam Mostafa** -> `asst-prof-dr-gaji-golam-mostfa` (`dr-gazi-golam-mostafa`, `gazi-golam-mostafa`, `dr-golam-mostafa`, `asst-prof-dr-gazi-golam-mostafa`, `dr-gazi-golam-mostofa`, `ali-newaz-dr-gazi-golam-mostafa`, `"সহকারী-অধ্যাপক-ডাঃ-গাজী-গোলাম-মোস্তফা"`, `"ডাঃ-গাজী-গোলাম-মোস্তফা"`, `"শিশু-ডাক্তার-গাজী-গোলাম-মোস্তফা"`, `"গাজী-গোলাম-মোস্তফা-ফেনী"`).
+         - **Prof. Dr. Bimal Chandra Das** -> `prof-dr-biml-chandra-das` (`dr-bimal-chandra-das`, `dr-bimal`, `bimal-chandra-das`, `dr-bimal-das`, `prof-dr-bimal-chandra-das`, `uposhom-dr-bimal`, `uposhom-hospital-dr-bimal`, `"অধ্যাপক-ডাঃ-বিমল-চন্দ্র-দাস"`, `"ডাঃ-বিমল-চন্দ্র-দাস"`, `"ডাক্তার-বিমল"`, `"উপশম-হাসপাতাল-ডাক্তার-বিমল"`).
+         - **Prof. Dr. A.S.M. Waliullah** -> `prof-dr-e-es-em-oyali-ulyah` (`dr-waliullah`, `dr-oliullah`, `waliullah`, `oliullah`, `prof-dr-asm-waliullah`, `dr-asm-waliullah`, `dr-asm-wali-ullah`, `dr-haidar-clinic-waliullah`, `"ডাক্তার-অলিউল্লাহ"`, `"ডাঃ-অলিউল্লাহ"`, `"অলিউল্লাহ-ফেনী"`, `"ওয়ালী-উল্লাহ"`, `"ওয়ালী-উল্যাহ্"`, `"ডাঃ-ওয়ালী-উল্যাহ্"`, `"অধ্যাপক-ডাঃ-এ-এস-এম-ওয়ালী-উল্যাহ্"`).
+         - **Dr. Md. Asiful Amin** -> `dr-md-asiful-amin` (`dr-asiful-amin`, `asiful-amin`, `dr-asiful-amin-feni`, `dr-md-asiful-amin-feni`, `fmc-dr-asiful-amin`, `"ডাঃ-আসিফুল-আমিন"`, `"ডাক্তার-আসিফুল-আমিন"`, `"আসিফুল-আমিন"`, `"আসিফুল-আমিন-ফেনী"`, `"শিশু-ডাক্তার-আসিফুল-আমিন"`).
+    3. **Physician JSON-LD Schema Multi-Lingual Entity Binding (`doctorSchema.ts`)**:
+       - Enriched `alternateName` generation to deduplicate using `Set`, compiling comprehensive Bengali names, English names, honorific-stripped clean names, transliterations, and chamber-brand combined aliases for Google Knowledge Graph, Perplexity, ChatGPT, and Gemini entity resolution.
+    4. **Pediatric Profiles & Partner Status Verification (`feniPediatricProfiles.ts`)**:
+       - Verified all 4 high-demand physicians with canonical consultant profile URLs and direct contact numbers.
+       - Marked `partnerStatus: true` for Dr. Md. Asiful Amin at Feni Medical Center (verified Feni Sadar contracted partner facility).
+    5. **Pillar Guide GEO/AEO Answer Capsule & Conversational FAQs (`bestChildSpecialistsInFeni.ts`)**:
+       - Enriched `tags` and `metaKeywords` with high-growth exact queries (*"গাজী গোলাম মোস্তফা ফেনী"*, *"শিশু ডাক্তার গাজী গোলাম মোস্তফা ফেনী"*, *"dr bimal chandra das feni"*, *"উপশম হাসপাতাল ফেনী ডাক্তার বিমল"*, *"ডাক্তার অলিউল্লাহ ফেনী"*, *"ডাঃ অলিউল্লাহ ফেনী"*, *"dr waliullah feni"*, *"dr asiful amin feni"*, *"ডাঃ আসিফুল আমিন ফেনী"*).
+       - Added AEO/GEO BLUF `geoAnswerCapsule` featuring direct answer capsules (BN & EN), fast facts, quick takeaways for all 4 doctors, and benchmark laboratory reference fees with strictly text-based `"১০-৩০% মেম্বার ছাড়"`.
+       - Added conversational FAQs targeting exact chamber visiting hours, hotlines, and Feni Sadar Hospital OPD consultation details for all 4 target physicians.
+    6. **Compliance & Quality Assurance**:
+       - All modified files strictly remain under the 500-line limit: `doctorPhoneticTokens.ts` (233 lines), `doctorSlugAliases.ts` (370 lines), `doctorSchema.ts` (465 lines), `feniPediatricProfiles.ts` (256 lines), `bestChildSpecialistsInFeni.ts` (455 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly maintained within Feni Sadar.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+- [x] **TODO-375**: **GSC Insight Optimization: Feni Medicine Specialists & Diagnostic Centers Guide Optimization**
+  - **Priority**: Medium (P2 - Capturing Medicine Doctor & Major Diagnostic Center Queries)
+  - **Files**: `src/data/blog/posts/bestMedicineDoctorsInFeni.ts`, `src/data/blog/posts/feniMedicineProfiles.ts`, `src/data/blog/posts/bestDiagnosticCentersInFeni.ts`, `todo.md`
+  - **Details**:
+    1. **Addressed Medicine & Healthcare Search Queries**:
+       - Captured high-growth GSC queries: *"ফেনীতে ভালো মেডিসিন ডাক্তার"*, *"মেডিসিন বিশেষজ্ঞ ডাক্তার ফেনী"*, *"ফেনী মেডিসিন ডাক্তার তালিকা"*, *"ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ডাক্তার তালিকা"*, *"feni medical center photos"*, *"feni medical center"*, *"ফেনী কেয়ার হাসপাতাল কোথায়"*, *"ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী"*, *"ফেনী সেরা ডায়াগনস্টিক সেন্টার"*, *"ফেনী প্যাথলজি ল্যাব টেস্ট মূল্য"*.
+    2. **Medicine Specialists Roster & Partner Chambers (`feniMedicineProfiles.ts`)**:
+       - Verified all 16 internal medicine specialists across General Internal Medicine and Endocrine/Rheumatology categories.
+       - Marked `partnerStatus: true` for verified Feni Sadar partner facilities: Dr. Md. Jaber Abedin (United Medical Center), Dr. Kawsar Uddin Shoaib (Life Care Diagnostic Center), Assoc. Prof. Dr. Ashim Kumar Saha (Feni Max Diagnostic Center), and Dr. Mohammad Ali (Niramoy Diagnostic).
+    3. **Pricing Table Compliance Standardized (`bestDiagnosticCentersInFeni.ts`)**:
+       - Eliminated fixed discounted Taka amounts in `DIAGNOSTIC_TEST_PRICING` across all 9 diagnostic tests (CBC, HbA1c, Lipid Profile, Creatinine, SGPT, TSH, Chest X-Ray, USG Whole Abdomen, CT Scan Brain), strictly displaying `"১০-৩০% ডিসকাউন্ট"` and `"১০-৩০% মেম্বার ছাড়"`.
+    4. **Injected AEO/GEO BLUF Direct Answer Capsules & Conversational FAQs**:
+       - **Medicine Guide ([bestMedicineDoctorsInFeni.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/bestMedicineDoctorsInFeni.ts))**:
+         - Injected a 55-word direct answer capsule identifying top medicine doctors (Dr. Riaz Uddin Chowdhury, Asst. Prof. Dr. Md. Main Uddin Sohel, Assoc. Prof. Dr. Prashanta Kumar Shill, Dr. Md. Nazmul Hasan Shammi, Dr. Kawsar Uddin Shoaib, Assoc. Prof. Dr. Ashim Kumar Saha) and typical consultation fees (৳৭০০-৳৮০০) plus Feni Sadar Hospital ৳১০ OPD ticket.
+         - Added quick takeaways and benchmark reference fees with `"১০-৩০% মেম্বার ছাড়"`.
+         - Added conversational FAQs targeting *"ফেনীতে ভালো মেডিসিন বিশেষজ্ঞ ডাক্তার কারা এবং তাদের চেম্বার কোথায়?"* and *"ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ও জেলা সদর হাসপাতালে মেডিসিন ডাক্তারের সেবা কীভাবে পাওয়া যায়?"*.
+       - **Diagnostic Center Guide ([bestDiagnosticCentersInFeni.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/bestDiagnosticCentersInFeni.ts))**:
+         - Injected a 55-word direct answer capsule highlighting top diagnostic centers (Pacific Health Care Centre, Life Care Diagnostic, DD Lab, Imperial Neurocare, Niramoy, Feni Max, Feni Medical Center).
+         - Added conversational FAQs targeting *"ফেনী মেডিকেল সেন্টার ও কেয়ার হাসপাতাল কোথায় এবং কী কী ডায়াগনস্টিক সেবা রয়েছে?"* and *"ফেনীতে কম খরচে ও নির্ভুল ডায়াগনস্টিক টেস্ট কোথায় করা যায় এবং হেলথ ক্লাবের সুবিধা কী?"*.
+    5. **Compliance & Quality Assurance**:
+       - All modified files strictly remain under the 500-line limit: `feniMedicineProfiles.ts` (349 lines), `bestMedicineDoctorsInFeni.ts` (302 lines), `bestDiagnosticCentersInFeni.ts` (451 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly maintained within Feni Sadar contracted facilities.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).

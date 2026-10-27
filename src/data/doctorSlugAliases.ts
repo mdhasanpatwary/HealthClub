@@ -91,17 +91,46 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "dr-shmishtha-de-2": "dr-shmishtha-de",
 
   // Pediatrics
+  // Dr. Gazi Golam Mostafa
   "dr-gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
   "gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
   "dr-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+  "asst-prof-dr-gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+  "dr-gazi-golam-mostofa": "asst-prof-dr-gaji-golam-mostfa",
+  "ali-newaz-dr-gazi-golam-mostafa": "asst-prof-dr-gaji-golam-mostfa",
+
+  // Prof. Dr. Bimal Chandra Das
+  "dr-bimal-chandra-das": "prof-dr-biml-chandra-das",
+  "dr-bimal": "prof-dr-biml-chandra-das",
+  "bimal-chandra-das": "prof-dr-biml-chandra-das",
+  "dr-bimal-das": "prof-dr-biml-chandra-das",
+  "prof-dr-bimal-chandra-das": "prof-dr-biml-chandra-das",
+  "uposhom-dr-bimal": "prof-dr-biml-chandra-das",
+  "uposhom-hospital-dr-bimal": "prof-dr-biml-chandra-das",
+
+  // Prof. Dr. A.S.M. Waliullah
+  "dr-waliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "dr-oliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "waliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "oliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "prof-dr-asm-waliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "dr-asm-waliullah": "prof-dr-e-es-em-oyali-ulyah",
+  "dr-asm-wali-ullah": "prof-dr-e-es-em-oyali-ulyah",
+  "dr-haidar-clinic-waliullah": "prof-dr-e-es-em-oyali-ulyah",
+
+  // Dr. Md. Asiful Amin
+  "dr-asiful-amin": "dr-md-asiful-amin",
+  "asiful-amin": "dr-md-asiful-amin",
+  "dr-asiful-amin-feni": "dr-md-asiful-amin",
+  "dr-md-asiful-amin-feni": "dr-md-asiful-amin",
+  "fmc-dr-asiful-amin": "dr-md-asiful-amin",
+
+  // Other Pediatrics
   "dr-arman-bin-abdullah": "asst-prof-dr-arman-bin-abdullah",
   "arman-bin-abdullah": "asst-prof-dr-arman-bin-abdullah",
   "dr-jahangir-alam": "assoc-prof-dr-jahanggir-alam",
   "jahangir-alam": "assoc-prof-dr-jahanggir-alam",
   "concept-plus-dr-jahangir-alam": "assoc-prof-dr-jahanggir-alam",
-  "dr-bimal-chandra-das": "prof-dr-biml-chandra-das",
-  "dr-bimal": "prof-dr-biml-chandra-das",
-  "bimal-chandra-das": "prof-dr-biml-chandra-das",
   "dr-md-ziauddin-ahmed": "dr-piyas-kanti-pal",
   "dr-jannatul-ferdous-2": "dr-jannatul-ferdous",
 
@@ -130,6 +159,46 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "dr-mnir-hossain": "dr-md-munir-hossain",
   "dr-monir-hossain": "dr-md-munir-hossain",
   "dr-munir-hossain": "dr-md-munir-hossain",
+
+  // Pediatrics - Bengali Aliases & Search Intent Normalization
+  "সহকারী-অধ্যাপক-ডাঃ-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "সহকারী-অধ্যাপক-ডা-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "ডাঃ-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "ডা-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "ডাক্তার-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "গাজী-গোলাম-মোস্তফা-ফেনী": "asst-prof-dr-gaji-golam-mostfa",
+  "শিশু-ডাক্তার-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+  "আলী-নেওয়াজ-মেডিকেল-হল-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
+
+  "অধ্যাপক-ডাঃ-বিমল-চন্দ্র-দাস": "prof-dr-biml-chandra-das",
+  "অধ্যাপক-ডা-বিমল-চন্দ্র-দাস": "prof-dr-biml-chandra-das",
+  "ডাঃ-বিমল-চন্দ্র-দাস": "prof-dr-biml-chandra-das",
+  "ডা-বিমল-চন্দ্র-দাস": "prof-dr-biml-chandra-das",
+  "ডাক্তার-বিমল-চন্দ্র-দাস": "prof-dr-biml-chandra-das",
+  "ডাক্তার-বিমল": "prof-dr-biml-chandra-das",
+  "ডাঃ-বিমল": "prof-dr-biml-chandra-das",
+  "ডা-বিমল": "prof-dr-biml-chandra-das",
+  "উপশম-হাসপাতাল-ডাক্তার-বিমল": "prof-dr-biml-chandra-das",
+  "উপশম-হাসপাতাল-ডাঃ-বিমল": "prof-dr-biml-chandra-das",
+
+  "ডাক্তার-অলিউল্লাহ": "prof-dr-e-es-em-oyali-ulyah",
+  "ডাঃ-অলিউল্লাহ": "prof-dr-e-es-em-oyali-ulyah",
+  "ডা-অলিউল্লাহ": "prof-dr-e-es-em-oyali-ulyah",
+  "অলিউল্লাহ-ফেনী": "prof-dr-e-es-em-oyali-ulyah",
+  "ওয়ালী-উল্লাহ": "prof-dr-e-es-em-oyali-ulyah",
+  "ওয়ালী-উল্যাহ্": "prof-dr-e-es-em-oyali-ulyah",
+  "ডাঃ-ওয়ালী-উল্যাহ্": "prof-dr-e-es-em-oyali-ulyah",
+  "ডা-ওয়ালী-উল্যাহ্": "prof-dr-e-es-em-oyali-ulyah",
+  "অধ্যাপক-ডাঃ-এ-এস-এম-ওয়ালী-উল্যাহ্": "prof-dr-e-es-em-oyali-ulyah",
+  "অধ্যাপক-ডা-এ-এস-এম-ওয়ালী-উল্যাহ্": "prof-dr-e-es-em-oyali-ulyah",
+
+  "ডাঃ-আসিফুল-আমিন": "dr-md-asiful-amin",
+  "ডা-আসিফুল-আমিন": "dr-md-asiful-amin",
+  "ডাক্তার-আসিফুল-আমিন": "dr-md-asiful-amin",
+  "আসিফুল-আমিন": "dr-md-asiful-amin",
+  "আসিফুল-আমিন-ফেনী": "dr-md-asiful-amin",
+  "শিশু-ডাক্তার-আসিফুল-আমিন": "dr-md-asiful-amin",
 };
 
 /**

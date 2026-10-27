@@ -83,6 +83,7 @@ export const FENI_SKIN_GROUPS: DoctorSpecialtyGroup[] = [
         consultationFeeBn: "৳৭০০",
         consultantProfileUrl: "/consultants/dr-daliya-khanm",
         featuredBadgeBn: "নারী চর্মরোগ বিশেষজ্ঞ ও পিজি ফেলো",
+        partnerStatus: true,
       },
       {
         id: "doc_fenir_542",
@@ -101,6 +102,7 @@ export const FENI_SKIN_GROUPS: DoctorSpecialtyGroup[] = [
         consultationFeeBn: "৳৭০০",
         consultantProfileUrl: "/consultants/asst-prof-dr-ismail-hossain-chowdhury-ripn",
         featuredBadgeBn: "এমডি (বিএসএমএমইউ) ও সহকারী অধ্যাপক",
+        partnerStatus: true,
       },
     ],
   },
@@ -147,6 +149,7 @@ export const FENI_SKIN_GROUPS: DoctorSpecialtyGroup[] = [
         consultationFeeBn: "৳৮০০",
         consultantProfileUrl: "/consultants/dr-fatematuj-johra-ontra",
         featuredBadgeBn: "লেজার ও এসথেটিক ফেলো (USA & Thailand)",
+        partnerStatus: true,
       },
       {
         id: "doc_fenir_625",
@@ -165,6 +168,7 @@ export const FENI_SKIN_GROUPS: DoctorSpecialtyGroup[] = [
         consultationFeeBn: "৳৮০০",
         consultantProfileUrl: "/consultants/asst-prof-dr-kaji-imran-hossain",
         featuredBadgeBn: "বিভাগীয় প্রধান ও হেয়ার ফল স্পেশালিস্ট",
+        partnerStatus: true,
       },
       {
         id: "doc_fenir_438",

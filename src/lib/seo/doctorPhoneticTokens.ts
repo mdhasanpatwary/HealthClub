@@ -110,6 +110,13 @@ export const BN_TO_EN_TOKEN_MAP: Record<string, string[]> = {
   "জোবায়ের": ["Zobayer", "Jobayer", "Zubair", "Zubayer"],
   "জাবের": ["Jaber", "Zaber"],
   "আবেদীন": ["Abedin", "Abedeen"],
+  "আসিফুল": ["Asiful", "Ashiful"],
+  "আমিন": ["Amin"],
+  "ওয়ালী": ["Wali", "Waliullah", "Oliullah"],
+  "ওয়ালী": ["Wali", "Waliullah", "Oliullah"],
+  "উল্যাহ": ["Ullah", "Ulyah"],
+  "উল্লাহ": ["Ullah", "Ulyah"],
+  "অলিউল্লাহ": ["Oliullah", "Waliullah"],
 };
 
 export const EN_TO_BN_TOKEN_MAP: Record<string, string[]> = {
@@ -190,6 +197,12 @@ export const EN_TO_BN_TOKEN_MAP: Record<string, string[]> = {
   zobayer: ["জোবায়ের", "জোবায়ের"],
   jobayer: ["জোবায়ের", "জোবায়ের"],
   zubair: ["জোবায়ের", "জোবায়ের"],
+  asiful: ["আসিফুল"],
+  ashiful: ["আসিফুল"],
+  amin: ["আমিন"],
+  waliullah: ["ওয়ালী উল্লাহ", "অলিউল্লাহ", "ওয়ালী উল্যাহ্", "ওয়ালী উল্যাহ"],
+  oliullah: ["অলিউল্লাহ", "ওয়ালী উল্লাহ", "ওয়ালী উল্যাহ্"],
+  wali: ["ওয়ালী", "ওয়ালী"],
 };
 
 /**
@@ -210,6 +223,7 @@ export const FENI_CHAMBER_BRANDS_MAP: Record<string, string[]> = {
   "আলী নেওয়াজ": ["আলী নেওয়াজ", "আলী নেওয়াজ মেডিকেল হল", "Ali Newaz", "আলী নেওয়াজ ফেনী"],
   "মেডিকেল সেন্টার": ["ফেনী মেডিকেল সেন্টার", "Feni Medical Center", "মেডিকেল সেন্টার ফেনী"],
   "হায়দার": ["হায়দার ক্লিনিক", "ডাক্তার হায়দার ক্লিনিক", "Haider Clinic", "ডাঃ হায়দার ক্লিনিক"],
+  "হায়দার": ["হায়দার ক্লিনিক", "ডাক্তার হায়দার ক্লিনিক", "Haider Clinic", "ডাঃ হায়দার ক্লিনিক"],
   "এস. এ": ["এস. এ. ডায়াগনস্টিক", "এস এ ডায়াগনস্টিক", "SA Diagnostic", "এস.এ. ডায়াগনস্টিক"],
   "এস.এ": ["এস. এ. ডায়াগনস্টিক", "এস এ ডায়াগনস্টিক", "SA Diagnostic"],
   "সদর হাসপাতাল": ["ফেনী সদর হাসপাতাল", "সদর হাসপাতাল ফেনী", "Feni Sadar Hospital"],

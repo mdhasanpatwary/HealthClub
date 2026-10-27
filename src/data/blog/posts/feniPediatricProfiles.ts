@@ -164,6 +164,7 @@ export const FENI_PEDIATRIC_GROUPS: DoctorSpecialtyGroup[] = [
         consultationFeeBn: "৳৭০০",
         consultantProfileUrl: "/consultants/dr-md-asiful-amin",
         featuredBadgeBn: "এফসিপিএস (শিশু) ও ফেনী সদর হাসপাতাল",
+        partnerStatus: true,
       },
       {
         id: "doc_fenir_821",

@@ -29,8 +29,11 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
     "ফেনীর সেরা মেডিসিন ডাক্তার",
     "ফেনী মেডিসিন বিশেষজ্ঞ তালিকা",
     "Best Medicine Doctor in Feni",
+    "ফেনীতে ভালো মেডিসিন ডাক্তার",
+    "মেডিসিন বিশেষজ্ঞ ডাক্তার ফেনী",
     "ফেনী ডাক্তার চেম্বার সিরিয়াল",
     "ইন্টারনাল মেডিসিন ফেনী",
+    "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ডাক্তার তালিকা",
     "ডিডি ল্যাব ফেনী ডাক্তার",
     "ইবনে সিনা ফেনী ডাক্তার",
     "Health Club Feni",
@@ -41,6 +44,11 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
     "internal medicine doctor in feni",
     "feni doctor chamber serial number",
     "top medicine specialist in feni",
+    "ফেনীতে ভালো মেডিসিন ডাক্তার",
+    "মেডিসিন বিশেষজ্ঞ ডাক্তার ফেনী",
+    "ফেনী মেডিসিন ডাক্তার তালিকা",
+    "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ডাক্তার তালিকা",
+    "feni medical center doctor list",
     "dd lab feni medicine doctor",
     "ibn sina feni medicine specialist",
     "labaid feni medicine doctor",
@@ -48,7 +56,6 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
     "ফেনী মেডিসিন বিশেষজ্ঞ তালিকা",
     "ফেনী ডাক্তার চেম্বার সিরিয়াল",
     "ফেনী ইন্টারনাল মেডিসিন বিশেষজ্ঞ",
-  
     "best medicine specialists in feni",
     "internal medicine specialist in feni",
     "general physician in feni",
@@ -56,6 +63,51 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
     "feni medicine doctor list",
     "medicine consultant chamber feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত মেডিসিন বিশেষজ্ঞদের মধ্যে রয়েছেন ডাঃ রিয়াজ উদ্দিন চৌধুরী (ডিডি ল্যাব), সহকারী অধ্যাপক ডাঃ মোঃ মাঈন উদ্দিন সোহেল (নিউ ইবনে সিনা), সহযোগী অধ্যাপক ডা. প্রশান্ত কুমার শীল (নিউ ইবনে সিনা), ডাঃ মো: নাজমুল হাসান সাম্মি (ডিডি ল্যাব), ডাঃ কাওসার উদ্দিন শোয়াইব (লাইফ কেয়ার) এবং সহযোগী অধ্যাপক ডাঃ অসীম কুমার সাহা (ফেনী ম্যাক্স)। বিশেষজ্ঞ কনসালটেশন ফি সাধারণত ৳৭০০-৳৮০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে মেডিসিন কনসালটেশন পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered internal medicine specialists in Feni include Dr. Riaz Uddin Chowdhury (DD Lab), Asst. Prof. Dr. Md. Main Uddin Sohel (New Ibn Sina), Assoc. Prof. Dr. Prashanta Kumar Shill (New Ibn Sina), Dr. Md. Nazmul Hasan Shammi (DD Lab), Dr. Kawsar Uddin Shoaib (Life Care), and Assoc. Prof. Dr. Ashim Kumar Saha (Feni Max). Private consultation fees range from ৳700 to ৳800, while Feni Sadar Hospital OPD offers care at ৳10.",
+    quickTakeawaysBn: [
+      "ফেনী শহরের প্রধান মেডিসিন চেম্বারগুলো এসএসকে রোড (ডিডি ল্যাব, ইউনাইটেড মেডিকেল সেন্টার), মহিপাল মোড় (নিউ ইবনে সিনা) এবং ট্রাঙ্ক রোডে (লাইফ কেয়ার, ফেনী ম্যাক্স, নিরাময়) অবস্থিত।",
+      "দীর্ঘমেয়াদী জ্বর, অনিয়ন্ত্রিত ডায়াবেটিস, উচ্চ রক্তচাপ, পেটের গ্যাস বা লিভারের সমস্যায় শুরুতেই ইন্টারনাল মেডিসিন বিশেষজ্ঞ দেখানো উচিত।",
+      "ফেনী জেলা সদর হাসপাতালের মেডিসিন ওপিডি কাউন্টারে সকাল ৮:৩০ থেকে ১০ টাকার সরকারি টিকেটে সিনিয়র কনসালটেন্টদের পরামর্শ নেওয়া যায়।",
+      "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ও ফেনী ডায়াবেটিক সমিতিতে নিয়মিত হৃদরোগ ও ডায়াবেটিস মেডিসিন ক্লিনিক পরিচালিত হয়।",
+      "হেলথ ক্লাব কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক ল্যাবে সিবিসি, লিপিড প্রোফাইল, ক্রিয়েটিনিন, এসজিপিটি ও এক্স-রে টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "মেডিসিন বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Medicine Specialist Consultation Fee",
+        regularPriceRangeBn: "৳৭০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কমপ্লিট ব্লাড কাউন্ট (CBC with ESR)",
+        serviceNameEn: "Complete Blood Count (CBC with ESR)",
+        regularPriceRangeBn: "৳৩৫০ - ৳৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "সিরাম ক্রিয়েটিনিন টেস্ট (Kidney Function)",
+        serviceNameEn: "Serum Creatinine Test",
+        regularPriceRangeBn: "৳৩০০ - ৳৪৫০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এসজিপিটি / এলটি টেস্ট (Liver Screening)",
+        serviceNameEn: "SGPT / ALT Liver Test",
+        regularPriceRangeBn: "৳৩৫০ - ৳৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এইচবিএ১সি (HbA1c - ৩ মাসের ডায়াবেটিস)",
+        serviceNameEn: "HbA1c Glycated Hemoglobin",
+        regularPriceRangeBn: "৳৭০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+  },
   keyHighlightsBn: [
     "প্যাসিফিক হেলথ কেয়ার সেন্টার, লাইফ কেয়ার ডায়াগনস্টিক ও ইম্পেরিয়াল নিউরোকেয়ারের মতো হেলথ ক্লাব পার্টনার এবং অন্যান্য শীর্ষ প্রতিষ্ঠানে কর্মরত মেডিসিন বিশেষজ্ঞদের অগ্রাধিকারভিত্তিক তালিকা।",
     "প্রেসক্রিপশন অনুযায়ী পার্টনার হাসপাতালে প্রয়োজনীয় প্যাথলজি, এক্স-রে, ইউএসজি ও টেস্টে ১০-৩০% নিশ্চিত হেলথ ক্লাব মেম্বার ছাড়।",
@@ -222,6 +274,22 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
         "হেলথ ক্লাব প্ল্যাটফর্মে প্রতিটি ডাক্তারের সঠিক চেম্বার লোকেশন ও সরাসরি সিরিয়াল নম্বর দেওয়া রয়েছে। এছাড়া ডাক্তার কোনো প্যাথলজিক্যাল বা রেডিওলজিক্যাল টেস্ট দিলে আমাদের পার্টনার প্রতিষ্ঠানে (যেমন: প্যাসিফিক হেলথ কেয়ার সেন্টার, লাইফ কেয়ার ডায়াগনস্টিক, ইম্পেরিয়াল নিউরোকেয়ার ও ফেনি ম্যাক্স) আপনার ডিজিটাল হেলথ ক্লাব কার্ড প্রদর্শন করে ১০% থেকে ৩০% পর্যন্ত তাৎক্ষণিক ছাড় উপভোগ করতে পারবেন।",
       answerEn:
         "Health Club provides direct serial contacts and verified profiles. Furthermore, members enjoy 10% to 30% instant discounts on diagnostic tests prescribed by these doctors at partner facilities such as Pacific Health Care Centre, Life Care Diagnostic, Imperial Neurocare, and Feni Max Diagnostic.",
+    },
+    {
+      questionBn: "ফেনীতে ভালো মেডিসিন বিশেষজ্ঞ ডাক্তার কারা এবং তাদের চেম্বার কোথায়?",
+      questionEn: "Who are the best internal medicine specialists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ মেডিসিন চিকিৎসকদের মধ্যে রয়েছেন ডাঃ রিয়াজ উদ্দিন চৌধুরী (ডিডি ল্যাব, শনি-বৃহস্পতি বিকাল ৩টা - রাত ৮টা), সহকারী অধ্যাপক ডাঃ মোঃ মাঈন উদ্দিন সোহেল (নিউ ইবনে সিনা, বৃহস্পতি ও শুক্রবার বিকাল ৪টা - রাত ৮:৩০), সহযোগী অধ্যাপক ডা. প্রশান্ত কুমার শীল (নিউ ইবনে সিনা, শনি-বৃহস্পতি বিকাল ৪টা - রাত ৮টা), ডাঃ মো: নাজমুল হাসান সাম্মি (ডিডি ল্যাব, শনি-বৃহস্পতি বিকাল ৫টা - রাত ৮:৩০), ডাঃ কাওসার উদ্দিন শোয়াইব (লাইফ কেয়ার, প্রতিদিন বিকাল ৩টা - সন্ধ্যা ৭টা) এবং সহযোগী অধ্যাপক ডাঃ অসীম কুমার সাহা (ফেনী ম্যাক্স, শনি-বৃহস্পতি বিকাল ৪টা - রাত ৮টা)।",
+      answerEn:
+        "Leading medicine doctors include Dr. Riaz Uddin Chowdhury (DD Lab, Sat-Thu 3-8 PM), Asst. Prof. Dr. Md. Main Uddin Sohel (New Ibn Sina, Thu-Fri 4-8:30 PM), Assoc. Prof. Dr. Prashanta Kumar Shill (New Ibn Sina, Sat-Thu 4-8 PM), Dr. Md. Nazmul Hasan Shammi (DD Lab, Sat-Thu 5-8:30 PM), Dr. Kawsar Uddin Shoaib (Life Care, daily 3-7 PM), and Assoc. Prof. Dr. Ashim Kumar Saha (Feni Max, Sat-Thu 4-8 PM).",
+    },
+    {
+      questionBn: "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী ও জেলা সদর হাসপাতালে মেডিসিন ডাক্তারের সেবা কীভাবে পাওয়া যায়?",
+      questionEn: "How to consult medicine doctors at National Heart Foundation Feni and Sadar Hospital?",
+      answerBn:
+        "২৫০ শয্যা ফেনী আধুনিক জেলা সদর হাসপাতালের বহির্বিভাগে সরকারি কর্মদিবসে সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত মাত্র ১০ টাকার টিকেটে অভিজ্ঞ মেডিসিন কনসালটেন্টদের পরামর্শ নেওয়া যায়। এছাড়া ন্যাশনাল হার্ট ফাউন্ডেশন ফেনীতে (হাসপাতাল রোড) কার্ডিওভাসকুলার ও ইন্টারনাল মেডিসিন বিশেষজ্ঞগণ বিশেষ কনসালটেশন শিডিউলে চেম্বার পরিচালনা করেন。",
+      answerEn:
+        "Feni Sadar Hospital OPD offers senior medicine consultations on government workdays (8:30 AM - 2:30 PM) with a ৳10 ticket. At National Heart Foundation Feni (Hospital Road), internal medicine and cardiovascular specialists provide outpatient consultations on designated clinic schedules.",
     },
   ],
   relatedSlugs: [

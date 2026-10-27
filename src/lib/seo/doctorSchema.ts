@@ -271,11 +271,15 @@ export function generateDoctorJsonLd(
     "@type": "Physician",
     "@id": `${profileUrl}#physician`,
     name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
-    alternateName: [
-      doctor.name,
-      ...(doctor.nameEn ? [doctor.nameEn] : []),
-      ...transliterationAliases,
-    ],
+    alternateName: Array.from(
+      new Set(
+        [
+          doctor.name,
+          ...(doctor.nameEn ? [doctor.nameEn] : []),
+          ...transliterationAliases,
+        ].filter((item): item is string => Boolean(item && item.trim().length > 0))
+      )
+    ),
     url: profileUrl,
     image: imageUrl,
     telephone: primaryPhoneIntl,

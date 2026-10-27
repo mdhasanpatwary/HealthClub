@@ -300,9 +300,9 @@ export function BlogPostDetailView({
                 />
               )}
 
-              {/* Health Club Member Discount Banner (Hidden for pure emergency public directory guides) */}
+              {/* Health Club Member Discount Banner & Probashi Concierge (Hidden for pure emergency public directory guides) */}
               {post.slug !== "feni-ambulance-and-oxygen-service-guide" && (
-                <BlogMembershipBanner />
+                <BlogMembershipBanner sourceSlug={post.slug} sourceTitle={title} />
               )}
 
               {/* Emergency Hotline Directory */}

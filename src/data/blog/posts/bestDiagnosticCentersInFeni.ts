@@ -140,8 +140,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Complete Blood Count (CBC)",
     categoryBn: "হেমাটোলজি / রক্ত পরীক্ষা",
     regularPriceRangeBn: "৳৪০০ - ৳৫০০",
-    memberPriceRangeBn: "৳২৮০ - ৳৩৫০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "২ - ৩ ঘণ্টা",
   },
   {
@@ -149,8 +149,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Glycated Hemoglobin (HbA1c)",
     categoryBn: "ডায়াবেটিস ও বায়োকেমিস্ট্রি",
     regularPriceRangeBn: "৳৮০০ - ৳১,০০০",
-    memberPriceRangeBn: "৳৫৬০ - ৳৭০০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "৩ - ৪ ঘণ্টা",
   },
   {
@@ -158,8 +158,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Lipid Profile (Cholesterol, Triglyceride)",
     categoryBn: "কার্ডিয়াক ও লিপিড প্যানেল",
     regularPriceRangeBn: "৳৯০০ - ৳১,২০০",
-    memberPriceRangeBn: "৳৬৩০ - ৳৮৪০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "৩ - ৪ ঘণ্টা",
   },
   {
@@ -167,8 +167,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Serum Creatinine (Kidney Function)",
     categoryBn: "কিডনি ফাংশন টেস্ট",
     regularPriceRangeBn: "৳৩৫০ - ৳৪৫০",
-    memberPriceRangeBn: "৳২৪৫ - ৳৩১৫",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "২ ঘণ্টা",
   },
   {
@@ -176,8 +176,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "SGPT / ALT (Liver Function)",
     categoryBn: "লিভার ফাংশন টেস্ট",
     regularPriceRangeBn: "৳৪০০ - ৳৫০০",
-    memberPriceRangeBn: "৳২৮০ - ৳৩৫০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "২ - ৩ ঘণ্টা",
   },
   {
@@ -185,8 +185,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Serum TSH (Thyroid Profile)",
     categoryBn: "হরমোন অ্যানালাইসিস",
     regularPriceRangeBn: "৳৬০০ - ৳৮০০",
-    memberPriceRangeBn: "৳৪২০ - ৳৫৬০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "একই দিনে",
   },
   {
@@ -194,8 +194,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "Digital Chest X-Ray (P/A View)",
     categoryBn: "ডিজিটাল রেডিওলজি",
     regularPriceRangeBn: "৳৫০০ - ৳৭০০",
-    memberPriceRangeBn: "৳৩৭৫ - ৳৫২৫",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "৩০ মিনিট",
   },
   {
@@ -203,8 +203,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "USG of Whole Abdomen",
     categoryBn: "সোনোগ্রাফি / ইমেজিং",
     regularPriceRangeBn: "৳১,২০০ - ৳১,৬০০",
-    memberPriceRangeBn: "৳৯০০ - ৳১,২০০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "তাৎক্ষণিক রিপোর্ট",
   },
   {
@@ -212,8 +212,8 @@ export const DIAGNOSTIC_TEST_PRICING: DiagnosticTestPriceItem[] = [
     testNameEn: "CT Scan of Brain",
     categoryBn: "অ্যাডভান্সড নিউরো ইমেজিং",
     regularPriceRangeBn: "৳৪,০০০ - ৳৫,৫০০",
-    memberPriceRangeBn: "৳৩,২০০ - ৳৪,৪০০",
-    discountPercentageBn: "বিশেষ মেম্বার ছাড়",
+    memberPriceRangeBn: "১০-৩০% ডিসকাউন্ট",
+    discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
     turnaroundTimeBn: "২৪ ঘণ্টা",
   },
 ];
@@ -246,6 +246,10 @@ export const BEST_DIAGNOSTIC_CENTERS_IN_FENI: BlogPost = {
     "ফেনীর সেরা ডায়াগনস্টিক সেন্টার",
     "ফেনী প্যাথলজি ল্যাব",
     "Best Diagnostic Center Feni",
+    "feni medical center photos",
+    "feni medical center",
+    "ফেনী কেয়ার হাসপাতাল কোথায়",
+    "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী",
     "ফেনী সিটি স্ক্যান",
     "ফেনী আল্ট্রাসনোগ্রাফি",
     "ডিজিটাল এক্স-রে ফেনী",
@@ -258,6 +262,12 @@ export const BEST_DIAGNOSTIC_CENTERS_IN_FENI: BlogPost = {
     "top diagnostic center feni",
     "feni pathology lab list",
     "feni blood test price",
+    "feni medical center photos",
+    "feni medical center",
+    "ফেনী কেয়ার হাসপাতাল কোথায়",
+    "ন্যাশনাল হার্ট ফাউন্ডেশন ফেনী",
+    "ফেনী সেরা ডায়াগনস্টিক সেন্টার",
+    "ফেনী প্যাথলজি ল্যাব টেস্ট মূল্য",
     "ct scan cost in feni",
     "mri center feni",
     "ultrasound in feni",
@@ -266,11 +276,8 @@ export const BEST_DIAGNOSTIC_CENTERS_IN_FENI: BlogPost = {
     "medinova feni",
     "al kamy diagnostic feni",
     "dd lab feni",
-    "ফেনীর সেরা ডায়াগনস্টিক সেন্টার",
-    "ফেনী প্যাথলজি ল্যাব",
     "ফেনী রক্ত পরীক্ষা খরচ",
     "ফেনী সিটি স্ক্যান খরচ",
-  
     "top diagnostic centers in feni",
     "pathology lab in feni",
     "medical test lab feni",
@@ -278,6 +285,51 @@ export const BEST_DIAGNOSTIC_CENTERS_IN_FENI: BlogPost = {
     "ct scan mri center feni",
     "diagnostic lab feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবগুলোর মধ্যে রয়েছে প্যাসিফিক হেলথ কেয়ার সেন্টার, লাইফ কেয়ার ডায়াগনস্টিক, ডিডি ল্যাব, ইম্পেরিয়াল নিউরোকেয়ার, নিরাময় ডায়াগনস্টিক, ফেনি ম্যাক্স এবং ফেনী মেডিকেল সেন্টার। এগুলো এসএসকে রোড, ট্রাঙ্ক রোড ও মহিপাল করিডোরে অবস্থিত। হেলথ ক্লাব মেম্বারশিপ কার্ডধারীরা অফিশিয়াল পার্টনার ল্যাবে সিবিসি, লিপিড, ইউএসজি ও এক্স-রে পরীক্ষায় ১০-৩০% নিশ্চিত মেম্বার ছাড় পান।",
+    directAnswerEn:
+      "Leading diagnostic centers and clinical pathology labs in Feni include Pacific Health Care Centre, Life Care Diagnostic, DD Lab, Imperial Neurocare, Niramoy Diagnostic, Feni Max, and Feni Medical Center. Health Club members receive 10-30% discounts on pathology, 4D ultrasound, and digital X-rays across certified partner labs.",
+    quickTakeawaysBn: [
+      "এসএসকে রোড ও ট্রাঙ্ক রোড ফেনী শহরের প্রধান ডায়াগনস্টিক হাব যেখানে বেশিরভাগ স্বয়ংক্রিয় ল্যাব ও আল্ট্রাসাউন্ড সেন্টার অবস্থিত।",
+      "রক্তের সাধারণ পরীক্ষা (সিবিসি, সুগার, লিপিড, ক্রিয়েটিনিন) অটোমেটেড রোবোটিক অ্যানালাইজারে ২-৩ ঘণ্টার মধ্যে রিপোর্ট পাওয়া যায়।",
+      "ফেনী ডায়াবেটিক সমিতি ল্যাব ও সদর হাসপাতালে সরকারি ভর্তুকি মূল্যে স্বল্প খরচে মানসম্মত ল্যাব টেস্ট করা সম্ভব।",
+      "সিটি স্ক্যান ও উচ্চতর ইমেজিংয়ের জন্য মেডিনোভা ও আল-কেমী হাসপাতাল কার্যকর রেফারেল সেবা প্রদান করে।",
+      "হেলথ ক্লাব মেম্বাররা অফিসিয়াল পার্টনার সেন্টারে ডিজিটাল মেম্বার কার্ড দেখিয়ে সরাসরি ১০-৩০% ক্যাশ ডিসকাউন্ট উপভোগ করতে পারেন।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "কমপ্লিট ব্লাড কাউন্ট (CBC with ESR)",
+        serviceNameEn: "Complete Blood Count (CBC with ESR)",
+        regularPriceRangeBn: "৳৩৫০ - ৳৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এইচবিএ১সি টেস্ট (HbA1c ডায়াবেটিস)",
+        serviceNameEn: "HbA1c Glycated Hemoglobin",
+        regularPriceRangeBn: "৳৭০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "লিপিড প্রোফাইল (Lipid Profile)",
+        serviceNameEn: "Lipid Profile Panel",
+        regularPriceRangeBn: "৳৮০০ - ৳১,২০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডিজিটাল চেস্ট এক্স-রে (Digital Chest X-Ray)",
+        serviceNameEn: "Digital Chest X-Ray P/A View",
+        regularPriceRangeBn: "৳৫০০ - ৳৭০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "আল্ট্রাসনোগ্রাফি - হোল অ্যাবডোমেন (USG)",
+        serviceNameEn: "USG of Whole Abdomen",
+        regularPriceRangeBn: "৳১,২০০ - ৳১,৬০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+  },
   keyHighlightsBn: [
     "ফেনী শহরের শীর্ষ ১০টি ডায়াগনস্টিক সেন্টারের যাচাইকৃত সরঞ্জাম, ঠিকানা ও যোগাযোগ নম্বর।",
     "সিটি স্ক্যান, ৪ডি আল্ট্রাসাউন্ড, ডিজিটাল এক্স-রে ও অটোমেটেড প্যাথলজির প্রযুক্তিগত তুলনামূলক ম্যাট্রিক্স।",
@@ -370,6 +422,22 @@ export const BEST_DIAGNOSTIC_CENTERS_IN_FENI: BlogPost = {
         "হ্যাঁ, পপুলার ডায়াগনস্টিক, ল্যাবএইড ও ডিডি ল্যাবে ফোন করে আগে জানালে তাদের প্রশিক্ষিত ফ্লেবোটোমিস্টরা প্রবীণ বা শয্যাশায়ী রোগীদের বাসা থেকে রক্তের নমুনা সংগ্রহ করে নিয়ে আসেন।",
       answerEn:
         "Yes, diagnostic centers such as Popular, LabAid, and DD Lab provide home sample collection services for elderly or bedridden patients upon prior phone booking.",
+    },
+    {
+      questionBn: "ফেনী মেডিকেল সেন্টার ও কেয়ার হাসপাতাল কোথায় এবং কী কী ডায়াগনস্টিক সেবা রয়েছে?",
+      questionEn: "Where are Feni Medical Center and Care Hospital located and what diagnostic facilities do they offer?",
+      answerBn:
+        "ফেনী মেডিকেল সেন্টার জহিরিয়া মসজিদের পশ্চিম পাশে, শহীদ শহীদুল্লাহ কায়সার (এসএসকে) রোডে অবস্থিত। এখানে সার্বক্ষণিক অভিজ্ঞ প্যাথলজিস্টদের তত্ত্বাবধানে রক্তের অটোমেটেড টেস্ট, ৪ডি কালার ডপলার আল্ট্রাসনোগ্রাফি, ডিজিটাল এক্স-রে ও ইসিজি সেবা চালু রয়েছে। এছাড়া ট্রাঙ্ক রোড ও মহিপাল এলাকায় কেয়ার ডায়াগনস্টিক অ্যান্ড কনসালটেশন হাবগুলো সাধারণ রোগীদের জন্য বিশেষজ্ঞ চেম্বার ও নিয়মিত প্যাথলজি সেবা প্রদান করে।",
+      answerEn:
+        "Feni Medical Center is located on SSK Road, west of Johuria Mosque. It offers automated biochemistry, 4D color Doppler ultrasound, high-frequency digital X-rays, and ECG under registered pathologists. Care diagnostic facilities along Trunk Road and Mohipal provide outpatient specialist chambers and routine lab screening.",
+    },
+    {
+      questionBn: "ফেনীতে কম খরচে ও নির্ভুল ডায়াগনস্টিক টেস্ট কোথায় করা যায় এবং হেলথ ক্লাবের সুবিধা কী?",
+      questionEn: "Where can patients get reliable diagnostic tests at affordable costs in Feni and what are the Health Club benefits?",
+      answerBn:
+        "ফেনী আধুনিক সদর হাসপাতাল ও ফেনী ডায়াবেটিক সমিতি ল্যাবে সরকারি ভর্তুকিতে নামমাত্র মূল্যে রুটিন রক্ত ও ইউরিন পরীক্ষা করা যায়। এছাড়া বেসরকারি ল্যাবগুলোর মধ্যে হেলথ ক্লাবের অফিসিয়াল পার্টনার সেন্টারে (প্যাসিফিক হেলথ কেয়ার সেন্টার, লাইফ কেয়ার ডায়াগনস্টিক, ইম্পেরিয়াল নিউরোকেয়ার, নিরাময় ডায়াগনস্টিক ও ফেনি ম্যাক্স) ডিজিটাল মেম্বার কার্ড প্রদর্শন করলে প্যাথলজি ও রেডিওলজিতে সরাসরি ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Subsidized high-quality tests are available at Feni Sadar Hospital and Feni Diabetic Association Lab. For private diagnostic testing, Health Club members save 10% to 30% instantly on all pathology, digital X-rays, and ultrasounds at certified partner centers (Pacific Health Care, Life Care, Imperial Neurocare, Niramoy, Feni Max).",
     },
   ],
   relatedSlugs: [

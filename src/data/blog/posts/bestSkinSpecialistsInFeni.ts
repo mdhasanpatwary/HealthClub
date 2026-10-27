@@ -3,8 +3,8 @@ import { FENI_SKIN_GROUPS } from "./feniSkinProfiles";
 
 export const BEST_SKIN_SPECIALISTS_IN_FENI: BlogPost = {
   slug: "best-skin-specialists-in-feni",
-  titleBn: "ফেনীর সেরা চর্ম, এলার্জি ও যৌন রোগ বিশেষজ্ঞ ডাক্তার ও চেম্বার সিরিয়াল ২০২৬ | Best Skin Specialists in Feni",
-  titleEn: "Best Dermatologists & Skin/VD Specialists in Feni (2026) - Chamber Directory, Fungal & Allergy Care Guide",
+  titleBn: "ফেনী চর্মরোগ বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬: সেরা চর্ম, এলার্জি ও যৌন রোগ বিশেষজ্ঞ | Best Dermatologist in Feni",
+  titleEn: "Best Dermatologists & Skin Specialists in Feni (2026) - Chamber Directory, Allergy & Fungal Care Guide",
   excerptBn:
     "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত চর্ম, অ্যালার্জি, যৌন রোগ (VD) ও কসমেটিক লেজার সার্জনদের তালিকা, চেম্বার লোকেশন, সরাসরি সিরিয়াল নম্বর, দাদ/একজিমা চিকিৎসা ও স্কিন টেস্ট খরচের পূর্ণাঙ্গ গাইড।",
   excerptEn:
@@ -13,7 +13,7 @@ export const BEST_SKIN_SPECIALISTS_IN_FENI: BlogPost = {
   categoryNameBn: "চর্ম ও এলার্জি সেবা গাইড",
   categoryNameEn: "Dermatology & Skin Care",
   publishedDate: "2026-03-19",
-  modifiedDate: "2026-09-19",
+  modifiedDate: "2026-10-27",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -26,19 +26,28 @@ export const BEST_SKIN_SPECIALISTS_IN_FENI: BlogPost = {
   coverImage: "/images/blog/best-skin-specialists-feni.webp",
   coverImageAlt: "Best Dermatologists and Skin VD Specialists in Feni Directory 2026 - Health Club",
   tags: [
+    "ফেনীতে চর্ম রোগ বিশেষজ্ঞ",
+    "চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী",
+    "চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী জেলা",
+    "ফেনী চর্মরোগ বিশেষজ্ঞ ডাক্তার",
     "ফেনী চর্ম বিশেষজ্ঞ ডাক্তার",
     "ফেনীর সেরা চর্ম ও যৌন রোগ বিশেষজ্ঞ",
     "feni skin specialist doctor",
     "feni dermatologist",
+    "best skin specialist in feni",
     "ফেনী স্কিন স্পেশালিস্ট",
     "ফেনী এলার্জি বিশেষজ্ঞ ডাক্তার",
-    "ফেনী চর্ম বিশেষজ্ঞ চেম্বার ও সিরিয়াল",
     "Health Club Feni Dermatology",
   ],
   metaKeywords: [
+    "ফেনীতে চর্ম রোগ বিশেষজ্ঞ",
+    "চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী",
+    "চর্মরোগ বিশেষজ্ঞ ডাক্তার ফেনী জেলা",
+    "ফেনী চর্মরোগ বিশেষজ্ঞ ডাক্তার",
     "feni skin specialist doctor",
     "ফেনীর সেরা চর্ম ও যৌন রোগ বিশেষজ্ঞ ডাক্তার",
     "feni dermatologist",
+    "best skin specialist in feni",
     "ফেনী স্কিন স্পেশালিস্ট",
     "ফেনী এলার্জি বিশেষজ্ঞ ডাক্তার",
     "ফেনী চর্ম বিশেষজ্ঞ চেম্বার ও সিরিয়াল",
@@ -48,14 +57,64 @@ export const BEST_SKIN_SPECIALISTS_IN_FENI: BlogPost = {
     "ফেনী লেজার স্কিন চিকিৎসা",
     "ফেনী যৌন রোগ ডাক্তার",
     "top dermatologists in feni",
-  
     "best skin specialists in feni",
     "dermatologists in feni",
     "skin doctor in feni",
     "skin and vd specialist in feni",
-    "allergy specialist doctor in feni",
-    "fungal infection specialist feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীতে শীর্ষ চর্ম, এলার্জি ও যৌন রোগ (VD) বিশেষজ্ঞ চিকিৎসকদের মধ্যে রয়েছেন অধ্যাপক ডা. মো. ইমদাদুল হক (ফেনী ম্যাক্স), অধ্যাপক ডা. মো. হাবিবুর রহমান (শেভরন), ডা. শেখ আরিফুর রহমান বিপুল (ডিডি ল্যাব মহিপাল), ডা. সিফাত সায়মা (ডিডি ল্যাব), ডা. ডালিয়া খানম (ইউনাইটেড মেডিকেল সেন্টার) এবং সহকারী অধ্যাপক ডা. ইসমাইল হোসেন চৌধুরী রিপন (ফেনী মেডিকেল সেন্টার)। বিশেষজ্ঞ ভিজিট ফি সাধারণত ৳৬০০-৳১,০০০ এবং সদর হাসপাতালে ৳১০ সরকারি টিকেটে ওপিডি সেবা দেওয়া হয়।",
+    directAnswerEn:
+      "Leading BMDC-registered dermatologists and skin/VD specialists in Feni include Prof. Dr. Md. Imdadul Haque (Feni Max), Prof. Dr. Md. Habibur Rahman (Chevron), Dr. Sheikh Arifur Rahman Bipul (DD Lab Mohipal), Dr. Sifat Sayma (DD Lab), Dr. Dalia Khanom (United Medical Center), and Asst. Prof. Dr. Ismail Hossain Chowdhury Ripon (Feni Medical Center). Consultation fees range from ৳600 to ৳1,000.",
+    quickTakeawaysBn: [
+      "ফেনী শহরের প্রধান চর্মরোগ চেম্বারগুলো এসএসকে রোড (ডিডি ল্যাব, ইউনাইটেড ও ফেনী মেডিকেল সেন্টার) এবং ট্রাঙ্ক রোডে অবস্থিত।",
+      "দাদ ও ফাঙ্গাল ইনফেকশনে ফার্মেসির স্টেরয়েড ক্রিম ব্যবহার সম্পূর্ণ নিষিদ্ধ; রেজিস্টার্ড বিশেষজ্ঞের অ্যান্টিফাঙ্গাল কোর্স নেওয়া জরুরি।",
+      "ব্রণ, মেছতা, চুল পড়া ও এলার্জি চিকিৎসার পাশাপাশি আধুনিক কেমিক্যাল পিলিং, পিআরপি ও লেজার চিকিৎসা ফেনীতে সুলভ।",
+      "ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ১০ টাকার সরকারি টিকেটে সকাল ৮:৩০ থেকে চর্ম বিশেষজ্ঞের প্রেসক্রিপশন নেওয়া যায়।",
+      "হেলথ ক্লাব কার্ডধারীরা ফেনীর পার্টনার ডায়াগনস্টিকে স্কিন স্ক্র্যাপিং (KOH), এলার্জি প্যানেল ও স্কিন বায়োপসিতে ১০-৩০% মেম্বার ছাড় পাবেন।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "চর্ম ও যৌন রোগ বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Dermatologist Consultation Fee",
+        regularPriceRangeBn: "৳৬০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "স্কিন স্ক্র্যাপিং ফাঙ্গাস পরীক্ষা (KOH Preparation)",
+        serviceNameEn: "Skin Scraping for Fungus (KOH Exam)",
+        regularPriceRangeBn: "৳৩০০ - ৳৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "টোটাল সিরাম আইজিই টেস্ট (Allergy Level IgE)",
+        serviceNameEn: "Total Serum IgE (Allergy Level)",
+        regularPriceRangeBn: "৳৮০০ - ৳১,২০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কম্প্রিহেনসিভ এলার্জি প্যানেল (Skin Allergy Profile)",
+        serviceNameEn: "Comprehensive Allergy Profile (30+ Allergens)",
+        regularPriceRangeBn: "৳৩,৫০০ - ৳৫,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ইলেকট্রোকাউটারি / মোল ও আঁচিল অপসারণ",
+        serviceNameEn: "Electrocautery / Wart & Mole Removal",
+        regularPriceRangeBn: "৳১,০০০ - ৳৩,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কেমিক্যাল পিলিং (Acne Scar / Melasma Peel)",
+        serviceNameEn: "Chemical Peeling for Acne & Melasma",
+        regularPriceRangeBn: "৳২,০০০ - ৳৪,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn:
+      "সকল চিকিৎসক বিএমডিসি (BMDC) নিবন্ধিত। হেলথ ক্লাব মেম্বারশিপ কার্ডে ফেনী সদর পার্টনার ডায়াগনস্টিক ল্যাবে স্কিন ও এলার্জি টেস্টে ১০-৩০% মেম্বার ছাড় প্রযোজ্য।",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ ১৩ জন বিএমডিসি নিবন্ধিত চর্ম, অ্যালার্জি, যৌন রোগ (VD) বিশেষজ্ঞ ও ডার্মাটোসার্জনদের (FCPS, DDV, MD) হালনাগাদ চেম্বার ও সরাসরি সিরিয়াল হটলাইন।",
     "দাদ (Tinea) বা ফাঙ্গাল ইনফেকশনে স্টেরয়েডযুক্ত ক্রিম (যেমন ডার্মোমিক্স, বেটামেথাসন) ব্যবহারের মারাত্মক বিপদ ও অ্যান্টিফাঙ্গাল রেজিস্ট্যান্স মোকাবিলার সঠিক নিয়ম।",
@@ -223,6 +282,14 @@ export const BEST_SKIN_SPECIALISTS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে ভালো চর্মরোগ বিশেষজ্ঞ ডাক্তার কীভাবে খুঁজে পাবেন এবং সেরা বিশেষজ্ঞ কারা?",
+      questionEn: "How to find top dermatologists in Feni and who are the leading skin specialists?",
+      answerBn:
+        "ফেনী জেলায় অভিজ্ঞ ও শীর্ষ চর্ম ও যৌন রোগ বিশেষজ্ঞদের মধ্যে প্রধান হলেন: অধ্যাপক ডা. মো. ইমদাদুল হক (ফেনী ম্যাক্স ডায়াগনস্টিক, ট্রাঙ্ক রোড, হটলাইন: 01849-933222), অধ্যাপক ডা. মো. হাবিবুর রহমান (শেভরন ডায়াগনস্টিক, হটলাইন: 01866-980873), ডা. শেখ আরিফুর রহমান বিপুল (ডিডি ল্যাব মহিপাল, হটলাইন: 01898-221111), ডা. সিফাত সায়মা (ডিডি ল্যাব, হটলাইন: 01898-221111), ডা. ডালিয়া খানম (ইউনাইটেড মেডিকেল সেন্টার, এসএসকে রোড, হটলাইন: 01824-917777), এবং সহকারী অধ্যাপক ডা. ইসমাইল হোসেন চৌধুরী রিপন (ফেনী মেডিকেল সেন্টার, হটলাইন: 01841-925695)। এছাড়া ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ১০ টাকার সরকারি টিকেটে সকাল ৮:৩০ থেকে চর্ম বিশেষজ্ঞ দেখানো যায়।",
+      answerEn:
+        "Leading dermatologists in Feni include Prof. Dr. Md. Imdadul Haque (Feni Max Diagnostic, Trunk Road, Hotline: 01849-933222), Prof. Dr. Md. Habibur Rahman (Chevron Diagnostic, Hotline: 01866-980873), Dr. Sheikh Arifur Rahman Bipul (DD Lab Mohipal, Hotline: 01898-221111), Dr. Sifat Sayma (DD Lab, Hotline: 01898-221111), Dr. Dalia Khanom (United Medical Center, SSK Road, Hotline: 01824-917777), and Asst. Prof. Dr. Ismail Hossain Chowdhury Ripon (Feni Medical Center, Hotline: 01841-925695). Outpatient consultations are also available at Feni Sadar Hospital for ৳10.",
+    },
     {
       questionBn: "দাদ বা ফাঙ্গাল ইনফেকশনে ফার্মেসি থেকে স্টেরয়েড মলম লাগানো কেন বিপজ্জনক?",
       questionEn: "Why is applying steroid combination creams dangerous for fungal infections (Ringworm/Tinea)?",

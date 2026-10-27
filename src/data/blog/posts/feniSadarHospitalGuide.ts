@@ -29,11 +29,13 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
     "ফেনী সদর হাসপাতাল ডাক্তারের তালিকা",
     "ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা",
     "ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা",
+    "ফেনী সদর হাসপাতাল আউটডোর ডাক্তার তালিকা",
     "ফেনী সদর হাসপাতাল ডাক্তার লিস্ট",
     "ফেনী হাসপাতালের তালিকা",
     "ফেনী সদর হাসপাতাল আউটডোর টিকেট",
     "ফেনী সদর হাসপাতাল জরুরি বিভাগ",
     "feni sadar hospital doctor list",
+    "feni shishu doctor list",
     "Health Club Feni Hospital",
   ],
   metaKeywords: [
@@ -41,11 +43,13 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
     "ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা",
     "ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা",
     "ফেনী সদর হাসপাতাল ডাক্তার লিস্ট",
+    "ফেনী সদর হাসপাতাল আউটডোর ডাক্তার তালিকা",
     "ফেনী হাসপাতালের তালিকা",
     "ফেনী সদর হাসপাতাল আউটডোর টিকেট",
     "ফেনী সদর হাসপাতাল বহির্বিভাগ সময়সূচী",
     "ফেনী সদর হাসপাতাল জরুরি বিভাগ",
     "feni sadar hospital doctor list",
+    "feni shishu doctor list",
     "feni sadar hospital gynae doctor list",
     "feni sadar hospital child specialist doctor list",
     "feni 250 bed general hospital",
@@ -54,15 +58,15 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
   ],
   geoAnswerCapsule: {
     directAnswerBn:
-      "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগে (OPD) মাত্র ১০ টাকার সরকারি টিকেটে গাইনি, শিশু, মেডিসিন, সার্জারি, অর্থোপেডিক, চক্ষু ও ইএনটি বিশেষজ্ঞ ডাক্তার দেখানো যায়। বহির্বিভাগ শুক্রবার ব্যতীত প্রতিদিন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত খোলা থাকে। সেন্ট্রাল টিকিট কাউন্টার সকাল ৮:০০ থেকে দুপুর ১:০০ পর্যন্ত চালু থাকে এবং হাসপাতালের জরুরি বিভাগ (ER হটলাইন: 0331-74011 / 01730-324785) সার্বক্ষণিক ২৪/৭ খোলা থাকে।",
+      "ফেনী ২৫০ শয্যা জেনারেল (সদর) হাসপাতালের বহির্বিভাগে (OPD) মাত্র ১০ টাকার সরকারি টিকেটে গাইনি, শিশু, মেডিসিন, সার্জারি, অর্থোপেডিক ও চর্ম বিশেষজ্ঞ ডাক্তার দেখানো যায়। বহির্বিভাগ কাউন্টার সকাল ৮:০০ থেকে দুপুর ১:০০ এবং কনসালটেশন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত চালু থাকে। এছাড়া হাসপাতালের সিনিয়র বিসিএস কনসালটেন্টদের বিকেলে ফেনী শহরের শীর্ষ প্রাইভেট চেম্বারেও সিরিয়াল দিয়ে দেখানো যায়। জরুরি বিভাগ (হটলাইন: 01730-324785 / 0331-74011) সার্বক্ষণিক ২৪/৭ খোলা থাকে।",
     directAnswerEn:
-      "Feni 250-Bed District General Hospital provides outpatient (OPD) specialist consultations across gynecology, pediatrics, medicine, surgery, and orthopedics for a ৳10 government ticket. OPD operates Saturday through Thursday from 8:30 AM to 2:30 PM (ticket counters open 8:00 AM to 1:00 PM), while the 24/7 emergency room (ER hotline: 0331-74011 / 01730-324785) remains open round-the-clock.",
+      "Feni 250-Bed General (Sadar) Hospital provides outpatient (OPD) specialist care in gynae, pediatrics, medicine, surgery, and skin for a ৳10 ticket. Ticket counters operate 8:00 AM to 1:00 PM and consultations run 8:30 AM to 2:30 PM (Sat-Thu). Senior BCS consultants also consult at private evening chambers in Feni Sadar. Emergency room (Hotline: 01730-324785) is open 24/7.",
     quickTakeawaysBn: [
-      "বহির্বিভাগ ও জরুরি টিকিট ফি মাত্র ১০ টাকা; ইনডোর সাধারণ বেড ভর্তি ফি মাত্র ১৫ টাকা (বিনামূল্যে ওষুধ ও খাবার)।",
-      "গাইনি, শিশু, মেডিসিন ও সার্জারির বিসিএস কনসালটেন্ট চিকিৎসকরা বহির্বিভাগে নিয়মিত রোগী দেখেন।",
-      "শুক্রবার ও সরকারি ছুটির দিনে বহির্বিভাগ বন্ধ থাকলেও জরুরি বিভাগ ও ট্রমা সেন্টার ২৪ ঘণ্টা দিন-রাত খোলা থাকে।",
-      "সাপের কামড়ের সরকারি পলিভ্যালেন্ট অ্যান্টিভেনম ও জলাতঙ্কের ভ্যাকসিন জরুরি বিভাগে সম্পূর্ণ বিনামূল্যে প্রদান করা হয়।",
-      "হাসপাতালে পরীক্ষা সাময়িক অনুপলব্ধ থাকলে হেলথ ক্লাব কার্ডে পার্টনার ডায়াগনস্টিকে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      "বহির্বিভাগ ও জরুরি টিকিট ফি মাত্র ১০ টাকা; নিচতলার সেন্ট্রাল কাউন্টার ১-৪ থেকে সকাল ৮:০০-দুপুর ১:০০ পর্যন্ত টিকিট দেওয়া হয়।",
+      "গাইনি, শিশু, মেডিসিন, সার্জারি ও চর্মরোগের বিসিএস বিশেষজ্ঞ চিকিৎসকরা বহির্বিভাগে সকাল ৮:৩০-দুপুর ২:৩০ পর্যন্ত রোগী দেখেন।",
+      "বিকেলে ডাক্তারদের সিরিয়াল দিয়ে ফেনী শহরের প্রাইভেট চেম্বারে (নিউ ইবনে সিনা, সাইকা, কনসেপ্ট, ফেনী মেডিকেল সেন্টার) দেখানো যায়।",
+      "শুক্রবার বহির্বিভাগ বন্ধ থাকলেও নিচতলার জরুরি বিভাগ (ER), ট্রমা ড্রেসিং ও জরুরি ওটি ২৪ ঘণ্টা দিন-রাত খোলা থাকে।",
+      "সাপের কামড়ের সরকারি অ্যান্টিভেনম ও জলাতঙ্কের ভ্যাকসিন সম্পূর্ণ বিনামূল্যে এবং রেফারেল টেস্টে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড় রয়েছে।",
     ],
     referenceFees: [
       {
@@ -365,20 +369,28 @@ export const FENI_SADAR_HOSPITAL_GUIDE: BlogPost = {
         "The consultation ticket fee for the Outpatient Department (OPD) at Feni Sadar Hospital is strictly ৳10. Central ticket counters on the ground floor operate Saturday through Thursday from 8:00 AM to 1:00 PM (closed Fridays and public holidays), while specialist doctors conduct OPD consultations from 8:30 AM to 2:30 PM.",
     },
     {
-      questionBn: "ফেনী সদর হাসপাতালে গাইনি ও প্রসূতি বহির্বিভাগে ডাক্তার কীভাবে দেখাবেন?",
-      questionEn: "How to consult Gynecology & Obstetrics specialist doctors at Feni Sadar Hospital OPD?",
+      questionBn: "ফেনী সদর হাসপাতাল গাইনি ডাক্তারের তালিকা ও বহির্বিভাগে দেখানোর নিয়ম কী?",
+      questionEn: "What is the Feni Sadar Hospital gynae doctor list and OPD consultation process?",
       answerBn:
-        "হাসপাতালের নিচতলার মহিলা টিকিট কাউন্টার থেকে ১০ টাকার গাইনি বহির্বিভাগ টিকিট কেটে ২য় তলায় গাইনি ও অ্যান্টিনেটাল কেয়ার ইউনিটে (রুম ২১১ ও ২১২) যেতে হবে। সেখানে বিসিএস গাইনি বিশেষজ্ঞ ও সার্জন ডা. রোকেয়া বেগম, ডা. নিলুফা সুলতানা ও ডা. নাসরিন আক্তার বানু নিয়মিত গর্ভবতী মায়েদের প্রসবপূর্ব চেকআপ, নরমাল প্রসব ও জরায়ুর চিকিৎসা প্রদান করেন।",
+        "হাসপাতালের নিচতলার সেন্ট্রাল কাউন্টার থেকে ১০ টাকার গাইনি বহির্বিভাগ টিকিট কেটে ২য় তলায় গাইনি ও অ্যান্টিনেটাল কেয়ার ইউনিটে (রুম ২১১ ও ২১২) যেতে হবে। সেখানে বিসিএস গাইনি বিশেষজ্ঞ ডা. নিলুফা সুলতানা, ডা. মোসা. আসমা আক্তার, ডা. রোকেয়া বেগম ও ডা. নাসরিন আক্তার বানু নিয়মিত গর্ভবতী মায়েদের প্রসবপূর্ব চেকআপ ও গাইনি চিকিৎসা দেন। বিকেলে ডা. নিলুফা সুলতানাকে সাইকা হেলথ কেয়ার (সিরিয়াল: 01971-351270) এবং ডা. আসমা আক্তারকে ডিডি ল্যাব মহিপালে (সিরিয়াল: 01898-221111) প্রাইভেট চেম্বারে দেখানো যায়।",
       answerEn:
-        "Patients purchase a ৳10 gynecology OPD ticket from the ground floor female counter and proceed to the 2nd Floor Gynae & ANC OPD (Rooms 211 & 212). BCS consultant gynecologists provide antenatal care, normal delivery planning, and gynecological care from 8:30 AM to 2:30 PM.",
+        "Patients purchase a ৳10 gynae OPD ticket from the ground-floor counters and head to 2nd Floor Rooms 211 & 212. Senior BCS specialists including Dr. Nilufa Sultana, Dr. Asma Akter, Dr. Rokeya Begum, and Dr. Nasrin Akter Banu consult patients. For evening consultations, Dr. Nilufa Sultana is available at Saika Health Care (Hotline: 01971-351270) and Dr. Asma Akter at DD Lab Mohipal (Hotline: 01898-221111).",
     },
     {
-      questionBn: "ফেনী সদর হাসপাতালে শিশু বিশেষজ্ঞ ডাক্তার কোন সময়ে বসেন এবং স্ক্যানু (SCANU) সুবিধা কেমন?",
-      questionEn: "When are pediatric specialists available at Feni Sadar Hospital OPD and how is the SCANU facility?",
+      questionBn: "ফেনী সদর হাসপাতাল শিশু ডাক্তারের তালিকা ও সিরিয়াল কীভাবে পাব?",
+      questionEn: "How to consult pediatricians at Feni Sadar Hospital and what is their chamber list?",
       answerBn:
-        "শিশু স্বাস্থ্য বহির্বিভাগে বিসিএস কনসালটেন্ট শিশু বিশেষজ্ঞ ডা. মো. মোজাম্মেল হোসাইন, ডা. মোজাম্মেল হক ও ডা. মোঃ আসিফুল আমিন প্রতিদিন সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত নিচতলার শিশু রুমে (রুম ১০৫, ১০৬ ও ১০৭) রোগী দেখেন। এছাড়া অসুস্থ ও অপুষ্ট নবজাতকদের জন্য নিচতলায় বিশেষায়িত নিবিড় পরিচর্যা ইউনিট (SCANU) সার্বক্ষণিক ২৪ ঘণ্টা চালু রয়েছে।",
+        "সদর হাসপাতালের নিচতলার শিশু রুমে (রুম ১০৫, ১০৬ ও ১০৭) সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত মাত্র ১০ টাকার আউটডোর টিকেটে বিসিএস কনসালটেন্ট শিশু বিশেষজ্ঞ ডা. মো. মোজাম্মেল হোসাইন, ডা. মোঃ আসিফুল আমিন, ডা. মো. নুরুল আবছার মামুন ও ডা. মোজাম্মেল হক শিশু রোগী দেখেন। বিকেলে প্রাইভেট চেম্বারে সিরিয়ালের জন্য: ডা. মোজাম্মেল হোসাইনকে নিউ ইবনে সিনা (01822-479666), ডা. আসিফুল আমিনকে ফেনী মেডিকেল সেন্টার (01841-925695) এবং ডা. নুরুল আবছার মামুনকে কনসেপ্ট হসপিটালে (01869-865543) পাওয়া যায়। নবজাতকদের জন্য নিচতলায় বিশেষায়িত স্ক্যানু (SCANU) ২৪ ঘণ্টা খোলা।",
       answerEn:
-        "Consultant pediatricians conduct outpatient examinations from 8:30 AM to 2:30 PM in ground-floor pediatric rooms 105, 106, and 107. Additionally, a specialized Special Care Newborn Unit (SCANU) operates 24/7 for critically ill, premature, or jaundiced neonates.",
+        "Pediatric OPD consultations run from 8:30 AM to 2:30 PM (Rooms 105-107) with ৳10 tickets featuring senior consultants Dr. Md. Mozammel Hossain, Dr. Md. Asiful Amin, Dr. Md. Nurul Absar Mamun, and Dr. Mozammel Hoque. In the afternoon/evening: Dr. Mozammel Hossain consults at New Ibn Sina (01822-479666), Dr. Asiful Amin at Feni Medical Center (01841-925695), and Dr. Nurul Absar Mamun at Concept Hospital (01869-865543). A 24/7 SCANU unit is also active for critically ill newborns.",
+    },
+    {
+      questionBn: "ফেনী সদর হাসপাতালের বিশেষজ্ঞ ডাক্তারদের বিকেলে কোন কোন প্রাইভেট চেম্বারে দেখানো যায়?",
+      questionEn: "Which private evening chambers in Feni do Sadar Hospital specialist doctors practice at?",
+      answerBn:
+        "ফেনী সদর হাসপাতালের অধিকাংশ সিনিয়র বিসিএস কনসালটেন্ট বিকেলে ফেনী শহরের প্রতিষ্ঠিত ডায়াগনস্টিক ও প্রাইভেট হাসপাতালে নিয়মিত চেম্বার করেন। যেমন: শিশু বিশেষজ্ঞ ডা. মোজাম্মেল হোসাইন (নিউ ইবনে সিনা), ডা. আসিফুল আমিন (ফেনী মেডিকেল সেন্টার), ডা. নুরুল আবছার মামুন (কনসেপ্ট হসপিটাল); গাইনি কনসালটেন্ট ডা. নিলুফা সুলতানা (সাইকা হেলথ কেয়ার), ডা. আসমা আক্তার (ডিডি ল্যাব মহিপাল); মেডিসিন ও হৃদরোগ বিশেষজ্ঞ ডা. গোলাম ছদরুদ্দীন শামীম (ফেনী ক্লিনিক ট্রাংক রোড); এবং চর্মরোগ বিশেষজ্ঞ ডা. ডালিয়া খানম (ইউনাইটেড মেডিকেল সেন্টার)। হেলথ ক্লাব ডিরেক্টরিতে তাঁদের পূর্ণাঙ্গ শিডিউল ও সিরিয়াল নম্বর পাওয়া যায়।",
+      answerEn:
+        "Most senior BCS consultants from Feni Sadar Hospital practice at evening private chambers across Feni Sadar: Pediatricians Dr. Mozammel Hossain (New Ibn Sina), Dr. Asiful Amin (Feni Medical Center), Dr. Nurul Absar Mamun (Concept Hospital); Gynecologists Dr. Nilufa Sultana (Saika Health Care), Dr. Asma Akter (DD Lab Mohipal); Cardiologist Dr. Golam Sadruddin Shamim (Feni Clinic); and Dermatologist Dr. Dalia Khanom (United Medical Center).",
     },
     {
       questionBn: "শুক্রবার ও সরকারি ছুটির দিনে কি ফেনী সদর হাসপাতাল বহির্বিভাগ খোলা থাকে?",
