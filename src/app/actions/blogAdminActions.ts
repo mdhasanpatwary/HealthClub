@@ -6,7 +6,7 @@ import { logger } from "@/lib/logger";
 import { unstable_cache, updateTag, revalidatePath } from "next/cache";
 import { cache } from "react";
 import { BlogPost, BlogPostCardItem } from "@/types/blog";
-import { BLOG_POSTS } from "@/data/blog/blogPosts";
+import { BLOG_POSTS, BLOG_SLUG_ALIASES } from "@/data/blog/blogPosts";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { blogPostSchema } from "@/lib/validations/blog";
@@ -162,12 +162,15 @@ export const getBlogPostBySlugAction = cache(
     const raw = decodeURIComponent(slug).toLowerCase().trim();
     const normalized = raw.replace(/^[—–\s-]+|[—–\s-]+$/g, "");
 
-    const dbPost = await fetchDbBlogPostBySlug(normalized);
+    const targetSlug =
+      BLOG_SLUG_ALIASES[normalized] || BLOG_SLUG_ALIASES[raw] || normalized;
+
+    const dbPost = await fetchDbBlogPostBySlug(targetSlug);
     if (dbPost) {
       return dbPost;
     }
 
-    if (raw !== normalized) {
+    if (raw !== normalized && targetSlug === normalized) {
       const rawDbPost = await fetchDbBlogPostBySlug(raw);
       if (rawDbPost) {
         return rawDbPost;
@@ -177,6 +180,7 @@ export const getBlogPostBySlugAction = cache(
     return (
       BLOG_POSTS.find(
         (a) =>
+          a.slug.toLowerCase().trim() === targetSlug ||
           a.slug.toLowerCase().trim() === normalized ||
           a.slug.toLowerCase().trim() === raw
       ) || null

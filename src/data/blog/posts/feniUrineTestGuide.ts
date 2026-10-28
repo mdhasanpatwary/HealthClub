@@ -8,20 +8,20 @@ import {
 export const FENI_URINE_RE_CULTURE_TEST_GUIDE: BlogPost = {
   slug: "feni-urine-re-culture-test-guide",
   titleBn:
-    "ইউরিন টেস্ট খরচ কত ২০২৬: Urine R/E ও কালচার পরীক্ষার মূল্য এবং রিপোর্ট বোঝার উপায় | হেলথ ক্লাব",
+    "ইউরিন টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: পুঁজ কোষ (Pus Cells), ইনফেকশন ও কালচার গাইড | হেলথ ক্লাব",
   titleEn:
-    "Urine Test Cost in Bangladesh 2026: Urine R/E, Culture Sensitivity (C/S) Price & UTI Symptoms",
+    "Urine R/E & Culture Test Report Interpretation 2026: Pus Cells, UTI Symptoms & Normal Range in Bangladesh",
   excerptBn:
-    "বাংলাদেশে সাধারণ প্রস্রাব পরীক্ষা (Urine R/E) খরচ ৳১০০-৳২০০ এবং ইউরিন কালচার (C/S) ৳৬০০-৳১,০০০। সরকারি হাসপাতালে ইউরিন টেস্ট মাত্র ৳৫০-৳৭০। পুঁজ কোষ (Pus cells), ইউটিআই লক্ষণ ও মিড-স্ট্রিম নমুনা নিয়ম। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "ইউরিন আর/ই টেস্ট রিপোর্ট পড়ার নিয়ম, প্রস্রাবে পুঁজ কোষ (Pus cells), লোহিত রক্তকণিকা (RBC) ও প্রোটিনের স্বাভাবিক মান, ইউটিআই লক্ষণ ও কালচার টেস্ট। ইউরিন টেস্ট খরচ ৳১০০-৳২০০। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to urine test costs in Bangladesh: Urine R/E (৳100-৳200), Urine Culture Sensitivity (৳600-৳1,000), government hospital fees, pus cell reference ranges, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete guide to Urine Routine (R/E) and Culture Sensitivity (C/S) test report interpretation in Bangladesh: normal ranges for pus cells, RBC, protein, UTI treatment guidelines, prices (৳100-৳200), and 10-30% Health Club member discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-22",
-  readTimeBn: "১১ মিনিট পাঠ",
-  readTimeEn: "11 min read",
+  modifiedDate: "2026-10-28",
+  readTimeBn: "১২ মিনিট পাঠ",
+  readTimeEn: "12 min read",
   author: {
     nameBn: "মেডিকেল এডিটোরিয়াল টিম",
     nameEn: "Medical Editorial Team",
@@ -33,90 +33,203 @@ export const FENI_URINE_RE_CULTURE_TEST_GUIDE: BlogPost = {
   coverImageAlt:
     "Urine Routine RE and Culture Sensitivity Test Cost, UTI Symptoms and Diagnostic Labs in Bangladesh and Feni 2026",
   tags: [
+    "ইউরিন ইনফেকশন টেস্ট ও পাস সেল থাকার অর্থ",
+    "প্রস্রাবে পুঁজ বা pus cells নরমাল রেঞ্জ",
+    "ইউরিন আর/ই টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "ইউটিআই বা প্রস্রাবে ইনফেকশন দূর করার উপায়",
+    "প্রস্রাবের রঙ লাল বা ঘোলা হওয়ার কারণ",
     "ইউরিন টেস্ট খরচ",
     "urine rme test খরচ কত",
     "প্রস্রাব পরীক্ষা কত টাকা লাগে",
     "ইউরিন কালচার টেস্ট কি",
-    "প্রস্রাব r/e পরীক্ষা",
     "ইউরিন কালচার টেস্ট খরচ",
-    "ইউরিন আর ই টেস্ট খরচ",
     "ইউরিন টেস্ট কত টাকা",
-    "ইউরিন কালচার টেস্ট রিপোর্ট",
     "ইউরিন টেস্ট খরচ ফেনী",
     "ইউটিআই টেস্ট",
     "Health Club Urine Discount",
   ],
   metaKeywords: [
+    "ইউরিন ইনফেকশন টেস্ট ও পাস সেল থাকার অর্থ",
+    "প্রস্রাবে পুঁজ বা pus cells নরমাল রেঞ্জ",
+    "ইউরিন আর/ই টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "ইউটিআই বা প্রস্রাবে ইনফেকশন দূর করার উপায়",
+    "প্রস্রাবের রঙ লাল বা ঘোলা হওয়ার কারণ",
     "ইউরিন টেস্ট খরচ",
     "urine rme test খরচ কত",
     "প্রস্রাব পরীক্ষা কত টাকা লাগে",
-    "ইউরিন কালচার টেস্ট কি",
-    "প্রস্রাব r/e পরীক্ষা",
-    "ইউরিন কালচার টেস্ট খরচ",
     "ইউরিন কালচার টেস্ট খরচ বাংলাদেশ",
     "ইউরিন আর ই টেস্ট খরচ",
-    "ইউরিন টেস্ট কত টাকা",
     "ইউরিন কালচার টেস্ট কেন করা হয়",
-    "ইউরিন টেস্ট করতে কত টাকা লাগে",
-    "urine r/e কি",
-    "urine re test কেন করা হয়",
-    "প্রস্রাব r/e",
-    "ইউরিন সি এস টেস্ট খরচ",
-    "প্রস্রাবের কালচার এবং সংবেদনশীলতা পরীক্ষা",
-    "urine re test cost in feni",
+    "urine re test report reading bangla",
+    "pus cells in urine normal range",
+    "uti test cost bangladesh",
     "urine culture test price in feni sadar",
+    "প্রস্রাবে জ্বালাপোড়া দূর করার ঘরোয়া উপায়",
     "ফেনীতে প্রস্রাব পরীক্ষা খরচ",
     "health club feni member discount",
   ],
   keyHighlightsBn: [
-    "বাংলাদেশে সাধারণ ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষার (Urine R/M/E) নিয়মিত ফি সাধারণ ল্যাবে ৳১০০ - ৳২০০, শীর্ষ ল্যাবে ৳২০০ - ৳৩০০ এবং সরকারি হাসপাতালে মাত্র ৳৫০ - ৳৭০।",
-    "মাইক্রোবায়োলজি ইউরিন কালচার অ্যান্ড সেনসিটিভিটি টেস্টের (Urine C/S) নিয়মিত ফি সাধারণত ৳৬০০ - ৳১,০০০ (রিপোর্ট পেতে ৪৮-৭২ ঘণ্টা লাগে)।",
-    "ইউটিআই (UTI) শনাক্তে পুঁজ কোষের মাপকাঠি: সাধারণ সুস্থ মানুষের প্রস্রাবে হাই-পাওয়ার ফিল্ডে (HPF) পুঁজ কোষ বা ডব্লিউবিসি ০-৪ বা ৫টি পর্যন্ত স্বাভাবিক; সংখ্যা ৫-এর বেশি (বিশেষত ১০-২০ বা তদূর্ধ্ব) হলে তা মূত্রনালীর ব্যাকটেরিয়াল ইনফেকশনের স্পষ্ট প্রমাণ দেয়।",
-    "প্রস্রাবে রক্তক্ষরণ (Hematuria) ও ক্রিস্টাল: প্রস্রাবে লোহিত রক্তকণিকা (RBC > ২/HPF) পাওয়া গেলে কিডনিতে পাথর, মূত্রনালীর তীব্র প্রদাহ বা টিউমারের ইঙ্গিত হতে পারে; পাশাপাশি ক্যালসিয়াম অক্সালেট ক্রিস্টাল কিডনি পাথর গঠনের ঝুঁকি নির্দেশ করে।",
-    "ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (Urine C/S) কেন জরুরি: কালচার টেস্টে সংক্রমণ সৃষ্টিকারী সুনির্দিষ্ট ব্যাকটেরিয়া (যেমন: E. coli, Klebsiella, Proteus) শনাক্ত করা হয় এবং কোন অ্যান্টিবায়োটিকে জীবাণু ধ্বংস হবে (Sensitive) আর কোনটিতে কাজ করবে না (Resistant) তার পূর্ণ তালিকা তৈরি করা হয়।",
-    "মিড-স্ট্রিম ক্লিন-ক্যাচ (Mid-Stream Clean Catch) নমুনা সংগ্রহের নিয়ম: কালচার পরীক্ষার জন্য শুরু ও শেষের প্রস্রাব ফেলে দিয়ে মাঝামাঝি অংশের ২০-৩০ মিলি প্রস্রাব জীবাণুমুক্ত স্টেরাইল পাত্রে নিতে হয়; অ্যান্টিসেপটিক সাবান বা স্যাভলন দিয়ে যৌনাঙ্গ ধোয়া সম্পূর্ণ নিষিদ্ধ।",
-    "অ্যান্টিবায়োটিক শুরু করার আগেই নমুনা প্রদান: অ্যান্টিবায়োটিক ট্যাবলেট বা ইনজেকশন শুরু করার আগেই কালচারের নমুনা ল্যাবে জমা দিতে হয়; অন্যথায় অ্যান্টিবায়োটিকের প্রভাবে ব্যাকটেরিয়া বৃদ্ধি ব্যাহত হয়ে ফলস-নেগেটিভ রিপোর্ট আসে।",
+    "ইউরিন রিপোর্টে পুঁজ কোষের স্বাভাবিক মান: সাধারণ সুস্থ মানুষের প্রস্রাবে পুঁজ কোষ বা Pus Cells (WBC) ০-৫ /HPF পর্যন্ত স্বাভাবিক; সংখ্যা ৫-এর বেশি (বিশেষ করে ১০-২০ বা তদূর্ধ্ব) হলে তা মূত্রনালীর ব্যাকটেরিয়াল ইনফেকশন (UTI) নির্দেশ করে।",
+    "প্রস্রাবে রক্তক্ষরণ (RBCs) ও পাথর ঝুঁকি: প্রস্রাবে লোহিত রক্তকণিকা (RBC > ২/HPF) পাওয়া গেলে তা কিডনি পাথর, মূত্রনালীর ক্ষত বা প্রদাহের সংকেত হতে পারে; ক্রিস্টাল (Crystals) থাকলে পাথর গঠনের ঝুঁকি তৈরি হয়।",
+    "ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (Urine C/S) কেন জরুরি: কালচার টেস্টে সুনির্দিষ্ট ব্যাকটেরিয়া (যেমন: E. coli, Klebsiella) চিহ্নিত করে কোন অ্যান্টিবায়োটিক কার্যকর (Sensitive) আর কোনটি প্রতিরোধী (Resistant) তা নির্ভুলভাবে বের করা হয়।",
+    "মিড-স্ট্রিম ক্লিন-ক্যাচ (Mid-Stream Clean Catch) নমুনা সংগ্রহের নিয়ম: শুরু ও শেষের প্রস্রাব ফেলে দিয়ে মাঝামাঝি অংশের ২০-৩০ মিলি প্রস্রাব জীবাণুমুক্ত স্টেরাইল পাত্রে নিতে হয়; অ্যান্টিসেপটিক সাবান দিয়ে যৌনাঙ্গ ধোয়া সম্পূর্ণ নিষিদ্ধ।",
+    "অ্যান্টিবায়োটিক শুরু করার আগেই নমুনা প্রদান: অ্যান্টিবায়োটিক ট্যাবলেট শুরু করার আগেই কালচারের নমুনা ল্যাবে দিতে হবে; অন্যথায় ব্যাকটেরিয়া বৃদ্ধি বাধাগ্রস্ত হয়ে ভুল বা ফলস-নেগেটিভ রিপোর্ট আসে।",
+    "বাংলাদেশে সাধারণ প্রস্রাব পরীক্ষা (Urine R/M/E) ফি সাধারণ ল্যাবে ৳১০০ - ৳২০০ এবং কালচার টেস্ট ৳৬০০ - ৳১,০০০ (সরকারি হাসপাতালে মাত্র ৳৫০ - ৳৭০)।",
     "হেলথ ক্লাব ডিজিটাল মেম্বারদের জন্য ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক ল্যাব ও হাসপাতালে ইউরিন রুটিন, কালচার ও কিডনি প্রোফাইল বিলে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড়।",
   ],
   geoAnswerCapsule: {
     directAnswerBn:
-      "বাংলাদেশে সাধারণ প্রস্রাব পরীক্ষা বা ইউরিন আর/ই (Urine R/M/E) টেস্টের খরচ ১০০ থেকে ২০০ টাকা এবং ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (Urine C/S) পরীক্ষার খরচ ৬০০ থেকে ১,০০০ টাকার মধ্যে হয়ে থাকে। সরকারি জেনারেল হাসপাতালে সাধারণ প্রস্রাব পরীক্ষা মাত্র ৫০ থেকে ৭০ টাকায় করানো যায়। প্রস্রাবে তীব্র জ্বালাপোড়া, ঘন ঘন বেগ বা পুঁজ কোষ (Pus cells > ৫/HPF) থাকলে সঠিক অ্যান্টিবায়োটিক নির্বাচনে কালচার টেস্ট অত্যন্ত জরুরি। হেলথ ক্লাবের নিবন্ধিত কার্ডধারীরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে ১০% থেকে ৩০% মেম্বার ছাড় পান (হেল্পলাইন: 01886-763849)।",
+      "ইউরিন আর/ই (Urine R/E) টেস্ট রিপোর্টে পুঁজ কোষ বা পাস সেলস (Pus Cells)-এর স্বাভাবিক মাত্রা ০ থেকে ৫ /HPF; মাত্রা ৫-এর বেশি (বিশেষ করে ১০-২০ বা Packed) থাকলে তা মূত্রনালীর ইনফেকশন বা ইউটিআই (UTI) নির্দেশ করে। ইউটিআই হলে দৈনিক অন্তত ২.৫ থেকে ৩ লিটার পানি পান করতে হবে এবং কালচার টেস্ট (Urine C/S) রিপোর্ট অনুযায়ী নির্দিষ্ট অ্যান্টিবায়োটিক গ্রহণ করতে হবে। বাংলাদেশে ইউরিন রুটিন টেস্ট খরচ ১০০ থেকে ২০০ টাকা এবং কালচার টেস্ট ৬০০ থেকে ১,০০০ টাকা। হেলথ ক্লাব মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ল্যাবে ইউরিনসহ সকল প্যাথলজি টেস্টে ১০% থেকে ৩০% মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
     directAnswerEn:
-      "In Bangladesh, Urine Routine & Microscopic Examination (R/E) costs ৳100 - ৳200, and Urine Culture & Sensitivity (C/S) costs ৳600 - ৳1,000 across private diagnostic labs, while government hospitals charge ৳50 - ৳70. Verified Health Club members receive 10-30% direct discounts at contracted partner diagnostic centers in Feni Sadar (Helpline: 01886-763849).",
+      "Normal pus cells in Urine R/E are 0 to 5 per high-power field (/HPF). Counts exceeding 5-10 /HPF indicate Urinary Tract Infection (UTI). Treatment requires aggressive hydration (2.5-3L water daily) and targeted antibiotics guided by a Urine Culture and Sensitivity (C/S) test. Urine R/E costs ৳100-৳200 and Urine C/S costs ৳600-৳1,000 in Bangladesh. Health Club verified members receive 10-30% direct discounts at contracted partner labs in Feni Sadar (Helpline: 01886-763849).",
     quickTakeawaysBn: [
-      "ইউরিন রুটিন পরীক্ষা (Urine R/E) ফি: ৳১০০ - ৳২০০ (সরকারি হাসপাতালে মাত্র ৳৫০ - ৳৭০)।",
-      "ইউরিন কালচার ও সেনসিটিভিটি (Urine C/S): ৳৬০০ - ৳১,০০০ (অ্যান্টিবায়োটিক সংবেদনশীলতা রিপোর্ট ৪৮-৭২ ঘণ্টায়)।",
-      "নমুনা সংগ্রহের নিয়ম: অ্যান্টিবায়োটিক শুরুর আগেই জীবাণুমুক্ত পাত্রে মিড-স্ট্রিম ২০-৩০ মিলি প্রস্রাব।",
-      "মেম্বার সুবিধা: ফেনী সদরের পার্টনার প্যাথলজি ল্যাবে ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (হটলাইন: 01886-763849)।",
+      "স্বাভাবিক মান: পুঁজ কোষ (Pus Cells) ০ - ৫ /HPF, লোহিত কণিকা (RBC) ০ - ২ /HPF, প্রোটিন/অ্যালবুমিন: Nil।",
+      "ইনফেকশনের মাত্রা: ৫-১০ মাইল্ড, ১০-৩০ তীব্র ইউটিআই, এবং Packed হলে গুরুতর মূত্রনালীর ইনফেকশন।",
+      "কালচার টেস্টের নিয়ম: কোনো অ্যান্টিবায়োটিক খাওয়ার আগেই জীবাণুমুক্ত পাত্রে মিড-স্ট্রিম প্রস্রাবের নমুনা দেওয়া।",
+      "টেস্ট ফি: সাধারণ পরীক্ষা ১০০ - ২০০ টাকা, কালচার টেস্ট ৬০০ - ১,০০০ টাকা (সরকারি হাসপাতালে ৫০ - ৭০ টাকা)।",
+      "ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% সরাসরি ছাড় প্রযোজ্য (হটলাইন: 01886-763849)।",
     ],
     referenceFees: [
       {
         serviceNameBn: "ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/M/E)",
-        serviceNameEn: "Urine Routine & Microscopic Examination",
         regularPriceRangeBn: "৳১০০ - ৳২০০",
         discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
       },
       {
         serviceNameBn: "ইউরিন কালচার অ্যান্ড সেনসিটিভিটি (Urine C/S)",
-        serviceNameEn: "Urine Culture & Sensitivity",
         regularPriceRangeBn: "৳৬০০ - ৳১,০০০",
         discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
       },
       {
         serviceNameBn: "ইউরিন স্পট মাইক্রোঅ্যালবুমিন টেস্ট (ACR)",
-        serviceNameEn: "Spot Urine Microalbumin (ACR)",
         regularPriceRangeBn: "৳৪৫০ - ৳৭০০",
         discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
       },
       {
         serviceNameBn: "২৪ ঘণ্টার ইউরিন টোটাল প্রোটিন (UTP)",
-        serviceNameEn: "24-Hour Urine Total Protein",
         regularPriceRangeBn: "৳৫৫০ - ৳৮৫০",
         discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
       },
     ],
     verifiedNoteBn:
-      "ফেনী সদর উপজেলার অনুমোদিত ডায়াগনস্টিক ল্যাব ও হেলথ ক্লাব মেডিকেল টিম কর্তৃক ২০২৬ সালের তথ্যের সত্যতা যাচাইকৃত।",
+      "ফেনী সদরে স্বাস্থ্যসেবা গ্রহণে হেলথ ক্লাব কার্ড প্রদর্শন করে পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় এবং দ্রুত সিরিয়াল নিশ্চিত করতে ডায়াল করুন 01886-763849।",
+  },
+  labReportInterpretationBn: {
+    titleBn: "ইউরিন রুটিন (Urine R/E) ও কালচার টেস্ট রিপোর্ট পড়ার পূর্ণাঙ্গ চার্ট",
+    subtitleBn:
+      "আন্তর্জাতিক ক্লিনিক্যাল মাইক্রোবায়োলজি ও প্যাথলজি মানদণ্ড অনুযায়ী প্রস্রাবের উপাদান, পুঁজ কোষ ও ইউটিআই মাত্রা।",
+    summaryBn:
+      "প্রস্রাবের রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/E) কিডনি, মূত্রনালী, মূত্রথলি ও বিপাকীয় স্বাস্থ্যের তাৎক্ষণিক চিত্র তুলে ধরে। প্রস্রাবে পুঁজ কোষ, রক্ত বা প্রোটিন ক্ষরণ হলে কখনোই অবহেলা না করে চিকিৎসকের পরামর্শ নেওয়া জরুরি।",
+    ranges: [
+      {
+        parameterBn: "পুঁজ কোষ / শ্বেত রক্তকণিকা (Pus Cells / WBC)",
+        parameterEn: "Pus Cells per High Power Field (HPF)",
+        maleRangeBn: "০ - ৫",
+        femaleRangeBn: "০ - ৫",
+        childRangeBn: "০ - ৩",
+        unitBn: "/HPF",
+        clinicalSignificanceBn:
+          "৫-১০ হালকা ইনফেকশন; ১০-৩০ তীব্র ইউটিআই; Packed/Plenty মারাত্মক মূত্রনালী বা কিডনির সংক্রমণ নির্দেশ করে।",
+      },
+      {
+        parameterBn: "লোহিত রক্তকণিকা (RBCs in Urine)",
+        parameterEn: "Red Blood Cells per HPF",
+        maleRangeBn: "০ - ২",
+        femaleRangeBn: "০ - ২",
+        childRangeBn: "০ - ১",
+        unitBn: "/HPF",
+        clinicalSignificanceBn:
+          "বাড়লে (হেমাটুরিয়া) কিডনি পাথর, মূত্রনালীর পাথর, গ্লোমেরুলোনেফ্রাইটিস, মূত্রাশয়ের পলিপ বা ক্ষত নির্দেশ করে।",
+      },
+      {
+        parameterBn: "এপিথেলিয়াল সেল (Epithelial Cells)",
+        parameterEn: "Squamous Epithelial Cells",
+        maleRangeBn: "০ - ৫",
+        femaleRangeBn: "০ - ৫",
+        childRangeBn: "০ - ৩",
+        unitBn: "/HPF",
+        clinicalSignificanceBn:
+          "মূত্রনালীর ত্বকীয় কোষের খসে পড়া; সামান্য থাকা স্বাভাবিক, অত্যধিক থাকলে নমুনা সংগ্রহের ত্রুটি নির্দেশ করতে পারে।",
+      },
+      {
+        parameterBn: "অ্যালবুমিন / প্রোটিন (Protein / Albumin)",
+        parameterEn: "Chemical Strip Protein Test",
+        maleRangeBn: "Nil / Negative",
+        femaleRangeBn: "Nil / Negative",
+        childRangeBn: "Nil",
+        unitBn: "Qualitative",
+        clinicalSignificanceBn:
+          "Trace বা +১, +২, +৩ পজিটিভ হলে কিডনির ছাঁকনি বা নেফ্রনের ক্ষতি (নেফ্রোটিক সিনড্রোম বা গর্ভকালীন প্রিক্ল্যাম্পসিয়া)।",
+      },
+      {
+        parameterBn: "প্রস্রাবে সুগার / গ্লুকোজ (Sugar / Glucose)",
+        parameterEn: "Urine Glucose",
+        maleRangeBn: "Nil / Negative",
+        femaleRangeBn: "Nil / Negative",
+        childRangeBn: "Nil",
+        unitBn: "Qualitative",
+        clinicalSignificanceBn:
+          "পজিটিভ হলে রক্তে গ্লুকোজ রেনাল থ্রেশহোল্ড (১৮০ mg/dL) অতিক্রম করেছে; অনিয়ন্ত্রিত ডায়াবেটিসের সংকেত।",
+      },
+      {
+        parameterBn: "কিটোন বডিস (Ketone Bodies)",
+        parameterEn: "Urine Ketones",
+        maleRangeBn: "Negative",
+        femaleRangeBn: "Negative",
+        childRangeBn: "Negative",
+        unitBn: "Qualitative",
+        clinicalSignificanceBn:
+          "পজিটিভ হলে দীর্ঘ উপবাস, অতিরিক্ত বমি বা বিপজ্জনক ডায়াবেটিক কিটোঅ্যাসিডোসিস (DKA)।",
+      },
+      {
+        parameterBn: "ক্রিস্টাল ও কাস্ট (Crystals & Casts)",
+        parameterEn: "Urinary Crystals & Granular Casts",
+        maleRangeBn: "Nil / Occasional",
+        femaleRangeBn: "Nil / Occasional",
+        childRangeBn: "Nil",
+        unitBn: "Microscopic",
+        clinicalSignificanceBn:
+          "ক্যালসিয়াম অক্সালেট বা ইউরিক এসিড ক্রিস্টাল কিডনিতে পাথর তৈরির প্রাথমিক ইঙ্গিত দেয়। কাস্ট থাকা কিডনি রোগের লক্ষণ।",
+      },
+      {
+        parameterBn: "স্পেসিফিক গ্র্যাভিটি ও পিএইচ (Specific Gravity & pH)",
+        parameterEn: "Urine Specific Gravity & pH",
+        maleRangeBn: "১.০০৫ - ১.০৩০ (pH: ৪.৫ - ৮.০)",
+        femaleRangeBn: "১.০০৫ - ১.০৩০ (pH: ৪.৫ - ৮.০)",
+        childRangeBn: "১.০০৫ - ১.০২৫",
+        unitBn: "Physical",
+        clinicalSignificanceBn:
+          "পানিশূন্যতায় গ্র্যাভিটি বাড়ে (ঘন গাঢ় মূত্র); গড়ে স্বাভাবিক প্রস্রাবের পিএইচ ৬.০ (হালকা অম্লীয়)।",
+      },
+    ],
+    lifestyleGuidelinesBn: [
+      {
+        titleBn: "ইউটিআই ইনফেকশন দূর করার স্বাস্থ্যবিধি",
+        category: "hydration",
+        tipsBn: [
+          "প্রতিদিন অন্তত ২.৫ থেকে ৩ লিটার (১০-১২ গ্লাস) বিশুদ্ধ পানি পান করুন; নিয়মিত প্রস্রাবের প্রবাহ ব্যাকটেরিয়া ধুয়ে ফেলে।",
+          "প্রস্রাবের বেগ কখনোই চেপে রাখবেন না; বেগ পাওয়ার সাথে সাথে মূত্রত্যাগ করুন।",
+          "শৌচকাজে সবসময় সামনে থেকে পেছনের দিকে পানি বা টিস্যু ব্যবহার করুন, যাতে মলদ্বারের জীবাণু মূত্রনালীতে না আসে।",
+          "প্রতি ৩-৪ ঘণ্টা পর পর মূত্রথলি খালি করার অভ্যাস গড়ে তুলুন এবং সুতি কাপড়ের ঢিলেঢালা অন্তর্বাস পরিধান করুন।",
+        ],
+      },
+      {
+        titleBn: "খাদ্যাভ্যাস ও অ্যান্টিবায়োটিক সতর্কতা",
+        category: "caution",
+        tipsBn: [
+          "ক্র্যানবেরি জুস ও ভিটামিন সি সমৃদ্ধ টক ফল খান; এগুলো ব্যাকটেরিয়া মূত্রথলির দেয়ালে আঁকড়ে ধরতে বাধা দেয়।",
+          "অতিরিক্ত চা, কফি, চকলেট ও ঝাল খাবার প্রস্রাবে জ্বালাপোড়া বাড়িয়ে দেয়, তাই এগুলো সীমিত রাখুন।",
+          "ডাক্তারের পরামর্শ ও ইউরিন কালচার টেস্ট ছাড়া ফার্মেসি থেকে অ্যান্টিবায়োটিক কিনে খাবেন না; এতে ড্রাগ রেজিস্ট্যান্স তৈরি হয়।",
+          "ডাক্তারের দেওয়া অ্যান্টিবায়োটিকের সম্পূর্ণ কোর্স শেষ করুন, লক্ষণ কমে গেলেও মাঝপথে ওষুধ বন্ধ করবেন না।",
+        ],
+      },
+    ],
+    warningSignsBn: [
+      "প্রস্রাবে পুঁজ কোষ ২০-৩০-এর বেশি বা প্রস্রাবে সরাসরি লাল রক্ত দেখা দেওয়া",
+      "কাঁপনি দিয়ে তীব্র জ্বর, বমি এবং পিঠের পেছনের অংশে কোমরে প্রচণ্ড ব্যথা (কিডনিতে ইনফেকশন বা একিউট পাইলোনেফ্রাইটিস)",
+      "প্রস্রাব পুরোপুরি বন্ধ হয়ে যাওয়া বা মূত্রথলিতে তীব্র যন্ত্রণাদায়ক প্রস্রাবের বেগ কিন্তু প্রস্রাব না হওয়া",
+      "গর্ভবতী মায়েদের প্রস্রাবে পুঁজ কোষ বা প্রোটিন ধরা পড়লে অবিলম্বে গাইনি কনসালটেন্টের পরামর্শ নেওয়া",
+    ],
   },
   introParagraphsBn: [
     "২০২৬ সালে ফেনী সদরে সাধারণ প্রস্রাব পরীক্ষা (Urine R/E) করাতে নিয়মিত বাজার খরচ ১০০ থেকে ২০০ টাকা এবং ইউরিন কালচার অ্যান্ড সেনসিটিভিটি টেস্টের (Urine C/S) খরচ ৬০০ থেকে ১,০০০ টাকা। মূত্রনালীর ইনফেকশন বা ইউটিআই, কিডনি জটিলতা, ডায়াবেটিস এবং প্রস্রাবে পুঁজ কোষ বা রক্তক্ষরণ নির্ণয়ে চিকিৎসকরা এই পরীক্ষাগুলো নির্দেশ করেন। হেলথ ক্লাবের নিবন্ধিত মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক ল্যাব ও হাসপাতালে এই টেস্টগুলোতে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় পেয়ে থাকেন।",
@@ -132,119 +245,95 @@ export const FENI_URINE_RE_CULTURE_TEST_GUIDE: BlogPost = {
   diagnosticCenters: FENI_URINE_CENTERS,
   diagnosticTestPricingBn: FENI_URINE_TEST_PRICING,
   bookingGuideBn: {
-    titleBn: "৪টি ধাপে সঠিক ইউরিন রুটিন ও কালচার টেস্টের নমুনা সংগ্রহ ও জমা দেওয়ার নিয়ম",
+    titleBn: "৪টি ধাপে প্রস্রাবের সঠিক নমুনা (Mid-stream Clean Catch) সংগ্রহ গাইড",
     stepsBn: [
       {
-        step: "১ম ধাপ: ল্যাব থেকে জীবাণুমুক্ত স্টেরাইল পাত্র সংগ্রহ (Sterile Container Collection)",
-        title: "ল্যাব কাউন্টার থেকে সিলপ্যাক স্টেরাইল কন্টেইনার সংগ্রহ ও হাত পরিচ্ছন্নতা",
-        desc: "কালচার টেস্টের জন্য কোনো সাধারণ বা ঘরের ব্যবহৃত পাত্রে নমুনা নেওয়া যাবে না। ল্যাব থেকে দেওয়া ঢাকনাযুক্ত সিলপ্যাক জীবাণুমুক্ত পাত্র ব্যবহার করতে হবে। পাত্রটি খোলার আগে সাবান দিয়ে হাত ভালোভাবে ধুয়ে নিতে হবে এবং পাত্রের ভেতরের অংশ স্পর্শ করা যাবে না।",
+        step: "১ম ধাপ: স্টেরাইল কন্টেইনার সংগ্রহ ও প্রস্তুতি",
+        title: "ল্যাব থেকে জীবাণুমুক্ত ঢাকনাযুক্ত কনটেইনার নেওয়া ও হাত ধোয়া",
+        desc: "প্রস্রাব পরীক্ষার জন্য সাধারণ বোতল বা পাত্র ব্যবহার করবেন না। ল্যাব রিসেপশন থেকে সিলপ্যাক স্টেরাইল কন্টেইনার সংগ্রহ করুন। নমুনা নেওয়ার পূর্বে সাবান দিয়ে হাত ভালো করে ধুয়ে শুকিয়ে নিন।",
       },
       {
-        step: "২য় ধাপ: যৌনাঙ্গ পরিষ্কার ও মিড-স্ট্রিম নমুনা ধারণ (Mid-Stream Clean Catch)",
-        title: "সাধারণ পানি দিয়ে পরিচ্ছন্নতা এবং প্রস্রাবের মাঝামাঝি ২০-৩০ মিলি সংগ্রহ",
-        desc: "প্রস্রাবের শুরুতে মূত্রনালীর মুখে থাকা ত্বকের স্বাভাবিক জীবাণু ধুয়ে ফেলতে প্রথম কয়েক সেকেন্ডের প্রস্রাব কমোডে ত্যাগ করুন। এরপর প্রস্রাবের মাঝামাঝি প্রবাহ থেকে ২০-৩০ মিলি প্রস্রাব সরাসরি পাত্রে ধরে বাকি অংশ কমোডে ফেলে দিন। কোনো অ্যান্টিসেপটিক সাবান বা স্যাভলন ব্যবহার করবেন না।",
+        step: "২য় ধাপ: যৌনাঙ্গ পরিষ্কার ও অ্যান্টিসেপটিক পরিহার",
+        title: "শুধু সাধারণ পরিষ্কার পানি দিয়ে ধোয়া; কোনো স্যাভলন বা সাবান নয়",
+        desc: "নমুনা নেওয়ার পূর্বে যৌনাঙ্গের মুখ শুধুমাত্র সাধারণ পরিষ্কার পানি দিয়ে ধুয়ে পরিষ্কার করুন। কোনো ধরনের ডেটল, স্যাভলন বা অ্যান্টিসেপটিক সাবান ব্যবহার করবেন না, কারণ এর অবশিষ্টাংশ কালচারের ব্যাকটেরিয়া মেরে ভুল রেজাল্ট দিতে পারে।",
       },
       {
-        step: "৩য় ধাপ: দ্রুততম সময়ে ল্যাবে নমুনা হস্তান্তর (Prompt Laboratory Transport)",
-        title: "১ থেকে ২ ঘণ্টার মধ্যে ল্যাবে জমা দেওয়া অথবা ফ্রিজের সাধারণ চেম্বারে সংরক্ষণ",
-        desc: "নমুনা সংগ্রহের ১ ঘণ্টার মধ্যে ল্যাবরেটরিতে পৌঁছে দেওয়া উত্তম। কোনো কারণে দেরি হলে নমুনাটি সাধারণ ফ্রিজে (৪ ডিগ্রি সেলসিয়াসে) সর্বোচ্চ ২-৪ ঘণ্টা পর্যন্ত রাখা যেতে পারে, যাতে ঘরের তাপে কৃত্রিম ব্যাকটেরিয়াল বংশবৃদ্ধি না ঘটে।",
+        step: "৩য় ধাপ: মিড-স্ট্রিম (মাঝামাঝি অংশের) প্রস্রাব ধারণ",
+        title: "শুরুর কয়েক ফোঁটা ফেলে দিয়ে মাঝের ২০-৩০ মিলি প্রস্রাব পাত্রে নেওয়া",
+        desc: "প্রস্রাব শুরু করার প্রথম ১-২ সেকেন্ডের প্রস্রাব কমোডে ফেলে দিন (এটি মূত্রনালীর মুখের জীবাণু ধুয়ে দেয়)। এরপর প্রবাহ না থামিয়ে মাঝখানের ২০ থেকে ৩০ মিলি প্রস্রাব সরাসরি পাত্রে ধরুন এবং পাত্রের ভেতরের দেয়ালে হাত স্পর্শ করবেন না।",
       },
       {
-        step: "৪র্থ ধাপ: নির্ভুল রিপোর্ট সংগ্রহ ও হেলথ ক্লাব মেম্বার ছাড় (Report Delivery & Savings)",
-        title: "ইউরিন আর/ই ১-২ ঘণ্টায়, কালচার ৪৮-৭২ ঘণ্টায় এবং ১০-৩০% মেম্বার ছাড় গ্রহণ",
-        desc: "ইউরিন আর/ই রিপোর্ট সাধারণত ১ থেকে ২ ঘণ্টার মধ্যেই পাওয়া যায়, তবে কালচার ও অ্যান্টিবায়োটিক সেনসিটিভিটি রিপোর্টের জন্য ৪৮ থেকে ৭২ ঘণ্টা ইনকিউবেশন সময় প্রয়োজন। বিল পরিশোধের সময় হেলথ ক্লাবের ডিজিটাল কার্ড দেখালে ১০% থেকে ৩০% ছাড় সমন্বয় করা হয়।",
+        step: "৪র্থ ধাপ: ঢাকনা শক্তভাবে বন্ধ ও দ্রুত ল্যাবে জমা",
+        title: "বাতাসরুদ্ধ করে ঢাকনা লাগানো ও ১ ঘণ্টার মধ্যে ল্যাবে পৌঁছে দেওয়া",
+        desc: "নমুনা সংগ্রহের সাথে সাথে ঢাকনা শক্ত করে আটকে দিন যাতে বাইরে থেকে জীবাণু ঢুকতে না পারে। প্রস্রাবের নমুনা ১ ঘণ্টার মধ্যে ল্যাবে জমা দিতে হবে; বিলম্ব হলে ব্যাকটেরিয়া কৃত্রিমভাবে বেড়ে রিপোর্ট নষ্ট হয়ে যায়।",
       },
     ],
   },
   selectionGuideBn: {
-    titleBn: "ফেনীতে নির্ভরযোগ্য ইউরিন ও মাইক্রোবায়োলজি ডায়াগনস্টিক ল্যাব নির্বাচনের ৫টি মূল মানদণ্ড",
+    titleBn: "ফেনীতে নির্ভরযোগ্য ইউরিন ও মাইক্রোবায়োলজি কালচার ল্যাব নির্বাচনের ৫টি মূল মাপকাঠি",
     pointsBn: [
       {
-        title: "১. মানসম্মত ইনকিউবেটর ও সিএলএসআই (CLSI) স্ট্যান্ডার্ড অ্যান্টিবায়োটিক ডিস্ক",
-        desc: "কালচার ল্যাবে তাপমাত্রা নিয়ন্ত্রিত ডিজিটাল ইনকিউবেটর এবং অনুমোদিত আন্তর্জাতিক মানসম্মত অ্যান্টিবায়োটিক ডিস্ক প্যানেল ব্যবহার করা হয় কিনা নিশ্চিত করুন। পুরনো বা নিম্নমানের ডিস্কে ভুল রেজিস্ট্যান্স রিপোর্ট আসতে পারে।",
+        title: "স্বয়ংক্রিয় ইউরিন স্ট্রিপ রিডার ও ডিজিটাল সেডিমেন্ট অ্যানালাইজার",
+        desc: "চোখে দেখে কালার চার্ট মেলানোর তুলনায় ডিজিটাল ফটোমেট্রিক ইউরিন স্ট্রিপ রিডার প্রোটিন, সুগার ও পিএইচ পরিমাপে শতভাগ নির্ভুল মান দেয়।",
       },
       {
-        title: "২. ফুল অটোমেটেড ইউরিন অ্যানালাইজার ও হাই-পাওয়ার মাইক্রোস্কোপি",
-        desc: "শুধুমাত্র চোখের আন্দাজে স্ট্রিপ দেখার চেয়ে স্বয়ংক্রিয় রিডারে অ্যালবুমিন ও নাইট্রাইট মাপা এবং উচ্চ ক্ষমতার মাইক্রোস্কোপে পুঁজ কোষ ও আরবিসি পুঙ্খানুপুঙ্খ গণনা করে এমন ল্যাব নির্বাচন করুন।",
+        title: "মানসম্মত মাইক্রোবায়োলজি কালচার মিডিয়া ও ইনকিউবেটর সুবিধা",
+        desc: "ইউরিন কালচারের জন্য ল্যাবে সার্টিফাইড সিএলইডি (CLED) আগার মিডিয়া এবং সার্বক্ষণিক ৩৭°C তাপমাত্রা নিয়ন্ত্রিত ইনকিউবেটর থাকা আবশ্যক।",
       },
       {
-        title: "৩. কনসালট্যান্ট মাইক্রোবায়োলজিস্ট ও প্যাথলজিস্টের তত্ত্বাবধান",
-        desc: "বিশেষ করে জটিল ও পুনরাবৃত্ত ইউটিআই-এর ক্ষেত্রে মাইক্রোবায়োলজি বিশেষজ্ঞ বা প্যাথলজিস্ট কর্তৃক সরাসরি কালচার প্লেট ও ব্যাকটেরিয়াল গ্রোথ পর্যবেক্ষণ করে রিপোর্ট ভেরিফাই করা অত্যন্ত জরুরি।",
+        title: "আন্তর্জাতিক CLSI গাইডলাইন অনুযায়ী অ্যান্টিবায়োটিক সেনসিটিভিটি প্যানেল",
+        desc: "যে ল্যাব আধুনিক ও বহুল ব্যবহৃত অ্যান্টিবায়োটিকগুলোর বিরুদ্ধে জোন ডায়ামিটার নিখুঁতভাবে মেপে রেজিস্ট্যান্স রিপোর্ট করে তা বেছে নিন।",
       },
       {
-        title: "৪. সঠিক স্টেরাইল স্ক্রু-ক্যাপ পাত্র সরবরাহ ও নমুনা নির্দেশিকা",
-        desc: "একটি পেশাদার ডায়াগনস্টিক সেন্টার প্রতিটি রোগীকে পরিষ্কার স্টেরাইল কন্টেইনার সরবরাহ করবে এবং মিড-স্ট্রিম নমুনা সংগ্রহের লিখিত বা মৌখিক নির্দেশিকা বুঝিয়ে দেবে।",
+        title: "কনসালটেন্ট মাইক্রোবায়োলজিস্ট কর্তৃক ব্যাকটেরিয়া শনাক্তকরণ ও ভ্যালিডেশন",
+        desc: "কালচার প্লেটে জন্মানো কলোনি অভিজ্ঞ ক্লিনিক্যাল প্যাথলজিস্ট বা মাইক্রোবায়োলজিস্ট দ্বারা বায়োকেমিক্যাল টেস্টে যাচাই করা অত্যন্ত জরুরি।",
       },
       {
-        title: "৫. হেলথ ক্লাব পার্টনারশিপ ও ১০-৩০% মেম্বার সাশ্রয়",
-        desc: "ইউটিআই বা কিডনি জটিলতায় রোগীদের নিয়মিত ইউরিন আর/ই ও কালচার ফলোআপ করাতে হয়। ফেনী সদর উপজেলার হেলথ ক্লাব অনুমোদিত পার্টনার স্বাস্থ্যকেন্দ্রে টেস্ট করালে প্রতিবার ১০% থেকে ৩০% ক্যাশলেস মেম্বার ডিসকাউন্ট নিশ্চিত থাকে।",
+        title: "হেলথ ক্লাব কার্ডে ১০-৩০% মেম্বার ছাড়ের সুবিধা",
+        desc: "ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে টেস্ট করানোর পূর্বে হেলথ ক্লাব ডিজিটাল মেম্বার কার্ড প্রদর্শন করে তাৎক্ষণিক ১০-৩০% মেম্বার ছাড় গ্রহণ করুন।",
       },
     ],
   },
   faqs: [
     {
-      questionBn: "ফেনীতে ইউরিন রুটিন (Urine R/E) ও কালচার (Urine C/S) টেস্টের খরচ কত?",
-      questionEn: "What is the cost of urine routine (R/E) and urine culture (C/S) tests in Feni?",
+      questionBn: "প্রস্রাবে পুঁজ কোষ (Pus Cells) বেশি থাকার অর্থ কী এবং কত থাকলে ইনফেকশন বলা হয়?",
+      questionEn: "What does it mean to have high pus cells in urine and what is the diagnostic threshold?",
       answerBn:
-        "ফেনী সদর উপজেলার অনুমোদিত ডায়াগনস্টিক সেন্টারগুলোতে সাধারণ ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষার (Urine R/M/E) নিয়মিত ফি ১০০ থেকে ২০০ টাকা এবং ইউরিন কালচার অ্যান্ড সেনসিটিভিটি টেস্টের (Urine C/S) ফি ৬০০ থেকে ১,০০০ টাকা। হেলথ ক্লাবের নিবন্ধিত সদস্যরা অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে ১০% থেকে ৩০% মেম্বার ডিসকাউন্ট সুবিধা পান।",
+        "প্রস্রাবে পুঁজ কোষ বা Pus Cells হলো মূলত সংক্রমণ প্রতিরোধকারী শ্বেত রক্তকণিকা (WBC)। সাধারণ সুস্থ মানুষের ক্ষেত্রে হাই-পাওয়ার ফিল্ডে ০ থেকে ৫টি পুঁজ কোষ স্বাভাবিক। সংখ্যা ৫-এর বেশি (বিশেষ করে ১০-২০ বা তদূর্ধ্ব) হলে তা মূত্রনালীর ইনফেকশন বা ইউটিআই (UTI) নির্দেশ করে।",
       answerEn:
-        "In diagnostic laboratories across Feni Sadar, a routine urine examination (Urine R/M/E) costs BDT 100 - 200, while a urine culture and sensitivity test (Urine C/S) ranges from BDT 600 - 1,000. Registered Health Club members enjoy 10% to 30% discounts at authorized partner centers.",
+        "Pus cells are white blood cells defending against pathogens. A normal count is 0 to 5 cells/HPF. Finding more than 5 to 10 cells/HPF indicates active Urinary Tract Infection (UTI) requiring clinical evaluation.",
     },
     {
-      questionBn: "ইউরিন কালচার অ্যান্ড সেনসিটিভিটি টেস্টের রিপোর্ট পেতে কত দিন সময় লাগে?",
-      questionEn: "How long does it take to get a urine culture and sensitivity test report?",
+      questionBn: "ইউরিন রুটিন (Urine R/E) এবং ইউরিন কালচার (Urine C/S) পরীক্ষার মধ্যে পার্থক্য কী?",
+      questionEn: "What is the clinical difference between Urine R/E and Urine C/S tests?",
       answerBn:
-        "ইউরিন কালচারের চূড়ান্ত রিপোর্ট পেতে সাধারণত ৪৮ থেকে ৭২ ঘণ্টা (২ থেকে ৩ দিন) সময় লাগে। ল্যাবরেটরিতে ব্যাকটেরিয়া জন্মানো (ইনকিউবেশন) এবং বিভিন্ন অ্যান্টিবায়োটিকের বিরুদ্ধে জীবাণুর সংবেদনশীলতা পর্যবেক্ষণ করতে এই নির্দিষ্ট বৈজ্ঞানিক সময় প্রয়োজন হয়। তবে সাধারণ ইউরিন আর/ই রিপোর্ট ১ থেকে ২ ঘণ্টার মধ্যেই দেওয়া যায়।",
+        "ইউরিন আর/ই হলো মাত্র ১-২ ঘণ্টায় প্রস্রাবের সাধারণ ভৌত, রাসায়নিক ও পুঁজ কোষের প্রাথমিক পরীক্ষা। অন্যদিকে ইউরিন কালচার (C/S) হলো ৪৮-৭২ ঘণ্টার মাইক্রোবায়োলজি পরীক্ষা যা ইনফেকশন সৃষ্টিকারী নির্দিষ্ট ব্যাকটেরিয়া শনাক্ত করে এবং কোন অ্যান্টিবায়োটিকে জীবাণু মরবে তা নির্ধারণ করে।",
       answerEn:
-        "A urine culture and sensitivity report typically takes 48 to 72 hours (2 to 3 days). This incubation period is scientifically necessary for bacterial colonies to grow on culture plates and to test antimicrobial sensitivity disks. A routine urine R/M/E report is available within 1 to 2 hours.",
+        "Urine R/E is a rapid microscopic screening completed in 1-2 hours detailing pus cells, RBCs, and protein. Urine Culture & Sensitivity (C/S) is a 48-72 hour microbiological test identifying specific bacterial species and matching effective antibiotics.",
     },
     {
-      questionBn: "প্রস্রাবে পুঁজ কোষের (Pus Cells) স্বাভাবিক মাত্রা কত এবং কখন ইনফেকশন ধরা হয়?",
-      questionEn: "What is the normal reference range for pus cells in urine?",
+      questionBn: "ইউরিন ইনফেকশন বা ইউটিআই হলে ঘরে বসে তাৎক্ষণিক কী করবেন?",
+      questionEn: "What immediate home care steps should be taken for a urinary tract infection?",
       answerBn:
-        "সুস্থ মানুষের প্রস্রাবে মাইক্রোস্কোপের উচ্চ ক্ষমতা ফিল্ডে (HPF) পুঁজ কোষ বা ডব্লিউবিসি ০ থেকে ৪ বা ৫টি পর্যন্ত স্বাভাবিক হিসেবে গণ্য করা হয়। যদি পুঁজ কোষের সংখ্যা প্রতি ফিল্ডে ৮-১০, ১০-২০ বা তার বেশি পাওয়া যায়, তবে তা সক্রিয় ইউটিআই বা মূত্রনালীর ইনফেকশনের স্পষ্ট লক্ষণ নির্দেশ করে।",
+        "ইউটিআই হলে তাৎক্ষণিকভাবে প্রচুর পানি (দিনে ৩ লিটার) পান করুন যাতে প্রস্রাবের প্রবাহ জীবাণু ধুয়ে ফেলে। প্রস্রাব কখনোই আটকে রাখবেন না। ক্র্যানবেরি জুস বা লেবুর পানি খেতে পারেন। তবে নিজে নিজে ফার্মেসি থেকে অ্যান্টিবায়োটিক না কিনে চিকিৎসকের পরামর্শে কালচার টেস্ট করান।",
       answerEn:
-        "In a healthy adult, 0 to 4-5 pus cells (WBCs) per high-power field (HPF) is considered normal. A count exceeding 8-10 or 10-20/HPF indicates active urinary tract inflammation or pyuria requiring medical evaluation.",
+        "For immediate UTI relief, dramatically increase water intake (3L daily) to flush pathogens, urinate frequently without holding, and drink cranberry juice or lemon water. Avoid self-medicating with over-the-counter antibiotics before a culture test.",
     },
     {
-      questionBn: "মিড-স্ট্রিম প্রস্রাব (Mid-stream Clean Catch) বলতে কী বোঝায় এবং কেন এটি জরুরি?",
-      questionEn: "What is mid-stream clean-catch urine and why is it essential?",
+      questionBn: "প্রস্রাবের সঠিক নমুনা (Mid-Stream Urine) কীভাবে সংগ্রহ করতে হয়?",
+      questionEn: "How to properly collect a clean-catch mid-stream urine sample?",
       answerBn:
-        "মিড-স্ট্রিম প্রস্রাব হলো প্রস্রাবের শুরু ও শেষের অংশ বাদ দিয়ে ঠিক মাঝখানের অংশটুকু সরাসরি জীবাণুমুক্ত পাত্রে সংগ্রহ করা। প্রস্রাবের শুরুতে মূত্রনালীর বাইরের ত্বকে থাকা সাধারণ ব্যাকটেরিয়া ধুয়ে বেরিয়ে যায়; ফলে মাঝখানের নমুনা নিলে মূত্রথলি বা কিডনির আসল জীবাণু নির্ভুলভাবে ধরা পড়ে এবং ভুল রেজাল্ট এড়ানো যায়।",
+        "ল্যাব থেকে পাওয়া জীবাণুমুক্ত ঢাকনাযুক্ত পাত্র ব্যবহার করুন। যৌনাঙ্গ সাধারণ পানি দিয়ে পরিষ্কার করে প্রস্রাব শুরু করুন; শুরুর কয়েক ফোঁটা ফেলে দিয়ে মাঝের ২০-৩০ মিলি প্রস্রাব পাত্রে ধরে মুখ বন্ধ করুন। পাত্রের ভেতরের অংশে হাত স্পর্শ করবেন না এবং ১ ঘণ্টার মধ্যে ল্যাবে জমা দিন।",
       answerEn:
-        "Mid-stream clean catch involves passing the initial 15-20 mL of urine into the toilet to flush out urethral commensal flora, then collecting the middle 20-30 mL directly into a sterile container. This prevents specimen contamination and ensures true pathogen identification.",
+        "Cleanse the genital area with plain water. Discard the initial urinary stream, collect 20-30 mL of midstream urine directly into the sterile container without touching the rim, securely seal, and submit to the laboratory within 1 hour.",
     },
     {
-      questionBn: "অ্যান্টিবায়োটিক খাওয়া শুরু করার পর কি ইউরিন কালচার টেস্ট করা যায়?",
-      questionEn: "Can a urine culture test be performed after starting antibiotic medication?",
+      questionBn: "হেলথ ক্লাব মেম্বার কার্ডে ফেনীতে প্রস্রাব ও কালচার পরীক্ষায় কত ছাড় পাওয়া যায়?",
+      questionEn: "What discount do Health Club members get on urine tests in Feni?",
       answerBn:
-        "না, অ্যান্টিবায়োটিক ওষুধ খাওয়া শুরু করার পর কালচার টেস্ট করা উচিত নয়। ওষুধের প্রভাবে কালচার প্লেটে ক্ষতিকর ব্যাকটেরিয়া বৃদ্ধি ব্যাহত হয়ে কৃত্রিম নেগেটিভ (False Negative) রিপোর্ট আসতে পারে। তাই সর্বদা অ্যান্টিবায়োটিক শুরুর আগেই নমুনা দিতে হবে; অথবা অ্যান্টিবায়োটিক কোর্স শেষ করার অন্তত ৪৮ থেকে ৭২ ঘণ্টা পর পরীক্ষা করানো উচিত।",
+        "হেলথ ক্লাবের ডিজিটাল মেম্বাররা ফেনী সদর উপজেলার অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে (যেমন: প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার ডায়াগনস্টিক, ফেনী ম্যাক্স, আল-আকসা ও ইম্পেরিয়াল নিউরোকেয়ার) ইউরিন রুটিন ও কালচারসহ সকল প্যাথলজি পরীক্ষায় সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়) পেয়ে থাকেন।",
       answerEn:
-        "No, urine for culture should always be collected prior to initiating antibiotic therapy. Even a single antibiotic dose can suppress in-vitro bacterial growth, resulting in a false-negative culture. If already on antibiotics, patients should typically wait 48-72 hours after completion unless advised otherwise by their physician.",
-    },
-    {
-      questionBn: "প্রস্রাবে রক্ত (RBCs) যাওয়ার প্রধান কারণগুলো কী কী?",
-      questionEn: "What are the common causes of red blood cells (RBCs) in urine (hematuria)?",
-      answerBn:
-        "প্রস্রাবে রক্ত বা আরবিসি যাওয়ার সবচেয়ে সাধারণ কারণ হলো কিডনি বা মূত্রনালীতে পাথর (Renal Calculi), তীব্র মূত্রনালীর ইনফেকশন (Cystitis), প্রোস্টেট গ্রন্থির বৃদ্ধি বা প্রদাহ এবং গ্লোমেরুলোনেফ্রাইটিস। প্রস্রাবের সাথে রক্ত দেখা দিলে কিংবা রিপোর্টে আরবিসি এলে অবিলম্বে ইউরোলজিস্ট বা কিডনি বিশেষজ্ঞের পরামর্শ নেওয়া উচিত।",
-      answerEn:
-        "Hematuria (RBCs in urine) is commonly caused by urinary tract calculi (stones), severe acute cystitis, benign prostatic hyperplasia (BPH), or glomerulonephritis. Any unexplained hematuria warrants urgent urological and sonographic evaluation.",
-    },
-    {
-      questionBn: "গর্ভবতী মায়েদের কি লক্ষণ না থাকলেও প্রস্রাব পরীক্ষা করানো জরুরি?",
-      questionEn: "Why is urine testing mandatory during pregnancy even without symptoms?",
-      answerBn:
-        "হ্যাঁ, গর্ভাবস্থায় হরমোনের প্রভাবে মূত্রনালী শিথিল হয়ে পড়ে এবং উপসর্গহীন ব্যাকটেরিউরিয়া (Asymptomatic Bacteriuria) তৈরি হতে পারে। কোনো লক্ষণ না থাকলেও এটি পরবর্তীতে মারাত্মক কিডনি ইনফেকশন (Pyelonephritis), সময়ের আগেই প্রসব বেদনা (Preterm labor) এবং কম ওজনের শিশুর জন্ম দিতে পারে। তাই গর্ভকালীন সময়ে রুটিন আর/ই ও কালচার অত্যন্ত জরুরি।",
-      answerEn:
-        "Yes, physiological dilation of the urinary tract during pregnancy predisposes women to asymptomatic bacteriuria. Left untreated, it can progress to acute pyelonephritis, pre-eclampsia, preterm labor, and low birth weight. Routine urine screening is a standard antenatal protocol.",
-    },
-    {
-      questionBn: "হেলথ ক্লাব মেম্বার কার্ড দিয়ে ফেনীতে প্রস্রাব পরীক্ষায় কীভাবে ডিসকাউন্ট পাওয়া যায়?",
-      questionEn: "How can patients receive discounts on urine tests in Feni using Health Club cards?",
-      answerBn:
-        "হেলথ ক্লাবের নিবন্ধিত সদস্যরা ফেনী সদরের অনুমোদিত পার্টনার স্বাস্থ্যকেন্দ্রে (যেমন: প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার, ইম্পেরিয়াল নিউরোকেয়ার, ফেনী ম্যাক্স ও আল-আকসা হাসপাতাল) বিল পরিশোধের পূর্বে ডিজিটাল কার্ড প্রদর্শন করলে ইউরিন আর/ই, কালচার ও কিডনি ডায়াগনস্টিক বিলে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়) পেয়ে থাকেন।",
-      answerEn:
-        "Health Club members present their digital membership card before billing at authorized partner centers in Feni Sadar (such as Pacific Health Care, Life Care, Imperial Neurocare, Feni Max, and Al-Aqsa Hospital) to receive guaranteed 10% to 30% member discounts across all urinalysis and microbiology tests.",
+        "Health Club digital members receive guaranteed 10% to 30% discounts on urine routine examinations, microbiology cultures, and renal tests across contracted partner centers in Feni Sadar.",
     },
   ],
   relatedSlugs: [
@@ -254,7 +343,8 @@ export const FENI_URINE_RE_CULTURE_TEST_GUIDE: BlogPost = {
     "best-medicine-doctors-in-feni",
     "feni-blood-test-cbc-cost-guide",
     "feni-hba1c-diabetes-test-guide",
-    "pregnancy-ultrasonography-4d-anomaly-scan-in-feni",
+    "feni-lipid-profile-cholesterol-test-guide",
+    "feni-liver-function-sgpt-test-guide",
     "full-body-health-checkup-packages-in-feni",
     "feni-medical-test-price-list",
     "best-diagnostic-centers-in-feni",

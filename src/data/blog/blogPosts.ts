@@ -137,14 +137,23 @@ export const BLOG_POSTS: BlogPost[] = [
   FENI_MEDICAL_TEST_PRICE_LIST,
 ];
 
+export const BLOG_SLUG_ALIASES: Record<string, string> = {
+  "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
+  "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
+  "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
+  "sgpt-liver-report-guide": "feni-liver-function-sgpt-test-guide",
+  "urine-report-guide": "feni-urine-re-culture-test-guide",
+};
+
 export function getAllBlogPosts(): BlogPost[] {
   return BLOG_POSTS;
 }
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   const normalized = decodeURIComponent(slug).toLowerCase().trim();
+  const canonical = BLOG_SLUG_ALIASES[normalized] || normalized;
   return BLOG_POSTS.find(
-    (post) => post.slug.toLowerCase() === normalized
+    (post) => post.slug.toLowerCase() === canonical
   );
 }
 

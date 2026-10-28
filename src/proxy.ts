@@ -155,12 +155,27 @@ export async function proxy(req: NextRequest) {
       return NextResponse.next();
     }
 
-    // Fast-drop malformed blog slugs to prevent 404 ISR writes
+    // Fast-drop malformed blog slugs to prevent 404 ISR writes & 301 alias redirect (TODO-378)
     if (path.startsWith("/blog/")) {
       const subPath = path.slice("/blog/".length);
       if (isMalformedSlug(subPath)) {
         return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
       }
+
+      const BLOG_ALIASES: Record<string, string> = {
+        "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
+        "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
+        "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
+        "sgpt-liver-report-guide": "feni-liver-function-sgpt-test-guide",
+        "urine-report-guide": "feni-urine-re-culture-test-guide",
+      };
+
+      if (BLOG_ALIASES[subPath]) {
+        const redirectUrl = new URL(`/blog/${BLOG_ALIASES[subPath]}`, req.nextUrl);
+        redirectUrl.search = req.nextUrl.search;
+        return NextResponse.redirect(redirectUrl, 301);
+      }
+
       return NextResponse.next();
     }
 

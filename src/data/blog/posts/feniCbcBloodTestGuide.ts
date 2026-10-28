@@ -8,84 +8,87 @@ import {
 export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
   slug: "feni-blood-test-cbc-cost-guide",
   titleBn:
-    "সিবিসি টেস্ট খরচ কত ২০২৬: বাংলাদেশে CBC পরীক্ষার মূল্য, ল্যাব তালিকা ও স্বাভাবিক মান | হেলথ ক্লাব",
+    "সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: স্বাভাবিক মান, প্লাটিলেট ও হিমোগ্লোবিন কমে গেলে করণীয় | হেলথ ক্লাব",
   titleEn:
-    "CBC Blood Test Cost in Bangladesh 2026: Complete Blood Count Price, Platelet Labs & Normal Range",
+    "CBC Blood Test Report Interpretation & Cost in Bangladesh 2026: Normal Ranges, Low Hemoglobin & Platelet Guide",
   excerptBn:
-    "বাংলাদেশে সিবিসি টেস্ট খরচ সাধারণ ল্যাবে ৳৩৫০-৳৬০০, পপুলার ও ইবনে সিনায় ৳৫০০-৳৭০০ এবং সরকারি হাসপাতালে ৳১৫০-৳২০০। ডেঙ্গু প্লাটিলেট ৳১৫০-৳২৫০। স্বাভাবিক মান ও ফাস্টিং নিয়ম। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "সিবিসি রক্ত পরীক্ষার রিপোর্ট পড়ার নিয়ম, হিমোগ্লোবিন, ডব্লিউবিসি ও প্লাটিলেটের স্বাভাবিক মান (পুরুষ, মহিলা, শিশু), রক্তস্বল্পতা ও ডেঙ্গু হলে করণীয়। বাংলাদেশে CBC খরচ ৳৩৫০-৳৬০০। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to CBC blood test cost in Bangladesh (৳350-৳600), Popular & Ibn Sina rates, platelet counts, 5-part analyzer labs, normal reference ranges, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to CBC blood test report interpretation in Bangladesh: normal reference ranges for Hemoglobin, WBC, Platelets (male, female, child), anemia diet, dengue management, cost (৳350-৳600), and 10-30% Health Club member discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-22",
-  readTimeBn: "১১ মিনিট পাঠ",
-  readTimeEn: "11 min read",
+  modifiedDate: "2026-10-28",
+  readTimeBn: "১২ মিনিট পাঠ",
+  readTimeEn: "12 min read",
   author: {
     nameBn: "মেডিকেল এডিটোরিয়াল টিম",
     nameEn: "Medical Editorial Team",
-    roleBn: "হেলথ ক্লাব প্যাথলজি ও ডায়াগনস্টিক রিসার্চ বিভাগ",
-    roleEn: "Health Club Pathology & Diagnostic Research Desk",
+    roleBn: "হেলথ ক্লাব প্যাথলজি ও হেমাটোলজি রিসার্চ বিভাগ",
+    roleEn: "Health Club Pathology & Hematology Research Desk",
     avatarUrl: "/images/member-card-logo.webp",
   },
   coverImage: "/images/blog/best-diagnostic-centers-feni.webp",
   coverImageAlt:
     "CBC Blood Test Cost, Diagnostic Labs and Report Interpretation Guide in Bangladesh and Feni 2026",
   tags: [
+    "সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "হিমোগ্লোবিন কমে গেলে করণীয়",
+    "সিবিসি পরীক্ষার স্বাভাবিক মান",
+    "রক্তে হিমোগ্লোবিন বাড়ানোর উপায়",
+    "wbc count বেশি হলে কি হয়",
+    "প্লাটিলেট কমে গেলে কি করণীয়",
+    "প্লাটিলেট বাড়ানোর ঘরোয়া উপায়",
+    "এনিমিয়া বা রক্তশূন্যতা দূর করার উপায়",
     "সিবিসি টেস্ট খরচ",
     "সিবিসি পরীক্ষার মূল্য",
     "বাংলাদেশে সিবিসি পরীক্ষার মূল্য",
-    "সিবিসি টেস্ট কত টাকা",
-    "cbc পরীক্ষা কত টাকা",
-    "cbc টেস্ট কত টাকা",
-    "সিবিসি টেস্টের দাম",
     "সিবিসি টেস্ট খরচ ফেনী",
-    "রক্তের পরীক্ষা ফেনী",
     "প্লাটিলেট কাউন্ট টেস্ট",
     "CBC Test Cost Bangladesh",
     "Health Club Pathology Discount",
   ],
   metaKeywords: [
-    "সিবিসি টেস্ট খরচ",
-    "সিবিসি পরীক্ষার মূল্য",
-    "বাংলাদেশে সিবিসি পরীক্ষার মূল্য",
+    "সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "হিমোগ্লোবিন কমে গেলে করণীয়",
+    "সিবিসি পরীক্ষার স্বাভাবিক মান",
+    "রক্তে হিমোগ্লোবিন বাড়ানোর উপায়",
+    "wbc count বেশি হলে কি হয়",
+    "প্লাটিলেট কমে গেলে কি করণীয়",
+    "প্লাটিলেট কাউন্ট কত থাকা দরকার",
+    "এনিমিয়া বা রক্তশূন্যতা দূর করার উপায়",
     "সিবিসি টেস্ট কত টাকা",
     "cbc পরীক্ষা কত টাকা",
-    "cbc টেস্ট কত টাকা",
-    "সিবিসি টেস্টের দাম",
     "সিবিসি টেস্ট খরচ বাংলাদেশ",
-    "cbc করতে কত টাকা লাগে",
-    "cbc টেস্ট করতে কত টাকা লাগে",
-    "প্লাটিলেট টেস্ট কত টাকা",
-    "প্লাটিলেট কাউন্ট খরচ",
     "feni cbc test cost",
     "complete blood count price in bangladesh",
-    "cbc test cost in feni",
+    "cbc report interpretation bangladesh",
+    "hemoglobin normal range male female child",
+    "platelet count normal range",
     "ফেনীতে সিবিসি টেস্ট খরচ",
-    "সিবিসি রিপোর্ট বোঝার উপায়",
     "health club feni member discount",
     "feni sadar hospital cbc cost",
   ],
   keyHighlightsBn: [
-    "বাংলাদেশে স্বয়ংক্রিয় ৫-পার্ট সিবিসি ও ইএসআর টেস্টের নিয়মিত ফি সাধারণ বেসরকারি ল্যাবে ৳৩৫০ - ৳৬০০, শীর্ষ ল্যাবে ৳৫০০ - ৳৭০০ এবং সরকারি হাসপাতালে মাত্র ৳১৫০ - ৳২০০।",
-    "জরুরি ডেঙ্গু প্লাটিলেট মনিটরিং: মাত্র ৩০-৪৫ মিনিটে নির্ভুল স্ট্যাট প্লাটিলেট কাউন্ট রিপোর্ট ফি ৳১৫০ - ৳২৫০।",
-    "সিবিসি টেস্টের মূল উপাদান ও স্বাভাবিক মান: হিমোগ্লোবিন (পুরুষ: ১৩.৮-১৭.২ g/dL, নারী: ১২.১-১৫.১ g/dL), ডব্লিউবিসি (৪,০০০-১১,০০০ /cu mm), এবং প্লাটিলেট (১,৫০,০০০-৪,৫০,০০০ /cu mm)।",
+    "সিবিসি রিপোর্ট পড়ার মূল মাপকাঠি: হিমোগ্লোবিন (পুরুষ: ১৩.৮-১৭.২ g/dL, নারী: ১২.১-১৫.১ g/dL, শিশু: ১১-১৩.৫ g/dL), ডব্লিউবিসি (৪,০০০-১১,০০০ /cu mm), এবং প্লাটিলেট (১,৫০,০০০-৪,৫০,০০০ /cu mm)।",
+    "রক্তস্বল্পতা বা এনিমিয়া শনাক্তকরণ: হিমোগ্লোবিনের সাথে MCV (<৮০ fL) ও MCH কমে গেলে আয়রনের ঘাটতিজনিত এনিমিয়া বা থ্যালাসেমিয়া ক্যারিয়ারের লক্ষণ নির্দেশ করে।",
+    "জরুরি ডেঙ্গু প্লাটিলেট ও পিসিভি মনিটরিং: ডেঙ্গু ক্রিটিক্যাল ফেজে প্লাটিলেট ১ লাখের নিচে নামলে এবং হেমাটোক্রিট/পিসিভি ২০% বাড়লে তাৎক্ষণিক ফ্লুইড ম্যানেজমেন্ট প্রয়োজন।",
+    "বাংলাদেশে স্বয়ংক্রিয় ৫-পার্ট সিবিসি ও ইএসআর টেস্ট ফি: সাধারণ বেসরকারি ল্যাবে ৳৩৫০ - ৳৬০০, শীর্ষ ল্যাবে ৳৫০০ - ৳৭০০ এবং সরকারি হাসপাতালে মাত্র ৳১৫০ - ৳২০০।",
     "আধুনিক ৫-পার্ট বনাম ৩-পার্ট অ্যানালাইজার: ৫-পার্ট লেজার ফ্লো-সাইটোমেট্রি অ্যানালাইজার নিউট্রোফিল, লিম্ফোসাইট, মনোসাইট, ইওসিনোফিল ও বেসোফিল আলাদা করে ব্যাকটেরিয়াল বনাম ভাইরাল ইনফেকশন স্পষ্টভাবে চিহ্নিত করে।",
-    "রক্তস্বল্পতা ও আরবিসি ইনডেক্স (MCV, MCH, MCHC): আয়রনের ঘাটতিজনিত এনিমিয়া বনাম থ্যালাসেমিয়া বাহকের প্রাথমিক পার্থক্য নির্ণয়ে রেড সেল ইনডেক্স অপরিহার্য।",
     "খালি পেটের কোনো বাধ্যবাধকতা নেই: রুটিন সিবিসি পরীক্ষার জন্য উপোস থাকার প্রয়োজন নেই; সাধারণ খাবার বা পানি খেয়েও যেকোনো সময় রক্ত দেওয়া যায়।",
-    "সরকারি বনাম বেসরকারি সুবিধা: ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারি ফি মাত্র ৳১৫০-২০০, তবে বেসরকারি সেন্টারে ১-২ ঘণ্টায় জরুরি রিপোর্ট ডেলিভারি সুবিধা পাওয়া যায়।",
-    "হেলথ ক্লাব ডিজিটাল মেম্বারদের জন্য ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক ল্যাবে সিবিসিসহ প্যাথলজি টেস্টে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড়।",
+    "হেলথ ক্লাব ডিজিটাল মেম্বারদের জন্য ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক ল্যাবে সিবিসিসহ প্যাথলজি টেস্টে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়)।",
   ],
   geoAnswerCapsule: {
     directAnswerBn:
-      "বাংলাদেশে কমপ্লিট ব্লাড কাউন্ট বা সিবিসি (CBC with ESR) রক্ত পরীক্ষার খরচ সাধারণত ৩৫০ থেকে ৬০০ টাকা। পপুলার বা ইবনে সিনার মতো জাতীয় ল্যাবে সিবিসি ফি ৫০০ থেকে ৭০০ টাকা এবং সরকারি জেনারেল হাসপাতালে ১৫০ থেকে ২০০ টাকা। ডেঙ্গু জ্বরে তাৎক্ষণিক প্লাটিলেট কাউন্ট ১৫০ থেকে ২৫০ টাকার মধ্যে হয়ে থাকে। আধুনিক ৫-পার্ট হেমাটোলজি অ্যানালাইজারে রক্তস্বল্পতা ও ইনফেকশনের নির্ভুল রিপোর্ট পেতে ১ থেকে ২ ঘণ্টা সময় লাগে। সিবিসি পরীক্ষার জন্য খালি পেটে থাকার প্রয়োজন নেই। হেলথ ক্লাবের নিবন্ধিত মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার সেন্টারে সিবিসিসহ সকল প্যাথলজি টেস্টে ১০% থেকে ৩০% মেম্বার ছাড় সুবিধা পান (হেল্পলাইন: 01886-763849)।",
+      "সিবিসি (CBC with ESR) রক্ত পরীক্ষার স্বাভাবিক মান হলো—হিমোগ্লোবিন পুরুষদের ক্ষেত্রে ১৩.৮-১৭.২ g/dL, নারীদের ১২.১-১৫.১ g/dL ও শিশুদের ১১-১৩.৫ g/dL; শ্বেত রক্তকণিকা (WBC) ৪,০০০-১১,০০০ /cu mm এবং প্লাটিলেট ১,৫০,০০০-৪,৫০,০০০ /cu mm। হিমোগ্লোবিন কমলে আয়রনসমৃদ্ধ খাবার (কলিজা, লাল মাংস, ডালিম, শাকসবজি) গ্রহণ করতে হবে এবং ডেঙ্গুতে প্লাটিলেট ৫০ হাজারের নিচে নামলে চিকিৎসকের পরামর্শে ভর্তি হতে হবে। বাংলাদেশে সিবিসি টেস্ট খরচ ৩৫০ থেকে ৬০০ টাকা (সরকারি হাসপাতালে ১৫০-২০০ টাকা)। হেলথ ক্লাব মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ল্যাবে সিবিসিসহ সকল টেস্টে ১০% থেকে ৩০% মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
     directAnswerEn:
-      "Complete Blood Count (CBC with ESR) in Bangladesh typically costs ৳350 - ৳600 across private diagnostic labs, ৳500 - ৳700 at top diagnostic chains (Popular/Ibn Sina), and ৳150 - ৳200 at government hospitals. Dengue platelet count ranges from ৳150 to ৳250. Health Club verified members receive 10-30% direct discounts across contracted partner labs in Feni Sadar (Helpline: 01886-763849).",
+      "Complete Blood Count (CBC with ESR) normal adult ranges: Hemoglobin 13.8-17.2 g/dL (men) and 12.1-15.1 g/dL (women); WBC 4,000-11,000 /cu mm; Platelets 150,000-450,000 /cu mm. Routine CBC costs ৳350-৳600 in Bangladesh. Fasting is not required. Health Club verified members receive 10-30% direct discounts across contracted partner labs in Feni Sadar (Helpline: 01886-763849).",
     quickTakeawaysBn: [
-      "রুটিন সিবিসি ও ইএসআর টেস্ট ফি: ৩৫০ - ৬০০ টাকা (সরকারি হাসপাতালে ১৫০ - ২০০ টাকা, পপুলারে ৫০০ - ৭০০ টাকা)।",
-      "ডেঙ্গু জরুরি প্লাটিলেট কাউন্ট: ১৫০ - ২৫০ টাকা (স্ট্যাট ডেলিভারি ৩০-৪৫ মিনিট)।",
-      "খালি পেটের নিয়ম: সিবিসি পরীক্ষার জন্য উপোস থাকার প্রয়োজন নেই; সাধারণ খাবার খেয়ে রক্ত দেওয়া যায়।",
+      "হিমোগ্লোবিন স্বাভাবিক মান: পুরুষ ১৩.৮-১৭.২, নারী ১২.১-১৫.১, শিশু ১১-১৩.৫ g/dL (কমলে এনিমিয়া)।",
+      "প্লাটিলেট স্বাভাবিক মান: ১.৫ থেকে ৪.৫ লাখ /cu mm (ডেঙ্গুতে ৫০ হাজারের নিচে সতর্কবার্তা)।",
+      "ডব্লিউবিসি কাউন্ট: ৪,০০০ - ১১,০০০ /cu mm (বাড়লে ইনফেকশন, কমলে ভাইরাল জ্বর বা টাইফয়েড)।",
+      "সিবিসি টেস্ট ফি: ৩৫০ - ৬০০ টাকা (সরকারি হাসপাতালে ১৫০ - ২০০ টাকা)। উপোসের প্রয়োজন নেই।",
       "ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% সরাসরি ছাড় প্রযোজ্য (হটলাইন: 01886-763849)।",
     ],
     referenceFees: [
@@ -112,6 +115,113 @@ export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
     ],
     verifiedNoteBn:
       "ফেনী সদরে স্বাস্থ্যসেবা গ্রহণে হেলথ ক্লাব কার্ড প্রদর্শন করে পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় এবং দ্রুত সিরিয়াল নিশ্চিত করতে ডায়াল করুন 01886-763849।",
+  },
+  labReportInterpretationBn: {
+    titleBn: "সিবিসি টেস্ট রিপোর্ট পড়ার পূর্ণাঙ্গ গাইড ও স্বাভাবিক মানের রেফারেন্স চার্ট",
+    subtitleBn:
+      "আন্তর্জাতিক হেমাটোলজি মানদণ্ড অনুযায়ী পুরুষ, নারী ও শিশুদের রক্তকণিকার আদর্শ মাত্রা এবং হ্রাস-বৃদ্ধির ক্লিনিক্যাল তাৎপর্য।",
+    summaryBn:
+      "একটি কমপ্লিট ব্লাড কাউন্ট (CBC) রিপোর্টে প্রধানত তিনটি রক্তকণিকা বিশ্লেষণ করা হয়: অক্সিজেন বাহক লোহিত কণিকা (Hb & RBC), রোগ প্রতিরোধক শ্বেত কণিকা (WBC) এবং রক্ত জমাট বাঁধার অণুচক্রিকা (Platelets)। যেকোনো অস্বাভাবিক মানে তাৎক্ষণিক নিজে নিজে ওষুধ না নিয়ে বিশেষজ্ঞ চিকিৎসকের পরামর্শ নিন।",
+    ranges: [
+      {
+        parameterBn: "হিমোগ্লোবিন (Hemoglobin / Hb)",
+        parameterEn: "Hemoglobin (g/dL)",
+        maleRangeBn: "১৩.৮ - ১৭.২",
+        femaleRangeBn: "১২.১ - ১৫.১",
+        childRangeBn: "১১.০ - ১৩.৫",
+        unitBn: "g/dL",
+        clinicalSignificanceBn:
+          "কমলে আয়রনের ঘাটতিজনিত এনিমিয়া, রক্তক্ষরণ, পুষ্টিহীনতা বা থ্যালাসেমিয়া; বাড়লে পলিসাইথেমিয়া, দীর্ঘমেয়াদী ধূমপান বা পানিশূন্যতা।",
+      },
+      {
+        parameterBn: "মোট শ্বেত রক্তকণিকা (Total WBC)",
+        parameterEn: "Total White Blood Cell Count",
+        maleRangeBn: "৪,০০০ - ১১,০০০",
+        femaleRangeBn: "৪,০০০ - ১১,০০০",
+        childRangeBn: "৬,০০০ - ১৭,৫০০",
+        unitBn: "/cu mm",
+        clinicalSignificanceBn:
+          "বাড়লে (লিউকোসাইটোসিস) ব্যাকটেরিয়াল ইনফেকশন, নিউমোনিয়া, অ্যাপেন্ডিসাইটিস বা রক্তের টিউমার; কমলে ভাইরাল ফিভার (যেমন ডেঙ্গু), টাইফয়েড বা বোনম্যারো দুর্বলতা।",
+      },
+      {
+        parameterBn: "প্লাটিলেট বা অণুচক্রিকা (Platelet Count)",
+        parameterEn: "Platelet Count (Automated / Manual)",
+        maleRangeBn: "১,৫০,০০০ - ৪,৫০,০০০",
+        femaleRangeBn: "১,৫০,০০০ - ৪,৫০,০০০",
+        childRangeBn: "১,৫০,০০০ - ৪,৫০,০০০",
+        unitBn: "/cu mm",
+        clinicalSignificanceBn:
+          "কমলে (থ্রম্বোসাইটোপেনিয়া) ডেঙ্গু, ভাইরাল জ্বর বা রক্তক্ষরণের ঝুঁকি; বাড়লে এসেনশিয়াল থ্রম্বোসাইথেমিয়া বা তীব্র প্রদাহ।",
+      },
+      {
+        parameterBn: "ইএসআর (ESR - Westergren Method)",
+        parameterEn: "Erythrocyte Sedimentation Rate",
+        maleRangeBn: "০ - ১০ (১ম ঘণ্টা)",
+        femaleRangeBn: "০ - ২০ (১ম ঘণ্টা)",
+        childRangeBn: "০ - ১০ (১ম ঘণ্টা)",
+        unitBn: "mm/1st hr",
+        clinicalSignificanceBn:
+          "বাড়লে শরীরে দীর্ঘমেয়াদী প্রদাহ, ব্যাকটেরিয়াল ইনফেকশন, যক্ষ্মা (TB), রিউমাটয়েড আর্থ্রাইটিস বা ক্রনিক অসুখের লক্ষণ।",
+      },
+      {
+        parameterBn: "লোহিত রক্তকণিকা গণনা (RBC Count)",
+        parameterEn: "Red Blood Cell Count",
+        maleRangeBn: "৪.৩ - ৫.৯",
+        femaleRangeBn: "৩.৫ - ৫.০",
+        childRangeBn: "৪.০ - ৫.২",
+        unitBn: "million/μL",
+        clinicalSignificanceBn:
+          "রক্তে অক্সিজেন পরিবহনের মৌলিক বাহক; রক্তাল্পতা ও বোনম্যারো উৎপাদন মূল্যায়নে ব্যবহৃত হয়।",
+      },
+      {
+        parameterBn: "প্যাকড সেল ভলিউম / হেমাটোক্রিট (PCV / Hematocrit)",
+        parameterEn: "Packed Cell Volume (PCV)",
+        maleRangeBn: "৪০% - ৫০%",
+        femaleRangeBn: "৩৬% - ৪৫%",
+        childRangeBn: "৩৫% - ৪২%",
+        unitBn: "%",
+        clinicalSignificanceBn:
+          "রক্তে তরলের তুলনায় রক্তকণিকার অনুপাত; ডেঙ্গু জ্বরে রক্তরস লিকেজ হলে পিসিভি ২০% বা তার বেশি বেড়ে গিয়ে প্লাজমা লিকের সংকেত দেয়।",
+      },
+      {
+        parameterBn: "এমসিভি (Mean Corpuscular Volume - MCV)",
+        parameterEn: "MCV (Red Cell Index)",
+        maleRangeBn: "৮০ - ১০০",
+        femaleRangeBn: "৮০ - ১০০",
+        childRangeBn: "৭৫ - ৮৭",
+        unitBn: "fL",
+        clinicalSignificanceBn:
+          "রক্তকণিকার গড় আকার; ৮০-এর নিচে নামলে মাইক্রোসাইটিক এনিমিয়া (আয়রন ঘাটতি বা থ্যালাসেমিয়া); ১০০-এর বেশি হলে ভিটামিন বি১২ বা ফলিক এসিডের ঘাটতি।",
+      },
+    ],
+    lifestyleGuidelinesBn: [
+      {
+        titleBn: "হিমোগ্লোবিন বাড়াতে খাদ্যতালিকা ও পুষ্টি",
+        category: "diet",
+        tipsBn: [
+          "হিম-আয়রন সমৃদ্ধ খাবার যেমন মুরগির কলিজা, ডিমের কুসুম ও লাল মাংস পরিমিত পরিমাণে নিয়মিত খান।",
+          "উদ্ভিজ্জ আয়রন শোষণে কচুশাক, ডালিম, লাল শাক, খেজুর, কিশমিশ ও বিটরুট খান।",
+          "আয়রন শোষণ বহুগুণ বাড়াতে খাবারের সাথে ভিটামিন সি যুক্ত ফল (লেবু, আমলকী, পেয়ারা) খান।",
+          "খাবার গ্রহণের ১ ঘণ্টার মধ্যে চা, কফি বা কোল্ড ড্রিংকস পান করবেন না; এতে থাকা ট্যানিন আয়রন শোষণে বাধা দেয়।",
+        ],
+      },
+      {
+        titleBn: "প্লাটিলেট সুরক্ষা ও ডেঙ্গু সতর্কতা",
+        category: "hydration",
+        tipsBn: [
+          "ডেঙ্গু বা ভাইরাল জ্বরে পর্যাপ্ত তরল (ওআরএস খাবার স্যালাইন, ডাবের পানি, স্যুপ, তাজা ফলের রস) পান করুন।",
+          "জ্বর বা গা ব্যথায় চিকিৎসকের পরামর্শ ছাড়া অ্যাসপিরিন বা ডাইক্লোফেনাক জাতীয় ব্যথানাশক ওষুধ একদম খাবেন না।",
+          "গায়ে কালো বা লালচে ছোপ দেখা দিলে, দাঁতের মাড়ি বা নাক দিয়ে রক্তপাত হলে কালবিলম্ব না করে হাসপাতালে যান।",
+          "প্লাটিলেট ৫০ হাজারের নিচে নামলে চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত দিনে ১-২ বার রক্ত মনিটর করুন।",
+        ],
+      },
+    ],
+    warningSignsBn: [
+      "হিমোগ্লোবিন ৮.০ g/dL-এর নিচে নেমে গেলে প্রচণ্ড শ্বাসকষ্ট, বুক ধড়ফড় বা মাথা ঘোরার উপসর্গ",
+      "প্লাটিলেট ৫০,০০০ /cu mm-এর নিচে নামলে বা ত্বকের নিচে লালচে ছোপ/রক্তক্ষরণ দেখা দিলে",
+      "শ্বেত রক্তকণিকা (WBC) ২০,০০০-এর উপরে বা ২,৫০০-এর নিচে নেমে যাওয়া",
+      "ডেঙ্গু জ্বরে পিসিভি (PCV) স্বাভাবিকের চেয়ে ২০% বেশি বৃদ্ধি পাওয়া এবং তীব্র পেটব্যথা বা ক্রমাগত বমি",
+    ],
   },
   introParagraphsBn: [
     "ফেনী সদর শহরের মানসম্মত ডায়াগনস্টিক ল্যাবসমূহে কমপ্লিট ব্লাড কাউন্ট বা সিবিসি (CBC with ESR) রক্ত পরীক্ষার নিয়মিত ফি সাধারণত ৩৫০ থেকে ৬০০ টাকা এবং ডেঙ্গু জ্বরে তাৎক্ষণিক প্লাটিলেট কাউন্ট ১৫০ থেকে ২৫০ টাকার মধ্যে হয়ে থাকে। ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারিভাবে এই টেস্ট মাত্র ১৫০ থেকে ২০০ টাকায় করানো সম্ভব। আধুনিক চিকিৎসাবিজ্ঞানের সবচেয়ে মৌলিক ও তথ্যবহুল পরীক্ষা হলো সিবিসি। মানবদেহের রক্ত সংবহনতন্ত্রে চলমান লোহিত রক্তকণিকা (RBC), শ্বেত রক্তকণিকা (WBC) এবং অণুচক্রিকা বা প্লাটিলেটের (Platelets) সঠিক সংখ্যা, ঘনত্ব ও আকার-আকৃতি মূল্যায়ন করতে চিকিৎসকরা যেকোনো অসুস্থতায় সর্বপ্রথম এই পরীক্ষাটি নির্দেশ করে থাকেন। দীর্ঘমেয়াদী ক্লান্তি, হঠাৎ তীব্র জ্বর, শ্বাসকষ্ট, ফ্যাকাসে চেহারা, অস্বাভাবিক রক্তক্ষরণ কিংবা যেকোনো বড় অস্ত্রোপচারের পূর্বে শারীরিক সক্ষমতা যাচাই করতে সিবিসি টেস্ট অপরিহার্য। হেলথ ক্লাবের সদস্যরা অনুমোদিত পার্টনার সেন্টারে ১০-৩০% মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
@@ -176,12 +286,36 @@ export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
   },
   faqs: [
     {
-      questionBn: "সিবিসি (CBC) টেস্ট কী এবং এটি কেন করা হয়?",
-      questionEn: "What is a CBC blood test and why is it performed?",
+      questionBn: "সিবিসি (CBC) টেস্ট রিপোর্ট দেখে রক্তস্বল্পতা বা এনিমিয়া কীভাবে বুঝবেন?",
+      questionEn: "How to identify anemia from a CBC blood test report?",
       answerBn:
-        "সিবিসি বা কমপ্লিট ব্লাড কাউন্ট হলো একটি সামগ্রিক রক্ত পরীক্ষা যা রক্তে লোহিত রক্তকণিকা (অক্সিজেন বাহক), শ্বেত রক্তকণিকা (রোগ প্রতিরোধকারী) এবং প্লাটিলেটের (রক্ত জমাট বাঁধার কোষ) পরিমাণ ও অনুপাত পরিমাপ করে। শরীরের ক্লান্তি, রক্তস্বল্পতা, ইনফেকশন, প্রদাহ, অ্যালার্জি, ডেঙ্গু এবং রক্তের ক্যান্সার শনাক্ত করতে চিকিৎসকরা এই পরীক্ষা করান।",
+        "সিবিসি রিপোর্টে হিমোগ্লোবিনের মাত্রা পুরুষদের ক্ষেত্রে ১৩.৮ g/dL এবং নারীদের ক্ষেত্রে ১২.১ g/dL-এর নিচে নামলে তাকে রক্তস্বল্পতা (Anemia) বলা হয়। এর সাথে যদি MCV (<৮০ fL) এবং MCH (<২৭ pg) কম থাকে, তবে তা আয়রন ডেফিসিয়েন্সি এনিমিয়া বা থ্যালাসেমিয়া বাহকের লক্ষণ প্রকাশ করে।",
       answerEn:
-        "Complete Blood Count (CBC) evaluates cellular blood components: red blood cells for anemia, white blood cells for infection/inflammation, and platelets for clotting. It serves as a vital diagnostic baseline for unexplained fever, weakness, and preoperative fitness.",
+        "Anemia is indicated when Hemoglobin falls below 13.8 g/dL in men and 12.1 g/dL in women. Low MCV (<80 fL) and low MCH (<27 pg) suggest microcytic hypochromic anemia caused by iron deficiency or thalassemia trait.",
+    },
+    {
+      questionBn: "ডেঙ্গু জ্বরে প্লাটিলেট ও পিসিভি (PCV) কত হলে হাসপাতালে ভর্তি হতে হবে?",
+      questionEn: "At what platelet count and PCV level should a dengue patient be hospitalized?",
+      answerBn:
+        "প্লাটিলেট ৫০,০০০ /cu mm-এর নিচে নামলে, অথবা রক্তক্ষরণের লক্ষণ (মাড়ি/নাক দিয়ে রক্ত, কালশিটে) থাকলে দ্রুত হাসপাতালে ভর্তি হতে হবে। এছাড়া হেমাটোক্রিট বা পিসিভি (PCV) স্বাভাবিকের তুলনায় ২০ শতাংশ বা তার বেশি বাড়লে তা রক্তরস ক্ষরণের (Plasma Leakage) ইঙ্গিত দেয়, যা জরুরি ফ্লুইড থেরাপি দাবি করে।",
+      answerEn:
+        "Hospitalization is indicated if platelets drop below 50,000 /cu mm with mucosal bleeding, or if Hematocrit (PCV) rises by more than 20% from baseline, indicating severe plasma leakage.",
+    },
+    {
+      questionBn: "হিমোগ্লোবিন দ্রুত বাড়ানোর উপায় ও কী কী খাবার খাওয়া উচিত?",
+      questionEn: "How to increase hemoglobin levels rapidly with diet?",
+      answerBn:
+        "হিমোগ্লোবিন বাড়াতে খাদ্যতালিকায় নিয়মিত মুরগির কলিজা, ডিমের কুসুম, লাল মাংস, কচুশাক, ডালিম, বেদানা, খেজুর, কিসমিস এবং বিটরুট রাখুন। এছাড়া উদ্ভিজ্জ আয়রন শোষণের সুবিধার্থে খাবারের সাথে লেবু বা আমলকীর মতো ভিটামিন সি যুক্ত ফল খাওয়া অত্যন্ত কার্যকর।",
+      answerEn:
+        "To rapidly boost hemoglobin, consume iron-rich foods including chicken liver, egg yolk, lean red meat, dark leafy greens, pomegranates, and dates, paired with vitamin C (citrus fruits) to enhance iron absorption.",
+    },
+    {
+      questionBn: "শ্বেত রক্তকণিকা বা WBC Count বেশি বা কম হওয়ার অর্থ কী?",
+      questionEn: "What does a high or low White Blood Cell (WBC) count signify?",
+      answerBn:
+        "ডব্লিউবিসি কাউন্ট ১১,০০০-এর বেশি হলে তা ব্যাকটেরিয়াল ইনফেকশন, নিউমোনিয়া বা তীব্র প্রদাহের সংকেত দেয়। অন্যদিকে ৪,০০০-এর নিচে নামলে (লিউকোলোপেনিয়া) ডেঙ্গু বা ভাইরাল জ্বর, টাইফয়েড কিংবা ওষুধের পার্শ্বপ্রতিক্রিয়ার নির্দেশক হতে পারে। চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক সেবন অনুচিত।",
+      answerEn:
+        "Elevated WBC (>11,000 /cu mm) indicates bacterial infection or acute tissue inflammation. Decreased WBC (<4,000 /cu mm) indicates viral infections like dengue, typhoid, or bone marrow suppression.",
     },
     {
       questionBn: "সিবিসি রক্ত পরীক্ষার পূর্বে কি খালি পেটে থাকতে হয়?",
@@ -190,46 +324,6 @@ export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
         "না, সাধারণ সিবিসি টেস্ট করানোর জন্য কোনো ধরনের খালি পেটে থাকার প্রয়োজন নেই। রোগীরা যেকোনো খাবার বা পানি খাওয়ার পর স্বাভাবিকভাবে দিনের যেকোনো সময়ে এই টেস্ট করাতে পারেন। তবে প্রেসক্রিপশনে যদি একই সাথে ফাস্টিং ব্লাড সুগার বা লিপিড প্রোফাইল থাকে, তবে ৮-১০ ঘণ্টা উপোস থাকা জরুরি।",
       answerEn:
         "No, fasting is not required for a standard CBC test. You can eat and drink normally before blood collection. Fasting is only necessary if your prescription includes concurrent fasting blood glucose or lipid panel tests.",
-    },
-    {
-      questionBn: "সিবিসি রিপোর্টে রক্তের স্বাভাবিক মাত্রা বা নরমাল রেঞ্জ কত?",
-      questionEn: "What are the standard normal reference ranges in a CBC report?",
-      answerBn:
-        "প্রাপ্তবয়স্কদের ক্ষেত্রে হিমোগ্লোবিন: পুরুষদের ১৩.৮ থেকে ১৭.২ g/dL এবং নারীদের ১২.১ থেকে ১৫.১ g/dL; শ্বেত রক্তকণিকার মোট সংখ্যা (Total WBC): ৪,০০০ থেকে ১১,০০০ /cu mm; প্লাটিলেট কাউন্ট: ১,৫০,০০০ থেকে ৪,৫০,০০০ /cu mm; এবং ইএসআর (ESR): পুরুষদের ০-১০/১৫ mm ও নারীদের ০-২০ mm (১ম ঘণ্টা)।",
-      answerEn:
-        "Normal reference ranges for adults: Hemoglobin is 13.8-17.2 g/dL (men) and 12.1-15.1 g/dL (women); Total WBC is 4,000-11,000 /cu mm; Platelet count is 150,000-450,000 /cu mm; and ESR is 0-15 mm/hr for men and 0-20 mm/hr for women.",
-    },
-    {
-      questionBn: "ডেঙ্গু জ্বরে সিবিসি ও প্লাটিলেট কাউন্ট কতক্ষণ পর পর করা উচিত?",
-      questionEn: "How often should CBC and platelet counts be monitored in dengue fever?",
-      answerBn:
-        "ডেঙ্গু জ্বরের ক্রিটিক্যাল ফেইজে (জ্বর আসার ৩য় থেকে ৬ষ্ঠ দিন) প্লাটিলেটের মাত্রা দ্রুত হ্রাস পেতে পারে এবং পিসিভি (Hematocrit/PCV) বাড়তে পারে। চিকিৎসকের পরামর্শ অনুযায়ী এই সময়ে সাধারণত প্রতিদিন বা তীব্রতার ক্ষেত্রে দিনে দুইবার (১২ ঘণ্টা পর পর) সিবিসি ও প্লাটিলেট মনিটরিং করা আবশ্যক।",
-      answerEn:
-        "During the critical phase of dengue (days 3 to 6), hematocrit can rise and platelets can plummet rapidly. Doctors typically advise daily or twice-daily (every 12 hours) CBC monitoring to preempt dengue shock syndrome.",
-    },
-    {
-      questionBn: "সিবিসি টেস্টের রিপোর্ট পেতে কত সময় লাগে?",
-      questionEn: "What is the turnaround time for a CBC test report in Feni?",
-      answerBn:
-        "ফেনী সদরের আধুনিক স্বয়ংক্রিয় ল্যাবগুলোতে সাধারণ সিবিসি রিপোর্ট ১ থেকে ২ ঘণ্টার মধ্যে সরবরাহ করা হয়। ডেঙ্গু জ্বর বা জরুরি অস্ত্রোপচারের রোগীদের ক্ষেত্রে জরুরি স্ট্যাট (Stat) প্রোটোকলে মাত্র ৩০ থেকে ৪৫ মিনিটের মধ্যে প্লাটিলেট ও রক্তের কাউন্ট রিপোর্ট পাওয়া যায়।",
-      answerEn:
-        "In modern automated labs in Feni Sadar, routine CBC reports are ready in 1 to 2 hours. For emergency dengue and surgical patients, stat results are delivered within 30 to 45 minutes.",
-    },
-    {
-      questionBn: "৫-পার্ট বনাম ৩-পার্ট হেমাটোলজি অ্যানালাইজারের পার্থক্য কী?",
-      questionEn: "What is the difference between a 5-Part and a 3-Part hematology analyzer?",
-      answerBn:
-        "৩-পার্ট অ্যানালাইজার রক্তকণিকাকে কেবল আকারের ভিত্তিতে গ্র্যানুলোসাইট, লিম্ফোসাইট ও মিড-সেলে ভাগ করে। অন্যদিকে ৫-পার্ট লেজার অ্যানালাইজার শ্বেত রক্তকণিকার পাঁচটি সাব-টাইপ (নিউট্রোফিল, লিম্ফোসাইট, মনোসাইট, ইওসিনোফিল ও বেসোফিল) নিখুঁতভাবে গণনা করে রোগ নির্ণয়ের নির্ভুলতা বহুগুণ বাড়িয়ে দেয়।",
-      answerEn:
-        "A 3-part analyzer divides WBCs into three crude size categories, whereas a 5-part laser flow-cytometry analyzer precisely distinguishes all 5 white cell types (neutrophils, lymphocytes, monocytes, eosinophils, basophils) for superior clinical accuracy.",
-    },
-    {
-      questionBn: "রক্তের স্লাইড পরীক্ষা বা পেরিফেরাল ব্লাড ফিল্ম (PBF) কখন প্রয়োজন হয়?",
-      questionEn: "When is a Peripheral Blood Film (PBF) microscopic examination required?",
-      answerBn:
-        "সিবিসি টেস্টে হিমোগ্লোবিন অত্যধিক কম থাকলে, শ্বেত রক্তকণিকার সংখ্যা অস্বাভাবিক বৃদ্ধি বা হ্রাস পেলে, অথবা মেশিনে কোনো অস্বাভাবিক কোষের ফ্ল্যাগ এলে প্যাথলজিস্ট স্বচক্ষে স্লাইড তৈরি করে মাইক্রোস্কোপে পর্যবেক্ষণ করেন। এটি লিউকেমিয়া, মারাত্মক থ্যালাসেমিয়া ও ম্যালেরিয়া প্যারাসাইট শনাক্তে জরুরি।",
-      answerEn:
-        "A Peripheral Blood Film (PBF) is mandated when automated cell counters flag immature cells, severe unexplained cytopenias, or suspected leukemia, thalassemia variants, or malaria parasites, reviewed manually by a pathologist.",
     },
     {
       questionBn: "হেলথ ক্লাব মেম্বার কার্ডে ফেনীতে সিবিসি টেস্টে কত ছাড় পাওয়া যায়?",

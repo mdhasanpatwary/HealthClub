@@ -31,6 +31,7 @@ import { BlogEmbeddedTool } from "./BlogEmbeddedTool";
 import { getHighDensityBlogFaqs } from "@/app/blog/utils/blogAeoFaqUtils";
 import { BlogMarkdownParagraphs } from "./BlogMarkdownParagraphs";
 import { BlogSelectionGuideSection } from "./BlogSelectionGuideSection";
+import { LabReportInterpretationSection } from "./LabReportInterpretationSection";
 import {
   formatAeoOverviewHeading,
   formatAeoEmergencyHeading,
@@ -247,6 +248,11 @@ export function BlogPostDetailView({
                   guide={bookingGuide}
                   sectionNumber={sectionNumbers.bookingNum}
                 />
+              )}
+
+              {/* Lab Report Interpretation & Normal Reference Ranges Table */}
+              {post.labReportInterpretationBn && (
+                <LabReportInterpretationSection data={post.labReportInterpretationBn} />
               )}
 
               {/* Overview / Detailed Context with intro paragraphs */}

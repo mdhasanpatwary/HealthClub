@@ -8,18 +8,18 @@ import {
 export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
   slug: "feni-lipid-profile-cholesterol-test-guide",
   titleBn:
-    "ফেনীতে লিপিড প্রোফাইল (রক্তে চর্বি/কোলেস্টেরল) টেস্ট খরচ, ফাস্টিং নিয়ম ও সেরা ল্যাব ২০২৬",
+    "লিপিড প্রোফাইল রিপোর্ট পড়ার নিয়ম ২০২৬: কোলেস্টেরল ও ট্রাইগ্লিসারাইড কমানোর উপায় | হেলথ ক্লাব",
   titleEn:
-    "Lipid Profile & Cholesterol Test Cost in Feni: Fasting Rules, Best Labs & Report Guide 2026",
+    "Lipid Profile & Cholesterol Report Interpretation 2026: Normal Ranges, Triglycerides & LDL Diet in Bangladesh",
   excerptBn:
-    "ফেনীতে লিপিড প্রোফাইল রক্ত পরীক্ষার খরচ, ১০-১২ ঘণ্টা ফাস্টিং বা খালি পেটের নিয়ম, টোটাল কোলেস্টেরল, ভালো চর্বি (HDL), খারাপ চর্বি (LDL) ও ট্রাইগ্লিসারাইডের স্বাভাবিক মাত্রা, হার্ট অ্যাটাক ও স্ট্রোক ঝুঁকি প্রতিরোধ এবং হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
+    "লিপিড প্রোফাইল টেস্ট রিপোর্ট পড়ার নিয়ম, টোটাল কোলেস্টেরল, ভালো চর্বি (HDL), খারাপ চর্বি (LDL) ও ট্রাইগ্লিসারাইডের স্বাভাবিক মান এবং চর্বি কমানোর খাদ্যতালিকা। ১০-১২ ঘণ্টা ফাস্টিং নিয়ম। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Comprehensive guide to lipid profile & cholesterol blood test in Feni: cost breakdown, 10-12 hour fasting instructions, normal reference ranges for Total Cholesterol, HDL, LDL & Triglycerides, cardiac risk evaluation, best labs, and 10-30% Health Club member discounts.",
+    "Complete guide to Lipid Profile report interpretation in Bangladesh: normal ranges for Total Cholesterol, LDL, HDL, Triglycerides, fasting instructions (10-12 hours), heart health diet, prices (৳600-৳1,000), and 10-30% Health Club member discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-09-28",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -33,47 +33,187 @@ export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
   coverImageAlt:
     "Lipid Profile and Cholesterol Blood Test Cost, Fasting Rules and Labs in Feni 2026",
   tags: [
+    "লিপিড প্রোফাইল নরমাল রেঞ্জ ও ট্রাইগ্লিসারাইড কমানোর উপায়",
+    "খারাপ কোলেস্টেরল এলডিএল কমানোর উপায়",
+    "ভালো কোলেস্টেরল এইচডিএল বাড়ানোর উপায়",
+    "লিপিড প্রোফাইল টেস্টের ফাস্টিং বা খালি পেটের নিয়ম",
+    "কোলেস্টেরল বেশি হলে কি খাওয়া নিষেধ",
+    "লিপিড প্রোফাইল টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "রক্তে চর্বি কমানোর খাবার তালিকা",
+    "ট্রাইগ্লিসারাইড কমানোর ঘরোয়া উপায়",
     "লিপিড প্রোফাইল টেস্ট খরচ ফেনী",
     "কোলেস্টেরল পরীক্ষা ফেনী",
-    "ট্রাইগ্লিসারাইড টেস্ট ফেনী",
-    "এইচডিএল এলডিএল পরীক্ষা ফেনী",
     "Lipid Profile Test Cost Feni",
     "Cholesterol Test Price Feni",
-    "Triglycerides Test Feni",
     "Health Club Feni Pathology",
   ],
   metaKeywords: [
+    "লিপিড প্রোফাইল নরমাল রেঞ্জ ও ট্রাইগ্লিসারাইড কমানোর উপায়",
+    "খারাপ কোলেস্টেরল এলডিএল কমানোর উপায়",
+    "ভালো কোলেস্টেরল এইচডিএল বাড়ানোর উপায়",
+    "লিপিড প্রোফাইল টেস্টের ফাস্টিং বা খালি পেটের নিয়ম",
+    "কোলেস্টেরল বেশি হলে কি খাওয়া নিষেধ",
+    "লিপিড প্রোফাইল টেস্ট রিপোর্ট পড়ার নিয়ম",
+    "রক্তে চর্বি কমানোর খাবার তালিকা",
+    "ট্রাইগ্লিসারাইড কমানোর ঘরোয়া উপায়",
     "lipid profile test cost in feni",
     "cholesterol test price in feni",
-    "lipid profile test price feni",
+    "lipid profile test normal range bangladesh",
+    "how to lower triglycerides naturally",
+    "ldl cholesterol normal range",
     "serum cholesterol test cost feni",
     "triglycerides test price feni",
     "hdl ldl cholesterol test feni",
-    "lipid profile fasting rules feni",
-    "best biochemistry lab in feni",
+    "lipid profile fasting rules",
     "cardiologist in feni for high cholesterol",
-    "ফেনীতে লিপিড প্রোফাইল টেস্ট খরচ",
-    "রক্তে কোলেস্টেরল পরীক্ষা ফেনী",
-    "লিপিড প্রোফাইল ফাস্টিং নিয়ম",
-    "ট্রাইগ্লিসারাইড কমানোর উপায়",
-    "এইচডিএল এলডিএল স্বাভাবিক মাত্রা",
-    "ডায়াগনস্টিক সেন্টার ফেনী",
     "health club feni member discount",
-    "statin test lipid profile feni",
   ],
   keyHighlightsBn: [
-    "ফেনী সদরের শীর্ষ প্যাথলজি ল্যাবে ফুল অটোমেটেড অ্যানালাইজারে পূর্ণাঙ্গ লিপিড প্রোফাইল টেস্টের নিয়মিত ফি ৳৬০০ - ৳১,০০০ এবং একক কোলেস্টেরল ৳২০০ - ৳৩৫০।",
-    "১০ থেকে ১২ ঘণ্টা ফাস্টিং নিয়ম: লিপিড প্রোফাইল টেস্টের জন্য রক্ত দেওয়ার পূর্বে ১০-১২ ঘণ্টা যেকোনো খাবার ও পানীয় বর্জন করে শুধু সাধারণ খাবার পানি পান করতে হয়।",
-    "স্বাভাবিক মাত্রা (Reference Ranges): টোটাল কোলেস্টেরল < ২০০ mg/dL, ট্রাইগ্লিসারাইডস < ১৫০ mg/dL, এইচডিএল (ভালো চর্বি) > ৪০ mg/dL (পুরুষ) ও > ৫০ mg/dL (নারী), এবং এলডিএল (খারাপ চর্বি) < ১০০ mg/dL।",
+    "লিপিড প্রোফাইলের স্বাভাবিক মান: টোটাল কোলেস্টেরল < ২০০ mg/dL, ট্রাইগ্লিসারাইডস < ১৫০ mg/dL, এইচডিএল (ভালো চর্বি) > ৪০ mg/dL (পুরুষ) ও > ৫০ mg/dL (নারী), এবং এলডিএল (খারাপ চর্বি) < ১০০ mg/dL।",
+    "১০ থেকে ১২ ঘণ্টা ফাস্টিংয়ের বাধ্যতামূলক নিয়ম: লিপিড প্রোফাইলের নির্ভুল ফলাফলের জন্য নমুনা দেওয়ার পূর্বে ঠিক ১০-১২ ঘণ্টা না খেয়ে থাকতে হবে; তবে পর্যাপ্ত সাধারণ পানি পান করা যায়।",
     "কার্ডিয়াক রিস্ক রেশিও (Chol/HDL Ratio): রক্তে মোট কোলেস্টেরল ও এইচডিএলের অনুপাত ৪.৫-এর নিচে থাকা হৃদযন্ত্রের জন্য নিরাপদ; রেশিও ৫-এর বেশি হলে করোনারি আর্টারি ব্লকের ঝুঁকি বহুগুণ বেড়ে যায়।",
-    "স্ট্যাটিন ঔষধের নিরাপত্তা স্ক্রিনিং: রক্তে চর্বি কমানোর ঔষধ (Atorvastatin বা Rosuvastatin) শুরু করার আগে লিভার এনজাইম (SGPT) ও কিডনি ফাংশন (Creatinine) বেসলাইন পরীক্ষা করে নেওয়া অপরিহার্য।",
-    "স্ট্রোক ও হার্ট অ্যাটাক প্রতিরোধ: উচ্চ কোলেস্টেরল রক্তনালীতে প্লাক বা ব্লক তৈরি করে অ্যাথেরোস্ক্লেরোসিস সৃষ্টি করে, যা প্রাথমিক অবস্থায় কোনো বাহ্যিক লক্ষণ প্রকাশ করে না।",
-    "সরকারি বনাম বেসরকারি সুবিধা: ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে স্বল্প খরচে (৳২০০-৳৩০০) লিপিড পরীক্ষা করা যায়, তবে বেসরকারি ল্যাবগুলোতে ৩-৪ ঘণ্টায় বিস্তারিত ফ্র্যাকশন রিপোর্ট পাওয়া যায়।",
+    "ট্রাইগ্লিসারাইড ও ফ্যাটি লিভার সংযোগ: রক্তে টিজি ১৫০-এর বেশি হলে তা ফ্যাটি লিভার ও প্যানক্রিয়াটাইটিসের ঝুঁকি বাড়ায়; চিনি, মিষ্টি ও অতিরিক্ত কার্বোহাইড্রেট ট্রাইগ্লিসারাইড বৃদ্ধির প্রধান কারণ।",
+    "বাংলাদেশে পূর্ণাঙ্গ লিপিড প্রোফাইল টেস্ট ফি: বেসরকারি ল্যাবগুলোতে নিয়মিত ফি ৳৬০০ - ৳১,০০০ এবং সরকারি হাসপাতালে মাত্র ৳২০০ - ৳৩০০।",
+    "স্ট্যাটিন থেরাপি সেফটি মনিটরিং: রক্তে চর্বি কমানোর ওষুধ (Atorvastatin/Rosuvastatin) শুরু করার আগে লিভার এনজাইম (SGPT) ও কিডনি (Creatinine) পরীক্ষা করা চিকিৎসাবিজ্ঞানের প্রমিত নিয়ম।",
     "হেলথ ক্লাব ডিজিটাল মেম্বারদের জন্য ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক ল্যাবে লিপিড প্রোফাইলসহ সকল প্যাথলজি বিলে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড়।",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "লিপিড প্রোফাইল রক্ত পরীক্ষার স্বাভাবিক মাত্রা হলো—টোটাল কোলেস্টেরল ২০০ mg/dL-এর কম, খারাপ কোলেস্টেরল (LDL) ১০০ mg/dL-এর কম, ভালো কোলেস্টেরল (HDL) পুরুষদের ৪০ ও নারীদের ৫০ mg/dL-এর বেশি এবং ট্রাইগ্লিসারাইডস (TG) ১৫০ mg/dL-এর কম। ট্রাইগ্লিসারাইড ও এলডিএল কমাতে মিষ্টি, চিনি, কোমল পানীয় ও ডালডার ভাজাপোড়া বর্জন করে ওটস ও সামুদ্রিক মাছ খাওয়া এবং দিনে ৩০ মিনিট হাঁটা জরুরি। টেস্টের পূর্বে ঠিক ১০ থেকে ১২ ঘণ্টা খালি পেটে থাকতে হয়। বাংলাদেশে লিপিড প্রোফাইল টেস্ট খরচ ৬০০ থেকে ১,০০০ টাকা। হেলথ ক্লাব মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ল্যাবে ১০% থেকে ৩০% মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
+    directAnswerEn:
+      "Lipid Profile normal adult targets: Total Cholesterol <200 mg/dL, LDL <100 mg/dL, HDL >40 mg/dL (men) and >50 mg/dL (women), and Triglycerides <150 mg/dL. Strict 10-12 hour fasting is required. Full lipid panel costs ৳600-৳1,000 in Bangladesh. Health Club verified members receive 10-30% direct discounts across contracted partner labs in Feni Sadar (Helpline: 01886-763849).",
+    quickTakeawaysBn: [
+      "স্বাভাবিক মান: টোটাল কোলেস্টেরল < ২০০, এলডিএল < ১০০, এইচডিএল > ৪০/৫০, ট্রাইগ্লিসারাইড < ১৫০ mg/dL।",
+      "ফাস্টিং নিয়ম: রক্ত দেওয়ার ঠিক ১০-১২ ঘণ্টা আগে রাতের খাবার শেষ করতে হবে; শুধু সাধারণ পানি পান করা যাবে।",
+      "চর্বি কমানোর উপায়: মিষ্টি, চিনি, ট্রান্সফ্যাট বর্জন, ওমেগা-৩ ও আঁশযুক্ত খাবার গ্রহণ এবং নিয়মিত হাঁটা।",
+      "টেস্ট ফি: ৬০০ - ১,০০০ টাকা (সরকারি হাসপাতালে ২০০ - ৩০০ টাকা)।",
+      "ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% সরাসরি ছাড় প্রযোজ্য (হটলাইন: 01886-763849)।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "Complete Lipid Profile (Fasting 10-12 hrs)",
+        regularPriceRangeBn: "৳৬০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "Serum Total Cholesterol",
+        regularPriceRangeBn: "৳২০০ - ৳৩৫০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "Serum Triglycerides (TG)",
+        regularPriceRangeBn: "৳২৫০ - ৳৪০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "HDL & LDL Direct Assay",
+        regularPriceRangeBn: "৳৫০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn:
+      "ফেনী সদরে স্বাস্থ্যসেবা গ্রহণে হেলথ ক্লাব কার্ড প্রদর্শন করে পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় এবং দ্রুত সিরিয়াল নিশ্চিত করতে ডায়াল করুন 01886-763849।",
+  },
+  labReportInterpretationBn: {
+    titleBn: "লিপিড প্রোফাইল রিপোর্ট পড়ার পূর্ণাঙ্গ চার্ট ও কোলেস্টেরল মাত্রা",
+    subtitleBn:
+      "আমেরিকান হার্ট অ্যাসোসিয়েশন (AHA) ও জাতীয় হৃদরোগ মানদণ্ড অনুযায়ী চর্বির আদর্শ রেঞ্জ ও কার্ডিয়াক ঝুঁকি বিশ্লেষণ।",
+    summaryBn:
+      "লিপিড প্রোফাইল মূলত রক্তে বিভিন্ন ধরনের চর্বির অনুপাত পরিমাপ করে। এলডিএল এবং ট্রাইগ্লিসারাইড রক্তনালীতে চর্বির স্তর (Plaque) জমিয়ে হার্ট অ্যাটাক ও ব্রেন স্ট্রোকের ঝুঁকি বাড়ায়, অন্যদিকে এইচডিএল রক্তনালী থেকে অতিরিক্ত চর্বি লিভারে সরিয়ে নিয়ে সুরক্ষা প্রদান করে।",
+    ranges: [
+      {
+        parameterBn: "টোটাল কোলেস্টেরল (Total Cholesterol)",
+        parameterEn: "Serum Total Cholesterol by CHOD-PAP Assay",
+        maleRangeBn: "< ২০০ (আদর্শ)",
+        femaleRangeBn: "< ২০০ (আদর্শ)",
+        childRangeBn: "< ১৭০",
+        unitBn: "mg/dL",
+        clinicalSignificanceBn:
+          "২০০-২৩৯ বর্ডারলাইন উচ্চ; ২৪০ বা তার বেশি হলে উচ্চ ঝুঁকি। রক্তনালীর প্রাচীরে চর্বি জমার সামগ্রিক সতর্কবার্তা।",
+      },
+      {
+        parameterBn: "খারাপ কোলেস্টেরল / এলডিএল (LDL Cholesterol)",
+        parameterEn: "Low-Density Lipoprotein (Direct Assay)",
+        maleRangeBn: "< ১০০ (সর্বোত্তম)",
+        femaleRangeBn: "< ১০০ (সর্বোত্তম)",
+        childRangeBn: "< ১০০",
+        unitBn: "mg/dL",
+        clinicalSignificanceBn:
+          "১৩০-১৫৯ বর্ডারলাইন; ১৬০-১৮৯ উচ্চ; ≥১৯০ অত্যন্ত উচ্চ। ধমনিতে সরাসরি প্লাক বা ব্লক তৈরি করে হার্ট অ্যাটাকের ঝুঁকি সৃষ্টি করে।",
+      },
+      {
+        parameterBn: "ভালো কোলেস্টেরল / এইচডিএল (HDL Cholesterol)",
+        parameterEn: "High-Density Lipoprotein (Cardio-Protective)",
+        maleRangeBn: "> ৪০ (আদর্শ ≥৬০)",
+        femaleRangeBn: "> ৫০ (আদর্শ ≥৬০)",
+        childRangeBn: "> ৪৫",
+        unitBn: "mg/dL",
+        clinicalSignificanceBn:
+          "রক্তনালী পরিষ্কার রাখে। ৪০-এর নিচে নামলে হৃদরোগের ঝুঁকি আশঙ্কাজনকভাবে বাড়ে; যত বেশি থাকে হার্ট তত সুরক্ষিত থাকে।",
+      },
+      {
+        parameterBn: "সিরাম ট্রাইগ্লিসারাইডস (Triglycerides / TG)",
+        parameterEn: "Serum Triglycerides (Fasting)",
+        maleRangeBn: "< ১৫০ (স্বাভাবিক)",
+        femaleRangeBn: "< ১৫০ (স্বাভাবিক)",
+        childRangeBn: "< ৯০",
+        unitBn: "mg/dL",
+        clinicalSignificanceBn:
+          "১৫০-১৯৯ বর্ডারলাইন; ২০০-৪৯৯ উচ্চ; ৫০০-এর বেশি হলে তীব্র প্যানক্রিয়াটাইটিস ও ফ্যাটি লিভারের মারাত্মক ঝুঁকি নির্দেশ করে।",
+      },
+      {
+        parameterBn: "ভিএলডিএল কোলেস্টেরল (VLDL Cholesterol)",
+        parameterEn: "Very Low-Density Lipoprotein",
+        maleRangeBn: "৫ - ৩০",
+        femaleRangeBn: "৫ - ৩০",
+        childRangeBn: "৫ - ২০",
+        unitBn: "mg/dL",
+        clinicalSignificanceBn:
+          "লিভার থেকে শরীরের বিভিন্ন অঙ্গে ট্রাইগ্লিসারাইড পরিবহন করে; বৃদ্ধি পেলে বিপাকীয় জটিলতা (Metabolic Syndrome) নির্দেশ করে।",
+      },
+      {
+        parameterBn: "কোলেস্টেরল ও এইচডিএল অনুপাত (Total Chol / HDL Ratio)",
+        parameterEn: "Atherogenic Cardiac Risk Ratio",
+        maleRangeBn: "< ৪.৫ (নিরাপদ)",
+        femaleRangeBn: "< ৪.০ (নিরাপদ)",
+        childRangeBn: "< ৩.৫",
+        unitBn: "Ratio",
+        clinicalSignificanceBn:
+          "৫.০ বা তার বেশি হওয়া করোনারি ধমনিতে রক্তপ্রবাহ বাধাগ্রস্ত হওয়ার উচ্চ ঝুঁকিপূর্ণ মার্কার হিসেবে গণ্য হয়।",
+      },
+    ],
+    lifestyleGuidelinesBn: [
+      {
+        titleBn: "ট্রাইগ্লিসারাইড ও ক্ষতিকর এলডিএল কমানোর ডায়েট",
+        category: "diet",
+        tipsBn: [
+          "অতিরিক্ত চিনি, মিষ্টি, কোমল পানীয়, বেকারি বিস্কুট ও সাদা ময়দার খাদ্যদ্রব্য কঠোরভাবে বর্জন করুন।",
+          "ডালডা, পাম তেল, বনস্পতি ও বারবার গরম করা তেলে ভাজা পোড়া পুরোপুরি বাদ দিন।",
+          "দ্রবণীয় খাদ্যআঁশ গ্রহণ করুন; প্রতিদিন সকালে ওটস, ইসুবগুলের ভুষি ও প্রচুর সবুজ শাকসবজি খান।",
+          "রান্নায় সরিষার তেল বা অলিভ অয়েল পরিমিত মাত্রায় ব্যবহার করুন; গরু-খাসির চর্বিযুক্ত মাংস এড়িয়ে চলুন।",
+        ],
+      },
+      {
+        titleBn: "ভালো কোলেস্টেরল (HDL) বৃদ্ধি ও হার্ট সুরক্ষা",
+        category: "exercise",
+        tipsBn: [
+          "সপ্তাহে অন্তত ১৫০ মিনিট (প্রতিদিন ৩০ মিনিট করে সপ্তাহে ৫ দিন) দ্রুত হাঁটার অভ্যাস গড়ে তুলুন।",
+          "ওমেগা-৩ ফ্যাটি এসিড সমৃদ্ধ খাবার যেমন সামুদ্রিক মাছ, তিসি বীজ, আখরোট ও কাঠবাদাম খাদ্যতালিকায় রাখুন।",
+          "ধূমপান ও তামাক সম্পূর্ণ পরিহার করুন; ধূমপান সরাসরি ভালো কোলেস্টেরল (HDL) ধ্বংস করে।",
+          "শরীরের অতিরিক্ত পেটের চর্বি ও ওজন ৫-১০% কমালে রক্তে লিপিডের ভারসাম্য দ্রুত পুনরুদ্ধার হয়।",
+        ],
+      },
+    ],
+    warningSignsBn: [
+      "খারাপ কোলেস্টেরল (LDL) ১৯০ mg/dL বা ট্রাইগ্লিসারাইড ৫০০ mg/dL অতিক্রম করা",
+      "হাঁটার সময় বা সিঁড়ি ভাঙলে বুকে ভারী চাপ, দম বন্ধ ভাব বা বাম কাঁধ/চোয়ালে ব্যথা",
+      "চোখের পাতার চারপাশে হলুদ রঙের চর্বির দাগ (Xanthelasma) ফুটে ওঠা",
+      "ডায়াবেটিস ও উচ্চ রক্তচাপের সাথে লিপিড প্রোফাইলের অস্বাভাবিক মান থাকলে অবিলম্বে কার্ডিওলজিস্ট দেখানো",
+    ],
+  },
   introParagraphsBn: [
     "লিপিড প্রোফাইল (Lipid Profile Panel) হলো রক্তের একটি অত্যন্ত গুরুত্বপূর্ণ বায়োকেমিক্যাল পরীক্ষা, যা মানবদেহে চর্বি বা লিপিডের সামগ্রিক ভারসাম্য এবং রক্ত সংবহনতন্ত্রের স্বাস্থ্য মূল্যায়ন করে। অনিয়ন্ত্রিত কোলেস্টেরল ও রক্তে উচ্চ চর্বির মাত্রা রক্তনালীর প্রাচীরে প্লাক (Plaque) জমিয়ে রক্ত চলাচলের পথ সরু করে ফেলে, যা চিকিৎসাবিজ্ঞানের ভাষায় অ্যাথেরোস্ক্লেরোসিস (Atherosclerosis) নামে পরিচিত। এর প্রত্যক্ষ পরিণতি হিসেবে উচ্চ রক্তচাপ, হার্ট অ্যাটাক, এনজাইনা (বুকে ব্যথা) এবং মস্তিষ্কে রক্তক্ষরণ বা ইস্কেমিক স্ট্রোকের ঝুঁকি মারাত্মকভাবে বৃদ্ধি পায়। সবচেয়ে বিপজ্জনক বিষয় হলো, রক্তে কোলেস্টেরল অতিরিক্ত বেড়ে গেলেও অধিকাংশ ক্ষেত্রে কোনো প্রাথমিক বাহ্যিক লক্ষণ বা উপসর্গ প্রকাশ পায় না।",
-    "একটি পূর্ণাঙ্গ লিপিড প্রোফাইল রিপোর্টে সাধারণত পাঁচটি প্রধান প্যারামিটার বিশ্লেষণ করা হয়। প্রথমত, টোটাল কোলেস্টেরল (Total Cholesterol), যার নিরাপদ মাত্রা হলো ২০০ mg/dL-এর নিচে। দ্বিতীয়ত, ট্রাইগ্লিসারাইডস (Triglycerides), যা মূলত অতিরিক্ত শর্করা ও স্নেহজাতীয় খাদ্য থেকে লিভারে তৈরি হওয়া সাধারণ চর্বি; এর স্বাভাবিক মাত্রা ১৫০ mg/dL-এর নিচে থাকা বাঞ্ছনীয়। তৃতীয়ত, এইচডিএল কোলেস্টেরল (High-Density Lipoprotein বা 'ভালো চর্বি'), যা রক্তনালী থেকে অতিরিক্ত কোলেস্টেরল সংগ্রহ করে লিভারে ফিরিয়ে এনে শরীরকে রক্ষা করে। চতুর্থত, এলডিএল কোলেস্টেরল (Low-Density Lipoprotein বা 'খারাপ চর্বি'), যা ধমনীর দেয়ালে চর্বির স্তর তৈরি করে ব্লক সৃষ্টি করে এবং এর কাম্য মাত্রা ১০০ mg/dL-এর কম। পঞ্চমত, ভিএলডিএল (VLDL) এবং মোট কোলেস্টেরল ও এইচডিএলের আনুপাতিক ঝুঁকি রেশিও।",
+    "একটি পূর্ণাঙ্গ লিপিড প্রোফাইল রিপোর্টে সাধারণত পাঁচটি প্রধান প্যারামিটার বিশ্লেষণ করা হয়। প্রথমত, টোটাল কোলেস্টেরল (Total Cholesterol), যার নিরাপদ মাত্রা হলো ২০০ mg/dL-এর নিচে। দ্বিতীয়ত, ট্রাইগ্লিসারাইডস (Triglycerides), যা মূলত অতিরিক্ত শর্বরা ও স্নেহজাতীয় খাদ্য থেকে লিভারে তৈরি হওয়া সাধারণ চর্বি; এর স্বাভাবিক মাত্রা ১৫০ mg/dL-এর নিচে থাকা বাঞ্ছনীয়। তৃতীয়ত, এইচডিএল কোলেস্টেরল (High-Density Lipoprotein বা 'ভালো চর্বি'), যা রক্তনালী থেকে অতিরিক্ত কোলেস্টেরল সংগ্রহ করে লিভারে ফিরিয়ে এনে শরীরকে রক্ষা করে। চতুর্থত, এলডিএল কোলেস্টেরল (Low-Density Lipoprotein বা 'খারাপ চর্বি'), যা ধমনীর দেয়ালে চর্বির স্তর তৈরি করে ব্লক সৃষ্টি করে এবং এর কাম্য মাত্রা ১০০ mg/dL-এর কম। পঞ্চমত, ভিএলডিএল (VLDL) এবং মোট কোলেস্টেরল ও এইচডিএলের আনুপাতিক ঝুঁকি রেশিও।",
     "লিপিড প্রোফাইল টেস্টের ফলাফলের নির্ভুলতা নিশ্চিত করতে সবচেয়ে গুরুত্বপূর্ণ শর্ত হলো সঠিক ফাস্টিং বা খালি পেটের নিয়ম মেনে চলা। রক্ত দেওয়ার পূর্বে রোগীকে অবশ্যই টানা ১০ থেকে ১২ ঘণ্টা কোনো প্রকার খাবার, দুধ, চা, কফি, জুস কিংবা অ্যালকোহল গ্রহণ থেকে বিরত থাকতে হবে। তবে এই ফাস্টিং সময়ে তৃষ্ণা মেটাতে পর্যাপ্ত পরিমাণ সাধারণ খাবার পানি পান করার কোনো বাধা নেই; বরং পর্যাপ্ত পানি পান করলে শিরা সহজে দৃশ্যমান হয় এবং রক্ত ড্র করা সহজ হয়। পরীক্ষার আগের রাতে অতিরিক্ত তেল-চর্বিযুক্ত ভোজ বা মিষ্টি খাবার পরিহার করা উচিত, কারণ তা ট্রাইগ্লিসারাইডের মাত্রাকে কৃত্রিমভাবে বাড়িয়ে দিতে পারে।",
     "ফেনী সদর শহরের আধুনিক অনুমোদিত ডায়াগনস্টিক সেন্টারগুলোতে বর্তমানে ফুল অটোমেটেড ক্লিনিক্যাল কেমিস্ট্রি অ্যানালাইজার ব্যবহার করে ডাইরেক্ট এনজাইমেটিক পদ্ধতিতে লিপিড প্রোফাইল পরীক্ষা করা হয়। এই অটোমেটেড প্রযুক্তিতে প্রতিটি ল্যাব প্যারামিটারের স্পেকট্রোফটোমেট্রিক রিডিং স্বয়ংক্রিয়ভাবে রেকর্ড হয় এবং প্রতিদিন সকালে সার্টিফাইড ক্যালিব্রেটর ও কোয়ালিটি কন্ট্রোল (QC) সিরাম রান করানোর মাধ্যমে মেশিনের নির্ভুলতা নিশ্চিত করা হয়। এর ফলে রোগীরা মাত্র ৩ থেকে ৪ ঘণ্টার মধ্যেই নির্ভরযোগ্য এবং প্যাথলজিস্ট কর্তৃক স্বাক্ষরিত কম্পিউটারাইজড রিপোর্ট সংগ্রহ করতে পারেন।",
     "ফেনী জেলার স্বাস্থ্যসেবায় হৃদরোগ ও হাইপারটেনশন ব্যবস্থাপনায় [ফেনীর সেরা কার্ডিওলজিস্ট ডাক্তার](/blog/best-cardiologists-in-feni), সাধারণ স্বাস্থ্য ও ডায়াবেটিস প্রতিরোধে [ফেনীর সেরা মেডিসিন ডাক্তার](/blog/best-medicine-doctors-in-feni), হার্টের সার্বিক পরীক্ষা ও ইকো-ইটিটির জন্য [কার্ডিয়াক ইসিজি ও ইকো টেস্ট গাইড](/blog/feni-cardiac-ecg-echo-ett-test-guide), ব্রেইন স্ট্রোক প্রতিরোধ ও জরুরি সেবায় [ফেনী স্ট্রোক ও কার্ডিয়াক কেয়ার](/blog/feni-stroke-cardiac-guide), বাৎসরিক স্বাস্থ্য মূল্যায়নে [হোল বডি হেলথ চেকআপ প্যাকেজ](/blog/full-body-health-checkup-packages-in-feni), সকল ল্যাব টেস্টের বাজারদরের জন্য [মেডিকেল টেস্ট মূল্যতালিকা](/blog/feni-medical-test-price-list), সাশ্রয়ী সরকারি সেবায় [ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল](/blog/feni-sadar-hospital-guide), এবং নিয়মিত সকল টেস্টে সর্বোচ্চ ছাড় পেতে [ফেনী হেলথ ক্লাব মেম্বারশিপ গাইড](/blog/feni-health-club-membership-discount-guide) রোগীদের পূর্ণাঙ্গ ও নির্ভরযোগ্য গাইডলাইন প্রদান করে।",
@@ -128,74 +268,50 @@ export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
       },
       {
         title: "হেলথ ক্লাব কার্ডে ১০-৩০% নিশ্চিত মেম্বার ছাড়ের সুবিধা",
-        desc: "ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে টেস্টের পূর্বে হেলথ ক্লাব ডিজিটাল মেম্বার কার্ড প্রদর্শন করে তাৎক্ষণিক ১০-৩০% মেম্বার ছাড় গ্রহণ করে চিকিৎসা খরচ উল্লেখযোগ্যভাবে সাশ্রয় করুন।",
+        desc: "ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টারে টেস্ট করানোর পূর্বে হেলথ ক্লাব ডিজিটাল মেম্বার কার্ড প্রদর্শন করে তাৎক্ষণিক ১০-৩০% মেম্বার ছাড় গ্রহণ করে চিকিৎসা ব্যয় সাশ্রয় করুন।",
       },
     ],
   },
   faqs: [
     {
-      questionBn: "লিপিড প্রোফাইল (Lipid Profile) টেস্ট কী এবং এটি কেন করা হয়?",
-      questionEn: "What is a lipid profile test and why is it performed?",
+      questionBn: "লিপিড প্রোফাইল টেস্টের জন্য ঠিক কত ঘণ্টা না খেয়ে বা ফাস্টিং থাকতে হয়?",
+      questionEn: "How many hours of fasting are required for a lipid profile blood test?",
       answerBn:
-        "লিপিড প্রোফাইল হলো একটি সমন্বিত রক্ত পরীক্ষা যা রক্তে বিভিন্ন ধরনের চর্বি বা লিপিডের (যেমন: টোটাল কোলেস্টেরল, ট্রাইগ্লিসারাইডস, এইচডিএল ভালো চর্বি ও এলডিএল খারাপ চর্বি) মাত্রা পরিমাপ করে। এটি হার্ট অ্যাটাক, উচ্চ রক্তচাপ, করোনারি আর্টারি ব্লক এবং মস্তিষ্কে স্ট্রোকের ঝুঁকি আগে থেকেই মূল্যায়ন করতে চিকিৎসকরা নির্দেশ করে থাকেন।",
+        "লিপিড প্রোফাইলের জন্য সর্বোত্তম ফাস্টিং সময়কাল ১০ থেকে ১২ ঘণ্টা। ৮ ঘণ্টার কম না খেয়ে থাকলে ট্রাইগ্লিসারাইডের মাত্রা কৃত্রিমভাবে বেশি আসতে পারে এবং ১৪ ঘণ্টার বেশি না খেয়ে থাকলেও মেটাবলিজমে পরিবর্তন ঘটে। তবে এই সময়ে পর্যাপ্ত সাধারণ খাবার পানি পানে কোনো বাধা নেই।",
       answerEn:
-        "A lipid profile is a comprehensive blood panel measuring total cholesterol, triglycerides, HDL (good) and LDL (bad) cholesterol. It assesses the risk of coronary artery disease, atherosclerosis, heart attacks, and ischemic stroke.",
+        "The standard fasting requirement is 10 to 12 hours. Fasting less than 8 hours skews triglyceride levels, while fasting beyond 14 hours alters liver lipid output. Plain water is permitted and encouraged.",
     },
     {
-      questionBn: "লিপিড প্রোফাইল টেস্টের জন্য কতক্ষণ খালি পেটে (Fasting) থাকতে হয়?",
-      questionEn: "How many hours of fasting is required for a lipid profile test?",
+      questionBn: "ট্রাইগ্লিসারাইড (Triglycerides) বেশি হলে ঘরোয়া উপায়ে কীভাবে দ্রুত কমানো যায়?",
+      questionEn: "How to lower triglycerides naturally at home?",
       answerBn:
-        "লিপিড প্রোফাইল পরীক্ষার জন্য আদর্শ ফাস্টিং বা খালি পেটের সময়কাল হলো ১০ থেকে ১২ ঘণ্টা। রক্ত দেওয়ার আগের রাতে রাত ৮টা থেকে ৯টার মধ্যে স্বাভাবিক খাবার শেষ করে পরদিন সকালে ৮টা থেকে ৯টার মধ্যে রক্তের নমুনা দেওয়া সবচেয়ে উত্তম। ১০ ঘণ্টার কম বা ১৪ ঘণ্টার বেশি উপোস থাকলে ফলাফলে তারতম্য ঘটতে পারে।",
+        "ট্রাইগ্লিসারাইড দ্রুত কমাতে অতিরিক্ত চিনি, মিষ্টি, কোমল পানীয়, বেকারি খাবার ও সাদা ভাত সীমিত করুন। রান্নায় ডালডা বা পাম তেলের ভাজাপোড়া বর্জন করে ওমেগা-৩ যুক্ত সামুদ্রিক মাছ খান এবং প্রতিদিন অন্তত ৩০ মিনিট দ্রুত হাঁটার অভ্যাস গড়ে তুলুন।",
       answerEn:
-        "An overnight fast of 10 to 12 hours is strictly recommended for an accurate lipid profile, especially for serum triglycerides. Fasting under 10 hours or exceeding 14 hours may distort lipoprotein fractionation readings.",
+        "To lower triglycerides, eliminate refined sugars, sweets, sweetened beverages, and bakery goods. Minimize trans fats and processed carbs, introduce omega-3 fatty acids, and exercise briskly for 30 minutes daily.",
     },
     {
-      questionBn: "ফাস্টিং বা খালি পেটে থাকার সময় কি সাধারণ পানি পান করা যাবে?",
-      questionEn: "Can I drink plain water during the fasting period before the test?",
+      questionBn: "খারাপ কোলেস্টেরল (LDL) ও ভালো কোলেস্টেরল (HDL)-এর মধ্যে পার্থক্য কী?",
+      questionEn: "What is the clinical difference between LDL and HDL cholesterol?",
       answerBn:
-        "হ্যাঁ, লিপিড প্রোফাইলের জন্য ফাস্টিং চলাকালীন যেকোনো সময় স্বাভাবিক খাবার পানি পান করা সম্পূর্ণ নিরাপদ এবং চিকিৎসাবিজ্ঞানসম্মত। তবে কোনো ধরনের চা, কফি, দুধ, শরবত, কোমল পানীয়, মিষ্টি বা শক্ত খাবার খাওয়া যাবে না। পর্যাপ্ত পানি পান করলে শিরা সহজে দৃশ্যমান হয় এবং রক্ত নেওয়া সহজ হয়।",
+        "এলডিএল (LDL) রক্তনালীর প্রাচীরে চর্বি জমিয়ে হার্ট অ্যাটাক ও ব্রেন স্ট্রোকের ব্লক তৈরি করে, তাই একে খারাপ কোলেস্টেরল বলা হয় (আদর্শ মান <১০০ mg/dL)। অপরদিকে এইচডিএল (HDL) রক্তনালী থেকে অতিরিক্ত চর্বি লিভারে সরিয়ে রক্ত চলাচল সচল রাখে (আদর্শ মান >৪০/৫০ mg/dL)।",
       answerEn:
-        "Yes, drinking plain water is completely permitted and encouraged during fasting. It maintains hydration and facilitates smooth blood collection. However, tea, coffee, milk, juices, sugar, and tobacco must be strictly avoided.",
+        "LDL deposits cholesterol along arterial walls contributing to atherosclerosis and myocardial infarctions (target <100 mg/dL). HDL scavenger lipoproteins extract excess cholesterol from tissues back to the liver for excretion (target >40 mg/dL in men, >50 mg/dL in women).",
     },
     {
-      questionBn: "রক্তে কোলেস্টেরল ও ট্রাইগ্লিসারাইডের স্বাভাবিক মাত্রা কত?",
-      questionEn: "What are the standard normal reference ranges for cholesterol and triglycerides?",
+      questionBn: "রক্তে চর্বি থাকলে কি ডিম ও দুধ খাওয়া একদম বন্ধ করে দিতে হবে?",
+      questionEn: "Should eggs and dairy be completely avoided if you have high cholesterol?",
       answerBn:
-        "প্রাপ্তবয়স্কদের ক্ষেত্রে স্বাভাবিক মাত্রা: টোটাল কোলেস্টেরল < ২০০ mg/dL (২০০-২৩৯ ঝুঁকিপূর্ণ, ২৪০ বা বেশি অত্যন্ত উচ্চ); ট্রাইগ্লিসারাইডস < ১৫০ mg/dL (১৫০-১৯৯ বর্ডারলাইন, ২০০-৪৯৯ উচ্চ); ভালো কোলেস্টেরল (HDL) পুরুষদের > ৪০ mg/dL ও নারীদের > ৫০ mg/dL; এবং খারাপ কোলেস্টেরল (LDL) < ১০০ mg/dL।",
+        "না, আধুনিক চিকিৎসা গবেষণায় প্রমাণিত যে দিনে একটি সিদ্ধ ডিম রক্তে ক্ষতিকর কোলেস্টেরল বাড়ায় না; ডিমের কুসুমে থাকা কোলিন শরীরের জন্য উপকারী। তবে অতিরিক্ত মাখন, ঘি, চর্বিযুক্ত খাসির মাংস ও ননীযুক্ত ফুল ক্রিম দুধের বদলে লো-ফ্যাট বা স্কিমড মিল্ক খাওয়া ভালো।",
       answerEn:
-        "Standard adult reference ranges: Total Cholesterol < 200 mg/dL; Triglycerides < 150 mg/dL; HDL (protective) > 40 mg/dL (men) and > 50 mg/dL (women); and LDL (atherogenic) < 100 mg/dL (or < 70 mg/dL for high-risk heart patients).",
-    },
-    {
-      questionBn: "ভালো কোলেস্টেরল (HDL) এবং খারাপ কোলেস্টেরল (LDL)-এর মধ্যে পার্থক্য কী?",
-      questionEn: "What is the difference between HDL and LDL cholesterol?",
-      answerBn:
-        "এইচডিএল (High-Density Lipoprotein)-কে ভালো কোলেস্টেরল বলা হয় কারণ এটি রক্তনালী থেকে অতিরিক্ত চর্বি তুলে নিয়ে লিভারে অপসারণের জন্য পাঠায়, যা হার্ট অ্যাটাকের ঝুঁকি কমায়। অপরদিকে এলডিএল (Low-Density Lipoprotein)-কে খারাপ কোলেস্টেরল বলা হয় কারণ এটি ধমনীর দেয়ালে জমে রক্ত চলাচল বন্ধ করে ব্লক বা প্লাক তৈরি করে।",
-      answerEn:
-        "HDL acts as a vascular scavenger, carrying excess cholesterol away from arterial walls back to the liver for excretion (cardioprotective). In contrast, LDL deposits lipid plaques inside arterial walls, narrowing blood vessels and triggering heart attacks.",
-    },
-    {
-      questionBn: "লিপিড প্রোফাইল টেস্টের রিপোর্ট পেতে ফেনীতে কত সময় লাগে?",
-      questionEn: "What is the turnaround time for a lipid profile report in Feni?",
-      answerBn:
-        "ফেনী সদর শহরের আধুনিক অনুমোদিত ডায়াগনস্টিক ল্যাবগুলোতে রক্তের নমুনা দেওয়ার পর ৩ থেকে ৪ ঘণ্টার মধ্যে পূর্ণাঙ্গ লিপিড প্রোফাইল রিপোর্ট পাওয়া যায়। অনেক সেন্টারে অনলাইনের মাধ্যমে বা রোগীর ফোনে এসএমএস পাঠিয়ে রিপোর্ট ডাউনলোডের লিংক সরবরাহ করা হয়।",
-      answerEn:
-        "In modern automated diagnostic laboratories across Feni Sadar, complete lipid profile reports are ready within 3 to 4 hours on the same day, accessible via printout or online lab portals.",
-    },
-    {
-      questionBn: "কোলেস্টেরল বেশি এলে করণীয় কী এবং কোন বিশেষজ্ঞ ডাক্তারের পরামর্শ নেবেন?",
-      questionEn: "What should you do if cholesterol is high and which specialist doctor to consult?",
-      answerBn:
-        "লিপিড প্রোফাইলে চর্বির মাত্রা বেশি এলে আতঙ্কিত না হয়ে একজন অভিজ্ঞ কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) অথবা মেডিসিন বিশেষজ্ঞ ডাক্তারের পরামর্শ নেওয়া উচিত। ডাক্তার প্রয়োজন অনুযায়ী স্ট্যাটিন জাতীয় ঔষধ (যেমন অ্যাটোরভাস্ট্যাটিন/রসুভাস্ট্যাটিন) প্রেসক্রাইব করতে পারেন এবং তেল-চর্বিযুক্ত খাবার কমানো ও দৈনিক ৩০ মিনিট হাঁটার পরামর্শ দেবেন।",
-      answerEn:
-        "If your lipid profile is elevated, promptly consult a BMDC-registered cardiologist or medicine specialist in Feni. They will evaluate your 10-year ASCVD risk score, initiate lifestyle/dietary modifications, and prescribe statin therapy if indicated.",
+        "No, contemporary cardiological guidelines confirm that one whole boiled egg daily does not significantly elevate atherogenic LDL. However, patients should substitute full-fat dairy, butter, and processed mutton fats with skimmed milk and plant-based fats.",
     },
     {
       questionBn: "হেলথ ক্লাব মেম্বার কার্ডে ফেনীতে লিপিড প্রোফাইল টেস্টে কত ছাড় পাওয়া যায়?",
-      questionEn: "What discount do Health Club members get on lipid profile tests in Feni?",
+      questionEn: "What discount do Health Club members get on lipid tests in Feni?",
       answerBn:
-        "হেলথ ক্লাবের নিবন্ধিত ডিজিটাল মেম্বাররা ফেনী সদর উপজেলার অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টার ও হাসপাতালে (যেমন: প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার ডায়াগনস্টিক, ফেনী ম্যাক্স, আল-আকসা ও ইম্পেরিয়াল নিউরোকেয়ার) লিপিড প্রোফাইল, কোলেস্টেরল, ট্রাইগ্লিসারাইড, ব্লাড সুগার ও সকল প্যাথলজি টেস্টে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়) পেয়ে থাকেন।",
+        "হেলথ ক্লাবের ডিজিটাল মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টার ও হাসপাতালে (যেমন: প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার ডায়াগনস্টিক, ফেনী ম্যাক্স, আল-আকসা ও ইম্পেরিয়াল নিউরোকেয়ার) লিপিড প্রোফাইল, কোলেস্টেরল, ট্রাইগ্লিসারাইড ও সকল প্যাথলজি টেস্টে সরাসরি ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় (১০-৩০% মেম্বার ছাড়) পেয়ে থাকেন।",
       answerEn:
-        "Health Club digital cardholders receive guaranteed 10% to 30% member discounts on lipid profile, cholesterol panels, cardiac markers, and all pathology investigations at contracted partner centers in Feni Sadar upon showing their card before billing.",
+        "Health Club cardholders receive 10% to 30% discounts on complete lipid panels, total cholesterol, triglycerides, and cardiovascular blood tests at contracted partner diagnostic centers in Feni Sadar.",
     },
   ],
   relatedSlugs: [
@@ -203,9 +319,13 @@ export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
     "feni-cardiac-ecg-echo-ett-test-guide",
     "best-medicine-doctors-in-feni",
     "feni-stroke-cardiac-guide",
+    "feni-blood-test-cbc-cost-guide",
+    "feni-kidney-creatinine-urea-test-guide",
+    "feni-liver-function-sgpt-test-guide",
     "full-body-health-checkup-packages-in-feni",
     "feni-medical-test-price-list",
-    "feni-health-club-membership-discount-guide",
     "best-diagnostic-centers-in-feni",
+    "feni-sadar-hospital-guide",
+    "feni-health-club-membership-discount-guide",
   ],
 };

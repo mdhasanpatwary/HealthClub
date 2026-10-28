@@ -436,6 +436,7 @@ export interface BlogPost {
   facilityLabelEn?: string;
   geoAnswerCapsule?: GeoAnswerCapsuleData;
   clinicalSources?: BlogClinicalSource[];
+  labReportInterpretationBn?: import("./labReportBlog").LabReportInterpretationData;
 }
 
 export interface BlogPostCardItem {
@@ -473,4 +474,5 @@ export * from "./strokeCardiacBlog";
 export * from "./homeCareBlog";
 export * from "./oxygenBlog";
 export * from "./blogCarePackages";
+export * from "./labReportBlog";
 

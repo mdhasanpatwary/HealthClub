@@ -3816,13 +3816,26 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Next.js production build (`npm run build`, 505/505 static pages generated successfully).
 
-- [ ] **TODO-378**: **Nationwide Diagnostic Lab Report Interpretation Guides (CBC, Creatinine, Lipid, SGPT, Urine R/E)**
+- [x] **TODO-378**: **Nationwide Diagnostic Lab Report Interpretation Guides (CBC, Creatinine, Lipid, SGPT, Urine R/E)**
   - **Priority**: High (P1 - Mass Organic Search Volume, Zero-Click Answers & Featured Snippet Dominance)
-  - **Files**: `src/data/blog/posts/cbcReportGuide.ts` (or expand existing `feniCbcBloodTestGuide.ts` to national intent), `src/data/blog/posts/creatinineKidneyReportGuide.ts`, `src/data/blog/posts/lipidProfileCholesterolGuide.ts`, `src/data/blog/posts/sgptLiverReportGuide.ts`, `src/data/blog/posts/urineReportGuide.ts`, `src/data/blog/blogPosts.ts`, `todo.md`
+  - **Files**: `src/types/labReportBlog.ts`, `src/types/blog.ts`, `src/app/blog/components/LabReportInterpretationSection.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/proxy.ts`, `src/data/blog/blogPosts.ts`, `src/app/actions/blogAdminActions.ts`, `src/data/blog/posts/feniCbcBloodTestGuide.ts`, `src/data/blog/posts/feniKidneyTestGuide.ts`, `src/data/blog/posts/feniLipidProfileGuide.ts`, `src/data/blog/posts/feniLftGuide.ts`, `src/data/blog/posts/feniUrineTestGuide.ts`, `todo.md`
   - **Details**:
-    1. Target massive national queries: *"সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম / হিমোগ্লোবিন কমে গেলে করণীয়"*, *"রক্তে ক্রিয়েটিনিন বাড়ার কারণ ও কমানোর উপায়"*, *"লিপিড প্রোফাইল নরমাল রেঞ্জ ও ট্রাইগ্লিসারাইড কমানোর উপায়"*, *"SGPT বেড়ে যাওয়ার কারণ ও লিভার সুরক্ষা"*, *"ইউরিন ইনফেকশন টেস্ট ও পাস সেল থাকার অর্থ"*.
-    2. Format clean, mobile-responsive HTML comparison tables of normal ranges (পুরুষ, মহিলা, শিশু) and actionable lifestyle/diet guidelines.
-    3. Implement AEO/GEO direct answer capsules (BLUF), `FAQPage` schema, and contextual cross-links to Feni specialist doctors and diagnostic centers (`"১০-৩০% মেম্বার ছাড়"` strictly text-based).
+    1. **5 High-Impact National Test Guides Enriched**:
+       - CBC / Hemoglobin / Platelet: *"সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম / হিমোগ্লোবিন কমে গেলে করণীয়"* (`feniCbcBloodTestGuide.ts`)
+       - Kidney / Creatinine / eGFR: *"রক্তে ক্রিয়েটিনিন বাড়ার কারণ ও কমানোর উপায়"* (`feniKidneyTestGuide.ts`)
+       - Lipid Profile / Cholesterol / Triglycerides: *"লিপিড প্রোফাইল নরমাল রেঞ্জ ও ট্রাইগ্লিসারাইড কমানোর উপায়"* (`feniLipidProfileGuide.ts`)
+       - Liver Function / SGPT / Bilirubin: *"SGPT বেড়ে যাওয়ার কারণ ও লিভার সুরক্ষা"* (`feniLftGuide.ts`)
+       - Urine R/E / Pus Cells / UTI: *"ইউরিন ইনফেকশন টেস্ট ও পাস সেল থাকার অর্থ"* (`feniUrineTestGuide.ts`)
+    2. **Dedicated Mobile-Responsive Interpretation Component**:
+       - Created `LabReportInterpretationSection.tsx` rendering clean semantic HTML tables with male, female, and child reference ranges, clinical parameter meanings, danger signs, and lifestyle/diet guidance cards.
+       - Integrated cleanly into `BlogPostDetailView.tsx` directly above post overview for immediate position-zero visibility.
+    3. **Edge-Level 301 Canonical URL Aliases**:
+       - Added fast edge redirects in `src/proxy.ts` and slug resolution in `src/data/blog/blogPosts.ts` and `src/app/actions/blogAdminActions.ts` for aliases (`/blog/cbc-report-guide`, `/blog/creatinine-kidney-report-guide`, `/blog/lipid-profile-cholesterol-guide`, `/blog/sgpt-liver-report-guide`, `/blog/urine-report-guide`), preventing URL cannibalization and preserving existing canonical equity.
+    4. **Compliance & Verification**:
+       - Strict 500-line code limit maintained across all 12 modified/created files.
+       - Pricing rules honored: strictly `"১০-৩০% মেম্বার ছাড়"` without fixed discounted taka amounts.
+       - Partner hospital scope strictly bound to Feni Sadar.
+       - Zero TypeScript compiler errors (`npx tsc --noEmit`), zero ESLint errors (`npm run lint`), and Next.js production build (`npm run build`) succeeded across 502 static routes.
 
 - [ ] **TODO-379**: **High-Search Diet & Disease Management Guides (Diabetes, Fatty Liver, Kidney, Uric Acid)**
   - **Priority**: Medium-High (P2 - Evergreen Lifestyle Search Volume & Patient Empowerment)
