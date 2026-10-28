@@ -15,7 +15,7 @@ import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = false; // Pure static SSG: all valid partners pre-rendered at build time; unknown slugs get edge 404 (saves ISR reads)
+export const dynamicParams = true; // Allow newly added partners from admin to render on demand without rebuild
 
 
 // Pre-render all active partner hospital pages at build time
