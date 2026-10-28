@@ -23,6 +23,7 @@ export async function getSystemSettingAction(key: string, defaultValue: string =
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key },
+      select: { value: true },
     });
     return setting ? setting.value : defaultValue;
   } catch (error) {

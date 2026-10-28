@@ -390,9 +390,10 @@ const getCachedAdminStats = unstable_cache(
         orderBy: { _sum: { saved: "desc" } },
         take: 3,
       }),
-      // 3. Health tips settings
+      // 3. Health tips count setting (avoids megabyte-scale health_tips_articles JSON egress)
       prisma.systemSetting.findUnique({
-        where: { key: "health_tips_articles" },
+        where: { key: "health_tips_count" },
+        select: { value: true },
       }),
     ]);
 
@@ -412,16 +413,12 @@ const getCachedAdminStats = unstable_cache(
     const pendingDonorsCount = Number(row?.pending_donors_count ?? 0);
     const ambulancesCount = Number(row?.ambulances_count ?? 0);
 
-    // Calculate Health Tips count
+    // Calculate Health Tips count without pulling multi-megabyte article JSON blobs
     let healthTipsCount = HEALTH_TIPS_ARTICLES.length;
     if (healthTipsSetting?.value) {
-      try {
-        const parsed = JSON.parse(healthTipsSetting.value);
-        if (Array.isArray(parsed)) {
-          healthTipsCount = parsed.length;
-        }
-      } catch (e) {
-        logger.error("Failed to parse health_tips stats", e);
+      const parsedCount = parseInt(healthTipsSetting.value, 10);
+      if (!isNaN(parsedCount) && parsedCount > 0) {
+        healthTipsCount = parsedCount;
       }
     }
 

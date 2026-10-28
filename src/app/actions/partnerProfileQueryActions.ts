@@ -16,6 +16,7 @@ import { DOCTOR_CARD_SELECT_FIELDS, formatDoctor } from "@/lib/doctorFormat";
 const PARTNERS_TAG = "partners";
 const DOCTORS_TAG = "doctors";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
+import { generatePartnerSlug } from "@/lib/slugify";
 
 
 /**
@@ -77,17 +78,17 @@ export const getPartnerByIdAction = cache(
         select: PARTNER_FULL_SELECT_FIELDS,
       });
 
-      // 2. Fallback: if not found by stored slug, scan active partners and match on formatted slug
+      // 2. Fallback: if not found by stored slug, scan active partners with lean projection and match on formatted slug
       if (!p) {
         const allPartners = await prisma.partner.findMany({
           where: { isPartner: true },
-          select: PARTNER_FULL_SELECT_FIELDS,
+          select: { id: true, slug: true, name: true, category: true },
         });
 
         const matched = allPartners.find((item) => {
-          const formatted = formatPartner(item);
+          const generatedSlug = generatePartnerSlug(item.name, item.category);
           return (
-            candidateSlugs.has(formatted.slug || "") ||
+            candidateSlugs.has(generatedSlug) ||
             candidateSlugs.has(item.slug || "") ||
             item.id === idOrSlug ||
             item.id === decoded
@@ -95,7 +96,10 @@ export const getPartnerByIdAction = cache(
         });
 
         if (matched) {
-          p = matched;
+          p = await prisma.partner.findUnique({
+            where: { id: matched.id },
+            select: PARTNER_FULL_SELECT_FIELDS,
+          });
         }
       }
 

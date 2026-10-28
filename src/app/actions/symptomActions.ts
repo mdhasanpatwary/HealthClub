@@ -70,6 +70,65 @@ function formatSymptomFromDb(record: {
   };
 }
 
+export const SYMPTOM_CARD_SELECT_FIELDS = {
+  id: true,
+  slug: true,
+  titleBn: true,
+  titleEn: true,
+  popularQueryBn: true,
+  queryAliases: true,
+  bodyPartBn: true,
+  bodyPartCategory: true,
+  blufAnswerBn: true,
+  specialtySlug: true,
+  specialtyNameBn: true,
+  specialtyNameEn: true,
+  alternativeSpecialtySlug: true,
+  alternativeSpecialtyNameBn: true,
+  possibleCausesBn: true,
+} as const;
+
+function formatSymptomCardFromDb(record: {
+  id: string;
+  slug: string;
+  titleBn: string;
+  titleEn: string;
+  popularQueryBn: string;
+  queryAliases: unknown;
+  bodyPartBn: string;
+  bodyPartCategory: string;
+  blufAnswerBn: string;
+  specialtySlug: string;
+  specialtyNameBn: string;
+  specialtyNameEn: string;
+  alternativeSpecialtySlug: string | null;
+  alternativeSpecialtyNameBn: string | null;
+  possibleCausesBn: unknown;
+}): SymptomItem {
+  return {
+    id: record.id,
+    slug: record.slug,
+    titleBn: record.titleBn,
+    titleEn: record.titleEn,
+    popularQueryBn: record.popularQueryBn,
+    queryAliases: Array.isArray(record.queryAliases) ? (record.queryAliases as string[]) : [],
+    bodyPartBn: record.bodyPartBn,
+    bodyPartCategory: record.bodyPartCategory as SymptomItem["bodyPartCategory"],
+    blufAnswerBn: record.blufAnswerBn,
+    specialtySlug: record.specialtySlug,
+    specialtyNameBn: record.specialtyNameBn,
+    specialtyNameEn: record.specialtyNameEn,
+    alternativeSpecialtySlug: record.alternativeSpecialtySlug || undefined,
+    alternativeSpecialtyNameBn: record.alternativeSpecialtyNameBn || undefined,
+    possibleCausesBn: Array.isArray(record.possibleCausesBn) ? (record.possibleCausesBn as string[]) : [],
+    initialActionsBn: [],
+    redFlagsBn: [],
+    emergencyActionTextBn: "",
+    relatedTests: [],
+    faqs: [],
+  };
+}
+
 /**
  * Cached getter: loads all active symptoms from database with fallback to seed data.
  */
@@ -78,11 +137,12 @@ const getCachedAllSymptoms = unstable_cache(
     try {
       const records = await prisma.symptom.findMany({
         where: { isActive: true },
+        select: SYMPTOM_CARD_SELECT_FIELDS,
         orderBy: { order: "asc" },
       });
 
       if (records && records.length > 0) {
-        return records.map(formatSymptomFromDb);
+        return records.map(formatSymptomCardFromDb);
       }
 
       logger.warn("[symptomActions] No symptoms found in database. Using seed fallback.");
@@ -155,11 +215,12 @@ export async function getSymptomsByCategoryAction(category: string): Promise<Sym
             isActive: true,
             bodyPartCategory: cat,
           },
+          select: SYMPTOM_CARD_SELECT_FIELDS,
           orderBy: { order: "asc" },
         });
 
         if (records && records.length > 0) {
-          return records.map(formatSymptomFromDb);
+          return records.map(formatSymptomCardFromDb);
         }
 
         return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === cat);

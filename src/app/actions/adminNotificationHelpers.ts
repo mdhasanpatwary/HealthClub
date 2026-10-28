@@ -36,6 +36,7 @@ export async function getPersistedAdminNotificationIds(key: string): Promise<str
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key },
+      select: { value: true },
     });
     if (setting?.value) {
       const parsed = JSON.parse(setting.value);

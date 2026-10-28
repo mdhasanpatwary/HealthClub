@@ -61,14 +61,54 @@ function mapProductRow(p: {
   };
 }
 
+const PRODUCT_CARD_SELECT_FIELDS = {
+  id: true,
+  slug: true,
+  nameBn: true,
+  nameEn: true,
+  price: true,
+  regularPrice: true,
+  discountBadge: true,
+  category: true,
+  categoryBn: true,
+  imageUrl: true,
+  inStock: true,
+  featured: true,
+  isActive: true,
+  order: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
 const fetchCachedProducts = unstable_cache(
   async () => {
     try {
       const rows = await prisma.product.findMany({
         where: { isActive: true },
+        select: PRODUCT_CARD_SELECT_FIELDS,
         orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
       });
-      return rows.map(mapProductRow);
+      return rows.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        nameBn: p.nameBn,
+        nameEn: p.nameEn,
+        price: p.price,
+        regularPrice: p.regularPrice,
+        discountBadge: p.discountBadge,
+        category: p.category,
+        categoryBn: p.categoryBn,
+        descriptionBn: "",
+        descriptionEn: "",
+        featuresBn: [],
+        imageUrl: p.imageUrl,
+        inStock: p.inStock,
+        featured: p.featured,
+        isActive: p.isActive ?? true,
+        order: p.order,
+        createdAt: p.createdAt.toISOString(),
+        updatedAt: p.updatedAt.toISOString(),
+      }));
     } catch (error) {
       logger.error("Failed to fetch products from database:", error);
       return [];

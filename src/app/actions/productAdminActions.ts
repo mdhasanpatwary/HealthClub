@@ -106,6 +106,7 @@ export async function createProductAction(
     // Check if slug is unique
     const existing = await prisma.product.findUnique({
       where: { slug: valid.slug },
+      select: { id: true },
     });
     if (existing) {
       return { success: false, error: "এই স্লাগ দিয়ে ইতিমধ্যে একটি প্রোডাক্ট রয়েছে। ভিন্ন স্লাগ ব্যবহার করুন।" };
@@ -190,6 +191,7 @@ export async function updateProductAction(
         slug: valid.slug,
         NOT: { id },
       },
+      select: { id: true },
     });
     if (existing) {
       return { success: false, error: "এই স্লাগ দিয়ে অন্য একটি প্রোডাক্ট ইতিমধ্যে বিদ্যমান।" };

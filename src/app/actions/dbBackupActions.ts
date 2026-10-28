@@ -335,6 +335,11 @@ export async function downloadSnapshotPayloadAction(
   try {
     const record = await prisma.databaseSnapshot.findUnique({
       where: { id: snapshotId },
+      select: {
+        name: true,
+        format: true,
+        dataPayload: true,
+      },
     });
 
     if (!record || !record.dataPayload) {
@@ -399,6 +404,7 @@ export async function getBackupSettingsAction(): Promise<BackupSettings> {
 
     const records = await prisma.systemSetting.findMany({
       where: { key: { in: keys } },
+      select: { key: true, value: true },
     });
 
     const map = new Map(records.map((r) => [r.key, r.value]));

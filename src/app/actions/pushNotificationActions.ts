@@ -272,6 +272,7 @@ export async function sendPushBroadcastAction(
     if (testEndpoint) {
       const sub = await prisma.pushSubscription.findUnique({
         where: { endpoint: testEndpoint },
+        select: { endpoint: true, p256dh: true, auth: true },
       });
 
       if (!sub) {

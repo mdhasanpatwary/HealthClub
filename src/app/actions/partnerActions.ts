@@ -440,7 +440,10 @@ export async function resetPartnerPasswordByAdminAction(
   const pass = newPassword && newPassword.trim().length >= 6 ? newPassword.trim() : "123456";
 
   try {
-    const existing = await prisma.partner.findUnique({ where: { id: partnerId } });
+    const existing = await prisma.partner.findUnique({
+      where: { id: partnerId },
+      select: { id: true },
+    });
     if (!existing) {
       return { success: false, message: "পার্টনার খুঁজে পাওয়া যায়নি।" };
     }

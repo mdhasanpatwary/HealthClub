@@ -247,6 +247,7 @@ export async function convertContactMessageToEmergencyAction(messageId: string):
   try {
     const msg = await prisma.contactMessage.findUnique({
       where: { id: messageId },
+      select: { id: true, name: true, phone: true, message: true, createdAt: true },
     });
 
     if (!msg) {

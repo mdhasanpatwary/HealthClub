@@ -48,9 +48,8 @@ export async function canMemberReviewPartnerAction(
     if (session.role === "admin") {
       const adminEmail = session.adminEmail || process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
       const adminMember = await prisma.member.findFirst({
-        where: {
-          OR: [{ id: session.userId }, { email: adminEmail }],
-        },
+        where: { OR: [{ id: session.userId }, { email: adminEmail }] },
+        select: { id: true, name: true, tier: true },
       });
 
       if (!adminMember) {
@@ -148,9 +147,8 @@ export async function submitReviewAction(
     if (session.role === "admin") {
       const adminEmail = session.adminEmail || process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
       const adminMember = await prisma.member.findFirst({
-        where: {
-          OR: [{ id: session.userId }, { email: adminEmail }],
-        },
+        where: { OR: [{ id: session.userId }, { email: adminEmail }] },
+        select: { id: true },
       });
       if (!adminMember) {
         return {
@@ -182,6 +180,7 @@ export async function submitReviewAction(
 
     const existing = await prisma.review.findFirst({
       where: { memberId: memberIdToUse, partnerId },
+      select: { id: true },
     });
 
     let savedReview: ReviewWithRelations;

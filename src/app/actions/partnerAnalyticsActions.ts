@@ -41,20 +41,37 @@ export async function getPartnerAnalyticsAction(): Promise<{
   const partnerId = session.role === "partner_staff" ? session.partnerId || session.userId : session.userId;
 
   try {
-    const rawTransactions = await prisma.transaction.findMany({
-      where: { partnerId },
-      orderBy: { date: "desc" },
-      select: TRANSACTION_SELECT_FIELDS,
-    });
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth(); // 0-indexed
+    const twelveMonthsAgo = new Date(currentYear, currentMonth - 11, 1, 0, 0, 0, 0);
+
+    const [overallAgg, uniqueMembers, rawTransactions] = await Promise.all([
+      prisma.transaction.aggregate({
+        where: { partnerId },
+        _sum: { amount: true, saved: true },
+        _count: { id: true },
+      }),
+      prisma.transaction.groupBy({
+        by: ["memberId"],
+        where: { partnerId },
+      }),
+      prisma.transaction.findMany({
+        where: {
+          partnerId,
+          date: { gte: twelveMonthsAgo },
+        },
+        orderBy: { date: "desc" },
+        select: TRANSACTION_SELECT_FIELDS,
+      }),
+    ]);
 
     const transactions = rawTransactions.map(mapPrismaTransaction);
 
-    const totalPatientsServed = transactions.length;
-    const uniqueMembersSet = new Set(transactions.map((t) => t.memberId));
-    const uniquePatientsCount = uniqueMembersSet.size;
-
-    let totalGrossBilled = 0;
-    let totalDiscountDispensed = 0;
+    const totalPatientsServed = overallAgg._count.id;
+    const uniquePatientsCount = uniqueMembers.length;
+    const totalGrossBilled = overallAgg._sum.amount || 0;
+    const totalDiscountDispensed = overallAgg._sum.saved || 0;
 
     // Day of week buckets (0-6)
     const dayBuckets: { [key: number]: { count: number; totalAmount: number; totalDiscount: number } } = {
@@ -79,10 +96,6 @@ export async function getPartnerAnalyticsAction(): Promise<{
       };
     } = {};
 
-    const now = new Date();
-    const currentYear = now.getFullYear();
-    const currentMonth = now.getMonth(); // 0-indexed
-
     const prevMonthDate = new Date(currentYear, currentMonth - 1, 1);
     const prevYear = prevMonthDate.getFullYear();
     const prevMonth = prevMonthDate.getMonth();
@@ -91,9 +104,6 @@ export async function getPartnerAnalyticsAction(): Promise<{
     const prevMonthKey = `${prevYear}-${String(prevMonth + 1).padStart(2, "0")}`;
 
     for (const tx of transactions) {
-      totalGrossBilled += tx.amount;
-      totalDiscountDispensed += tx.saved;
-
       const txDate = new Date(tx.date);
       const dayIdx = txDate.getDay();
       if (dayBuckets[dayIdx]) {

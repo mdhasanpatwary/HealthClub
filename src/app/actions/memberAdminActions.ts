@@ -163,7 +163,10 @@ export async function getMembersAction(): Promise<Member[]> {
 export async function updateMemberStatusAction(id: string, status: Member["status"]): Promise<boolean> {
   if (!await verifyMemberAdmin("manage_members")) return false;
   try {
-    const member = await prisma.member.findUnique({ where: { id } });
+    const member = await prisma.member.findUnique({
+      where: { id },
+      select: { id: true, joinedDate: true, status: true },
+    });
     if (!member) return false;
 
     const updateData: Prisma.MemberUpdateInput = { status };
@@ -310,7 +313,10 @@ export async function updateMemberTierAction(
   }
 
   try {
-    const member = await prisma.member.findUnique({ where: { id } });
+    const member = await prisma.member.findUnique({
+      where: { id },
+      select: { id: true, joinedDate: true, status: true },
+    });
     if (!member) {
       return { success: false, error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
     }

@@ -285,6 +285,17 @@ const getCachedPwaStats = unstable_cache(
       prisma.pwaInstallation.findMany({
         orderBy: { lastActiveAt: "desc" },
         take: 50,
+        select: {
+          id: true,
+          userId: true,
+          platform: true,
+          browser: true,
+          deviceType: true,
+          isStandalone: true,
+          installedAt: true,
+          lastActiveAt: true,
+          sessionCount: true,
+        },
       }),
     ]);
 

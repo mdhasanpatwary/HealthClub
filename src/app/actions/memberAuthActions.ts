@@ -23,12 +23,11 @@ import { loginAdminAction as loginAdminActionImpl } from "./adminAuthActions";
 
 const MAX_OTP_ATTEMPTS = 5;
 
-const MEMBER_AUTH_SELECT = {
+const MEMBER_SESSION_SELECT = {
   id: true,
   name: true,
   phone: true,
   email: true,
-  password: true,
   tier: true,
   status: true,
   joinedDate: true,
@@ -38,9 +37,18 @@ const MEMBER_AUTH_SELECT = {
   birthDate: true,
   profession: true,
   emailVerified: true,
+  bkashTxnId: true,
+} as const;
+
+const MEMBER_VERIFY_SELECT = {
+  ...MEMBER_SESSION_SELECT,
   verificationCode: true,
   verificationCodeCreatedAt: true,
-  bkashTxnId: true,
+} as const;
+
+const MEMBER_AUTH_SELECT = {
+  ...MEMBER_VERIFY_SELECT,
+  password: true,
 } as const;
 
 function formatDate(date: Date): string {
@@ -261,7 +269,7 @@ export async function verifyEmailOtpAction(
     }
     const member = await prisma.member.findFirst({
       where: { email: fallbackEmail },
-      select: MEMBER_AUTH_SELECT,
+      select: MEMBER_VERIFY_SELECT,
     });
     if (!member) {
       return { success: false, message: "ভেরিফিকেশন সেশন পাওয়া যায়নি বা মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে আবার রেজিস্ট্রেশন করুন।" };
@@ -313,7 +321,7 @@ export async function verifyEmailOtpAction(
         verificationCode: null,
         verificationCodeCreatedAt: null,
       },
-      select: MEMBER_AUTH_SELECT,
+      select: MEMBER_VERIFY_SELECT,
     });
 
     const safeMember = toSafeMember(updated);
@@ -407,7 +415,7 @@ export async function getCurrentSessionMemberAction(): Promise<Member | null> {
 
     const m = await prisma.member.findUnique({
       where: { id: session.userId },
-      select: MEMBER_AUTH_SELECT,
+      select: MEMBER_SESSION_SELECT,
     });
     if (!m) return null;
     return toSafeMember(m);

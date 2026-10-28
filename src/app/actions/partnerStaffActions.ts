@@ -10,12 +10,7 @@ import { TRANSACTION_SELECT_FIELDS, mapPrismaTransaction } from "@/lib/transacti
 
 const createStaffSchema = z.object({
   name: z.string().trim().min(2, "নাম কমপক্ষে ২ অক্ষরের হতে হবে।").max(100),
-  username: z
-    .string()
-    .trim()
-    .min(3, "ইউজারনেম কমপক্ষে ৩ অক্ষরের হতে হবে।")
-    .max(50)
-    .regex(/^[a-zA-Z0-9_-]+$/, "ইউজারনেমে শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা, _ এবং - ব্যবহার করা যাবে।"),
+  username: z.string().trim().min(3, "ইউজারনেম কমপক্ষে ৩ অক্ষরের হতে হবে।").max(50).regex(/^[a-zA-Z0-9_-]+$/, "ইউজারনেমে শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা, _ এবং - ব্যবহার করা যাবে।"),
   phone: z.string().trim().optional(),
   deskName: z.string().trim().min(2, "ডেস্ক/কাউন্টারের নাম লিখুন।").max(100),
   password: z.string().min(6, "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"),
@@ -83,6 +78,19 @@ function toStaffModel(
   };
 }
 
+const STAFF_CARD_SELECT = {
+  id: true,
+  partnerId: true,
+  name: true,
+  username: true,
+  phone: true,
+  deskName: true,
+  role: true,
+  isActive: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
 /**
  * Get all staff / cashier accounts for the authenticated partner organization.
  */
@@ -95,9 +103,7 @@ export async function getPartnerStaffListAction(): Promise<PartnerStaff[]> {
     const [staffMembers, aggregations] = await Promise.all([
       prisma.partnerStaff.findMany({
         where: { partnerId },
-        include: {
-          _count: { select: { transactions: true } },
-        },
+        select: { ...STAFF_CARD_SELECT, _count: { select: { transactions: true } } },
         orderBy: [{ isActive: "desc" }, { createdAt: "desc" }],
       }),
       prisma.transaction.groupBy({
@@ -154,6 +160,7 @@ export async function createPartnerStaffAction(
   try {
     const existing = await prisma.partnerStaff.findUnique({
       where: { username: normalizedUsername },
+      select: { id: true },
     });
     if (existing) {
       return { success: false, error: `"${normalizedUsername}" ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।` };
@@ -207,6 +214,7 @@ export async function updatePartnerStaffAction(
   try {
     const existing = await prisma.partnerStaff.findUnique({
       where: { id },
+      select: { id: true, partnerId: true },
     });
 
     if (!existing || existing.partnerId !== partnerId) {
@@ -255,6 +263,7 @@ export async function resetPartnerStaffPasswordAction(
   try {
     const existing = await prisma.partnerStaff.findUnique({
       where: { id },
+      select: { id: true, partnerId: true, name: true },
     });
 
     if (!existing || existing.partnerId !== partnerId) {
@@ -294,6 +303,7 @@ export async function togglePartnerStaffStatusAction(
   try {
     const existing = await prisma.partnerStaff.findUnique({
       where: { id },
+      select: { id: true, partnerId: true },
     });
 
     if (!existing || existing.partnerId !== partnerId) {
@@ -331,6 +341,7 @@ export async function deletePartnerStaffAction(
   try {
     const existing = await prisma.partnerStaff.findUnique({
       where: { id },
+      select: { id: true, partnerId: true },
     });
 
     if (!existing || existing.partnerId !== partnerId) {
@@ -412,53 +423,52 @@ export async function getPartnerStaffDetailsAction(
   try {
     const staff = await prisma.partnerStaff.findUnique({
       where: { id: staffId },
+      select: STAFF_CARD_SELECT,
     });
 
     if (!staff || staff.partnerId !== partnerId) {
       return { success: false, error: "স্টাফ অ্যাকাউন্টটি খুঁজে পাওয়া যায়নি।" };
     }
 
-    // Fetch all transactions processed by this staff member
-    const txRecords = await prisma.transaction.findMany({
-      where: {
-        partnerId,
-        staffId: staff.id,
-      },
-      orderBy: { date: "desc" },
-      select: TRANSACTION_SELECT_FIELDS,
-    });
-
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
 
-    let totalBill = 0;
-    let totalSaved = 0;
-    let todayCount = 0;
-    let todaySaved = 0;
-    let monthCount = 0;
-    let monthSaved = 0;
+    const [totalAgg, todayAgg, monthAgg, txRecords] = await Promise.all([
+      prisma.transaction.aggregate({
+        where: { partnerId, staffId: staff.id },
+        _sum: { amount: true, saved: true },
+        _count: { id: true },
+      }),
+      prisma.transaction.aggregate({
+        where: { partnerId, staffId: staff.id, date: { gte: todayStart } },
+        _sum: { saved: true },
+        _count: { id: true },
+      }),
+      prisma.transaction.aggregate({
+        where: { partnerId, staffId: staff.id, date: { gte: monthStart } },
+        _sum: { saved: true },
+        _count: { id: true },
+      }),
+      prisma.transaction.findMany({
+        where: { partnerId, staffId: staff.id },
+        orderBy: { date: "desc" },
+        take: 100,
+        select: TRANSACTION_SELECT_FIELDS,
+      }),
+    ]);
 
-    const transactions: Transaction[] = txRecords.map((t) => {
-      totalBill += t.amount;
-      totalSaved += t.saved;
-
-      const txDate = new Date(t.date);
-      if (txDate >= todayStart) {
-        todayCount++;
-        todaySaved += t.saved;
-      }
-      if (txDate >= monthStart) {
-        monthCount++;
-        monthSaved += t.saved;
-      }
-
-      return mapPrismaTransaction(t);
-    });
-
-    const totalCount = transactions.length;
+    const totalCount = totalAgg._count.id;
+    const totalBill = totalAgg._sum.amount || 0;
+    const totalSaved = totalAgg._sum.saved || 0;
+    const todayCount = todayAgg._count.id;
+    const todaySaved = todayAgg._sum.saved || 0;
+    const monthCount = monthAgg._count.id;
+    const monthSaved = monthAgg._sum.saved || 0;
     const avgBill = totalCount > 0 ? Math.round(totalBill / totalCount) : 0;
     const avgSaved = totalCount > 0 ? Math.round(totalSaved / totalCount) : 0;
+
+    const transactions: Transaction[] = txRecords.map(mapPrismaTransaction);
 
     const partnerStaff = toStaffModel(staff, {
       count: totalCount,

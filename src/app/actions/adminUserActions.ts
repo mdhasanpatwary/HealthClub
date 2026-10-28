@@ -106,6 +106,7 @@ export async function createAdminUserAction(
     // Check if email is already taken
     const existing = await prisma.adminUser.findUnique({
       where: { email },
+      select: { id: true },
     });
 
     if (existing) {
@@ -115,6 +116,7 @@ export async function createAdminUserAction(
     if (phone) {
       const existingPhone = await prisma.adminUser.findUnique({
         where: { phone },
+        select: { id: true },
       });
       if (existingPhone) {
         return { success: false, error: `"${phone}" মোবাইল নম্বরটি ইতিমধ্যে ব্যবহৃত হয়েছে।` };
@@ -177,6 +179,7 @@ export async function updateAdminUserAction(
   try {
     const existing = await prisma.adminUser.findUnique({
       where: { id },
+      select: { id: true, role: true, name: true, isActive: true },
     });
 
     if (!existing) {
@@ -208,6 +211,7 @@ export async function updateAdminUserAction(
           phone: parsed.data.phone,
           id: { not: id },
         },
+        select: { id: true },
       });
       if (phoneConflict) {
         return { success: false, error: `"${parsed.data.phone}" মোবাইল নম্বরটি অন্য অ্যাকাউন্টে ব্যবহৃত হচ্ছে।` };
@@ -264,6 +268,7 @@ export async function toggleAdminUserStatusAction(
   try {
     const existing = await prisma.adminUser.findUnique({
       where: { id },
+      select: { id: true, role: true, name: true, isActive: true },
     });
 
     if (!existing) {
@@ -318,6 +323,7 @@ export async function resetAdminUserPasswordAction(
   try {
     const existing = await prisma.adminUser.findUnique({
       where: { id },
+      select: { id: true, role: true, name: true, isActive: true },
     });
 
     if (!existing) {
@@ -356,6 +362,7 @@ export async function deleteAdminUserAction(
   try {
     const existing = await prisma.adminUser.findUnique({
       where: { id },
+      select: { id: true, role: true, name: true, isActive: true },
     });
 
     if (!existing) {

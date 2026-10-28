@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma, withDbRetry } from "@/lib/prisma";
+import { Prisma } from "@/generated/client/client";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { unstable_cache, updateTag, revalidatePath } from "next/cache";
@@ -238,29 +239,66 @@ export async function getPaginatedBlogPostsAdminAction(
 ): Promise<PaginatedResult<BlogPost>> {
   const page = Math.max(1, params.page || 1);
   const pageSize = Math.max(1, Math.min(100, params.pageSize || 10));
-  const search = params.search?.trim().toLowerCase() || "";
+  const search = params.search?.trim() || "";
   const category = params.category?.trim() || "all";
 
-  const allArticles = await getAllBlogPostsAction();
+  try {
+    const where: Prisma.BlogPostWhereInput = {};
+    if (category !== "all") {
+      where.category = category;
+    }
+    if (search) {
+      where.OR = [
+        { titleBn: { contains: search, mode: "insensitive" } },
+        { titleEn: { contains: search, mode: "insensitive" } },
+        { excerptBn: { contains: search, mode: "insensitive" } },
+        { excerptEn: { contains: search, mode: "insensitive" } },
+        { slug: { contains: search, mode: "insensitive" } },
+      ];
+    }
 
-  let filtered = allArticles;
+    const [totalItems, dbPosts] = await withDbRetry(() =>
+      Promise.all([
+        prisma.blogPost.count({ where }),
+        prisma.blogPost.findMany({
+          where,
+          orderBy: { publishedDate: "desc" },
+          skip: (page - 1) * pageSize,
+          take: pageSize,
+        }),
+      ])
+    );
 
+    if (totalItems > 0) {
+      return {
+        data: dbPosts.map(mapDbRowToBlogPost),
+        totalItems,
+        totalPages: Math.ceil(totalItems / pageSize) || 1,
+        currentPage: page,
+        pageSize,
+      };
+    }
+  } catch (err) {
+    logger.warn("DB error in getPaginatedBlogPostsAdminAction, falling back to static:", err);
+  }
+
+  // Fallback to static articles if DB is empty or fails
+  const lowerSearch = search.toLowerCase();
+  let filtered = BLOG_POSTS;
   if (category !== "all") {
     filtered = filtered.filter((a) => a.category === category);
   }
-
-  if (search) {
+  if (lowerSearch) {
     filtered = filtered.filter(
       (a) =>
-        a.titleBn.toLowerCase().includes(search) ||
-        a.titleEn.toLowerCase().includes(search) ||
-        a.excerptBn.toLowerCase().includes(search) ||
-        a.excerptEn.toLowerCase().includes(search) ||
-        a.slug.toLowerCase().includes(search) ||
-        a.tags?.some((t) => t.toLowerCase().includes(search))
+        a.titleBn.toLowerCase().includes(lowerSearch) ||
+        a.titleEn.toLowerCase().includes(lowerSearch) ||
+        a.excerptBn.toLowerCase().includes(lowerSearch) ||
+        a.excerptEn.toLowerCase().includes(lowerSearch) ||
+        a.slug.toLowerCase().includes(lowerSearch) ||
+        a.tags?.some((t) => t.toLowerCase().includes(lowerSearch))
     );
   }
-
   const totalItems = filtered.length;
   const totalPages = Math.ceil(totalItems / pageSize) || 1;
   const start = (page - 1) * pageSize;

@@ -51,6 +51,7 @@ export async function getOrGenerateVapidKeys(): Promise<VapidKeys> {
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key: "vapid_keys" },
+      select: { value: true },
     });
 
     if (setting?.value) {

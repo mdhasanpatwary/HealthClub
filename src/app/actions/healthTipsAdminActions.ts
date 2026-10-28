@@ -24,6 +24,7 @@ async function getDeletedSlugs(): Promise<string[]> {
     const setting = await Promise.race([
       prisma.systemSetting.findUnique({
         where: { key: DELETED_SLUGS_SETTING_KEY },
+        select: { value: true },
       }),
       new Promise<null>((_, reject) =>
         setTimeout(() => reject(new Error("Deleted slugs DB timeout")), 3000)
@@ -150,6 +151,7 @@ export const getAllHealthTipsAction = unstable_cache(
       const setting = await Promise.race([
         prisma.systemSetting.findUnique({
           where: { key: ARTICLES_SETTING_KEY },
+          select: { value: true },
         }),
         new Promise<null>((_, reject) =>
           setTimeout(() => reject(new Error("Health tips DB timeout")), 3000)
@@ -354,6 +356,7 @@ export async function getArticleReactionsAction(
 
     const setting = await prisma.systemSetting.findUnique({
       where: { key: REACTIONS_SETTING_KEY },
+      select: { value: true },
     });
 
     if (!setting?.value) {

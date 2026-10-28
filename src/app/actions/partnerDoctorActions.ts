@@ -189,6 +189,7 @@ export async function linkDoctorToPartnerAction(
 
     const existingDoctor = await prisma.doctor.findUnique({
       where: { id: doctorId },
+      select: { id: true },
     });
 
     if (!existingDoctor) {

@@ -158,6 +158,7 @@ export async function addPartnerRequestAction(
   // Check if a partner already exists with this email or phone
   const existingPartner = await prisma.partner.findFirst({
     where: { OR: [{ email: cleanEmail }, { phone: req.phone.trim() }] },
+    select: { id: true },
   });
   if (existingPartner) {
     return {
@@ -287,6 +288,14 @@ export async function updatePartnerRequestStatusAction(
 
         const req = await tx.partnerRequest.findUnique({
           where: { id },
+          select: {
+            email: true,
+            phone: true,
+            orgName: true,
+            category: true,
+            address: true,
+            discount: true,
+          },
         });
 
         if (!req) {
@@ -299,6 +308,7 @@ export async function updatePartnerRequestStatusAction(
         if (partnerEmail) {
           existingPartner = await tx.partner.findFirst({
             where: { OR: [{ email: partnerEmail }, { phone: req.phone }] },
+            select: { id: true },
           });
         }
 

@@ -163,6 +163,7 @@ export async function getBroadcastCampaignsAction(): Promise<BroadcastCampaignRe
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key: "broadcast_campaigns" },
+      select: { value: true },
     });
 
     if (setting?.value) {

@@ -94,6 +94,7 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
     ] = await Promise.all([
       prisma.systemSetting.findMany({
         where: { key: { in: ["premium_fee", "founding_fee"] } },
+        select: { key: true, value: true },
       }),
       prisma.$queryRaw<SummaryStatsRow[]>`
         SELECT

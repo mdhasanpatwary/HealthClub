@@ -21,6 +21,7 @@ export async function getHotlinesList(): Promise<EmergencyHotline[]> {
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key: "emergency_hotlines" },
+      select: { value: true },
     });
     if (setting?.value) {
       const parsed = JSON.parse(setting.value);

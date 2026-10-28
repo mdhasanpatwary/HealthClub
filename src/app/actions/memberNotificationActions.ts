@@ -121,6 +121,7 @@ export async function getMemberNotificationsAction(
             type: "expiring_soon",
             createdAt: { gte: thirtyDaysAgo },
           },
+          select: { id: true },
         });
 
         if (!existingAlert) {
@@ -166,6 +167,18 @@ export async function getMemberNotificationsAction(
       where,
       orderBy: { createdAt: "desc" },
       take: params?.limit || 50,
+      select: {
+        id: true,
+        memberId: true,
+        type: true,
+        titleBn: true,
+        titleEn: true,
+        messageBn: true,
+        messageEn: true,
+        link: true,
+        isRead: true,
+        createdAt: true,
+      },
     });
 
     // 3. Count unread
