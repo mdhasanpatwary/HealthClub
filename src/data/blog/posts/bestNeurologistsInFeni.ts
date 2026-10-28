@@ -3,17 +3,17 @@ import { FENI_NEUROLOGY_GROUPS } from "./feniNeurologyProfiles";
 
 export const BEST_NEUROLOGISTS_IN_FENI: BlogPost = {
   slug: "best-neurologists-in-feni",
-  titleBn: "ফেনীর সেরা নিউরোলজি ও নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তার ২০২৬ | Best Neurologists in Feni",
+  titleBn: "ফেনী নিউরোলজি ডাক্তার তালিকা ২০২৬ | Best Neurologists in Feni | ব্রেন, নার্ভ ও স্পাইন বিশেষজ্ঞ",
   titleEn: "Best Neurologists & Stroke Specialists in Feni (2026) - Chamber Schedules, BE-FAST Emergency & EEG/MRI Guide",
   excerptBn:
-    "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত নিউরোলজি ও নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, একিউট স্ট্রোক জরুরি প্রটোকল (BE-FAST), ব্রেন এমআরআই/সিটি স্ক্যান এবং ইইজি পরীক্ষার পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত নিউরোলজি ও নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, ভিজিট ফি, স্ট্রোক জরুরি প্রটোকল, ব্রেন এমআরআই/সিটি স্ক্যান এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Authoritative directory of BMDC-registered neurologists and stroke specialists in Feni. Acute stroke emergency triage, 4.5-hour golden window, Brain MRI/CT scan, EEG diagnostics, and chamber serial contacts.",
   category: "neurology-guide",
   categoryNameBn: "নিউরোমেডিসিন ও স্ট্রোক কেয়ার গাইড",
   categoryNameEn: "Neurology & Stroke Care",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -26,18 +26,21 @@ export const BEST_NEUROLOGISTS_IN_FENI: BlogPost = {
   coverImage: "/images/blog/best-neurologists-feni.webp",
   coverImageAlt: "Best Neurologists and Stroke Specialists in Feni 2026 - Health Club",
   tags: [
+    "ফেনী নিউরোলজি ডাক্তার তালিকা",
+    "ফেনী নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তার",
+    "ব্রেন ও নার্ভ ডাক্তার ফেনী",
     "নিউরোলজি বিশেষজ্ঞ ডাক্তার ফেনী",
     "ফেনী নিউরোলজি বিশেষজ্ঞ ডাক্তার",
     "ফেনী নিউরোমেডিসিন ডাক্তার",
     "ফেনীর সেরা নিউরোলজিস্ট",
     "feni neurology doctor",
     "ফেনী স্ট্রোক ও প্যারালাইসিস বিশেষজ্ঞ",
-    "ফেনী মাইগ্রেন ও মাথাব্যথা চিকিৎসা",
-    "ফেনী মৃগীরোগ বিশেষজ্ঞ",
-    "feni brain specialist doctor",
     "Health Club Feni Neurology",
   ],
   metaKeywords: [
+    "ফেনী নিউরোলজি ডাক্তার তালিকা",
+    "ফেনী নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তার",
+    "ব্রেন ও নার্ভ ডাক্তার ফেনী",
     "নিউরোলজি বিশেষজ্ঞ ডাক্তার ফেনী",
     "ফেনী নিউরোলজি ডাক্তার",
     "feni neurology doctor",
@@ -48,18 +51,59 @@ export const BEST_NEUROLOGISTS_IN_FENI: BlogPost = {
     "ফেনী মৃগীরোগ বিশেষজ্ঞ",
     "feni brain mri cost",
     "feni digital eeg test",
-    "stroke emergency hospital feni",
-    "feni neurologist chamber serial",
-    "neuropathy treatment in feni",
-  
     "best neurologists in feni",
     "neurology specialists in feni",
     "brain and nerve doctor feni",
     "neuro medicine specialist in feni",
     "stroke specialist doctor feni",
-    "spine and headache doctor feni",
     "feni neurology chamber",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত নিউরোলজি ও নিউরোমেডিসিন বিশেষজ্ঞদের মধ্যে রয়েছেন ডা. দেওয়ান মুশফিকুর রহমান (নিরাময় ডায়াগনস্টিক), ডা. সামি এম. আদনান (আল কেমী হাসপাতাল), ডা. মো. মনিরুল ইসলাম এবং ডা. মো. কামরুল হাসান। নিউরোমেডিসিন কনসালটেশন ফি সাধারণত ৳৭০০-৳১,০০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered neurologists and neuromedicine specialists in Feni include Dr. Dewan Mushfiqur Rahman (Niramoy Diagnostic), Dr. Sami M. Adnan (Al Kemi Hospital), Dr. Md. Monirul Islam, and Dr. Md. Kamrul Hasan. Private fees range from ৳700 to ৳1,000, while Feni Sadar Hospital OPD care is ৳10.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান নিউরোলজি চেম্বারগুলো এসএসকে রোড, ট্রাঙ্ক রোড ও হাসপাতাল রোডের প্রাইভেট হাসপাতালে অবস্থিত।",
+      "হঠাৎ মুখ বেঁকে যাওয়া, হাত-পা অবশ বা কথা জড়িয়ে গেলে ৪.৫ ঘণ্টার গোল্ডেন উইন্ডোতে স্ট্রোক ট্রায়াজে নিতে হবে।",
+      "মাইগ্রেন, মৃগীরোগ (Epilepsy), পারকিনসন্স ও নার্ভ ব্যথায় অভিজ্ঞ নিউরোলজিস্টের পরামর্শ নিয়ে দীর্ঘমেয়াদী চিকিৎসা নিতে হয়।",
+      "ব্রেন ইমেজিংয়ের জন্য ১.৫ টেসলা এমআরআই এবং ডিজিটাল ইইজি (EEG) পরীক্ষা ফেনীর শীর্ষ ডায়াগনস্টিক সেন্টারে সহজলভ্য।",
+      "হেলথ ক্লাব মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে ব্রেন এমআরআই, সিটি স্ক্যান ও ইইজি টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "নিউরোমেডিসিন বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Neurologist Consultation Fee",
+        regularPriceRangeBn: "৳৭০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডিজিটাল ইইজি পরীক্ষা (Digital EEG Test)",
+        serviceNameEn: "Digital EEG Brain Test",
+        regularPriceRangeBn: "৳১,৫০০ - ৳২,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ব্রেন ১.৫ টেসলা এমআরআই (MRI of Brain)",
+        serviceNameEn: "1.5 Tesla Brain MRI",
+        regularPriceRangeBn: "৳৭,৫০০ - ৳১১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ব্রেন সিটি স্ক্যান (CT Scan of Brain)",
+        serviceNameEn: "CT Scan of Brain",
+        regularPriceRangeBn: "৳৪,০০০ - ৳৬,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "নার্ভ কন্ডাকশন স্টাডি (NCS / EMG Test)",
+        serviceNameEn: "Nerve Conduction Study (NCS/EMG)",
+        regularPriceRangeBn: "৳৩,০০০ - ৳৪,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ ১৩ জন বিএমডিসি নিবন্ধিত নিউরোমেডিসিন ও স্ট্রোক কনসালটেন্টদের (FCPS, MD Neurology, BSMMU, NINS, CMCH) হালনাগাদ চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন।",
     "ব্রেন স্ট্রোকের তাৎক্ষণিক জরুরি লক্ষণ চেনার 'BE-FAST' প্রটোকল (ব্যালেন্স, চোখ, মুখ বেঁকে যাওয়া, হাত অবশ, জড়িয়ে যাওয়া কথা ও সময় গণনা)।",
@@ -240,6 +284,14 @@ export const BEST_NEUROLOGISTS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে ভালো নিউরোলজি ও নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তার কারা এবং চেম্বার কোথায়?",
+      questionEn: "Who are the top neurologists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ নিউরোমেডিসিন বিশেষজ্ঞদের মধ্যে রয়েছেন ডা. দেওয়ান মুশফিকুর রহমান (নিরাময় ডায়াগনস্টিক, ট্রাঙ্ক রোড), ডা. সামি এম. আদনান (আল কেমী হাসপাতাল), ডা. মো. মনিরুল ইসলাম এবং ডা. মো. কামরুল হাসান। মাথাব্যথা, মাইগ্রেন, স্ট্রোক ও স্নায়বিক রোগের সরাসরি সিরিয়ালের জন্য তাঁদের অফিসিয়াল চেম্বারে কল দেওয়া যায়। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ল্যাবে ব্রেন এমআরআই, সিটি স্ক্যান ও ইইজি টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Top neurologists in Feni include Dr. Dewan Mushfiqur Rahman (Niramoy Diagnostic) and Dr. Sami M. Adnan (Al Kemi Hospital). Appointments and 10-30% savings on Brain MRI, CT Scan, and EEG are available via Health Club.",
+    },
     {
       questionBn: "স্ট্রোকের লক্ষণ দেখা দিলে প্রথম ৪.৫ ঘণ্টার (গোল্ডেন উইন্ডো) গুরুত্ব কী?",
       questionEn: "Why is the first 4.5-hour 'Golden Window' vital during an acute brain stroke?",

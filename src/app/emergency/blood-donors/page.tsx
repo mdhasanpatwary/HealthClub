@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
 
 export async function generateMetadata() {
-  const title = "ফেনী রক্তদাতা ডিরেক্টরি | স্বেচ্ছাসেবী রক্তের গ্রুপ ও ডোনার তালিকা - হেলথ ক্লাব";
+  const title = "ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ | Blood Donors in Feni | ভেরিফাইড ডোনার তালিকা";
   const description = "ফেনীর ভেরিফাইড স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি: A+, B+, O+, AB+ সহ সকল গ্রুপের রক্তদাতাদের সরাসরি মোবাইল ও WhatsApp নম্বর।";
   const canonicalUrl = `${SITE_URL}/emergency/blood-donors`;
 

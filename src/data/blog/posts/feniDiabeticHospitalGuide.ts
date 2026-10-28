@@ -3,17 +3,17 @@ import { FENI_DIABETIC_HOSPITAL_DOCTOR_GROUPS } from "./feniDiabeticHospitalProf
 
 export const FENI_DIABETIC_HOSPITAL_GUIDE: BlogPost = {
   slug: "feni-diabetic-hospital-guide",
-  titleBn: "ফেনী ডায়াবেটিক সমিতি হাসপাতাল সম্পূর্ণ গাইড ২০২৬: সেবা, ডাক্তার তালিকা, ল্যাব ও রেজিস্ট্রেশন",
+  titleBn: "ফেনী ডায়াবেটিস হাসপাতাল ডাক্তার তালিকা ২০২৬ | Feni Diabetic Hospital Guide | ল্যাব ও সেবা",
   titleEn: "Feni Diabetic Samity Hospital Complete Guide (2026) - Services, Doctor List, Lab Tests & Registration",
   excerptBn:
-    "ফেনী ডায়াবেটিক সমিতি হাসপাতালের (মিজান রোড) নতুন রোগী রেজিস্ট্রেশন বই, বিশেষজ্ঞ ডাক্তার তালিকা, সাশ্রয়ী ডায়াবেটিস ল্যাব টেস্ট, ডায়াবেটিক রেটিনোপ্যাথি চক্ষু ও ফুট কেয়ার ইউনিটের পূর্ণাঙ্গ তথ্য।",
+    "২০২৬ সালের ফেনী ডায়াবেটিক সমিতি হাসপাতালের (মিজান রোড) ডাক্তার তালিকা, নতুন রোগী সবুজ বই রেজিস্ট্রেশন, ডায়াবেটিস ল্যাব টেস্ট খরচ, টিকিট ফি ও রেটিনোপ্যাথি কেয়ারের পূর্ণাঙ্গ তথ্য।",
   excerptEn:
     "Comprehensive guide to Feni Diabetic Association Hospital (Mizan Road): patient registration book, doctor rosters, subsidized diabetes lab tests, diabetic eye clinic, and foot care unit.",
   category: "hospital-guide",
   categoryNameBn: "হাসপাতাল ও ক্লিনিক গাইড",
   categoryNameEn: "Hospital & Clinic Guides",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -26,32 +26,76 @@ export const FENI_DIABETIC_HOSPITAL_GUIDE: BlogPost = {
   coverImage: "/images/blog/feni-diabetic-hospital-guide.webp",
   coverImageAlt: "Feni Diabetic Association Hospital Guide 2026 - Health Club",
   tags: [
+    "ফেনী ডায়াবেটিস হাসপাতাল ডাক্তার তালিকা",
+    "ফেনী ডায়াবেটিক সমিতি ডাক্তার লিস্ট ২০২৬",
     "feni diabetic hospital",
     "ফেনী ডায়াবেটিক সমিতি হাসপাতাল",
-    "ফেনী ডায়াবেটিক হাসপাতাল ডাক্তার তালিকা",
     "ডায়াবেটিস টেস্ট খরচ ফেনী",
     "ফেনী ডায়াবেটিক হাসপাতাল ইনডোর ও ডায়াগনস্টিক",
     "ফেনী ডায়াবেটিস সমিতি মিজান রোড",
-    "ফেনী ডায়াবেটিক হাসপাতাল টিকিট",
     "Health Club Feni Hospital",
   ],
   metaKeywords: [
+    "ফেনী ডায়াবেটিস হাসপাতাল ডাক্তার তালিকা",
+    "ফেনী ডায়াবেটিক সমিতি ডাক্তার লিস্ট ২০২৬",
     "feni diabetic hospital",
     "ফেনী ডায়াবেটিক সমিতি হাসপাতাল",
-    "ফেনী ডায়াবেটিক হাসপাতাল ডাক্তার তালিকা",
     "ডায়াবেটিস টেস্ট খরচ ফেনী",
     "ফেনী ডায়াবেটিক হাসপাতাল ইনডোর ও ডায়াগনস্টিক",
     "feni diabetic association hospital doctor list",
     "feni diabetic hospital mizan road",
     "feni diabetic test cost",
-    "feni diabetic eye care and dental",
-  
     "feni diabetic association hospital",
     "diabetic samity hospital feni",
-    "feni diabetic hospital doctor list",
     "diabetes hospital mizan road feni",
     "green book registration feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনী ডায়াবেটিক সমিতি হাসপাতাল (মিজান রোড) ডায়াবেটিস, উচ্চ রক্তচাপ ও মেটাবলিক রোগের বিশেষায়িত চিকিৎসাকেন্দ্র। হাসপাতালে সবুজ ডায়াবেটিস বইয়ের মাধ্যমে আজীবন ফলোআপ, ডায়াবেটোলজিস্ট ও মেডিসিন কনসালটেন্টদের বহির্বিভাগ সেবা, মাত্র ৳১০০-৳১৫০-এ সুগার টেস্ট ও সাশ্রয়ী HbA1c পরীক্ষা করা যায়। এছাড়া ডায়াবেটিক রেটিনোপ্যাথি চক্ষু ও ফুট কেয়ার সেবা রয়েছে। হেলথ ক্লাবের মাধ্যমে রেফারেল টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    directAnswerEn:
+      "Feni Diabetic Samity Hospital on Mizan Road provides subsidized diabetes and metabolic healthcare under BADAS. Services include the lifetime Green Guide Book follow-up, specialist consultations, low-cost fasting blood glucose (৳100-৳150) and HbA1c tests, diabetic eye clinic, and foot care unit. Health Club members receive 10-30% discounts on external diagnostic referrals.",
+    quickTakeawaysBn: [
+      "হাসপাতালটি মিজান রোডে অবস্থিত; সকাল ৮:০০ থেকে দুপুর ২:৩০ পর্যন্ত বহির্বিভাগ খোলা থাকে।",
+      "নতুন রোগীদের জন্য 'সবুজ ডায়াবেটিস বই' ইস্যুর মাধ্যমে আজীবন ফলোআপ ও ট্র্যাকিং নিশ্চিত করা হয়।",
+      "সেন্ট্রাল ল্যাবে ফাস্টিং সুগার, ২HABF, ৩ মাসের গড় HbA1c ও ক্রিয়েটিনিন টেস্ট ৩০-৫০% সাশ্রয়ী মূল্যে করা যায়।",
+      "ডায়াবেটিসজনিত অন্ধত্ব ও পা কাটা রোধে বিশেষায়িত ডায়াবেটিক রেটিনোপ্যাথি চক্ষু ইউনিট ও ফুট কেয়ার কর্নার রয়েছে।",
+      "হেলথ ক্লাব কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক ল্যাবে রেফারেল টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "সবুজ বই রেজিস্ট্রেশন ও নতুন রোগী টিকিট ফি",
+        serviceNameEn: "Green Book Registration & Ticket Fee",
+        regularPriceRangeBn: "৳১৫০ - ৳২৫০",
+        discountBadgeBn: "আজীবন ফলোআপ",
+      },
+      {
+        serviceNameBn: "ফাস্টিং ও ২HABF ব্লাড গ্লুকোজ টেস্ট",
+        serviceNameEn: "Fasting & 2HABF Glucose Test",
+        regularPriceRangeBn: "৳১০০ - ৳১৮০",
+        discountBadgeBn: "ভর্তুকিপ্রাপ্ত সাশ্রয়ী ফি",
+      },
+      {
+        serviceNameBn: "তিন মাসের গড় রক্তের সুগার টেস্ট (HbA1c HPLC)",
+        serviceNameEn: "HbA1c Glycated Hemoglobin (HPLC)",
+        regularPriceRangeBn: "৳৬০০ - ৳৮৫০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ইউরিন মাইক্রোঅ্যালবুমিন / এসিআর টেস্ট",
+        serviceNameEn: "Urine Microalbumin / ACR Test",
+        regularPriceRangeBn: "৳৫০০ - ৳৭৫০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডায়াবেটিক রেটিনোপ্যাথি ফান্ডাস ও আই স্ক্রিনিং",
+        serviceNameEn: "Diabetic Retinopathy Screening",
+        regularPriceRangeBn: "৳৩০০ - ৳৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "মিজান রোডে অবস্থিত ফেনী ডায়াবেটিক সমিতি হাসপাতালে আজীবন 'সবুজ বই' রেজিস্ট্রেশনের মাধ্যমে নামমাত্র খরচে আজীবন ফলোআপ সুবিধা।",
     "টাইপ-১, টাইপ-২ ডায়াবেটিস, গর্ভকালীন ডায়াবেটিস (GDM) ও জটিল ইনসুলিন সমন্বয়ে অভিজ্ঞ ডায়াবেটোলজিস্ট ও কনসালটেন্টদের বহির্বিভাগ সেবা।",
@@ -309,6 +353,14 @@ export const FENI_DIABETIC_HOSPITAL_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনী ডায়াবেটিক সমিতি হাসপাতালের ডাক্তার তালিকা, ওপিডি সময়সূচি ও সবুজ বই খোলার নিয়ম কী?",
+      questionEn: "What is the doctor list, OPD schedule, and green book registration process at Feni Diabetic Samity Hospital?",
+      answerBn:
+        "ফেনী ডায়াবেটিক সমিতি হাসপাতাল মিজান রোডে অবস্থিত। প্রতিদিন সকাল ৮:০০ থেকে দুপুর ২:৩০ পর্যন্ত বহির্বিভাগে ডায়াবেটিস, মেডিসিন ও চক্ষু বিশেষজ্ঞগণ রোগী দেখেন। নতুন রোগীরা মাত্র ৳১০০-৳১৫০ ফি দিয়ে আজীবন ফলোআপের জন্য 'সবুজ ডায়াবেটিস বই' ইস্যু করতে পারেন। ফাস্টিং সুগার ও HbA1c টেস্ট সাশ্রয়ী মূল্যে করা যায়। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ল্যাবে রেফারেল টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Feni Diabetic Samity Hospital operates daily OPD from 8:00 AM to 2:30 PM on Mizan Road. New patients can issue a lifetime Green Guide Book at ৳100-৳150. Subsidized fasting sugar and HbA1c testing are offered, with 10-30% Health Club member discounts on external referral tests.",
+    },
     {
       questionBn: "ফেনী ডায়াবেটিক সমিতি হাসপাতালে নতুন রোগী হিসেবে নাম রেজিস্ট্রেশন করার নিয়ম কী এবং ফি কত?",
       questionEn: "What is the registration procedure and fee for new patients at Feni Diabetic Association Hospital?",

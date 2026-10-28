@@ -55,7 +55,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     permanentRedirect(`/consultants/${encodeURIComponent(doctor.slug)}`);
   }
 
-  const pageTitle = formatDoctorMetaTitle(doctor.name, doctor.specialty, doctor.nameEn);
+  const pageTitle = formatDoctorMetaTitle(
+    doctor.name,
+    doctor.specialty,
+    doctor.nameEn,
+    doctor.consultationFee
+  );
   const ogTitle = `${pageTitle} | হেলথ ক্লাব`;
   const pageDesc = formatDoctorMetaDescription(doctor);
   const keywords = generateDoctorKeywords(doctor);

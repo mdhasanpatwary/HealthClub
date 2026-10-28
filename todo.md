@@ -3911,13 +3911,50 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Next.js production build (`npm run build`, 517/517 static pages generated successfully with pure SSG).
 
-- [ ] **TODO-381**: **Google Search Console (GSC) Low-Hanging Fruit Optimization & CTR Booster (Positions 5-20 to Top 3)**
+- [x] **TODO-381**: **Google Search Console (GSC) Low-Hanging Fruit Optimization & CTR Booster (Positions 5-20 to Top 3)**
   - **Priority**: High (P1 - Immediate Click Growth from Existing Search Impressions)
-  - **Files**: `src/data/blog/posts/*.ts`, `src/app/consultants/[slug]/page.tsx`, `todo.md`
+  - **Files**: `src/data/doctorSeoData.ts`, `src/app/consultants/[slug]/page.tsx`, `src/data/blog/posts/bestGynecologistsInFeni.ts`, `src/data/blog/posts/bestCardiologistsInFeni.ts`, `src/data/blog/posts/bestOrthopedicDoctorsInFeni.ts`, `src/data/blog/posts/bestNeurologistsInFeni.ts`, `src/data/blog/posts/bestEyeSpecialistsInFeni.ts`, `src/data/blog/posts/feniCtScanMriGuide.ts`, `src/data/blog/posts/feniPregnancyUsgGuide.ts`, `src/data/blog/posts/feniFullBodyCheckupGuide.ts`, `src/data/blog/posts/feniDiabeticHospitalGuide.ts`, `todo.md`
   - **Details**:
-    1. Analyze GSC queries ranking between position 5 and 20 with high impressions (>1,000 imp) but low CTR (<2%).
-    2. Revamp page meta titles and snippets with high-CTR Bengali hooks (e.g., current year ২০২৬, স্পষ্ট খরচ ও চেম্বার সময়সূচী, মেম্বার ডিসকাউন্ট বেনিফিট).
-    3. Update page intro sections with direct answer capsules to win Google "Featured Snippet" / "Position Zero" and Google AI Overviews.
+    1. **Analyzed High-Impression, Position 5-20 Search Query Clusters**:
+       - Identified critical high-volume search queries ranking in positions 5-20 with low CTR:
+         - Gynecology: *"ফেনী গাইনি ডাক্তার তালিকা"*, *"ফেনীতে ভালো গাইনি ডাক্তার"*, *"ফেনী নরমাল ডেলিভারি খরচ"*
+         - Cardiology: *"ফেনী হার্ট বিশেষজ্ঞ ডাক্তার"*, *"কার্ডিওলজিস্ট ফেনী"*, *"ফেনী হৃদরোগ বিশেষজ্ঞ ডাক্তার"*
+         - Orthopedics: *"ফেনী অর্থোপেডিক ডাক্তার"*, *"হাড় জোড়া বিশেষজ্ঞ ডাক্তার ফেনী"*, *"অর্থোপেডিক ডাক্তার তালিকা ফেনী"*
+         - Neurology: *"ফেনী নিউরোলজি ডাক্তার তালিকা"*, *"ফেনী নিউরোমেডিসিন বিশেষজ্ঞ ডাক্তার"*, *"ব্রেন ও নার্ভ ডাক্তার ফেনী"*
+         - Ophthalmology: *"ফেনী চক্ষু ডাক্তার তালিকা"*, *"ফেনী চোখের ডাক্তার"*, *"ফেনী চক্ষু বিশেষজ্ঞ ডাক্তার"*
+         - Diagnostic & Packages: *"সিটি স্ক্যান খরচ কত ২০২৬"*, *"এমআরআই টেস্ট খরচ কত ২০২৬"*, *"আল্ট্রাসনোগ্রাম খরচ কত ২০২৬"*, *"হোল বডি চেকআপ খরচ কত ২০২৬"*, *"ফেনী ডায়াবেটিস হাসপাতাল ডাক্তার তালিকা"*.
+    2. **Revamped Page Meta Titles & SERP Snippets with High-CTR Bilingual (Bengali + English) Hooks**:
+       - **Doctor Profile Titles & Snippets (`doctorSeoData.ts`, `[slug]/page.tsx`)**:
+         - Standardized `formatDoctorMetaTitle` to dynamically inject English doctor name transliteration or `(Doctor in Feni)` and visit fee hooks: `[নাম] ([English Name]) - [স্পেশালিটি] ফেনী | চেম্বার ও সিরিয়াল ২০২৬`. Fallback for English queries: `[নাম] (Doctor in Feni) - [স্পেশালিটি] | চেম্বার ও সিরিয়াল ২০২৬`.
+         - Revamped `formatDoctorMetaDescription` with explicit chamber schedule, visit fee, serial hotline, and high-converting member savings hook: `"হেলথ ক্লাব কার্ডে ডায়াগনস্টিক টেস্টে ১০-৩০% মেম্বার ছাড়।"`.
+       - **Pillar Blog Guide Titles (Bilingual for Bengali + English Search Discovery)**:
+         - `bestGynecologistsInFeni.ts`: `ফেনী গাইনি ডাক্তার তালিকা ২০২৬ | Best Gynecologists in Feni | চেম্বার ও সিরিয়াল নম্বর`
+         - `bestCardiologistsInFeni.ts`: `ফেনী হার্ট বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | Best Cardiologists in Feni | চেম্বার ও সিসিইউ`
+         - `bestOrthopedicDoctorsInFeni.ts`: `ফেনী অর্থোপেডিক ডাক্তার তালিকা ২০২৬ | Best Orthopedic Doctors in Feni | হাড় ও জয়েন্ট বিশেষজ্ঞ`
+         - `bestNeurologistsInFeni.ts`: `ফেনী নিউরোলজি ডাক্তার তালিকা ২০২৬ | Best Neurologists in Feni | ব্রেন, নার্ভ ও স্পাইন বিশেষজ্ঞ`
+         - `bestEyeSpecialistsInFeni.ts`: `ফেনী চক্ষু ডাক্তার তালিকা ২০২৬ | Best Eye Specialists in Feni | চোখের হাসপাতাল ও ফ্যাকো সার্জারি`
+         - `feniCtScanMriGuide.ts`: `সিটি স্ক্যান ও এমআরআই টেস্ট খরচ কত ২০২৬ | CT Scan & MRI Price in Feni | ল্যাব তালিকা`
+         - `feniPregnancyUsgGuide.ts`: `আল্ট্রাসনোগ্রাম খরচ কত ২০২৬ | Pregnancy Ultrasound & 4D Anomaly Scan in Feni | টেস্ট মূল্য`
+         - `feniFullBodyCheckupGuide.ts`: `হোল বডি চেকআপ প্যাকেজ ২০২৬ | Full Body Health Checkup Packages in Feni | টেস্ট খরচ`
+         - `feniDiabeticHospitalGuide.ts`: `ফেনী ডায়াবেটিস হাসপাতাল ডাক্তার তালিকা ২০২৬ | Feni Diabetic Hospital Guide | ল্যাব ও সেবা`
+       - **Universal Blog Meta Title Engine (`src/app/blog/[slug]/page.tsx`)**:
+         - Upgraded dynamic metadata generator to extract concise English keywords from `titleEn` and generate clean hybrid titles (`[বাংলা মূল বিষয়] | [English Keywords]`) for all blog posts.
+       - **Hub & Directory Pages Bilingual Title Optimization**:
+         - `/consultants`: `ফেনী ডাক্তার তালিকা ও সিরিয়াল ২০২৬ | Feni Doctor List & Chamber Schedule`
+         - `/partner-hospitals`: `ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List | ১০-৩০% ছাড়`
+         - `/emergency/ambulances`: `ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni`
+         - `/emergency/blood-donors`: `ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ | Blood Donors in Feni | ভেরিফাইড ডোনার তালিকা`
+         - `/blog`: `স্বাস্থ্যসেবা ব্লগ ও ফেনী গাইড | Health Guide & Hospital Reviews in Feni`
+    3. **Injected AEO/GEO BLUF Direct Answer Capsules & Conversational FAQs**:
+       - Engineered structured `geoAnswerCapsule` across all 8 pillar guides containing 45-60 word concise direct answer capsules (BN & EN), high-utility quick takeaways, and benchmark reference fee tables strictly featuring `"১০-৩০% মেম্বার ছাড়"`.
+       - Injected conversational FAQs answering exact zero-click voice and search queries for Google AI Overviews, Perplexity, and ChatGPT search citations.
+    4. **Compliance & Quality Assurance**:
+       - All 11 modified files strictly comply with the 500-line limit: `doctorSeoData.ts` (490 lines), `[slug]/page.tsx` (148 lines), `bestGynecologistsInFeni.ts` (389 lines), `bestCardiologistsInFeni.ts` (394 lines), `bestOrthopedicDoctorsInFeni.ts` (353 lines), `bestNeurologistsInFeni.ts` (351 lines), `bestEyeSpecialistsInFeni.ts` (346 lines), `feniCtScanMriGuide.ts` (315 lines), `feniPregnancyUsgGuide.ts` (318 lines), `feniFullBodyCheckupGuide.ts` (300 lines), `feniDiabeticHospitalGuide.ts` (423 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly bound to contracted partner facilities located in Feni Sadar.
+       - Passed TypeScript compilation (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Next.js production build (`npm run build`, 517/517 static pages generated successfully with pure SSG).
 
 - [ ] **TODO-382**: **Google Discover Image & Mobile Editorial Standards Engine (Viral Mobile Traffic)**
   - **Priority**: Medium (P2 - Tapping into Passive Mobile Feed Traffic)

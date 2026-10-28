@@ -14,12 +14,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
 
 export async function generateMetadata() {
-  const ogTitle = "স্বাস্থ্যসেবা ব্লগ ও ফেনী হাসপাতাল গাইড | হেলথ ক্লাব";
+  const ogTitle = "স্বাস্থ্যসেবা ব্লগ ও ফেনী গাইড | Health Guide & Hospital Reviews in Feni | হেলথ ক্লাব";
   const ogDesc = "ফেনীর সেরা হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের বিস্তারিত রিভিউ, জরুরি অ্যাম্বুলেন্স তালিকা ও সাশ্রয়ী চিকিৎসার নির্ভরযোগ্য গাইড।";
   const canonicalUrl = `${SITE_URL}/blog`;
 
   return {
-    title: "স্বাস্থ্যসেবা ব্লগ ও ফেনী হাসপাতাল রিভিউ গাইড",
+    title: "স্বাস্থ্যসেবা ব্লগ ও ফেনী গাইড | Health Guide & Hospital Reviews in Feni",
     description: ogDesc,
     alternates: {
       canonical: canonicalUrl,

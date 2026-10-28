@@ -3,17 +3,17 @@ import { FENI_GYNECOLOGY_GROUPS } from "./feniGynecologyProfiles";
 
 export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
   slug: "best-gynecologists-in-feni",
-  titleBn: "ফেনীর সেরা গাইনি ও প্রসূতি বিশেষজ্ঞ ডাক্তার তালিকা ও গর্ভকালীন সেবা ২০২৬ | Best Gynecologists & Maternity Care in Feni",
+  titleBn: "ফেনী গাইনি ডাক্তার তালিকা ২০২৬ | Best Gynecologists in Feni | চেম্বার ও সিরিয়াল নম্বর",
   titleEn: "Best Gynecologists & Maternity Care in Feni (2026) - Specialist Directory, Normal Delivery & Chamber Guide",
   excerptBn:
-    "ফেনীর শীর্ষ নারী গাইনি ও প্রসূতি বিশেষজ্ঞ ডাক্তারদের তালিকা (এফসিপিএস, এমএস, ডিজিও), চেম্বার ঠিকানা, সিরিয়াল নম্বর, স্বাভাবিক প্রসব ও সিজারিয়ান ডেলিভারি প্যাকেজ এবং এনআইসিইউ হাসপাতাল গাইড।",
+    "২০২৬ সালের ফেনীর শীর্ষ নারী গাইনি ও প্রসূতি বিশেষজ্ঞ ডাক্তারদের তালিকা (এফসিপিএস, এমএস, ডিজিও), চেম্বার শিডিউল, ভিজিট ফি, সরাসরি সিরিয়াল নম্বর এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Comprehensive directory of top female gynecologists, obstetricians, and maternity centers in Feni. Detailed guide on prenatal ANC visits, normal delivery, C-section packages, and 24/7 NICU hotlines.",
   category: "gynecology-guide",
   categoryNameBn: "গাইনি ও প্রসূতি সেবা গাইড",
   categoryNameEn: "Gynecology & Maternity Care",
   publishedDate: "2026-03-16",
-  modifiedDate: "2026-09-16",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১১ মিনিট পাঠ",
   readTimeEn: "11 min read",
   author: {
@@ -26,16 +26,21 @@ export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
   coverImage: "/images/blog/best-gynecologists-feni.webp",
   coverImageAlt: "Best Gynecologists & Maternity Care in Feni Directory 2026 - Health Club",
   tags: [
+    "ফেনী গাইনি ডাক্তার তালিকা",
     "ফেনীর সেরা গাইনি ডাক্তার",
     "ফেনী প্রসূতি বিশেষজ্ঞ ডাক্তার",
     "Best Gynecologists in Feni",
     "ফেনী নারী ডাক্তার তালিকা",
     "ফেনী নরমাল ডেলিভারি হাসপাতাল",
     "ফেনী সিজার খরচ ও প্যাকেজ",
-    "ফেনী এনআইসিইউ সুবিধা",
+    "ফেনী গাইনি ডাক্তার সিরিয়াল নাম্বার",
     "Health Club Feni Maternity",
   ],
   metaKeywords: [
+    "ফেনী গাইনি ডাক্তার তালিকা",
+    "ফেনীতে ভালো গাইনি ডাক্তার",
+    "গাইনী বিশেষজ্ঞ ডাক্তার ফেনী",
+    "ফেনী গাইনি ডাক্তার সিরিয়াল নাম্বার",
     "best gynecologist in feni",
     "feni female doctor list",
     "feni maternity hospital",
@@ -48,9 +53,6 @@ export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
     "ফেনীর সেরা গাইনি ডাক্তার",
     "ফেনী প্রসূতি বিশেষজ্ঞ ডাক্তার",
     "ফেনী নরমাল ডেলিভারি খরচ",
-    "ফেনী গাইনি ডাক্তার সিরিয়াল নম্বর",
-    "ফেনী এনআইসিইউ হাসপাতাল",
-  
     "best gynecologists in feni",
     "female gynecologist in feni",
     "female doctor in feni",
@@ -59,6 +61,46 @@ export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
     "pregnancy doctor in feni",
     "normal delivery doctor feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত নারী গাইনি ও প্রসূতি বিশেষজ্ঞদের মধ্যে রয়েছেন ডা. নিলুফা সুলতানা (সাইকা হেলথ কেয়ার), সহকারী অধ্যাপক ডা. আসমা আক্তার (ডিডি ল্যাব), ডা. নাসরিন আক্তার শিমু (ফেনী ক্লিনিক), ডা. নাসরিন আক্তার বানু (সদর হাসপাতাল) এবং ডা. রোকেয়া বেগম। বিশেষজ্ঞ কনসালটেশন ফি সাধারণত ৳৬০০-৳৮০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের গাইনি বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered female gynecologists and obstetricians in Feni include Dr. Nilufa Sultana (Saika Health Care), Asst. Prof. Dr. Asma Akter (DD Lab), Dr. Nasrin Akter Shimu (Feni Clinic), and Dr. Nasrin Akter Banu (Sadar Hospital). Private consultation fees range from ৳600 to ৳800, while Feni Sadar Hospital OPD provides care at ৳10.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান গাইনি বিশেষজ্ঞ চেম্বারগুলো এসএসকে রোড, ট্রাঙ্ক রোড এবং মহিপাল মেডিকেল করিডোরে অবস্থিত।",
+      "গর্ভকালীন সময়ে অন্তত ৪টি বাধ্যতামূলক এএনসি (ANC) চেকআপ ও ১৮-২২ সপ্তাহে ৪ডি অ্যানোমালি স্ক্যান করানো আবশ্যক।",
+      "২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে সকাল ৮:৩০ থেকে দুপুর ২:৩০ পর্যন্ত মাত্র ১০ টাকার টিকেটে সিনিয়র গাইনি কনসালটেন্টদের পরামর্শ মেলে।",
+      "স্বাভাবিক প্রসব (নরমাল ডেলিভারি) এবং জটিল সিজারিয়ান প্রসবের জন্য ফেনী সদর ও পার্টনার হাসপাতালে সার্বক্ষণিক সেবা চালু রয়েছে।",
+      "হেলথ ক্লাব কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে প্রেগন্যান্সি আল্ট্রাসাউন্ড, সিবিসি ও প্যাথলজি টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "গাইনি বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Gynecologist Consultation Fee",
+        regularPriceRangeBn: "৳৬০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "প্রেগন্যান্সি আল্ট্রাসনোগ্রাফি (USG of Pregnancy)",
+        serviceNameEn: "Pregnancy Ultrasound",
+        regularPriceRangeBn: "৳১,০০০ - ৳১,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "৪ডি কালার ডপলার ও অ্যানোমালি স্ক্যান (Anomaly Scan)",
+        serviceNameEn: "4D Color Doppler Anomaly Scan",
+        regularPriceRangeBn: "৳৩,০০০ - ৳৪,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "রুটিন ম্যাটারনাল প্যাথলজি প্রোফাইল (CBC, Blood Group, Sugar)",
+        serviceNameEn: "Routine Maternal Blood Profile",
+        regularPriceRangeBn: "৳৮০০ - ৳১,২০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর খ্যাতিমান নারী গাইনি ও প্রসূতি সার্জনদের (FCPS, MS, DGO) যাচাইকৃত চেম্বার শিডিউল ও সরাসরি সিরিয়াল নম্বর।",
     "গর্ভকালীন ৪টি বাধ্যতামূলক এএনসি (ANC) চেকআপ রুটিন ও অ্যানোমালি স্ক্যান (Anomaly Scan 4D) টাইমিং গাইড।",
@@ -265,6 +307,14 @@ export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে ভালো গাইনি বিশেষজ্ঞ ডাক্তার কারা এবং তাদের চেম্বার ও সিরিয়াল নম্বর কী?",
+      questionEn: "Who are the top gynecologists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ নারী গাইনি বিশেষজ্ঞদের মধ্যে রয়েছেন ডা. নিলুফা সুলতানা (সাইকা হেলথ কেয়ার, ট্রাঙ্ক রোড), সহকারী অধ্যাপক ডা. আসমা আক্তার (ডিডি ল্যাব, এসএসকে রোড), ডা. নাসরিন আক্তার শিমু (ফেনী ক্লিনিক), ডা. নাসরিন আক্তার বানু ও ডা. রোকেয়া বেগম (ফেনী সদর হাসপাতাল)। নিয়মিত চেম্বার শিডিউল ও সিরিয়াল নিতে তাঁদের অফিসিয়াল চেম্বার নম্বরে সরাসরি কল দিন। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ক্লিনিকে টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Top female gynecologists in Feni include Dr. Nilufa Sultana (Saika Health Care), Asst. Prof. Dr. Asma Akter (DD Lab), and Dr. Nasrin Akter Shimu (Feni Clinic). Direct appointment bookings and 10-30% diagnostic savings are accessible via Health Club.",
+    },
     {
       questionBn: "ফেনীতে গর্ভকালীন সময়ে কতবার গাইনি ডাক্তারের কাছে যাওয়া উচিত?",
       questionEn: "How many prenatal checkups (ANC) are recommended in Feni?",

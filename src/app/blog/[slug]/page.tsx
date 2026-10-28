@@ -40,23 +40,34 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  // If titleBn does not have English letters, append primary English keywords from titleEn
-  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(post.titleBn);
-  const primaryEnPart = (post.titleEn || "")
-    .replace(/\s*-\s*Health Club\s*$/i, "")
+  // 1. Clean Bengali title: strip trailing branding like " | হেলথ ক্লাব" or " - হেলথ ক্লাব"
+  const cleanTitleBn = (post.titleBn || "")
+    .replace(/\s*[|\-–]\s*হেলথ ক্লাব.*$/i, "")
+    .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
+    .trim();
+
+  // 2. Extract concise primary English keyword phrase from titleEn
+  const cleanTitleEn = (post.titleEn || "")
+    .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
+    .replace(/\(202\d\)/g, "")
     .split(" - ")[0]
     .split(":")[0]
     .trim();
-  const pageTitle = hasEnglishInTitle
-    ? post.titleBn
-    : `${post.titleBn} (${primaryEnPart})`;
+
+  // If titleBn does not have English letters, construct a clean hybrid bilingual title
+  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(cleanTitleBn);
+  let pageTitle = cleanTitleBn;
+  if (!hasEnglishInTitle && cleanTitleEn) {
+    const primaryBnPart = cleanTitleBn.split(/[:|।]/)[0].trim();
+    pageTitle = `${primaryBnPart} | ${cleanTitleEn}`;
+  }
 
   // Dual-language description: if excerptBn lacks English, append concise English search summary
   const hasEnglishInExcerpt = /[a-zA-Z]{4,}/.test(post.excerptBn);
   const englishSummary = post.excerptEn
     ? post.excerptEn.trim()
-    : primaryEnPart
-    ? `Guide to ${primaryEnPart} in Feni, Bangladesh. Check test prices, normal ranges & member discounts.`
+    : cleanTitleEn
+    ? `Guide to ${cleanTitleEn} in Feni, Bangladesh. Check test prices, normal ranges & member discounts.`
     : "";
   const description = hasEnglishInExcerpt || !englishSummary
     ? post.excerptBn
@@ -83,14 +94,14 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       ...(post.tags || []),
       post.titleEn,
       post.categoryNameEn,
-      ...(primaryEnPart
+      ...(cleanTitleEn
         ? [
-            primaryEnPart,
-            `${primaryEnPart} in Bangladesh`,
-            `${primaryEnPart} price`,
-            `${primaryEnPart} cost`,
-            `${primaryEnPart} Feni`,
-            `${primaryEnPart} 2026`,
+            cleanTitleEn,
+            `${cleanTitleEn} in Bangladesh`,
+            `${cleanTitleEn} price`,
+            `${cleanTitleEn} cost`,
+            `${cleanTitleEn} Feni`,
+            `${cleanTitleEn} 2026`,
           ]
         : []),
     ])

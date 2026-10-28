@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
 
 export async function generateMetadata() {
-  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর | ২৪/৭ জরুরি ড্রাইভার নেটওয়ার্ক - হেলথ ক্লাব";
+  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni";
   const description = "ফেনীর ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবা: আইসিইউ (ICU), এসি, নন-এসি ও ফ্রিজার অ্যাম্বুলেন্স চালক ও সার্ভিসের সরাসরি ফোন নম্বর।";
   const canonicalUrl = `${SITE_URL}/emergency/ambulances`;
 

@@ -8,18 +8,18 @@ import {
 export const FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE: BlogPost = {
   slug: "pregnancy-ultrasonography-4d-anomaly-scan-in-feni",
   titleBn:
-    "ফেনীতে প্রেগন্যান্সি আল্ট্রাসনোগ্রাফি, ৪ডি কালার ডপলার ও অ্যানোমালি স্ক্যান গাইড ২০২৬: খরচ, ট্রাইমিস্টার ক্যালেন্ডার, ব্লাডার প্রস্তুতি ও সেরা ডায়াগনস্টিক সেন্টার",
+    "আল্ট্রাসনোগ্রাম খরচ কত ২০২৬ | Pregnancy Ultrasound & 4D Anomaly Scan in Feni | টেস্ট মূল্য",
   titleEn:
     "Feni Pregnancy Ultrasonography, 4D Anomaly Scan & Color Doppler Guide (2026) - Gestational Calendar, Test Costs, Bladder Rules & Verified Sonology Centers",
   excerptBn:
-    "ফেনীতে প্রেগন্যান্সি আল্ট্রাসাউন্ড ও ৪ডি অ্যানোমালি স্ক্যানের সাধারণ খরচ, গর্ভকালীন ট্রাইমিস্টার স্ক্যান ক্যালেন্ডার (১৮-২২ সপ্তাহের গোল্ডেন উইন্ডো), কালার ডপলার, ব্লাডার পূর্ণ বনাম খালি রাখার নিয়ম, সেরা ডায়াগনস্টিক সেন্টার এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের প্রেগন্যান্সি আল্ট্রাসাউন্ড ও ৪ডি অ্যানোমালি স্ক্যানের সাধারণ খরচ, ট্রাইমিস্টার ক্যালেন্ডার, ব্লাডার প্রস্তুতি, নারী সনোলজিস্ট সেন্টার এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Comprehensive guide to pregnancy ultrasound, 4D HD-Live anomaly scans, and fetal color Doppler in Feni: Gestational calendar, 18-22 week golden window, bladder prep guidelines, verified diagnostic centers, and 10-30% Health Club member discounts.",
   category: "diagnostic-guide",
   categoryNameBn: "প্রেগন্যান্সি আল্ট্রাসাউন্ড ও ৪ডি স্ক্যান গাইড",
   categoryNameEn: "Pregnancy Ultrasound & 4D Scan Guide",
   publishedDate: "2026-03-24",
-  modifiedDate: "2026-09-23",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৩ মিনিট পাঠ",
   readTimeEn: "13 min read",
   embeddedTool: "pregnancy-due-date",
@@ -34,32 +34,79 @@ export const FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE: BlogPost = {
   coverImageAlt:
     "Feni Pregnancy Ultrasonography 4D Anomaly Scan and Color Doppler Guide 2026 - Health Club",
   tags: [
+    "আল্ট্রাসনোগ্রাম খরচ কত ২০২৬",
+    "আল্ট্রাসনোগ্রাম খরচ কত",
+    "প্রেগন্যান্সি আল্ট্রাসাউন্ড খরচ কত",
+    "৪ডি অ্যানোমালি স্ক্যান খরচ",
     "প্রেগন্যান্সি আল্ট্রাসনো খরচ",
     "ফেনীতে ৪ডি আল্ট্রাসাউন্ড কোথায় হয়",
     "অ্যানোমালি স্ক্যান টেস্ট ১৮-২২ সপ্তাহ",
-    "ফিটাল ইকো টেস্ট",
-    "কালার ডপলার টেস্ট ফেনী",
-    "Pregnancy Ultrasound Cost Feni",
-    "4D Anomaly Scan in Feni",
-    "Color Doppler Test Feni",
+    "Health Club Feni Maternity USG",
   ],
   metaKeywords: [
+    "আল্ট্রাসনোগ্রাম খরচ কত ২০২৬",
+    "আল্ট্রাসনোগ্রাম খরচ কত",
+    "প্রেগন্যান্সি আল্ট্রাসাউন্ড খরচ কত",
+    "৪ডি অ্যানোমালি স্ক্যান খরচ",
+    "আল্ট্রাসাউন্ড খরচ কত",
     "pregnancy ultrasound cost feni",
     "4d anomaly scan in feni",
     "color doppler test feni",
     "ফেনীতে ৪ডি আল্ট্রাসাউন্ড কোথায় হয়",
     "প্রেগন্যান্সি আল্ট্রাসনো খরচ",
     "অ্যানোমালি স্ক্যান টেস্ট ১৮-২২ সপ্তাহ",
-    "ফিটাল ইকো টেস্ট",
     "level 2 anomaly scan price feni",
-    "fetal echocardiography cost feni",
     "best sonologist in feni",
     "tvs scan in feni",
-  
     "pregnancy ultrasound cost in feni",
     "pregnancy usg centers in feni",
-    "fetal anomaly scan price feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "বাংলাদেশে ও ফেনীতে প্রেগন্যান্সি আল্ট্রাসনোগ্রাম (USG) পরীক্ষার খরচ সাধারণত ৳১,০০০ থেকে ৳১,৫০০ এবং উন্নত ৪ডি অ্যানোমালি স্ক্যানের খরচ ৳৩,০০০ থেকে ৳৪,৫০০। ফিটাল কালার ডপলার পরীক্ষা ৳২,৫০০ থেকে ৳৩,৮০০-এর মধ্যে হয়ে থাকে। ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারিভাবে মাত্র ৳২২০-৳৩০০ খরচে ইউএসজি করানো যায়। লাইফ কেয়ার, প্যাসিফিক হেলথ কেয়ার, ল্যাবএইড ও ডিডি ল্যাবে নারী সনোলজিস্টদের অধীনে পর্দা বজায় রেখে পরীক্ষা করা হয়। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় পান।",
+    directAnswerEn:
+      "Pregnancy ultrasound costs in Bangladesh and Feni range between ৳1,000 and ৳1,500, while 4D HD anomaly scans cost ৳3,000 to ৳4,500 and fetal color Doppler ranges from ৳2,500 to ৳3,800. Feni Sadar Hospital provides government USG at ৳220-৳300. Top private centers include Life Care, Pacific Health Care, and DD Lab with female sonologists. Health Club members receive 10-30% diagnostic discounts.",
+    quickTakeawaysBn: [
+      "গর্ভাবস্থার ১৮ থেকে ২২ সপ্তাহের মধ্যে ভ্রূণের অভ্যন্তরীণ অঙ্গের নিখুঁত বিকাশে ৪ডি অ্যানোমালি স্ক্যান অত্যন্ত জরুরি।",
+      "প্রথম ট্রাইমিস্টারে পেটের আল্ট্রাসাউন্ডের জন্য পর্যাপ্ত পানি পান করে মূত্রথলি বা ব্লাডার পূর্ণ রাখতে হয়।",
+      "ট্রান্সভ্যাজাইনাল সনোগ্রাফি (TVS) স্ক্যান করার ঠিক পূর্বে মূত্রথলি সম্পূর্ণ খালি করে নেওয়া আবশ্যক।",
+      "ফেনীর শীর্ষ ডায়াগনস্টিক সেন্টারে অভিজ্ঞ নারী সনোলজিস্টদের দ্বারা সার্বক্ষণিক পর্দা বজায় রেখে স্ক্যান করা হয়।",
+      "হেলথ ক্লাব কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে আল্ট্রাসনোগ্রাম ও মেটারনাল রক্ত পরীক্ষায় ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "রুটিন প্রেগন্যান্সি ২ডি আল্ট্রাসনোগ্রাফি (Routine USG)",
+        serviceNameEn: "Routine 2D Pregnancy Ultrasound",
+        regularPriceRangeBn: "৳১,০০০ - ৳১,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "৪ডি কালার অ্যানোমালি স্ক্যান (4D Anomaly Scan 18-22 Weeks)",
+        serviceNameEn: "4D Color Anomaly Scan",
+        regularPriceRangeBn: "৳৩,০০০ - ৳৪,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ফিটাল কালার ডপলার (Fetal Color Doppler)",
+        serviceNameEn: "Fetal Color Doppler Study",
+        regularPriceRangeBn: "৳২,৫০০ - ৳৩,৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ট্রান্সভ্যাজাইনাল আল্ট্রাসাউন্ড (TVS Ultrasound)",
+        serviceNameEn: "Transvaginal Sonography (TVS)",
+        regularPriceRangeBn: "৳১,২০০ - ৳১,৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "বায়োফিজিক্যাল প্রোফাইল ও ফিটাল গ্রোথ (BPP)",
+        serviceNameEn: "Biophysical Profile (BPP)",
+        regularPriceRangeBn: "৳১,২০০ - ৳১,৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর বেসরকারি ডায়াগনস্টিক সেন্টারে প্রেগন্যান্সি আল্ট্রাসাউন্ড (৳১,০০০ - ৳১,৫০০), ৪ডি অ্যানোমালি স্ক্যান (৳৩,০০০ - ৳৪,৫০০) এবং ফিটাল কালার ডপলারের (৳২,৫০০ - ৳৩,৮০০) নির্ভরযোগ্য বাজারদর।",
     "গর্ভকালীন ট্রাইমিস্টার আল্ট্রাসাউন্ড ক্যালেন্ডার: ৬-১০ সপ্তাহে ডেটিং ও হার্টবিট, ১১-১৩+৬ সপ্তাহে এনটি ও জেনেটিক স্ক্যান, ১৮-২২ সপ্তাহে ৪ডি লেভেল-২ অ্যানোমালি স্ক্যান এবং লেট প্রেগন্যান্সিতে গ্রোথ ও বিপিপি।",
@@ -172,6 +219,14 @@ export const FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "প্রেগন্যান্সি আল্ট্রাসনোগ্রাম ও ৪ডি অ্যানোমালি স্ক্যানের খরচ কত এবং ফেনীতে নারী সনোলজিস্ট কোথায় বসেন?",
+      questionEn: "What are the costs for pregnancy ultrasound and 4D anomaly scan, and where do female sonologists practice in Feni?",
+      answerBn:
+        "ফেনীতে রুটিন প্রেগন্যান্সি আল্ট্রাসাউন্ডের খরচ সাধারণত ৳১,০০০ থেকে ৳১,৫০০ এবং ৪ডি অ্যানোমালি স্ক্যান ৳৩,০০০ থেকে ৳৪,৫০০। ফেনী সদর হাসপাতালে সরকারি খরচে মাত্র ৳২২০-৳৩০০ টাকায় ইউএসজি করানো যায়। লাইফ কেয়ার ডায়াগনস্টিক, প্যাসিফিক হেলথ কেয়ার সেন্টার ও ডিডি ল্যাবে অভিজ্ঞ নারী সনোলজিস্টদের তত্ত্বাবধানে সম্পূর্ণ পর্দা বজায় রেখে স্ক্যান করা হয়। হেলথ ক্লাব মেম্বাররা পার্টনার সেন্টারে ১০-৩০% মেম্বার ছাড় পান।",
+      answerEn:
+        "Routine pregnancy USG costs ৳1,000-৳1,500 and 4D anomaly scans cost ৳3,000-৳4,500 in Feni. Sadar Hospital provides government scans at ৳220-৳300. Qualified female sonologists practice at Life Care, Pacific Health Care, and DD Lab, with 10-30% Health Club member discounts.",
+    },
     {
       questionBn:
         "৪ডি আল্ট্রাসাউন্ড (4D Ultrasound) কী এবং এটি সাধারণ ২ডি স্ক্যান থেকে কীভাবে আলাদা?",

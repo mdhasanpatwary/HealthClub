@@ -19,11 +19,11 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on doctor updates)
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogTitle = "ফেনী ডাক্তার তালিকা ও সিরিয়াল নাম্বার | ফেনী সদর ও উপজেলা ভিত্তিক চেম্বার তথ্য - হেলথ ক্লাব";
+  const ogTitle = "ফেনী ডাক্তার তালিকা ও সিরিয়াল ২০২৬ | Feni Doctor List & Chamber Schedule | হেলথ ক্লাব";
   const ogDesc = "ফেনীর সেরা মেডিসিন, গাইনী, শিশু, হৃদরোগ ও কিডনি বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল, রোগী দেখার সময় এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।";
 
   return {
-    title: "ফেনী ডাক্তার তালিকা ও সিরিয়াল নাম্বার | ফেনী সদর ও উপজেলা ভিত্তিক চেম্বার সময়সূচী",
+    title: "ফেনী ডাক্তার তালিকা ও সিরিয়াল ২০২৬ | Feni Doctor List & Chamber Schedule",
     description: "ফেনী ডাক্তার তালিকা, ফেনী সদর ও উপজেলা ভিত্তিক চেম্বার সময়সূচী, ডাক্তার সিরিয়াল এবং অ্যাপয়েন্টমেন্ট তথ্য। ফেনীর বিশেষজ্ঞ ডাক্তারদের মেডিসিন, গাইনী, শিশু, হৃদরোগ এবং ডায়াগনস্টিক সহযোগী সেবা খুঁজুন।",
     alternates: {
       canonical: `${SITE_URL}/consultants`,

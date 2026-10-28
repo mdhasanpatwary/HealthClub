@@ -8,18 +8,18 @@ import {
 export const FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE: BlogPost = {
   slug: "full-body-health-checkup-packages-in-feni",
   titleBn:
-    "ফেনীতে হোল বডি হেলথ চেকআপ ও এক্সিকিউটিভ প্যাকেজ গাইড ২০২৬: টেস্ট তালিকা, খরচ, ফাস্টিং নিয়ম ও সেরা ডায়াগনস্টিক সেন্টার",
+    "হোল বডি চেকআপ প্যাকেজ ২০২৬ | Full Body Health Checkup Packages in Feni | টেস্ট খরচ",
   titleEn:
     "Feni Executive Full Body Health Checkup Packages Guide (2026) - Test Checklists, Package Costs, Fasting Rules & Verified Diagnostic Labs",
   excerptBn:
-    "ফেনীতে হোল বডি ও এক্সিকিউটিভ হেলথ চেকআপ প্যাকেজের সাধারণ খরচ, বেসিক, কার্ডিয়াক, ডায়াবেটিস, সিনিয়র সিটিজেন ও প্রবাসী টেস্ট তালিকা, ১০-১২ ঘণ্টার ফাস্টিং প্রটোকল, সেরা ডায়াগনস্টিক সেন্টার এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের হোল বডি ও ফুল বডি হেলথ চেকআপ প্যাকেজের সাধারণ খরচ, টেস্ট তালিকা, ফাস্টিং নিয়মাবলী, সেরা ডায়াগনস্টিক সেন্টার এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Comprehensive guide to preventive full body checkup and executive screening packages in Feni: Test checklists (CBC, LFT, KFT, Lipid, HbA1c, USG, ECG), fasting protocols, verified diagnostic centers, and 10-30% Health Club member discounts.",
   category: "diagnostic-guide",
   categoryNameBn: "হোল বডি চেকআপ ও এক্সিকিউটিভ প্যাকেজ",
   categoryNameEn: "Full Body Checkup & Executive Packages",
   publishedDate: "2026-03-24",
-  modifiedDate: "2026-09-23",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৪ মিনিট পাঠ",
   readTimeEn: "14 min read",
   embeddedTool: "bmi",
@@ -34,32 +34,77 @@ export const FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE: BlogPost = {
   coverImageAlt:
     "Feni Full Body Health Checkup and Executive Packages Guide 2026 - Health Club",
   tags: [
+    "হোল বডি চেকআপ খরচ কত ২০২৬",
+    "ফুল বডি চেকআপ খরচ কত ২০২৬",
+    "হোল বডি চেকআপ টেস্ট তালিকা",
+    "ফুল বডি চেকআপ প্যাকেজ",
     "হোল বডি চেকআপ খরচ ফেনী",
     "এক্সিকিউটিভ হেলথ স্ক্রিনিং প্যাকেজ",
     "ডায়াবেটিস প্যাকেজ টেস্ট",
-    "প্রবাসীদের পরিবারের স্বাস্থ্য পরীক্ষা",
-    "Full Body Checkup Price in Feni",
-    "Executive Health Screening Feni",
-    "Wellness Package Test List",
+    "Health Club Feni Health Checkup",
   ],
   metaKeywords: [
+    "হোল বডি চেকআপ খরচ কত ২০২৬",
+    "ফুল বডি চেকআপ খরচ কত ২০২৬",
+    "হোল বডি চেকআপ টেস্ট তালিকা",
+    "ফুল বডি চেকআপ প্যাকেজ",
+    "হোল বডি চেকআপ খরচ ফেনী",
     "full body checkup price in feni",
     "executive health screening feni",
     "wellness package test list",
-    "হোল বডি চেকআপ খরচ ফেনী",
-    "এক্সিকিউটিভ হেলথ স্ক্রিনিং প্যাকেজ",
-    "ডায়াবেটিস প্যাকেজ টেস্ট",
-    "প্রবাসীদের পরিবারের স্বাস্থ্য পরীক্ষা",
     "preventive health checkup feni",
     "cardiac screening package feni",
     "senior citizen health checkup feni",
     "master health checkup cost",
-  
     "executive health checkup feni",
     "annual health checkup packages in feni",
-    "wellness screening feni",
-    "preventive medical test package feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "বাংলাদেশে ও ফেনীতে হোল বডি বা ফুল বডি হেলথ চেকআপ প্যাকেজের খরচ সাধারণত বেসিক প্যাকেজে ৳১,২০০ থেকে ৳১,৮০০, এক্সিকিউটিভ ফুল বডি প্যাকেজে ৳৪,৫০০ থেকে ৳৭,২০০ এবং সিনিয়র সিটিজেন প্যাকেজে ৳৫,২০০ থেকে ৳৮,৫০০। প্যাকেজে সিবিসি, লিপিড প্রোফাইল, রক্তের সুগার (HbA1c), লিভার (SGPT), কিডনি (Creatinine), ইউরিন, ইসিজি ও ইউএসজি অন্তর্ভুক্ত থাকে। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় পান।",
+    directAnswerEn:
+      "In Bangladesh and Feni, full body health checkup package costs range from ৳1,200-৳1,800 for basic wellness, ৳4,500-৳7,200 for executive screening, and ৳5,200-৳8,500 for senior citizens. Packages cover CBC, Lipid Profile, HbA1c, SGPT, Creatinine, Urine R/E, ECG, and USG. Health Club members receive 10-30% discounts at partner labs.",
+    quickTakeawaysBn: [
+      "নীরব ঘাতক ডায়াবেটিস, ফ্যাটি লিভার, উচ্চ কোলেস্টেরল ও কিডনি রোগ প্রাথমিক পর্যায়ে শনাক্ত করতে বার্ষিক চেকআপ আবশ্যক।",
+      "ফাস্টিং রক্তের সুগার ও লিপিড প্রোফাইল টেস্টের জন্য পরীক্ষার পূর্বে অবশ্যই ১০-১২ ঘণ্টা উপবাস (পানি ছাড়া) থাকতে হবে।",
+      "প্রবাসীদের পরিবারের সুরক্ষা এবং ৪০ ঊর্ধ্ব বয়সে বছরে অন্তত একবার এক্সিকিউটিভ হেলথ স্ক্রিনিং করা উচিত।",
+      "প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার ও ডিডি ল্যাবে পূর্ণাঙ্গ কম্পিউটারাইজড ফুল বডি প্যাকেজ সেবা রয়েছে।",
+      "হেলথ ক্লাব মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে যেকোনো চেকআপ প্যাকেজে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "বেসিক ওয়েলনেস স্ক্রিনিং প্যাকেজ (CBC, Sugar, Creatinine, Urine)",
+        serviceNameEn: "Basic Wellness Screening Package",
+        regularPriceRangeBn: "৳১,২০০ - ৳১,৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এক্সিকিউটিভ ফুল বডি প্যাকেজ (Lipid, LFT, KFT, HbA1c, ECG, USG)",
+        serviceNameEn: "Executive Full Body Checkup Package",
+        regularPriceRangeBn: "৳৪,৫০০ - ৳৭,২০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "সিনিয়র সিটিজেন কম্প্রিহেনসিভ প্যাকেজ (Echo, X-Ray, Electrolytes)",
+        serviceNameEn: "Senior Citizen Comprehensive Package",
+        regularPriceRangeBn: "৳৫,২০০ - ৳৮,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডায়াবেটিক ও মেটাবলিক কমপ্লিট প্রোফাইল",
+        serviceNameEn: "Diabetic & Metabolic Complete Profile",
+        regularPriceRangeBn: "৳২,৫০০ - ৳৩,৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কার্ডিয়াক রিস্ক স্ক্রিনিং প্যাকেজ (Echo, ECG, Lipid, Trop-I)",
+        serviceNameEn: "Cardiac Risk Screening Package",
+        regularPriceRangeBn: "৳৩,৫০০ - ৳৫,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর বেসরকারি ডায়াগনস্টিক সেন্টারে বেসিক প্রিভেন্টিভ চেকআপ (৳১,২০০ - ৳১,৮০০), এক্সিকিউটিভ ফুল বডি প্যাকেজ (৳৪,৫০০ - ৳৭,২০০) এবং সিনিয়র সিটিজেন প্যাকেজের (৳৫,২০০ - ৳৮,৫০০) বাস্তবসম্মত বাজারদর।",
     "নীরব ঘাতক প্রতিরোধে স্ক্রিনিংয়ের গুরুত্ব: উচ্চ রক্তচাপ, অনিয়ন্ত্রিত ডায়াবেটিস, উচ্চ কোলেস্টেরল, ফ্যাটি লিভার ও নীরব কিডনি জটিলতা প্রাথমিক পর্যায়ে উপসর্গহীন থাকা সত্ত্বেও রক্ত ও আল্ট্রাসাউন্ড টেস্টে দ্রুত শনাক্ত হয়।",
@@ -172,6 +217,14 @@ export const FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "হোল বডি বা ফুল বডি চেকআপের খরচ কত এবং কী কী টেস্ট করানো উচিত?",
+      questionEn: "What are the costs for full body checkup and what tests are included?",
+      answerBn:
+        "ফেনীতে বেসিক হেলথ স্ক্রিনিং প্যাকেজের খরচ সাধারণত ৳১,২০০ থেকে ৳১,৮০০, এক্সিকিউটিভ ফুল বডি প্যাকেজ ৳৪,৫০০ থেকে ৳৭,২০০ এবং সিনিয়র সিটিজেন প্যাকেজ ৳৫,২০০ থেকে ৳৮,৫০০। রুটিন ফুল বডি চেকআপে সিবিসি, লিপিড প্রোফাইল, ফাস্টিং ব্লাড সুগার ও এইচবিএওয়ানসি, লিভার ফাংশন (SGPT/Bilirubin), কিডনি ফাংশন (Creatinine/Urea), ইউরিন আর/ই, ইসিজি এবং হোল অ্যাবডোমেন ইউএসজি অন্তর্ভুক্ত থাকা উচিত। হেলথ ক্লাব মেম্বাররা পার্টনার ডায়াগনস্টিক সেন্টারে ১০-৩০% মেম্বার ছাড় উপভোগ করেন।",
+      answerEn:
+        "Full body checkup packages in Feni range from ৳1,200 for basic wellness to ৳4,500-৳7,200 for executive screening. Essential tests include CBC, Lipid Profile, HbA1c, LFT, KFT, Urine R/E, ECG, and Whole Abdomen USG. Health Club members receive 10-30% discounts at partner centers.",
+    },
     {
       questionBn: "শরীরে কোনো রোগ বা লক্ষণ না থাকলেও কেন বছরে অন্তত একবার হোল বডি চেকআপ করানো উচিত?",
       questionEn: "Why should an individual undergo an annual full body checkup even in the complete absence of symptoms?",

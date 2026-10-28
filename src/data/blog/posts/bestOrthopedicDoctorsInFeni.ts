@@ -3,17 +3,17 @@ import { FENI_ORTHOPEDIC_GROUPS } from "./feniOrthopedicProfiles";
 
 export const BEST_ORTHOPEDIC_DOCTORS_IN_FENI: BlogPost = {
   slug: "best-orthopedic-doctors-in-feni",
-  titleBn: "ফেনীর সেরা অর্থোপেডিক, হাড় ভাঙা ও ট্রমা বিশেষজ্ঞ ডাক্তার ২০২৬ | Best Orthopedic Doctors in Feni",
+  titleBn: "ফেনী অর্থোপেডিক ডাক্তার তালিকা ২০২৬ | Best Orthopedic Doctors in Feni | হাড় ও জয়েন্ট বিশেষজ্ঞ",
   titleEn: "Best Orthopedic & Bone Specialists in Feni (2026) - Fracture, Trauma, Spine & Joint Care Guide",
   excerptBn:
-    "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত অর্থোপেডিক ও ট্রমা সার্জনদের তালিকা, জরুরি হাড় ভাঙা চিকিৎসা, স্পাইন ও সায়াটিকা, হাঁটু প্রতিস্থাপন, মহিপাল হাইওয়ে ট্রমা ট্রায়াজ, ডিজিটাল এক্স-রে ও এমআরআই খরচের পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত অর্থোপেডিক ও ট্রমা সার্জনদের তালিকা, চেম্বার শিডিউল, ভিজিট ফি, জরুরি হাড় ভাঙা ও স্পাইন চিকিৎসা এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Authoritative directory of BMDC-registered orthopedic surgeons in Feni. Fracture management, emergency trauma triage, spine surgery, sciatica, knee arthroplasty, and direct chamber serials.",
   category: "orthopedic-guide",
   categoryNameBn: "অর্থোপেডিক ও ট্রমা কেয়ার গাইড",
   categoryNameEn: "Orthopedics & Trauma Care",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -27,16 +27,20 @@ export const BEST_ORTHOPEDIC_DOCTORS_IN_FENI: BlogPost = {
   coverImageAlt: "Best Orthopedic and Bone Specialists in Feni Directory 2026 - Health Club",
   tags: [
     "ফেনী অর্থোপেডিক ডাক্তার",
+    "হাড় জোড়া বিশেষজ্ঞ ডাক্তার ফেনী",
+    "অর্থোপেডিক ডাক্তার তালিকা ফেনী",
     "ফেনীর সেরা অর্থোপেডিক ডাক্তার",
     "feni orthopedic doctor list",
     "ফেনী হাড় ভাঙা ও জোড়া বিশেষজ্ঞ",
     "feni bone specialist",
     "ফেনী ট্রমা সেন্টার",
     "ফেনী কোমর ও হাঁটু ব্যথা বিশেষজ্ঞ",
-    "ফেনী স্পাইন সার্জন",
     "Health Club Feni Orthopedics",
   ],
   metaKeywords: [
+    "ফেনী অর্থোপেডিক ডাক্তার",
+    "হাড় জোড়া বিশেষজ্ঞ ডাক্তার ফেনী",
+    "অর্থোপেডিক ডাক্তার তালিকা ফেনী",
     "feni orthopedic doctor list",
     "ফেনীর সেরা অর্থোপেডিক ডাক্তার",
     "feni bone specialist",
@@ -46,21 +50,61 @@ export const BEST_ORTHOPEDIC_DOCTORS_IN_FENI: BlogPost = {
     "ফেনী স্পাইন সার্জন",
     "ফেনী হাড়ের ডাক্তার সিরিয়াল",
     "ফেনী ডিজিটাল এক্সরে খরচ",
-    "ফেনী নি রিপ্লেসমেন্ট",
     "top orthopedic surgeons in feni",
     "feni trauma center hospital",
     "ফেনী পঙ্গু হাসপাতাল ডাক্তার",
-  
     "best orthopedic doctors in feni",
     "orthopedic specialists in feni",
     "bone specialist doctor in feni",
     "orthopedic surgeon in feni",
-    "feni fracture doctor",
-    "trauma surgeon in feni",
     "joint pain specialist feni",
-    "spine doctor in feni",
-    "feni orthopedic chamber list",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত অর্থোপেডিক ও ট্রমা সার্জনদের মধ্যে রয়েছেন ডা. মো. জহিরুল ইসলাম (সদর হাসপাতাল ও নিটোর ফেলো), ডা. মো. নুরুল আমিন চৌধুরী, ডা. মো. শফিউল আলম এবং ডা. কাজী মোহাম্মদ সাইফুল ইসলাম। হাড় ভাঙা, জয়েন্ট পেইন ও স্পাইন কনসালটেশন ফি সাধারণত ৳৬০০-৳৮০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে বিশেষজ্ঞ অর্থোপেডিক সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered orthopedic and trauma surgeons in Feni include Dr. Md. Zahirul Islam (Sadar Hospital & NITOR Fellow), Dr. Md. Nurul Amin Chowdhury, Dr. Md. Shafiul Alam, and Dr. Kazi Mohammad Saiful Islam. Consultation fees range from ৳600 to ৳800, with government OPD care available at ৳10.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান অর্থোপেডিক ও ট্রমা চেম্বারগুলো এসএসকে রোড, মহিপাল হাইওয়ে ট্রাফিক জংশন ও ট্রাঙ্ক রোডে অবস্থিত।",
+      "সড়ক দুর্ঘটনা বা হাড় ভাঙার ক্ষেত্রে কবিরাজি মালিশ সম্পূর্ণ নিষিদ্ধ; ডিজিটাল এক্স-রে ও সঠিক ফ্র্যাকচার রিডাকশন অঙ্গহানি রোধ করে।",
+      "কোমর ব্যথা (PLID) ও সায়াটিকা ব্যথার ৯০% ক্ষেত্রে আধুনিক ওষুধ ও ফিজিওথেরাপি দিয়ে সার্জারি ছাড়া সম্পূর্ণ নিরাময় সম্ভব।",
+      "ফেনী সদর হাসপাতালের অর্থোপেডিক বহির্বিভাগে মাত্র ১০ টাকার টিকিটে সিনিয়র সার্জনদের পরামর্শ ও প্লাস্টার সুবিধা মেলে।",
+      "হেলথ ক্লাব মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে ডিজিটাল এক্স-রে, ১.৫ টেসলা এমআরআই ও সিটি স্ক্যানে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "অর্থোপেডিক বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Orthopedic Specialist Consultation Fee",
+        regularPriceRangeBn: "৳৬০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডিজিটাল এক্স-রে (Digital X-Ray 2 Views)",
+        serviceNameEn: "Digital X-Ray (2 Views)",
+        regularPriceRangeBn: "৳৫০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "স্পাইন ও লাম্বার ১.৫ টেসলা এমআরআই (MRI of Spine)",
+        serviceNameEn: "MRI of Lumbar/Cervical Spine",
+        regularPriceRangeBn: "৳৮,০০০ - ৳১১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "বোন মিনারেল ডেনসিটি টেস্ট (BMD Test)",
+        serviceNameEn: "Bone Mineral Density (BMD) Test",
+        regularPriceRangeBn: "৳২,০০০ - ৳৩,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "সিরাম ইউরিক এসিড ও ক্যালসিয়াম স্ক্রিনিং",
+        serviceNameEn: "Serum Uric Acid & Calcium Screening",
+        regularPriceRangeBn: "৳৬০০ - ৳৯০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ ১২ জন বিএমডিসি নিবন্ধিত অর্থোপেডিক ও ট্রমা সার্জনদের (MS, D-Ortho, FCPS, NITOR/পঙ্গু হাসপাতাল ও AO ফেলো) হালনাগাদ চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন।",
     "ঢাকা-চট্টগ্রাম মহাসড়ক (মহিপাল ট্রাফিক করিডোর) ও আঞ্চলিক সড়ক দুর্ঘটনার জরুরি হাড় ভাঙা ট্রায়াজ এবং ২৫০ শয্যা আধুনিক সদর হাসপাতালের জরুরি ট্রমা প্রটোকল।",
@@ -243,6 +287,14 @@ export const BEST_ORTHOPEDIC_DOCTORS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে ভালো অর্থোপেডিক ও হাড় ভাঙা বিশেষজ্ঞ ডাক্তার কারা এবং চেম্বার কোথায়?",
+      questionEn: "Who are the top orthopedic specialists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ অর্থোপেডিক ও ট্রমা সার্জনদের মধ্যে রয়েছেন ডা. মো. জহিরুল ইসলাম (২৫০ শয্যা জেনারেল হাসপাতাল ও কনসেপ্ট হাসপাতাল), ডা. মো. নুরুল আমিন চৌধুরী, ডা. মো. শফিউল আলম (সদর হাসপাতাল) এবং ডা. কাজী মোহাম্মদ সাইফুল ইসলাম। জরুরি হাড় ভাঙা ট্রমা, কোমর ব্যথা ও জয়েন্টের চিকিৎসায় সরাসরি সিরিয়াল নিতে তাঁদের অফিসিয়াল চেম্বারে কল দেওয়া যায়। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ল্যাবে ডিজিটাল এক্স-রে ও এমআরআই টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Top orthopedic surgeons in Feni include Dr. Md. Zahirul Islam, Dr. Md. Nurul Amin Chowdhury, and Dr. Md. Shafiul Alam. Direct appointments and 10-30% imaging savings on X-ray and MRI are accessible via Health Club.",
+    },
     {
       questionBn: "হাড় ভাঙলে প্রথম ঘণ্টায় রোগীর কী করণীয় এবং কবিরাজি মালিশের মারাত্মক ঝুঁকি কী?",
       questionEn: "What are the immediate first-aid steps for a bone fracture and what are the dangers of quack bone-setting?",

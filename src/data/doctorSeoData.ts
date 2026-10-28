@@ -3,10 +3,7 @@ import { generalCareDepartments } from "./departments/generalCare";
 import { maternalHealthDepartments } from "./departments/maternalHealth";
 import { surgicalCareDepartments } from "./departments/surgicalCare";
 import { internalSpecialtiesDepartments } from "./departments/internalSpecialties";
-import {
-  generateDoctorSeoAliases,
-  generateDoctorTransliterationKeywords,
-} from "@/lib/seo/doctorTransliteration";
+import { generateDoctorSeoAliases, generateDoctorTransliterationKeywords, stripDoctorPrefixBn, transliterateBnToEn } from "@/lib/seo/doctorTransliteration";
 
 export type { DepartmentSeoConfig };
 
@@ -265,16 +262,30 @@ export function getDoctorSymptomKeywords(doc: {
 export function formatDoctorMetaTitle(
   name: string,
   specialty: string,
-  nameEn?: string | null
+  nameEn?: string | null,
+  consultationFee?: string | null
 ): string {
   const cleanName = (name || "").trim();
   const cleanSpecialty = (specialty || "").trim();
-  const cleanNameEn = (nameEn || "").trim();
+  let cleanNameEn = (nameEn || "").trim();
+  const cleanFee = (consultationFee || "").trim();
+
+  if (!cleanNameEn) {
+    const strippedBn = stripDoctorPrefixBn(cleanName);
+    const transliterated = transliterateBnToEn(strippedBn);
+    if (transliterated.length > 0 && /[a-zA-Z]{3,}/.test(transliterated[0])) {
+      cleanNameEn = `Dr. ${transliterated[0]}`;
+    }
+  }
 
   if (cleanNameEn && !cleanName.toLowerCase().includes(cleanNameEn.toLowerCase())) {
-    return `${cleanName} (${cleanNameEn}) - ${cleanSpecialty} ফেনী | চেম্বার ও সিরিয়াল ২০২৬`;
+    return cleanFee
+      ? `${cleanName} (${cleanNameEn}) - ${cleanSpecialty} ফেনী | ভিজিট ${cleanFee}, চেম্বার ২০২৬`
+      : `${cleanName} (${cleanNameEn}) - ${cleanSpecialty} ফেনী | চেম্বার ও সিরিয়াল ২০২৬`;
   }
-  return `${cleanName} - ${cleanSpecialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`;
+  return cleanFee
+    ? `${cleanName} (Doctor in Feni) - ${cleanSpecialty} | ভিজিট ${cleanFee}, চেম্বার ২০২৬`
+    : `${cleanName} (Doctor in Feni) - ${cleanSpecialty} | চেম্বার ও সিরিয়াল ২০২৬`;
 }
 
 /**
@@ -304,7 +315,7 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
     const days = doc.visitingDays?.trim() || "";
     const cleanHours = (doc.visitingHours || "").replace(/^[ :\/\-]+/, "").trim();
     const hours = cleanHours ? ` (${cleanHours})` : "";
-    parts.push(`রোগী দেখার সময় ও শিডিউল: ${days}${hours}।`);
+    parts.push(`রোগী দেখার সময়সূচী: ${days}${hours}।`);
   }
 
   if (doc.consultationFee) {
@@ -312,12 +323,10 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
   }
 
   if (doc.serialPhone) {
-    parts.push(`ফেনীতে সরাসরি সিরিয়াল নিতে কল করুন: ${doc.serialPhone.trim()}।`);
+    parts.push(`সিরিয়াল হটলাইন: ${doc.serialPhone.trim()}।`);
   }
 
-  if (cleanNameEn) {
-    parts.push(`Chamber schedule & serial booking for ${cleanNameEn} in Feni.`);
-  }
+  parts.push("হেলথ ক্লাব কার্ডে ডায়াগনস্টিক টেস্টে ১০-৩০% মেম্বার ছাড়।");
 
   return parts.join(" ");
 }

@@ -8,18 +8,18 @@ import {
 export const FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE: BlogPost = {
   slug: "feni-ct-scan-and-mri-test-price-guide",
   titleBn:
-    "ফেনীতে ১২৮-স্লাইস সিটি স্ক্যান ও ১.৫ টেসলা এমআরআই টেস্ট গাইড ২০২৬: খরচ, প্রস্তুতি, বৈসাদৃশ্য প্রটোকল ও সেরা ডায়াগনস্টিক সেন্টার",
+    "সিটি স্ক্যান ও এমআরআই টেস্ট খরচ কত ২০২৬ | CT Scan & MRI Price in Feni | ল্যাব তালিকা",
   titleEn:
     "Feni 128-Slice CT Scan & 1.5T MRI Diagnostic Center Guide (2026) - Test Costs, Safety Protocols & Verified Imaging Facilities",
   excerptBn:
-    "ফেনীতে ১২৮-স্লাইস সিটি স্ক্যান ও ১.৫ টেসলা এমআরআই পরীক্ষার সাধারণ বাজারদর, ব্রেন ও স্পাইন ইমেজিং, আইভি কনট্রাস্ট প্রটোকল, মেটাল সেফটি সতর্কতা, সেরা ডায়াগনস্টিক সেন্টার এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের সিটি স্ক্যান ও ১.৫ টেসলা এমআরআই পরীক্ষার সাধারণ খরচ, ব্রেন ও স্পাইন ইমেজিং মূল্য তালিকা, আইভি কনট্রাস্ট নিয়ম, প্রস্তুতি এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Authoritative guide to 128-slice CT scans and 1.5 Tesla MRI in Feni: Brain, Spine, Chest HRCT and Abdomen pricing, IV contrast safety, metal screening, verified imaging centers, and 10-30% Health Club member discounts.",
   category: "diagnostic-guide",
   categoryNameBn: "সিটি স্ক্যান ও এমআরআই টেস্ট গাইড",
   categoryNameEn: "CT Scan & MRI Diagnostic Guide",
   publishedDate: "2026-03-24",
-  modifiedDate: "2026-09-23",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৪ মিনিট পাঠ",
   readTimeEn: "14 min read",
   author: {
@@ -33,36 +33,82 @@ export const FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE: BlogPost = {
   coverImageAlt:
     "Feni 128-Slice CT Scan and 1.5T MRI Diagnostic Center Guide 2026 - Health Club",
   tags: [
+    "সিটি স্ক্যান খরচ কত ২০২৬",
+    "সিটি স্ক্যান খরচ কত",
+    "এমআরআই টেস্ট খরচ কত ২০২৬",
+    "এমআরআই টেস্ট খরচ কত",
     "সিটি স্ক্যান খরচ ফেনী",
     "ফেনীতে এমআরআই টেস্ট কোথায় হয়",
     "ব্রেন সিটি স্ক্যান",
     "স্পাইন এমআরআই টেস্ট",
-    "MRI Scan Cost in Feni",
-    "CT Scan Hospital in Feni",
-    "Brain MRI Price Feni",
     "Health Club Feni Radiology",
   ],
   metaKeywords: [
+    "সিটি স্ক্যান খরচ কত ২০২৬",
+    "সিটি স্ক্যান খরচ কত",
+    "এমআরআই টেস্ট খরচ কত ২০২৬",
+    "এমআরআই টেস্ট খরচ কত",
+    "ব্রেন সিটি স্ক্যান খরচ কত",
+    "স্পাইন এমআরআই টেস্ট খরচ",
     "mri scan cost in feni",
     "ct scan hospital in feni",
     "brain mri price feni",
     "ফেনীতে এমআরআই টেস্ট কোথায় হয়",
     "সিটি স্ক্যান খরচ ফেনী",
-    "ব্রেন সিটি স্ক্যান",
-    "স্পাইন এমআরআই টেস্ট",
     "১২৮ স্লাইস সিটি স্ক্যান ফেনী",
     "১.৫ টেসলা এমআরআই ফেনী",
     "এইচআরসিটি চেস্ট টেস্ট খরচ",
     "best diagnostic centers in feni",
-  
     "ct scan cost in feni",
     "mri scan price in feni",
-    "128 slice ct scan feni",
-    "1.5 tesla mri feni",
     "brain mri cost in feni",
-    "ct scan centers in feni",
-    "imaging lab feni",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "বাংলাদেশে ও ফেনীতে সিটি স্ক্যান পরীক্ষার খরচ সাধারণত ৳৪,০০০ থেকে ৳৭,০০০ এবং ১.৫ টেসলা এমআরআই পরীক্ষার খরচ ৳৭,৫০০ থেকে ৳১২,৫০০ (ব্রেন, স্পাইন ও জয়েন্ট)। ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারিভাবে মাত্র ৳২,০০০ থেকে ৳৩,০০০-এ সিটি স্ক্যান করানো যায়। প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার ও ডিডি ল্যাবে সর্বাধুনিক ১২৮-স্লাইস সিটি ও ১.৫টি এমআরআই সেবা রয়েছে। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে ১০-৩০% ছাড় পান।",
+    directAnswerEn:
+      "In Bangladesh and Feni, CT scan costs range from ৳4,000 to ৳7,000 and 1.5 Tesla MRI tests range from ৳7,500 to ৳12,500 depending on body organs (Brain, Spine, Joints). Feni Sadar Hospital provides subsidized government CT scans at ৳2,000-৳3,000. Verified centers include Pacific Health Care, Life Care, and DD Lab, with 10-30% Health Club member discounts.",
+    quickTakeawaysBn: [
+      "জরুরি সড়ক দুর্ঘটনা, মাথায় আঘাত ও ব্রেন স্ট্রোকের রক্তক্ষরণ দ্রুত দেখতে সিটি স্ক্যান সেরা (মাত্র ২ মিনিটে রিপোর্ট)।",
+      "স্নায়ু, ব্রেন টিউমার, মেরুদণ্ডের পিএলআইডি (PLID) ও হাঁটুর লিগামেন্ট ইনজুরি নিখুঁতভাবে দেখতে ১.৫ টেসলা এমআরআই বাধ্যতামূলক।",
+      "আইভি কনট্রাস্ট (IV Contrast) প্রয়োগের পূর্বে কিডনির সিরাম ক্রিয়েটিনিন টেস্ট করানো বৈজ্ঞানিকভাবে আবশ্যক।",
+      "পেসমেকার বা ধাতব কৃত্রিম অঙ্গ শরীরে থাকলে শক্তিশালী এমআরআই রুমের ভেতরে প্রবেশ করা অত্যন্ত বিপজ্জনক।",
+      "হেলথ ক্লাব কার্ড প্রদর্শন করলে ফেনীর পার্টনার ডায়াগনস্টিক সেন্টারে প্রি-কনট্রাস্ট ক্রিয়েটিনিন ও রেডিওলজিতে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "ব্রেন / হেড নন-কনট্রাস্ট সিটি স্ক্যান (NCCT Brain)",
+        serviceNameEn: "Non-Contrast Brain CT Scan",
+        regularPriceRangeBn: "৳৪,০০০ - ৳৫,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এইচআরসিটি চেস্ট ও ফুসফুস সিটি স্ক্যান (HRCT Chest)",
+        serviceNameEn: "HRCT Chest CT Scan",
+        regularPriceRangeBn: "৳৫,৫০০ - ৳৭,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ব্রেন ১.৫ টেসলা এমআরআই (1.5T Brain MRI)",
+        serviceNameEn: "1.5 Tesla Brain MRI",
+        regularPriceRangeBn: "৳৭,৫০০ - ৳১০,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "স্পাইন / লাম্বার ১.৫ টেসলা এমআরআই (MRI Spine)",
+        serviceNameEn: "1.5 Tesla Spine MRI",
+        regularPriceRangeBn: "৳৮,০০০ - ৳১১,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "হাঁটু ও জয়েন্ট ১.৫ টেসলা এমআরআই (MRI Knee/Joint)",
+        serviceNameEn: "1.5 Tesla Joint MRI",
+        regularPriceRangeBn: "৳৮,০০০ - ৳১১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর বেসরকারি ডায়াগনস্টিক ও হাসপাতালে ১২৮-স্লাইস সিটি স্ক্যান (৳৪,০০০ - ৳৭,০০০) এবং ১.৫ টেসলা এমআরআই পরীক্ষার (৳৭,৫০০ - ৳১২,৫০০) নির্ভরযোগ্য বাজারদর।",
     "সিটি স্ক্যান বনাম এমআরআই-এর নিখুঁত ব্যবহারিক পার্থক্য: জরুরি হেড ট্রমা, রক্তক্ষরণ ও ফুসফুসের জটিলতায় সিটি স্ক্যান; অন্যদিকে স্নায়ু, ব্রেন টিউমার, স্পাইন পিএলআইডি ও লিগামেন্ট ইনজুরিতে ১.৫ টেসলা এমআরআই স্বর্ণমান।",
@@ -170,6 +216,14 @@ export const FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "সিটি স্ক্যান ও এমআরআই টেস্টের খরচ কত এবং কোথায় সবচেয়ে ভালো রিপোর্ট পাওয়া যায়?",
+      questionEn: "What are the costs for CT scan and MRI in Feni and where to get verified reports?",
+      answerBn:
+        "ফেনীতে ব্রেন ও চেস্ট সিটি স্ক্যানের খরচ সাধারণত ৳৪,০০০ থেকে ৳৭,০০০ এবং ব্রেন ও স্পাইন ১.৫ টেসলা এমআরআই পরীক্ষার খরচ ৳৭,৫০০ থেকে ৳১২,৫০০। ফেনী ২৫০ শয্যা সদর হাসপাতালে সরকারি টিকেটে মাত্র ৳২,০০০-৳৩,০০০ খরচে সিটি স্ক্যান করানো যায়। এছাড়া বেসরকারিভাবে প্যাসিফিক হেলথ কেয়ার সেন্টার, লাইফ কেয়ার ডায়াগনস্টিক ও ডিডি ল্যাবে উন্নত ১২৮-স্লাইস সিটি ও ১.৫টি এমআরআই সেবা চালু রয়েছে। হেলথ ক্লাবের মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিকে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "CT scan prices in Feni range from ৳4,000 to ৳7,000 while 1.5T MRI costs range from ৳7,500 to ৳12,500. Feni Sadar Hospital provides government CT scans at ৳2,000-৳3,000. Verified private facilities include Pacific Health Care, Life Care, and DD Lab, with 10-30% Health Club member discounts.",
+    },
     {
       questionBn:
         "সিটি স্ক্যান (CT Scan) এবং এমআরআই (MRI)-এর মধ্যে প্রধান পার্থক্য কী এবং স্ট্রোকে কোনটি আগে করা হয়?",

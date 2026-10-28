@@ -3,17 +3,17 @@ import { FENI_EYE_GROUPS } from "./feniEyeProfiles";
 
 export const BEST_EYE_SPECIALISTS_IN_FENI: BlogPost = {
   slug: "best-eye-specialists-in-feni",
-  titleBn: "ফেনীর সেরা চক্ষু বিশেষজ্ঞ ডাক্তার ও চক্ষু হাসপাতাল গাইড ২০২৬ | Best Eye Specialists in Feni",
+  titleBn: "ফেনী চক্ষু ডাক্তার তালিকা ২০২৬ | Best Eye Specialists in Feni | চোখের হাসপাতাল ও ফ্যাকো সার্জারি",
   titleEn: "Best Eye Specialists & Eye Hospitals in Feni (2026) - Phaco Cataract Surgery, Glaucoma & Vision Care Guide",
   excerptBn:
-    "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জনদের তালিকা, চক্ষু হাসপাতাল (ফেনী চক্ষু হাসপাতাল, ফেনী ভিশন, আল আহাদ), আধুনিক ছানি অপারেশন খরচ, ডায়াবেটিক রেটিনোপ্যাথি ও চশমার পাওয়ার টেস্টের পূর্ণাঙ্গ গাইড।",
+    "২০২৬ সালের ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জনদের তালিকা, চক্ষু হাসপাতাল, আধুনিক ছানি অপারেশন খরচ, ভিজিট ফি এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Authoritative directory of BMDC-registered ophthalmologists and eye hospitals in Feni. Sutureless Phaco cataract surgery costs, glaucoma, diabetic retinopathy, pediatric vision care, and direct serial contacts.",
   category: "ophthalmology-guide",
   categoryNameBn: "চক্ষু সেবা ও হাসপাতাল গাইড",
   categoryNameEn: "Ophthalmology & Eye Care",
   publishedDate: "2026-03-20",
-  modifiedDate: "2026-09-20",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১৫ মিনিট পাঠ",
   readTimeEn: "15 min read",
   author: {
@@ -27,20 +27,22 @@ export const BEST_EYE_SPECIALISTS_IN_FENI: BlogPost = {
   coverImageAlt: "Best Eye Specialists and Eye Hospitals in Feni Directory 2026 - Health Club",
   tags: [
     "ফেনী চক্ষু বিশেষজ্ঞ ডাক্তার",
+    "ফেনী চোখের ডাক্তার",
+    "ফেনী চক্ষু ডাক্তার তালিকা",
     "ফেনীর সেরা চক্ষু বিশেষজ্ঞ ডাক্তার",
     "feni eye specialist doctor",
     "feni eye hospital",
-    "ফেনী অন্ধ কল্যাণ সমিতি চক্ষু হাসপাতাল",
     "ফেনী ছানি অপারেশন খরচ",
     "ফেনী চক্ষু ডাক্তার সিরিয়াল",
-    "ফেনী গ্লুকোমা ও রেটিনা বিশেষজ্ঞ",
     "Health Club Feni Ophthalmology",
   ],
   metaKeywords: [
+    "ফেনী চক্ষু বিশেষজ্ঞ ডাক্তার",
+    "ফেনী চোখের ডাক্তার",
+    "ফেনী চক্ষু ডাক্তার তালিকা",
     "feni eye specialist doctor",
     "ফেনীর সেরা চক্ষু বিশেষজ্ঞ ডাক্তার",
     "feni eye hospital",
-    "ফেনী অন্ধ কল্যাণ সমিতি চক্ষু হাসপাতাল",
     "ফেনী ছানি অপারেশন খরচ",
     "ফেনী চক্ষু ডাক্তার সিরিয়াল",
     "ফেনী গ্লুকোমা ও রেটিনা বিশেষজ্ঞ",
@@ -48,17 +50,58 @@ export const BEST_EYE_SPECIALISTS_IN_FENI: BlogPost = {
     "ফেনী ভিশন চক্ষু হাসপাতাল",
     "আল আহাদ আই হসপিটাল ফেনী",
     "ফেনী ফ্যাকো সার্জারি",
-    "ফেনী চশমার পাওয়ার টেস্ট",
-    "top ophthalmologists in feni",
-  
     "best eye specialists in feni",
     "ophthalmologists in feni",
     "eye doctor in feni",
     "cataract surgeon in feni",
-    "phaco eye surgeon feni",
-    "glaucoma specialist in feni",
     "feni eye hospital doctor list",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জনদের মধ্যে রয়েছেন ডা. মো. মোজাম্মেল হক, ডা. কাজী মো. সাইফুল ইসলাম এবং ফেনী চক্ষু হাসপাতাল, ফেনী ভিশন ও আল আহাদ আই হসপিটালের সিনিয়র চক্ষু কনসালটেন্টগণ। কনসালটেশন ফি সাধারণত ৳৫০০-৳৮০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে চক্ষু সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered ophthalmologists and eye surgeons in Feni consult at Feni Eye Hospital, Feni Vision Eye Hospital, Al Ahad Eye Hospital, and Sadar Hospital OPD. Consultation fees range from ৳500 to ৳800, with government hospital OPD tickets at ৳10.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান চক্ষু হাসপাতাল ও বিশেষজ্ঞ ক্লিনিকগুলো এসএসকে রোড, ট্রাঙ্ক রোড ও হাসপাতাল রোডে অবস্থিত।",
+      "চোখে ঝাপসা দেখা বা ছানি পড়লে বিনা সেলাই ও রক্তপাতহীন ফ্যাকো (Phaco) সার্জারির মাধ্যমে কৃত্রিম লেন্স লাগানো যায়।",
+      "ডায়াবেটিস রোগীদের প্রতি বছর অন্তত একবার ফান্ডাস ও ওসিটি (OCT) টেস্ট করে রেটিনা সুস্থ রাখা অপরিহার্য।",
+      "ফেনী সদর হাসপাতালের চক্ষু বহির্বিভাগে মাত্র ১০ টাকার সরকারি টিকিটে চোখ ও দৃষ্টিশক্তি পরীক্ষা করানো যায়।",
+      "হেলথ ক্লাব মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে প্রি-অপারেটিভ প্যাথলজি ও চোখে প্রয়োজনীয় টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "চক্ষু বিশেষজ্ঞ কনসালটেশন ফি",
+        serviceNameEn: "Ophthalmologist Consultation Fee",
+        regularPriceRangeBn: "৳৫০০ - ৳৮০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "কম্পিউটারাইজড চশমার পাওয়ার টেস্ট (Auto Refraction)",
+        serviceNameEn: "Computerized Eye Refraction",
+        regularPriceRangeBn: "৳২০০ - ৳৪০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "রেটিনা ওসিটি স্ক্যান (Optical Coherence Tomography - OCT)",
+        serviceNameEn: "Retinal OCT Scan",
+        regularPriceRangeBn: "৳১,৫০০ - ৳২,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "অপটিক নার্ভ ও গ্লুকোমা টেস্ট (NCT Tonometry & Visual Field)",
+        serviceNameEn: "NCT Tonometry & Visual Field",
+        regularPriceRangeBn: "৳৮০০ - ৳১,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "প্রি-অপারেটিভ বায়োমেট্রি এ-স্ক্যান (Biometry A-Scan)",
+        serviceNameEn: "Pre-Operative Biometry A-Scan",
+        regularPriceRangeBn: "৳৮০০ - ৳১,২০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ ১২ জন বিএমডিসি নিবন্ধিত চক্ষু বিশেষজ্ঞ, ফ্যাকো সার্জন ও রেটিনা কনসালটেন্টদের (FCPS, MS, DO, ICO) হালনাগাদ চেম্বার ও সরাসরি সিরিয়াল হটলাইন।",
     "বিনা সেলাই ও ইনজেকশন ছাড়া মাত্র ১৫-২০ মিনিটে আধুনিক ফ্যাকো (Phaco) ছানি অপারেশন, উন্নত ফোল্ডেবল আইওএল লেন্সের সুবিধা ও খরচের স্বচ্ছ পর্যালোচনা।",
@@ -237,6 +280,14 @@ export const BEST_EYE_SPECIALISTS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে ভালো চক্ষু বিশেষজ্ঞ ডাক্তার কারা এবং চেম্বার কোথায়?",
+      questionEn: "Who are the top eye specialists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ চক্ষু বিশেষজ্ঞদের মধ্যে রয়েছেন ডা. মো. মোজাম্মেল হক, ডা. কাজী মো. সাইফুল ইসলাম এবং ফেনী চক্ষু হাসপাতাল, ফেনী ভিশন ও আল আহাদ আই হসপিটালের সিনিয়র চক্ষু কনসালটেন্টগণ। চোখের ছানি, গ্লুকোমা, দৃষ্টি সমস্যা ও পাওয়ার টেস্টের জন্য তাঁদের চেম্বারে সরাসরি সিরিয়াল নেওয়া যায়। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ক্লিনিকে টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Top ophthalmologists in Feni practice at Feni Eye Hospital, Feni Vision Eye Hospital, Al Ahad Eye Hospital, and Sadar Hospital. Direct bookings and 10-30% diagnostic savings are available via Health Club.",
+    },
     {
       questionBn: "ফ্যাকো ছানি অপারেশনে কি কোনো সেলাই বা ইনজেকশন লাগে?",
       questionEn: "Does Phaco cataract surgery require stitches or painful injections?",

@@ -3,17 +3,17 @@ import { FENI_CARDIOLOGY_GROUPS } from "./feniCardiologyProfiles";
 
 export const BEST_CARDIOLOGISTS_IN_FENI: BlogPost = {
   slug: "best-cardiologists-in-feni",
-  titleBn: "ফেনীর সেরা হৃদরোগ ও কার্ডিওলজিস্ট ডাক্তার তালিকা এবং সিসিইউ গাইড ২০২৬ | Best Cardiologists in Feni",
+  titleBn: "ফেনী হার্ট বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | Best Cardiologists in Feni | চেম্বার ও সিসিইউ",
   titleEn: "Best Cardiologists & Heart Specialists in Feni (2026) - Chamber Directory, CCU & Diagnostic Guide",
   excerptBn:
-    "ফেনীর শীর্ষ কার্ডিওলজিস্ট ও হৃদরোগ বিশেষজ্ঞ ডাক্তারদের তালিকা (এমডি, এফসিপিএস, ডি-কার্ড), চেম্বার ঠিকানা, সিরিয়াল নম্বর, ইকো/ইটিটি/ইসিজি টেস্ট খরচ ও ২৪/৭ সিসিইউ এমার্জেন্সি গাইড।",
+    "২০২৬ সালের ফেনীর শীর্ষ কার্ডিওলজিস্ট ও হৃদরোগ বিশেষজ্ঞ ডাক্তারদের তালিকা (এমডি, এফসিপিএস, ডি-কার্ড), চেম্বার শিডিউল, ভিজিট ফি, ইকো/ইটিটি/ইসিজি খরচ এবং হেলথ ক্লাব মেম্বার ছাড়ের পূর্ণাঙ্গ গাইড।",
   excerptEn:
     "Authoritative directory of top cardiologists, chest pain emergency triage, CCU facilities, Echo/ECG/ETT costs, and 24/7 cardiac ambulance hotlines in Feni.",
   category: "cardiology-guide",
   categoryNameBn: "হৃদরোগ ও কার্ডিওলজি গাইড",
   categoryNameEn: "Cardiology & Heart Care",
   publishedDate: "2026-03-16",
-  modifiedDate: "2026-09-16",
+  modifiedDate: "2026-10-28",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -26,16 +26,22 @@ export const BEST_CARDIOLOGISTS_IN_FENI: BlogPost = {
   coverImage: "/images/blog/best-cardiologists-feni.webp",
   coverImageAlt: "Best Cardiologists & Heart Specialists in Feni Directory 2026 - Health Club",
   tags: [
+    "ফেনী হার্ট বিশেষজ্ঞ ডাক্তার",
+    "ফেনী হৃদরোগ বিশেষজ্ঞ ডাক্তার",
+    "কার্ডিওলজিস্ট ফেনী",
     "ফেনীর সেরা হৃদরোগ ডাক্তার",
     "ফেনী কার্ডিওলজিস্ট তালিকা",
     "Best Cardiologists in Feni",
     "ফেনী হার্ট ফাউন্ডেশন",
     "ফেনী সিসিইউ হাসপাতাল",
     "ফেনী ইকো টেস্ট খরচ",
-    "ফেনী ইটিটি টেস্ট",
     "Health Club Feni Cardiology",
   ],
   metaKeywords: [
+    "ফেনী হার্ট বিশেষজ্ঞ ডাক্তার",
+    "ফেনী হৃদরোগ বিশেষজ্ঞ ডাক্তার",
+    "কার্ডিওলজিস্ট ফেনী",
+    "ফেনী হার্ট ডাক্তার চেম্বার",
     "best cardiologist in feni",
     "feni heart specialist doctor",
     "feni heart foundation hospital",
@@ -47,10 +53,6 @@ export const BEST_CARDIOLOGISTS_IN_FENI: BlogPost = {
     "top heart doctors in feni",
     "ফেনীর সেরা হৃদরোগ ডাক্তার",
     "ফেনী কার্ডিওলজিস্ট তালিকা",
-    "ফেনী হার্ট ডাক্তার চেম্বার",
-    "ফেনী সিসিইউ আইসিইউ নম্বর",
-    "ফেনী ইকোকার্ডিওগ্রাফি খরচ",
-  
     "best cardiologists in feni",
     "heart specialists in feni",
     "best heart doctor in feni",
@@ -59,6 +61,52 @@ export const BEST_CARDIOLOGISTS_IN_FENI: BlogPost = {
     "heart foundation feni doctors",
     "feni cardiology chamber",
   ],
+  geoAnswerCapsule: {
+    directAnswerBn:
+      "ফেনীর শীর্ষ বিএমডিসি নিবন্ধিত হৃদরোগ বিশেষজ্ঞ ও কার্ডিওলজিস্টদের মধ্যে রয়েছেন ডা. আরমান বিন আবদুল্লাহ (ভাইটাল রিসার্চ), সহকারী অধ্যাপক ডা. গোলাম সদরুদ্দীন শামীম (ফেনী ক্লিনিক), ডা. সাহাব উদ্দিন আহমেদ (সদর হাসপাতাল) এবং ডা. হুমায়ুন কবির। বিশেষজ্ঞ কনসালটেশন ফি সাধারণত ৳৭০০-৳১,০০০ এবং ২৫০ শয্যা ফেনী সদর হাসপাতালের বহির্বিভাগে মাত্র ৳১০ সরকারি টিকেটে সেবা পাওয়া যায়।",
+    directAnswerEn:
+      "Top BMDC-registered cardiologists and heart specialists in Feni include Dr. Arman Bin Abdullah (Vital Research), Asst. Prof. Dr. Golam Sadruddin Shamim (Feni Clinic), Dr. Sahab Uddin Ahmed (Sadar Hospital), and Dr. Humayun Kabir. Consultation fees range from ৳700 to ৳1,000, with government OPD care available at ৳10.",
+    quickTakeawaysBn: [
+      "ফেনীর প্রধান কার্ডিওলজি চেম্বারগুলো এসএসকে রোড, ট্রাঙ্ক রোড ও মহিপাল জংশনে অবস্থিত।",
+      "তীব্র বুকে ব্যথা, বুক ধড়ফড় বা হার্ট অ্যাটাকের লক্ষণ দেখা দিলে ফেনী সদর হাসপাতাল বা ন্যাশনাল হার্ট ফাউন্ডেশনের সিসিইউ ইউনিটে দ্রুত যেতে হবে।",
+      "২৫০ শয্যা জেলা সদর হাসপাতালের কার্ডিওলজি ওপিডি কাউন্টারে মাত্র ১০ টাকার সরকারি টিকেটে কনসালটেন্ট সেবা পাওয়া যায়।",
+      "ইসিজি, ২ডি কালার ডপলার ইকো এবং ট্রোপোনিন-আই টেস্টের মাধ্যমে হার্টের কার্যক্ষমতা ও ব্লকেজ প্রাথমিক মূল্যায়ন করা যায়।",
+      "হেলথ ক্লাব মেম্বার কার্ড প্রদর্শন করলে পার্টনার ডায়াগনস্টিক সেন্টারে ইকো, ইটিটি, ইসিজি ও লিপিড প্রোফাইল টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    ],
+    referenceFees: [
+      {
+        serviceNameBn: "কার্ডিওলজিস্ট কনসালটেশন ফি",
+        serviceNameEn: "Cardiologist Consultation Fee",
+        regularPriceRangeBn: "৳৭০০ - ৳১,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "ডিজিটাল ১২-লিড ইসিজি (Digital 12-Lead ECG)",
+        serviceNameEn: "Digital 12-Lead ECG",
+        regularPriceRangeBn: "৳২০০ - ৳৪০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "২ডি কালার ডপলার ইকোকার্ডিওগ্রাফি (2D Echo)",
+        serviceNameEn: "2D Color Doppler Echocardiography",
+        regularPriceRangeBn: "৳১,৫০০ - ৳২,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "এক্সারসাইজ টলারেন্স টেস্ট (ETT / Treadmill Test)",
+        serviceNameEn: "Exercise Tolerance Test (ETT)",
+        regularPriceRangeBn: "৳২,৫০০ - ৳৩,৫০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+      {
+        serviceNameBn: "লিপিড প্রোফাইল ও ট্রোপোনিন-আই টেস্ট",
+        serviceNameEn: "Lipid Profile & Troponin-I Test",
+        regularPriceRangeBn: "৳১,২০০ - ৳২,০০০",
+        discountBadgeBn: "১০-৩০% মেম্বার ছাড়",
+      },
+    ],
+    verifiedNoteBn: "তথ্য পর্যালোচনা: হেলথ ক্লাব এডিটোরিয়াল টিম • হালনাগাদ: ২০২৬ • ফেনী সদর",
+  },
   keyHighlightsBn: [
     "ফেনীর শীর্ষ কার্ডিওলজিস্ট ও হৃদরোগ বিশেষজ্ঞদের (MD Cardiology, FCPS, D-Card) যাচাইকৃত চেম্বার শিডিউল ও সরাসরি সিরিয়াল নম্বর।",
     "হঠাৎ তীব্র বুকে ব্যথা বা হার্ট অ্যাটাকের লক্ষণ দেখা দিলে প্রথম ১০ মিনিটের জীবনরক্ষাকারী গোল্ডেন আওয়ার প্রোটোকল।",
@@ -264,6 +312,14 @@ export const BEST_CARDIOLOGISTS_IN_FENI: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "ফেনীতে শীর্ষ হৃদরোগ ও কার্ডিওলজিস্ট বিশেষজ্ঞ ডাক্তার কারা এবং চেম্বার কোথায়?",
+      questionEn: "Who are the top cardiologists in Feni and where are their chambers?",
+      answerBn:
+        "ফেনীর শীর্ষ কার্ডিওলজিস্টদের মধ্যে রয়েছেন ডা. আরমান বিন আবদুল্লাহ (ভাইটাল রিসার্চ ইউনিট ১ ও ২), সহকারী অধ্যাপক ডা. গোলাম সদরুদ্দীন শামীম (ফেনী ক্লিনিক), ডা. সাহাব উদ্দিন আহমেদ (২৫০ শয্যা জেনারেল হাসপাতাল বহির্বিভাগ) এবং ডা. হুমায়ুন কবির (নিরাময় ডায়াগনস্টিক)। সরাসরি সিরিয়াল বুকিং ও চেম্বার শিডিউলের জন্য তাঁদের অফিসিয়াল চেম্বার নম্বরে যোগাযোগ করা যায়। এছাড়া হেলথ ক্লাবের মাধ্যমে পার্টনার ল্যাবে ইকো, ইটিটি ও ইসিজি টেস্টে ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+      answerEn:
+        "Top cardiologists in Feni include Dr. Arman Bin Abdullah (Vital Research), Asst. Prof. Dr. Golam Sadruddin Shamim (Feni Clinic), Dr. Sahab Uddin Ahmed (Sadar Hospital), and Dr. Humayun Kabir. Direct bookings and 10-30% cardiac investigation savings are available via Health Club.",
+    },
     {
       questionBn: "হার্ট অ্যাটাকের লক্ষণ দেখা দিলে প্রথম ১০ মিনিটে কী কী পদক্ষেপ নেওয়া উচিত?",
       questionEn: "What are the immediate first aid steps during a suspected heart attack?",
