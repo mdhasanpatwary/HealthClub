@@ -3782,3 +3782,85 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`yarn lint`, 0 errors, 0 warnings).
        - Passed Next.js production build (`yarn build`, 500/500 static pages).
+
+---
+
+## 🚀 Phase 37: 10,000 Daily Organic Traffic Roadmap — Health Tools Unbundling, Lab Reports & Disease Prevention Engine (TODO-377 to TODO-383)
+
+- [x] **TODO-377**: **Unbundle Health Tools into Dedicated High-Ranking Routes (Pregnancy EDD, BMI, Calorie, BP & Water Intake)**
+  - **Priority**: High (P1 - High-Volume Nationwide Intent & Standalone Tool Landing Pages)
+  - **Files**: `src/app/health-tools/pregnancy-calculator/page.tsx`, `src/app/health-tools/pregnancy-calculator/pregnancySeo.ts`, `src/app/health-tools/bmi-calculator/page.tsx`, `src/app/health-tools/bmi-calculator/bmiSeo.ts`, `src/app/health-tools/calorie-calculator/page.tsx`, `src/app/health-tools/calorie-calculator/calorieSeo.ts`, `src/app/health-tools/water-intake-calculator/page.tsx`, `src/app/health-tools/water-intake-calculator/waterSeo.ts`, `src/app/health-tools/blood-pressure-evaluator/page.tsx`, `src/app/health-tools/blood-pressure-evaluator/bpDiabetesSeo.ts`, `src/app/health-tools/components/HealthToolsNavGrid.tsx`, `src/app/health-tools/page.tsx`, `src/app/sitemap.ts`, `todo.md`
+  - **Details**:
+    1. **Unbundled 5 Dedicated Tool Routes**:
+       - Created standalone high-ranking URLs:
+         - `/health-tools/pregnancy-calculator` (গর্ভকালীন প্রসবের সম্ভাব্য তারিখ EDD ও সপ্তাহ হিসাব)
+         - `/health-tools/bmi-calculator` (বাংলা বিএমআই ও আদর্শ ওজন নির্ণয়)
+         - `/health-tools/calorie-calculator` (দৈনিক ক্যালোরি চাহিদা ও বিএমআর)
+         - `/health-tools/water-intake-calculator` (দৈনিক পানির চাহিদা ক্যালকুলেটর)
+         - `/health-tools/blood-pressure-evaluator` (রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল)
+    2. **GEO & AEO Conversational Direct Answer Structure (BLUF)**:
+       - Structured 45-60 word Bengali direct answer capsules under primary H2s across all 5 tool pages for Google AI Overviews, Perplexity, and ChatGPT search citations.
+       - Built comprehensive natural conversational voice query FAQ schemas (`FAQPage`, `BreadcrumbList`, `WebApplication`) for all tools.
+    3. **Clinical Cut-Offs & Benchmark Tables**:
+       - Injected authoritative benchmark tables (WHO South Asian BMI ranges, Mifflin-St Jeor TDEE deficit goals, weight-to-water hydration guidelines, AHA blood pressure stages, ADA fasting/post-prandial blood sugar cut-offs, Pregnancy trimesters).
+    4. **Contextual Cross-Linking & Navigation Grid**:
+       - Built reusable `<HealthToolsNavGrid />` allowing one-click cross-navigation across all 6 tools with distinct category color tokens and badges.
+       - Connected tool results with relevant specialist doctor directories (Gynecology, Medicine, Nephrology, Cardiology) featuring strictly `"১০-৩০% মেম্বার ছাড়"` benefits.
+    5. **Static Site Generation (SSG) & Search Indexing**:
+       - All 5 routes configured with `dynamic = "force-static"` and `revalidate = false` (0 CPU overhead, 0 durable ISR writes).
+       - Added all 5 URLs to `sitemap.ts` with top 0.95 priority.
+    6. **Compliance & Quality Assurance**:
+       - All 12 newly authored and modified files strictly remain under the 500-line limit: `HealthToolsTabNav.tsx` (95 lines), `HealthToolsNavGrid.tsx` (152 lines), `pregnancy-calculator/page.tsx` (230 lines), `pregnancySeo.ts` (112 lines), `bmi-calculator/page.tsx` (230 lines), `bmiSeo.ts` (111 lines), `calorie-calculator/page.tsx` (230 lines), `calorieSeo.ts` (112 lines), `water-intake-calculator/page.tsx` (230 lines), `waterSeo.ts` (111 lines), `blood-pressure-evaluator/page.tsx` (238 lines), `bpDiabetesSeo.ts` (112 lines), `health-tools/page.tsx` (313 lines), `sitemap.ts` (268 lines).
+       - Zero direct discounted Taka amounts in pricing tables (strictly `"১০-৩০% মেম্বার ছাড়"`).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Next.js production build (`npm run build`, 505/505 static pages generated successfully).
+
+- [ ] **TODO-378**: **Nationwide Diagnostic Lab Report Interpretation Guides (CBC, Creatinine, Lipid, SGPT, Urine R/E)**
+  - **Priority**: High (P1 - Mass Organic Search Volume, Zero-Click Answers & Featured Snippet Dominance)
+  - **Files**: `src/data/blog/posts/cbcReportGuide.ts` (or expand existing `feniCbcBloodTestGuide.ts` to national intent), `src/data/blog/posts/creatinineKidneyReportGuide.ts`, `src/data/blog/posts/lipidProfileCholesterolGuide.ts`, `src/data/blog/posts/sgptLiverReportGuide.ts`, `src/data/blog/posts/urineReportGuide.ts`, `src/data/blog/blogPosts.ts`, `todo.md`
+  - **Details**:
+    1. Target massive national queries: *"সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম / হিমোগ্লোবিন কমে গেলে করণীয়"*, *"রক্তে ক্রিয়েটিনিন বাড়ার কারণ ও কমানোর উপায়"*, *"লিপিড প্রোফাইল নরমাল রেঞ্জ ও ট্রাইগ্লিসারাইড কমানোর উপায়"*, *"SGPT বেড়ে যাওয়ার কারণ ও লিভার সুরক্ষা"*, *"ইউরিন ইনফেকশন টেস্ট ও পাস সেল থাকার অর্থ"*.
+    2. Format clean, mobile-responsive HTML comparison tables of normal ranges (পুরুষ, মহিলা, শিশু) and actionable lifestyle/diet guidelines.
+    3. Implement AEO/GEO direct answer capsules (BLUF), `FAQPage` schema, and contextual cross-links to Feni specialist doctors and diagnostic centers (`"১০-৩০% মেম্বার ছাড়"` strictly text-based).
+
+- [ ] **TODO-379**: **High-Search Diet & Disease Management Guides (Diabetes, Fatty Liver, Kidney, Uric Acid)**
+  - **Priority**: Medium-High (P2 - Evergreen Lifestyle Search Volume & Patient Empowerment)
+  - **Files**: `src/data/healthTipsData.ts`, `src/data/health-tips/nutritionDietTips.ts`, `src/data/blog/posts/diabetesDietChartGuide.ts`, `src/data/blog/posts/fattyLiverDietGuide.ts`, `src/data/blog/posts/uricAcidDietGuide.ts`, `todo.md`
+  - **Details**:
+    1. Author comprehensive diet and lifestyle charts for high-search chronic conditions in Bangladesh:
+       - *"ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত)"*
+       - *"ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা ও প্রতিকার"*
+       - *"ইউরিক এসিডের লক্ষণ ও নিষিদ্ধ খাবার তালিকা"*
+       - *"উচ্চ রক্তচাপ কমানোর সহজ উপায় ও ড্যাশ ডায়েট"*
+    2. Provide downloadable meal plans, printable PDF summary integration, and BMDC-verified medical E-E-A-T disclaimers.
+
+- [ ] **TODO-380**: **Common Medicine & Generic Information Library (Usage, Dose Rules & Side Effects)**
+  - **Priority**: Medium (P2 - Search Volume Capture for Daily OTC & Prescription Drugs)
+  - **Files**: `src/data/medicineGuideData.ts`, `src/app/medicines/[slug]/page.tsx` (or rich health-tips subcategory), `todo.md`
+  - **Details**:
+    1. Create authoritative, safe, doctor-reviewed information sheets for common medications searched daily in Bangladesh: Paracetamol (Napa/Ace), Omeprazole/Esomeprazole (Seclo/Sergel/Pantonix), Montelukast (Monas/Montene), ORS (স্যালাইন খাওয়ার সঠিক নিয়ম), Antihistamines (Fexo/Bilastine).
+    2. Strictly feature mandatory medical warnings: *"ডাক্তারের পরামর্শ ছাড়া কোনো অ্যান্টিবায়োটিক বা প্রেসক্রিপশন ওষুধ সেবন করবেন না"*, safe pregnancy usage categories, age-based dose cautions, and common side effects.
+
+- [ ] **TODO-381**: **Google Search Console (GSC) Low-Hanging Fruit Optimization & CTR Booster (Positions 5-20 to Top 3)**
+  - **Priority**: High (P1 - Immediate Click Growth from Existing Search Impressions)
+  - **Files**: `src/data/blog/posts/*.ts`, `src/app/consultants/[slug]/page.tsx`, `todo.md`
+  - **Details**:
+    1. Analyze GSC queries ranking between position 5 and 20 with high impressions (>1,000 imp) but low CTR (<2%).
+    2. Revamp page meta titles and snippets with high-CTR Bengali hooks (e.g., current year ২০২৬, স্পষ্ট খরচ ও চেম্বার সময়সূচী, মেম্বার ডিসকাউন্ট বেনিফিট).
+    3. Update page intro sections with direct answer capsules to win Google "Featured Snippet" / "Position Zero" and Google AI Overviews.
+
+- [ ] **TODO-382**: **Google Discover Image & Mobile Editorial Standards Engine (Viral Mobile Traffic)**
+  - **Priority**: Medium (P2 - Tapping into Passive Mobile Feed Traffic)
+  - **Files**: `src/lib/seo/openGraphHelper.ts`, `src/components/seo/JsonLd.tsx`, `public/images/blog/`, `todo.md`
+  - **Details**:
+    1. Configure Google Discover image compliance: ensure all new articles declare `max-image-preview:large` in robots meta and provide high-resolution 16:9 aspect ratio WebP hero images (minimum 1200px width).
+    2. Implement seasonal and trending health alerts (e.g., ডেঙ্গু প্রতিরোধ ও প্লাটিলেট বৃদ্ধি, ঋতু পরিবর্তনের সর্দি-কাশি, তীব্র শীতে প্রবীণদের যত্ন) with fast-loading mobile layouts.
+
+- [ ] **TODO-383**: **Regional Corridor Expansion (Greater Noakhali, Lakshmipur & Cumilla Border Patient Guides)**
+  - **Priority**: Medium (P2 - Expanding Beyond Feni Sadar to Regional Referral Catchment)
+  - **Files**: `src/data/blog/posts/chauddagramPatientGuide.ts`, `src/data/blog/posts/senbagPatientGuide.ts`, `src/data/blog/posts/companiganjPatientGuide.ts`, `todo.md`
+  - **Details**:
+    1. Capture regional border queries from patients traveling to Feni city for healthcare: *"চৌদ্দগ্রাম থেকে ফেনী ডাক্তার সিরিয়াল"*, *"সেনবাগ থেকে ফেনী প্রাইভেট হাসপাতাল যাতায়াত ও টেস্ট"*, *"কোম্পানীগঞ্জ রোগীর ফেনী টেস্ট গাইড"*.
+    2. Emphasize that Health Club partner facility discounts (`"১০-৩০% মেম্বার ছাড়"`) apply directly at contracted hospitals and labs located in Feni Sadar.
+

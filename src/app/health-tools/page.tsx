@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
-import { BmiCalculator } from "./components/BmiCalculator";
-import { WaterIntakeCalculator } from "./components/WaterIntakeCalculator";
-import { CalorieCalculator } from "./components/CalorieCalculator";
-import { PregnancyCalculator } from "./components/PregnancyCalculator";
-import { BpDiabetesEvaluator } from "./components/BpDiabetesEvaluator";
 import { HealthReportExportButton } from "./components/HealthReportExportButton";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Calculator, Scale, Droplet, Flame, Baby, HeartPulse, Stethoscope, ArrowRight, FlaskConical } from "lucide-react";
+import { HealthToolsNavGrid } from "./components/HealthToolsNavGrid";
+import { HealthToolsTabNav } from "./components/HealthToolsTabNav";
+import { Calculator, Stethoscope, ArrowRight, FlaskConical } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -227,70 +223,16 @@ export default function HealthToolsPage() {
         </div>
       </div>
 
-      {/* Main Hub Tabs */}
+      {/* Main Tools Container */}
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-12 pb-28 sm:pb-16">
-        <Tabs defaultValue="bmi" className="w-full space-y-6 sm:space-y-8">
-          {/* Mobile Sticky Tab Navigator */}
-          <div className="sticky top-14 min-[992px]:top-16 z-30 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 py-2 sm:py-0 bg-background/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-b sm:border-b-0 border-border/40 sm:flex sm:justify-center">
-            <TabsList className="flex justify-start sm:justify-center items-center overflow-x-auto overflow-y-hidden sm:overflow-visible no-scrollbar scroll-smooth w-full sm:grid sm:grid-cols-5 max-w-3xl sm:mx-auto h-auto group-data-horizontal/tabs:h-auto p-1.5 bg-muted/90 rounded-2xl gap-1.5 sm:gap-1 border border-border/60 shadow-xs touch-pan-x">
-              <TabsTrigger
-                value="bmi"
-                className="shrink-0 min-w-[100px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm"
-              >
-                <Scale className="h-4 w-4 shrink-0" />
-                <span>বিএমআই</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="bp-diabetes"
-                className="shrink-0 min-w-[125px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-rose-600 data-[state=active]:shadow-sm"
-              >
-                <HeartPulse className="h-4 w-4 shrink-0" />
-                <span>রক্তচাপ ও সুগার</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="water"
-                className="shrink-0 min-w-[105px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-cyan-600 data-[state=active]:shadow-sm"
-              >
-                <Droplet className="h-4 w-4 shrink-0" />
-                <span>পানির চাহিদা</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="calories"
-                className="shrink-0 min-w-[100px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-orange-600 data-[state=active]:shadow-sm"
-              >
-                <Flame className="h-4 w-4 shrink-0" />
-                <span>ক্যালোরি</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="pregnancy"
-                className="shrink-0 min-w-[125px] sm:min-w-0 rounded-xl text-xs sm:text-sm font-bold py-2.5 px-3 flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap data-[state=active]:bg-background data-[state=active]:text-pink-600 data-[state=active]:shadow-sm"
-              >
-                <Baby className="h-4 w-4 shrink-0" />
-                <span>গর্ভকালীন ইডিডি</span>
-              </TabsTrigger>
-            </TabsList>
-          </div>
+        {/* Sticky Link-Based Tab Navigator */}
+        <HealthToolsTabNav activeTool="all" />
 
-          <TabsContent value="bmi" className="pt-1 sm:pt-2 outline-none">
-            <BmiCalculator />
-          </TabsContent>
-
-          <TabsContent value="bp-diabetes" className="pt-1 sm:pt-2 outline-none">
-            <BpDiabetesEvaluator />
-          </TabsContent>
-
-          <TabsContent value="water" className="pt-1 sm:pt-2 outline-none">
-            <WaterIntakeCalculator />
-          </TabsContent>
-
-          <TabsContent value="calories" className="pt-1 sm:pt-2 outline-none">
-            <CalorieCalculator />
-          </TabsContent>
-
-          <TabsContent value="pregnancy" className="pt-1 sm:pt-2 outline-none">
-            <PregnancyCalculator />
-          </TabsContent>
-        </Tabs>
+        {/* Dedicated Health Tools Directory */}
+        <HealthToolsNavGrid
+          title="সকল ফ্রি ডিজিটাল স্বাস্থ্য ক্যালকুলেটর"
+          description="আপনার শারীরিক স্বাস্থ্য, পুষ্টি ও বিভিন্ন প্যারামিটার সহজে পরিমাপ করতে নিচের যেকোনো একটি টুল নির্বাচন করুন।"
+        />
 
         {/* Diagnostic Test Cost & Savings Calculator Promo Banner */}
         <div className="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary/15 via-emerald-500/10 to-card border border-primary/25 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xs">

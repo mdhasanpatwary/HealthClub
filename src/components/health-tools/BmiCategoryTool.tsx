@@ -395,7 +395,7 @@ export function BmiCategoryTool() {
                 দৈনিক ক্যালোরি ও পানি পানের হিসাব জানতে চান?
               </span>
               <Link
-                href="/health-tools?tab=bmi"
+                href="/health-tools/bmi-calculator"
                 className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1 ml-auto"
               >
                 <span>সম্পূর্ণ বিএমআই ও ক্যালোরি টুলে যান</span>

@@ -278,7 +278,7 @@ export function BloodPressureCategoryTool() {
                 লিপিড প্রোফাইল ও ডায়াবেটিস গ্লুকোজ মূল্যায়ন করতে চান?
               </span>
               <Link
-                href="/health-tools?tab=bp-evaluator"
+                href="/health-tools/blood-pressure-evaluator"
                 className="text-rose-600 dark:text-rose-400 font-bold hover:underline inline-flex items-center gap-1 ml-auto"
               >
                 <span>সম্পূর্ণ রক্তচাপ ও ডায়াবেটিস টুলে যান</span>
