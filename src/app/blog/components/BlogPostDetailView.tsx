@@ -32,6 +32,7 @@ import { getHighDensityBlogFaqs } from "@/app/blog/utils/blogAeoFaqUtils";
 import { BlogMarkdownParagraphs } from "./BlogMarkdownParagraphs";
 import { BlogSelectionGuideSection } from "./BlogSelectionGuideSection";
 import { LabReportInterpretationSection } from "./LabReportInterpretationSection";
+import { DietPlanSection } from "./DietPlanSection";
 import {
   formatAeoOverviewHeading,
   formatAeoEmergencyHeading,
@@ -253,6 +254,11 @@ export function BlogPostDetailView({
               {/* Lab Report Interpretation & Normal Reference Ranges Table */}
               {post.labReportInterpretationBn && (
                 <LabReportInterpretationSection data={post.labReportInterpretationBn} />
+              )}
+
+              {/* Diet & Disease Management Meal Plan */}
+              {post.dietPlanBn && (
+                <DietPlanSection data={post.dietPlanBn} />
               )}
 
               {/* Overview / Detailed Context with intro paragraphs */}

@@ -93,6 +93,11 @@ Always use the following color variables or class equivalents:
   - In sub-district / upazila blog guides outside Feni Sadar, do NOT show "হেলথ ক্লাব সুবিধা" (Health Club Benefit) columns in local test fee tables (`showBenefitColumn={false}`).
   - Clearly state in upazila content that Health Club member discount benefits (10-30%) apply when patients are referred to verified partner facilities located in **Feni Sadar**.
 
+### Medical Review Attribution Standards ('মেডিকেল তথ্য পর্যালোচনা করেছেন:')
+- **Strictly No Individual Doctor Names in Reviewer Attribution**: Under 'মেডিকেল তথ্য পর্যালোচনা করেছেন:' (Medical Information Reviewed By) or any article, guide, or content reviewer section, NEVER display, assign, or attach any individual doctor's name or personal doctor endorsement.
+- **Always 'Health Club Editorial Team'**: Reviewer attribution must ALWAYS be displayed as **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (Bengali) / **"Health Club Editorial Team"** (English) across all time and all content without exception.
+- **Schema.org Structured Data**: The `reviewedBy` field in Schema.org JSON-LD must always be structured as an `Organization` representing Health Club Editorial Team (e.g. `@type: "Organization"`, `name: "হেলথ ক্লাব এডিটোরিয়াল টিম"`, `alternateName: "Health Club Editorial Team"`, `url: ".../about-us"`). Never output `@type: "Physician"` with an individual doctor's name for article reviews.
+
 ### Blog Architecture & Database-Driven Standards
 - **Database Storage for Blog Posts**: All blog posts must be stored in the database (`BlogPost` model/table) rather than creating multiple separate static TypeScript files per post (`*Pricing.ts`, `*ComparisonTable.ts`, `*Centers.ts`, `*Guide.ts`). Do NOT spawn new static TypeScript data files when adding or updating articles.
 - **Lightweight Card Projection for `/blog` Listing**: The `/blog` directory and search listing page must ONLY query and load lightweight card metadata (`BlogPostCardItem` containing `slug`, `titleBn`, `titleEn`, `excerptBn`, `category`, `coverImage`, `readTimeBn`, `publishedDate`, facility counts) via Prisma `select`. Never fetch or deserialize full post bodies, detailed pricing tables, comparison matrices, or extensive hospital reviews on the listing page to prevent excessive memory usage and database egress.
@@ -117,7 +122,7 @@ Modern users increasingly discover healthcare information through AI software an
   - All public pages, articles, and directory hubs must be rendered via React Server Components (RSC) to serve 100% crawlable, pure HTML. AI search bots (`GPTBot`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`, `GrokBot`, `OAI-SearchBot`) must never receive blank client-rendered JavaScript shells.
   - Maintain and synchronize `public/llms.txt` and `public/llms-full.txt` knowledge bases with structured, up-to-date markdown representing all platform doctors, partner facilities, test pricing, and emergency helplines.
 - **Verifiable Medical E-E-A-T & Citations**:
-  - Every medical article must feature doctor fact-checking attribution (`reviewedBy: Physician`), author credentials, verified BMDC references, editorial policy links, and dynamic modification dates (`dateModified`) to earn authoritative AI citation.
+  - Every medical article must feature Health Club Editorial Team review attribution (`reviewedBy: Organization`), editorial policy links, verified clinical protocol references (WHO, DGHS, BMDC guidelines), and dynamic modification dates (`dateModified`) to earn authoritative AI citation.
 
 #### 2. Answer Engine Optimization (AEO) Standards (for Voice & Zero-Click Answers)
 - **Conversational Query Headings**: Frame H2 and H3 headings as natural questions people speak or ask in conversational Bengali & English (e.g. *"ফেনীতে এমআরআই টেস্টের খরচ কত?"*, *"শুক্রবার ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন?"*, *"Health Club মেম্বারশিপ কীভাবে নিব?"*).

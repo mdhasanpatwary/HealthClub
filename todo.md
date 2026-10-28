@@ -3837,16 +3837,38 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Partner hospital scope strictly bound to Feni Sadar.
        - Zero TypeScript compiler errors (`npx tsc --noEmit`), zero ESLint errors (`npm run lint`), and Next.js production build (`npm run build`) succeeded across 502 static routes.
 
-- [ ] **TODO-379**: **High-Search Diet & Disease Management Guides (Diabetes, Fatty Liver, Kidney, Uric Acid)**
+- [x] **TODO-379**: **High-Search Diet & Disease Management Guides (Diabetes, Fatty Liver, Kidney, Uric Acid)**
   - **Priority**: Medium-High (P2 - Evergreen Lifestyle Search Volume & Patient Empowerment)
-  - **Files**: `src/data/healthTipsData.ts`, `src/data/health-tips/nutritionDietTips.ts`, `src/data/blog/posts/diabetesDietChartGuide.ts`, `src/data/blog/posts/fattyLiverDietGuide.ts`, `src/data/blog/posts/uricAcidDietGuide.ts`, `todo.md`
+  - **Files**: `src/types/dietPlan.ts`, `src/types/blog.ts`, `src/app/blog/components/DietPlanSection.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/healthTipsData.ts`, `src/data/health-tips/nutritionDietTips.ts`, `src/data/blog/posts/diabetesDietChartGuide.ts`, `src/data/blog/posts/fattyLiverDietGuide.ts`, `src/data/blog/posts/uricAcidDietGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `todo.md`
   - **Details**:
-    1. Author comprehensive diet and lifestyle charts for high-search chronic conditions in Bangladesh:
-       - *"ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত)"*
-       - *"ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা ও প্রতিকার"*
-       - *"ইউরিক এসিডের লক্ষণ ও নিষিদ্ধ খাবার তালিকা"*
-       - *"উচ্চ রক্তচাপ কমানোর সহজ উপায় ও ড্যাশ ডায়েট"*
-    2. Provide downloadable meal plans, printable PDF summary integration, and BMDC-verified medical E-E-A-T disclaimers.
+    1. **Authored 3 Dedicated Pillar Disease & Diet Management Guides**:
+       - Diabetes Diet & Blood Sugar Control: *"ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬"* (`diabetesDietChartGuide.ts`)
+       - Fatty Liver Grade 1 & 2 Reversal: *"ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬"* (`fattyLiverDietGuide.ts`)
+       - High Uric Acid & Gout Diet: *"ইউরিক এসিডের লক্ষণ, নিষিদ্ধ খাবার তালিকা ও কমানোর সহজ খাদ্যতালিকা ২০২৬: গাউট ও বাতব্যথা প্রতিকার"* (`uricAcidDietGuide.ts`)
+    2. **Enriched High-Impact Nutrition & Diet Health Tips (`nutritionDietTips.ts`)**:
+       - Created 4 high-search lifestyle guides in the `"nutrition"` category:
+         - *"ডায়াবেটিস রোগীর খাদ্যতালিকা: সকাল, দুপুর ও রাতের আদর্শ খাবারের রুটিন"* (`diabetes-diet-chart-meal-timing`)
+         - *"ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ ও লিভার সুরক্ষার ঘরোয়া প্রতিকার"* (`fatty-liver-diet-grade-1-2-remedy`)
+         - *"ইউরিক এসিডের লক্ষণ, পিউরিন সমৃদ্ধ নিষিদ্ধ খাবার ও কমানোর সহজ খাদ্যতালিকা"* (`uric-acid-purine-diet-chart`)
+         - *"উচ্চ রক্তচাপ কমানোর সহজ উপায়: ড্যাশ ডায়েট চার্ট ও পটাশিয়াম সমৃদ্ধ খাবার"* (`hypertension-dash-diet-bp-control`)
+       - Integrated into `HEALTH_TIPS_ARTICLES` in `src/data/healthTipsData.ts`.
+    3. **Interactive & Printable Meal Plan UI Component (`DietPlanSection.tsx`)**:
+       - Engineered semantic, responsive client component rendering:
+         - 50-25-25 plate method and Mediterranean dietary models
+         - Time-slotted daily meal schedule cards (সকালের নাস্তা, মিড-মর্নিং, দুপুর, বিকেল, রাত, বেডটাইম) with portions and cautions
+         - Categorized 3-tier food comparison matrix (সম্পূর্ণ বর্জনীয় লাল তালিকা, পরিমিত খাবার হলুদ তালিকা, নিরাপদ ও উপকারী সবুজ তালিকা)
+         - One-click print / PDF download integration (`window.print()`) with print-optimized CSS rules
+         - BMDC-verified medical E-E-A-T disclaimers and link to editorial policy.
+       - Integrated cleanly into `BlogPostDetailView.tsx`.
+    4. **Edge Proxy Canonical Redirects & Aliases**:
+       - Registered 301 canonical redirects in `src/proxy.ts` and aliases in `src/data/blog/blogPosts.ts` for common short search queries: `/blog/diabetes-diet-chart`, `/blog/fatty-liver-diet-chart`, `/blog/uric-acid-diet-chart`.
+    5. **Compliance & Quality Assurance**:
+       - Strict 500-line code limit maintained across all 11 created/modified files: `dietPlan.ts` (37 lines), `blog.ts` (480 lines), `DietPlanSection.tsx` (324 lines), `BlogPostDetailView.tsx` (488 lines), `nutritionDietTips.ts` (178 lines), `healthTipsData.ts` (58 lines), `diabetesDietChartGuide.ts` (416 lines), `fattyLiverDietGuide.ts` (415 lines), `uricAcidDietGuide.ts` (410 lines), `blogPosts.ts` (190 lines), `proxy.ts` (304 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly bound to contracted partner facilities located in Feni Sadar.
+       - Passed TypeScript typecheck (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Next.js production build (`npm run build`, 502/502 static pages generated successfully).
 
 - [ ] **TODO-380**: **Common Medicine & Generic Information Library (Usage, Dose Rules & Side Effects)**
   - **Priority**: Medium (P2 - Search Volume Capture for Daily OTC & Prescription Drugs)

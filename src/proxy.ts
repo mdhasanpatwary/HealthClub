@@ -163,6 +163,9 @@ export async function proxy(req: NextRequest) {
       }
 
       const BLOG_ALIASES: Record<string, string> = {
+        "diabetes-diet-chart": "diabetes-diet-chart-bangladesh-guide",
+        "fatty-liver-diet-chart": "fatty-liver-grade-1-2-diet-guide",
+        "uric-acid-diet-chart": "uric-acid-symptoms-diet-chart-guide",
         "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
         "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
         "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",

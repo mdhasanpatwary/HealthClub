@@ -3,6 +3,7 @@ import { CHRONIC_CARE_HEALTH_TIPS } from "./health-tips/chronicCareTips";
 import { WELLNESS_HEALTH_TIPS } from "./health-tips/wellnessTips";
 import { SPECIALIZED_CARE_HEALTH_TIPS } from "./health-tips/specializedCareTips";
 import { CLINICAL_WELLNESS_HEALTH_TIPS } from "./health-tips/clinicalWellnessTips";
+import { NUTRITION_DIET_HEALTH_TIPS } from "./health-tips/nutritionDietTips";
 
 export type HealthCategoryType =
   | "general"
@@ -53,4 +54,5 @@ export const HEALTH_TIPS_ARTICLES: HealthTipArticle[] = [
   ...WELLNESS_HEALTH_TIPS,
   ...SPECIALIZED_CARE_HEALTH_TIPS,
   ...CLINICAL_WELLNESS_HEALTH_TIPS,
+  ...NUTRITION_DIET_HEALTH_TIPS,
 ];

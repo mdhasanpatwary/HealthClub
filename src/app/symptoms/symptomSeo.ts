@@ -125,14 +125,9 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
       name: item.titleBn,
     })),
     reviewedBy: {
-      "@type": "Physician",
-      name: "হেলথ ক্লাব মেডিকেল রিভিউ টিম (BMDC নিবন্ধিত চিকিৎসক প্যানেল)",
-      jobTitle: "Medical Review Board",
-      worksFor: {
-        "@type": "Organization",
-        name: "Health Club",
-        url: SITE_URL,
-      },
+      "@type": "Organization",
+      name: "হেলথ ক্লাব এডিটোরিয়াল টিম (Health Club Editorial Team)",
+      url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",

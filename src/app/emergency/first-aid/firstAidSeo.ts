@@ -171,16 +171,9 @@ export function generateFirstAidHubJsonLd(protocols: FirstAidProtocolItem[] = FI
       description: item.blufAnswerBn,
     })),
     reviewedBy: {
-      "@type": "Physician",
-      name: "ডা. মাহমুদ মোস্তফা",
-      jobTitle: "মেডিকেল অফিসার ও এমার্জেন্সি মেডিসিন স্পেশালিস্ট",
-      medicalSpecialty: "Emergency Medicine",
-      identifier: "BMDC Reg: A-84291",
-      worksFor: {
-        "@type": "Organization",
-        name: "Health Club Medical Advisory Board",
-        url: SITE_URL,
-      },
+      "@type": "Organization",
+      name: "হেলথ ক্লাব এডিটোরিয়াল টিম (Health Club Editorial Team)",
+      url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",

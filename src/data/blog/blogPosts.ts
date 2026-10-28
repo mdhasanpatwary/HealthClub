@@ -63,6 +63,9 @@ import { FENI_CATARACT_EYE_SURGERY_GUIDE } from "./posts/feniCataractEyeSurgeryG
 import { FENI_TONSIL_ADENOID_SURGERY_GUIDE } from "./posts/feniTonsilSurgeryGuide";
 import { FENI_APPENDIX_SURGERY_GUIDE } from "./posts/feniAppendixSurgeryGuide";
 import { FENI_PRIVATE_HOSPITALS_GUIDE } from "./posts/feniPrivateHospitalsGuide";
+import { DIABETES_DIET_CHART_GUIDE } from "./posts/diabetesDietChartGuide";
+import { FATTY_LIVER_DIET_GUIDE } from "./posts/fattyLiverDietGuide";
+import { URIC_ACID_DIET_GUIDE } from "./posts/uricAcidDietGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -71,6 +74,9 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  DIABETES_DIET_CHART_GUIDE,
+  FATTY_LIVER_DIET_GUIDE,
+  URIC_ACID_DIET_GUIDE,
   FENI_PRIVATE_HOSPITALS_GUIDE,
   FENI_APPENDIX_SURGERY_GUIDE,
   FENI_TONSIL_ADENOID_SURGERY_GUIDE,
@@ -138,6 +144,9 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
+  "diabetes-diet-chart": "diabetes-diet-chart-bangladesh-guide",
+  "fatty-liver-diet-chart": "fatty-liver-grade-1-2-diet-guide",
+  "uric-acid-diet-chart": "uric-acid-symptoms-diet-chart-guide",
   "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
   "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
   "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
