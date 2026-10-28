@@ -120,7 +120,7 @@ export function generateBlogJsonLd(
       alternateName: post.titleEn,
       description: post.excerptBn,
       abstract: post.excerptEn,
-      image: coverImageUrl,
+      image: [coverImageUrl],
       datePublished: getArticleIsoDate(post.publishedDate),
       dateModified: freshDateModified,
       inLanguage: ["bn-BD", "en-US"],

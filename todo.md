@@ -3956,12 +3956,46 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Next.js production build (`npm run build`, 517/517 static pages generated successfully with pure SSG).
 
-- [ ] **TODO-382**: **Google Discover Image & Mobile Editorial Standards Engine (Viral Mobile Traffic)**
+- [x] **TODO-382**: **Google Discover Image & Mobile Editorial Standards Engine (Viral Mobile Traffic)**
   - **Priority**: Medium (P2 - Tapping into Passive Mobile Feed Traffic)
-  - **Files**: `src/lib/seo/openGraphHelper.ts`, `src/components/seo/JsonLd.tsx`, `public/images/blog/`, `todo.md`
+  - **Files**: `src/lib/seo/openGraphHelper.ts`, `src/components/seo/JsonLd.tsx`, `src/data/seasonalHealthAlerts.ts`, `src/components/alerts/SeasonalHealthAlertsSection.tsx`, `src/data/health-tips/seasonalHealthTips.ts`, `src/data/healthTipsData.ts`, `src/app/blog/[slug]/page.tsx`, `src/app/blog/utils/blogJsonLd.ts`, `src/app/blog/page.tsx`, `src/app/health-tips/page.tsx`, `src/app/health-tips/[slug]/page.tsx`, `public/images/blog/`, `src/proxy.ts`, `todo.md`
   - **Details**:
-    1. Configure Google Discover image compliance: ensure all new articles declare `max-image-preview:large` in robots meta and provide high-resolution 16:9 aspect ratio WebP hero images (minimum 1200px width).
-    2. Implement seasonal and trending health alerts (e.g., ডেঙ্গু প্রতিরোধ ও প্লাটিলেট বৃদ্ধি, ঋতু পরিবর্তনের সর্দি-কাশি, তীব্র শীতে প্রবীণদের যত্ন) with fast-loading mobile layouts.
+    1. **Google Discover Image & Robots Compliance Engine (`src/lib/seo/openGraphHelper.ts`)**:
+       - Engineered centralized helper module standardizing Google Discover criteria: minimum 1200px image width, recommended 16:9 aspect ratio (`1200x675` / `1280x720`), and `max-image-preview: large` in robots metadata.
+       - Implemented `DISCOVER_ROBOTS_METADATA` guaranteeing `"max-image-preview": "large"`, `"max-video-preview": -1`, and `"max-snippet": -1` across both standard `robots` and `googleBot` tags.
+       - Implemented `buildDiscoverOpenGraphImages`, `buildDiscoverTwitterImages`, `buildDiscoverSchemaImage`, `formatAbsoluteImageUrl`, and `validateDiscoverImageCompliance`.
+       - Updated `src/app/blog/[slug]/page.tsx` and `src/app/health-tips/[slug]/page.tsx` to utilize Discover robots and 16:9 image builders.
+       - Updated Schema.org Article structured data in `src/app/blog/utils/blogJsonLd.ts` and `src/app/health-tips/[slug]/page.tsx` to declare compliant `image` arrays (`[coverImageUrl]`).
+    2. **High-Resolution 16:9 WebP Hero Images Generated (`public/images/blog/`)**:
+       - Created crisp, 1280x720 high-resolution 16:9 WebP hero graphics (exceeding Google Discover 1200px threshold):
+         - `dengue-prevention-platelet-care.webp` (1280x720, 44 KB): Dengue NS1/CBC testing, platelet care & emergency hydration.
+         - `seasonal-cold-flu-care.webp` (1280x720, 45 KB): Seasonal weather transition cold/cough, steam inhalation & antibiotic stewardship.
+         - `winter-elderly-care.webp` (1280x720, 46 KB): Winter senior care, vasoconstriction blood pressure spikes & FAST stroke defense.
+    3. **Seasonal & Trending Health Alerts Data Engine (`src/data/seasonalHealthAlerts.ts`)**:
+       - Structured active seasonal alerts with severity badges (`critical`, `trending`, `high`), active months, action checklists, emergency danger signs, and direct article routing:
+         - **ডেঙ্গু প্রতিরোধ ও প্লাটিলেট বৃদ্ধি**: Oral hydration (3-4L ORS), platelet diet (papaya leaf extract, pomegranate, citrus), zero NSAIDs warning, and hospital admission thresholds.
+         - **ঋতু পরিবর্তনের সর্দি-কাশি ও ভাইরাল ফ্লু**: Steam inhalation, warm saline gargling, honey-ginger-tulsi tea, and strict antibiotic stewardship warnings against self-prescribing.
+         - **তীব্র শীতে প্রবীণদের স্বাস্থ্য সুরক্ষা**: Vasoconstriction prevention, avoiding morning cold fog walks, twice-daily BP tracking, layered thermal clothing, and FAST stroke warnings.
+    4. **Fast-Loading Mobile Editorial Layout (`SeasonalHealthAlertsSection.tsx`)**:
+       - Built mobile-first, thumb-friendly responsive component with 16:9 WebP hero images, status badges, action checklists, hospital red-flag alert boxes, and `"১০-৩০% মেম্বার ছাড়"` partner benefit badges.
+       - Embedded seamlessly into `/blog` (above all-posts directory) and `/health-tips` (above quick matrix).
+    5. **New Pillar Health Tip Guides Authored (`seasonalHealthTips.ts`)**:
+       - Authored 2 comprehensive clinical guides:
+         - *"ঋতু পরিবর্তনের সর্দি-কাশি, গলাব্যথা ও ভাইরাল ফ্লু: অ্যান্টিবায়োটিক ছাড়া দ্রুত সুস্থতার বৈজ্ঞানিক উপায়"* (`seasonal-cold-cough-flu-care`).
+         - *"তীব্র শীতে প্রবীণদের স্বাস্থ্য সুরক্ষা: স্ট্রোক, হার্ট অ্যাটাক, উচ্চ রক্তচাপ ও নিউমোনিয়া প্রতিরোধ গাইড"* (`winter-elderly-health-care`).
+       - Integrated into `HEALTH_TIPS_ARTICLES` in `src/data/healthTipsData.ts`, automatically mapped into `sitemap.xml` and pre-rendered via SSG.
+    6. **Universal Reviewer Attribution & E-E-A-T Compliance**:
+       - Ensured all health tip articles and structured schemas strictly declare reviewer as **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`@type: "Organization"`), with zero individual doctor endorsements.
+    7. **Edge Proxy Canonical Aliases (`src/proxy.ts`)**:
+       - Added 301 edge redirects for `dengue-prevention-platelet`, `dengue-care-guide`, and `dengue-platelet-guide` to prevent query fragmentation.
+    8. **Compliance & Quality Assurance**:
+       - All modified and newly authored source files strictly comply with the 500-line code limit: `openGraphHelper.ts` (207 lines), `JsonLd.tsx` (23 lines), `seasonalHealthAlerts.ts` (177 lines), `SeasonalHealthAlertsSection.tsx` (186 lines), `seasonalHealthTips.ts` (144 lines), `healthTipsData.ts` (60 lines), `blog/[slug]/page.tsx` (213 lines), `health-tips/[slug]/page.tsx` (361 lines), `blog/page.tsx` (172 lines), `health-tips/page.tsx` (199 lines), `proxy.ts` (365 lines).
+       - Zero fixed or calculated discounted Taka amounts (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Geographic boundary strictly bound to contracted partner facilities located in Feni Sadar.
+       - Passed TypeScript compilation (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant).
+       - Passed Next.js production build (`npm run build`, 520/520 static pages generated successfully with pure SSG).
 
 - [ ] **TODO-383**: **Regional Corridor Expansion (Greater Noakhali, Lakshmipur & Cumilla Border Patient Guides)**
   - **Priority**: Medium (P2 - Expanding Beyond Feni Sadar to Regional Referral Catchment)

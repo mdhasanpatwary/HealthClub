@@ -9,6 +9,8 @@ import { BookOpen, Stethoscope, ArrowRight, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { DISCOVER_ROBOTS_METADATA } from "@/lib/seo/openGraphHelper";
+import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on health tips updates)
@@ -23,6 +25,7 @@ export async function generateMetadata() {
     alternates: {
       canonical: `${SITE_URL}/health-tips`,
     },
+    robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,
       description: ogDesc,
@@ -142,6 +145,9 @@ export default async function HealthTipsPage() {
 
       {/* Main Content Sections */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+        {/* Seasonal & Trending Health Alerts (Mobile First Carousel & Grid) */}
+        <SeasonalHealthAlertsSection />
+
         {/* Quick Emergency & Symptom Decision Matrix */}
         <HealthTipsQuickMatrix />
 

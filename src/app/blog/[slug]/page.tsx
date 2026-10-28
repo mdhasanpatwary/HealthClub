@@ -16,6 +16,11 @@ import { resolveBlogReviewer } from "../utils/blogReviewerUtils";
 import { computeBlogDateModified } from "../utils/blogDateFreshnessUtils";
 import { BlogStickyActionBar } from "../components/BlogStickyActionBar";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
+import {
+  DISCOVER_ROBOTS_METADATA,
+  buildDiscoverOpenGraphImages,
+  buildDiscoverTwitterImages,
+} from "@/lib/seo/openGraphHelper";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -75,18 +80,10 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   const fullBrandTitle = `${pageTitle} | হেলথ ক্লাব`;
 
-  const ogImageUrl = post.coverImage?.startsWith("http")
-    ? post.coverImage
-    : `${SITE_URL}${post.coverImage || "/opengraph-image.png"}`;
-
-  const articleImages = [
-    {
-      url: ogImageUrl,
-      width: 1200,
-      height: 630,
-      alt: post.coverImageAlt || fullBrandTitle,
-    },
-  ];
+  const articleImages = buildDiscoverOpenGraphImages(post.coverImage, {
+    alt: post.coverImageAlt || fullBrandTitle,
+  });
+  const twitterImages = buildDiscoverTwitterImages(post.coverImage);
 
   const allKeywords = Array.from(
     new Set([
@@ -114,17 +111,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     alternates: {
       canonical: `${SITE_URL}/blog/${post.slug}`,
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: fullBrandTitle,
       description,
@@ -141,7 +128,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       card: "summary_large_image",
       title: fullBrandTitle,
       description,
-      images: [ogImageUrl],
+      images: twitterImages,
     },
   };
 }

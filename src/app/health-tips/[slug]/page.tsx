@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   getHealthTipBySlugAction,
@@ -26,6 +27,11 @@ import { MedicalDisclaimer } from "../components/MedicalDisclaimer";
 import { getArticleReadingTime } from "@/lib/readingTime";
 import { SITE_URL } from "@/lib/siteConfig";
 import { getArticleIsoDate, formatArticleDate } from "@/lib/dateUtils";
+import {
+  DISCOVER_ROBOTS_METADATA,
+  buildDiscoverOpenGraphImages,
+  buildDiscoverTwitterImages,
+} from "@/lib/seo/openGraphHelper";
 
 // Pure static SSG: busted on-demand via updateTag("health-tips")
 export const revalidate = false;
@@ -53,6 +59,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   const ogTitle = `${article.titleBn} - হেলথ ক্লাব`;
   const description = article.excerptBn;
   const articleIsoDate = getArticleIsoDate(article.publishedDate);
+  const ogImageUrl = article.coverImage || "/opengraph-image.png";
 
   return {
     title: pageTitle,
@@ -60,6 +67,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     alternates: {
       canonical: `${SITE_URL}/health-tips/${article.slug}`,
     },
+    robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,
       description,
@@ -67,20 +75,13 @@ export async function generateMetadata({ params }: ArticlePageProps) {
       type: "article",
       publishedTime: articleIsoDate,
       modifiedTime: articleIsoDate,
-      images: [
-        {
-          url: `${SITE_URL}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: ogTitle,
-        },
-      ],
+      images: buildDiscoverOpenGraphImages(ogImageUrl, { alt: ogTitle }),
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: [`${SITE_URL}/og-image.png`],
+      images: buildDiscoverTwitterImages(ogImageUrl),
     },
     keywords: [
       article.titleBn,
@@ -147,13 +148,19 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       "@type": "MedicalWebPage",
       headline: article.titleBn,
       description: article.excerptBn,
-      image: `${SITE_URL}/og-image.png`,
+      image: [article.coverImage?.startsWith("http") ? article.coverImage : `${SITE_URL}${article.coverImage || "/og-image.png"}`],
       url: `${SITE_URL}/health-tips/${article.slug}`,
       mainEntityOfPage: `${SITE_URL}/health-tips/${article.slug}`,
       author: {
-        "@type": "Person",
-        name: article.authorBn,
-        jobTitle: "Physician / Medical Specialist",
+        "@type": "Organization",
+        name: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+        url: SITE_URL,
+      },
+      reviewedBy: {
+        "@type": "Organization",
+        name: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+        alternateName: "Health Club Editorial Team",
+        url: `${SITE_URL}/editorial-policy`,
       },
       publisher: {
         "@type": "Organization",
@@ -227,6 +234,24 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
       {/* Main Content Area */}
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Featured Hero Cover Image (16:9 Google Discover Eligible) */}
+        {article.coverImage && (
+          <div className="relative aspect-16/9 w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-muted shadow-xs">
+            <Image
+              src={article.coverImage}
+              alt={article.titleBn}
+              fill
+              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              quality={70}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 896px"
+              className="object-cover"
+            />
+          </div>
+        )}
+
         {/* Key Takeaways Box */}
         <div className="p-5 sm:p-6 rounded-3xl bg-primary/5 border border-primary/20 space-y-3">
           <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base font-heading">

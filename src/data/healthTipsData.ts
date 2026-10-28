@@ -4,6 +4,7 @@ import { WELLNESS_HEALTH_TIPS } from "./health-tips/wellnessTips";
 import { SPECIALIZED_CARE_HEALTH_TIPS } from "./health-tips/specializedCareTips";
 import { CLINICAL_WELLNESS_HEALTH_TIPS } from "./health-tips/clinicalWellnessTips";
 import { NUTRITION_DIET_HEALTH_TIPS } from "./health-tips/nutritionDietTips";
+import { SEASONAL_HEALTH_TIPS } from "./health-tips/seasonalHealthTips";
 
 export type HealthCategoryType =
   | "general"
@@ -34,6 +35,7 @@ export interface HealthTipArticle {
   contentBn: string[];
   contentEn: string[];
   relatedSpecialty: string;
+  coverImage?: string;
 }
 
 export const HEALTH_CATEGORIES = [
@@ -55,4 +57,5 @@ export const HEALTH_TIPS_ARTICLES: HealthTipArticle[] = [
   ...SPECIALIZED_CARE_HEALTH_TIPS,
   ...CLINICAL_WELLNESS_HEALTH_TIPS,
   ...NUTRITION_DIET_HEALTH_TIPS,
+  ...SEASONAL_HEALTH_TIPS,
 ];

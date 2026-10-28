@@ -2,6 +2,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { BLOG_FILTER_PILLS } from "@/data/blog/blogCategories";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { BlogSearchFilter } from "./components/BlogSearchFilter";
+import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 import {
   BookOpen,
   Hospital,
@@ -9,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { DISCOVER_ROBOTS_METADATA } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
@@ -24,17 +26,7 @@ export async function generateMetadata() {
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,
       description: ogDesc,
@@ -147,7 +139,10 @@ export default async function BlogPage() {
       {/* Header / Hero Section - 100% synchronous, instant FCP */}
       <BlogHeroSection />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-10">
+        {/* Seasonal & Trending Health Alerts (Mobile First Carousel & Grid) */}
+        <SeasonalHealthAlertsSection />
+
         <section
           aria-labelledby="all-articles-heading"
           className="space-y-6 [content-visibility:auto] [contain-intrinsic-size:1200px]"
