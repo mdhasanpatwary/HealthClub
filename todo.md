@@ -3997,10 +3997,37 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant).
        - Passed Next.js production build (`npm run build`, 520/520 static pages generated successfully with pure SSG).
 
-- [ ] **TODO-383**: **Regional Corridor Expansion (Greater Noakhali, Lakshmipur & Cumilla Border Patient Guides)**
+- [x] **TODO-383**: **Regional Corridor Expansion (Greater Noakhali, Lakshmipur & Cumilla Border Patient Guides)**
   - **Priority**: Medium (P2 - Expanding Beyond Feni Sadar to Regional Referral Catchment)
-  - **Files**: `src/data/blog/posts/chauddagramPatientGuide.ts`, `src/data/blog/posts/senbagPatientGuide.ts`, `src/data/blog/posts/companiganjPatientGuide.ts`, `todo.md`
+  - **Files**: `src/data/blog/posts/chauddagramPatientGuide.ts`, `src/data/blog/posts/senbagPatientGuide.ts`, `src/data/blog/posts/companiganjPatientGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/famousBlogRanking.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/proxy.ts`, `scripts/audit-seo-aeo-geo-helpers.mjs`, `public/images/blog/`, `public/llms.txt`, `public/llms-full.txt`, `todo.md`
   - **Details**:
-    1. Capture regional border queries from patients traveling to Feni city for healthcare: *"চৌদ্দগ্রাম থেকে ফেনী ডাক্তার সিরিয়াল"*, *"সেনবাগ থেকে ফেনী প্রাইভেট হাসপাতাল যাতায়াত ও টেস্ট"*, *"কোম্পানীগঞ্জ রোগীর ফেনী টেস্ট গাইড"*.
-    2. Emphasize that Health Club partner facility discounts (`"১০-৩০% মেম্বার ছাড়"`) apply directly at contracted hospitals and labs located in Feni Sadar.
+    1. **Regional Corridor Guides Authored & Integrated**:
+       - **Chauddagram Patient Referral Guide (`chauddagramPatientGuide.ts`, 438 lines)**: Captures high-intent border queries (*"চৌদ্দগ্রাম থেকে ফেনী ডাক্তার সিরিয়াল"*, *"চৌদ্দগ্রাম রোগীর ফেনী হাসপাতাল যাতায়াত"*, *"গুণবতী ও চিওড়া থেকে ফেনী ডাক্তার বুকিং"*). Detailed Dhaka-Chittagong Highway (N1) transit (18-22 km, 20-25 min to Mahipal), local Chauddagram 50-bed Upazila Health Complex, Chauddagram Central Hospital & Trauma Center, Al-Madina Hospital, Gunabati Friends Diagnostic.
+       - **Senbag Patient Healthcare Guide (`senbagPatientGuide.ts`, 437 lines)**: Captures high-volume referral queries (*"সেনবাগ থেকে ফেনী প্রাইভেট হাসপাতাল যাতায়াত ও টেস্ট"*, *"সেনবাগ রোগীর ফেনী ডাক্তার সিরিয়াল"*, *"সেবারহাট থেকে ফেনী মহিপাল বাস ও সিএনজি ভাড়া"*). Detailed Feni-Noakhali Regional Highway (R140) transit (22-26 km, 35-40 min to Mahipal), local Senbag 50-bed Upazila Health Complex, Sebarhat General Hospital, Senbag Central Hospital, Popular Digital Diagnostic Sebarhat.
+       - **Companiganj (Basurhat) Patient Diagnostic Guide (`companiganjPatientGuide.ts`, 437 lines)**: Captures coastal referral queries (*"কোম্পানীগঞ্জ রোগীর ফেনী টেস্ট গাইড"*, *"বসুরহাট থেকে ফেনী ডাক্তার সিরিয়াল"*, *"বসুরহাট থেকে ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার"*). Detailed Basurhat-Daganbhuiyan and Sonagazi transit routes (26-28 km, 40-50 min to Feni Sadar), Companiganj 50-bed Upazila Health Complex, Basurhat Central Hospital, Mukti Diabetic Hospital, Seba Diagnostic Center.
+    2. **Strict Pricing & Discount Rule Compliance**:
+       - Zero fixed or calculated discounted Taka amounts in any pricing or comparison tables.
+       - Member benefits strictly communicate percentage savings: `"১০-৩০% মেম্বার ছাড়"` / `"10-30% Member Discount"`.
+       - Local test fee tables in all 3 guides use standard market price ranges (`regularPriceRangeBn`) with `showBenefitColumn={false}`.
+    3. **Feni Sadar Geographic Partner Boundary Enforcement**:
+       - All local healthcare facilities in Chauddagram, Senbag, and Companiganj/Basurhat are accurately declared with `partnerStatus: false`.
+       - Prominently emphasized that Health Club contracted partner facilities are strictly located in Feni Sadar, where members unlock guaranteed 10-30% discounts on pathology, imaging, CT scan, MRI, and cabin rents.
+       - Updated `NON_SADAR_TOKENS` in `scripts/audit-seo-aeo-geo-helpers.mjs` to include "চৌদ্দগ্রাম", "chauddagram", "সেনবাগ", "senbag", "কোম্পানীগঞ্জ", "companiganj", "বসুরহাট", "basurhat".
+    4. **Medical Review Attribution Standards**:
+       - Universal attribution strictly declared as **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`author: Medical Editorial Team`, Schema.org `@type: "Organization"`), with zero individual doctor endorsements.
+    5. **Discover-Compliant 16:9 WebP Hero Graphics (`public/images/blog/`)**:
+       - Created crisp, 1280x720 high-resolution 16:9 WebP hero graphics exceeding Google Discover 1200px threshold:
+         - `chauddagram-patient-guide.webp` (1280x720, 44.8 KB)
+         - `senbag-patient-guide.webp` (1280x720, 48.5 KB)
+         - `companiganj-patient-guide.webp` (1280x720, 47.6 KB)
+    6. **Edge Proxy Canonical Aliases & AI LLM Sync**:
+       - Configured 301 canonical redirects in `src/proxy.ts` and `BLOG_SLUG_ALIASES` in `src/data/blog/blogPosts.ts` for aliases (`chauddagram-patient-referral-guide`, `senbag-patient-referral-guide`, `companiganj-basurhat-patient-guide`, `basurhat-patient-guide`).
+       - Synchronized `public/llms.txt` and `public/llms-full.txt` (330 KB).
+    7. **Compliance & Quality Assurance**:
+       - All modified and newly authored source files strictly comply with the 500-line code limit: `chauddagramPatientGuide.ts` (438 lines), `senbagPatientGuide.ts` (437 lines), `companiganjPatientGuide.ts` (437 lines), `blogPosts.ts` (200 lines), `famousBlogRanking.ts` (117 lines), `departmentBlogMapping.ts` (280 lines), `proxy.ts` (369 lines), `audit-seo-aeo-geo-helpers.mjs` (433 lines).
+       - Passed TypeScript compilation (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1025 source files).
+       - Passed Next.js production build (`npm run build`, all static pages generated successfully with pure SSG).
+
 

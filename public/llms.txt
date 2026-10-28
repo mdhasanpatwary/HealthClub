@@ -347,7 +347,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (67 Guides)
+### Published Medical & Facility Guides (70 Guides)
 
 - [ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/diabetes-diet-chart-bangladesh-guide)
 - [ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/fatty-liver-grade-1-2-diet-guide)
@@ -370,4 +370,4 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - [লিপিড প্রোফাইল রিপোর্ট পড়ার নিয়ম ২০২৬: কোলেস্টেরল ও ট্রাইগ্লিসারাইড কমানোর উপায় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-lipid-profile-cholesterol-test-guide)
 - [সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: স্বাভাবিক মান, প্লাটিলেট ও হিমোগ্লোবিন কমে গেলে করণীয় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-blood-test-cbc-cost-guide)
 
-*...এবং আরও 47টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 50টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*

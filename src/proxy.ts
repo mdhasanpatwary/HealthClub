@@ -174,6 +174,10 @@ export async function proxy(req: NextRequest) {
         "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
         "sgpt-liver-report-guide": "feni-liver-function-sgpt-test-guide",
         "urine-report-guide": "feni-urine-re-culture-test-guide",
+        "chauddagram-patient-referral-guide": "chauddagram-patient-guide",
+        "senbag-patient-referral-guide": "senbag-patient-guide",
+        "companiganj-basurhat-patient-guide": "companiganj-patient-guide",
+        "basurhat-patient-guide": "companiganj-patient-guide",
       };
 
       if (BLOG_ALIASES[subPath]) {

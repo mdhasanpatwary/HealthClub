@@ -13,6 +13,10 @@ const NON_SADAR_TOKENS = [
   "সোনাগাজী", "sonagazi",
   "পরশুরাম", "parshuram",
   "ফুলগাজী", "fulgazi",
+  "চৌদ্দগ্রাম", "chauddagram",
+  "সেনবাগ", "senbag",
+  "কোম্পানীগঞ্জ", "companiganj",
+  "বসুরহাট", "basurhat",
 ];
 
 /**

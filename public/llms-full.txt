@@ -3516,7 +3516,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (67 Guides)
+### Published Medical & Facility Guides (70 Guides)
 
 - [ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/diabetes-diet-chart-bangladesh-guide)
 - [ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/fatty-liver-grade-1-2-diet-guide)
@@ -3547,6 +3547,9 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - [দাগনভূঞার রোগীদের স্বাস্থ্যসেবা ও ফেনী সদর হাসপাতাল রেফারেল গাইড ২০২৬](https://www.healthclubfeni.com/blog/daganbhuiyan-patient-guide)
 - [ছাগলনাইয়ার রোগীদের স্বাস্থ্যসেবা ও ফেনী সদর হাসপাতাল রেফারেল গাইড ২০২৬](https://www.healthclubfeni.com/blog/chhagalnaiya-patient-guide)
 - [সোনাগাজীর রোগীদের স্বাস্থ্যসেবা ও ফেনী সদর হাসপাতাল রেফারেল গাইড ২০২৬](https://www.healthclubfeni.com/blog/sonagazi-patient-guide)
+- [চৌদ্দগ্রামের রোগীদের স্বাস্থ্যসেবা ও ফেনী সদর ডাক্তার সিরিয়াল ও হাসপাতাল গাইড ২০২৬](https://www.healthclubfeni.com/blog/chauddagram-patient-guide)
+- [সেনবাগের রোগীদের স্বাস্থ্যসেবা ও ফেনী প্রাইভেট হাসপাতাল যাতায়াত, টেস্ট ও রেফারেল গাইড ২০২৬](https://www.healthclubfeni.com/blog/senbag-patient-guide)
+- [কোম্পানীগঞ্জ (বসুরহাট) রোগীর ফেনী টেস্ট গাইড ও সদর হাসপাতাল রেফারেল নির্দেশিকা ২০২৬](https://www.healthclubfeni.com/blog/companiganj-patient-guide)
 - [ফেনীতে ডেঙ্গু ও টাইফয়েড জ্বর: টেস্ট খরচ, প্লাটিলেট মনিটরিং ও ভর্তি গাইড ২০২৬: এনএস১, সিবিসি, আইভি ফ্লুইড ও হাসপাতাল নিয়ম](https://www.healthclubfeni.com/blog/dengue-and-typhoid-test-cost-management-guide-feni)
 - [ফেনীতে অক্সিজেন সিলিন্ডার রিফিল ও হোম ভেন্টিলেটর সেবা গাইড ২০২৬: সিলিন্ডার ভাড়া, সিকিউরিটি ডিপোজিট, ৫/১০L কনসেনট্রেটর ও বাইপ্যাপ চার্জ](https://www.healthclubfeni.com/blog/feni-oxygen-cylinder-refill-and-home-rent-guide)
 - [ফেনীতে হোম স্যাম্পল কালেকশন ও বয়স্কদের নার্সিং সেবা গাইড ২০২৬: ঘরে বসে রক্ত পরীক্ষা, ক্যাথেটার, স্যালাইন ও নার্সিং চার্জ](https://www.healthclubfeni.com/blog/home-sample-collection-and-nursing-service-in-feni)

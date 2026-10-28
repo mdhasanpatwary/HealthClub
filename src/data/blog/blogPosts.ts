@@ -46,6 +46,9 @@ import { CHHAGALNAIYA_PATIENT_GUIDE } from "./posts/chhagalnaiyaPatientGuide";
 import { SONAGAZI_PATIENT_GUIDE } from "./posts/sonagaziPatientGuide";
 import { PARSHURAM_PATIENT_GUIDE } from "./posts/parshuramPatientGuide";
 import { FULGAZI_PATIENT_GUIDE } from "./posts/fulgaziPatientGuide";
+import { CHAUDDAGRAM_PATIENT_GUIDE } from "./posts/chauddagramPatientGuide";
+import { SENBAG_PATIENT_GUIDE } from "./posts/senbagPatientGuide";
+import { COMPANIGANJ_PATIENT_GUIDE } from "./posts/companiganjPatientGuide";
 import { FENI_BLOOD_TEST_CBC_COST_GUIDE } from "./posts/feniCbcBloodTestGuide";
 import { FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE } from "./posts/feniLipidProfileGuide";
 import { FENI_THYROID_TSH_TEST_COST_GUIDE } from "./posts/feniThyroidTestGuide";
@@ -103,6 +106,9 @@ export const BLOG_POSTS: BlogPost[] = [
   DAGANBHUIYAN_PATIENT_GUIDE,
   CHHAGALNAIYA_PATIENT_GUIDE,
   SONAGAZI_PATIENT_GUIDE,
+  CHAUDDAGRAM_PATIENT_GUIDE,
+  SENBAG_PATIENT_GUIDE,
+  COMPANIGANJ_PATIENT_GUIDE,
   FENI_DENGUE_TYPHOID_GUIDE,
   FENI_OXYGEN_GUIDE,
   FENI_HOME_CARE_GUIDE,
@@ -152,6 +158,10 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
   "sgpt-liver-report-guide": "feni-liver-function-sgpt-test-guide",
   "urine-report-guide": "feni-urine-re-culture-test-guide",
+  "chauddagram-patient-referral-guide": "chauddagram-patient-guide",
+  "senbag-patient-referral-guide": "senbag-patient-guide",
+  "companiganj-basurhat-patient-guide": "companiganj-patient-guide",
+  "basurhat-patient-guide": "companiganj-patient-guide",
 };
 
 export function getAllBlogPosts(): BlogPost[] {
