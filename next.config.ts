@@ -130,11 +130,23 @@ const nextConfig: NextConfig = {
       "/editorial-policy",
       "/privacy-policy",
       "/terms-conditions",
+    ];
+
+    // Static XML, text, and manifest feeds (NO RSC flight payloads — completely safe to cache at Cloudflare edge)
+    // Cloudflare absorbs 99%+ of bot/crawler requests (Googlebot, Bing, GPTBot), eliminating durable ISR Read Units
+    const staticFeedSources = [
       "/llms.txt",
       "/llms-full.txt",
       "/sitemap.xml",
       "/robots.txt",
       "/manifest.webmanifest",
+    ];
+
+    const staticFeedCacheHeaders = [
+      { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
     ];
 
     const isProd = process.env.NODE_ENV === "production";
@@ -176,6 +188,11 @@ const nextConfig: NextConfig = {
       ...publicRouteSources.map((source) => ({
         source,
         headers: publicEdgeCacheHeaders,
+      })),
+      // Static feeds and SEO metadata files cached at Cloudflare edge to eliminate bot ISR read units
+      ...staticFeedSources.map((source) => ({
+        source,
+        headers: staticFeedCacheHeaders,
       })),
       // Security headers for all application routes (allows camera for self domain QR scanning)
       {

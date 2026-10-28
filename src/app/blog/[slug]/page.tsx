@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import {
-  getAllBlogPostCardsAction,
+  getRelatedBlogPostCardsAction,
   getAllBlogSlugsAction,
   getBlogPostBySlugAction,
 } from "@/app/actions/blogAdminActions";
-import { BlogPost, BlogPostCardItem } from "@/types/blog";
+import { BlogPost } from "@/types/blog";
 import { BlogPostDetailView } from "../components/BlogPostDetailView";
 import { generateBlogJsonLd } from "../utils/blogJsonLd";
 import { SITE_URL } from "@/lib/siteConfig";
@@ -143,31 +143,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const title = post.titleBn;
   const pageUrl = `${SITE_URL}/blog/${post.slug}`;
-  const allCards = await getAllBlogPostCardsAction();
-
-  // Prioritize curated relatedSlugs, then same category, then general posts
-  let relatedPosts: BlogPostCardItem[] = [];
-  if (post.relatedSlugs && post.relatedSlugs.length > 0) {
-    const curated = post.relatedSlugs
-      .map((slugStr) => allCards.find((p) => p.slug.toLowerCase() === slugStr.toLowerCase()))
-      .filter((p): p is BlogPostCardItem => !!p && p.slug !== post.slug);
-
-    if (curated.length >= 3) {
-      relatedPosts = curated.slice(0, 3);
-    } else {
-      const remainingSameCat = allCards.filter(
-        (p) => p.slug !== post.slug && p.category === post.category && !curated.some((c) => c.slug === p.slug)
-      );
-      const remainingOthers = allCards.filter(
-        (p) => p.slug !== post.slug && p.category !== post.category && !curated.some((c) => c.slug === p.slug)
-      );
-      relatedPosts = [...curated, ...remainingSameCat, ...remainingOthers].slice(0, 3);
-    }
-  } else {
-    const sameCat = allCards.filter((p) => p.slug !== post.slug && p.category === post.category);
-    const others = allCards.filter((p) => p.slug !== post.slug && p.category !== post.category);
-    relatedPosts = [...sameCat, ...others].slice(0, 3);
-  }
+  const relatedPosts = await getRelatedBlogPostCardsAction(
+    post.slug,
+    post.category,
+    post.relatedSlugs,
+    3
+  );
 
   // Fetch live active doctors for this department to augment blog guides
   const targetDepartment = getBlogDoctorDepartment(

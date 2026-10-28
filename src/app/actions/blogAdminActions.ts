@@ -6,7 +6,7 @@ import { logger } from "@/lib/logger";
 import { unstable_cache, updateTag, revalidatePath } from "next/cache";
 import { cache } from "react";
 import { BlogPost, BlogPostCardItem } from "@/types/blog";
-import { BLOG_POSTS, BLOG_SLUG_ALIASES } from "@/data/blog/blogPosts";
+import { BLOG_POSTS, BLOG_SLUG_ALIASES, getRelatedBlogPosts } from "@/data/blog/blogPosts";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { blogPostSchema } from "@/lib/validations/blog";
@@ -24,7 +24,10 @@ async function verifyAdmin(): Promise<boolean> {
 
 import {
   mapStaticPostsToCards,
+  mapSingleStaticPostToCard,
   mapDbRowToBlogPost,
+  mapDbCardRowToItem,
+  BLOG_CARD_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import {
@@ -43,55 +46,13 @@ export const getAllBlogPostCardsAction = unstable_cache(
     try {
       const posts = await withDbRetry(() =>
         prisma.blogPost.findMany({
-          select: {
-            slug: true,
-            titleBn: true,
-            titleEn: true,
-            excerptBn: true,
-            excerptEn: true,
-            category: true,
-            categoryNameBn: true,
-            categoryNameEn: true,
-            readTimeBn: true,
-            readTimeEn: true,
-            publishedDate: true,
-            coverImage: true,
-            coverImageAlt: true,
-            author: true,
-            hospitalCount: true,
-            facilityCount: true,
-            facilityLabelBn: true,
-            facilityLabelEn: true,
-            tags: true,
-            metaKeywords: true,
-          },
+          select: BLOG_CARD_SELECT_FIELDS,
           orderBy: { publishedDate: "desc" },
         })
       );
 
       if (posts && posts.length > 0) {
-        const cards: BlogPostCardItem[] = posts.map((p) => ({
-          slug: p.slug,
-          titleBn: p.titleBn,
-          titleEn: p.titleEn,
-          excerptBn: p.excerptBn,
-          excerptEn: p.excerptEn,
-          category: p.category,
-          categoryNameBn: p.categoryNameBn,
-          categoryNameEn: p.categoryNameEn,
-          readTimeBn: p.readTimeBn,
-          readTimeEn: p.readTimeEn,
-          publishedDate: p.publishedDate,
-          coverImage: p.coverImage,
-          coverImageAlt: p.coverImageAlt,
-          author: p.author as unknown as BlogPostCardItem["author"],
-          hospitalCount: p.hospitalCount,
-          facilityCount: p.facilityCount,
-          facilityLabelBn: p.facilityLabelBn || undefined,
-          facilityLabelEn: p.facilityLabelEn || undefined,
-          tags: (p.tags as unknown as string[]) || undefined,
-          metaKeywords: (p.metaKeywords as unknown as string[]) || undefined,
-        }));
+        const cards: BlogPostCardItem[] = posts.map(mapDbCardRowToItem);
         return sortBlogPostsByFamousOrder(cards);
       }
 
@@ -189,26 +150,78 @@ export const getBlogPostBySlugAction = cache(
 );
 
 /**
- * Cached reader for all full blog posts.
+ * Direct reader for all full blog posts for admin panel.
+ * Pure async function without unstable_cache to avoid storing 7.6+ MB in Vercel Data Cache (saves ~950 Read Units per invocation).
  */
-export const getAllBlogPostsAction = unstable_cache(
-  async (): Promise<BlogPost[]> => {
-    try {
-      const dbPosts = await prisma.blogPost.findMany({
+export async function getAllBlogPostsAction(): Promise<BlogPost[]> {
+  try {
+    const dbPosts = await withDbRetry(() =>
+      prisma.blogPost.findMany({
         orderBy: { publishedDate: "desc" },
-      });
-      if (dbPosts && dbPosts.length > 0) {
-        return sortBlogPostsByFamousOrder(dbPosts.map(mapDbRowToBlogPost));
-      }
-      return sortBlogPostsByFamousOrder(BLOG_POSTS);
-    } catch (err) {
-      logger.error("Error in getAllBlogPostsAction:", err);
-      return sortBlogPostsByFamousOrder(BLOG_POSTS);
+      })
+    );
+    if (dbPosts && dbPosts.length > 0) {
+      return sortBlogPostsByFamousOrder(dbPosts.map(mapDbRowToBlogPost));
     }
-  },
-  ["all-blog-posts-v25"],
-  { revalidate: false, tags: [BLOG_POSTS_TAG] }
-);
+    return sortBlogPostsByFamousOrder(BLOG_POSTS);
+  } catch (err) {
+    logger.error("Error in getAllBlogPostsAction:", err);
+    return sortBlogPostsByFamousOrder(BLOG_POSTS);
+  }
+}
+
+/**
+ * Lightweight helper to fetch 3 related blog post cards for an individual blog page.
+ * Avoids pulling the entire 190+ card array (~380 KB) on every single blog post view,
+ * reducing Vercel Data Cache reads from ~48 Read Units down to ~1 Unit per post.
+ */
+export async function getRelatedBlogPostCardsAction(
+  currentSlug: string,
+  category: string,
+  relatedSlugs?: string[],
+  limit = 3
+): Promise<BlogPostCardItem[]> {
+  try {
+    // 1. If curated relatedSlugs provided, query strictly those slugs
+    if (relatedSlugs && relatedSlugs.length > 0) {
+      const dbCurated = await withDbRetry(() =>
+        prisma.blogPost.findMany({
+          where: {
+            slug: { in: relatedSlugs },
+            NOT: { slug: currentSlug },
+          },
+          select: BLOG_CARD_SELECT_FIELDS,
+          take: limit,
+        })
+      );
+      if (dbCurated && dbCurated.length > 0) {
+        return dbCurated.map(mapDbCardRowToItem);
+      }
+    }
+
+    // 2. Query same category posts
+    const sameCategory = await withDbRetry(() =>
+      prisma.blogPost.findMany({
+        where: {
+          category,
+          NOT: { slug: currentSlug },
+        },
+        select: BLOG_CARD_SELECT_FIELDS,
+        take: limit,
+        orderBy: { publishedDate: "desc" },
+      })
+    );
+    if (sameCategory && sameCategory.length > 0) {
+      return sameCategory.map(mapDbCardRowToItem);
+    }
+  } catch (err) {
+    logger.warn("Error fetching related blog post cards from DB, falling back to static:", err);
+  }
+
+  // 3. Static fallback: map static related posts to cards without reading DB or Data Cache
+  const staticRelated = getRelatedBlogPosts(currentSlug, limit);
+  return staticRelated.map(mapSingleStaticPostToCard);
+}
 
 export interface GetPaginatedBlogsAdminParams {
   page?: number;

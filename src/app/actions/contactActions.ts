@@ -310,11 +310,9 @@ export async function convertContactMessageToEmergencyAction(messageId: string):
       });
 
       try {
-        const { revalidateTag, revalidatePath } = await import("next/cache");
+        const { revalidatePath } = await import("next/cache");
         updateTag(EMERGENCY_TAG);
         updateTag("admin-stats");
-        revalidateTag(EMERGENCY_TAG, "max");
-        revalidatePath("/emergency");
         revalidatePath("/admin/emergency");
         revalidatePath("/admin/messages");
       } catch (e) {
@@ -370,11 +368,9 @@ export async function convertContactMessageToEmergencyAction(messageId: string):
       });
 
       try {
-        const { revalidateTag, revalidatePath } = await import("next/cache");
+        const { revalidatePath } = await import("next/cache");
         updateTag(EMERGENCY_TAG);
         updateTag("admin-stats");
-        revalidateTag(EMERGENCY_TAG, "max");
-        revalidatePath("/emergency");
         revalidatePath("/admin/emergency");
         revalidatePath("/admin/messages");
       } catch (e) {

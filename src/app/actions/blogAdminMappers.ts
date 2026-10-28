@@ -3,35 +3,108 @@ import { BLOG_POSTS } from "@/data/blog/blogPosts";
 import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 
+export const BLOG_CARD_SELECT_FIELDS = {
+  slug: true,
+  titleBn: true,
+  titleEn: true,
+  excerptBn: true,
+  excerptEn: true,
+  category: true,
+  categoryNameBn: true,
+  categoryNameEn: true,
+  readTimeBn: true,
+  readTimeEn: true,
+  publishedDate: true,
+  coverImage: true,
+  coverImageAlt: true,
+  author: true,
+  hospitalCount: true,
+  facilityCount: true,
+  facilityLabelBn: true,
+  facilityLabelEn: true,
+  tags: true,
+  metaKeywords: true,
+} as const;
+
+export type DbCardRow = {
+  slug: string;
+  titleBn: string;
+  titleEn: string;
+  excerptBn: string;
+  excerptEn: string;
+  category: string;
+  categoryNameBn: string;
+  categoryNameEn: string;
+  readTimeBn: string;
+  readTimeEn: string;
+  publishedDate: string;
+  coverImage: string;
+  coverImageAlt: string;
+  author: unknown;
+  hospitalCount: number;
+  facilityCount: number;
+  facilityLabelBn: string | null;
+  facilityLabelEn: string | null;
+  tags: unknown;
+  metaKeywords: unknown;
+};
+
+export function mapDbCardRowToItem(p: DbCardRow): BlogPostCardItem {
+  return {
+    slug: p.slug,
+    titleBn: p.titleBn,
+    titleEn: p.titleEn,
+    excerptBn: p.excerptBn,
+    excerptEn: p.excerptEn,
+    category: p.category,
+    categoryNameBn: p.categoryNameBn,
+    categoryNameEn: p.categoryNameEn,
+    readTimeBn: p.readTimeBn,
+    readTimeEn: p.readTimeEn,
+    publishedDate: p.publishedDate,
+    coverImage: p.coverImage,
+    coverImageAlt: p.coverImageAlt,
+    author: p.author as unknown as BlogPostCardItem["author"],
+    hospitalCount: p.hospitalCount,
+    facilityCount: p.facilityCount,
+    facilityLabelBn: p.facilityLabelBn || undefined,
+    facilityLabelEn: p.facilityLabelEn || undefined,
+    tags: (p.tags as unknown as string[]) || undefined,
+    metaKeywords: (p.metaKeywords as unknown as string[]) || undefined,
+  };
+}
+
+export function mapSingleStaticPostToCard(post: BlogPost): BlogPostCardItem {
+  const facilityMeta = getPostFacilityMeta(post);
+  return {
+    slug: post.slug,
+    titleBn: post.titleBn,
+    titleEn: post.titleEn,
+    excerptBn: post.excerptBn,
+    excerptEn: post.excerptEn,
+    category: post.category,
+    categoryNameBn: post.categoryNameBn || "",
+    categoryNameEn: post.categoryNameEn || "",
+    readTimeBn: post.readTimeBn,
+    readTimeEn: post.readTimeEn,
+    publishedDate: post.publishedDate,
+    coverImage: post.coverImage,
+    coverImageAlt: post.coverImageAlt || post.titleBn,
+    author: {
+      nameBn: post.author?.nameBn || "হেলথ ক্লাব টিম",
+      nameEn: post.author?.nameEn || "Health Club Team",
+    },
+    hospitalCount: post.hospitals?.length ?? 0,
+    facilityCount: facilityMeta.count,
+    facilityLabelBn: facilityMeta.labelBn,
+    facilityLabelEn: facilityMeta.labelEn,
+    tags: post.tags,
+    metaKeywords: post.metaKeywords,
+  };
+}
+
 export function mapStaticPostsToCards(): BlogPostCardItem[] {
-  const cards: BlogPostCardItem[] = BLOG_POSTS.map((post) => {
-    const facilityMeta = getPostFacilityMeta(post);
-    return {
-      slug: post.slug,
-      titleBn: post.titleBn,
-      titleEn: post.titleEn,
-      excerptBn: post.excerptBn,
-      excerptEn: post.excerptEn,
-      category: post.category,
-      categoryNameBn: post.categoryNameBn || "",
-      categoryNameEn: post.categoryNameEn || "",
-      readTimeBn: post.readTimeBn,
-      readTimeEn: post.readTimeEn,
-      publishedDate: post.publishedDate,
-      coverImage: post.coverImage,
-      coverImageAlt: post.coverImageAlt || post.titleBn,
-      author: {
-        nameBn: post.author?.nameBn || "হেলথ ক্লাব টিম",
-        nameEn: post.author?.nameEn || "Health Club Team",
-      },
-      hospitalCount: post.hospitals?.length ?? 0,
-      facilityCount: facilityMeta.count,
-      facilityLabelBn: facilityMeta.labelBn,
-      facilityLabelEn: facilityMeta.labelEn,
-      tags: post.tags,
-      metaKeywords: post.metaKeywords,
-    };
-  });
+  const cards: BlogPostCardItem[] = BLOG_POSTS.map(mapSingleStaticPostToCard);
   return sortBlogPostsByFamousOrder(cards);
 }
 
