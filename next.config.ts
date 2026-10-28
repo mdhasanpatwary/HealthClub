@@ -8,6 +8,8 @@ const withSerwist = withSerwistInit({
   swDest: "public/sw.js",
   // Disable in development (avoids stale cache issues during dev)
   disable: process.env.NODE_ENV === "development",
+  // Disable sw-entry-worker background fetching on every route transition (saves Vercel egress and prevents RSC/HTML race conditions)
+  cacheOnNavigation: false,
   // Precaches only essential app shell branding assets from public/ directory
   globPublicPatterns: [
     "icons/**/*.{png,svg,webp}",
@@ -77,14 +79,18 @@ const nextConfig: NextConfig = {
     // RFC 9213 targeted Edge CDN headers:
     // - Browser (Cache-Control): max-age=0, must-revalidate so client browsers never cache stale HTML
     //   across deployments, avoiding broken styles / missing script chunks.
-    // - Edge CDNs (CDN-Cache-Control & Cloudflare-CDN-Cache-Control): 24h edge cache with 7-day stale-while-revalidate.
-    //   This completely shields Vercel Free Plan limits (absorbs 99%+ of origin requests and Fast Origin Transfer)
-    //   while allowing Cloudflare to serve instantaneous responses globally.
+    // - Vercel Edge Network (Vercel-CDN-Cache-Control & CDN-Cache-Control): 24h edge cache with 7-day stale-while-revalidate.
+    //   This completely shields Vercel Free Plan limits (absorbs 99%+ of origin requests and Fast Origin Transfer).
+    //   Vercel natively splits cache by 'RSC' and 'Accept' headers, ensuring 100% safe App Router caching.
+    // - Cloudflare (Cloudflare-CDN-Cache-Control): Bypass edge caching for dynamic page routes. Cloudflare by default
+    //   ignores 'Vary: RSC' and caches strictly by URL, which poisons the edge cache by serving raw RSC Flight payloads
+    //   to document navigations (PWA/hard refresh). Cloudflare passes page requests to Vercel Edge, which serves them
+    //   instantly from Vercel Edge Cache with 0 origin serverless compute.
     const publicEdgeCacheHeaders = [
       { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
       { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" },
     ];
 
     const immutableStaticHeaders = [

@@ -25,6 +25,9 @@ declare const self: ServiceWorkerGlobalScope;
 // High-Priority Offline Caching Strategies
 // ---------------------------------------------------------------------------
 
+const HTML_PAGES_CACHE = "hc-critical-html-pages-v2";
+const RSC_PAYLOADS_CACHE = "hc-critical-rsc-payloads-v2";
+
 const customOfflineCache: RuntimeCaching[] = [
   // 1. Next.js Static JS Chunks (immutable hashes) - Cache First with 30-day TTL
   {
@@ -69,12 +72,20 @@ const customOfflineCache: RuntimeCaching[] = [
         pathname.startsWith("/dashboard/") ||
         pathname === "/emergency" ||
         pathname.startsWith("/emergency/") ||
-        pathname === "/partner-hospitals" ||
-        pathname.startsWith("/partner-hospitals/") ||
         pathname === "/offline"),
     handler: new NetworkFirst({
-      cacheName: "hc-critical-html-pages",
+      cacheName: HTML_PAGES_CACHE,
       plugins: [
+        {
+          // STRICT CONTENT-TYPE GUARD: Never cache RSC payloads (text/x-component) or plain text in the HTML cache!
+          cacheWillUpdate: async ({ response }) => {
+            const contentType = response.headers.get("content-type") || "";
+            if (response.status === 200 && contentType.includes("text/html")) {
+              return response;
+            }
+            return null;
+          },
+        },
         new ExpirationPlugin({
           maxEntries: 32,
           maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
@@ -94,12 +105,20 @@ const customOfflineCache: RuntimeCaching[] = [
       (pathname === "/dashboard" ||
         pathname.startsWith("/dashboard/") ||
         pathname === "/emergency" ||
-        pathname.startsWith("/emergency/") ||
-        pathname === "/partner-hospitals" ||
-        pathname.startsWith("/partner-hospitals/")),
+        pathname.startsWith("/emergency/")),
     handler: new NetworkFirst({
-      cacheName: "hc-critical-rsc-payloads",
+      cacheName: RSC_PAYLOADS_CACHE,
       plugins: [
+        {
+          // STRICT CONTENT-TYPE GUARD: Only cache valid RSC flight streams
+          cacheWillUpdate: async ({ response }) => {
+            const contentType = response.headers.get("content-type") || "";
+            if (response.status === 200 && contentType.includes("text/x-component")) {
+              return response;
+            }
+            return null;
+          },
+        },
         new ExpirationPlugin({
           maxEntries: 32,
           maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
@@ -189,7 +208,8 @@ const serwist = new Serwist({
   precacheEntries,
   skipWaiting: true,
   clientsClaim: true,
-  navigationPreload: true,
+  // Navigation preload is disabled to prevent preloaded RSC payloads from leaking into document navigations
+  navigationPreload: false,
   runtimeCaching: [...customOfflineCache, ...defaultCache],
   fallbacks: {
     entries: [
@@ -205,16 +225,25 @@ const serwist = new Serwist({
 
 serwist.addEventListeners();
 
-// Cleanup obsolete legacy cache names from earlier app versions on activate
+// Cleanup obsolete legacy cache names and purge corrupted previous caches on activate
 self.addEventListener("activate", (event: ExtendableEvent) => {
   event.waitUntil(
     (async () => {
       try {
         const cacheNames = await caches.keys();
-        const legacyCaches = ["hc-critical-offline-pages", "hc-partner-hospitals-cache"];
+        const obsoleteCaches = [
+          "hc-critical-html-pages",
+          "hc-critical-rsc-payloads",
+          "hc-critical-offline-pages",
+          "hc-partner-hospitals-cache",
+          "pages",
+          "pages-rsc",
+          "pages-rsc-prefetch",
+          "others",
+        ];
         await Promise.all(
           cacheNames.map((name) => {
-            if (legacyCaches.includes(name)) {
+            if (obsoleteCaches.includes(name)) {
               return caches.delete(name);
             }
             return Promise.resolve(false);
