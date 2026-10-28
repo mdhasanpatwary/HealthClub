@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Building2,
   HeartPulse,
+  Pill,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -79,6 +80,16 @@ const SERVICES_ITEMS = [
     iconColor: "text-primary",
     hoverBg: "hover:bg-primary/10 dark:hover:bg-primary/20",
     hoverText: "group-hover:text-primary",
+  },
+  {
+    href: "/medicines",
+    title: "ওষুধ গাইড",
+    description: "ডোজ, ব্যবহার ও পার্শ্বপ্রতিক্রিয়া",
+    icon: Pill,
+    iconBg: "bg-emerald-500/15 dark:bg-emerald-500/25",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    hoverBg: "hover:bg-emerald-500/10 dark:hover:bg-emerald-950/40",
+    hoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
   },
   {
     href: "/shop",

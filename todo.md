@@ -3870,12 +3870,46 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Next.js production build (`npm run build`, 502/502 static pages generated successfully).
 
-- [ ] **TODO-380**: **Common Medicine & Generic Information Library (Usage, Dose Rules & Side Effects)**
+- [x] **TODO-380**: **Common Medicine & Generic Information Library (Usage, Dose Rules & Side Effects)**
   - **Priority**: Medium (P2 - Search Volume Capture for Daily OTC & Prescription Drugs)
-  - **Files**: `src/data/medicineGuideData.ts`, `src/app/medicines/[slug]/page.tsx` (or rich health-tips subcategory), `todo.md`
+  - **Files**: `src/types/medicineGuide.ts`, `src/data/medicines/*.ts` (14 individual drug files), `src/data/medicineGuideData.ts`, `src/app/medicines/components/MedicineCard.tsx`, `src/app/medicines/components/MedicineSafetyAlert.tsx`, `src/app/medicines/components/MedicineDosageTable.tsx`, `src/app/medicines/components/MedicineSideEffectsSection.tsx`, `src/app/medicines/components/MedicineQuickFacts.tsx`, `src/app/medicines/components/MedicineDirectoryClient.tsx`, `src/app/medicines/components/PediatricDoseCalculator.tsx`, `src/app/medicines/components/MedicineSafeUsageRules.tsx`, `src/app/medicines/components/MedicineHomeBoxGuide.tsx`, `src/app/medicines/page.tsx`, `src/app/medicines/[slug]/page.tsx`, `src/app/sitemap.ts`, `src/proxy.ts`, `src/components/layout/ServicesDropdownMenu.tsx`, `src/components/layout/Footer.tsx`, `src/lib/seo/llmsFormatters.ts`, `public/llms.txt`, `todo.md`
   - **Details**:
-    1. Create authoritative, safe, doctor-reviewed information sheets for common medications searched daily in Bangladesh: Paracetamol (Napa/Ace), Omeprazole/Esomeprazole (Seclo/Sergel/Pantonix), Montelukast (Monas/Montene), ORS (স্যালাইন খাওয়ার সঠিক নিয়ম), Antihistamines (Fexo/Bilastine).
-    2. Strictly feature mandatory medical warnings: *"ডাক্তারের পরামর্শ ছাড়া কোনো অ্যান্টিবায়োটিক বা প্রেসক্রিপশন ওষুধ সেবন করবেন না"*, safe pregnancy usage categories, age-based dose cautions, and common side effects.
+    1. **Modular Architecture & 14 Essential Medicine Information Sheets**:
+       - **Paracetamol (নাপা, এইস, ফাস্ট, রিসেট)** (`paracetamolData.ts`): Fever, headache & body ache; safe in dengue fever; age-based syrup/drops/suppository dosage; 24h limit (4g) & liver toxicity antidote warnings.
+       - **Omeprazole & Esomeprazole (সেক্লো, সার্জেল, প্যান্টোনিক্স)** (`omeprazoleData.ts`): PPI mechanism; 30-60 min pre-meal empty stomach administration; long-term risks (osteoporosis, hypomagnesemia, vitamin B12 deficiency); GERD & peptic ulcer courses.
+       - **Montelukast (মোনাস, মন্টিন, লুমোনা)** (`montelukastData.ts`): LTRA for allergic rhinitis & nighttime asthma prevention; bed-time dosing; pediatric sachet (4mg) & chewables (5mg); FDA Black Box neuropsychiatric caution.
+       - **Oral Rehydration Salts - ORS (ওরস্যালাইন-এন, SMC ORS)** (`orsSalineData.ts`): WHO low-osmolarity formulation; exact 500 ml cold boiled water rule (never hot water, never half packet); hypernatremic dehydration prevention; 12h freshness validity.
+       - **Antihistamines - Fexofenadine & Bilastine (ফেক্সো, বিলাস্টিন)** (`antihistamineData.ts`): Non-sedating 2nd & 3rd generation allergy relief; Bilastine strict empty-stomach rule (avoiding fruit juices); Urticaria & allergic rhinitis.
+       - **Azithromycin & Antibiotic Resistance Stewardship (জিম্যাক্স, এ-ওয়ান)** (`azithromycinData.ts`): Prescription-only macrolide; strict warnings on completing full courses and never self-prescribing for viral colds/flu; superbug resistance mitigation.
+       - **Metronidazole (ফিলমেট, অ্যামোডিস, ফ্লামিড)** (`metronidazoleData.ts`): Amoebic dysentery, Giardiasis, and dental infections; full meal administration; zero alcohol warning (Disulfiram-like reaction).
+       - **Ciprofloxacin (সিপ্রোসিন, নিওফ্লক্সিন, সিপ্রো)** (`ciprofloxacinData.ts`): Fluoroquinolone for UTI & typhoid; milk/antacid chelation avoidance; Achilles tendonitis warning; hydration requirement.
+       - **Cefixime (সেফ-৩, ট্রাইওসিম, ডেনভার)** (`cefiximeData.ts`): 3rd gen Cephalosporin for enteric fever & respiratory infections; pediatric suspension rules; Category B pregnancy safety.
+       - **Metformin (কমেট, গ্লুকোনোর, মেটফো)** (`metforminData.ts`): First-line Type 2 diabetes & PCOS insulin-sensitizer; strictly taken with meals; eGFR renal cut-offs & lactic acidosis warnings.
+       - **Amlodipine & Losartan (অ্যাম্লোক্যাল, ক্যামলোডিন, ওসারটিল)** (`amlodipineLosartanData.ts`): First-line hypertension & stroke risk reduction; rebound hypertension warning; ankle edema management; Category D pregnancy contraindication.
+       - **Salbutamol & Asthma Inhalers (ভেন্টোলিন, সুলটোলিন, বেক্সিট্রোল)** (`salbutamolInhalerData.ts`): SABA reliever vs ICS controller inhalers; mouth rinsing protocol (oral thrush prevention); spacer usage for children.
+       - **Antacid Plus & Simethicone (এন্টাসিড প্লাস, মার্লক্স প্লাস)** (`antacidData.ts`): 5-minute fast acid neutralization; chewable tablet rules; 1-2h drug interaction spacing.
+       - **Calcium & Vitamin D3 (কোরালক্যাল-ডি, ক্যালবো-ডি, ডি-রাইজ)** (`calciumVitDData.ts`): Bone density & osteoporosis prevention; strictly taken with meals; 2h separation from iron tablets; D-Rise weekly megadose rules.
+    2. **Interactive Clinical Tools & Educational Guides Injected**:
+       - **Pediatric Paracetamol Dose Calculator (`PediatricDoseCalculator.tsx`)**: Interactive weight-based (3kg to 40kg) calculator implementing WHO 10-15 mg/kg dosage in ml and standard 5ml teaspoons for standard 120mg/5ml syrup and drops.
+       - **Golden Rules of Safe Medication (`MedicineSafeUsageRules.tsx`)**: 4 critical clinical rules covering food timing science, fluid choices (avoiding milk/juices), antibiotic course completion, and humidity/spoilage.
+       - **Essential Home First Aid Medicine Box (`MedicineHomeBoxGuide.tsx`)**: 6 categorized emergency OTC essentials for every Bangladeshi household, storage safety, and periodic expiry audits.
+    3. **Mandatory Medical Safety Warnings & Legal Disclaimers**:
+       - Prominent alert banners across all pages: *"ডাক্তারের পরামর্শ ছাড়া কোনো অ্যান্টিবায়োটিক বা প্রেসক্রিপশন ওষুধ সেবন করবেন না"*.
+       - Official FDA Pregnancy Categories (A, B, C, D) and lactation safety disclosures.
+       - Reviewer attribution strictly set to **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (with Schema.org `@type: "Organization"`, never individual doctor endorsements).
+    4. **AEO, GEO & Structured Data Implementation**:
+       - 40-60 word BLUF Direct Answer Capsules on both hub and individual drug pages for Google AI Overviews, Perplexity and ChatGPT citations.
+       - Rich JSON-LD schemas: `BreadcrumbList`, `MedicalWebPage`, `Drug` (with dosageForm, activeIngredient, pregnancyCategory, warning, indications), and conversational `FAQPage`.
+    5. **Routing, Edge Shielding & Discovery**:
+       - Dedicated `/medicines` directory hub with instant bilingual search and category filtering (`MedicineDirectoryClient.tsx`).
+       - Edge-level 301 alias redirects in `src/proxy.ts` covering all popular brand names (Napa, Ace, Fast, Seclo, Sergel, Monas, ORS, Fexo, Zimax, Filmet, Ciprocin, Cef-3, Comet, Amlocal, Ventolin, Entacyd, Coralcal).
+       - Added `/medicines` and dynamic `/medicines/[slug]` routes to `src/app/sitemap.ts`, `public/llms.txt`, `llmsFormatters.ts`, `ServicesDropdownMenu.tsx`, and `Footer.tsx`.
+    6. **Compliance & Quality Assurance**:
+       - Strict 500-line code limit maintained across all 30 created and modified files (`[slug]/page.tsx` at 391 lines, `proxy.ts` at 362 lines, all others < 285 lines).
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Passed TypeScript compilation (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Next.js production build (`npm run build`, 517/517 static pages generated successfully with pure SSG).
 
 - [ ] **TODO-381**: **Google Search Console (GSC) Low-Hanging Fruit Optimization & CTR Booster (Positions 5-20 to Top 3)**
   - **Priority**: High (P1 - Immediate Click Growth from Existing Search Impressions)

@@ -182,6 +182,63 @@ export async function proxy(req: NextRequest) {
       return NextResponse.next();
     }
 
+    // Fast-drop malformed medicine slugs & 301 brand aliases (TODO-380)
+    if (path.startsWith("/medicines/")) {
+      const subPath = path.slice("/medicines/".length);
+      if (isMalformedSlug(subPath)) {
+        return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
+      }
+
+      const MEDICINE_ALIASES: Record<string, string> = {
+        napa: "paracetamol",
+        ace: "paracetamol",
+        fast: "paracetamol",
+        seclo: "omeprazole-esomeprazole",
+        sergel: "omeprazole-esomeprazole",
+        pantonix: "omeprazole-esomeprazole",
+        maxpro: "omeprazole-esomeprazole",
+        monas: "montelukast",
+        montene: "montelukast",
+        ors: "ors-saline",
+        saline: "ors-saline",
+        fexo: "fexofenadine-bilastine",
+        bilastin: "fexofenadine-bilastine",
+        zimax: "azithromycin",
+        filmet: "metronidazole",
+        amodis: "metronidazole",
+        flamyd: "metronidazole",
+        ciprocin: "ciprofloxacin",
+        neofloxin: "ciprofloxacin",
+        cipro: "ciprofloxacin",
+        "cef-3": "cefixime",
+        denvar: "cefixime",
+        triocim: "cefixime",
+        comet: "metformin",
+        gluconor: "metformin",
+        amlocal: "amlodipine-losartan",
+        camlodin: "amlodipine-losartan",
+        osartil: "amlodipine-losartan",
+        ventolin: "salbutamol-inhaler",
+        sultolin: "salbutamol-inhaler",
+        bexitrol: "salbutamol-inhaler",
+        inhaler: "salbutamol-inhaler",
+        entacyd: "antacid-plus",
+        marlox: "antacid-plus",
+        antacid: "antacid-plus",
+        coralcal: "calcium-vitamin-d3",
+        calbo: "calcium-vitamin-d3",
+        "d-rise": "calcium-vitamin-d3",
+      };
+
+      if (MEDICINE_ALIASES[subPath]) {
+        const redirectUrl = new URL(`/medicines/${MEDICINE_ALIASES[subPath]}`, req.nextUrl);
+        redirectUrl.search = req.nextUrl.search;
+        return NextResponse.redirect(redirectUrl, 301);
+      }
+
+      return NextResponse.next();
+    }
+
     // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
     const userAgent = req.headers.get("user-agent") || "";
     if (/(Bytespider|MJ12bot|DotBot|SemrushBot|AhrefsBot)/i.test(userAgent)) {
@@ -284,6 +341,7 @@ export const config = {
     "/consultants/:path*",
     "/partner-hospitals/:path*",
     "/blog/:path*",
+    "/medicines/:path*",
     // Scanner, secret probing & common vulnerability exploit patterns
     "/(.*\\.env.*)",
     "/(.*\\.git.*)",

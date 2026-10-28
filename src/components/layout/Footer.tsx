@@ -154,6 +154,7 @@ export default async function Footer() {
                   { href: "/emergency/blood-donors/register", label: "রক্তদাতা নিবন্ধন" },
                   { href: "/health-tools", label: "হেলথ ক্যালকুলেটর" },
                   { href: "/health-tips", label: "স্বাস্থ্য টিপস ও ব্লগ" },
+                  { href: "/medicines", label: "ওষুধ গাইড ও সতর্কতা" },
                   { href: "/blog", label: "স্বাস্থ্য ব্লগ ও গাইড" },
                   { href: "/shop", label: "প্রোডাক্ট শপ" },
                   { href: "/membership", label: "মেম্বারশিপ প্ল্যান" },

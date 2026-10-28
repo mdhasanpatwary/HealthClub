@@ -104,6 +104,10 @@ export function formatCoreServicesSection(): string {
 ### 8. Preventative Health Guides & Editorial Blog (\`/blog\`, \`/health-tips\`)
 - In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
 
+### 9. Common Medicine & Generic Information Library (\`/medicines\`)
+- Authoritative, doctor-reviewed information sheets for 14 common daily medications in Bangladesh: Paracetamol (Napa/Ace), Omeprazole/Esomeprazole (Seclo/Sergel/Pantonix), Montelukast (Monas/Montene), Oral Rehydration Salts (ORS ওরস্যালাইন-এন), Antihistamines (Fexo/Bilastine), Azithromycin (Zimax/A-One), Metronidazole (Filmet/Amodis), Ciprofloxacin (Ciprocin/Neofloxin), Cefixime (Cef-3/Denvar), Metformin (Comet/Gluconor), Amlodipine & Losartan (Amlocal/Osartil), Salbutamol & Asthma Inhalers (Ventolin/Bexitrol), Antacid Plus (Entacyd/Marlox), and Calcium & Vitamin D3 (Coralcal-D/Calbo-D).
+- Strictly features mandatory medical warnings against self-medication, safe pregnancy FDA categories, age-based dose guidelines, and side effects.
+
 ---
 
 `;
@@ -289,6 +293,7 @@ export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFu
   md += `- **Emergency Ambulance Directory**: https://www.healthclubfeni.com/emergency/ambulances\n`;
   md += `- **Voluntary Blood Donors**: https://www.healthclubfeni.com/emergency/blood-donors\n`;
   md += `- **Health Assessment Tools**: https://www.healthclubfeni.com/health-tools\n`;
+  md += `- **Common Medicine & Generic Information Library**: https://www.healthclubfeni.com/medicines\n`;
   md += `- **Membership Registration**: https://www.healthclubfeni.com/membership\n`;
   md += `- **Card Verification Portal**: https://www.healthclubfeni.com/verify\n`;
   md += `- **LLM Summary**: https://www.healthclubfeni.com/llms.txt\n`;

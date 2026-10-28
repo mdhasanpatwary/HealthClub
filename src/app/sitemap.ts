@@ -12,6 +12,7 @@ import { getAllUpazilaSlugs } from "@/data/feniLocations";
 import { getAllPartnerCategorySlugs } from "@/data/partnerCategorySeoData";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
+import { ALL_MEDICINES } from "@/data/medicineGuideData";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
@@ -39,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/shop",
     "/blog",
     "/health-tips",
+    "/medicines",
     "/health-tools",
     "/health-tools/pregnancy-calculator",
     "/health-tools/bmi-calculator",
@@ -83,7 +85,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ) {
       priority = 0.95;
       changeFrequency = "daily";
-    } else if (route === "/partner-hospitals" || route === "/membership" || route === "/blog" || route === "/shop") {
+    } else if (
+      route === "/partner-hospitals" ||
+      route === "/membership" ||
+      route === "/blog" ||
+      route === "/shop" ||
+      route === "/medicines"
+    ) {
       priority = 0.9;
       changeFrequency = "daily";
     } else if (route === "/health-tips" || route === "/health-tools") {
@@ -253,6 +261,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  // Dynamic common medicine & generic guides
+  const medicineEntries: MetadataRoute.Sitemap = ALL_MEDICINES.map((med) => ({
+    url: `${baseUrl}/medicines/${encodeURIComponent(med.slug)}`,
+    lastModified: parseArticleDate(med.lastUpdatedDate, STATIC_LAST_MODIFIED),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   return [
     ...staticEntries,
     ...departmentEntries,
@@ -263,5 +279,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...doctorEntries,
     ...partnerEntries,
     ...productEntries,
+    ...medicineEntries,
   ];
 }
