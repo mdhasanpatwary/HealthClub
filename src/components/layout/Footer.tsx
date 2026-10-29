@@ -11,7 +11,6 @@ import {
   XIcon,
   LinkedInIcon,
 } from "@/components/ui/SocialBrandIcons";
-
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 
 function formatSocialUrl(url?: string): string {
@@ -22,6 +21,57 @@ function formatSocialUrl(url?: string): string {
   }
   return `https://${trimmed}`;
 }
+
+interface FooterLinkItem {
+  href: string;
+  label: string;
+}
+
+interface FooterCategory {
+  title: string;
+  links: FooterLinkItem[];
+}
+
+const FOOTER_CATEGORIES: FooterCategory[] = [
+  {
+    title: "চিকিৎসা ও ডাক্তার সেবা",
+    links: [
+      { href: "/consultants", label: "ডাক্তার ও কনসালট্যান্টস" },
+      { href: "/symptoms", label: "লক্ষণ দেখে ডাক্তার" },
+      { href: "/tests", label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি" },
+      { href: "/consultants/department/dental", label: "ডেন্টাল ও দাঁতের সেবা" },
+      { href: "/partner-hospitals", label: "পার্টনার হাসপাতাল" },
+    ],
+  },
+  {
+    title: "জরুরি সেবা ও সহায়তা",
+    links: [
+      { href: "/emergency", label: "জরুরি সেবা ডিরেক্টরি" },
+      { href: "/emergency/first-aid", label: "জরুরি প্রাথমিক চিকিৎসা" },
+      { href: "/emergency/blood-donors/register", label: "রক্তদাতা নিবন্ধন" },
+      { href: "/emergency/ambulances/register", label: "অ্যাম্বুলেন্স নিবন্ধন" },
+    ],
+  },
+  {
+    title: "স্বাস্থ্য তথ্য ও টুলস",
+    links: [
+      { href: "/blog", label: "স্বাস্থ্য ব্লগ ও গাইড" },
+      { href: "/health-tips", label: "স্বাস্থ্য টিপস" },
+      { href: "/medicines", label: "ওষুধ নির্দেশিকা" },
+      { href: "/health-tools", label: "হেলথ ক্যালকুলেটর" },
+      { href: "/shop", label: "প্রোডাক্ট শপ" },
+    ],
+  },
+  {
+    title: "প্ল্যাটফর্ম ও মেম্বারশিপ",
+    links: [
+      { href: "/membership", label: "মেম্বারশিপ প্ল্যান" },
+      { href: "/become-partner", label: "পার্টনার হোন" },
+      { href: "/doctor-registration", label: "ডাক্তার রেজিস্ট্রেশন" },
+      { href: "/about-us", label: "আমাদের সম্পর্কে" },
+    ],
+  },
+];
 
 export default async function Footer() {
   const contact = await getCachedContactSettings();
@@ -89,10 +139,9 @@ export default async function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-6 bg-primary/5 blur-2xl" />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 relative">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-
-          {/* Logo & Contact Info */}
-          <div className="space-y-6 md:col-span-1">
+        {/* Top Bar: Brand, Quick Contact & Socials */}
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-12 sm:pb-20 lg:pb-20 border-b border-slate-800/80">
+          <div className="space-y-3 max-w-xl">
             <Link href="/" prefetch={false} className="flex items-center space-x-2.5 group">
               <Image
                 src="/images/member-card-logo.webp"
@@ -109,110 +158,81 @@ export default async function Footer() {
                 <span className="gradient-text">ক্লাব</span>
               </span>
             </Link>
-            <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed">
               স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী। হেলথ ক্লাব মেম্বারশিপের সাথে পান নির্ধারিত পার্টনার হাসপাতালে বিশেষ সুবিধা ও ডিসকাউন্ট।
             </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 lg:gap-6">
+            {/* Contact Pills */}
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>মিজান রোড, ফেনী - ৩৯০০</span>
+              </span>
+              <a
+                href={`tel:${hotlineTel}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-primary/50 transition-colors font-medium"
+              >
+                <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>{hotlineDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-primary/50 transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>{contact.email}</span>
+              </a>
+            </div>
+
             {/* Social Icons */}
             {socialLinks.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 {socialLinks.map(({ key, url, label, icon: Icon, hoverClass }) => (
                   <a
                     key={key}
                     href={url}
                     target="_blank"
                     rel="noreferrer"
-                    className={`h-9 w-9 flex items-center justify-center rounded-xl bg-slate-800/60 border border-slate-700/50 text-slate-400 transition-all duration-200 ${hoverClass}`}
+                    className={`h-8 w-8 flex items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-slate-400 transition-all duration-200 ${hoverClass}`}
                     aria-label={label}
                   >
-                    <Icon className="h-4 w-4 fill-current" />
+                    <Icon className="h-3.5 w-3.5 fill-current" />
                   </a>
                 ))}
               </div>
             )}
           </div>
+        </div>
 
-          {/* Quick Links Group */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:col-span-2">
-
-            {/* Quick Links */}
-            <div className="sm:col-span-2">
-              <h3 className="text-xs font-semibold text-white/80 tracking-widest uppercase mb-5">
-                লিঙ্কসমূহ
+        {/* Full Width 4-Column Links Section */}
+        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 py-12 sm:py-16">
+          {FOOTER_CATEGORIES.map((category) => (
+            <div key={category.title} className="space-y-4">
+              <h3 className="text-xs font-semibold text-white/90 tracking-wider uppercase">
+                {category.title}
               </h3>
-              <ul role="list" className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-3">
-                {[
-                  { href: "/", label: "হোম" },
-                  { href: "/consultants", label: "ডাক্তার ও কনসালট্যান্টস" },
-                  { href: "/symptoms", label: "লক্ষণ দেখে ডাক্তার" },
-                  { href: "/tests", label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি" },
-                  { href: "/consultants/department/dental", label: "ডেন্টাল ও দাঁতের চিকিৎসা" },
-                  { href: "/partner-hospitals/category/diagnostic", label: "ডায়াগনস্টিক ও টেস্ট ছাড়" },
-                  { href: "/partner-hospitals", label: "পার্টনার হাসপাতাল" },
-                  { href: "/emergency", label: "জরুরি সেবা" },
-                  { href: "/emergency/first-aid", label: "জরুরি প্রাথমিক চিকিৎসা প্রটোকল" },
-                  { href: "/emergency/ambulances/register", label: "অ্যাম্বুলেন্স নিবন্ধন" },
-                  { href: "/emergency/blood-donors/register", label: "রক্তদাতা নিবন্ধন" },
-                  { href: "/health-tools", label: "হেলথ ক্যালকুলেটর" },
-                  { href: "/health-tips", label: "স্বাস্থ্য টিপস ও ব্লগ" },
-                  { href: "/medicines", label: "ওষুধ গাইড ও সতর্কতা" },
-                  { href: "/blog", label: "স্বাস্থ্য ব্লগ ও গাইড" },
-                  { href: "/shop", label: "প্রোডাক্ট শপ" },
-                  { href: "/membership", label: "মেম্বারশিপ প্ল্যান" },
-                  { href: "/become-partner", label: "পার্টনার হোন" },
-                  { href: "/doctor-registration", label: "ডাক্তার রেজিস্ট্রেশন" },
-                  { href: "/about-us", label: "আমাদের সম্পর্কে" },
-                  { href: "/editorial-policy", label: "এডিটোরিয়াল নীতিমালা" },
-                ].map((link) => (
+              <ul role="list" className="space-y-3">
+                {category.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       prefetch={false}
-                      className="text-sm text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-1.5 group"
+                      className="text-sm text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-2 group"
                     >
-                      <span className="h-1 w-1 rounded-full bg-primary/60 group-hover:w-2 transition-all duration-200 shrink-0" />
-                      <span>{link.label}</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary/60 group-hover:bg-primary group-hover:scale-125 transition-all duration-200 shrink-0" />
+                      <span className="leading-snug">{link.label}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-
-            {/* Support and Address */}
-            <div className="sm:col-span-1">
-              <h3 className="text-xs font-semibold text-white/80 tracking-widest uppercase mb-5">
-                যোগাযোগ ও ঠিকানা
-              </h3>
-              <ul className="space-y-4 text-sm text-slate-400">
-                <li className="flex items-start gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-slate-800 border border-slate-700/50 flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="h-4 w-4 text-primary" />
-                  </div>
-                  <span className="leading-relaxed">মিজান রোড, ফেনী - ৩৯০০</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-slate-800 border border-slate-700/50 flex items-center justify-center shrink-0">
-                    <Phone className="h-4 w-4 text-primary" />
-                  </div>
-                  <a href={`tel:${hotlineTel}`} className="hover:text-white transition-colors">
-                    {hotlineDisplay}
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-slate-800 border border-slate-700/50 flex items-center justify-center shrink-0">
-                    <Mail className="h-4 w-4 text-primary" />
-                  </div>
-                  <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors break-all">
-                    {contact.email}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-          </div>
+          ))}
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        {/* Bottom Bar: Copyright & Legal */}
+        <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-slate-400">
             &copy; {new Date().getFullYear()} হেলথ ক্লাব। সর্বস্বত্ব সংরক্ষিত।
           </p>
