@@ -5,13 +5,26 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { ChevronDown } from "lucide-react";
 
-const ServicesDropdownMenu = dynamic(() => import("./ServicesDropdownMenu"), {
+const HospitalNavDropdown = dynamic(() => import("./HospitalNavDropdown"), {
   loading: () => (
     <button
       type="button"
-      className="relative inline-flex items-center gap-1 rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all duration-200 outline-hidden select-none"
+      className="relative inline-flex items-center gap-1 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all duration-200 outline-hidden select-none"
     >
-      <span>সেবাসমূহ</span>
+      <span>হাসপাতাল ও টেস্ট</span>
+      <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+    </button>
+  ),
+  ssr: true,
+});
+
+const HealthToolsNavDropdown = dynamic(() => import("./HealthToolsNavDropdown"), {
+  loading: () => (
+    <button
+      type="button"
+      className="relative inline-flex items-center gap-1 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all duration-200 outline-hidden select-none"
+    >
+      <span>টুলস</span>
       <ChevronDown className="h-3.5 w-3.5 opacity-70" />
     </button>
   ),
@@ -21,142 +34,126 @@ const ServicesDropdownMenu = dynamic(() => import("./ServicesDropdownMenu"), {
 export default function PublicHeaderNav() {
   const pathname = usePathname();
 
-  const isActive = (path: string) => {
-    if (path === "/") return pathname === "/";
-    if (path === "/emergency") return pathname === "/emergency";
-    return pathname.startsWith(path);
-  };
-
-  const isServicesActive =
-    pathname.startsWith("/emergency") ||
-    isActive("/symptoms") ||
-    isActive("/tests") ||
-    isActive("/health-tools") ||
-    isActive("/health-tips") ||
-    isActive("/become-partner");
+  const isHomeActive = pathname === "/";
+  const isConsultantsActive = pathname.startsWith("/consultants");
+  const isEmergencyActive =
+    pathname === "/emergency" ||
+    (pathname.startsWith("/emergency") && !pathname.startsWith("/emergency/first-aid"));
+  const isBlogActive = pathname.startsWith("/blog");
+  const isShopActive = pathname.startsWith("/shop");
+  const isMembershipActive = pathname.startsWith("/membership");
 
   return (
     <nav aria-label="Main Navigation" className="hidden min-[992px]:flex items-center space-x-0.5 lg:space-x-1">
-      {/* 1. Home */}
+      {/* 1. Home Link */}
       <Link
         href="/"
         prefetch={false}
-        aria-current={isActive("/") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/")
+        aria-current={isHomeActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isHomeActive
             ? "text-primary font-bold"
             : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
         }`}
       >
         হোম
-        {isActive("/") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        {isHomeActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
 
-      {/* 2. Consultants / Doctors */}
+      {/* 2. Doctor Directory */}
       <Link
         href="/consultants"
         prefetch={false}
-        aria-current={isActive("/consultants") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/consultants")
+        aria-current={isConsultantsActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isConsultantsActive
             ? "text-primary font-bold"
             : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
         }`}
       >
-        ডাক্তার ও কনসালট্যান্টস
-        {isActive("/consultants") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        ডাক্তার
+        {isConsultantsActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
 
-      {/* 3. Partner Hospitals */}
+      {/* 3. Hospitals & Diagnostic Hub Dropdown */}
+      <HospitalNavDropdown pathname={pathname} />
+
+      {/* 4. Emergency 24/7 (High-Intent Service) */}
       <Link
-        href="/partner-hospitals"
+        href="/emergency"
         prefetch={false}
-        aria-current={isActive("/partner-hospitals") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/partner-hospitals")
-            ? "text-primary font-bold"
-            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+        aria-current={isEmergencyActive ? "page" : undefined}
+        className={`relative inline-flex items-center gap-1.5 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-semibold transition-all duration-200 select-none ${
+          isEmergencyActive
+            ? "text-rose-600 dark:text-rose-400 font-bold bg-rose-500/10"
+            : "text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10"
         }`}
       >
-        পার্টনার হাসপাতাল
-        {isActive("/partner-hospitals") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+        </span>
+        <span>জরুরি সেবা</span>
+        {isEmergencyActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-rose-600 dark:bg-rose-400 animate-scale-in" />
         )}
       </Link>
 
-      {/* 4. Health Blog */}
+      {/* 5. Health Blog (SEO Hub) */}
       <Link
         href="/blog"
         prefetch={false}
-        aria-current={isActive("/blog") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/blog")
+        aria-current={isBlogActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isBlogActive
             ? "text-primary font-bold"
             : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
         }`}
       >
-        স্বাস্থ্য ব্লগ
-        {isActive("/blog") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        ব্লগ
+        {isBlogActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
 
-      {/* 5. Shop */}
+      {/* 6. Health Tools Dropdown (Medicines, BMI/Calculators, First Aid, Tips) */}
+      <HealthToolsNavDropdown pathname={pathname} />
+
+      {/* 7. Medical Products Shop (E-commerce SEO) */}
       <Link
         href="/shop"
         prefetch={false}
-        aria-current={isActive("/shop") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/shop")
+        aria-current={isShopActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isShopActive
             ? "text-primary font-bold"
             : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
         }`}
       >
         শপ
-        {isActive("/shop") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        {isShopActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
 
-      {/* 6. Services Dropdown (2-Column Desktop Grid) */}
-      <ServicesDropdownMenu
-        isServicesActive={isServicesActive}
-        pathname={pathname}
-      />
-
-      {/* 6. Membership */}
+      {/* 8. Membership Plan */}
       <Link
         href="/membership"
-        aria-current={isActive("/membership") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/membership")
+        prefetch={false}
+        aria-current={isMembershipActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isMembershipActive
             ? "text-primary font-bold"
             : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
         }`}
       >
-        মেম্বারশিপ প্ল্যান
-        {isActive("/membership") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
-        )}
-      </Link>
-
-      {/* 7. Contact */}
-      <Link
-        href="/contact"
-        aria-current={isActive("/contact") ? "page" : undefined}
-        className={`relative rounded-lg px-2.5 lg:px-3 py-2 text-sm font-medium transition-all duration-200 ${
-          isActive("/contact")
-            ? "text-primary font-bold"
-            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-        }`}
-      >
-        যোগাযোগ
-        {isActive("/contact") && (
-          <span className="absolute bottom-1 left-2.5 lg:left-3 right-2.5 lg:right-3 h-0.5 rounded-full bg-primary animate-scale-in" />
+        মেম্বারশিপ
+        {isMembershipActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
     </nav>
