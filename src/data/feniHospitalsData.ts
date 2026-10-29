@@ -125,6 +125,18 @@ export const FENI_HOSPITALS_DIRECTORY: FeniHospitalDirectoryItem[] = [
     memberDiscountBn: "১০-৩০% মেম্বার ছাড়",
   },
   {
+    id: "central-physio",
+    nameBn: "সেন্ট্রাল ফিজিওথেরাপি অ্যান্ড রিহ্যাবিলিটেশন সেন্টার",
+    nameEn: "Central Physiotherapy & Rehabilitation Center",
+    shortNameBn: "সেন্ট্রাল ফিজিও",
+    categoryBn: "ফিজিওথেরাপি ও রিহ্যাব",
+    addressBn: "সুজাত ম্যানশন (দিদার টাইলসের পাশে), এস.এস.কে রোড, ফেনী সদর",
+    searchAliases: ["সেন্ট্রাল ফিজিওথেরাপি", "central physio", "central physiotherapy"],
+    partnerSlug: "central-physiotherapy-and-rehabilitation-center",
+    isPartner: true,
+    memberDiscountBn: "১০-৩০% মেম্বার ছাড়",
+  },
+  {
     id: "islamia-physio",
     nameBn: "ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার",
     nameEn: "Islamia Physiotherapy Rehabilitation Center",

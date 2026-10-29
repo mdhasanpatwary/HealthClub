@@ -12,6 +12,7 @@ import { getPartnerReviewsAction } from "@/app/actions/reviewActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
+import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
@@ -21,11 +22,21 @@ export const dynamicParams = true; // Allow newly added partners from admin to r
 // Pre-render all active partner hospital pages at build time
 export async function generateStaticParams() {
   const partners = await getPartnersAction();
-  return partners
-    .filter((p) => p.isPartner !== false && p.slug && p.slug.trim().length > 2)
-    .map((p) => ({
-      slug: p.slug || p.id,
-    }));
+  const slugSet = new Set<string>();
+
+  for (const p of partners) {
+    if (p.isPartner !== false) {
+      const canonical = KNOWN_PARTNER_ALIASES[p.slug || ""] || p.slug || p.id;
+      if (canonical && canonical.trim().length > 2) {
+        slugSet.add(canonical);
+      }
+      if (p.slug && p.slug.trim().length > 2) {
+        slugSet.add(p.slug);
+      }
+    }
+  }
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 interface PageProps {
@@ -64,8 +75,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     notFound();
   }
 
-  if (partner.slug && decodedParam !== partner.slug) {
-    permanentRedirect(`/partner-hospitals/${encodeURIComponent(partner.slug)}`);
+  const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;
+
+  if (
+    canonicalSlug &&
+    decodedParam !== canonicalSlug &&
+    KNOWN_PARTNER_ALIASES[decodedParam] !== canonicalSlug
+  ) {
+    permanentRedirect(`/partner-hospitals/${encodeURIComponent(canonicalSlug)}`);
   }
 
   const categoryLabel =
@@ -96,8 +113,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const pageDesc = `${partner.name}, ${partner.address}, ফেনী। হেলথ ক্লাব মেম্বার কার্ডে পান ${partner.discount}। Find ${enPart} doctor list, chamber timings, diagnostic test discount & direct phone serial: ${partner.phone}।`;
 
-  const canonicalSlug = encodeURIComponent(partner.slug || partner.id);
-  const canonicalUrl = `${SITE_URL}/partner-hospitals/${canonicalSlug}`;
+  const canonicalUrl = `${SITE_URL}/partner-hospitals/${encodeURIComponent(canonicalSlug)}`;
   const rawImage = partner.imageUrl?.trim();
   const hasValidImage = Boolean(rawImage && rawImage.length > 0);
   const ogImage = hasValidImage
@@ -190,8 +206,14 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  if (partner.slug && decodedParam !== partner.slug) {
-    permanentRedirect(`/partner-hospitals/${encodeURIComponent(partner.slug)}`);
+  const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;
+
+  if (
+    canonicalSlug &&
+    decodedParam !== canonicalSlug &&
+    KNOWN_PARTNER_ALIASES[decodedParam] !== canonicalSlug
+  ) {
+    permanentRedirect(`/partner-hospitals/${encodeURIComponent(canonicalSlug)}`);
   }
 
   const [doctors, relatedPartners, reviewData] = await Promise.all([

@@ -47,13 +47,6 @@ const idleTimeoutMillis = isBuild ? 60_000 : 20_000;
 // Statement timeout: cancels queries running longer than 5s in production runtime to prevent hung functions
 const statementTimeoutMillis = isBuild ? 60_000 : 5_000;
 
-// Log diagnostic warning if production runtime is configured with direct port 5432 instead of transaction pooler
-if (isProduction && connectionString && connectionString.includes(":5432")) {
-  logger.warn(
-    "[Prisma:pg.Pool] DATABASE_URL is pointing to direct port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
-  );
-}
-
 const isLocalDb = Boolean(
   connectionString &&
     (connectionString.includes("localhost") ||
@@ -61,6 +54,13 @@ const isLocalDb = Boolean(
       connectionString.includes(".local") ||
       connectionString.includes("sslmode=disable"))
 );
+
+// Log diagnostic warning if remote production database is configured with direct port 5432 instead of transaction pooler
+if (isProduction && !isLocalDb && connectionString && connectionString.includes(":5432")) {
+  logger.warn(
+    "[Prisma:pg.Pool] DATABASE_URL is pointing to direct port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
+  );
+}
 
 const poolKey = `${connectionString}_ssl:${!isLocalDb}`;
 const globalWithKey = globalForPrisma as {

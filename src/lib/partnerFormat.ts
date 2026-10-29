@@ -1,5 +1,7 @@
 import { Partner } from "@/services/db";
 import { generatePartnerSlug } from "@/lib/slugify";
+import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
+import { initialPartners } from "@/data/initialPartnersData";
 
 /**
  * Full selection projection for single partner profile view (/partner-hospitals/[slug]),
@@ -103,30 +105,38 @@ export type PrismaPartnerRecord = {
  * Pure sync helper to format Prisma Partner records into the unified Partner interface.
  */
 export function formatPartner(p: PrismaPartnerRecord): Partner {
-  const canonicalSlug = p.slug && /^[a-z0-9-]+$/.test(p.slug)
+  const rawSlug = p.slug && /^[a-z0-9-]+$/.test(p.slug)
     ? p.slug
     : generatePartnerSlug(p.name) || p.id;
+  const canonicalSlug = KNOWN_PARTNER_ALIASES[rawSlug] || rawSlug;
+
+  const fallback = initialPartners.find(
+    (ip) => ip.id === p.id || ip.slug === canonicalSlug || ip.slug === rawSlug
+  );
+  const cleanName = p.name
+    ? p.name.replace(/[|\s]+$/, "").trim().replace(/\s+/g, " ")
+    : p.name;
 
   return {
     id: p.id,
     slug: canonicalSlug,
-    name: p.name,
+    name: cleanName,
     category: p.category as Partner["category"],
     address: p.address,
     discount: p.discount,
     phone: p.phone,
-    email: p.email || undefined,
-    logoText: p.logoText || "",
-    mapLink: p.mapLink || undefined,
-    imageUrl: p.imageUrl || undefined,
-    emergencyPhone: p.emergencyPhone || undefined,
-    ambulancePhone: p.ambulancePhone || undefined,
-    workingHours: p.workingHours || undefined,
-    departmentDiscounts: p.departmentDiscounts || undefined,
-    socialLinks: p.socialLinks || undefined,
-    facilities: p.facilities || undefined,
-    galleryImages: p.galleryImages || undefined,
-    upazila: p.upazila || "feni-sadar",
+    email: p.email || fallback?.email || undefined,
+    logoText: p.logoText || fallback?.logoText || "",
+    mapLink: p.mapLink || fallback?.mapLink || undefined,
+    imageUrl: p.imageUrl || fallback?.imageUrl || undefined,
+    emergencyPhone: p.emergencyPhone || fallback?.emergencyPhone || undefined,
+    ambulancePhone: p.ambulancePhone || fallback?.ambulancePhone || undefined,
+    workingHours: p.workingHours || fallback?.workingHours || undefined,
+    departmentDiscounts: p.departmentDiscounts || fallback?.departmentDiscounts || undefined,
+    socialLinks: p.socialLinks || fallback?.socialLinks || undefined,
+    facilities: p.facilities || fallback?.facilities || undefined,
+    galleryImages: p.galleryImages || fallback?.galleryImages || undefined,
+    upazila: p.upazila || fallback?.upazila || "feni-sadar",
     isPartner: p.isPartner ?? true,
     createdAt: p.createdAt
       ? typeof p.createdAt === "string"

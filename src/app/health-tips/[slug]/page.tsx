@@ -27,6 +27,7 @@ import { MedicalDisclaimer } from "../components/MedicalDisclaimer";
 import { getArticleReadingTime } from "@/lib/readingTime";
 import { SITE_URL } from "@/lib/siteConfig";
 import { getArticleIsoDate, formatArticleDate } from "@/lib/dateUtils";
+import { HEALTH_TIPS_ARTICLES } from "@/data/healthTipsData";
 import {
   DISCOVER_ROBOTS_METADATA,
   buildDiscoverOpenGraphImages,
@@ -35,13 +36,22 @@ import {
 
 // Pure static SSG: busted on-demand via updateTag("health-tips")
 export const revalidate = false;
-export const dynamicParams = false; // Pure static SSG (all health tips pre-rendered at build time; saves ISR writes)
+export const dynamicParams = true; // Allow newly added health tips from admin to render on demand without rebuild
 
 
 // Pre-render all health tip article pages at build time
 export async function generateStaticParams() {
-  const articles = await getAllHealthTipsAction();
-  return articles.map((a) => ({ slug: a.slug }));
+  const dbArticles = await getAllHealthTipsAction().catch(() => []);
+  const slugSet = new Set<string>();
+
+  for (const a of HEALTH_TIPS_ARTICLES) {
+    if (a.slug) slugSet.add(a.slug);
+  }
+  for (const a of dbArticles) {
+    if (a.slug) slugSet.add(a.slug);
+  }
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 interface ArticlePageProps {

@@ -208,7 +208,7 @@ export const getAllHealthTipsAction = unstable_cache(
       return HEALTH_TIPS_ARTICLES;
     }
   },
-  ["all-health-tips-articles-v3"],
+  ["all-health-tips-articles-v4"],
   { revalidate: false, tags: [HEALTH_TIPS_TAG] }
 );
 
