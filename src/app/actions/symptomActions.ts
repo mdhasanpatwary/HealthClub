@@ -70,7 +70,7 @@ function formatSymptomFromDb(record: {
   };
 }
 
-export const SYMPTOM_CARD_SELECT_FIELDS = {
+const SYMPTOM_CARD_SELECT_FIELDS = {
   id: true,
   slug: true,
   titleBn: true,
