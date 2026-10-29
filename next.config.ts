@@ -22,6 +22,15 @@ const withSerwist = withSerwistInit({
 import { staticRedirects } from "./src/lib/redirectRules";
 
 const nextConfig: NextConfig = {
+  compiler: {
+    // Automatically strip unnecessary console.log / console.info / console.debug in production builds
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? {
+            exclude: ["error", "warn"],
+          }
+        : false,
+  },
   // Explicitly opt into Turbopack for dev — silences the "webpack config without
   // turbopack config" error caused by @serwist/next's webpack plugin.
   // Production builds still use `--webpack` (see package.json) so the SW is generated.

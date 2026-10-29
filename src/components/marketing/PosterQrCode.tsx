@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
+import { logger } from "@/lib/logger";
 
 interface PosterQrCodeProps {
   url: string;
@@ -51,7 +52,7 @@ export function PosterQrCode({
         }
       } catch (err) {
         if (isCurrent) {
-          console.error("QR Code Generation Error:", err);
+          logger.error("QR Code Generation Error:", err);
           setLoading(false);
         }
       }

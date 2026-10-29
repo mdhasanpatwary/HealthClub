@@ -1,6 +1,7 @@
 import { getSupabaseClient } from "@/lib/supabaseClient";
 import { playNotificationSound } from "@/lib/notificationSound";
 import { authStore } from "@/services/authStore";
+import { logger } from "@/lib/logger";
 import type {
   RealtimeMemberNotificationPayload,
   RealtimeTransactionPayload,
@@ -65,7 +66,7 @@ function setEntryConnectionStatus(entry: SubscriptionEntry, connected: boolean) 
     try {
       listener.onConnectionChange?.(connected);
     } catch (err) {
-      console.warn("[Realtime] Error in onConnectionChange callback:", err);
+      logger.warn("[Realtime] Error in onConnectionChange callback:", err);
     }
   }
   if (typeof window !== "undefined") {
@@ -191,7 +192,7 @@ function dispatchToListeners(
     try {
       notifyCallback(listener);
     } catch (err) {
-      console.warn(`[Realtime] Error in ${eventName} callback:`, err);
+      logger.warn(`[Realtime] Error in ${eventName} callback:`, err);
     }
   }
 
@@ -217,7 +218,7 @@ function dispatchAccountTerminated(entry: SubscriptionEntry, payload: { memberId
     try {
       listener.onAccountTerminated?.(payload);
     } catch (err) {
-      console.warn("[Realtime] Error in onAccountTerminated:", err);
+      logger.warn("[Realtime] Error in onAccountTerminated:", err);
     }
   }
   window.dispatchEvent(new CustomEvent("hc-account-terminated", { detail: payload }));
@@ -360,7 +361,7 @@ function initSubscription(entry: SubscriptionEntry) {
         if (status === "SUBSCRIBED") {
           setEntryConnectionStatus(entry, true);
         } else if (err || status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-          console.warn("[Realtime] Supabase subscription status:", status, err || "");
+          logger.warn(`[Realtime] Supabase subscription status: ${status}`, err || undefined);
           if (!entry.eventSource || entry.eventSource.readyState !== EventSource.OPEN) {
             setEntryConnectionStatus(entry, false);
           }
@@ -370,7 +371,7 @@ function initSubscription(entry: SubscriptionEntry) {
 
       entry.channel = channel;
     } catch (err) {
-      console.warn("[Realtime] Error initializing Supabase channel:", err);
+      logger.warn("[Realtime] Error initializing Supabase channel:", err);
       connectSSE(entry);
     }
   } else {
