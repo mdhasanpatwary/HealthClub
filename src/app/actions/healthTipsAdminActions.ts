@@ -182,6 +182,23 @@ export const getAllHealthTipsAction = unstable_cache(
 
       const dbArticles = JSON.parse(setting.value);
       if (Array.isArray(dbArticles)) {
+        const deletedSlugs = await getDeletedSlugs();
+        const dbSlugs = new Set(dbArticles.map((a: HealthTipArticle) => a.slug));
+        const missingBaseArticles = HEALTH_TIPS_ARTICLES.filter(
+          (base) => !dbSlugs.has(base.slug) && !deletedSlugs.includes(base.slug)
+        );
+
+        if (missingBaseArticles.length > 0) {
+          const merged = [...dbArticles, ...missingBaseArticles];
+          prisma.systemSetting
+            .update({
+              where: { key: ARTICLES_SETTING_KEY },
+              data: { value: JSON.stringify(merged) },
+            })
+            .catch(() => {});
+          return merged;
+        }
+
         return dbArticles;
       }
 
@@ -191,7 +208,7 @@ export const getAllHealthTipsAction = unstable_cache(
       return HEALTH_TIPS_ARTICLES;
     }
   },
-  ["all-health-tips-articles-v2"],
+  ["all-health-tips-articles-v3"],
   { revalidate: false, tags: [HEALTH_TIPS_TAG] }
 );
 
@@ -202,7 +219,14 @@ export async function getHealthTipBySlugAction(
   slug: string
 ): Promise<HealthTipArticle | null> {
   const articles = await getAllHealthTipsAction();
-  return articles.find((a) => a.slug === slug) || null;
+  const article = articles.find((a) => a.slug === slug);
+  if (article) return article;
+
+  // Fallback to static base articles if not explicitly marked deleted
+  const deletedSlugs = await getDeletedSlugs();
+  if (deletedSlugs.includes(slug)) return null;
+
+  return HEALTH_TIPS_ARTICLES.find((a) => a.slug === slug) || null;
 }
 
 /**
