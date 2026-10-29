@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Heart, User, Lock, ArrowRight } from "lucide-react";
 import { authStore } from "@/services/authStore";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,6 @@ export default function LoginPage() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,13 +35,6 @@ export default function LoginPage() {
     try {
       const res = await loginMemberAction(identifier, password);
       if (res.success && res.member) {
-        if (res.error === "PENDING_VERIFICATION") {
-          toast.warning("আপনার ইমেইল ভেরিফাই করা হয়নি। ভেরিফিকেশন পেজে পাঠানো হচ্ছে...");
-          setTimeout(() => {
-            router.push(`/register/verify-email?email=${encodeURIComponent(res.member!.email || "")}`);
-          }, 2000);
-          return;
-        }
         authStore.setCurrentUser(res.member);
         toast.success("সফলভাবে লগইন করা হয়েছে!");
         window.location.href = "/dashboard";

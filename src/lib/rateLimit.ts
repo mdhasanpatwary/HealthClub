@@ -171,9 +171,7 @@ export const RATE_LIMIT_RULES = {
   REGISTRATION_PER_IP: { limit: 5, windowMs: 30 * 60 * 1000 },
   PARTNER_REQUEST_PER_IP: { limit: 5, windowMs: 30 * 60 * 1000 },
 
-  // OTP & Password Reset
-  OTP_VERIFY_PER_IP_ACCOUNT: { limit: 10, windowMs: 10 * 60 * 1000 },
-  OTP_RESEND_PER_IP_ACCOUNT: { limit: 3, windowMs: 10 * 60 * 1000 },
+  // Password Reset
   PASSWORD_RESET_REQ: { limit: 3, windowMs: 10 * 60 * 1000 },
   PASSWORD_RESET_CONFIRM: { limit: 5, windowMs: 10 * 60 * 1000 },
 

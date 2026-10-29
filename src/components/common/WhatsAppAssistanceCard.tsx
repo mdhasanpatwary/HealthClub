@@ -9,7 +9,6 @@ import { getWhatsAppUniversalUrl, handleWhatsAppClick } from "@/lib/whatsapp";
 
 export type AssistanceContext =
   | "register"
-  | "verify_email"
   | "membership"
   | "payment"
   | "general";
@@ -21,7 +20,6 @@ export interface WhatsAppAssistanceCardProps {
   variant?: AssistanceVariant;
   whatsappNumber?: string;
   hotlineNumber?: string;
-  userEmail?: string;
   title?: string;
   description?: string;
   className?: string;
@@ -34,7 +32,6 @@ export default function WhatsAppAssistanceCard({
   variant = "compact",
   whatsappNumber,
   hotlineNumber,
-  userEmail,
   title,
   description,
   className,
@@ -83,10 +80,6 @@ export default function WhatsAppAssistanceCard({
     switch (context) {
       case "register":
         return "আসসালামু আলাইকুম, আমি হেলথ ক্লাব মেম্বারশিপ রেজিস্ট্রেশন ফর্ম পূরণ ও ছবি আপলোডে সরাসরি সহায়তা চাই।";
-      case "verify_email":
-        return userEmail
-          ? `আসসালামু আলাইকুম, আমি হেলথ ক্লাব মেম্বার রেজিস্ট্রেশনের ওটিপি (OTP) ভেরিফিকেশন কোড পেতে পারছি না। আমার ইমেইল: ${userEmail}। অনুগ্রহ করে ওটিপি বা অ্যাকাউন্ট সক্রিয়করণে সহায়তা করবেন।`
-          : "আসসালামু আলাইকুম, আমি হেলথ ক্লাব মেম্বার রেজিস্ট্রেশনের ইমেইল ওটিপি (OTP) ভেরিফিকেশন কোড পেতে সহায়তা চাই।";
       case "membership":
         return "আসসালামু আলাইকুম, আমি হেলথ ক্লাব মেম্বারশিপ প্ল্যান ও ফেনী সদরে ১০-৩০% ডিসকাউন্ট সুবিধা সম্পর্কে জানতে ও মেম্বার হতে সহায়তা চাই।";
       case "payment":
@@ -95,7 +88,7 @@ export default function WhatsAppAssistanceCard({
       default:
         return "আসসালামু আলাইকুম, আমি হেলথ ক্লাব হেল্পলাইন থেকে মেম্বারশিপ সুবিধা ও সেবা সম্পর্কে তথ্য জানতে চাই।";
     }
-  }, [context, userEmail]);
+  }, [context]);
 
   const whatsappUrl = getWhatsAppUniversalUrl(cleanWhatsapp, defaultWhatsappMsg);
   const hotlineTel = `+880${cleanHotline}`;
@@ -111,15 +104,6 @@ export default function WhatsAppAssistanceCard({
             description ||
             "ছবি আপলোড, তথ্য পূরণ বা কোনো জটিলতায় সরাসরি হোয়াটসঅ্যাপে মেসেজ দিন। আমাদের টিম তাৎক্ষণিক সহায়তা করবে।",
           cta: "হোয়াটসঅ্যাপে হেল্প নিন",
-        };
-      case "verify_email":
-        return {
-          badge: "ওটিপি ভেরিফিকেশন হেল্প",
-          title: title || "ইমেইল ওটিপি (OTP) পেতে সমস্যা হচ্ছে?",
-          description:
-            description ||
-            "স্প্যাম বা প্রোমোশন ফোল্ডার চেক করেও ওটিপি না পেলে হোয়াটসঅ্যাপে যোগাযোগ করুন। আমাদের টিম সরাসরি অ্যাকাউন্ট সক্রিয় করতে সহায়তা করবে।",
-          cta: "হোয়াটসঅ্যাপে ওটিপি সহায়তা",
         };
       case "membership":
         return {
@@ -300,7 +284,7 @@ export default function WhatsAppAssistanceCard({
     );
   }
 
-  // Variant 3: Compact embedded banner (for registration & verify-email forms)
+  // Variant 3: Compact embedded banner (for registration forms)
   return (
     <div
       className={cn(

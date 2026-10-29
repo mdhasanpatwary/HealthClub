@@ -310,9 +310,7 @@ export async function proxy(req: NextRequest) {
           path === "/login/admin" ||
           path === "/login/partner" ||
           path === "/register/payment" ||
-          path.startsWith("/register/payment/") ||
-          path === "/register/verify-email" ||
-          path.startsWith("/register/verify-email/")
+          path.startsWith("/register/payment/")
         ) {
           return NextResponse.next();
         }

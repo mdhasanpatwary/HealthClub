@@ -23,7 +23,7 @@ model Member {
   birthDate         DateTime?     @map("birth_date") @db.Date
   profession        String?
   profilePictureUrl String?       @map("profile_picture_url")
-  emailVerified     Boolean       @default(false) @map("email_verified")
+  emailVerified     Boolean       @default(true) @map("email_verified")
   verificationCode  String?       @map("verification_code")
   verificationCodeCreatedAt DateTime?     @map("verification_code_created_at") @db.Timestamptz
   createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz
