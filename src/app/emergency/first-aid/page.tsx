@@ -4,6 +4,7 @@ import { EmergencyHotlineQuickBar } from "./components/EmergencyHotlineQuickBar"
 import { FirstAidActionTable } from "./components/FirstAidActionTable";
 import { FirstAidNavigator } from "./components/FirstAidNavigator";
 import { FirstAidDoctorReviewerCard } from "./components/FirstAidDoctorReviewerCard";
+import { FirstAidHowItWorks } from "../components/FirstAidHowItWorks";
 import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { FIRST_AID_PROTOCOLS } from "@/data/firstAidData";
@@ -120,7 +121,10 @@ export default async function EmergencyFirstAidPage() {
         {/* 4. Doctor Reviewer E-E-A-T Attribution Card */}
         <FirstAidDoctorReviewerCard />
 
-        {/* 5. Answer Engine Optimization (AEO) FAQ Section */}
+        {/* 5. How It Works & Purpose Section */}
+        <FirstAidHowItWorks />
+
+        {/* 6. Answer Engine Optimization (AEO) FAQ Section */}
         <EmergencyFAQ
           hotline={contactSettings.hotline}
           items={hubFaqItems}

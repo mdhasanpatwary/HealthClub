@@ -1,6 +1,7 @@
 import JsonLd from "@/components/seo/JsonLd";
 import { HotlineDirectory } from "../components/HotlineDirectory";
 import { EmergencyTabsNav } from "../components/EmergencyTabsNav";
+import { EmergencyHubHowItWorks } from "../components/EmergencyHubHowItWorks";
 import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { PhoneForwarded, ShieldAlert, PhoneCall, Building2, Wind } from "lucide-react";
@@ -240,6 +241,9 @@ export default async function EmergencyHotlinesPage() {
           </h2>
           <HotlineDirectory initialHotlines={hotlines} />
         </section>
+
+        {/* How It Works & Purpose Section */}
+        <EmergencyHubHowItWorks />
 
         {/* Specialized Hotline FAQ */}
         <EmergencyFAQ

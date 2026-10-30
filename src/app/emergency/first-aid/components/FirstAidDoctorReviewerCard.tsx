@@ -13,18 +13,18 @@ export function FirstAidDoctorReviewerCard() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-sm sm:text-base font-bold text-foreground font-heading">
-                ডা. মাহমুদ মোস্তফা
+                হেলথ ক্লাব এডিটোরিয়াল টিম
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 <UserCheck className="h-3 w-3" />
-                <span>চিকিৎসক যাচাইকৃত (E-E-A-T)</span>
+                <span>মেডিকেল টিম যাচাইকৃত (E-E-A-T)</span>
               </span>
             </div>
             <p className="text-xs text-muted-foreground font-medium">
-              এমবিবিএস, সিসিডি (বারডেম) • মেডিকেল অফিসার ও ইমার্জেন্সি কেয়ার ট্রেইনার
+              Health Club Public Health & Clinical Protocol Research Team
             </p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-              <span>বিএমডিসি রেজি: <strong>A-84291</strong></span>
+              <span>পর্যালোচনা কর্তৃপক্ষ: <strong>হেলথ ক্লাব বাংলাদেশ</strong></span>
               <span>•</span>
               <span>সর্বশেষ মেডিকেল রিভিউ: <strong>অক্টোবর ২০২৬</strong></span>
             </div>

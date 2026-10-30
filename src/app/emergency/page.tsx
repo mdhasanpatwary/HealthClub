@@ -1,6 +1,7 @@
 import JsonLd from "@/components/seo/JsonLd";
 import { InstantEmergencyDial } from "./components/InstantEmergencyDial";
 import { EmergencyTabsNav } from "./components/EmergencyTabsNav";
+import { EmergencyHubHowItWorks } from "./components/EmergencyHubHowItWorks";
 import EmergencyGuide from "@/components/emergency/EmergencyGuide";
 import EmergencyProtocol from "@/components/emergency/EmergencyProtocol";
 import EmergencyFAQ from "@/components/emergency/EmergencyFAQ";
@@ -32,6 +33,9 @@ export async function generateMetadata() {
       canonical: `${SITE_URL}/emergency`,
     },
     keywords: [
+      "joruri sheba feni",
+      "emergency services in feni",
+      "feni emergency hotlines",
       "feni blood donor",
       "blood donor in feni",
       "feni blood bank contact number",
@@ -456,7 +460,10 @@ export default async function EmergencyPage() {
         {/* 3. Emergency 4-Step Life-Saving Action Protocol */}
         <EmergencyProtocol />
 
-        {/* 4. Answer Engine Optimization (AEO) FAQ Section */}
+        {/* 4. How It Works & Purpose Section */}
+        <EmergencyHubHowItWorks />
+
+        {/* 5. Answer Engine Optimization (AEO) FAQ Section */}
         <EmergencyFAQ hotline={contactSettings.hotline} />
 
         {/* 5. Emergency Community Collaborations & Multi-Pathway CTA */}

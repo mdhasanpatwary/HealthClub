@@ -90,6 +90,7 @@ All partner facilities maintain formal discount contracts with Health Club, stri
 | প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার (Imperial Neurocare and Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | মজুমদার ডেন্টাল ক্লিনিক (Mazumder Dental Clinic Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
+| সেন্ট্রাল ফিজিওথেরাপি অ্যান্ড রিহ্যাবিলিটেশন সেন্টার (Central Physiotherapy & Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | সুজাত ম্যানশন (দিদার টাইলসের পাশে), এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার (Islamia Physiotherapy Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 
 ---
@@ -347,7 +348,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (70 Guides)
+### Published Medical & Facility Guides (72 Guides)
 
 - [ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/diabetes-diet-chart-bangladesh-guide)
 - [ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/fatty-liver-grade-1-2-diet-guide)
@@ -370,4 +371,4 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - [লিপিড প্রোফাইল রিপোর্ট পড়ার নিয়ম ২০২৬: কোলেস্টেরল ও ট্রাইগ্লিসারাইড কমানোর উপায় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-lipid-profile-cholesterol-test-guide)
 - [সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: স্বাভাবিক মান, প্লাটিলেট ও হিমোগ্লোবিন কমে গেলে করণীয় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-blood-test-cbc-cost-guide)
 
-*...এবং আরও 50টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 52টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*

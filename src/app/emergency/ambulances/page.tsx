@@ -1,6 +1,7 @@
 import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { AmbulanceDirectory } from "../components/AmbulanceDirectory";
+import { AmbulanceHowItWorks } from "../components/AmbulanceHowItWorks";
 import { EmergencyTabsNav } from "../components/EmergencyTabsNav";
 import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
@@ -24,6 +25,7 @@ export async function generateMetadata() {
       canonical: canonicalUrl,
     },
     keywords: [
+      "ambulance in feni",
       "feni ambulance number",
       "feni ambulance service",
       "icu ambulance feni",
@@ -272,6 +274,9 @@ export default async function EmergencyAmbulancesPage() {
             initialAmbulances={approvedAmbulances}
           />
         </section>
+
+        {/* How It Works & Purpose Section */}
+        <AmbulanceHowItWorks />
 
         {/* Specialized Ambulance FAQ */}
         <EmergencyFAQ

@@ -13,6 +13,10 @@ export function getFirstAidMetadata(): Metadata {
       canonical: pageUrl,
     },
     keywords: [
+      "first aid in feni",
+      "feni first aid",
+      "ফেনী প্রাথমিক চিকিৎসা",
+      "জরুরি প্রাথমিক চিকিৎসা নির্দেশিকা",
       "emergency first aid protocols bangladesh",
       "feni emergency first aid",
       "snake bite first aid bangladesh",

@@ -47,9 +47,11 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
     title: "জরুরি সেবা ও সহায়তা",
     links: [
       { href: "/emergency", label: "জরুরি সেবা ডিরেক্টরি" },
+      { href: "/emergency/blood-donors", label: "রক্তদাতা ডিরেক্টরি (Blood Donors)" },
+      { href: "/emergency/ambulances", label: "২৪/৭ অ্যাম্বুলেন্স সেবা" },
       { href: "/emergency/first-aid", label: "জরুরি প্রাথমিক চিকিৎসা" },
-      { href: "/emergency/blood-donors/register", label: "রক্তদাতা নিবন্ধন" },
-      { href: "/emergency/ambulances/register", label: "অ্যাম্বুলেন্স নিবন্ধন" },
+      { href: "/emergency/hotlines", label: "জরুরি মেডিকেল হটলাইন" },
+      { href: "/emergency/blood-donors/register", label: "রক্তদাতা হতে যুক্ত হোন" },
     ],
   },
   {

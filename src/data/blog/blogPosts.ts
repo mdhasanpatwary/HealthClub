@@ -69,6 +69,8 @@ import { FENI_PRIVATE_HOSPITALS_GUIDE } from "./posts/feniPrivateHospitalsGuide"
 import { DIABETES_DIET_CHART_GUIDE } from "./posts/diabetesDietChartGuide";
 import { FATTY_LIVER_DIET_GUIDE } from "./posts/fattyLiverDietGuide";
 import { URIC_ACID_DIET_GUIDE } from "./posts/uricAcidDietGuide";
+import { FENI_EMERGENCY_SERVICES_GUIDE } from "./posts/feniEmergencyServicesGuide";
+import { FENI_EMERGENCY_FIRST_AID_GUIDE } from "./posts/feniEmergencyFirstAidGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -125,6 +127,8 @@ export const BLOG_POSTS: BlogPost[] = [
   DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE,
   FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE,
   FENI_BLOOD_BANK_AND_DONORS_GUIDE,
+  FENI_EMERGENCY_SERVICES_GUIDE,
+  FENI_EMERGENCY_FIRST_AID_GUIDE,
   BEST_PHARMACIES_IN_FENI,
   BEST_ORTHOPEDIC_DOCTORS_IN_FENI,
   BEST_NEUROLOGISTS_IN_FENI,
@@ -150,6 +154,13 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
+  "blood-donors-in-feni": "feni-blood-bank-and-donors-guide",
+  "blood-donors-in-feni-guide": "feni-blood-bank-and-donors-guide",
+  "feni-blood-donors": "feni-blood-bank-and-donors-guide",
+  "ambulance-in-feni": "feni-ambulance-and-oxygen-service-guide",
+  "feni-ambulance-service": "feni-ambulance-and-oxygen-service-guide",
+  "joruri-sheba-feni": "feni-emergency-services-guide",
+  "first-aid-in-feni": "feni-emergency-first-aid-guide",
   "diabetes-diet-chart": "diabetes-diet-chart-bangladesh-guide",
   "fatty-liver-diet-chart": "fatty-liver-grade-1-2-diet-guide",
   "uric-acid-diet-chart": "uric-acid-symptoms-diet-chart-guide",

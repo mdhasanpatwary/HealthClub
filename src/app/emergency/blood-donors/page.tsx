@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { BloodDonorDirectory } from "../components/BloodDonorDirectory";
+import { BloodDonorHowItWorks } from "../components/BloodDonorHowItWorks";
 import { EmergencyTabsNav } from "../components/EmergencyTabsNav";
 import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
@@ -24,8 +25,9 @@ export async function generateMetadata() {
       canonical: canonicalUrl,
     },
     keywords: [
-      "feni blood donor",
+      "blood donors in feni",
       "blood donor in feni",
+      "feni blood donor",
       "feni blood donors directory",
       "feni blood bank contact number",
       "feni blood bank",
@@ -252,6 +254,9 @@ export default async function EmergencyBloodDonorsPage() {
             initialBloodDonors={approvedDonors}
           />
         </section>
+
+        {/* How It Works & Purpose Section */}
+        <BloodDonorHowItWorks />
 
         {/* Specialized Blood Donor FAQ */}
         <EmergencyFAQ
