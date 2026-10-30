@@ -11,10 +11,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
-import { Heart, Search, PlusCircle, Sparkles, X } from "lucide-react";
+import { Heart, Search, PlusCircle, Sparkles, X, Share2, MessageCircle } from "lucide-react";
 import { BloodDonorRegisterDialog } from "./BloodDonorRegisterDialog";
 import { BloodDonorCard } from "./BloodDonorCard";
 import { toBanglaNums } from "@/lib/utils";
+import { toast } from "sonner";
+import { SITE_URL } from "@/lib/siteConfig";
 
 interface BloodDonorDirectoryProps {
   donors?: BloodDonor[];
@@ -124,6 +126,32 @@ export function BloodDonorDirectory({
     }
   };
 
+  const handleShareDirectory = async () => {
+    const groupText = selectedGroup !== "all" ? `(${selectedGroup} গ্রুপ)` : "";
+    const shareUrl = `${SITE_URL}/emergency/blood-donors${
+      selectedGroup !== "all" ? `?group=${encodeURIComponent(selectedGroup)}` : ""
+    }`;
+    const shareText = `জরুরি রক্তের প্রয়োজন? ফেনী রক্তদাতা ডিরেক্টরি ${groupText} থেকে সরাসরি কল করে রক্ত সংগ্রহ করুন:\n${shareUrl}`;
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: "ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ - হেলথ ক্লাব",
+          text: shareText,
+          url: shareUrl,
+        });
+        toast.success("রক্তদাতা ডিরেক্টরি সফলভাবে শেয়ার করা হয়েছে");
+        return;
+      } catch (err) {
+        if ((err as Error).name === "AbortError") return;
+      }
+    }
+
+    const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+    window.open(waShareUrl, "_blank", "noopener,noreferrer");
+    toast.success("হোয়াটসঅ্যাপে শেয়ারের জন্য খোলা হচ্ছে...");
+  };
+
   const startItem = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(currentPage * pageSize, totalItems);
   const isFiltered = searchQuery !== "" || selectedGroup !== "all" || selectedUpazila !== "all";
@@ -163,6 +191,24 @@ export function BloodDonorDirectory({
             দ্রুত ফরম
           </Button>
         </div>
+      </div>
+
+      {/* 1-Tap Emergency WhatsApp Share Bar */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-xs text-foreground">
+        <div className="flex items-center gap-2">
+          <MessageCircle className="h-4 w-4 text-rose-600 shrink-0" />
+          <span className="font-medium">
+            জরুরি রক্তের প্রয়োজনে রক্তের গ্রুপসহ এই ডিরেক্টরি সরাসরি আপনার WhatsApp গ্রুপ বা আত্মীয়স্বজনদের পাঠান।
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={handleShareDirectory}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0 transition-colors cursor-pointer shadow-2xs"
+        >
+          <Share2 className="h-3.5 w-3.5" />
+          <span>WhatsApp-এ শেয়ার করুন</span>
+        </button>
       </div>
 
       {/* Filters Bar */}

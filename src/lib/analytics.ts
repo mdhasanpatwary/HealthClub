@@ -14,6 +14,7 @@ declare global {
 
 export type AnalyticsEventName =
   | "emergency_dial"
+  | "emergency_share"
   | "doctor_search"
   | "doctor_serial_click"
   | "hospital_search"
@@ -31,6 +32,16 @@ export interface AnalyticsEventParams {
     service_type: "blood_donor" | "ambulance" | "hotline" | "hospital";
     target_name: string;
     phone: string;
+    upazila?: string;
+  };
+  emergency_share: {
+    service_type: "blood_donor" | "ambulance" | "hotline" | "hospital" | "first_aid_protocol" | "emergency_hub";
+    target_name?: string;
+    blood_group?: string;
+    ambulance_type?: string;
+    phone?: string;
+    target_slug?: string;
+    target_title?: string;
     upazila?: string;
   };
   doctor_search: {

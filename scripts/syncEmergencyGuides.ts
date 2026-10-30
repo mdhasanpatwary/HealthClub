@@ -8,6 +8,9 @@ import { FENI_BLOOD_BANK_AND_DONORS_GUIDE } from "../src/data/blog/posts/feniBlo
 import { FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE } from "../src/data/blog/posts/feniAmbulanceAndOxygenServiceGuide";
 import { FENI_EMERGENCY_SERVICES_GUIDE } from "../src/data/blog/posts/feniEmergencyServicesGuide";
 import { FENI_EMERGENCY_FIRST_AID_GUIDE } from "../src/data/blog/posts/feniEmergencyFirstAidGuide";
+import { FENI_SADAR_HOSPITAL_GUIDE } from "../src/data/blog/posts/feniSadarHospitalGuide";
+import { FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE } from "../src/data/blog/posts/feniNormalDeliveryCesareanGuide";
+import { BEST_10_HOSPITALS_IN_FENI } from "../src/data/blog/posts/best10HospitalsInFeni";
 import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
 import { BlogPost } from "../src/types/blog";
 
@@ -16,6 +19,9 @@ const TARGET_POSTS: BlogPost[] = [
   FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE,
   FENI_EMERGENCY_SERVICES_GUIDE,
   FENI_EMERGENCY_FIRST_AID_GUIDE,
+  FENI_SADAR_HOSPITAL_GUIDE,
+  FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE,
+  BEST_10_HOSPITALS_IN_FENI,
 ];
 
 async function main() {
@@ -38,7 +44,13 @@ async function main() {
     const facilityLabelBn = post.facilityLabelBn || facilityMeta.labelBn;
     const facilityLabelEn = post.facilityLabelEn || facilityMeta.labelEn;
 
+    const existingIndex = posts.findIndex((p) => (p.slug as string)?.toLowerCase().trim() === slug);
+    const existingPost = existingIndex >= 0 ? posts[existingIndex] : null;
+    const existingPayload = (existingPost?.contentPayload as Record<string, unknown>) || {};
+
     const contentPayload: Record<string, unknown> = {
+      ...existingPayload,
+      ...(post as unknown as Record<string, unknown>),
       slug,
       titleBn: post.titleBn,
       titleEn: post.titleEn,
@@ -64,15 +76,22 @@ async function main() {
       faqs: post.faqs,
       relatedSlugs: post.relatedSlugs,
       geoAnswerCapsule: post.geoAnswerCapsule,
-      bloodBanks: post.bloodBanks,
-      bloodBankComparisonTable: post.bloodBankComparisonTable,
-      bloodCarePricingBn: post.bloodCarePricingBn,
-      ambulances: post.ambulances,
-      ambulanceComparisonTable: post.ambulanceComparisonTable,
-      ambulanceCarePricingBn: post.ambulanceCarePricingBn,
+      bloodBanks: post.bloodBanks || existingPayload.bloodBanks,
+      bloodBankComparisonTable: post.bloodBankComparisonTable || existingPayload.bloodBankComparisonTable,
+      bloodCarePricingBn: post.bloodCarePricingBn || existingPayload.bloodCarePricingBn,
+      ambulances: post.ambulances || existingPayload.ambulances,
+      ambulanceComparisonTable: post.ambulanceComparisonTable || existingPayload.ambulanceComparisonTable,
+      ambulanceCarePricingBn: post.ambulanceCarePricingBn || existingPayload.ambulanceCarePricingBn,
+      hospitals: post.hospitals || existingPayload.hospitals,
+      comparisonTable: post.comparisonTable || existingPayload.comparisonTable,
+      doctorGroups: post.doctorGroups || existingPayload.doctorGroups,
+      chamberHubsBn: post.chamberHubsBn || existingPayload.chamberHubsBn,
+      sadarHospitalPricingBn: post.sadarHospitalPricingBn || existingPayload.sadarHospitalPricingBn,
+      maternityCarePricingBn: post.maternityCarePricingBn || existingPayload.maternityCarePricingBn,
     };
 
     const cleanPostRecord: Record<string, unknown> = {
+      ...(existingPost || {}),
       slug,
       titleBn: post.titleBn,
       titleEn: post.titleEn,
@@ -95,19 +114,17 @@ async function main() {
       facilityLabelEn,
       keyHighlightsBn: post.keyHighlightsBn,
       introParagraphsBn: post.introParagraphsBn,
-      diagnosticComparisonTable: post.diagnosticComparisonTable || null,
-      diagnosticCenters: post.diagnosticCenters || null,
-      diagnosticTestPricingBn: post.diagnosticTestPricingBn || null,
-      bookingGuideBn: post.bookingGuideBn || null,
-      selectionGuideBn: post.selectionGuideBn || null,
+      diagnosticComparisonTable: post.diagnosticComparisonTable || existingPost?.diagnosticComparisonTable || null,
+      diagnosticCenters: post.diagnosticCenters || existingPost?.diagnosticCenters || null,
+      diagnosticTestPricingBn: post.diagnosticTestPricingBn || existingPost?.diagnosticTestPricingBn || null,
+      bookingGuideBn: post.bookingGuideBn || existingPost?.bookingGuideBn || null,
+      selectionGuideBn: post.selectionGuideBn || existingPost?.selectionGuideBn || null,
       faqs: post.faqs,
       relatedSlugs: post.relatedSlugs,
       metaKeywords: post.metaKeywords,
       tags: post.tags,
       contentPayload,
     };
-
-    const existingIndex = posts.findIndex((p) => (p.slug as string)?.toLowerCase().trim() === slug);
     if (existingIndex >= 0) {
       posts[existingIndex] = {
         ...posts[existingIndex],

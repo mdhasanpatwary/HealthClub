@@ -67,7 +67,7 @@ export const BEST_10_HOSPITALS_IN_FENI: BlogPost = {
     "ফেনী জেলা বাংলাদেশের দক্ষিণ-পূর্বাঞ্চলের চট্টগ্রাম বিভাগের অত্যন্ত গুরুত্বপূর্ণ ও দ্রুত বর্ধনশীল একটি জেলা। ঢাকা-চট্টগ্রাম মহাসড়কের কেন্দ্রবিন্দুতে অবস্থিত হওয়ায় শুধু ফেনী জেলার ১৪ লাখের বেশি মানুষই নয়, পার্শ্ববর্তী কুমিল্লা, নোয়াখালী এবং মিরসরাই অঞ্চলের রোগীরাও নিয়মিত ফেনী শহরের হাসপাতালগুলোর ওপর নির্ভরশীল।",
     "হঠাৎ কোনো জরুরি দুর্ঘটনা, হার্ট অ্যাটাক, স্ট্রোক, ডায়াবেটিস জটিলতা কিংবা পরিবারের কারো বড় অপারেশনের ক্ষেত্রে একটি সঠিক ও নির্ভরযোগ্য হাসপাতাল বেছে নেওয়া অত্যন্ত গুরুত্বপূর্ণ। অনেক সময় সঠিক তথ্যের অভাবে রোগীকে ভুল জায়গায় নিয়ে সময় ও অর্থ উভয়েরই ক্ষতি হয়।",
     "রোগীদের সঠিক তথ্য দিয়ে সাহায্য করার লক্ষ্যেই স্বাস্থ্যসেবা প্ল্যাটফর্ম 'হেলথ ক্লাব' (Health Club)-এর বিশেষজ্ঞ দল সরেজমিনে যাচাই করে ফেনীর সেরা ১০টি সরকারি ও বেসরকারি হাসপাতালের এই তথ্যবহুল পর্যালোচনা তৈরি করেছে। এখানে হাসপাতালের শয্যা সংখ্যা, আইসিইউ সুবিধা, বিশেষজ্ঞ ডাক্তারের তালিকা এবং জরুরি যোগাযোগের বিস্তারিত তুলে ধরা হলো।",
-    "হাসপাতাল ভর্তির পাশাপাশি আপনার প্রয়োজন অনুযায়ী [প্রাইভেট হাসপাতাল ও ক্লিনিক ডাক্তার তালিকা](/blog/feni-private-hospital-doctor-list), শহরের [সেরা বিশেষজ্ঞ ডাক্তার তালিকা](/blog/best-doctors-in-feni), চেম্বার সিরিয়ালের জন্য [মেডিসিন বিশেষজ্ঞ ডাক্তার](/blog/best-medicine-doctors-in-feni), নির্ভুল টেস্টের জন্য [ফেনীর সেরা ডায়াগনস্টিক সেন্টার](/blog/best-diagnostic-centers-in-feni) এবং জরুরি হার্ট কেয়ারের জন্য [সেরা কার্ডিওলজিস্ট ডাক্তার গাইড](/blog/best-cardiologists-in-feni) দেখে নিতে পারেন।",
+    "হাসপাতাল ভর্তির পাশাপাশি আপনার প্রয়োজন অনুযায়ী [প্রাইভেট হাসপাতাল ও ক্লিনিক ডাক্তার তালিকা](/blog/feni-private-hospital-doctor-list), শহরের [সেরা বিশেষজ্ঞ ডাক্তার তালিকা](/blog/best-doctors-in-feni), চেম্বার সিরিয়ালের জন্য [মেডিসিন বিশেষজ্ঞ ডাক্তার](/blog/best-medicine-doctors-in-feni), নির্ভুল টেস্টের জন্য [ফেনীর সেরা ডায়াগনস্টিক সেন্টার](/blog/best-diagnostic-centers-in-feni) এবং জরুরি হার্ট কেয়ারের জন্য [সেরা কার্ডিওলজিস্ট ডাক্তার গাইড](/blog/best-cardiologists-in-feni) দেখে নিতে পারেন। এছাড়া তাৎক্ষণিক রক্তের প্রয়োজনে [ফেনী রক্তদাতা ডিরেক্টরি](/emergency/blood-donors) এবং রোগী দ্রুত স্থানান্তরে [২৪/৭ অ্যাম্বুলেন্স সেবা](/emergency/ambulances) ডিরেক্টরি ব্যবহার করতে পারেন।",
   ],
   comparisonTable: [
     {
@@ -281,9 +281,9 @@ export const BEST_10_HOSPITALS_IN_FENI: BlogPost = {
       questionBn: "ফেনীতে জরুরি অ্যাম্বুলেন্স পেতে কোথায় যোগাযোগ করবেন?",
       questionEn: "How to get an emergency ambulance in Feni?",
       answerBn:
-        "জাতীয় জরুরি সেবা ৯৯৯ (999)-এ কল করে দ্রুত অ্যাম্বুলেন্স ডাকা যায়। এছাড়া ফেনী সদর হাসপাতাল জরুরি বিভাগ (01730-324785) এবং আল-আকসা হাসপাতাল (01815076266) বা আল-কেমী হাসপাতাল হটলাইনে (01847-222289) ২৪ ঘণ্টা অ্যাম্বুলেন্স যোগাযোগ পাওয়া যায়।",
+        "জাতীয় জরুরি সেবা ৯৯৯ (999)-এ কল করে দ্রুত অ্যাম্বুলেন্স ডাকা যায়। এছাড়া হেলথ ক্লাবের [২৪/৭ ফেনী অ্যাম্বুলেন্স ডিরেক্টরি](/emergency/ambulances) অথবা [ফেনী অ্যাম্বুলেন্স ও অক্সিজেন গাইড](/blog/feni-ambulance-and-oxygen-service-guide) থেকে এসি, নন-এসি ও আইসিইউ অ্যাম্বুলেন্স চালকদের সরাসরি ফোন করা যায়। এছাড়া জরুরি রক্তের প্রয়োজনে রয়েছে [ফেনী রক্তদাতা ডিরেক্টরি](/emergency/blood-donors)।",
       answerEn:
-        "Dial national emergency 999 or call the Feni Sadar Hospital helpline (01730-324785), Al-Aqsa Hospital (01815076266) or Al-Kamy 24/7 desk (01847-222289) for immediate ambulance dispatch.",
+        "Dial national emergency 999 or consult Health Club's 24/7 Feni Ambulance Directory (/emergency/ambulances) to contact AC, non-AC, and ICU ambulance drivers directly. Blood donors can be accessed via the Feni Blood Donor Directory (/emergency/blood-donors).",
     },
     {
       questionBn: "ফেনীতে চোখের ভালো ডাক্তার ও ছানি অপারেশনের জন্য কোথায় যাওয়া যায়?",
@@ -296,6 +296,10 @@ export const BEST_10_HOSPITALS_IN_FENI: BlogPost = {
   ],
   relatedSlugs: [
     "best-doctors-in-feni",
+    "feni-emergency-services-guide",
+    "feni-ambulance-and-oxygen-service-guide",
+    "feni-blood-bank-and-donors-guide",
+    "feni-emergency-first-aid-guide",
     "best-diagnostic-centers-in-feni",
     "best-medicine-doctors-in-feni",
     "best-cardiologists-in-feni",

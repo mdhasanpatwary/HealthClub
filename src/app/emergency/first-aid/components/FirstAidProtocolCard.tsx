@@ -1,3 +1,5 @@
+"use client";
+
 import { FirstAidProtocolItem } from "@/data/firstAidData";
 import {
   AlertTriangle,
@@ -8,7 +10,11 @@ import {
   Building2,
   HelpCircle,
   HelpCircle as QuestionIcon,
+  Share2,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import { toast } from "sonner";
+import { SITE_URL } from "@/lib/siteConfig";
 
 interface FirstAidProtocolCardProps {
   protocol: FirstAidProtocolItem;
@@ -16,6 +22,35 @@ interface FirstAidProtocolCardProps {
 
 export function FirstAidProtocolCard({ protocol }: FirstAidProtocolCardProps) {
   const isCritical = protocol.severityLevel === "critical";
+
+  const handleShareProtocol = async () => {
+    const protocolUrl = `${SITE_URL}/emergency/first-aid#${protocol.slug}`;
+    const shareText = `জরুরি ফার্স্ট এইড গাইড: ${protocol.titleBn} (${protocol.titleEn})\n\n💡 তাৎক্ষণিক করণীয়:\n${protocol.blufAnswerBn}\n\n🚨 রেড-ফ্ল্যাগ অ্যালার্মিং লক্ষণ:\n${protocol.redFlagSymptoms.slice(0, 2).map((s) => `• ${s}`).join("\n")}\n\nফেনী জরুরি ফার্স্ট এইড নির্দেশিকা দেখুন:\n${protocolUrl}`;
+
+    trackEvent("emergency_share", {
+      service_type: "first_aid_protocol",
+      target_slug: protocol.slug,
+      target_title: protocol.titleEn,
+    });
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: `জরুরি ফার্স্ট এইড: ${protocol.titleBn} - হেলথ ক্লাব ফেনী`,
+          text: shareText,
+          url: protocolUrl,
+        });
+        toast.success("ফার্স্ট এইড প্রটোকল সফলভাবে শেয়ার করা হয়েছে");
+        return;
+      } catch (err) {
+        if ((err as Error).name === "AbortError") return;
+      }
+    }
+
+    const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+    window.open(waShareUrl, "_blank", "noopener,noreferrer");
+    toast.success("হোয়াটসঅ্যাপে শেয়ারের জন্য খোলা হচ্ছে...");
+  };
 
   return (
     <article
@@ -162,14 +197,26 @@ export function FirstAidProtocolCard({ protocol }: FirstAidProtocolCardProps) {
           </p>
         </div>
 
-        <a
-          href={`tel:${protocol.localFacilityGuidance.hotline.replace(/[^0-9]/g, "")}`}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-all shadow-xs shrink-0 active:scale-95"
-          aria-label={`${protocol.localFacilityGuidance.facilityNameBn} এর হটলাইনে কল করুন`}
-        >
-          <PhoneCall className="h-3.5 w-3.5" />
-          <span>জরুরি কল: {protocol.localFacilityGuidance.hotline}</span>
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleShareProtocol}
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-border/80 bg-background hover:bg-muted text-foreground text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer"
+            title="ফার্স্ট এইড প্রটোকল হোয়াটসঅ্যাপ বা সোশ্যাল মিডিয়ায় শেয়ার করুন"
+          >
+            <Share2 className="h-3.5 w-3.5 text-primary" />
+            <span>শেয়ার</span>
+          </button>
+
+          <a
+            href={`tel:${protocol.localFacilityGuidance.hotline.replace(/[^0-9]/g, "")}`}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-all shadow-xs active:scale-95"
+            aria-label={`${protocol.localFacilityGuidance.facilityNameBn} এর হটলাইনে কল করুন`}
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            <span>জরুরি কল: {protocol.localFacilityGuidance.hotline}</span>
+          </a>
+        </div>
       </footer>
 
       {/* 7. FAQs for this protocol */}
