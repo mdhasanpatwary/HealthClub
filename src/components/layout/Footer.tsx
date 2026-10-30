@@ -166,10 +166,10 @@ export default async function Footer() {
           <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 lg:gap-6">
             {/* Contact Pills */}
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+              <address className="not-italic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
                 <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>মিজান রোড, ফেনী - ৩৯০০</span>
-              </span>
+                <span>মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০</span>
+              </address>
               <a
                 href={`tel:${hotlineTel}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-primary/50 transition-colors font-medium"

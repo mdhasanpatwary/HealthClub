@@ -52,7 +52,7 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
       {/* Custom Generated Background Texture — uses next/image with unoptimized for instant CDN hit & sync decoding for zero LCP render delay */}
       <Image
         src="/images/member-card-bg.webp"
-        alt=""
+        alt="Health Club Membership Card Background"
         fill
         unoptimized
         sizes="(max-width: 640px) 100vw, 448px"

@@ -30,12 +30,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export async function generateMetadata() {
-  const ogTitle = "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni";
-  const ogDescription = "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও মেডিকেল ডিসকাউন্ট প্ল্যাটফর্ম। বিশেষজ্ঞ ডাক্তারদের চেম্বার সিরিয়াল, অ্যাম্বুলেন্স এবং পার্টনার ল্যাব টেস্টে ১০-৩০% বিশেষ ছাড়।";
+  const titleText = "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni";
+  const descText = "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {
-    title: { absolute: "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni" },
-    description: "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা প্ল্যাটফর্ম। বিশেষজ্ঞ ডাক্তারদের চেম্বার সিরিয়াল, সেরা হাসপাতাল ও ডায়াগনস্টিক ল্যাব টেস্টে ১০-৩০% বিশেষ মেম্বার ছাড়।",
+    title: { absolute: titleText },
+    description: descText,
     alternates: {
       canonical: SITE_URL,
     },
@@ -86,8 +86,8 @@ export async function generateMetadata() {
       "মেডিকেল ডিসকাউন্ট কার্ড",
     ],
     openGraph: {
-      title: ogTitle,
-      description: ogDescription,
+      title: titleText,
+      description: descText,
       url: SITE_URL,
       siteName: "Health Club Feni (হেলথ ক্লাব)",
       type: "website",
@@ -95,8 +95,8 @@ export async function generateMetadata() {
     },
     twitter: {
       card: "summary_large_image",
-      title: ogTitle,
-      description: ogDescription,
+      title: titleText,
+      description: descText,
       images: DEFAULT_TWITTER_IMAGES,
     },
   };

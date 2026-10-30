@@ -46,7 +46,7 @@ export function getHomepageJsonLd({ hotline }: HomepageSchemaParams = {}) {
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Trunk Road",
+        streetAddress: "Mizan Road, Feni Sadar",
         addressLocality: "Feni",
         addressRegion: "Chittagong",
         postalCode: "3900",

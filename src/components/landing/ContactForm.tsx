@@ -171,9 +171,9 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                 <p className="text-xs text-muted-foreground font-medium">
                   অফিস ঠিকানা
                 </p>
-                <p className="text-sm font-semibold text-secondary dark:text-white">
-                  মিজান রোড, ফেনী ৩৯০০, বাংলাদেশ
-                </p>
+                <address className="not-italic text-sm font-semibold text-secondary dark:text-white">
+                  মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০, বাংলাদেশ
+                </address>
               </div>
             </div>
           </div>
