@@ -8,11 +8,7 @@ import type { Member } from "@/services/db";
 import JsonLd from "@/components/seo/JsonLd";
 import { getHomepageJsonLd } from "@/lib/seo/homepageSchema";
 import FAQSection from "@/components/landing/FAQSection";
-import {
-  LazySavingsCalculatorSection,
-  LazyTestimonialsSection,
-  LazyContactFormSection,
-} from "@/components/landing/LazyLandingComponents";
+import { LazyTestimonialsSection } from "@/components/landing/LazyLandingComponents";
 import { HomepagePartnerGrid } from "@/components/landing/HomepagePartnerGrid";
 
 import { LandingHero } from "@/components/landing/LandingHero";
@@ -21,7 +17,6 @@ import { LandingQuickServices } from "@/components/landing/LandingQuickServices"
 import { LandingHowItWorks } from "@/components/landing/LandingHowItWorks";
 import { LandingBenefits } from "@/components/landing/LandingBenefits";
 import { LandingPricing } from "@/components/landing/LandingPricing";
-import { LandingComparison } from "@/components/landing/LandingComparison";
 import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -209,14 +204,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 7. SAVINGS CALCULATOR SECTION */}
-      <section className="content-auto py-10 sm:py-20 lg:py-28 bg-muted/40 dark:bg-slate-950/60 border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <LazySavingsCalculatorSection />
-        </div>
-      </section>
-
-      {/* 8. TESTIMONIALS SECTION */}
+      {/* 7. TESTIMONIALS SECTION */}
       <section className="content-auto py-10 sm:py-20 lg:py-28 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-8">
           <div className="text-center space-y-2 sm:space-y-3 max-w-xl mx-auto">
@@ -230,10 +218,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 9. WHY CHOOSE - COMPARISON TABLE */}
-      <LandingComparison />
-
-      {/* CTA BANNER */}
+      {/* 8. CTA BANNER */}
       <section className="py-10 sm:py-20 bg-gradient-to-r from-primary via-emerald-500 to-primary dark:from-primary-dark dark:via-emerald-600 dark:to-primary-dark relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
@@ -262,7 +247,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 9.5 HEALTHCARE BLOG & HOSPITAL GUIDES */}
+      {/* 9. HEALTHCARE BLOG & HOSPITAL GUIDES */}
       <LandingBlogSection posts={blogPosts} />
 
       {/* 10. FAQ SECTION */}
@@ -279,23 +264,6 @@ export default async function Home() {
           </div>
 
           <FAQSection />
-        </div>
-      </section>
-
-      {/* 11. CONTACT SECTION */}
-      <section className="content-auto py-10 sm:py-20 lg:py-28 bg-muted/40 dark:bg-slate-950/60 border-t border-border/60">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
-          <div className="text-center space-y-2 sm:space-y-3 max-w-xl mx-auto">
-            <span className="section-label">যোগাযোগ করুন</span>
-            <h2 className="font-heading text-2xl sm:text-4xl font-bold text-secondary dark:text-white mt-2">
-              আপনার যেকোনো জিজ্ঞাসা জানাতে পারেন
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
-              মেম্বারশিপ সুবিধা বুঝতে অসুবিধা হচ্ছে অথবা আপনি কি পার্টনার হতে চান? আমাদের মেসেজ পাঠান।
-            </p>
-          </div>
-
-          <LazyContactFormSection initialSettings={contactSettings} />
         </div>
       </section>
 

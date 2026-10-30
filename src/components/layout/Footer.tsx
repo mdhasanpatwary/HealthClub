@@ -71,6 +71,7 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
       { href: "/become-partner", label: "পার্টনার হোন" },
       { href: "/doctor-registration", label: "ডাক্তার রেজিস্ট্রেশন" },
       { href: "/about-us", label: "আমাদের সম্পর্কে" },
+      { href: "/contact", label: "যোগাযোগ" },
     ],
   },
 ];

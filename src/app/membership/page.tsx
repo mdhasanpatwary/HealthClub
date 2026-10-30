@@ -3,7 +3,11 @@ import { Check, Star, ShieldCheck, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import JsonLd from "@/components/seo/JsonLd";
-import { LazyTestimonialsSection } from "@/components/landing/LazyLandingComponents";
+import {
+  LazyTestimonialsSection,
+  LazySavingsCalculatorSection,
+} from "@/components/landing/LazyLandingComponents";
+import { LandingComparison } from "@/components/landing/LandingComparison";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import WhatsAppAssistanceCard from "@/components/common/WhatsAppAssistanceCard";
@@ -348,8 +352,15 @@ export default async function MembershipPage() {
           />
         </div>
 
+      </div>
+
+      {/* Comparison Table */}
+      <LandingComparison />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-20 space-y-10 sm:space-y-20">
+
         {/* Detailed Benefits Grid */}
-        <div className="space-y-10 border-t border-border/60 pt-16">
+        <div className="space-y-10">
           <div className="text-center space-y-3">
             <span className="section-label">বিস্তারিত মেম্বারশিপের সুবিধাসমূহ</span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-secondary dark:text-white mt-3">
@@ -375,6 +386,11 @@ export default async function MembershipPage() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Savings Calculator Section */}
+        <div className="border-t border-border/60 pt-12 sm:pt-16">
+          <LazySavingsCalculatorSection />
         </div>
 
         {/* Member Reviews & Testimonials Section */}

@@ -30,6 +30,7 @@ export default function PublicHeaderNav() {
   const isBlogActive = pathname.startsWith("/blog");
   const isShopActive = pathname.startsWith("/shop");
   const isMembershipActive = pathname.startsWith("/membership");
+  const isContactActive = pathname.startsWith("/contact");
 
   return (
     <nav aria-label="Main Navigation" className="hidden min-[992px]:flex items-center space-x-0.5 lg:space-x-1">
@@ -155,6 +156,23 @@ export default function PublicHeaderNav() {
       >
         মেম্বারশিপ
         {isMembershipActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
+        )}
+      </Link>
+
+      {/* 9. Contact Link */}
+      <Link
+        href="/contact"
+        prefetch={false}
+        aria-current={isContactActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isContactActive
+            ? "text-primary font-bold"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+        }`}
+      >
+        যোগাযোগ
+        {isContactActive && (
           <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>
