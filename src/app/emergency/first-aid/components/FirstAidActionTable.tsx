@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { FirstAidProtocolItem } from "@/data/firstAidData";
-import { CheckCircle2, XCircle, PhoneCall } from "lucide-react";
+import { CheckCircle2, XCircle, PhoneCall, ArrowRight } from "lucide-react";
 
 interface FirstAidActionTableProps {
   protocols: FirstAidProtocolItem[];
@@ -50,12 +51,13 @@ export function FirstAidActionTable({ protocols }: FirstAidActionTableProps) {
               >
                 {/* Condition Name */}
                 <td className="p-3 sm:p-3.5">
-                  <a
-                    href={`#${protocol.slug}`}
-                    className="font-bold text-foreground hover:text-primary transition-colors underline decoration-dotted underline-offset-4"
+                  <Link
+                    href={`/emergency/first-aid/${protocol.slug}`}
+                    className="font-bold text-foreground hover:text-primary transition-colors underline decoration-dotted underline-offset-4 inline-flex items-center gap-1 group"
                   >
-                    {protocol.titleBn.split(" ")[0]} {protocol.titleBn.split(" ")[1]}
-                  </a>
+                    <span>{protocol.titleBn.split(" ")[0]} {protocol.titleBn.split(" ")[1]}</span>
+                    <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-primary" />
+                  </Link>
                   <span className="block text-[11px] text-muted-foreground font-medium mt-0.5">
                     {protocol.titleEn}
                   </span>

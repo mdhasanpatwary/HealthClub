@@ -173,7 +173,7 @@ export function formatFirstAidSection(
       }
     }
 
-    md += `- **অনলাইন প্রটোকল বিস্তারিত**: https://www.healthclubfeni.com/emergency/first-aid\n\n`;
+    md += `- **অনলাইন প্রটোকল বিস্তারিত**: https://www.healthclubfeni.com/emergency/first-aid/${p.slug}\n\n`;
   }
 
   md += "---\n\n";

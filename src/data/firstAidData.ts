@@ -41,3 +41,26 @@ export function getProtocolsByCategory(
   if (!category || category === "all") return FIRST_AID_PROTOCOLS;
   return FIRST_AID_PROTOCOLS.filter((p) => p.category === category);
 }
+
+export function getAllProtocolSlugs(): string[] {
+  return FIRST_AID_PROTOCOLS.map((p) => p.slug);
+}
+
+export function getRelatedProtocols(
+  currentSlug: string,
+  category: string,
+  limit = 3
+): FirstAidProtocolItem[] {
+  // First prefer same category protocols excluding current
+  const sameCategory = FIRST_AID_PROTOCOLS.filter(
+    (p) => p.slug !== currentSlug && p.category === category
+  );
+  if (sameCategory.length >= limit) {
+    return sameCategory.slice(0, limit);
+  }
+  // Otherwise fill with other protocols
+  const others = FIRST_AID_PROTOCOLS.filter(
+    (p) => p.slug !== currentSlug && p.category !== category
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+}

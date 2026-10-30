@@ -13,6 +13,7 @@ import { getAllPartnerCategorySlugs } from "@/data/partnerCategorySeoData";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
 import { ALL_MEDICINES } from "@/data/medicineGuideData";
+import { getAllProtocolSlugs } from "@/data/firstAidData";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
@@ -269,6 +270,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  // Dynamic emergency first-aid protocols (e.g. /emergency/first-aid/snakebite-antivenom-protocol)
+  const firstAidEntries: MetadataRoute.Sitemap = getAllProtocolSlugs().map((slug) => ({
+    url: `${baseUrl}/emergency/first-aid/${encodeURIComponent(slug)}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "daily",
+    priority: 0.95,
+  }));
+
   return [
     ...staticEntries,
     ...departmentEntries,
@@ -280,5 +289,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...partnerEntries,
     ...productEntries,
     ...medicineEntries,
+    ...firstAidEntries,
   ];
 }
