@@ -50,7 +50,6 @@ const nextConfig: NextConfig = {
       "@base-ui/react/select",
       "@base-ui/react/switch",
       "@base-ui/react/tabs",
-      "recharts",
     ],
     cpus: 4,
     staticGenerationRetryCount: 2,

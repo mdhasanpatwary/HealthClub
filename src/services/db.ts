@@ -278,6 +278,9 @@ export interface BackupTableStats {
   pushSubscriptions?: number;
   bloodDonors?: number;
   ambulanceServices?: number;
+  blogPosts?: number;
+  products?: number;
+  symptoms?: number;
   totalRecords: number;
 }
 

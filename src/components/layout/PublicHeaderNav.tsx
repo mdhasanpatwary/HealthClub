@@ -5,26 +5,13 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { ChevronDown } from "lucide-react";
 
-const HospitalNavDropdown = dynamic(() => import("./HospitalNavDropdown"), {
-  loading: () => (
-    <button
-      type="button"
-      className="relative inline-flex items-center gap-1 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all duration-200 outline-hidden select-none"
-    >
-      <span>হাসপাতাল ও টেস্ট</span>
-      <ChevronDown className="h-3.5 w-3.5 opacity-70" />
-    </button>
-  ),
-  ssr: true,
-});
-
 const HealthToolsNavDropdown = dynamic(() => import("./HealthToolsNavDropdown"), {
   loading: () => (
     <button
       type="button"
       className="relative inline-flex items-center gap-1 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all duration-200 outline-hidden select-none"
     >
-      <span>টুলস</span>
+      <span>টুলস ও টেস্ট</span>
       <ChevronDown className="h-3.5 w-3.5 opacity-70" />
     </button>
   ),
@@ -36,6 +23,7 @@ export default function PublicHeaderNav() {
 
   const isHomeActive = pathname === "/";
   const isConsultantsActive = pathname.startsWith("/consultants");
+  const isPartnerHospitalsActive = pathname.startsWith("/partner-hospitals");
   const isEmergencyActive =
     pathname === "/emergency" ||
     (pathname.startsWith("/emergency") && !pathname.startsWith("/emergency/first-aid"));
@@ -79,8 +67,22 @@ export default function PublicHeaderNav() {
         )}
       </Link>
 
-      {/* 3. Hospitals & Diagnostic Hub Dropdown */}
-      <HospitalNavDropdown pathname={pathname} />
+      {/* 3. Partner Hospitals (High-Intent 3rd Most Visited Route) */}
+      <Link
+        href="/partner-hospitals"
+        prefetch={false}
+        aria-current={isPartnerHospitalsActive ? "page" : undefined}
+        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isPartnerHospitalsActive
+            ? "text-primary font-bold"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+        }`}
+      >
+        পার্টনার হাসপাতাল
+        {isPartnerHospitalsActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
+        )}
+      </Link>
 
       {/* 4. Emergency 24/7 (High-Intent Service) */}
       <Link
@@ -120,7 +122,7 @@ export default function PublicHeaderNav() {
         )}
       </Link>
 
-      {/* 6. Health Tools Dropdown (Medicines, BMI/Calculators, First Aid, Tips) */}
+      {/* 6. Health Tools & Diagnostics Dropdown */}
       <HealthToolsNavDropdown pathname={pathname} />
 
       {/* 7. Medical Products Shop (E-commerce SEO) */}

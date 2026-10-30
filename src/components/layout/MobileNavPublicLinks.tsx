@@ -72,6 +72,26 @@ export function MobileNavPublicLinks({
           <span>ডাক্তার ও কনসালট্যান্টস</span>
         </Link>
 
+        {/* Partner Hospitals (Direct High-Intent Link) */}
+        <Link
+          href="/partner-hospitals"
+          prefetch={false}
+          onClick={onClose}
+          className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+            isActive("/partner-hospitals")
+              ? "bg-primary/10 text-primary font-bold"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <Building2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <span>পার্টনার হাসপাতাল</span>
+          </div>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            ১০-৩০% ছাড়
+          </span>
+        </Link>
+
         {/* Emergency with attention grabber */}
         <Link
           href="/emergency"
@@ -138,33 +158,12 @@ export function MobileNavPublicLinks({
         </Link>
       </div>
 
-      {/* 2. Hospitals & Diagnostics */}
+      {/* 2. Diagnostic & Health Tools */}
       <div className="space-y-1.5">
         <div className="px-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-          হাসপাতাল ও ডায়াগনস্টিক
+          টেস্ট হাব ও স্বাস্থ্য টুলস
         </div>
         <div className="grid grid-cols-1 gap-1">
-          <Link
-            href="/partner-hospitals"
-            prefetch={false}
-            onClick={onClose}
-            className={`flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/partner-hospitals")
-                ? "bg-primary/10 text-primary font-bold"
-                : "hover:bg-muted text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                <Building2 className="h-4 w-4" />
-              </div>
-              <span>পার্টনার হাসপাতাল</span>
-            </div>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              ১০-৩০% ছাড়
-            </span>
-          </Link>
-
           <Link
             href="/tests"
             prefetch={false}
@@ -196,15 +195,7 @@ export function MobileNavPublicLinks({
             </div>
             <span>লক্ষণ নির্দেশিকা (লক্ষণ দেখে ডাক্তার)</span>
           </Link>
-        </div>
-      </div>
 
-      {/* 3. Health Tools & Guides */}
-      <div className="space-y-1.5">
-        <div className="px-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-          স্বাস্থ্য টুলস ও নির্দেশিকা
-        </div>
-        <div className="grid grid-cols-1 gap-1">
           <Link
             href="/medicines"
             prefetch={false}
@@ -215,7 +206,7 @@ export function MobileNavPublicLinks({
                 : "hover:bg-muted text-muted-foreground hover:text-foreground"
             }`}
           >
-            <div className="h-7 w-7 rounded-lg bg-cyan-500/10 text-cyan-600 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
               <Pill className="h-4 w-4" />
             </div>
             <span>ওষুধ নির্দেশিকা (ডোজ ও ব্যবহার)</span>
@@ -231,7 +222,7 @@ export function MobileNavPublicLinks({
                 : "hover:bg-muted text-muted-foreground hover:text-foreground"
             }`}
           >
-            <div className="h-7 w-7 rounded-lg bg-teal-500/10 text-teal-600 flex items-center justify-center shrink-0">
+            <div className="h-7 w-7 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
               <Calculator className="h-4 w-4" />
             </div>
             <span>হেলথ টুলস (বিএমআই ও ক্যালোরি)</span>

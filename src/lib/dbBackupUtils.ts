@@ -54,6 +54,15 @@ export const MODEL_TO_POSTGRES_TABLE_MAP: Record<string, string> = {
   ambulanceServices: "ambulance_services",
   ambulance_services: "ambulance_services",
   AmbulanceService: "ambulance_services",
+  blogPosts: "blog_posts",
+  blog_posts: "blog_posts",
+  BlogPost: "blog_posts",
+  products: "products",
+  product: "products",
+  Product: "products",
+  symptoms: "symptoms",
+  symptom: "symptoms",
+  Symptom: "symptoms",
 };
 
 /**
@@ -193,6 +202,73 @@ export const MODEL_COLUMN_MAPS: Record<string, Record<string, string>> = {
     createdAt: "created_at",
     updatedAt: "updated_at",
   },
+  blog_posts: {
+    titleBn: "title_bn",
+    titleEn: "title_en",
+    excerptBn: "excerpt_bn",
+    excerptEn: "excerpt_en",
+    categoryNameBn: "category_name_bn",
+    categoryNameEn: "category_name_en",
+    publishedDate: "published_date",
+    modifiedDate: "modified_date",
+    readTimeBn: "read_time_bn",
+    readTimeEn: "read_time_en",
+    coverImage: "cover_image",
+    coverImageAlt: "cover_image_alt",
+    hospitalCount: "hospital_count",
+    facilityCount: "facility_count",
+    facilityLabelBn: "facility_label_bn",
+    facilityLabelEn: "facility_label_en",
+    keyHighlightsBn: "key_highlights_bn",
+    introParagraphsBn: "intro_paragraphs_bn",
+    diagnosticComparisonTable: "diagnostic_comparison_table",
+    diagnosticCenters: "diagnostic_centers",
+    diagnosticTestPricingBn: "diagnostic_test_pricing_bn",
+    bookingGuideBn: "booking_guide_bn",
+    selectionGuideBn: "selection_guide_bn",
+    relatedSlugs: "related_slugs",
+    metaKeywords: "meta_keywords",
+    contentPayload: "content_payload",
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+  },
+  products: {
+    nameBn: "name_bn",
+    nameEn: "name_en",
+    regularPrice: "regular_price",
+    discountBadge: "discount_badge",
+    categoryBn: "category_bn",
+    descriptionBn: "description_bn",
+    descriptionEn: "description_en",
+    featuresBn: "features_bn",
+    imageUrl: "image_url",
+    inStock: "in_stock",
+    isActive: "is_active",
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+  },
+  symptoms: {
+    titleBn: "title_bn",
+    titleEn: "title_en",
+    popularQueryBn: "popular_query_bn",
+    queryAliases: "query_aliases",
+    bodyPartBn: "body_part_bn",
+    bodyPartCategory: "body_part_category",
+    blufAnswerBn: "bluf_answer_bn",
+    specialtySlug: "specialty_slug",
+    specialtyNameBn: "specialty_name_bn",
+    specialtyNameEn: "specialty_name_en",
+    alternativeSpecialtySlug: "alternative_specialty_slug",
+    alternativeSpecialtyNameBn: "alternative_specialty_name_bn",
+    possibleCausesBn: "possible_causes_bn",
+    initialActionsBn: "initial_actions_bn",
+    redFlagsBn: "red_flags_bn",
+    emergencyActionTextBn: "emergency_action_text_bn",
+    relatedTests: "related_tests",
+    isActive: "is_active",
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+  },
 };
 
 /**
@@ -306,6 +382,9 @@ export async function fetchAllDatabaseData(tables?: string[]) {
   if (isIncluded("partners")) data.partners = await prisma.partner.findMany();
   if (isIncluded("bloodDonors")) data.bloodDonors = await prisma.bloodDonor.findMany();
   if (isIncluded("ambulanceServices")) data.ambulanceServices = await prisma.ambulanceService.findMany();
+  if (isIncluded("blogPosts")) data.blogPosts = await prisma.blogPost.findMany();
+  if (isIncluded("products")) data.products = await prisma.product.findMany();
+  if (isIncluded("symptoms")) data.symptoms = await prisma.symptom.findMany();
 
   // 2. Child tables with foreign keys
   if (isIncluded("partnerStaff")) data.partnerStaff = await prisma.partnerStaff.findMany();

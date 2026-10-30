@@ -41,6 +41,9 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       pushSubscriptions,
       bloodDonors,
       ambulanceServices,
+      blogPosts,
+      products,
+      symptoms,
     ] = await prisma.$transaction([
       prisma.member.count(),
       prisma.partner.count(),
@@ -58,6 +61,9 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       prisma.pushSubscription.count(),
       prisma.bloodDonor.count(),
       prisma.ambulanceService.count(),
+      prisma.blogPost.count(),
+      prisma.product.count(),
+      prisma.symptom.count(),
     ]);
 
     const totalRecords =
@@ -75,7 +81,10 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       reviews +
       pushSubscriptions +
       bloodDonors +
-      ambulanceServices;
+      ambulanceServices +
+      blogPosts +
+      products +
+      symptoms;
 
     return {
       members,
@@ -94,6 +103,9 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       pushSubscriptions,
       bloodDonors,
       ambulanceServices,
+      blogPosts,
+      products,
+      symptoms,
       totalRecords,
     };
   } catch (error) {

@@ -18,6 +18,9 @@ import {
   Radio,
   Droplet,
   Truck,
+  BookOpen,
+  ShoppingBag,
+  Activity,
 } from "lucide-react";
 
 interface DbBackupTableStatsProps {
@@ -60,6 +63,15 @@ export function DbBackupTableStats({ stats, loading }: DbBackupTableStatsProps) 
       : []),
     ...(stats.ambulanceServices !== undefined
       ? [{ label: "অ্যাম্বুলেন্স", count: stats.ambulanceServices, icon: Truck, color: "text-blue-600 bg-blue-600/10" }]
+      : []),
+    ...(stats.blogPosts !== undefined
+      ? [{ label: "ব্লগ পোস্ট", count: stats.blogPosts, icon: BookOpen, color: "text-rose-600 bg-rose-600/10" }]
+      : []),
+    ...(stats.products !== undefined
+      ? [{ label: "শপ প্রোডাক্ট", count: stats.products, icon: ShoppingBag, color: "text-amber-600 bg-amber-600/10" }]
+      : []),
+    ...(stats.symptoms !== undefined
+      ? [{ label: "সিম্পটম গাইড", count: stats.symptoms, icon: Activity, color: "text-emerald-600 bg-emerald-600/10" }]
       : []),
   ];
 

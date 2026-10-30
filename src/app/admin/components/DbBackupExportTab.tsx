@@ -16,6 +16,7 @@ export function DbBackupExportTab() {
     "partnerRequests", "contactMessages", "systemSettings",
     "pwaInstallations", "memberNotifications", "adminUsers",
     "reviews", "pushSubscriptions", "bloodDonors", "ambulanceServices",
+    "blogPosts", "products", "symptoms",
   ]);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -35,6 +36,9 @@ export function DbBackupExportTab() {
     { id: "pushSubscriptions", label: "পুশ সাবস্ক্রিপশন" },
     { id: "bloodDonors", label: "রক্তদাতা তালিকা" },
     { id: "ambulanceServices", label: "অ্যাম্বুলেন্স সেবা" },
+    { id: "blogPosts", label: "স্বাস্থ্য ব্লগ পোস্ট" },
+    { id: "products", label: "শপ প্রোডাক্টস" },
+    { id: "symptoms", label: "সিম্পটম ডিরেক্টরি" },
   ];
 
   const toggleTable = (id: string) => {
