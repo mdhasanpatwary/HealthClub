@@ -11,4 +11,5 @@ export const SYMPTOM_CATEGORIES: SymptomCategory[] = [
   { id: "women", labelBn: "নারী স্বাস্থ্য", iconName: "Sparkles" },
   { id: "skin", labelBn: "ত্বক ও চুল", iconName: "ShieldAlert" },
   { id: "ent", labelBn: "নাক, কান ও গলা", iconName: "Ear" },
+  { id: "general", labelBn: "হরমোন ও ডায়াবেটিস", iconName: "Sparkles" },
 ];

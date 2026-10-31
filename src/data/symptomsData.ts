@@ -1,14 +1,30 @@
 import { SymptomItem, SymptomCategory, SymptomDiagnosticTest, SymptomFaq } from "./symptoms/types";
 import { SYMPTOM_CATEGORIES } from "./symptoms/categories";
-import { internalSymptoms } from "./symptoms/internalSymptoms";
-import { specialtySymptoms } from "./symptoms/specialtySymptoms";
+import { chestSymptoms } from "./symptoms/chestSymptoms";
+import { abdomenSymptoms } from "./symptoms/abdomenSymptoms";
+import { urinarySymptoms } from "./symptoms/urinarySymptoms";
+import { headNeuroSymptoms } from "./symptoms/headNeuroSymptoms";
+import { pediatricSymptoms } from "./symptoms/pediatricSymptoms";
+import { bonesJointsSymptoms } from "./symptoms/bonesJointsSymptoms";
+import { womenSymptoms } from "./symptoms/womenSymptoms";
+import { skinSymptoms } from "./symptoms/skinSymptoms";
+import { entEyeSymptoms } from "./symptoms/entEyeSymptoms";
+import { generalEndocrineSymptoms } from "./symptoms/generalEndocrineSymptoms";
 
 export type { SymptomItem, SymptomCategory, SymptomDiagnosticTest, SymptomFaq };
 export { SYMPTOM_CATEGORIES };
 
 export const SYMPTOMS_DATA: SymptomItem[] = [
-  ...internalSymptoms,
-  ...specialtySymptoms,
+  ...chestSymptoms,
+  ...abdomenSymptoms,
+  ...urinarySymptoms,
+  ...headNeuroSymptoms,
+  ...pediatricSymptoms,
+  ...bonesJointsSymptoms,
+  ...womenSymptoms,
+  ...skinSymptoms,
+  ...entEyeSymptoms,
+  ...generalEndocrineSymptoms,
 ];
 
 export function getSymptomBySlug(slug: string): SymptomItem | undefined {
@@ -16,6 +32,6 @@ export function getSymptomBySlug(slug: string): SymptomItem | undefined {
 }
 
 export function getSymptomsByCategory(category: string): SymptomItem[] {
-  if (category === "all") return SYMPTOMS_DATA;
+  if (!category || category === "all") return SYMPTOMS_DATA;
   return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === category);
 }

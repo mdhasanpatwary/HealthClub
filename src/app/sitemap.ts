@@ -14,6 +14,7 @@ import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
 import { getMedicineSitemapEntriesAction } from "@/app/actions/medicineActions";
 import { getAllProtocolSlugs } from "@/data/firstAidData";
+import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
@@ -279,6 +280,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.95,
   }));
 
+  // Dynamic symptom-to-specialist clinical guides (e.g. /symptoms/chest-pain-cardiology)
+  const symptoms = await getAllSymptomsAction();
+  const symptomEntries: MetadataRoute.Sitemap = symptoms.map((symptom) => ({
+    url: `${baseUrl}/symptoms/${encodeURIComponent(symptom.slug)}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   return [
     ...staticEntries,
     ...departmentEntries,
@@ -291,5 +301,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productEntries,
     ...medicineEntries,
     ...firstAidEntries,
+    ...symptomEntries,
   ];
 }

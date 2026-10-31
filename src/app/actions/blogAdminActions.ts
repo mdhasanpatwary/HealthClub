@@ -53,7 +53,9 @@ export const getAllBlogPostCardsAction = unstable_cache(
       );
 
       if (posts && posts.length > 0) {
-        const cards: BlogPostCardItem[] = posts.map(mapDbCardRowToItem);
+        const dbSlugs = new Set(posts.map((p) => p.slug));
+        const staticMissing = mapStaticPostsToCards().filter((c) => !dbSlugs.has(c.slug));
+        const cards: BlogPostCardItem[] = [...posts.map(mapDbCardRowToItem), ...staticMissing];
         return sortBlogPostsByFamousOrder(cards);
       }
 
@@ -80,7 +82,9 @@ export const getAllBlogSlugsAction = unstable_cache(
         })
       );
       if (posts && posts.length > 0) {
-        return posts.map((p) => p.slug);
+        const dbSlugs = new Set(posts.map((p) => p.slug));
+        const staticMissingSlugs = BLOG_POSTS.map((p) => p.slug).filter((s) => !dbSlugs.has(s));
+        return [...posts.map((p) => p.slug), ...staticMissingSlugs];
       }
       return BLOG_POSTS.map((p) => p.slug);
     } catch (err) {

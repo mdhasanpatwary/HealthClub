@@ -287,6 +287,12 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "feni-uric-acid-gout-joint-pain-treatment-guide": "orthopedics",
   "feni-plid-sciatica-cervical-disc-physiotherapy-guide": "orthopedics",
   "feni-dental-root-canal-scaling-implant-cost-guide": "dental",
+  "chest-pain-palpitation-cardiologist-or-medicine-guide": "cardiology",
+  "back-pain-sciatica-orthopedic-or-neurosurgeon-guide": "orthopedics",
+  "stomach-pain-acidity-gastroenterologist-or-surgeon-guide": "surgery",
+  "piles-fissure-bleeding-colorectal-surgeon-laser-guide": "surgery",
+  "hair-fall-dandruff-skin-dermatologist-guide": "dermatology",
+  "child-frequent-cough-breathing-pediatrician-guide": "pediatrics",
 };
 
 /**

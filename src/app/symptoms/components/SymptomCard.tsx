@@ -131,6 +131,15 @@ export function SymptomCard({ symptom }: SymptomCardProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {symptom.guideSlug && (
+            <Link
+              href={`/blog/${symptom.guideSlug}`}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition-all shadow-2xs"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>উপসর্গ সমাধান গাইড</span>
+            </Link>
+          )}
           <Link
             href={`/consultants/department/${symptom.specialtySlug}`}
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-xs"

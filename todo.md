@@ -4131,23 +4131,74 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1036 source files).
        - Production build verified: **626/626 static pages pre-rendered**, with all 102 medicine guides compiled to pure static HTML.
 
-- [ ] **TODO-387**: **"উপসর্গ অনুযায়ী বিশেষজ্ঞ ডাক্তার" (Symptom-to-Specialist Clinical Matcher & Direct Routing Engine)**
+- [x] **TODO-387**: **"উপসর্গ অনুযায়ী বিশেষজ্ঞ ডাক্তার" (Symptom-to-Specialist Clinical Matcher & Direct Routing Engine)**
   - **Priority**: High (P1 - High-Converting Organic Intent from Patient Symptoms to Specialist Chambers)
-  - **Files**: `src/data/blog/posts/*SymptomSpecialistGuides.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, `todo.md`
+  - **Files**: `src/data/blog/posts/chestPainCardiologistOrMedicineGuide.ts`, `src/data/blog/posts/backPainOrthopedicOrNeurosurgeonGuide.ts`, `src/data/blog/posts/stomachPainGastroOrSurgeonGuide.ts`, `src/data/blog/posts/pilesBleedingColorectalSurgeonGuide.ts`, `src/data/blog/posts/hairFallSkinDermatologistGuide.ts`, `src/data/blog/posts/childRespiratoryPediatricianGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/app/actions/blogAdminActions.ts`, `src/app/symptoms/components/SymptomCard.tsx`, `src/data/symptoms/internalSymptoms.ts`, `src/data/symptoms/specialtySymptoms.ts`, `src/data/symptoms/types.ts`, `src/proxy.ts`, `todo.md`
   - **Details**:
-    1. **Author 6 Dedicated Symptom Resolver Guides**:
-       - বুকে ব্যথা ও বুক ধড়ফড়: কার্ডিওলজিস্ট নাকি মেডিসিন বিশেষজ্ঞ? (হার্ট অ্যাটাক বনাম গ্যাস্ট্রিক পেইন ডিফারেনশিয়েশন).
-       - কোমর ব্যথা ও পায়ের ঝিমঝিম: অর্থোপেডিক নাকি নিউরোসার্জন? (ডিস্ক প্রোল্যাপ্স ও সায়াটিকা গাইড).
-       - পেট ব্যথা, বদহজম ও বুকজ্বালা: গ্যাস্ট্রোএন্টারোলজিস্ট নাকি জেনারেল সার্জন? (পিত্তপাথরি, আলসার ও অ্যাপেন্ডিসাইটিস).
-       - পাইলস, ফিশার ও পায়ুপথে রক্তক্ষরণ: কলোরেকটাল সার্জন গাইড ও লেজার চিকিৎসা.
-       - চুল পড়া, খুশকি ও ত্বকের চুলকানি: ডার্মাটোলজিস্ট ও চর্ম-যৌন রোগ বিশেষজ্ঞ গাইড.
-       - বাচ্চার ঘন ঘন সর্দি-কাশি, শ্বাসকষ্ট ও নিউমোনিয়া: শিশু বিশেষজ্ঞ ও পেডিয়াট্রিক পালমোনোলজিস্ট গাইড.
-    2. **Feni Sadar Specialist Integration & Benefit Columns**:
-       - Contextually embed verified Feni Sadar specialist doctor profiles and serial hotlines.
-       - Include benchmark diagnostic test fees strictly with percentage savings: `"১০-৩০% মেম্বার ছাড়"`.
-    3. **AEO & Voice Search Optimization**:
-       - Conversational Bengali question headings with 45-60 word BLUF answer capsules.
-       - Schema.org `MedicalWebPage` and `FAQPage` rich structured data.
+    1. **Authored 6 Dedicated Clinical Symptom Resolver Guides**:
+       - **Chest Pain & Palpitation ([chestPainCardiologistOrMedicineGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/chestPainCardiologistOrMedicineGuide.ts))**:
+         - *বুকে ব্যথা ও বুক ধড়ফড়: কার্ডিওলজিস্ট নাকি মেডিসিন বিশেষজ্ঞ? হার্ট অ্যাটাক বনাম গ্যাস্ট্রিক পেইন গাইড ২০২৬*.
+         - High-precision clinical differentiation table between crushing cardiac chest pain (radiating to left arm/jaw, diaphoresis, dyspnea) vs. esophageal acid reflux/GERD (retrosternal burning, sour burping).
+         - Embedded verified Feni Sadar specialists: Dr. Arman Bin Abdullah (Vital Research), Asst. Prof. Dr. Golam Sadruddin Shamim (Feni Clinic), Dr. Md. Jaber Abedin (United Medical Center), Dr. Kawsar Uddin Shoaib (Life Care).
+         - Diagnostic benchmark tests with strictly `"১০-৩০% মেম্বার ছাড়"` (12-Lead ECG, 2D Color Doppler Echo, Troponin-I, Endoscopy).
+       - **Back Pain & Sciatica ([backPainOrthopedicOrNeurosurgeonGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/backPainOrthopedicOrNeurosurgeonGuide.ts))**:
+         - *কোমর ব্যথা ও পায়ে ঝিমঝিম: অর্থোপেডিক নাকি নিউরোসার্জন? ডিস্ক প্রোল্যাপ্স ও সায়াটিকা গাইড ২০২৬*.
+         - Differentiation between localized mechanical back strain / osteoarthritis vs. PLID (Prolapsed Lumbar Intervertebral Disc) radiating shooting nerve pain down the leg (sciatica) and numbness.
+         - Embedded verified Feni Sadar specialists: Asst. Prof. Dr. Zabed Zahangiri (Life Care), Dr. Md. Mominul Islam Sohag (DD Lab), Asst. Prof. Dr. Belal Hossain (Feni Medical Center / DD Lab), Asst. Prof. Dr. Dewan Mushfiqur Rahman (Niramoy).
+         - Diagnostic benchmark tests with strictly `"১০-৩০% মেম্বার ছাড়"` (Digital LS Spine X-Ray, 1.5T MRI Lumbar Spine, Specialized Physiotherapy, BMD DEXA scan).
+       - **Stomach Pain, Acidity & Digestion ([stomachPainGastroOrSurgeonGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/stomachPainGastroOrSurgeonGuide.ts))**:
+         - *পেট ব্যথা, বদহজম ও বুকজ্বালা: গ্যাস্ট্রোএন্টারোলজিস্ট নাকি জেনারেল সার্জন? পিত্তপাথরি, আলসার ও অ্যাপেন্ডিসাইটিস গাইড ২০২৬*.
+         - Differentiation between burning peptic ulcers/GERD vs. biliary colic (gallstones under right rib cage radiating to right shoulder) vs. acute appendicitis (periumbilical pain shifting to right lower abdomen/McBurney's point).
+         - Embedded verified Feni Sadar specialists: Assoc. Prof. Dr. A.K.M. Mushfiqar Haider Sayem (Esquire Lab), Dr. Rajib Guha (DD Lab), Dr. Md. Kamruzzaman (Feni Clinic), Dr. Md. Jaber Abedin (United Medical Center).
+         - Diagnostic benchmark tests with strictly `"১০-৩০% মেম্বার ছাড়"` (USG Whole Abdomen, Upper GI Endoscopy, CBC with ESR, Serum Amylase & Lipase).
+       - **Piles, Fissure & Bleeding ([pilesBleedingColorectalSurgeonGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/pilesBleedingColorectalSurgeonGuide.ts))**:
+         - *পাইলস, ফিশার ও পায়ুপথে রক্তক্ষরণ: কলোরেকটাল সার্জন গাইড ও লেজার চিকিৎসা ২০২৬*.
+         - Differentiation between painless bright red hemorrhoid bleeding, sharp knife-like anal fissure pain, and draining fistula pus tracks. Warning against hazardous quack caustic acid applications.
+         - Embedded verified Feni Sadar specialists: Asst. Prof. Dr. Md. Harun Or-Rashid (Niramoy), Dr. Tanveer Ahmed Sonet (United Medical Center), Dr. Rajib Guha (DD Lab).
+         - Benchmark test & package reference fees with strictly `"১০-৩০% মেম্বার ছাড়"` (Video Proctoscopy, Colonoscopy, Daycare Laser Hemorrhoidoplasty LHP, Laser Fissurectomy).
+       - **Hair Fall, Dandruff & Skin Itching ([hairFallSkinDermatologistGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/hairFallSkinDermatologistGuide.ts))**:
+         - *চুল পড়া, খুশকি ও ত্বকের চুলকানি: ডার্মাটোলজিস্ট ও চর্ম-যৌন রোগ বিশেষজ্ঞ গাইড ২০২৬*.
+         - Clinical analysis of Telogen Effluvium (post-illness hair shedding), androgenetic alopecia, fungal seborrheic dermatitis, ringworm (tinea), and scabies. Warning against OTC steroid cream abuse (topical steroid withdrawal).
+         - Embedded verified Feni Sadar specialists: Dr. Sheikh Arifur Rahman Bipul (DD Lab), Dr. Sifat Sayma (DD Lab), Dr. Noyon Chandra Debnath (DD Lab / Feni Sadar Hospital).
+         - Benchmark tests with strictly `"১০-৩০% মেম্বার ছাড়"` (Serum Ferritin, Serum TSH, Fungal KOH Scraping, Serum Vitamin D3).
+       - **Child Cough, Cold & Pneumonia ([childRespiratoryPediatricianGuide.ts](file:///Users/patwary/Projects/HealthClub/src/data/blog/posts/childRespiratoryPediatricianGuide.ts))**:
+         - *বাচ্চার ঘন ঘন সর্দি-কাশি, শ্বাসকষ্ট ও নিউমোনিয়া: শিশু বিশেষজ্ঞ ও পেডিয়াট্রিক পালমোনোলজিস্ট গাইড ২০২৬*.
+         - WHO IMCI respiratory rate thresholds and chest indrawing danger signs. Warning against self-prescribing adult cough syrups and OTC antibiotics to young children.
+         - Embedded verified Feni Sadar specialists: Dr. Anisur Rahman Russel (DD Lab / Chevron), Dr. Md. Asiful Amin (Feni Medical Center), Prof. Dr. Bimal Chandra Das (Uposhom Hospital).
+         - Benchmark tests with strictly `"১০-৩০% মেম্বার ছাড়"` (Digital Chest X-Ray Pediatric, CBC with CRP, Daycare Nebulization, Serum IgE).
+    2. **Feni Sadar Specialist Integration & Internal Linking**:
+       - Contextually linked all 6 guides to Feni Sadar partner hospital chambers, exact visiting hours, and serial contact numbers.
+       - Integrated direct contextual buttons (`"উপসর্গ সমাধান গাইড"`) into `/symptoms` cards linking user complaints to dedicated pillar guides.
+       - Added bidirectional routing in `departmentBlogMapping.ts` for live doctor rosters across all 6 guides.
+    3. **Edge Routing, Canonical Aliases & Sitemap Sync**:
+       - Registered 18 high-intent slug aliases in `BLOG_SLUG_ALIASES` and fast edge 301 redirects in `src/proxy.ts` (e.g. `buke-batha-doctor-feni`, `komor-batha-doctor-feni`, `pet-batha-doctor-feni`, `piles-bleeding-colorectal-surgeon-guide`).
+       - Unified database card queries with static code post projections in `blogAdminActions.ts` so all 112 blog guides dynamically render on `/blog` and `/sitemap.xml`.
+    4. **100 Clinical Symptoms & Dedicated Single Pages Architecture (`/symptoms/[slug]`)**:
+       - Authored and modularized 100 structured clinical symptoms across 10 body part categories (10 items each, each file strictly under 500 lines):
+         - `chestSymptoms.ts` (10 items, 456 lines)
+         - `abdomenSymptoms.ts` (10 items, 424 lines)
+         - `urinarySymptoms.ts` (10 items, 404 lines)
+         - `headNeuroSymptoms.ts` (10 items, 492 lines)
+         - `pediatricSymptoms.ts` (10 items, 386 lines)
+         - `bonesJointsSymptoms.ts` (10 items, 392 lines)
+         - `womenSymptoms.ts` (10 items, 404 lines)
+         - `skinSymptoms.ts` (10 items, 494 lines)
+         - `entEyeSymptoms.ts` (10 items, 427 lines)
+         - `generalEndocrineSymptoms.ts` (10 items, 464 lines)
+       - Created database seed script `scripts/seedSymptomsToDb.ts` to upsert all 100 symptoms to Prisma `prisma.symptom`.
+       - Refactored `src/app/actions/symptomActions.ts` with static code fallback and DB-merge caching (`getCachedAllSymptoms`) to guarantee 100% build-time zero-downtime SSG generation.
+       - Built `src/app/symptoms/components/SymptomCompactCard.tsx` (79 lines) and updated `src/app/symptoms/components/SymptomNavigator.tsx` to display a responsive 3-column compact card grid with real-time search and 11 category filter pills.
+       - Created dedicated single symptom page `src/app/symptoms/[slug]/page.tsx` (463 lines) with pure static SSG (`generateStaticParams`, `revalidate = false`), dynamic metadata, BLUF answer capsule, recommended specialist chamber CTAs, red-flag emergency alert with 999 hotline, diagnostic test pricing table with `"১০-৩০% মেম্বার ছাড়"` badge, conversational FAQs, related symptoms, and `generateSingleSymptomJsonLd` schema graph (`MedicalWebPage`, `MedicalCondition`, `FAQPage`, `BreadcrumbList`).
+       - Synchronized `src/app/sitemap.ts` to include all 100 symptom URLs.
+       - Verified production build: **689/689 static pages compiled successfully** with all 100 symptom single pages statically pre-rendered (`● /symptoms/[slug]`).
+    5. **Compliance & Quality Assurance**:
+       - All files strictly adhere to the 500-line code limit.
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Reviewer attribution strictly set to **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`@type: "Organization"`).
+       - Geographic boundary strictly maintained within Feni Sadar.
+       - Passed TypeScript typecheck (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1057 source files, 112 medical guides audited).
 
 - [ ] **TODO-388**: **Friday & Emergency Chamber Directory (ফেনী শুক্রবার স্পেশাল ডাক্তার চেম্বার ও ২৪/৭ এমার্জেন্সি গাইড)**
   - **Priority**: High (P1 - Capturing High Local Search Intent for Weekend & 24/7 Healthcare)

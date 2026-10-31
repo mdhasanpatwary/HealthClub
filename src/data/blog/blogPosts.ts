@@ -71,6 +71,12 @@ import { FATTY_LIVER_DIET_GUIDE } from "./posts/fattyLiverDietGuide";
 import { URIC_ACID_DIET_GUIDE } from "./posts/uricAcidDietGuide";
 import { FENI_EMERGENCY_SERVICES_GUIDE } from "./posts/feniEmergencyServicesGuide";
 import { FENI_EMERGENCY_FIRST_AID_GUIDE } from "./posts/feniEmergencyFirstAidGuide";
+import { CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE } from "./posts/chestPainCardiologistOrMedicineGuide";
+import { BACK_PAIN_ORTHOPEDIC_OR_NEUROSURGEON_GUIDE } from "./posts/backPainOrthopedicOrNeurosurgeonGuide";
+import { STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE } from "./posts/stomachPainGastroOrSurgeonGuide";
+import { PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE } from "./posts/pilesBleedingColorectalSurgeonGuide";
+import { HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE } from "./posts/hairFallSkinDermatologistGuide";
+import { CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE } from "./posts/childRespiratoryPediatricianGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -79,6 +85,12 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE,
+  BACK_PAIN_ORTHOPEDIC_OR_NEUROSURGEON_GUIDE,
+  STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE,
+  PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE,
+  HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE,
+  CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE,
   DIABETES_DIET_CHART_GUIDE,
   FATTY_LIVER_DIET_GUIDE,
   URIC_ACID_DIET_GUIDE,
@@ -173,6 +185,24 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "senbag-patient-referral-guide": "senbag-patient-guide",
   "companiganj-basurhat-patient-guide": "companiganj-patient-guide",
   "basurhat-patient-guide": "companiganj-patient-guide",
+  "chest-pain-heart-attack-or-gastric": "chest-pain-palpitation-cardiologist-or-medicine-guide",
+  "chest-pain-specialist-doctor-in-feni": "chest-pain-palpitation-cardiologist-or-medicine-guide",
+  "buke-batha-doctor-feni": "chest-pain-palpitation-cardiologist-or-medicine-guide",
+  "back-pain-orthopedic-or-neurosurgeon": "back-pain-sciatica-orthopedic-or-neurosurgeon-guide",
+  "komor-batha-doctor-feni": "back-pain-sciatica-orthopedic-or-neurosurgeon-guide",
+  "disc-prolapse-sciatica-treatment-feni": "back-pain-sciatica-orthopedic-or-neurosurgeon-guide",
+  "stomach-pain-gastro-or-surgeon": "stomach-pain-acidity-gastroenterologist-or-surgeon-guide",
+  "pet-batha-doctor-feni": "stomach-pain-acidity-gastroenterologist-or-surgeon-guide",
+  "gallstone-appendix-gastric-pain-guide": "stomach-pain-acidity-gastroenterologist-or-surgeon-guide",
+  "piles-bleeding-colorectal-surgeon-guide": "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
+  "piles-fissure-doctor-feni": "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
+  "payupothe-rokto-doctor-feni": "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
+  "hair-fall-skin-doctor-feni": "hair-fall-dandruff-skin-dermatologist-guide",
+  "chul-pora-chormorog-doctor-feni": "hair-fall-dandruff-skin-dermatologist-guide",
+  "dermatologist-in-feni-guide": "hair-fall-dandruff-skin-dermatologist-guide",
+  "child-cough-cold-pediatrician-guide": "child-frequent-cough-breathing-pediatrician-guide",
+  "bachar-shashkoshto-shishu-doctor-feni": "child-frequent-cough-breathing-pediatrician-guide",
+  "pediatric-pulmonologist-feni": "child-frequent-cough-breathing-pediatrician-guide",
 };
 
 export function getAllBlogPosts(): BlogPost[] {

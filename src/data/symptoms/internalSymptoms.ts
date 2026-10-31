@@ -4,6 +4,7 @@ export const internalSymptoms: SymptomItem[] = [
   {
     id: "chest-pain",
     slug: "chest-pain",
+    guideSlug: "chest-pain-palpitation-cardiologist-or-medicine-guide",
     titleBn: "বুকে ব্যথা ও চিনচিন অস্বস্তি (Chest Pain & Pressure)",
     titleEn: "Chest Pain & Discomfort",
     popularQueryBn: "বুকে চিনচিন ব্যথা",
@@ -135,6 +136,7 @@ export const internalSymptoms: SymptomItem[] = [
   {
     id: "right-lower-abdominal-pain",
     slug: "right-lower-abdominal-pain",
+    guideSlug: "stomach-pain-acidity-gastroenterologist-or-surgeon-guide",
     titleBn: "পেটের ডানপাশে তীব্র ব্যথা (Right Lower Abdominal Pain / Appendicitis)",
     titleEn: "Right Lower Abdominal Pain",
     popularQueryBn: "পেটের ডানপাশে তীব্র ব্যথা",
@@ -317,6 +319,7 @@ export const internalSymptoms: SymptomItem[] = [
   {
     id: "child-fever-convulsion",
     slug: "child-fever-convulsion",
+    guideSlug: "child-frequent-cough-breathing-pediatrician-guide",
     titleBn: "শিশুর উচ্চ জ্বর ও খিঁচুনি (Child High Fever & Convulsion)",
     titleEn: "Child High Fever & Febrile Convulsion",
     popularQueryBn: "শিশুর জ্বর",
@@ -377,6 +380,7 @@ export const internalSymptoms: SymptomItem[] = [
   {
     id: "hair-fall-alopecia",
     slug: "hair-fall-alopecia",
+    guideSlug: "hair-fall-dandruff-skin-dermatologist-guide",
     titleBn: "অতিরিক্ত চুল পড়া ও স্ক্যাল্পে টাক (Hair Fall & Alopecia)",
     titleEn: "Excessive Hair Loss & Scalp Alopecia",
     popularQueryBn: "চুল পড়া",

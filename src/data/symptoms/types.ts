@@ -17,6 +17,7 @@ export interface SymptomFaq {
 export interface SymptomItem {
   id: string;
   slug: string;
+  guideSlug?: string;
   titleBn: string;
   titleEn: string;
   popularQueryBn: string;
@@ -31,7 +32,8 @@ export interface SymptomItem {
     | "skin"
     | "bones"
     | "women"
-    | "ent";
+    | "ent"
+    | "general";
   blufAnswerBn: string;
   specialtySlug: string;
   specialtyNameBn: string;

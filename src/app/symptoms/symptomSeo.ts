@@ -150,3 +150,123 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
 
   return [breadcrumbList, medicalWebPage, faqPage, ...medicalConditions];
 }
+
+/**
+ * Builds Schema.org JSON-LD graph for a single symptom detail page (/symptoms/[slug]).
+ */
+export function generateSingleSymptomJsonLd(symptom: SymptomItem) {
+  const pageUrl = `${SITE_URL}/symptoms/${symptom.slug}`;
+
+  // 1. Breadcrumbs
+  const breadcrumbList = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "হোম",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "লক্ষণ নির্দেশিকা",
+        item: `${SITE_URL}/symptoms`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: symptom.popularQueryBn,
+        item: pageUrl,
+      },
+    ],
+  };
+
+  // 2. MedicalCondition
+  const medicalCondition = {
+    "@context": "https://schema.org",
+    "@type": "MedicalCondition",
+    name: symptom.titleBn,
+    alternateName: symptom.titleEn,
+    description: symptom.blufAnswerBn,
+    signOrSymptom: [
+      {
+        "@type": "MedicalSymptom",
+        name: symptom.popularQueryBn,
+      },
+      ...symptom.queryAliases.map((alias) => ({
+        "@type": "MedicalSymptom",
+        name: alias,
+      })),
+    ],
+    possibleTreatment: [
+      {
+        "@type": "MedicalTherapy",
+        name: `${symptom.specialtyNameBn} কনসালটেশন`,
+      },
+    ],
+    riskFactor: symptom.redFlagsBn.map((rf) => ({
+      "@type": "MedicalRiskFactor",
+      name: rf,
+    })),
+  };
+
+  // 3. FAQPage
+  const faqPage = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: symptom.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.qBn,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.aBn,
+      },
+    })),
+  };
+
+  // 4. MedicalWebPage
+  const medicalWebPage = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: `${symptom.popularQueryBn} হলে কোন ডাক্তার দেখাবেন ও করণীয় | হেলথ ক্লাব`,
+    url: pageUrl,
+    inLanguage: "bn-BD",
+    description: symptom.blufAnswerBn,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "হেলথ ক্লাব (Health Club)",
+      url: SITE_URL,
+    },
+    about: {
+      "@type": "MedicalCondition",
+      name: symptom.titleBn,
+    },
+    reviewedBy: {
+      "@type": "Organization",
+      name: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+      alternateName: "Health Club Editorial Team",
+      url: `${SITE_URL}/about-us`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Health Club",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/member-card-logo.webp`,
+      },
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [
+        "#symptom-bluf-answer",
+        "#symptom-causes-actions",
+        "#symptom-red-flags",
+      ],
+    },
+  };
+
+  return [breadcrumbList, medicalWebPage, medicalCondition, faqPage];
+}

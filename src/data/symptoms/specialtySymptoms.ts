@@ -4,6 +4,7 @@ export const specialtySymptoms: SymptomItem[] = [
   {
     id: "back-pain-sciatica",
     slug: "back-pain-sciatica",
+    guideSlug: "back-pain-sciatica-orthopedic-or-neurosurgeon-guide",
     titleBn: "কোমর ব্যথা ও পায়ে ঝিনঝিন নামা (Lower Back Pain & Sciatica / PLID)",
     titleEn: "Lower Back Pain & Sciatica Nerve Pain",
     popularQueryBn: "কোমর ব্যথা ও সায়াটিকা",
@@ -248,6 +249,7 @@ export const specialtySymptoms: SymptomItem[] = [
   {
     id: "acid-reflux-gerd",
     slug: "acid-reflux-gerd",
+    guideSlug: "stomach-pain-acidity-gastroenterologist-or-surgeon-guide",
     titleBn: "গ্যাস্ট্রিকের তীব্র বুক জ্বালাপোড়া ও টক ঢেকুর (Acid Reflux / GERD)",
     titleEn: "Acid Reflux, Heartburn & GERD",
     popularQueryBn: "গ্যাস্ট্রিক ও বুক জ্বালাপোড়া",
@@ -308,6 +310,7 @@ export const specialtySymptoms: SymptomItem[] = [
   {
     id: "skin-rash-allergy",
     slug: "skin-rash-allergy",
+    guideSlug: "hair-fall-dandruff-skin-dermatologist-guide",
     titleBn: "ত্বকে লালচে র‍্যাশ ও তীব্র চুলকানি (Skin Rash & Allergy)",
     titleEn: "Skin Rash, Hives & Allergic Dermatitis",
     popularQueryBn: "চুলকানি ও অ্যালার্জি",

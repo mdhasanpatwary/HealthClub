@@ -34,9 +34,11 @@ function formatSymptomFromDb(record: {
   relatedTests: unknown;
   faqs: unknown;
 }): SymptomItem {
+  const staticItem = getSymptomBySlug(record.slug);
   return {
     id: record.id,
     slug: record.slug,
+    guideSlug: staticItem?.guideSlug,
     titleBn: record.titleBn,
     titleEn: record.titleEn,
     popularQueryBn: record.popularQueryBn,
@@ -105,9 +107,11 @@ function formatSymptomCardFromDb(record: {
   alternativeSpecialtyNameBn: string | null;
   possibleCausesBn: unknown;
 }): SymptomItem {
+  const staticItem = getSymptomBySlug(record.slug);
   return {
     id: record.id,
     slug: record.slug,
+    guideSlug: staticItem?.guideSlug,
     titleBn: record.titleBn,
     titleEn: record.titleEn,
     popularQueryBn: record.popularQueryBn,
@@ -121,11 +125,11 @@ function formatSymptomCardFromDb(record: {
     alternativeSpecialtySlug: record.alternativeSpecialtySlug || undefined,
     alternativeSpecialtyNameBn: record.alternativeSpecialtyNameBn || undefined,
     possibleCausesBn: Array.isArray(record.possibleCausesBn) ? (record.possibleCausesBn as string[]) : [],
-    initialActionsBn: [],
-    redFlagsBn: [],
-    emergencyActionTextBn: "",
-    relatedTests: [],
-    faqs: [],
+    initialActionsBn: staticItem?.initialActionsBn || [],
+    redFlagsBn: staticItem?.redFlagsBn || [],
+    emergencyActionTextBn: staticItem?.emergencyActionTextBn || "",
+    relatedTests: staticItem?.relatedTests || [],
+    faqs: staticItem?.faqs || [],
   };
 }
 
@@ -142,7 +146,16 @@ const getCachedAllSymptoms = unstable_cache(
       });
 
       if (records && records.length > 0) {
-        return records.map(formatSymptomCardFromDb);
+        const dbMap = new Map(records.map((r) => [r.slug, formatSymptomCardFromDb(r)]));
+        // Keep canonical order from SYMPTOMS_DATA, overridden by DB if present
+        const merged = SYMPTOMS_DATA.map((staticItem) => dbMap.get(staticItem.slug) || staticItem);
+        // Include any additional DB items not in static
+        for (const [slug, item] of dbMap.entries()) {
+          if (!SYMPTOMS_DATA.some((s) => s.slug === slug)) {
+            merged.push(item);
+          }
+        }
+        return merged;
       }
 
       logger.warn("[symptomActions] No symptoms found in database. Using seed fallback.");

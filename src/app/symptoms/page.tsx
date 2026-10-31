@@ -69,8 +69,8 @@ export default async function SymptomsHubPage() {
     <>
       <JsonLd data={jsonLdData} />
 
-      <main className="min-h-screen bg-background py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <main className="min-h-screen bg-background py-6 sm:py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
           {/* Breadcrumbs */}
           <Breadcrumbs
             items={[
@@ -80,7 +80,7 @@ export default async function SymptomsHubPage() {
           />
 
           {/* Hero Section with BLUF Answer Capsule */}
-          <section className="space-y-6">
+          <section className="space-y-4">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
                 <Stethoscope className="h-3.5 w-3.5" />
@@ -151,62 +151,6 @@ export default async function SymptomsHubPage() {
           {/* Interactive Search & Symptom Cards Navigator */}
           <section aria-label="শারীরিক লক্ষণ অনুসন্ধান ও ডিরেক্টরি">
             <SymptomNavigator symptoms={symptoms} />
-          </section>
-
-          {/* High Information Density Structured Comparison Table for AI Search Engines */}
-          <section aria-label="লক্ষণ বনাম বিশেষজ্ঞ ডাক্তার ও পরীক্ষা সারসংক্ষেপ" className="space-y-4">
-            <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-primary" />
-                <span>লক্ষণ বনাম বিশেষজ্ঞ বিভাগ ও প্রাথমিক ডায়াগনস্টিক তালিকা</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                কৃত্রিম বুদ্ধিমত্তা ও রোগী নির্দেশিকার জন্য প্রস্তুতকৃত দ্রুত ক্লিনিক্যাল ম্যাপিং চার্ট:
-              </p>
-            </div>
-
-            <div className="overflow-x-auto rounded-2xl border border-border/80 shadow-2xs">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-muted text-muted-foreground font-semibold border-b border-border/70">
-                  <tr>
-                    <th scope="col" className="p-3 sm:p-4">প্রধান লক্ষণ (Symptom)</th>
-                    <th scope="col" className="p-3 sm:p-4">কোন বিশেষজ্ঞ দেখাবেন</th>
-                    <th scope="col" className="p-3 sm:p-4">সম্ভাব্য প্রাথমিক কারণ</th>
-                    <th scope="col" className="p-3 sm:p-4 whitespace-nowrap">মেম্বার সুবিধা (১০-৩০% ছাড়)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/60">
-                  {symptoms.map((item) => (
-                    <tr key={item.id} className="hover:bg-muted/30 transition-colors">
-                      <td className="p-3 sm:p-4 font-bold text-foreground">
-                        <Link href={`#${item.slug}`} className="hover:text-primary transition-colors">
-                          {item.popularQueryBn}
-                        </Link>
-                        <div className="text-[11px] text-muted-foreground font-normal">
-                          {item.bodyPartBn}
-                        </div>
-                      </td>
-                      <td className="p-3 sm:p-4">
-                        <Link
-                          href={`/consultants/department/${item.specialtySlug}`}
-                          className="font-bold text-primary hover:underline"
-                        >
-                          {item.specialtyNameBn}
-                        </Link>
-                      </td>
-                      <td className="p-3 sm:p-4 text-xs text-muted-foreground max-w-xs leading-normal">
-                        {item.possibleCausesBn.slice(0, 2).join(", ")}
-                      </td>
-                      <td className="p-3 sm:p-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                          ১০-৩০% মেম্বার ছাড়
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </section>
 
           {/* Partner Facility & Geographic Scope Notice */}
