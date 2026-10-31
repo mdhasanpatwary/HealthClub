@@ -20,6 +20,7 @@ import { useAdminCounts } from "@/app/admin/hooks/useAdminCounts";
 import { isAdminUser } from "@/lib/permissions";
 import { MobileNavAdminLinks } from "./MobileNavAdminLinks";
 import { MobileNavPublicLinks } from "./MobileNavPublicLinks";
+import { ClearCacheButton } from "@/components/pwa/ClearCacheButton";
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
@@ -269,6 +270,14 @@ export default function MobileNavDrawer({
                 </Link>
               </div>
             )}
+
+            {/* PWA Utility & App Version Footer */}
+            <div className="pt-3 border-t border-border/50 flex items-center justify-between text-muted-foreground">
+              <span className="text-[11px] font-mono tracking-tight text-muted-foreground/80">
+                Health Club PWA
+              </span>
+              <ClearCacheButton onCleared={onClose} />
+            </div>
           </div>
         </div>
       </div>
