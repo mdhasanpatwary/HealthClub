@@ -30,7 +30,14 @@ export interface MedicineGuideItem {
     | "antibiotic"
     | "diabetes"
     | "hypertension"
-    | "vitamins-minerals";
+    | "vitamins-minerals"
+    | "digestive-nausea"
+    | "skin-antifungal"
+    | "neuro-psychiatric"
+    | "hormone-endocrine"
+    | "eye-ent"
+    | "mens-urology"
+    | "womens-health";
   categoryNameBn: string;
   foodTimingBn?: string; // e.g., "খাবারের ৩০-৬০ মিনিট পূর্বে খালি পেটে" | "ভরা পেটে খাবারের পরে"
   therapeuticClassBn: string;

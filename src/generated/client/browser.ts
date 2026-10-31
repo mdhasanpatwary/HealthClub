@@ -112,3 +112,8 @@ export type Product = Prisma.ProductModel
  * 
  */
 export type Symptom = Prisma.SymptomModel
+/**
+ * Model Medicine
+ * 
+ */
+export type Medicine = Prisma.MedicineModel

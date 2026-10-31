@@ -12,7 +12,7 @@ import { getAllUpazilaSlugs } from "@/data/feniLocations";
 import { getAllPartnerCategorySlugs } from "@/data/partnerCategorySeoData";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
-import { ALL_MEDICINES } from "@/data/medicineGuideData";
+import { getMedicineSitemapEntriesAction } from "@/app/actions/medicineActions";
 import { getAllProtocolSlugs } from "@/data/firstAidData";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
@@ -262,8 +262,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  // Dynamic common medicine & generic guides
-  const medicineEntries: MetadataRoute.Sitemap = ALL_MEDICINES.map((med) => ({
+  // Dynamic common medicine & generic guides from database
+  const medicineItems = await getMedicineSitemapEntriesAction();
+  const medicineEntries: MetadataRoute.Sitemap = medicineItems.map((med) => ({
     url: `${baseUrl}/medicines/${encodeURIComponent(med.slug)}`,
     lastModified: parseArticleDate(med.lastUpdatedDate, STATIC_LAST_MODIFIED),
     changeFrequency: "weekly",

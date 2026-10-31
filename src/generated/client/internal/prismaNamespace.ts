@@ -415,7 +415,8 @@ export const ModelName = {
   AmbulanceService: 'AmbulanceService',
   BlogPost: 'BlogPost',
   Product: 'Product',
-  Symptom: 'Symptom'
+  Symptom: 'Symptom',
+  Medicine: 'Medicine'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom"
+    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom" | "medicine"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1842,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Medicine: {
+      payload: Prisma.$MedicinePayload<ExtArgs>
+      fields: Prisma.MedicineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MedicineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MedicineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        findFirst: {
+          args: Prisma.MedicineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MedicineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        findMany: {
+          args: Prisma.MedicineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>[]
+        }
+        create: {
+          args: Prisma.MedicineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        createMany: {
+          args: Prisma.MedicineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MedicineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>[]
+        }
+        delete: {
+          args: Prisma.MedicineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        update: {
+          args: Prisma.MedicineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        deleteMany: {
+          args: Prisma.MedicineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MedicineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MedicineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>[]
+        }
+        upsert: {
+          args: Prisma.MedicineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MedicinePayload>
+        }
+        aggregate: {
+          args: Prisma.MedicineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMedicine>
+        }
+        groupBy: {
+          args: Prisma.MedicineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MedicineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MedicineCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2269,6 +2344,50 @@ export const SymptomScalarFieldEnum = {
 export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
 
 
+export const MedicineScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  genericNameBn: 'genericNameBn',
+  genericNameEn: 'genericNameEn',
+  brandNamesBn: 'brandNamesBn',
+  brandNamesEn: 'brandNamesEn',
+  category: 'category',
+  categoryNameBn: 'categoryNameBn',
+  foodTimingBn: 'foodTimingBn',
+  therapeuticClassBn: 'therapeuticClassBn',
+  therapeuticClassEn: 'therapeuticClassEn',
+  availableFormsBn: 'availableFormsBn',
+  prescriptionRequired: 'prescriptionRequired',
+  otcStatusBn: 'otcStatusBn',
+  pregnancyCategory: 'pregnancyCategory',
+  pregnancyLactationSafetyBn: 'pregnancyLactationSafetyBn',
+  readTimeBn: 'readTimeBn',
+  publishedDate: 'publishedDate',
+  lastUpdatedDate: 'lastUpdatedDate',
+  blufAnswerBn: 'blufAnswerBn',
+  indicationsBn: 'indicationsBn',
+  dosageGuidelines: 'dosageGuidelines',
+  administrationRulesBn: 'administrationRulesBn',
+  missedDoseGuidanceBn: 'missedDoseGuidanceBn',
+  overdoseWarningBn: 'overdoseWarningBn',
+  sideEffects: 'sideEffects',
+  safetyWarningsBn: 'safetyWarningsBn',
+  mandatoryMedicalWarningBn: 'mandatoryMedicalWarningBn',
+  contraindicationsBn: 'contraindicationsBn',
+  drugInteractionsBn: 'drugInteractionsBn',
+  storageInstructionsBn: 'storageInstructionsBn',
+  faqs: 'faqs',
+  reviewerBn: 'reviewerBn',
+  reviewerRoleBn: 'reviewerRoleBn',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typeof MedicineScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2569,6 +2688,7 @@ export type GlobalOmitConfig = {
   blogPost?: Prisma.BlogPostOmit
   product?: Prisma.ProductOmit
   symptom?: Prisma.SymptomOmit
+  medicine?: Prisma.MedicineOmit
 }
 
 /* Types for Logging */

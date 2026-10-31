@@ -1,6 +1,6 @@
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
-import { ALL_MEDICINES } from "@/data/medicineGuideData";
+import { getAllMedicinesAction } from "@/app/actions/medicineActions";
 import { MedicineDirectoryClient } from "./components/MedicineDirectoryClient";
 import { PediatricDoseCalculator } from "./components/PediatricDoseCalculator";
 import { MedicineSafeUsageRules } from "./components/MedicineSafeUsageRules";
@@ -74,7 +74,8 @@ const MEDICINE_HUB_FAQS = [
   },
 ];
 
-export default function MedicinesDirectoryPage() {
+export default async function MedicinesDirectoryPage() {
+  const medicines = await getAllMedicinesAction();
   const jsonLdData = [
     {
       "@context": "https://schema.org",
@@ -183,7 +184,7 @@ export default function MedicinesDirectoryPage() {
 
         {/* Search & Directory Grid */}
         <section aria-label="ওষুধ তালিকা ও অনুসন্ধান">
-          <MedicineDirectoryClient initialMedicines={ALL_MEDICINES} />
+          <MedicineDirectoryClient initialMedicines={medicines} />
         </section>
 
         {/* Interactive Pediatric Dose Calculator Widget */}

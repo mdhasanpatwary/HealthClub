@@ -4088,3 +4088,106 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Partner hospital scope strictly bound to Feni Sadar contracted facilities.
        - Passed TypeScript compilation (`npx tsc --noEmit`, 0 errors).
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+
+---
+
+## 🚀 Phase 38: Search Impressions & CTR Hyper-Growth Engine (TODO-386 to TODO-390)
+
+- [x] **TODO-386**: **Essential Medicines Library Expansion & Database-Driven Pure SSG Migration (100+ High-Search Daily OTC & Prescription Drug Guides)**
+  - **Priority**: High (P1 - Mass National Search Demand, Clean Database-Backed SSG Architecture & Brand Keyword Dominance)
+  - **Files**: `prisma/schema.prisma`, `src/types/medicineGuide.ts`, `src/app/actions/medicineActions.ts`, `src/data/medicineGuideData.ts`, `src/data/medicinesSeedData.json`, `src/data/medicineSlugAliases.ts`, `scripts/seed-medicines.ts`, `scripts/build-seed-data.ts`, `src/app/medicines/page.tsx`, `src/app/medicines/[slug]/page.tsx`, `src/proxy.ts`, `src/app/sitemap.ts`, `src/lib/seo/llmsFormatters.ts`, `public/llms.txt`, `public/llms-full.txt`, `todo.md`
+  - **Details**:
+    1. **Prisma Model & Database-Driven Architecture (`prisma/schema.prisma`)**:
+       - Created `model Medicine` with complete clinical schema (generic names, brands, category, available forms, FDA pregnancy categories, BLUF answer, indications, dosage guidelines, administration rules, side effects, warnings, interactions, faqs, reviewer).
+       - Synced schema to PostgreSQL via `prisma db push` and generated client.
+       - Migrated and consolidated all 102 individual medicine guides into structured seed batches (`scripts/data/batch1.ts` to `batch11.ts`) and unified seed repository (`src/data/medicinesSeedData.json`).
+       - Seeded all 102 medicines to PostgreSQL database via `scripts/seed-medicines.ts`.
+       - Completely removed the previous individual `.ts` files from `src/data/medicines/`, keeping the repository 100% clean and preventing source bloat.
+    2. **High-Performance Server Actions & Pure Static Generation (Pure SSG)**:
+       - Created `src/app/actions/medicineActions.ts` with `getAllMedicineSlugsAction`, `getMedicineSitemapEntriesAction`, `getAllMedicinesAction`, `getMedicineBySlugAction`, and `getRelatedMedicinesAction`, including resilient fallback to local seed data.
+       - `generateStaticParams()` queries the database at build time, pre-rendering all 102 medicine pages to static HTML on Edge CDN with 0 runtime database reads.
+       - Updated `/medicines` and `/medicines/[slug]` to consume server actions with `dynamicParams = false` and `revalidate = false`.
+    3. **Expanded to 102 Essential Generic & Brand Medicine Guides (15 Categories)**:
+       - **Gastric & PPI**: Pantoprazole, Rabeprazole, Omeprazole/Esomeprazole, Dexlansoprazole, Lansoprazole, Sucralfate, Antacid Plus.
+       - **Pain, Arthritis & Orthopedics**: Paracetamol, Aceclofenac, Naproxen, Ibuprofen, Ketorolac, Diclofenac, Tramadol, Sumatriptan, Allopurinol, Febuxostat, Colchicine.
+       - **Antibiotics & Antiparasitics**: Amoxicillin + Clavulanic Acid, Doxycycline, Cefuroxime, Cefixime, Ciprofloxacin, Azithromycin, Metronidazole, Levofloxacin, Moxifloxacin, Nitrofurantoin, Cotrimoxazole, Flucloxacillin, Clarithromycin, Secnidazole, Albendazole, Ivermectin.
+       - **Respiratory, Allergy & Inhalers**: Montelukast, Levocetirizine, Doxophylline, Salbutamol Inhaler, Antihistamines (Fexo/Bilastine), Ambroxol, Bromhexine, Dextromethorphan, Fluticasone + Salmeterol, Budesonide + Formoterol, Ipratropium Bromide.
+       - **Digestive, Nausea & ORS**: Domperidone, Ondansetron, Hyoscine Butylbromide, Mebeverine, Alverine + Simethicone, Lactulose, Psyllium Husk, Bisacodyl, Loperamide, Racecadotril, ORS Saline.
+       - **Diabetes Care**: Metformin, Glimepiride, Linagliptin, Empagliflozin, Dapagliflozin, Sitagliptin, Vildagliptin, Gliclazide, Human Insulin (Mixtard 30/70).
+       - **Hypertension, Heart & Stroke**: Atorvastatin, Rosuvastatin, Fenofibrate, Clopidogrel, Amlodipine & Losartan, Losartan Potassium, Telmisartan, Olmesartan, Bisoprolol, Metoprolol, Carvedilol, Spironolactone, Furosemide, Nitroglycerin.
+       - **Neuro-Psychiatric & Muscle Relaxants**: Tolperisone, Baclofen, Tizanidine, Clonazepam, Diazepam, Alprazolam, Escitalopram, Pregabalin.
+       - **Dermatology & Antifungals**: Fluconazole, Clotrimazole, Permethrin, Mupirocin, Clobetasol, Povidone-Iodine.
+       - **Eye, ENT, Vitamins, Women & Urology**: Xylometazoline, Carboxymethylcellulose, Calcium & Vitamin D3, Mecobalamin & Vitamin B, Iron + Folic Acid, Vitamin C, Zinc Sulfate, Levothyroxine, Tamsulosin.
+    4. **Routing, Edge Shielding & Discovery**:
+       - Modularized brand alias dictionary into `src/data/medicineSlugAliases.ts` (342 lines, `resolveCanonicalMedicineSlug`), reducing `src/proxy.ts` to 328 lines.
+       - All 102 medicine URLs automatically mapped into `src/app/sitemap.ts` with top 0.9 priority.
+       - Synchronized `public/llms.txt`, `public/llms-full.txt`, and `src/lib/seo/llmsFormatters.ts`.
+    5. **Compliance & Quality Assurance**:
+       - Strict 500-line limit maintained across all source and script files (all files < 355 lines).
+       - Zero fixed or calculated discounted Taka amounts (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Reviewer attribution strictly set to **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`@type: "Organization"`).
+       - Passed TypeScript typecheck (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1036 source files).
+       - Production build verified: **626/626 static pages pre-rendered**, with all 102 medicine guides compiled to pure static HTML.
+
+- [ ] **TODO-387**: **"উপসর্গ অনুযায়ী বিশেষজ্ঞ ডাক্তার" (Symptom-to-Specialist Clinical Matcher & Direct Routing Engine)**
+  - **Priority**: High (P1 - High-Converting Organic Intent from Patient Symptoms to Specialist Chambers)
+  - **Files**: `src/data/blog/posts/*SymptomSpecialistGuides.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, `todo.md`
+  - **Details**:
+    1. **Author 6 Dedicated Symptom Resolver Guides**:
+       - বুকে ব্যথা ও বুক ধড়ফড়: কার্ডিওলজিস্ট নাকি মেডিসিন বিশেষজ্ঞ? (হার্ট অ্যাটাক বনাম গ্যাস্ট্রিক পেইন ডিফারেনশিয়েশন).
+       - কোমর ব্যথা ও পায়ের ঝিমঝিম: অর্থোপেডিক নাকি নিউরোসার্জন? (ডিস্ক প্রোল্যাপ্স ও সায়াটিকা গাইড).
+       - পেট ব্যথা, বদহজম ও বুকজ্বালা: গ্যাস্ট্রোএন্টারোলজিস্ট নাকি জেনারেল সার্জন? (পিত্তপাথরি, আলসার ও অ্যাপেন্ডিসাইটিস).
+       - পাইলস, ফিশার ও পায়ুপথে রক্তক্ষরণ: কলোরেকটাল সার্জন গাইড ও লেজার চিকিৎসা.
+       - চুল পড়া, খুশকি ও ত্বকের চুলকানি: ডার্মাটোলজিস্ট ও চর্ম-যৌন রোগ বিশেষজ্ঞ গাইড.
+       - বাচ্চার ঘন ঘন সর্দি-কাশি, শ্বাসকষ্ট ও নিউমোনিয়া: শিশু বিশেষজ্ঞ ও পেডিয়াট্রিক পালমোনোলজিস্ট গাইড.
+    2. **Feni Sadar Specialist Integration & Benefit Columns**:
+       - Contextually embed verified Feni Sadar specialist doctor profiles and serial hotlines.
+       - Include benchmark diagnostic test fees strictly with percentage savings: `"১০-৩০% মেম্বার ছাড়"`.
+    3. **AEO & Voice Search Optimization**:
+       - Conversational Bengali question headings with 45-60 word BLUF answer capsules.
+       - Schema.org `MedicalWebPage` and `FAQPage` rich structured data.
+
+- [ ] **TODO-388**: **Friday & Emergency Chamber Directory (ফেনী শুক্রবার স্পেশাল ডাক্তার চেম্বার ও ২৪/৭ এমার্জেন্সি গাইড)**
+  - **Priority**: High (P1 - Capturing High Local Search Intent for Weekend & 24/7 Healthcare)
+  - **Files**: `src/data/blog/posts/feniFridayDoctorsGuide.ts`, `src/data/blog/posts/feniEmergencyServicesGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, `public/llms.txt`, `todo.md`
+  - **Details**:
+    1. **Pillar Guide: শুক্রবার ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন (Friday Doctor Chambers in Feni)**:
+       - Comprehensive roster of visiting and resident specialists available on Fridays across Feni Sadar partner hospitals (Pacific, Life Care, DD Lab, Imperial, Niramoy, Feni Max).
+       - Exact visiting hours, advance serial phone numbers, and chamber room details.
+    2. **Pillar Guide: ফেনীতে ২৪ ঘণ্টা খোলা ফার্মেসি ও ইমার্জেন্সি ডায়াগনস্টিক ল্যাব তালিকা**:
+       - Round-the-clock pharmacies (SSK Road, Hospital Road, Mahipal).
+       - Emergency 24/7 diagnostic centers with on-call sonologists and radiographers for urgent X-Ray, CT Scan, and blood cross-matching.
+       - Feni 250-bed Modern Sadar Hospital Emergency Department admission protocol and ticket procedures.
+    3. **Local SEO & Schema Graphs**:
+       - Injected `LocalBusiness`, `Hospital`, `MedicalWebPage`, and `FAQPage` schemas.
+       - Edge canonical 301 redirects in `src/proxy.ts`.
+
+- [ ] **TODO-389**: **SERP CTR Booster Engine: High-Converting Titles, Brackets & Rich Snippets Optimization**
+  - **Priority**: Medium-High (P2 - Maximizing Click-Through Rates Across Existing Impressions)
+  - **Files**: `src/data/doctorSeoData.ts`, `src/data/blog/blogPosts.ts`, `src/app/blog/[slug]/page.tsx`, `src/app/consultants/[slug]/page.tsx`, `src/app/partner-hospitals/[slug]/page.tsx`, `todo.md`
+  - **Details**:
+    1. **Systematic Meta Title Overhaul with High-Converting Brackets**:
+       - Doctor Profiles: `[ডাক্তারের নাম] - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`.
+       - Hospital Directories: `ফেনী [হাসপাতালের নাম] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]`.
+       - Diagnostic Guides: `[টেস্টের নাম] খরচ কত ২০২৬ [নরমাল রেঞ্জ ও ফেনীর সেরা ল্যাব তালিকা]`.
+    2. **Snippet Optimization & Meta Descriptions**:
+       - Inject high-intent power phrases: "সরাসরি সিরিয়াল হটলাইন", "চেম্বার শিডিউল", "শুক্রবার চেম্বার", "মেম্বার হলে ১০-৩০% ডিসকাউন্ট".
+       - Ensure meta descriptions stay between 140-155 characters for mobile SERP display without truncation.
+    3. **Schema.org Rich Snippet Accordions**:
+       - Ensure all guides declare valid `FAQPage` schemas matching exact on-page text to trigger SERP dropdown rich results.
+
+- [ ] **TODO-390**: **Pregnancy Trimester & Week-by-Week Development Guides (সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও যত্ন)**
+  - **Priority**: Medium (P2 - Evergreen High-Volume Search & Google Discover Traffic Magnet)
+  - **Files**: `src/data/blog/posts/pregnancyTrimesterCareGuide.ts`, `src/data/blog/posts/pregnancyWeekByWeekGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `public/images/blog/`, `todo.md`
+  - **Details**:
+    1. **Trimester-by-Trimester Clinical Pillar Guides**:
+       - First Trimester (Week 1-12): Early pregnancy symptoms, morning sickness, folic acid intake, USG dating scan (6-8 weeks).
+       - Second Trimester (Week 13-27): Anomaly scan (18-22 weeks), OGTT diabetes screening, maternal calcium & iron supplementation.
+       - Third Trimester (Week 28-40): Fetal movement kick counts, pre-eclampsia blood pressure monitoring, labor danger signs, normal delivery preparation in Feni Sadar.
+    2. **Interactive Cross-Links to Pregnancy Calculator**:
+       - Deep bidirectional linking with `/health-tools/pregnancy-calculator` (EDD & gestational week calculator).
+    3. **Google Discover Optimization**:
+       - Crisp 1280x720 16:9 WebP hero graphics exceeding Google Discover 1200px requirement.
+       - Health Club Editorial Team review attribution (`@type: "Organization"`), strictly zero individual doctor endorsements.

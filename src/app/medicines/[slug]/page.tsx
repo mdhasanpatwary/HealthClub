@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import {
-  getMedicineBySlug,
-  getAllMedicineSlugs,
-  getRelatedMedicines,
-} from "@/data/medicineGuideData";
+  getAllMedicineSlugsAction,
+  getMedicineBySlugAction,
+  getRelatedMedicinesAction,
+} from "@/app/actions/medicineActions";
 import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
 import { MedicineDosageTable } from "../components/MedicineDosageTable";
 import { MedicineSideEffectsSection } from "../components/MedicineSideEffectsSection";
@@ -30,7 +30,7 @@ export const revalidate = false;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const slugs = getAllMedicineSlugs();
+  const slugs = await getAllMedicineSlugsAction();
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -40,7 +40,7 @@ interface MedicinePageProps {
 
 export async function generateMetadata({ params }: MedicinePageProps) {
   const { slug } = await params;
-  const medicine = getMedicineBySlug(slug);
+  const medicine = await getMedicineBySlugAction(slug);
   if (!medicine) notFound();
 
   const ogTitle = `${medicine.genericNameBn} খাওয়ার নিয়ম, ডোজ ও পার্শ্বপ্রতিক্রিয়া | হেলথ ক্লাব`;
@@ -83,10 +83,10 @@ export async function generateMetadata({ params }: MedicinePageProps) {
 
 export default async function MedicineDetailPage({ params }: MedicinePageProps) {
   const { slug } = await params;
-  const medicine = getMedicineBySlug(slug);
+  const medicine = await getMedicineBySlugAction(slug);
   if (!medicine) notFound();
 
-  const relatedMedicines = getRelatedMedicines(medicine.slug, 3);
+  const relatedMedicines = await getRelatedMedicinesAction(medicine.slug, medicine.category, 3);
 
   const jsonLdData = [
     {

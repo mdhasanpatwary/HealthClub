@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { DashboardSkeleton } from "./components/DashboardSkeleton";
 import { DashboardWelcomeHeader } from "./components/DashboardWelcomeHeader";
+import { DashboardAssistanceBanner } from "./components/DashboardAssistanceBanner";
 import { DashboardStatsCards } from "./components/DashboardStatsCards";
 import { DashboardCardSection } from "./components/DashboardCardSection";
 import { DashboardHistoryTab } from "./components/DashboardHistoryTab";
@@ -299,13 +300,9 @@ function DashboardContent() {
           ctx.roundRect(0, 0, outputCanvas.width, outputCanvas.height, radius);
         } else {
           ctx.moveTo(radius, 0);
-          ctx.lineTo(outputCanvas.width - radius, 0);
           ctx.arcTo(outputCanvas.width, 0, outputCanvas.width, radius, radius);
-          ctx.lineTo(outputCanvas.width, outputCanvas.height - radius);
           ctx.arcTo(outputCanvas.width, outputCanvas.height, outputCanvas.width - radius, outputCanvas.height, radius);
-          ctx.lineTo(radius, outputCanvas.height);
           ctx.arcTo(0, outputCanvas.height, 0, outputCanvas.height - radius, radius);
-          ctx.lineTo(0, radius);
           ctx.arcTo(0, 0, radius, 0, radius);
           ctx.closePath();
         }
@@ -389,6 +386,9 @@ function DashboardContent() {
           daysRemaining={daysRemaining}
           isExpired={isExpired}
         />
+
+        {/* Member Assistance & Guidance Banner */}
+        <DashboardAssistanceBanner />
 
         {/* Overview Stats Cards */}
         <DashboardStatsCards

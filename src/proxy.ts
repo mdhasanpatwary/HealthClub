@@ -7,6 +7,7 @@ import {
   resolveCanonicalDepartmentSlug,
 } from "@/data/doctorSlugAliases";
 import { resolveCanonicalPartnerSlug } from "@/data/partnerSlugAliases";
+import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
 
 const protectedRoutes = ["/dashboard", "/admin", "/profile", "/partner"];
 const adminRoutes = ["/admin"];
@@ -196,49 +197,9 @@ export async function proxy(req: NextRequest) {
         return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
       }
 
-      const MEDICINE_ALIASES: Record<string, string> = {
-        napa: "paracetamol",
-        ace: "paracetamol",
-        fast: "paracetamol",
-        seclo: "omeprazole-esomeprazole",
-        sergel: "omeprazole-esomeprazole",
-        pantonix: "omeprazole-esomeprazole",
-        maxpro: "omeprazole-esomeprazole",
-        monas: "montelukast",
-        montene: "montelukast",
-        ors: "ors-saline",
-        saline: "ors-saline",
-        fexo: "fexofenadine-bilastine",
-        bilastin: "fexofenadine-bilastine",
-        zimax: "azithromycin",
-        filmet: "metronidazole",
-        amodis: "metronidazole",
-        flamyd: "metronidazole",
-        ciprocin: "ciprofloxacin",
-        neofloxin: "ciprofloxacin",
-        cipro: "ciprofloxacin",
-        "cef-3": "cefixime",
-        denvar: "cefixime",
-        triocim: "cefixime",
-        comet: "metformin",
-        gluconor: "metformin",
-        amlocal: "amlodipine-losartan",
-        camlodin: "amlodipine-losartan",
-        osartil: "amlodipine-losartan",
-        ventolin: "salbutamol-inhaler",
-        sultolin: "salbutamol-inhaler",
-        bexitrol: "salbutamol-inhaler",
-        inhaler: "salbutamol-inhaler",
-        entacyd: "antacid-plus",
-        marlox: "antacid-plus",
-        antacid: "antacid-plus",
-        coralcal: "calcium-vitamin-d3",
-        calbo: "calcium-vitamin-d3",
-        "d-rise": "calcium-vitamin-d3",
-      };
-
-      if (MEDICINE_ALIASES[subPath]) {
-        const redirectUrl = new URL(`/medicines/${MEDICINE_ALIASES[subPath]}`, req.nextUrl);
+      const canonicalMedicine = resolveCanonicalMedicineSlug(subPath);
+      if (canonicalMedicine) {
+        const redirectUrl = new URL(`/medicines/${canonicalMedicine}`, req.nextUrl);
         redirectUrl.search = req.nextUrl.search;
         return NextResponse.redirect(redirectUrl, 301);
       }

@@ -493,3 +493,51 @@ model Symptom {
   @@map("symptoms")
 }
 
+model Medicine {
+  id                         String   @id @default(uuid())
+  slug                       String   @unique
+  genericNameBn              String   @map("generic_name_bn")
+  genericNameEn              String   @map("generic_name_en")
+  brandNamesBn               Json     @map("brand_names_bn")
+  brandNamesEn               Json     @map("brand_names_en")
+  category                   String
+  categoryNameBn             String   @map("category_name_bn")
+  foodTimingBn               String?  @map("food_timing_bn")
+  therapeuticClassBn         String   @map("therapeutic_class_bn")
+  therapeuticClassEn         String   @map("therapeutic_class_en")
+  availableFormsBn           Json     @map("available_forms_bn")
+  prescriptionRequired       Boolean  @default(false) @map("prescription_required")
+  otcStatusBn                String   @map("otc_status_bn")
+  pregnancyCategory          String   @map("pregnancy_category")
+  pregnancyLactationSafetyBn String   @db.Text @map("pregnancy_lactation_safety_bn")
+  readTimeBn                 String   @map("read_time_bn")
+  publishedDate              String   @map("published_date")
+  lastUpdatedDate            String   @map("last_updated_date")
+  blufAnswerBn               String   @db.Text @map("bluf_answer_bn")
+  indicationsBn              Json     @map("indications_bn")
+  dosageGuidelines           Json     @map("dosage_guidelines")
+  administrationRulesBn      Json     @map("administration_rules_bn")
+  missedDoseGuidanceBn       String   @db.Text @map("missed_dose_guidance_bn")
+  overdoseWarningBn          String   @db.Text @map("overdose_warning_bn")
+  sideEffects                Json     @map("side_effects")
+  safetyWarningsBn           Json     @map("safety_warnings_bn")
+  mandatoryMedicalWarningBn  String   @db.Text @map("mandatory_medical_warning_bn")
+  contraindicationsBn        Json     @map("contraindications_bn")
+  drugInteractionsBn         Json     @map("drug_interactions_bn")
+  storageInstructionsBn      String   @map("storage_instructions_bn")
+  faqs                       Json
+  reviewerBn                 String   @default("হেলথ ক্লাব এডিটোরিয়াল টিম") @map("reviewer_bn")
+  reviewerRoleBn             String   @default("মেডিকেল রিভিউ ও কোয়ালিটি অ্যাসিউরেন্স টিম") @map("reviewer_role_bn")
+  order                      Int      @default(0)
+  isActive                   Boolean  @default(true) @map("is_active")
+  createdAt                  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt                  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([slug], map: "medicines_slug_idx")
+  @@index([category], map: "medicines_category_idx")
+  @@index([isActive], map: "medicines_is_active_idx")
+  @@index([order], map: "medicines_order_idx")
+  @@map("medicines")
+}
+
+

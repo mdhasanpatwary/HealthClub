@@ -69,7 +69,8 @@ export const ModelName = {
   AmbulanceService: 'AmbulanceService',
   BlogPost: 'BlogPost',
   Product: 'Product',
-  Symptom: 'Symptom'
+  Symptom: 'Symptom',
+  Medicine: 'Medicine'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -475,6 +476,50 @@ export const SymptomScalarFieldEnum = {
 } as const
 
 export type SymptomScalarFieldEnum = (typeof SymptomScalarFieldEnum)[keyof typeof SymptomScalarFieldEnum]
+
+
+export const MedicineScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  genericNameBn: 'genericNameBn',
+  genericNameEn: 'genericNameEn',
+  brandNamesBn: 'brandNamesBn',
+  brandNamesEn: 'brandNamesEn',
+  category: 'category',
+  categoryNameBn: 'categoryNameBn',
+  foodTimingBn: 'foodTimingBn',
+  therapeuticClassBn: 'therapeuticClassBn',
+  therapeuticClassEn: 'therapeuticClassEn',
+  availableFormsBn: 'availableFormsBn',
+  prescriptionRequired: 'prescriptionRequired',
+  otcStatusBn: 'otcStatusBn',
+  pregnancyCategory: 'pregnancyCategory',
+  pregnancyLactationSafetyBn: 'pregnancyLactationSafetyBn',
+  readTimeBn: 'readTimeBn',
+  publishedDate: 'publishedDate',
+  lastUpdatedDate: 'lastUpdatedDate',
+  blufAnswerBn: 'blufAnswerBn',
+  indicationsBn: 'indicationsBn',
+  dosageGuidelines: 'dosageGuidelines',
+  administrationRulesBn: 'administrationRulesBn',
+  missedDoseGuidanceBn: 'missedDoseGuidanceBn',
+  overdoseWarningBn: 'overdoseWarningBn',
+  sideEffects: 'sideEffects',
+  safetyWarningsBn: 'safetyWarningsBn',
+  mandatoryMedicalWarningBn: 'mandatoryMedicalWarningBn',
+  contraindicationsBn: 'contraindicationsBn',
+  drugInteractionsBn: 'drugInteractionsBn',
+  storageInstructionsBn: 'storageInstructionsBn',
+  faqs: 'faqs',
+  reviewerBn: 'reviewerBn',
+  reviewerRoleBn: 'reviewerRoleBn',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typeof MedicineScalarFieldEnum]
 
 
 export const SortOrder = {
