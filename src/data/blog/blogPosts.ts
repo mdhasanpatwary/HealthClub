@@ -69,6 +69,7 @@ import { FENI_PRIVATE_HOSPITALS_GUIDE } from "./posts/feniPrivateHospitalsGuide"
 import { DIABETES_DIET_CHART_GUIDE } from "./posts/diabetesDietChartGuide";
 import { FATTY_LIVER_DIET_GUIDE } from "./posts/fattyLiverDietGuide";
 import { URIC_ACID_DIET_GUIDE } from "./posts/uricAcidDietGuide";
+import { FENI_FRIDAY_DOCTORS_GUIDE } from "./posts/feniFridayDoctorsGuide";
 import { FENI_EMERGENCY_SERVICES_GUIDE } from "./posts/feniEmergencyServicesGuide";
 import { FENI_EMERGENCY_FIRST_AID_GUIDE } from "./posts/feniEmergencyFirstAidGuide";
 import { CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE } from "./posts/chestPainCardiologistOrMedicineGuide";
@@ -139,6 +140,7 @@ export const BLOG_POSTS: BlogPost[] = [
   DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE,
   FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE,
   FENI_BLOOD_BANK_AND_DONORS_GUIDE,
+  FENI_FRIDAY_DOCTORS_GUIDE,
   FENI_EMERGENCY_SERVICES_GUIDE,
   FENI_EMERGENCY_FIRST_AID_GUIDE,
   BEST_PHARMACIES_IN_FENI,
@@ -203,6 +205,18 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "child-cough-cold-pediatrician-guide": "child-frequent-cough-breathing-pediatrician-guide",
   "bachar-shashkoshto-shishu-doctor-feni": "child-frequent-cough-breathing-pediatrician-guide",
   "pediatric-pulmonologist-feni": "child-frequent-cough-breathing-pediatrician-guide",
+  "feni-friday-doctors": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "friday-doctor-in-feni": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "friday-chamber-feni": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "feni-friday-doctor-list": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "feni-weekend-doctor-chambers": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "shukrobar-feni-doctor": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "shukrobar-doctor-feni": "feni-friday-weekend-doctor-chamber-serial-guide",
+  "feni-emergency-guide": "feni-emergency-services-guide",
+  "feni-emergency-hotline": "feni-emergency-services-guide",
+  "feni-emergency-diagnostic": "feni-emergency-services-guide",
+  "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni",
+  "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",
 };
 
 export function getAllBlogPosts(): BlogPost[] {

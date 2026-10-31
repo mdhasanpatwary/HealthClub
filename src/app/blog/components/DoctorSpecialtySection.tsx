@@ -176,20 +176,30 @@ export function DoctorSpecialtySection({
 
               {/* Structured Doctor Schedule & Roster Table */}
               <div className="overflow-x-auto rounded-xl border border-border/70 bg-card shadow-xs">
-                <table className="w-full text-left text-xs sm:text-sm">
+                <table className="w-full min-w-[760px] text-left text-xs sm:text-sm">
                   <thead className="bg-muted/70 text-foreground font-semibold border-b border-border">
                     <tr>
-                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">ডাক্তার ও পদবি</th>
-                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">বিশেষত্ব ও ডিগ্রি</th>
-                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">রুম / চেম্বার</th>
-                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3">সময়সূচি</th>
-                      <th scope="col" className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right">ভিজিট / টিকেট</th>
+                      <th scope="col" className="w-[30%] min-w-[210px] px-3.5 py-2.5 sm:px-4 sm:py-3">
+                        ডাক্তার ও পদবি
+                      </th>
+                      <th scope="col" className="w-[28%] min-w-[200px] px-3.5 py-2.5 sm:px-4 sm:py-3">
+                        বিশেষত্ব ও ডিগ্রি
+                      </th>
+                      <th scope="col" className="w-[18%] min-w-[140px] px-3.5 py-2.5 sm:px-4 sm:py-3">
+                        রুম / চেম্বার
+                      </th>
+                      <th scope="col" className="w-[14%] min-w-[120px] px-3.5 py-2.5 sm:px-4 sm:py-3">
+                        সময়সূচি
+                      </th>
+                      <th scope="col" className="w-[10%] min-w-[90px] px-3.5 py-2.5 sm:px-4 sm:py-3 text-right">
+                        ভিজিট / টিকেট
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {(group.doctors || []).map((doc) => (
                       <tr key={`table-${doc.id}`} className="hover:bg-muted/30 transition-colors">
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3">
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
                           <Link
                             href={doc.consultantProfileUrl || `/consultants/${doc.id}`}
                             prefetch={false}
@@ -197,19 +207,37 @@ export function DoctorSpecialtySection({
                           >
                             {doc.nameBn}
                           </Link>
-                          <span className="text-[11px] text-primary font-medium block">{doc.designationBn}</span>
+                          <span className="text-[11px] text-primary font-medium block leading-snug mt-0.5">
+                            {doc.designationBn}
+                          </span>
                         </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3">
-                          <span className="text-foreground block">{doc.specialtyBn}</span>
-                          <span className="text-[11px] text-muted-foreground block line-clamp-1">{doc.degreesBn}</span>
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
+                          <span className="text-foreground block font-medium leading-snug">
+                            {doc.specialtyBn}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground block line-clamp-2 leading-relaxed mt-0.5">
+                            {doc.degreesBn}
+                          </span>
                         </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground whitespace-nowrap">
-                          {doc.chamberAddressBn.split(",")[0]}
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
+                          <span className="font-medium text-foreground block">
+                            {doc.chamberNameBn || doc.chamberAddressBn.split(",")[0]}
+                          </span>
+                          {doc.chamberNameBn && (
+                            <span className="text-[11px] text-muted-foreground block">
+                              {doc.chamberAddressBn.split(",")[0]}
+                            </span>
+                          )}
                         </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground whitespace-nowrap">
-                          {doc.visitingHoursBn}
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
+                          <span className="block">{doc.visitingHoursBn}</span>
+                          {doc.visitingDaysBn && (
+                            <span className="text-[11px] text-primary block mt-0.5 font-medium">
+                              {doc.visitingDaysBn}
+                            </span>
+                          )}
                         </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap align-top">
                           {doc.consultationFeeBn}
                         </td>
                       </tr>

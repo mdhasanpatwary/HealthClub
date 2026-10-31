@@ -4200,20 +4200,32 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1057 source files, 112 medical guides audited).
 
-- [ ] **TODO-388**: **Friday & Emergency Chamber Directory (ফেনী শুক্রবার স্পেশাল ডাক্তার চেম্বার ও ২৪/৭ এমার্জেন্সি গাইড)**
+- [x] **TODO-388**: **Friday & Emergency Chamber Directory (ফেনী শুক্রবার স্পেশাল ডাক্তার চেম্বার ও ২৪/৭ এমার্জেন্সি গাইড)**
   - **Priority**: High (P1 - Capturing High Local Search Intent for Weekend & 24/7 Healthcare)
-  - **Files**: `src/data/blog/posts/feniFridayDoctorsGuide.ts`, `src/data/blog/posts/feniEmergencyServicesGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, `public/llms.txt`, `todo.md`
+  - **Files**: `src/data/blog/posts/feniFridayDoctorsGuide.ts`, `src/data/blog/posts/feniFridayDoctorRoster.ts`, `src/data/blog/posts/feniEmergencyServicesGuide.ts`, `src/data/blog/posts/feniEmergencyFacilityData.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/app/sitemap.ts`, `public/llms.txt`, `todo.md`
   - **Details**:
-    1. **Pillar Guide: শুক্রবার ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন (Friday Doctor Chambers in Feni)**:
-       - Comprehensive roster of visiting and resident specialists available on Fridays across Feni Sadar partner hospitals (Pacific, Life Care, DD Lab, Imperial, Niramoy, Feni Max).
-       - Exact visiting hours, advance serial phone numbers, and chamber room details.
-    2. **Pillar Guide: ফেনীতে ২৪ ঘণ্টা খোলা ফার্মেসি ও ইমার্জেন্সি ডায়াগনস্টিক ল্যাব তালিকা**:
-       - Round-the-clock pharmacies (SSK Road, Hospital Road, Mahipal).
-       - Emergency 24/7 diagnostic centers with on-call sonologists and radiographers for urgent X-Ray, CT Scan, and blood cross-matching.
-       - Feni 250-bed Modern Sadar Hospital Emergency Department admission protocol and ticket procedures.
+    1. **Pillar Guide: শুক্রবার ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন (`feniFridayDoctorsGuide.ts`, `feniFridayDoctorRoster.ts`)**:
+       - Published comprehensive Friday visiting & resident doctor guide (`feni-friday-weekend-doctor-chamber-serial-guide`) across 6 specialty groups (Medicine/Gastro, Pediatrics, Surgery/Oncology, Nephrology, Physical Medicine/Rheumatology, Psychiatry).
+       - Documented visiting professors from Dhaka & Chittagong Medical Colleges and resident specialists at Feni Sadar partner facilities (Life Care, DD Lab, Feni Max, Niramoy, Pacific Health Care).
+       - Added AEO/GEO BLUF Direct Answer Capsule (BN & EN), 5 quick takeaways, reference fees with strictly text-based `"১০-৩০% মেম্বার ছাড়"`, chamber corridor hubs (Grand Trunk Road, SSK Road, Mohipal), 5 booking steps (Thursday advance serial, Jumu'ah prayer interval 12:30-2:30 PM), 5 specialist selection points, and 8 conversational FAQs.
+    2. **Pillar Guide: ফেনীতে ২৪ ঘণ্টা খোলা ফার্মেসি ও ইমার্জেন্সি ডায়াগনস্টিক ল্যাব তালিকা (`feniEmergencyServicesGuide.ts`, `feniEmergencyFacilityData.ts`)**:
+       - Enriched emergency services guide with structured 24/7 round-the-clock pharmacies (Al-Shefa, Seba Pharmacy, Central Drug House, Lazz Pharma, Square Pharmacy, Grand Trunk Medicine Point) across Hospital Road, SSK Road, and Mohipal.
+       - Enriched 24/7 emergency diagnostic centers (Pacific Health Care, Life Care, DD Lab, Imperial Neurocare, Feni Max) featuring on-call sonologists and radiographers for urgent trauma X-Rays, CT Scans, ECG, and blood cross-matching.
+       - Detailed Feni 250-bed Modern General District Sadar Hospital Emergency Department admission protocol, ৳১০-৳১৫ ticket procedure, trauma triage, EMO observation, and free polyvalent snakebite antivenom.
+       - Added 8 high-density conversational FAQs covering nocturnal emergency diagnostics, 24/7 pharmacy hotlines, Sadar hospital admission, and antivenom protocols.
     3. **Local SEO & Schema Graphs**:
-       - Injected `LocalBusiness`, `Hospital`, `MedicalWebPage`, and `FAQPage` schemas.
-       - Edge canonical 301 redirects in `src/proxy.ts`.
+       - Automatically emits high-density Schema.org `MedicalWebPage`, `BlogPosting`, `FAQPage`, `Hospital`, `Pharmacy` (LocalBusiness), and `DiagnosticLab` (LocalBusiness) JSON-LD graphs via `generateBlogJsonLd`.
+       - Edge canonical 301 redirects in `src/proxy.ts` and `BLOG_SLUG_ALIASES` in `src/data/blog/blogPosts.ts` covering all common query variants (`feni-friday-doctors`, `friday-doctor-in-feni`, `friday-chamber-feni`, `feni-friday-doctor-list`, `feni-weekend-doctor-chambers`, `shukrobar-feni-doctor`, `shukrobar-doctor-feni`, `feni-emergency-guide`, `feni-emergency-hotline`, `feni-emergency-diagnostic`, `feni-24-hour-pharmacy`, `24-hours-pharmacy-in-feni`).
+    4. **AI Crawlability & LLM Knowledge Base (`public/llms.txt`)**:
+       - Synchronized `public/llms.txt` with Friday specialist rosters, Jumu'ah intervals, 24/7 pharmacies, and emergency diagnostic centers for generative engine optimization (ChatGPT, Perplexity, Claude, Gemini).
+    5. **Compliance & Quality Assurance**:
+       - All modified/created files strictly comply with the 500-line code limit: `feniFridayDoctorsGuide.ts` (318 lines), `feniFridayDoctorRoster.ts` (411 lines), `feniEmergencyServicesGuide.ts` (300 lines), `feniEmergencyFacilityData.ts` (348 lines), `blogPosts.ts` (255 lines), `proxy.ts` (358 lines).
+       - Zero fixed or calculated discounted Taka amounts (strictly `"১০-৩০% মেম্বার ছাড়"` / `"১০-৩০% বিশেষ ছাড়"`).
+       - Medical review attribution strictly set to "হেলথ ক্লাব এডিটোরিয়াল টিম" / "Health Club Editorial Team" (zero individual doctor names).
+       - Geographic boundary strictly maintained within Feni Sadar.
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1060 source files).
 
 - [ ] **TODO-389**: **SERP CTR Booster Engine: High-Converting Titles, Brackets & Rich Snippets Optimization**
   - **Priority**: Medium-High (P2 - Maximizing Click-Through Rates Across Existing Impressions)

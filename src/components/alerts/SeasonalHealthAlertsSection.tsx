@@ -93,8 +93,9 @@ export function SeasonalHealthAlertsSection({
                   src={alert.heroImage}
                   alt={alert.heroImageAlt}
                   fill
-                  priority={idx === 0}
-                  loading={idx === 0 ? "eager" : "lazy"}
+                  priority={idx < 3}
+                  loading="eager"
+                  fetchPriority={idx < 3 ? "high" : "auto"}
                   decoding={idx === 0 ? "sync" : "async"}
                   quality={65}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
