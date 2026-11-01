@@ -6,7 +6,7 @@ import {
 
 /**
  * Builds Schema.org JSON-LD graph for the Diagnostic Tests & Preparation Hub (/tests).
- * Strictly incorporates MedicalWebPage, BreadcrumbList, MedicalTest, FAQPage,
+ * Strictly incorporates MedicalWebPage, BreadcrumbList, MedicalTest, DiagnosticLab, FAQPage,
  * and SpeakableSpecification for AI/GEO and Voice/AEO citation.
  */
 export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOSTIC_TESTS) {
@@ -47,31 +47,111 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     sampleType: test.specimenTypeBn,
   }));
 
-  // 3. Consolidated FAQPage schema
+  // 3. Verified Feni Sadar Partner Diagnostic Labs (Schema.org DiagnosticLab)
+  const diagnosticLabs = [
+    {
+      "@context": "https://schema.org",
+      "@type": "DiagnosticLab",
+      name: "লাইফ কেয়ার ডায়াগনস্টিক সেন্টার (Life Care Diagnostic Center, Feni)",
+      alternateName: "Life Care Diagnostic Center",
+      url: `${SITE_URL}/partner-hospitals/life-care-diagnostic-center`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "এসএসকে রোড",
+        addressLocality: "ফেনী সদর",
+        addressRegion: "ফেনী",
+        addressCountry: "BD",
+      },
+      priceRange: "$$",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "DiagnosticLab",
+      name: "প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre, Feni)",
+      alternateName: "Pacific Health Care Centre",
+      url: `${SITE_URL}/partner-hospitals/pacific-health-care-centre`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "গ্র্যান্ড ট্রাঙ্ক রোড",
+        addressLocality: "ফেনী সদর",
+        addressRegion: "ফেনী",
+        addressCountry: "BD",
+      },
+      priceRange: "$$",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "DiagnosticLab",
+      name: "ডিডি ল্যাব ফেনী (DD Lab, Feni)",
+      alternateName: "DD Lab",
+      url: `${SITE_URL}/partner-hospitals/dd-lab-feni`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "হাসপাতাল রোড",
+        addressLocality: "ফেনী সদর",
+        addressRegion: "ফেনী",
+        addressCountry: "BD",
+      },
+      priceRange: "$$",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "DiagnosticLab",
+      name: "ইমপেরিয়াল নিউরোকেয়ার ডায়াগনস্টিক (Imperial Neurocare, Feni)",
+      alternateName: "Imperial Neurocare",
+      url: `${SITE_URL}/partner-hospitals/imperial-neurocare-feni`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "শহীদ শহীদুল্লা কায়সার সড়ক",
+        addressLocality: "ফেনী সদর",
+        addressRegion: "ফেনী",
+        addressCountry: "BD",
+      },
+      priceRange: "$$",
+    },
+  ];
+
+  // 4. Consolidated FAQPage schema with 1:1 on-page alignment
   const hubFaqs = [
+    {
+      qBn: "সিবিসি রক্তের পরীক্ষায় কি ফাস্টিং (খালি পেট) থাকতে হয়?",
+      aBn: "না, কমপ্লিট ব্লাড কাউন্ট (CBC) টেস্টের জন্য খালি পেটে থাকার কোনো বাধ্যবাধকতা নেই। দিনের যেকোনো সময়ে স্বাভাবিক খাবার খেয়ে রক্ত দেওয়া যায়। তবে সাথে যদি ব্লাড সুগার বা লিপিড প্রোফাইল থাকে, তবে ফাস্টিং আবশ্যক।",
+    },
+    {
+      qBn: "এমআরআই পরীক্ষার সময় মেটাল বা ধাতব জিনিস কেন নিষিদ্ধ?",
+      aBn: "১.৫ টেসলা এমআরআই মেশিন শক্তিশালী চৌম্বক ক্ষেত্র তৈরি করে। পেসমেকার, কৃত্রিম ধাতব জয়েন্ট, ঘড়ি বা বেল্ট থাকলে তা ম্যাগনেটে আকৃষ্ট হয়ে মারাত্মক দুর্ঘটনার ঝুঁকি তৈরি করে এবং ছবির স্বচ্ছতা নষ্ট করে।",
+    },
+    {
+      qBn: "হেলথ ক্লাব কার্ডে কোন কোন ডায়াগনস্টিক সেন্টারে মেম্বার ছাড় পাওয়া যায়?",
+      aBn: "ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টার ও হাসপাতালগুলোতে (যেমন: লাইফ কেয়ার, ইমপেরিয়াল নিউরোকেয়ার, নিরাময় ডায়াগনস্টিক, ফেনী ম্যাক্স ও প্যাসিফিক হেলথ কেয়ার) সকল প্যাথলজি ও রেডিওলজি পরীক্ষায় নিশ্চিত ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    },
+    {
+      qBn: "ইউরিন কালচার টেস্টের আগে অ্যান্টিবায়োটিক বন্ধ রাখা কেন জরুরি?",
+      aBn: "অ্যান্টিবায়োটিক চলমান অবস্থায় প্রস্রাবের নমুনা দিলে ওষুধ ব্যাকটেরিয়া মেরে ফেলে বা বৃদ্ধি স্তব্ধ করে দেয়, ফলে কালচার প্লেটে জীবাণু জন্মায় না এবং রিপোর্ট ভুল নেগেটিভ আসার আশঙ্কা তৈরি হয়।",
+    },
+    {
+      qBn: "EEG টেস্ট করতে কত টাকা লাগে এবং কী কী প্রস্তুতি প্রয়োজন?",
+      aBn: "ফেনী সদরে ডিজিটাল ইইজি পরীক্ষার নিয়মিত বাজার খরচ সাধারণত ৳১,৮০০ থেকে ৳২,৮০০ টাকা। হেলথ ক্লাব মেম্বাররা ডিজিটাল কার্ড দেখালে নির্ধারিত ১০-৩০% মেম্বার ছাড় পান। পরীক্ষার আগের রাতে শ্যাম্পু দিয়ে চুল তেলমুক্ত ও পরিষ্কার রাখা আবশ্যক।",
+    },
+    {
+      qBn: "সিরাম ক্রিয়েটিনিন, জিএফআর ও কোলেস্টেরল পরীক্ষা খরচ কত?",
+      aBn: "ফেনীতে সিরাম ক্রিয়েটিনিন টেস্ট খরচ ৳৩৫০-৳৫০০, জিএফআর (eGFR) ৳৪০০-৳৬০০ এবং কোলেস্টেরল ও লিপিড প্রোফাইল টেস্টের নিয়মিত খরচ ৳১,০০০-৳১,৫০০ টাকা। হেলথ ক্লাব মেম্বারশিপে প্রতিটিতে নিশ্চিত ১০-৩০% মেম্বার ছাড় পাওয়া যায়।",
+    },
+    {
+      qBn: "ইকো টেস্ট, হিস্টোপ্যাথলজি ও বিএমডি পরীক্ষা করতে কত খরচ হয়?",
+      aBn: "২ডি কালার ডপলার ইকো টেস্টে খরচ হয় ৳১,৮০০-৳২,৮০০, হিস্টোপ্যাথলজি বায়োপসিতে ৳১,৫০০-৳৩,০০০ এবং বিএমডি ডেক্সা স্ক্যানে খরচ হয় ৳২,০০০-৳৩,২০০ টাকা। ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বাররা ১০-৩০% ছাড় পান।",
+    },
     {
       qBn: "ডায়াগনস্টিক টেস্টের আগে কোন কোন পরীক্ষায় ফাস্টিং (খালি পেটে থাকা) বাধ্যতামূলক?",
       aBn: "ফাস্টিং ব্লাড সুগার (FBS), লিপিড প্রোফাইল (১০-১২ ঘণ্টা ফাস্টিং), পেটের আল্ট্রাসনোগ্রাম (৬ ঘণ্টা ফাস্টিং), ভিডিও এন্ডোস্কোপি (৮ ঘণ্টা ফাস্টিং) এবং কন্ট্রাস্ট সিটি স্ক্যানের পূর্বে খালি পেটে থাকা অপরিহার্য। তবে সাধারণ সিবিসি, ইসিজি, থাইরয়েড বা ডেঙ্গু টেস্টের জন্য ফাস্টিং প্রয়োজন হয় না।",
-      qEn: "Which diagnostic tests strictly require fasting beforehand?",
-      aEn: "Fasting Blood Sugar, Lipid Profile (10-12 hours), Abdominal Ultrasound (6 hours), Upper GI Endoscopy (8 hours), and Contrast CT strictly require fasting. Routine CBC, ECG, Thyroid, or Dengue tests do not require fasting.",
-    },
-    {
-      qBn: "ফেনী সদরে হেলথ ক্লাব মেম্বাররা ডায়াগনস্টিক পরীক্ষায় কী সুবিধা পান?",
-      aBn: "হেলথ ক্লাব কার্ডধারী সদস্যরা ফেনী সদরের অনুমোদিত পার্টনার ডায়াগনস্টিক সেন্টার ও হাসপাতালগুলোতে (যেমন: লাইফ কেয়ার, ইমপেরিয়াল নিউরোকেয়ার, নিরাময়, ফেনী ম্যাক্স ও প্যাসিফিক হেলথ কেয়ার) সকল প্যাথলজি ও রেডিওলজি পরীক্ষায় নিশ্চিত ১০-৩০% মেম্বার ছাড় সুবিধা পান।",
-      qEn: "What benefits do Health Club members get on diagnostic tests in Feni Sadar?",
-      aEn: "Registered Health Club members enjoy guaranteed 10-30% member discounts across all pathology and radiology tests at verified partner diagnostic facilities in Feni Sadar.",
     },
     {
       qBn: "পেটের আল্ট্রাসনোগ্রামের আগে কেন পানি খেয়ে প্রস্রাবের বেগ রাখতে হয়?",
       aBn: "মূত্রথলি তরল প্রস্রাবে পূর্ণ থাকলে তা সোনোগ্রাফিক উইন্ডো হিসেবে কাজ করে, যার ফলে তলপেটের মূত্রথলি, জরায়ু, ওভারি বা প্রোস্টেটের ছবি নিখুঁত ও পরিষ্কার দেখা যায়।",
-      qEn: "Why is drinking water for a full bladder needed before pelvic ultrasound?",
-      aEn: "A full urinary bladder provides an acoustic acoustic window allowing high-resolution imaging of deep pelvic structures, uterus, ovaries, and prostate.",
     },
     {
       qBn: "টেস্টের রিপোর্ট কত দ্রুত সরবরাহ করা হয়?",
       aBn: "রুটিন সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন ও ইসিজির রিপোর্ট সাধারণত ১ থেকে ৪ ঘণ্টার মধ্যে পাওয়া যায়। তবে কালচার ও বায়োপসি পরীক্ষার জন্য যথাক্রমে ৪৮ ঘণ্টা ও ৫-৭ দিন সময় প্রয়োজন।",
-      qEn: "How quickly are diagnostic test reports delivered?",
-      aEn: "Routine hematology, glucose, creatinine, and ECG reports are delivered within 1-4 hours, while cultures take 48-72 hours and histopathology biopsies take 5-7 days.",
     },
   ];
 
@@ -102,11 +182,11 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     mainEntity: combinedFaqList,
   };
 
-  // 4. Primary MedicalWebPage schema
+  // 5. Primary MedicalWebPage schema
   const medicalWebPage = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    name: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও পরীক্ষার প্রস্তুতি নির্দেশিকা | হেলথ ক্লাব",
+    name: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও পরীক্ষার প্রস্তুতি নির্দেশিকা ২০২৬ | হেলথ ক্লাব",
     url: pageUrl,
     inLanguage: "bn-BD",
     description:
@@ -123,8 +203,9 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     })),
     reviewedBy: {
       "@type": "Organization",
-      name: "হেলথ ক্লাব মেডিকেল রিভিউ বোর্ড (BMDC নিবন্ধিত চিকিৎসক প্যানেল)",
-      url: SITE_URL,
+      name: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+      alternateName: "Health Club Editorial Team",
+      url: `${SITE_URL}/about-us`,
     },
     publisher: {
       "@type": "Organization",
@@ -145,5 +226,5 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     },
   };
 
-  return [breadcrumbList, medicalWebPage, faqPage, ...medicalTests];
+  return [breadcrumbList, medicalWebPage, faqPage, ...diagnosticLabs, ...medicalTests];
 }

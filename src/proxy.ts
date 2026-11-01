@@ -58,6 +58,18 @@ export async function proxy(req: NextRequest) {
       });
     }
 
+    // Fast-path 301 permanent redirect for diagnostic directory aliases to /tests hub (TODO-393)
+    if (
+      path === "/diagnostics" ||
+      path.startsWith("/diagnostics/") ||
+      path === "/diagnostic-tests" ||
+      path === "/diagnostic-test"
+    ) {
+      const redirectUrl = new URL("/tests", req.nextUrl);
+      redirectUrl.search = req.nextUrl.search;
+      return NextResponse.redirect(redirectUrl, 301);
+    }
+
     // Fast-path 301 permanent redirect for partner hospital URL deduplication & aliases (shields App Router & ISR)
     if (path.startsWith("/partner-hospitals/")) {
       // Pure SSG category pages bypass slug resolver directly with 0 CPU

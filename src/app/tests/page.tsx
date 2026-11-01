@@ -12,6 +12,7 @@ import {
   Stethoscope,
   Info,
   Calculator,
+  Calendar,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -31,16 +32,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ, খরচ ও প্রস্তুতি নির্দেশিকা | হেলথ ক্লাব",
+  title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Tests in Feni [১০-৩০% মেম্বার ছাড়]",
   description:
-    "ফেনী সদরে সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন, লিপিড প্রোফাইল, আল্ট্রাসনোগ্রাম, ১.৫ টেসলা এমআরআই, সিটি স্ক্যান ও থাইরয়েড হরমোন টেস্টের বাজারদর, ফাস্টিং প্রস্তুতি ও মেম্বার ছাড় গাইড।",
+    "ফেনী সদরে সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন, লিপিড প্রোফাইল, আল্ট্রাসাউন্ড, এমআরআই ও সিটি স্ক্যান টেস্টের বাজারদর ও প্রস্তুতি গাইড। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
   alternates: {
     canonical: `${SITE_URL}/tests`,
   },
   openGraph: {
-    title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ, খরচ ও প্রস্তুতি নির্দেশিকা - হেলথ ক্লাব",
+    title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Lab Tests in Feni - হেলথ ক্লাব",
     description:
-      "৬০+ প্যাথলজি ও রেডিওলজি পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও ফেনী সদরের পার্টনার ল্যাব মেম্বার সুবিধা নির্দেশিকা।",
+      "ফেনী সদরে ৬০+ প্যাথলজি ও রেডিওলজি পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও পার্টনার ল্যাব মেম্বার সুবিধা নির্দেশিকা। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
     url: `${SITE_URL}/tests`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -56,6 +57,8 @@ export const metadata: Metadata = {
   keywords: [
     "ডায়াগনস্টিক টেস্ট ক্যাটালগ",
     "ফেনী ডায়াগনস্টিক টেস্ট খরচ",
+    "diagnostic test in feni",
+    "feni diagnostic lab test price",
     "সিরাম ক্রিয়েটিনিন টেস্ট খরচ",
     "eeg টেস্ট করতে কত টাকা লাগে",
     "জিএফআর টেস্ট খরচ কত",
@@ -87,12 +90,12 @@ export default function TestsHubPage() {
       <JsonLd data={jsonLdData} />
 
       <main className="min-h-screen bg-background py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* Breadcrumbs */}
           <Breadcrumbs
             items={[
-              { label: "হোম", href: "/" },
-              { label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি নির্দেশিকা" },
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি নির্দেশিকা", labelEn: "Diagnostic Tests & Lab Guide" },
             ]}
           />
 
@@ -129,9 +132,9 @@ export default function TestsHubPage() {
             </div>
 
             {/* Interactive Calculator Callout Banner */}
-            <div className="rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+            <div className="rounded-2xl border border-primary/20 bg-linear-to-r from-primary/10 via-emerald-500/5 to-transparent p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
               <div className="flex items-center gap-3 text-center sm:text-left">
-                <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
                   <Calculator className="h-5 w-5" />
                 </div>
                 <div>
@@ -145,7 +148,7 @@ export default function TestsHubPage() {
               </div>
               <Link
                 href="/tools/test-calculator"
-                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors w-full sm:w-auto justify-center"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-primary/90 transition-colors w-full sm:w-auto justify-center"
               >
                 <span>ক্যালকুলেটর ওপেন করুন</span>
                 <ArrowRight className="h-4 w-4" />
@@ -366,6 +369,36 @@ export default function TestsHubPage() {
                   ২ডি কালার ডপলার ইকো টেস্টে খরচ হয় ৳১,৮০০-৳২,৮০০, হিস্টোপ্যাথলজি বায়োপসিতে ৳১,৫০০-৳৩,০০০ এবং বিএমডি ডেক্সা স্ক্যানে খরচ হয় ৳২,০০০-৳৩,২০০ টাকা। ফেনী সদরের পার্টনার ল্যাবগুলোতে হেলথ ক্লাব মেম্বাররা ১০-৩০% ছাড় পান।
                 </p>
               </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>ডায়াগনস্টিক টেস্টের আগে কোন কোন পরীক্ষায় ফাস্টিং বাধ্যতামূলক?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  ফাস্টিং ব্লাড সুগার (FBS), লিপিড প্রোফাইল (১০-১২ ঘণ্টা ফাস্টিং), পেটের আল্ট্রাসনোগ্রাম (৬ ঘণ্টা ফাস্টিং), ভিডিও এন্ডোস্কোপি (৮ ঘণ্টা ফাস্টিং) এবং কন্ট্রাস্ট সিটি স্ক্যানের পূর্বে খালি পেটে থাকা অপরিহার্য। তবে সাধারণ সিবিসি, ইসিজি বা ডেঙ্গু টেস্টে ফাস্টিং লাগে না।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>পেটের আল্ট্রাসনোগ্রামের আগে কেন পানি খেয়ে প্রস্রাবের বেগ রাখতে হয়?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  মূত্রথলি তরল প্রস্রাবে পূর্ণ থাকলে তা সোনোগ্রাফিক উইন্ডো হিসেবে কাজ করে, যার ফলে তলপেটের মূত্রথলি, জরায়ু, ওভারি বা প্রোস্টেটের ছবি নিখুঁত ও পরিষ্কার দেখা যায়।
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+                <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span>টেস্টের রিপোর্ট কত দ্রুত সরবরাহ করা হয়?</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  রুটিন সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন ও ইসিজির রিপোর্ট সাধারণত ১ থেকে ৪ ঘণ্টার মধ্যে পাওয়া যায়। তবে কালচার ও বায়োপসি পরীক্ষার জন্য যথাক্রমে ৪৮ ঘণ্টা ও ৫-৭ দিন সময় প্রয়োজন।
+                </p>
+              </div>
             </div>
           </section>
 
@@ -387,7 +420,7 @@ export default function TestsHubPage() {
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
               <Link
                 href="/membership"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition-all shadow-sm group"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition-all shadow-xs group"
               >
                 <span>মেম্বারশিপ গ্রহণ করুন</span>
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
@@ -399,6 +432,58 @@ export default function TestsHubPage() {
                 <Stethoscope className="h-4 w-4 text-primary" />
                 <span>বিশেষজ্ঞ ডাক্তার খুঁজুন</span>
               </Link>
+            </div>
+          </section>
+
+          {/* Partner Facility & Geographic Scope Notice */}
+          <section className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6 space-y-3">
+            <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base">
+              <Building2 className="h-5 w-5" />
+              <span>চুক্তিভুক্ত পার্টনার ডায়াগনস্টিক সুবিধা ও ভৌগোলিক পরিধি (ফেনী সদর)</span>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-medium">
+              হেলথ ক্লাব বর্তমানে শুধুমাত্র <strong>ফেনী সদর</strong> অঞ্চলে অনুমোদিত ও চুক্তিভুক্ত বেসরকারি হাসপাতাল ও ডায়াগনস্টিক সেন্টারের সাথে সরাসরি পার্টনারশিপ পরিচালনা করছে। দাগনভূঞা, ছাগলনাইয়া, সোনাগাজী, পরশুরাম বা ফুলগাজী উপজেলায় হেলথ ক্লাবের কোনো চুক্তিভুক্ত প্রতিষ্ঠান নেই; তবে ফেনী সদরের পার্টনার ল্যাবে সেবা গ্রহণকারী সকল মেম্বার নিশ্চিত <strong>১০-৩০% ছাড়</strong> সুবিধা উপভোগ করতে পারবেন।
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <Link
+                href="/partner-hospitals"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
+              >
+                <span>ফেনী সদরের পার্টনার ডায়াগনস্টিক সেন্টারের তালিকা দেখুন</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </section>
+
+          {/* Medical E-E-A-T Reviewer Badge & Editorial Policy */}
+          <section className="rounded-2xl border border-border/80 bg-muted/30 p-5 sm:p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-foreground">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <span>মেডিকেল তথ্য পর্যালোচনা করেছেন: <strong>হেলথ ক্লাব এডিটোরিয়াল টিম</strong></span>
+              </div>
+              <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+                <Calendar className="h-3 w-3" />
+                <span>সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬</span>
+              </div>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              এই নির্দেশিকায় পরিবেশিত সকল ক্লিনিক্যাল তথ্য বাংলাদেশ মেডিকেল অ্যান্ড ডেন্টাল কাউন্সিল (BMDC) প্রণীত গাইডলাইন এবং বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর আন্তর্জাতিক ক্লিনিক্যাল প্রোটোকল পর্যালোচনার মাধ্যমে প্রস্তুত করা হয়েছে। হেলথ ক্লাব নিবন্ধিত চিকিৎসক প্যানেল দ্বারা বিষয়বস্তুর নিয়মিত তথ্য যাচাই ও সত্যতা নিশ্চিত করা হয়।
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+              <Link
+                href="/editorial-policy"
+                className="font-bold text-primary hover:underline flex items-center gap-1"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+                <span>আমাদের এডিটোরিয়াল ও ফ্যাক্ট-চেকিং নীতিমালা পড়ুন</span>
+              </Link>
+              <span className="text-muted-foreground">•</span>
+              <span className="text-muted-foreground">
+                জরুরি স্বাস্থ্য পরামর্শের বিকল্প নয়; যেকোনো গুরুতর লক্ষণে সরাসরি হাসপাতালে যান।
+              </span>
             </div>
           </section>
         </div>

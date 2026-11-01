@@ -14,6 +14,7 @@ import {
   ENDOSCOPY_TESTS,
   CULTURE_BIOPSY_TESTS,
 } from "./diagnosticTests/cultureEndoscopyBiopsy";
+import { DIAGNOSTIC_TEST_GUIDE_MAP } from "./diagnosticTests/diagnosticGuideMapping";
 
 export type {
   DiagnosticTestCategory,
@@ -22,14 +23,7 @@ export type {
 };
 export { DIAGNOSTIC_CATEGORIES };
 
-/**
- * Master catalog of 60 high-demand clinical pathology & radiology investigations in Feni Sadar.
- * Strictly complies with Health Club pricing & discount guidelines:
- * - NEVER shows fixed discounted Taka amounts
- * - All member benefits communicate "১০-৩০% মেম্বার ছাড়"
- * - All partner facility links point exclusively to verified Feni Sadar institutions.
- */
-export const ALL_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = [
+const RAW_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = [
   ...BLOOD_HEMATOLOGY_TESTS,
   ...PATHOLOGY_BIOCHEM_TESTS,
   ...RADIOLOGY_IMAGING_TESTS,
@@ -39,6 +33,23 @@ export const ALL_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = [
   ...ENDOSCOPY_TESTS,
   ...CULTURE_BIOPSY_TESTS,
 ];
+
+/**
+ * Master catalog of 62 high-demand clinical pathology & radiology investigations in Feni Sadar.
+ * Strictly complies with Health Club pricing & discount guidelines:
+ * - NEVER shows fixed discounted Taka amounts
+ * - All member benefits communicate "১০-৩০% মেম্বার ছাড়"
+ * - All partner facility links point exclusively to verified Feni Sadar institutions.
+ * - Every test item is enriched with corresponding pillar lab report interpretation guides.
+ */
+export const ALL_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = RAW_DIAGNOSTIC_TESTS.map((test) => {
+  const guide = DIAGNOSTIC_TEST_GUIDE_MAP[test.id];
+  return {
+    ...test,
+    guideSlug: test.guideSlug || guide?.slug,
+    guideTitleBn: test.guideTitleBn || guide?.titleBn,
+  };
+});
 
 /**
  * Find single diagnostic test item by slug.

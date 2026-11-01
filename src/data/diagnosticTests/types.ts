@@ -39,6 +39,8 @@ export interface DiagnosticTestItem {
   relevantDepartmentSlug: string;
   relevantDepartmentNameBn: string;
   popular: boolean;
+  guideSlug?: string;
+  guideTitleBn?: string;
   faqs: {
     qBn: string;
     aBn: string;

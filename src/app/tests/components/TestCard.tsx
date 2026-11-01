@@ -11,6 +11,8 @@ import {
   ChevronDown,
   AlertCircle,
   CheckCircle2,
+  BookOpen,
+  ArrowRight,
 } from "lucide-react";
 import { DiagnosticTestItem } from "@/data/diagnosticTestsCatalog";
 
@@ -123,6 +125,21 @@ export function TestCard({ test }: TestCardProps) {
 
       {/* Direct Linking & Actions */}
       <div className="space-y-2 pt-1">
+        {/* Direct Link to Corresponding Lab Report Interpretation Guide (TODO-393) */}
+        {test.guideSlug && (
+          <Link
+            href={`/blog/${test.guideSlug}`}
+            className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25 font-bold text-xs transition-colors group/guide"
+            title={`${test.nameBn} রিপোর্ট নির্দেশিকা পড়ুন`}
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span className="truncate">{test.guideTitleBn || "রিপোর্ট ইন্টারপ্রিটেশন গাইড"}</span>
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover/guide:translate-x-0.5 transition-transform" />
+          </Link>
+        )}
+
         <div className="grid grid-cols-2 gap-2 text-xs">
           <Link
             href={`/consultants?department=${test.relevantDepartmentSlug}`}

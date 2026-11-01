@@ -53,9 +53,10 @@ Health Club's medical network, emergency response system, ambulance directory, a
 - Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
 - Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
 
-### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests`)
-- Searchable catalog of 60+ laboratory and radiology investigations with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
+### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests` / `/diagnostics`)
+- Searchable catalog of 62+ laboratory and radiology investigations across Pathology, Radiology, Ultrasonography, Cardiology, Hormones, and Endoscopy with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
 - Transparent regular market price ranges and guaranteed 10% to 30% member discounts at partner diagnostic centers in Feni Sadar.
+- Direct internal cross-links to clinical lab report interpretation guides.
 
 ### 5. Clinical Symptom Checker & Specialist Triage (`/symptoms`)
 - Evidence-based symptom navigator guiding patients from physical complaints (chest pain, acute abdominal pain, pediatric fever, headache) to appropriate specialist departments and diagnostic workups.

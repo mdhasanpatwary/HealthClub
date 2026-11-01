@@ -60,6 +60,8 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
       const nameEnMatch = test.nameEn.toLowerCase().includes(query);
       const indicationMatch = test.indicationBn.toLowerCase().includes(query);
       const preparationMatch = test.preparationBn.toLowerCase().includes(query);
+      const specimenMatch = test.specimenTypeBn.toLowerCase().includes(query);
+      const categoryMatch = test.categoryNameBn.toLowerCase().includes(query);
       const aliasesMatch = test.aliases.some((a) =>
         a.toLowerCase().includes(query)
       );
@@ -72,6 +74,8 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
         nameEnMatch ||
         indicationMatch ||
         preparationMatch ||
+        specimenMatch ||
+        categoryMatch ||
         aliasesMatch ||
         departmentMatch
       );

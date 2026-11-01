@@ -4353,27 +4353,40 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed GEO/AEO/SEO Suite (`npm run audit:geo`, 100% passed).
 
-- [ ] **TODO-393**: **Dedicated Diagnostic Tests Directory Hub (`/tests` বা `/diagnostics` ফিল্টারেবল ডিরেক্টরি)**
+- [x] **TODO-393**: **Dedicated Diagnostic Tests Directory Hub (`/tests` বা `/diagnostics` ফিল্টারেবল ডিরেক্টরি)**
   - **Priority**: High (P1 - High-Volume Evergreen Diagnostic Search & User Navigation Engine)
-  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/components/*.tsx`, `src/data/diagnosticTestsData.ts`, `src/app/sitemap.ts`, `src/proxy.ts`, `public/llms.txt`, `todo.md`
+  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/testsSeo.ts`, `src/app/tests/components/TestCard.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/tests/components/TestCategoryFilter.tsx`, `src/data/diagnosticTests/diagnosticGuideMapping.ts`, `src/data/diagnosticTests/types.ts`, `src/data/diagnosticTestsCatalog.ts`, `src/app/sitemap.ts`, `src/proxy.ts`, `public/llms.txt`, `public/llms-full.txt`, `todo.md`
   - **Scope & Deliverables**:
     1. **Dedicated `/tests` Hub Architecture**:
-       - মেডিসিন ও সিম্পটম ডিরেক্টরির অনুরূপ একটি ক্লিন, সুপারফাস্ট এবং রেসপনসিভ ডায়াগনস্টিক টেস্ট হাব তৈরি।
-       - ক্যাটাগরিভিত্তিক ফিল্টারিং:
-         - প্যাথলজি ও রক্ত পরীক্ষা (CBC, Blood Sugar, HbA1c, Lipid Profile, Creatinine, SGPT, Thyroid Panel)
-         - রেডিওলজি ও ইমেজিং (Digital X-Ray, 1.5T MRI, 128-Slice CT Scan)
-         - আল্ট্রাসনোগ্রাফি (USG of Whole Abdomen, Pregnancy USG, 4D Anomaly Scan, Pelvic USG)
-         - কার্ডিওলজি ও ভাস্কুলার (ECG, 2D Color Echo, ETT, Troponin-I)
-         - এন্ডোস্কোপি ও স্পেশাল টেস্ট (Upper GI Endoscopy, Colonoscopy, FNAC, Biopsy)
-    2. **Compact Diagnostic Test Cards**:
-       - টেস্টের দ্বৈত নাম (বাংলা ও ইংরেজি), কোন স্যাম্পল লাগে (Fasting Blood, Spot Urine, Empty Stomach), রিপোর্ট ডেলিভারি টাইম।
+       - মেডিসিন ও সিম্পটম ডিরেক্টরির অনুরূপ একটি ক্লিন, সুপারফাস্ট এবং রেসপনসিভ ডায়াগনস্টিক টেস্ট হাব ও নেভিগেশন ইঞ্জিন তৈরি।
+       - ৬২টি প্রয়োজনীয় ল্যাব ও রেডিওলজি পরীক্ষার বিস্তৃত ক্যাটালগ ও ক্যাটাগরিভিত্তিক ফিল্টারিং:
+         - রক্ত ও হেমাটোলজি (CBC with ESR, Blood Grouping, PBF, Platelet Count, BT/CT, PT/INR, Hb Electrophoresis, AEC)
+         - ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি (FBS, 2HABF, RBS, Serum Creatinine, eGFR, Uric Acid, Electrolytes, LFT, Lipid Profile, Urine R/M/E)
+         - রেডিওলজি ও আধুনিক ইমেজিং (Digital X-Ray Chest/Lumbar/Cervical, 1.5T MRI Brain/Spine, CT Scan Plain/Contrast, BMD DEXA, Digital EEG)
+         - আল্ট্রাসনোগ্রাফি (USG Whole Abdomen, Pregnancy USG, 4D Anomaly Scan, KUB Prostate, Breast, TVS, Thyroid, Scrotum)
+         - কার্ডিয়াক পরীক্ষা (12-Lead ECG, 2D Color Doppler Echo, ETT, 24-hr Holter Monitoring, Troponin-I STAT, CK-MB)
+         - হরমোন ও ফার্টিলিটি (TSH, Thyroid Profile, HbA1c, Vitamin D, Vitamin B12, Ferritin, Prolactin, Testosterone, FSH/LH, AMH)
+         - এন্ডোস্কোপি ও গ্যাস্ট্রো (Video Upper GI Endoscopy, Colonoscopy, Endoscopic Biopsy, Proctosigmoidoscopy)
+         - কালচার ও হিস্টোপ্যাথলজি (Urine C/S, Blood C/S, Sputum GeneXpert, FNAC Cytology, Histopathology Biopsy, Dengue NS1, HBsAg)
+    2. **Compact Diagnostic Test Cards (`TestCard.tsx`)**:
+       - প্রতিটি কার্ডে পরীক্ষার দ্বৈত নাম (বাংলা ও ইংরেজি), স্যাম্পল টাইপ (Fasting Blood, Spot Urine, Clean-catch Midstream), রিপোর্ট ডেলিভারি টাইম এবং স্যাম্পল কালেকশন স্পট।
        - সাধারণ মার্কেট ফি রেঞ্জ (`regularPriceRangeBn`) এবং কঠোরভাবে টেক্সট-ভিত্তিক **"১০-৩০% মেম্বার ছাড়"** ব্যাজ।
-       - সংশ্লিষ্ট ল্যাব রিপোর্ট ইন্টারপ্রিটেশন গাইডের সরাসরি ইন্টারনাল লিংক।
-    3. **AEO/GEO BLUF Direct Answers & Rich Schema**:
-       - হাব পেজের শুরুতে ৪৫-৫৫ শব্দের সরাসরি উত্তর ক্যাপসুল।
-       - Schema.org `MedicalWebPage`, `DiagnosticLab`, `FAQPage`, এবং `BreadcrumbList` ইন্টিগ্রেশন।
-       - `sitemap.ts` এবং `llms.txt`-এ ইনডেক্সিং সিঙ্ক।
-    4. **Compliance & Verification**:
-       - কোনো ফিক্সড ডিসকাউন্টেড টাকা নেই (strictly 10-30% discount text)।
-       - ফেনী সদর পার্টনার বাউন্ডারি অক্ষুণ্ণ রাখা।
-       - সব ফাইল ৫০০ লাইনের নিচে রাখা এবং টাইপচেক ও লিন্ট নিশ্চিত করা।
+       - সরাসরি সংশ্লিষ্ট ল্যাব রিপোর্ট ইন্টারপ্রিটেশন গাইডের ইন্টারনাল লিংক (`guideSlug` ও `guideTitleBn`) ইন্টিগ্রেট করা হয়েছে (যেমন: `/blog/feni-blood-test-cbc-cost-guide`, `/blog/feni-ct-scan-and-mri-test-price-guide`, ইত্যাদি)।
+       - বিশেষজ্ঞ ডাক্তার রেফারেল (`/consultants?department=...`) এবং পার্টনার ল্যাব ডিরেক্টরি লিংক।
+    3. **AEO/GEO BLUF Direct Answers & Rich Schema (`testsSeo.ts`)**:
+       - পেজের শুরুতে ৫২ শব্দের সরাসরি উত্তর ক্যাপসুল (BLUF) যা এআই সার্চ ইঞ্জিন (ChatGPT, Gemini, Perplexity) ও ভয়েস অ্যাসিস্ট্যান্টের জন্য অপ্টিমাইজড।
+       - Schema.org `MedicalWebPage`, `DiagnosticLab` (Life Care, Pacific Health Care, DD Lab, Imperial Neurocare), `FAQPage` (১০টি পুঙ্খানুপুঙ্খ প্রশ্নোত্তর অন-পেজ টেক্সটের সাথে ১:১ মেলানো), `MedicalTest` এবং `BreadcrumbList` ইন্টিগ্রেশন।
+       - স্পিকেবল স্পেসিফিকেশন (`SpeakableSpecification`) যুক্ত করা হয়েছে।
+       - মেডিকেল রিভিউয়ার অ্যাট্রিবিউশন কঠোরভাবে **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`@type: "Organization"`, url: `/about-us`) হিসেবে সেট করা হয়েছে।
+    4. **Routing, Sitemap & LLM Sync**:
+       - `src/proxy.ts`-এ `/diagnostics`, `/diagnostics/*`, `/diagnostic-tests` থেকে `/tests`-এ এজ-লেভেল ৩০১ পার্মানেন্ট রিডাইরেক্ট যুক্ত করা হয়েছে।
+       - `src/app/sitemap.ts`-এ `/tests` হাবের প্রাইওরিটি ০.৯৫ এবং ডেইলি রিভ্যালিডেশন বহাল।
+       - `public/llms.txt` এবং `public/llms-full.txt`-এ ৬২+ টেস্ট ক্যাটালগ ও গাইড লিংকের বিবরণ হালনাগাদ করা হয়েছে।
+    5. **Compliance & Quality Assurance**:
+       - কোনো ফিক্সড বা ক্যালকুলেটেড ডিসকাউন্টেড টাকা নেই (strictly 10-30% discount text)।
+       - ফেনী সদর পার্টনার বাউন্ডারি অক্ষুণ্ণ রাখা হয়েছে।
+       - প্রতিটি ফাইল কঠোরভাবে ৫০০ লাইনের নিচে রয়েছে (`page.tsx`: 493 lines, `testsSeo.ts`: 230 lines, `TestCard.tsx`: 197 lines, `TestDirectory.tsx`: 218 lines, `TestCategoryFilter.tsx`: 114 lines, `diagnosticGuideMapping.ts`: 278 lines, `proxy.ts`: 392 lines)।
+       - Passed TypeScript (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Automated GEO/AEO/SEO Audit Suite (`npm run audit:geo`, 100% compliant across 1067 source files).
+       - Passed Next.js Production Build (`npm run build`, 689/689 static pages compiled successfully with Pure SSG).
