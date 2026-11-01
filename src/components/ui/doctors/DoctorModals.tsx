@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import {
   Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight
@@ -9,7 +9,6 @@ import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { trackEvent } from "@/lib/analytics";
-import { getDoctorByIdAction } from "@/app/actions/doctorQueryActions";
 
 import { DoctorAvatar } from "./DoctorAvatar";
 export { DoctorAvatar };
@@ -173,170 +172,6 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
         >
           বন্ধ করুন
         </Button>
-      </div>
-    </div>
-  );
-}
-
-interface DoctorDetailsModalProps {
-  doctor: Doctor;
-  onClose: () => void;
-  onCallSerial: (doctor: Doctor) => void;
-}
-
-export function DoctorDetailsModal({ doctor: initialDoctor, onClose, onCallSerial }: DoctorDetailsModalProps) {
-  const [doctor, setDoctor] = useState<Doctor>(initialDoctor);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
-
-  useEffect(() => {
-    let isMounted = true;
-    if (!initialDoctor.degrees) {
-      getDoctorByIdAction(initialDoctor.slug || initialDoctor.id)
-        .then((fullDoc) => {
-          if (isMounted && fullDoc) {
-            setDoctor(fullDoc);
-          }
-        })
-        .catch(() => {
-          // Gracefully maintain initialDoctor
-        });
-    }
-    return () => {
-      isMounted = false;
-    };
-  }, [initialDoctor]);
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="details-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto"
-    >
-      <div className="relative w-full max-w-lg bg-card border border-border rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5 my-8 animate-in zoom-in-95 duration-200">
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted cursor-pointer"
-          aria-label="Close modal"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        {/* Profile Info */}
-        <div className="flex items-start gap-4 pr-6">
-          <DoctorAvatar
-            src={doctor.imageUrl}
-            alt={doctor.name}
-            className="h-20 w-20"
-          />
-          <div className="space-y-1 min-w-0 flex-1">
-            <h3 id="details-modal-title" className="font-heading font-bold text-base sm:text-lg text-foreground">
-              {doctor.name}
-            </h3>
-            <p className="text-xs sm:text-sm font-semibold text-primary">
-              {doctor.specialty}
-            </p>
-            {doctor.degrees ? (
-              <p className="text-xs text-muted-foreground font-mono">
-                {doctor.degrees}
-              </p>
-            ) : null}
-            <div className="pt-1">
-              <DoctorAvailabilityBadge doctor={doctor} size="sm" />
-            </div>
-          </div>
-        </div>
-
-        {doctor.notice && (
-          <DoctorNoticeBanner notice={doctor.notice} />
-        )}
-
-        {/* Workplace / Designation */}
-        <div className="space-y-1 bg-muted/40 p-3.5 rounded-2xl text-xs">
-          <p className="text-muted-foreground font-semibold">
-            বর্তমান পদবী ও কর্মস্থল
-          </p>
-          <p className="font-medium text-foreground leading-relaxed">
-            {doctor.designation}
-          </p>
-        </div>
-
-        {/* Chamber & Schedule */}
-        <div className="space-y-3 bg-muted/20 border border-border/70 p-4 rounded-2xl text-xs">
-          <div>
-            <p className="text-muted-foreground font-semibold">
-              চেম্বার ও ঠিকানা
-            </p>
-            <p className="font-bold text-sm text-foreground">
-              {doctor.chamberName}
-            </p>
-            <p className="text-muted-foreground mt-0.5">
-              {doctor.chamberAddress}
-            </p>
-            {doctor.roomNo && (
-              <p className="text-primary font-semibold mt-1">
-                {doctor.roomNo}
-              </p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/60">
-            <div>
-              <p className="text-muted-foreground font-medium">
-                রোগী দেখার দিন
-              </p>
-              <p className="font-bold text-foreground">
-                {doctor.visitingDays}
-              </p>
-            </div>
-            <div>
-              <p className="text-muted-foreground font-medium">
-                সময়সূচী
-              </p>
-              <p className="font-bold text-foreground">
-                {doctor.visitingHours}
-              </p>
-            </div>
-          </div>
-
-          {doctor.consultationFee && (
-            <div className="pt-2 border-t border-border/60 flex items-center justify-between">
-              <span className="text-muted-foreground font-medium">
-                পরামর্শ ফি:
-              </span>
-              <span className="font-bold text-primary text-sm">
-                {doctor.consultationFee}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Serial action & Full Profile */}
-        <div className="space-y-2 pt-1">
-          <Button
-            onClick={() => onCallSerial(doctor)}
-            className="w-full bg-primary hover:bg-primary-dark text-white rounded-2xl h-11 font-semibold cursor-pointer shadow-xs"
-          >
-            <PhoneCall className="h-4 w-4 mr-2" />
-            সিরিয়াল নিন
-          </Button>
-
-          <Link
-            href={`/consultants/${encodeURIComponent(doctor.slug || doctor.id)}`}
-            className="inline-flex items-center justify-center w-full h-10 rounded-2xl border border-border bg-muted/40 hover:bg-muted text-xs font-bold text-foreground transition-colors"
-          >
-            সম্পূর্ণ প্রোফাইল দেখুন
-          </Link>
-        </div>
       </div>
     </div>
   );

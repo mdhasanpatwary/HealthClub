@@ -248,52 +248,6 @@ function FAQSkeleton({ count = 5 }: { count?: number }) {
   );
 }
 
-/**
- * Reusable skeleton for Contact Form & Info
- */
-function ContactFormSkeleton() {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 items-stretch max-w-5xl mx-auto">
-      <div className="lg:col-span-2 space-y-6 flex flex-col justify-between">
-        <div className="space-y-4">
-          <Skeleton className="h-6 w-40" />
-          <Skeleton className="h-4 w-full" />
-          <div className="space-y-3 pt-2">
-            <Skeleton className="h-16 w-full rounded-xl" />
-            <Skeleton className="h-16 w-full rounded-xl" />
-            <Skeleton className="h-16 w-full rounded-xl" />
-          </div>
-        </div>
-        <Skeleton className="h-11 w-full rounded-xl" />
-      </div>
-      <Card className="lg:col-span-3 border border-border bg-background/50 backdrop-blur shadow-lg">
-        <CardContent className="p-4 sm:p-6 md:p-8 space-y-4">
-          <Skeleton className="h-6 w-48 mb-2" />
-          <div className="space-y-2">
-            <Skeleton className="h-3 w-20" />
-            <Skeleton className="h-10 w-full rounded-md" />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-10 w-full rounded-md" />
-            </div>
-            <div className="space-y-2">
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-10 w-full rounded-md" />
-            </div>
-          </div>
-          <div className="space-y-2">
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="h-24 w-full rounded-md" />
-          </div>
-          <Skeleton className="h-11 w-full rounded-md mt-2" />
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
 function PartnerGridSkeleton({
   count = 6,
   mobileCount,
@@ -324,7 +278,6 @@ export {
   SavingsCalculatorSkeleton,
   TestimonialSkeleton,
   FAQSkeleton,
-  ContactFormSkeleton,
 };
 
 
