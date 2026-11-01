@@ -8,7 +8,7 @@ import {
 export const FENI_HORMONE_TEST_FERTILITY_GUIDE: BlogPost = {
   slug: "feni-hormone-test-fertility-guide",
   titleBn:
-    "ফেনীতে হরমোন টেস্ট (FSH, LH, Prolactin, Testosterone) খরচ ও প্রজনন স্বাস্থ্য পরীক্ষা ২০২৬",
+    "হরমোন ও ফার্টিলিটি টেস্ট খরচ কত ২০২৬ | Hormone Fertility Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Female & Male Hormone Test Cost in Feni: Fertility Blood Tests, Labs & Specialist Guide 2026",
   excerptBn:

@@ -8,7 +8,7 @@ import {
 export const FENI_BIOPSY_FNAC_TUMOR_TEST_GUIDE: BlogPost = {
   slug: "feni-biopsy-fnac-tumor-test-guide",
   titleBn:
-    "ফেনীতে এফএনএসি (FNAC) ও বায়োপসি (Biopsy) টিউমার টেস্ট খরচ ও হিস্টোপ্যাথলজি ল্যাব ২০২৬",
+    "বায়োপসি ও এফএনএসি টেস্ট খরচ কত ২০২৬ | Biopsy & FNAC Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "FNAC & Biopsy Test Cost in Feni: Lump & Tumor Diagnosis, Best Labs & Histopathology Guide 2026",
   excerptBn:

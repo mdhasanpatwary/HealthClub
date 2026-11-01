@@ -8,7 +8,7 @@ import {
 export const FENI_SEMEN_ANALYSIS_TEST_GUIDE: BlogPost = {
   slug: "feni-semen-analysis-infertility-test-guide",
   titleBn:
-    "ফেনীতে সিমেন অ্যানালাইসিস (শুক্রাণু পরীক্ষা) খরচ, প্রস্তুতি ও বিশ্বস্ত ল্যাব গাইড ২০২৬",
+    "সিমেন অ্যানালাইসিস টেস্ট খরচ কত ২০২৬ | Semen Analysis Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Semen Analysis Test Cost in Feni: Male Fertility Evaluation, Preparation & Best Diagnostic Labs 2026",
   excerptBn:

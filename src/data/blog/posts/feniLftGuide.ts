@@ -8,7 +8,7 @@ import {
 export const FENI_LIVER_FUNCTION_SGPT_TEST_GUIDE: BlogPost = {
   slug: "feni-liver-function-sgpt-test-guide",
   titleBn:
-    "SGPT বেড়ে যাওয়ার কারণ ও কমানোর উপায় ২০২৬: লিভার ফাংশন টেস্ট, ফ্যাটি লিভার ও জন্ডিস গাইড | হেলথ ক্লাব",
+    "লিভার ফাংশন ও SGPT টেস্ট খরচ কত ২০২৬ | SGPT & Liver Function Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "SGPT (ALT) High Causes & Liver Function Test Interpretation 2026: Fatty Liver & Jaundice in Bangladesh",
   excerptBn:

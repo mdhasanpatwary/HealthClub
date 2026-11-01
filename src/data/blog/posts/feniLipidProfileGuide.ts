@@ -8,7 +8,7 @@ import {
 export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
   slug: "feni-lipid-profile-cholesterol-test-guide",
   titleBn:
-    "লিপিড প্রোফাইল রিপোর্ট পড়ার নিয়ম ২০২৬: কোলেস্টেরল ও ট্রাইগ্লিসারাইড কমানোর উপায় | হেলথ ক্লাব",
+    "লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile & Cholesterol Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Lipid Profile & Cholesterol Report Interpretation 2026: Normal Ranges, Triglycerides & LDL Diet in Bangladesh",
   excerptBn:

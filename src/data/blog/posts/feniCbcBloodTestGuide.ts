@@ -8,7 +8,7 @@ import {
 export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
   slug: "feni-blood-test-cbc-cost-guide",
   titleBn:
-    "সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: স্বাভাবিক মান, প্লাটিলেট ও হিমোগ্লোবিন কমে গেলে করণীয় | হেলথ ক্লাব",
+    "সিবিসি রক্ত পরীক্ষা খরচ কত ২০২৬ | CBC Blood Test Report & Cost in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "CBC Blood Test Report Interpretation & Cost in Bangladesh 2026: Normal Ranges, Low Hemoglobin & Platelet Guide",
   excerptBn:

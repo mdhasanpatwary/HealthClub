@@ -12,7 +12,7 @@ import {
 export const FENI_ENDOSCOPY_COLONOSCOPY_TEST_COST_GUIDE: BlogPost = {
   slug: "feni-endoscopy-colonoscopy-test-cost-guide",
   titleBn:
-    "ফেনীতে এন্ডোস্কোপি ও কোলনোস্কোপি পরীক্ষার খরচ ও ফি তালিকা ২০২৬: সেরা ল্যাব ও গ্যাস্ট্রো সেন্টার (১০-৩০% মেম্বার ছাড়)",
+    "এন্ডোস্কোপি ও কোলনোস্কোপি টেস্ট খরচ ২০২৬ | Endoscopy & Colonoscopy in Feni [সেরা ল্যাব ও ফি]",
   titleEn:
     "Endoscopy & Colonoscopy Test Cost in Feni: Best Gastroenterology Centers & Fees 2026",
   excerptBn:

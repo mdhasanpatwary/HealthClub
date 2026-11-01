@@ -8,7 +8,7 @@ import {
 export const FENI_HBA1C_DIABETES_TEST_GUIDE: BlogPost = {
   slug: "feni-hba1c-diabetes-test-guide",
   titleBn:
-    "ফেনীতে HbA1c (৩ মাসের গড় ডায়াবেটিস) ও ব্লাড সুগার টেস্ট খরচ ও ডায়াবেটিস গাইড ২০২৬",
+    "HbA1c ডায়াবেটিস টেস্ট খরচ কত ২০২৬ | HbA1c Diabetes Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "HbA1c Diabetes Test Cost in Feni: 3-Month Average Blood Sugar Test, Labs & Normal Range 2026",
   excerptBn:

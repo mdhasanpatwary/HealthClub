@@ -28,6 +28,7 @@ import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import HospitalContactSidebar from "./HospitalContactSidebar";
 import HospitalGalleryModal from "./HospitalGalleryModal";
 import HospitalSocialLinks from "./HospitalSocialLinks";
+import HospitalFaqSection from "./HospitalFaqSection";
 import ReviewSection from "@/components/reviews/ReviewSection";
 
 interface HospitalProfileViewProps {
@@ -231,7 +232,12 @@ export default function HospitalProfileView({
               <HospitalSpecialtyCrossLinks partner={partner} doctors={doctors} />
             </div>
 
-            {/* Section 4: Verified Member Reviews & Rating System */}
+            {/* Section 4: Conversational FAQs (AEO & Rich Snippet Accordion) */}
+            <div className="p-4 sm:p-6 rounded-3xl border border-border/80 bg-card shadow-2xs">
+              <HospitalFaqSection partner={partner} doctors={doctors} />
+            </div>
+
+            {/* Section 5: Verified Member Reviews & Rating System */}
             <div className="p-4 sm:p-6 rounded-3xl border border-border/80 bg-card shadow-2xs">
               <ReviewSection
                 partner={partner}

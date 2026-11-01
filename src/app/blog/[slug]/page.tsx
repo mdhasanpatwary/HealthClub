@@ -17,6 +17,10 @@ import { computeBlogDateModified } from "../utils/blogDateFreshnessUtils";
 import { BlogStickyActionBar } from "../components/BlogStickyActionBar";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import {
+  formatBlogMetaTitle,
+  formatBlogMetaDescription,
+} from "@/lib/seo/serpSnippetsHelper";
+import {
   DISCOVER_ROBOTS_METADATA,
   buildDiscoverOpenGraphImages,
   buildDiscoverTwitterImages,
@@ -45,40 +49,21 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  // 1. Clean Bengali title: strip trailing branding like " | হেলথ ক্লাব" or " - হেলথ ক্লাব"
-  const cleanTitleBn = (post.titleBn || "")
-    .replace(/\s*[|\-–]\s*হেলথ ক্লাব.*$/i, "")
-    .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
-    .trim();
+  // 1. Systematic Blog Meta Title (with high-converting brackets for Diagnostic Guides)
+  const pageTitle = formatBlogMetaTitle(post);
 
-  // 2. Extract concise primary English keyword phrase from titleEn
+  // 2. High-Intent Power Snippet Meta Description (140-155 chars)
+  const description = formatBlogMetaDescription(post);
+
+  const fullBrandTitle = `${pageTitle} | হেলথ ক্লাব`;
+
+  // Concise primary English keyword phrase for SERP keyword matching
   const cleanTitleEn = (post.titleEn || "")
     .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
     .replace(/\(202\d\)/g, "")
     .split(" - ")[0]
     .split(":")[0]
     .trim();
-
-  // If titleBn does not have English letters, construct a clean hybrid bilingual title
-  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(cleanTitleBn);
-  let pageTitle = cleanTitleBn;
-  if (!hasEnglishInTitle && cleanTitleEn) {
-    const primaryBnPart = cleanTitleBn.split(/[:|।]/)[0].trim();
-    pageTitle = `${primaryBnPart} | ${cleanTitleEn}`;
-  }
-
-  // Dual-language description: if excerptBn lacks English, append concise English search summary
-  const hasEnglishInExcerpt = /[a-zA-Z]{4,}/.test(post.excerptBn);
-  const englishSummary = post.excerptEn
-    ? post.excerptEn.trim()
-    : cleanTitleEn
-    ? `Guide to ${cleanTitleEn} in Feni, Bangladesh. Check test prices, normal ranges & member discounts.`
-    : "";
-  const description = hasEnglishInExcerpt || !englishSummary
-    ? post.excerptBn
-    : `${post.excerptBn} (${englishSummary})`;
-
-  const fullBrandTitle = `${pageTitle} | হেলথ ক্লাব`;
 
   const articleImages = buildDiscoverOpenGraphImages(post.coverImage, {
     alt: post.coverImageAlt || fullBrandTitle,

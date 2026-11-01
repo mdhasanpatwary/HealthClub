@@ -8,7 +8,7 @@ import {
 export const FENI_ALLERGY_ASTHMA_TEST_GUIDE: BlogPost = {
   slug: "feni-allergy-asthma-test-guide",
   titleBn:
-    "ফেনীতে অ্যালার্জি টেস্ট (Total IgE, Skin Prick) ও অ্যাজমা স্পাইরোমেট্রি টেস্ট খরচ ও ল্যাব গাইড ২০২৬",
+    "এলার্জি ও অ্যাজমা টেস্ট খরচ কত ২০২৬ | Allergy & Asthma Spirometry in Feni [ল্যাব তালিকা ও ফি]",
   titleEn:
     "Allergy Test & Asthma Spirometry (PFT) Cost in Feni: Best Labs & Pulmonary Specialists 2026",
   excerptBn:

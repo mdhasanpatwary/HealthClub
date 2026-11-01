@@ -8,7 +8,7 @@ import {
 export const FENI_THYROID_TSH_TEST_COST_GUIDE: BlogPost = {
   slug: "feni-thyroid-tsh-test-cost-guide",
   titleBn:
-    "থাইরয়েড টেস্ট খরচ কত ২০২৬: T3, T4, TSH ও FT4 পরীক্ষার মূল্য এবং সরকারি রেট | হেলথ ক্লাব",
+    "থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid & TSH Test Price in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Thyroid Test Cost in Bangladesh 2026: TSH, Free T4, FT3 Price, Government Rates & Symptoms",
   excerptBn:

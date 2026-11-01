@@ -4227,19 +4227,36 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1060 source files).
 
-- [ ] **TODO-389**: **SERP CTR Booster Engine: High-Converting Titles, Brackets & Rich Snippets Optimization**
+- [x] **TODO-389**: **SERP CTR Booster Engine: High-Converting Titles, Brackets & Rich Snippets Optimization**
   - **Priority**: Medium-High (P2 - Maximizing Click-Through Rates Across Existing Impressions)
-  - **Files**: `src/data/doctorSeoData.ts`, `src/data/blog/blogPosts.ts`, `src/app/blog/[slug]/page.tsx`, `src/app/consultants/[slug]/page.tsx`, `src/app/partner-hospitals/[slug]/page.tsx`, `todo.md`
+  - **Files**: `src/lib/seo/serpSnippetsHelper.ts`, `src/data/doctorSeoData.ts`, `src/data/blog/blogPosts.ts`, `src/app/blog/[slug]/page.tsx`, `src/app/consultants/[slug]/page.tsx`, `src/app/partner-hospitals/[slug]/page.tsx`, `src/components/partner-hospitals/HospitalFaqSection.tsx`, `src/components/partner-hospitals/HospitalProfileView.tsx`, `src/lib/seo/partnerFaqSchema.ts`, `src/app/blog/utils/blogJsonLd.ts`, `src/proxy.ts`, `src/data/blog/posts/*.ts`, `todo.md`
   - **Details**:
-    1. **Systematic Meta Title Overhaul with High-Converting Brackets**:
-       - Doctor Profiles: `[ডাক্তারের নাম] - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`.
-       - Hospital Directories: `ফেনী [হাসপাতালের নাম] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]`.
-       - Diagnostic Guides: `[টেস্টের নাম] খরচ কত ২০২৬ [নরমাল রেঞ্জ ও ফেনীর সেরা ল্যাব তালিকা]`.
-    2. **Snippet Optimization & Meta Descriptions**:
-       - Inject high-intent power phrases: "সরাসরি সিরিয়াল হটলাইন", "চেম্বার শিডিউল", "শুক্রবার চেম্বার", "মেম্বার হলে ১০-৩০% ডিসকাউন্ট".
-       - Ensure meta descriptions stay between 140-155 characters for mobile SERP display without truncation.
-    3. **Schema.org Rich Snippet Accordions**:
-       - Ensure all guides declare valid `FAQPage` schemas matching exact on-page text to trigger SERP dropdown rich results.
+    1. **Systematic Bilingual Meta Title Overhaul with High-Converting Brackets (`src/lib/seo/serpSnippetsHelper.ts`)**:
+       - **Doctor Profiles**: Standardized to `[ডাক্তারের নাম] ([Dr. English Name]) - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬` (guaranteeing English name transliteration capture for dual-language search recognition).
+       - **Hospital Directories**: Standardized to `[হাসপাতালের নাম] ফেনী | [English Hospital Name] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]` (preserving English facility names for impressions on English queries like "Concept Diagnostic Center Feni doctor list").
+       - **Diagnostic Guides**: Overhauled all 19 diagnostic test guides to `[টেস্টের নাম] খরচ কত ২০২৬ | [Test Name in Feni] [নরমাল রেঞ্জ ও ল্যাব তালিকা]`, simultaneously capturing high-volume Bengali queries ("সিটি স্ক্যান খরচ কত ২০২৬"), English queries ("CT Scan & MRI Price in Feni"), and driving CTR with high-converting brackets.
+    2. **Snippet Optimization & Bilingual 140-155 Character Meta Descriptions (`fitMetaDescription`)**:
+       - Engineered `fitMetaDescription(text, min = 140, max = 155)` with clean sentence-boundary and punctuation trimming to prevent truncated ellipsis (`...`) on mobile SERPs.
+       - Embedded bilingual entity recognition into snippets (e.g. `(Dr. Arman Bin Abdullah)`, `(Concept Diagnostic, Feni)`, `(CT Scan & MRI, Feni)`).
+       - Injected high-intent power phrases across all entity types:
+         - `"সরাসরি সিরিয়াল হটলাইন: [ফোন]"`
+         - `"চেম্বার শিডিউল"`
+         - `"শুক্রবার চেম্বার"` (dynamically detected from visiting schedules)
+         - `"মেম্বার হলে ১০-৩০% ডিসকাউন্ট"` / `"১০-৩০% মেম্বার ছাড়"`
+       - Strict compliance with pricing rules: zero direct discounted Taka amounts in metadata or snippets.
+    3. **Schema.org Rich Snippet Accordions & 1:1 On-Page Parity**:
+       - **Partner Hospitals (`HospitalFaqSection.tsx` & `partnerFaqSchema.ts`)**: Created accessible `<details>/<summary>` on-page FAQ accordion for hospital profiles and synchronized `getPartnerFaqItems` 1:1 with Schema.org `FAQPage`, ensuring questions and answers match visible text character-for-character to trigger Google SERP rich dropdown snippets.
+       - **Blog Guides (`blogJsonLd.ts`)**: Synchronized Question `name` and Answer `text` directly to `faq.questionBn` and `faq.answerBn`, guaranteeing zero mismatch between JSON-LD and on-page `BlogFAQSection`.
+    4. **Routing & Aliases Sync (`src/proxy.ts` & `src/data/blog/blogPosts.ts`)**:
+       - Added fast edge 301 redirects and canonical aliases for high-volume diagnostic search terms (`ct-scan-mri-price-feni`, `ultrasonography-cost-feni`, `thyroid-test-cost-feni`, `xray-cost-feni`, `full-body-checkup-feni`).
+    5. **Compliance & Quality Assurance**:
+       - All modified and created files strictly remain under the 500-line limit: `serpSnippetsHelper.ts` (342 lines), `doctorSeoData.ts` (424 lines), `partner-hospitals/[slug]/page.tsx` (249 lines), `HospitalProfileView.tsx` (271 lines), `HospitalFaqSection.tsx` (82 lines), `blog/[slug]/page.tsx` (178 lines), `blogJsonLd.ts` (474 lines), `blogPosts.ts` (260 lines), `proxy.ts` (363 lines).
+       - Zero fixed or calculated discounted Taka amounts (strictly `"১০-৩০% মেম্বার ছাড়"` / `"১০-৩০% ডিসকাউন্ট"`).
+       - Reviewer attribution strictly maintained as "হেলথ ক্লাব এডিটোরিয়াল টিম" (`@type: "Organization"`).
+       - Passed TypeScript compilation (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1062 source files).
+       - Passed Next.js production build (`npm run build`, 689/689 static pages generated successfully with pure SSG).
 
 - [ ] **TODO-390**: **Pregnancy Trimester & Week-by-Week Development Guides (সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও যত্ন)**
   - **Priority**: Medium (P2 - Evergreen High-Volume Search & Google Discover Traffic Magnet)

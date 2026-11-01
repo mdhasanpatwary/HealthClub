@@ -8,7 +8,7 @@ import {
 export const FENI_KIDNEY_CREATININE_UREA_TEST_GUIDE: BlogPost = {
   slug: "feni-kidney-creatinine-urea-test-guide",
   titleBn:
-    "ক্রিয়েটিনিন টেস্ট রিপোর্ট পড়ার নিয়ম ও কমানোর উপায় ২০২৬: কিডনি ফাংশন, eGFR স্টেজ ও খরচ | হেলথ ক্লাব",
+    "কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Creatinine & Kidney Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Serum Creatinine & Kidney Function Report Interpretation 2026: Normal Range, eGFR Stages & Diet in Bangladesh",
   excerptBn:

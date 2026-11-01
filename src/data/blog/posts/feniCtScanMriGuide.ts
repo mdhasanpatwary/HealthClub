@@ -8,7 +8,7 @@ import {
 export const FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE: BlogPost = {
   slug: "feni-ct-scan-and-mri-test-price-guide",
   titleBn:
-    "সিটি স্ক্যান ও এমআরআই টেস্ট খরচ কত ২০২৬ | CT Scan & MRI Price in Feni | ল্যাব তালিকা",
+    "সিটি স্ক্যান ও এমআরআই টেস্ট খরচ কত ২০২৬ | CT Scan & MRI Price in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Feni 128-Slice CT Scan & 1.5T MRI Diagnostic Center Guide (2026) - Test Costs, Safety Protocols & Verified Imaging Facilities",
   excerptBn:

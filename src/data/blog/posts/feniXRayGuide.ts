@@ -8,7 +8,7 @@ import {
 export const FENI_X_RAY_DIGITAL_DR_COST_GUIDE: BlogPost = {
   slug: "feni-x-ray-digital-dr-cost-guide",
   titleBn:
-    "ফেনীতে ডিজিটাল এক্স-রে খরচ ও ফি তালিকা ২০২৬: বুকের এক্স-রে ও সেরা ল্যাব (১০-৩০% মেম্বার ছাড়)",
+    "ডিজিটাল এক্স-রে টেস্ট খরচ কত ২০২৬ | Digital X-Ray Price in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Digital X-Ray (DR / CR) Cost in Feni: Chest, Bone & Joint Views, Best Centers 2026",
   excerptBn:

@@ -3,7 +3,7 @@ import { FENI_MEDICAL_TEST_PRICING } from "./feniMedicalTestPricing";
 
 export const FENI_MEDICAL_TEST_PRICE_LIST: BlogPost = {
   slug: "feni-medical-test-price-list",
-  titleBn: "ফেনীতে প্যাথলজি ও রেডিওলজি টেস্টের খরচ তালিকা ২০২৬: ৮০+ পরীক্ষার বাজারদর ও ডিসকাউন্ট",
+  titleBn: "মেডিকেল ও প্যাথলজি টেস্ট খরচ কত ২০২৬ | Medical Test Price List in Feni [৮০+ টেস্ট ও মেম্বার ছাড়]",
   titleEn: "Feni Medical Diagnostic & Pathology Test Price List 2026: 80+ Tests, Costs & Member Discounts",
   excerptBn:
     "ফেনীর শীর্ষ ডায়াগনস্টিক সেন্টারের ৮০+ সাধারণ ও বিশেষায়িত টেস্টের (CBC, সুগার, লিপিড, থাইরয়েড, আল্ট্রাসাউন্ড, ১.৫টি এমআরআই, ১২৮-স্লাইস সিটি ও এন্ডোস্কোপি) নির্ভরযোগ্য খরচ ও মেম্বার ডিসকাউন্ট গাইড।",

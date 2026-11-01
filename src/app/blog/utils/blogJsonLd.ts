@@ -453,12 +453,8 @@ export function generateBlogJsonLd(
       "@id": `${pageUrl}#faq`,
       isPartOf: { "@id": `${pageUrl}#webpage` },
       mainEntity: highDensityFaqs.map((faq) => {
-        const questionName = faq.questionEn
-          ? `${faq.questionBn} (${faq.questionEn})`
-          : faq.questionBn;
-        const answerText = faq.answerEn
-          ? `${faq.answerBn} ${faq.answerEn}`
-          : faq.answerBn;
+        const questionName = faq.questionBn;
+        const answerText = faq.answerBn;
         return {
           "@type": "Question",
           name: questionName,

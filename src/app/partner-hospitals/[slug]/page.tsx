@@ -13,6 +13,10 @@ import { SITE_URL } from "@/lib/siteConfig";
 import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
+import {
+  formatPartnerMetaTitle,
+  formatPartnerMetaDescription,
+} from "@/lib/seo/serpSnippetsHelper";
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
@@ -107,11 +111,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? cleanNameEn
     : `${partner.name} ${categoryEn} Feni`;
 
-  // High-converting bilingual title capturing both Bengali and English local searches
-  const pageTitle = `${partner.name} ফেনী | ${enPart} - Doctor List & Serial ২০২৬`;
+  // High-converting bracket title (TODO-389)
+  const pageTitle = formatPartnerMetaTitle(partner);
   const ogTitle = `${partner.name} (${categoryLabel}, ফেনী) | ${enPart} - হেলথ ক্লাব`;
 
-  const pageDesc = `${partner.name}, ${partner.address}, ফেনী। হেলথ ক্লাব মেম্বার কার্ডে পান ${partner.discount}। Find ${enPart} doctor list, chamber timings, diagnostic test discount & direct phone serial: ${partner.phone}।`;
+  // Mobile SERP optimized description strictly 140-155 characters with power phrases
+  const pageDesc = formatPartnerMetaDescription(partner);
 
   const canonicalUrl = `${SITE_URL}/partner-hospitals/${encodeURIComponent(canonicalSlug)}`;
   const rawImage = partner.imageUrl?.trim();

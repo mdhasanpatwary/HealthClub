@@ -8,7 +8,7 @@ import {
 export const FENI_PAP_SMEAR_CERVICAL_CANCER_SCREENING_GUIDE: BlogPost = {
   slug: "feni-pap-smear-cervical-cancer-screening-guide",
   titleBn:
-    "ফেনীতে প্যাপ স্মিয়ার (Pap Smear) ও জরায়ুমুখের ক্যান্সার স্ক্রিনিং টেস্ট খরচ ও বিশেষজ্ঞ সেন্টার ২০২৬",
+    "প্যাপ স্মিয়ার টেস্ট খরচ কত ২০২৬ | Pap Smear Cervical Cancer Test in Feni [ল্যাব তালিকা ও ফি]",
   titleEn:
     "Pap Smear & Cervical Cancer Screening Test in Feni: Cost, Procedure & Best Gynecology Centers 2026",
   excerptBn:

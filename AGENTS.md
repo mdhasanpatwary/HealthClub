@@ -85,6 +85,28 @@ Modern users increasingly discover healthcare information through AI software an
 - **Core Web Vitals & Speed**: Zero Cumulative Layout Shift (CLS), high performance, and optimized WebP images with descriptive bilingual `alt` attributes.
 - **Internal Linking & Topical Clusters**: Connect articles, doctor directory categories, and hospital profiles contextually using descriptive anchor text to distribute topical authority.
 
+### 4. Bilingual (Bengali + English) Meta Title & SERP Snippet Standards (Mandatory Directive)
+
+**STRICT DIRECTIVE — NEVER REMOVE ENGLISH KEYWORDS FROM TITLES OR SNIPPETS**:
+In Bangladesh and Feni, a vast majority of users query health information using English or Banglish terms (e.g., *"CT Scan price in Feni"*, *"Dr Arman Bin Abdullah Feni"*, *"Feni Diabetic Hospital doctor list"*, *"CBC blood test cost"*). Under NO circumstance should any agent strip, replace, or omit English keywords in favor of pure Bengali titles. Both Bengali and English search intents MUST be satisfied simultaneously on every indexable page.
+
+#### The Mandatory 3-Part Title Formula:
+Every meta title must combine **[Bengali Intent] + [English Query / Location] + [High-Converting CTR Bracket]**:
+- **Doctor Profiles**:
+  `[ডাক্তারের নাম] ([Dr. English Name]) - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`
+  *(Fallback if transliteration unavailable: `[ডাক্তারের নাম] (Doctor in Feni) - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`)*
+- **Hospital & Diagnostic Centers**:
+  `[হাসপাতালের নাম] ফেনী | [Hospital Name in English] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]`
+- **Diagnostic & Medical Test Guides**:
+  `[বাংলা টেস্টের নাম] খরচ কত ২০২৬ | [Test Name in English in Feni] [নরমাল রেঞ্জ ও ল্যাব তালিকা]`
+- **Specialty Doctor Directories & Hubs**:
+  `ফেনী [স্পেশালিটি] ডাক্তার তালিকা ২০২৬ | [Specialty in English in Feni] | চেম্বার ও সিরিয়াল`
+
+#### Bilingual 140–155 Character Meta Descriptions:
+- **English Entity Inclusion**: Always include the English transliteration or facility name in parentheses alongside the Bengali name (e.g., `ডাঃ আরমান বিন আব্দুল্লাহ (Dr. Arman Bin Abdullah)`, `কনসেপ্ট ডায়াগনস্টিক সেন্টার (Concept Diagnostic, Feni)`, `সিবিসি টেস্ট (CBC Blood Test, Feni)`). This triggers Google bolding for English search results.
+- **High-Intent Power Phrases**: Must inject `"সরাসরি সিরিয়াল হটলাইন: [ফোন]"`, `"চেম্বার শিডিউল"`, `"মেম্বার হলে ১০-৩০% ডিসকাউন্ট"`.
+- **Character Budget**: Strictly keep description length between 140 and 155 characters (`fitMetaDescription`) to prevent mobile SERP truncation.
+
 ## No Hallucinations
 - Do not guess or invent APIs, project structures, schemas, or routing configurations.
 - If any requirement, schema, or route is ambiguous, **stop and ask the user for clarification**.

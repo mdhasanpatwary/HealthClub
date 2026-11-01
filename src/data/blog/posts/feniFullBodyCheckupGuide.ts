@@ -8,7 +8,7 @@ import {
 export const FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE: BlogPost = {
   slug: "full-body-health-checkup-packages-in-feni",
   titleBn:
-    "হোল বডি চেকআপ প্যাকেজ ২০২৬ | Full Body Health Checkup Packages in Feni | টেস্ট খরচ",
+    "হোল বডি চেকআপ প্যাকেজ ২০২৬ | Full Body Health Checkup in Feni [ল্যাব তালিকা ও মেম্বার ছাড়]",
   titleEn:
     "Feni Executive Full Body Health Checkup Packages Guide (2026) - Test Checklists, Package Costs, Fasting Rules & Verified Diagnostic Labs",
   excerptBn:

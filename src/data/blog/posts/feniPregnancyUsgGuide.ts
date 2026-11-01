@@ -8,7 +8,7 @@ import {
 export const FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE: BlogPost = {
   slug: "pregnancy-ultrasonography-4d-anomaly-scan-in-feni",
   titleBn:
-    "আল্ট্রাসনোগ্রাম খরচ কত ২০২৬ | Pregnancy Ultrasound & 4D Anomaly Scan in Feni | টেস্ট মূল্য",
+    "আল্ট্রাসনোগ্রাম খরচ কত ২০২৬ | Pregnancy Ultrasound & 4D Scan in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Feni Pregnancy Ultrasonography, 4D Anomaly Scan & Color Doppler Guide (2026) - Gestational Calendar, Test Costs, Bladder Rules & Verified Sonology Centers",
   excerptBn:

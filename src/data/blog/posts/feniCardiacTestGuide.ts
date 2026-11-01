@@ -12,7 +12,7 @@ import {
 export const FENI_CARDIAC_ECG_ECHO_ETT_TEST_GUIDE: BlogPost = {
   slug: "feni-cardiac-ecg-echo-ett-test-guide",
   titleBn:
-    "ফেনীতে ইসিজি, ইকো ও ইটিটি টেস্ট খরচ ও ফি তালিকা ২০২৬: সেরা হার্ট সেন্টার (১০-৩০% মেম্বার ছাড়)",
+    "ইসিজি ও ইকো হার্ট টেস্ট খরচ কত ২০২৬ | ECG & Echo Test in Feni [হার্ট সেন্টার ও ফি]",
   titleEn:
     "ECG, Echo & ETT Test Cost in Feni: Best Cardiac Centers, Heart Screening & Fees 2026",
   excerptBn:

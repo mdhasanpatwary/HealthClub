@@ -8,7 +8,7 @@ import {
 export const FENI_URINE_RE_CULTURE_TEST_GUIDE: BlogPost = {
   slug: "feni-urine-re-culture-test-guide",
   titleBn:
-    "ইউরিন টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: পুঁজ কোষ (Pus Cells), ইনফেকশন ও কালচার গাইড | হেলথ ক্লাব",
+    "ইউরিন আর/ই টেস্ট খরচ কত ২০২৬ | Urine Test & Pus Cells in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
   titleEn:
     "Urine R/E & Culture Test Report Interpretation 2026: Pus Cells, UTI Symptoms & Normal Range in Bangladesh",
   excerptBn:
