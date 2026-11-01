@@ -52,14 +52,20 @@ export function PregnancyResultView({ result }: PregnancyResultViewProps) {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-                <Badge variant="secondary" className="font-mono font-semibold px-3 py-1 bg-background/80">
-                  <Clock className="mr-1.5 h-3.5 w-3.5 text-pink-500" />
+                <Badge
+                  variant="outline"
+                  className="font-mono font-semibold px-3 py-1 bg-background/90 text-foreground border-border/80 shadow-2xs"
+                >
+                  <Clock className="mr-1.5 h-3.5 w-3.5 text-pink-600 dark:text-pink-400" />
                   {result.daysRemaining > 0
                     ? `${toBanglaNums(result.daysRemaining)} দিন বাকি`
                     : "পূর্ণ মেয়াদ সম্পন্ন"}
                 </Badge>
-                <Badge variant="secondary" className="font-mono font-semibold px-3 py-1 bg-background/80">
-                  <Calendar className="mr-1.5 h-3.5 w-3.5 text-purple-500" />
+                <Badge
+                  variant="outline"
+                  className="font-mono font-semibold px-3 py-1 bg-background/90 text-foreground border-border/80 shadow-2xs"
+                >
+                  <Calendar className="mr-1.5 h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
                   সম্ভাব্য গর্ভধারণ: {formatDisplayDate(result.conceptionDate)}
                 </Badge>
               </div>

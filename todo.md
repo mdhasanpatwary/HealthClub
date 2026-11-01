@@ -4258,16 +4258,33 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1062 source files).
        - Passed Next.js production build (`npm run build`, 689/689 static pages generated successfully with pure SSG).
 
-- [ ] **TODO-390**: **Pregnancy Trimester & Week-by-Week Development Guides (সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও যত্ন)**
+- [x] **TODO-390**: **Pregnancy Trimester & Week-by-Week Development Guides (সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও যত্ন)**
   - **Priority**: Medium (P2 - Evergreen High-Volume Search & Google Discover Traffic Magnet)
-  - **Files**: `src/data/blog/posts/pregnancyTrimesterCareGuide.ts`, `src/data/blog/posts/pregnancyWeekByWeekGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `public/images/blog/`, `todo.md`
+  - **Files**: `src/data/blog/posts/pregnancyTrimesterCareGuide.ts`, `src/data/blog/posts/pregnancyWeekByWeekGuide.ts`, `src/data/blog/blogPosts.ts`, `src/proxy.ts`, `src/data/blog/famousBlogRanking.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/app/health-tools/pregnancy-calculator/page.tsx`, `public/images/blog/`, `public/llms.txt`, `public/llms-full.txt`, `scripts/generatePregnancyBlogImages.js`, `todo.md`
   - **Details**:
-    1. **Trimester-by-Trimester Clinical Pillar Guides**:
-       - First Trimester (Week 1-12): Early pregnancy symptoms, morning sickness, folic acid intake, USG dating scan (6-8 weeks).
-       - Second Trimester (Week 13-27): Anomaly scan (18-22 weeks), OGTT diabetes screening, maternal calcium & iron supplementation.
-       - Third Trimester (Week 28-40): Fetal movement kick counts, pre-eclampsia blood pressure monitoring, labor danger signs, normal delivery preparation in Feni Sadar.
-    2. **Interactive Cross-Links to Pregnancy Calculator**:
-       - Deep bidirectional linking with `/health-tools/pregnancy-calculator` (EDD & gestational week calculator).
-    3. **Google Discover Optimization**:
-       - Crisp 1280x720 16:9 WebP hero graphics exceeding Google Discover 1200px requirement.
-       - Health Club Editorial Team review attribution (`@type: "Organization"`), strictly zero individual doctor endorsements.
+    1. **Trimester-by-Trimester Clinical Pillar Guide (`pregnancyTrimesterCareGuide.ts`, 308 lines)**:
+       - **First Trimester (Week 1-12)**: Early pregnancy signs (missed period, nausea/vomiting, breast tenderness, fatigue), mandatory daily 5mg folic acid intake to prevent neural tube defects (anencephaly, spina bifida), USG dating scan (6-8 weeks) to confirm gestational sac, intrauterine cardiac flicker, and rule out ectopic pregnancy. Initial booking blood panel (CBC, Blood Grouping & Rh, TSH, Blood Sugar, HBsAg, VDRL, Urine RME).
+       - **Second Trimester (Week 13-27)**: Golden trimester symptom relief, quickening at 18-20 weeks, Level-2 4D Anomaly Scan (18-22 weeks) for fetal structural anatomy, 75g OGTT gestational diabetes screening (24-28 weeks), and calcium & iron supplementation scheduling.
+       - **Third Trimester (Week 28-40)**: Fetal kick counts, pre-eclampsia monitoring (blood pressure and urine albumin at every visit), danger signs (severe frontal headache, visual blurring, sudden facial edema), growth USG with umbilical color Doppler, hospital bag checklist, and normal delivery preparation in Feni Sadar.
+    2. **Week-by-Week Fetal Growth & Milestone Guide (`pregnancyWeekByWeekGuide.ts`, 306 lines)**:
+       - Detailed week 1 to 40 fetal development roadmap across 5 clinical stages: Weeks 1-8 (organogenesis and first heartbeat), Weeks 9-16 (fetal stage, fingers, facial structure), Weeks 17-27 (quickening, hearing, 24-week viability milestone), Weeks 28-36 (rapid brain growth, fat accumulation, cephalic presentation), and Weeks 37-40 (full-term readiness, lung surfactant maturation, labor onset).
+       - Cardiff "Count-to-Ten" kick count protocol: counting 10 kicks in 2 hours on the left lateral side after meals.
+    3. **Interactive Cross-Links to Pregnancy Calculator**:
+       - Both pillar guides set `embeddedTool: "pregnancy-due-date"`, rendering the interactive EDD and gestational week calculator directly inside the article body.
+       - Updated `/health-tools/pregnancy-calculator` with a dedicated 4-card clinical guide showcase linking directly to both new guides, the 4D anomaly scan guide, and the normal delivery guide.
+    4. **Google Discover Optimization & E-E-A-T Review Attribution**:
+       - Generated high-resolution 1280x720 16:9 WebP hero graphics (`pregnancy-trimester-care-guide.webp` and `pregnancy-week-by-week-development-guide.webp`) exceeding the 1200px Google Discover requirement via `scripts/generatePregnancyBlogImages.js`.
+       - Medical review attribution strictly declared as **"হেলথ ক্লাব এডিটোরিয়াল টিম"** (`@type: "Organization"`), strictly with zero individual doctor names.
+    5. **Pricing Rules & Geographic Scope Compliance**:
+       - Zero fixed or calculated discounted Taka amounts in pricing tables (strictly text-based `"১০-৩০% মেম্বার ছাড়"`).
+       - Contracted partner claims strictly bound to Feni Sadar healthcare facilities.
+    6. **Routing, Edge Shielding & LLM Sync**:
+       - Added 6 edge 301 canonical redirects in `src/proxy.ts` and `BLOG_SLUG_ALIASES` in `src/data/blog/blogPosts.ts` (`pregnancy-trimester-care`, `gorvokalin-trimester-care`, `trimester-care-in-feni`, `pregnancy-week-by-week`, `gorvokalin-shoptaho-britto`, `fetal-development-week-by-week`).
+       - Synced `public/llms.txt` and `public/llms-full.txt` knowledge bases with summary entries.
+       - Integrated into `famousBlogRanking.ts` and mapped to `"gynecology"` in `departmentBlogMapping.ts`.
+    7. **Compliance & Quality Assurance**:
+       - All created and modified files strictly comply with the 500-line code limit: `pregnancyTrimesterCareGuide.ts` (308 lines), `pregnancyWeekByWeekGuide.ts` (306 lines), `blogPosts.ts` (270 lines), `proxy.ts` (369 lines), `pregnancy-calculator/page.tsx` (328 lines), `departmentBlogMapping.ts` (311 lines), `famousBlogRanking.ts` (129 lines), `generatePregnancyBlogImages.js` (247 lines).
+       - Passed TypeScript (`npm run typecheck`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1065 source files).
+       - Passed Next.js production build (`npm run build`, all 689/689 static pages compiled successfully with pure SSG).

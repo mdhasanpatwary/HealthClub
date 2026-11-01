@@ -214,6 +214,12 @@ export async function proxy(req: NextRequest) {
         "feni-emergency-diagnostic": "feni-emergency-services-guide",
         "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni",
         "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",
+        "pregnancy-trimester-care": "pregnancy-trimester-care-guide",
+        "gorvokalin-trimester-care": "pregnancy-trimester-care-guide",
+        "trimester-care-in-feni": "pregnancy-trimester-care-guide",
+        "pregnancy-week-by-week": "pregnancy-week-by-week-development-guide",
+        "gorvokalin-shoptaho-britto": "pregnancy-week-by-week-development-guide",
+        "fetal-development-week-by-week": "pregnancy-week-by-week-development-guide",
       };
 
       if (BLOG_ALIASES[subPath]) {

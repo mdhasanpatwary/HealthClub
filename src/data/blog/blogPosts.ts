@@ -78,6 +78,8 @@ import { STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE } from "./posts/stomachPainGastroO
 import { PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE } from "./posts/pilesBleedingColorectalSurgeonGuide";
 import { HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE } from "./posts/hairFallSkinDermatologistGuide";
 import { CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE } from "./posts/childRespiratoryPediatricianGuide";
+import { PREGNANCY_TRIMESTER_CARE_GUIDE } from "./posts/pregnancyTrimesterCareGuide";
+import { PREGNANCY_WEEK_BY_WEEK_GUIDE } from "./posts/pregnancyWeekByWeekGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -86,6 +88,8 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  PREGNANCY_TRIMESTER_CARE_GUIDE,
+  PREGNANCY_WEEK_BY_WEEK_GUIDE,
   CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE,
   BACK_PAIN_ORTHOPEDIC_OR_NEUROSURGEON_GUIDE,
   STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE,
@@ -222,6 +226,12 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "feni-emergency-diagnostic": "feni-emergency-services-guide",
   "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni",
   "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",
+  "pregnancy-trimester-care": "pregnancy-trimester-care-guide",
+  "gorvokalin-trimester-care": "pregnancy-trimester-care-guide",
+  "trimester-care-in-feni": "pregnancy-trimester-care-guide",
+  "pregnancy-week-by-week": "pregnancy-week-by-week-development-guide",
+  "gorvokalin-shoptaho-britto": "pregnancy-week-by-week-development-guide",
+  "fetal-development-week-by-week": "pregnancy-week-by-week-development-guide",
 };
 
 export function getAllBlogPosts(): BlogPost[] {

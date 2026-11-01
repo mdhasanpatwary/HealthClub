@@ -33,6 +33,8 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
 
   // 19-27: Critical Procedures, Maternity & Specialized Disciplines
   "feni-normal-delivery-and-cesarean-cost-guide",
+  "pregnancy-trimester-care-guide",
+  "pregnancy-week-by-week-development-guide",
   "best-neurologists-in-feni",
   "best-skin-specialists-in-feni",
   "best-eye-specialists-in-feni",

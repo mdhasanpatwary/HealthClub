@@ -246,13 +246,19 @@ export function PregnancyDueDateTool() {
                 {formatDisplayDate(result.edd)}
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-                <Badge variant="secondary" className="font-semibold bg-background/80">
-                  <Clock className="mr-1 h-3 w-3 text-pink-500" />
+                <Badge
+                  variant="outline"
+                  className="font-semibold px-3 py-1 bg-background/90 text-foreground border-border/80 shadow-2xs"
+                >
+                  <Clock className="mr-1 h-3 w-3 text-pink-600 dark:text-pink-400" />
                   {result.daysRemaining > 0
                     ? `${toBanglaNums(result.daysRemaining)} দিন বাকি`
                     : "পূর্ণ মেয়াদ সম্পন্ন"}
                 </Badge>
-                <Badge variant="secondary" className="font-semibold bg-background/80">
+                <Badge
+                  variant="outline"
+                  className="font-semibold px-3 py-1 bg-background/90 text-foreground border-border/80 shadow-2xs"
+                >
                   বর্তমান বয়স: {toBanglaNums(result.weeks)} সপ্তাহ {toBanglaNums(result.days)} দিন
                 </Badge>
                 <Badge

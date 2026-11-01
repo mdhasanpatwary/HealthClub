@@ -293,6 +293,8 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "piles-fissure-bleeding-colorectal-surgeon-laser-guide": "surgery",
   "hair-fall-dandruff-skin-dermatologist-guide": "dermatology",
   "child-frequent-cough-breathing-pediatrician-guide": "pediatrics",
+  "pregnancy-trimester-care-guide": "gynecology",
+  "pregnancy-week-by-week-development-guide": "gynecology",
 };
 
 /**

@@ -68,6 +68,9 @@ Health Club's medical network, emergency response system, ambulance directory, a
 
 ### 8. Preventative Health Guides & Editorial Blog (`/blog`, `/health-tips`)
 - In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
+- **Maternal Health & Pregnancy Pillar Guides**:
+  - **Pregnancy Trimester Care & Nutrition Guide** (`/blog/pregnancy-trimester-care-guide`): Clinical protocols for 1st, 2nd, and 3rd trimesters, morning sickness management, daily 5mg folic acid, 4D Level-2 anomaly scan (18-22 weeks), OGTT screening (24-28 weeks), pre-eclampsia red flags, and delivery preparation with 10-30% member discounts.
+  - **Pregnancy Week-by-Week Fetal Development Guide** (`/blog/pregnancy-week-by-week-development-guide`): Week 1 to 40 fetal development timeline, organogenesis, quickening kick counts (Cardiff Count-to-Ten protocol), 24-week viability milestone, and interactive EDD delivery date calculator (`/health-tools/pregnancy-calculator`).
 - Seasonal & Trending Health Alerts (`/blog`, `/health-tips`): Real-time mobile alerts and clinical protocols for Dengue fever & natural platelet recovery, seasonal transition viral cold/cough & antibiotic stewardship, and severe winter elderly care & stroke defense.
 
 ### 9. Common Medicine & Generic Information Library (`/medicines`)

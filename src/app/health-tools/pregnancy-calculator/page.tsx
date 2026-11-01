@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Baby, ShieldCheck, Stethoscope, ArrowRight, HelpCircle } from "lucide-react";
+import { Baby, ShieldCheck, Stethoscope, ArrowRight, HelpCircle, BookOpen } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
@@ -188,6 +188,105 @@ export default function PregnancyCalculatorPage() {
             <span>গাইনি ডাক্তারদের তালিকা</span>
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
+        </section>
+
+        {/* Specialized Pregnancy & Maternal Clinical Guides */}
+        <section className="max-w-4xl mx-auto space-y-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 dark:text-pink-400 uppercase tracking-wider">
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>প্রসূতি ও গর্ভকালীন ক্লিনিক্যাল গাইড</span>
+            </div>
+            <h2 className="font-heading font-bold text-lg sm:text-2xl text-secondary dark:text-white">
+              গর্ভকালীন সুস্থতা ও প্রসব প্রস্তুতির জরুরি নির্দেশিকা
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <Link
+              href="/blog/pregnancy-trimester-care-guide"
+              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                  ট্রাইমেস্টার কেয়ার
+                </span>
+                <h3 className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white group-hover:text-pink-600 transition-colors">
+                  গর্ভকালীন তিন ট্রাইমেস্টারের যত্ন ও খাদ্যতালিকা গাইড
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  ১ম, ২য় ও ৩য় ট্রাইমেস্টারে ফলিক অ্যাসিড, ওজিটিটি ডায়াবেটিস টেস্ট, রুটিন চেকআপ ও পুষ্টির পূর্ণাঙ্গ চার্ট।
+                </p>
+              </div>
+              <div className="inline-flex items-center text-xs font-semibold text-pink-600 dark:text-pink-400 group-hover:translate-x-1 transition-transform">
+                <span>সম্পূর্ণ গাইড পড়ুন</span>
+                <ArrowRight className="ml-1 h-3.5 w-3.5" />
+              </div>
+            </Link>
+
+            <Link
+              href="/blog/pregnancy-week-by-week-development-guide"
+              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                  সাপ্তাহিক বিকাশ
+                </span>
+                <h3 className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white group-hover:text-pink-600 transition-colors">
+                  সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও শিশুর বৃদ্ধি গাইড
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  ১ থেকে ৪০ সপ্তাহের শিশুর অঙ্গ গঠন, কুইকেনিং নড়াচড়া, কিক কাউন্ট কার্ড ও সোনোলজি ক্যালেন্ডার।
+                </p>
+              </div>
+              <div className="inline-flex items-center text-xs font-semibold text-pink-600 dark:text-pink-400 group-hover:translate-x-1 transition-transform">
+                <span>সম্পূর্ণ গাইড পড়ুন</span>
+                <ArrowRight className="ml-1 h-3.5 w-3.5" />
+              </div>
+            </Link>
+
+            <Link
+              href="/blog/pregnancy-ultrasonography-4d-anomaly-scan-in-feni"
+              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                  সোনোলজি ও ল্যাব
+                </span>
+                <h3 className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white group-hover:text-pink-600 transition-colors">
+                  প্রেগন্যান্সি আল্ট্রাসাউন্ড ও ৪ডি অ্যানোমালি স্ক্যান গাইড
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  ১৮-২২ সপ্তাহের অ্যানোমালি স্ক্যান, ফিটাল কালার ডপলার ও ফেনীর ডায়াগনস্টিকে ১০-৩০% মেম্বার ছাড়।
+                </p>
+              </div>
+              <div className="inline-flex items-center text-xs font-semibold text-pink-600 dark:text-pink-400 group-hover:translate-x-1 transition-transform">
+                <span>সম্পূর্ণ গাইড পড়ুন</span>
+                <ArrowRight className="ml-1 h-3.5 w-3.5" />
+              </div>
+            </Link>
+
+            <Link
+              href="/blog/feni-normal-delivery-and-cesarean-cost-guide"
+              className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                  প্রসব প্রস্তুতি
+                </span>
+                <h3 className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white group-hover:text-pink-600 transition-colors">
+                  স্বাভাবিক প্রসব বনাম সিজারিয়ান ডেলিভারি ও ক্লিনিক গাইড
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  ফেনী সদর হাসপাতাল ও প্রাইভেট ক্লিনিকের প্যাকেজ খরচ, ব্যথাহীন প্রসব ও এনআইসিইউ ব্যাকআপ।
+                </p>
+              </div>
+              <div className="inline-flex items-center text-xs font-semibold text-pink-600 dark:text-pink-400 group-hover:translate-x-1 transition-transform">
+                <span>সম্পূর্ণ গাইড পড়ুন</span>
+                <ArrowRight className="ml-1 h-3.5 w-3.5" />
+              </div>
+            </Link>
+          </div>
         </section>
 
         {/* Frequently Asked Questions */}
