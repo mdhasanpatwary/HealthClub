@@ -4328,25 +4328,30 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Automated GEO/AEO/SEO Audit Suite (`npm run audit:geo`, 100% compliant across 1061 source files).
 
-- [ ] **TODO-392**: **Doctor Serial & Membership Conversion Concierge Engine (ডক্টর সিরিয়াল, হোয়াটসঅ্যাপ ও হেল্পলাইন লিড অপটিমাইজেশন)**
+- [x] **TODO-392**: **Doctor Serial & Membership Conversion Concierge Engine (ডক্টর সিরিয়াল, হোয়াটসঅ্যাপ ও হেল্পলাইন লিড অপটিমাইজেশন)**
   - **Priority**: High (P1 - Converting High-Traffic Doctor Profiles into Active Members & Serial Leads)
-  - **Files**: `src/app/consultants/[slug]/page.tsx`, `src/components/consultants/DoctorSerialCtaCard.tsx`, `src/data/doctorSeoData.ts`, `src/lib/utils/whatsappHelper.ts`, `todo.md`
+  - **Files**: `src/app/consultants/[slug]/page.tsx`, `src/components/consultants/DoctorSerialCtaCard.tsx`, `src/data/doctorSeoData.ts`, `src/lib/utils/whatsappHelper.ts`, `src/components/consultants/DoctorProfileView.tsx`, `src/components/ui/doctors/DoctorModals.tsx`, `src/components/ui/DoctorDirectory.tsx`, `todo.md`
   - **Scope & Deliverables**:
-    1. **High-Converting Serial & Member Benefit CTA Component**:
-       - প্রতিটি ডক্টর প্রোফাইল পেজ (`/consultants/[slug]`) এবং ফ্রাইডে ডক্টর রোস্টারে দৃষ্টিগ্রাহ্য, মোবাইল-অপ্টিমাইজড "সিরিয়াল সহায়তা ও মেম্বার ডিসকাউন্ট" ইন্টারেক্টিভ কার্ড/ফ্লোটিং বার যুক্ত করা।
-       - ডাক্তারের ভিজিট ফি, চেম্বার শিডিউল এবং সরাসরি অফিশিয়াল সিরিয়াল নম্বরের পাশাপাশি হেলথ ক্লাব কনসিয়ার্জ সুবিধা প্রদর্শন।
-    2. **Direct WhatsApp Concierge Integration**:
-       - ওয়ান-ক্লিক হোয়াটসঅ্যাপ লিংক যাতে স্বয়ংক্রিয়ভাবে ডাক্তারের নাম, হাসপাতাল/চেম্বার এবং ইউজারের সিরিয়াল রিকোয়েস্ট মেসেজ প্রি-ফিল হয়ে যায়।
-       - মেসেজে হেলথ ক্লাব মেম্বারশিপ এবং টেস্টে ১০-৩০% ডিসকাউন্ট সুবিধা যুক্ত করার অপশন রাখা।
+    1. **High-Converting Serial & Member Benefit CTA Component (`DoctorSerialCtaCard.tsx`)**:
+       - প্রতিটি ডক্টর প্রোফাইল পেজে (`/consultants/[slug]`) চেম্বার শিডিউলের ঠিক নিচে দৃষ্টিগ্রাহ্য, ইন্টারেক্টিভ "চেম্বার সিরিয়াল ও বুকিং সহায়তা" কার্ড এবং মোবাইল ডিভাইসে ফ্লোটিং ডকড কনসিয়ার্জ বার (`showFloatingBar`) যুক্ত করা হয়েছে।
+       - ডাক্তারের ভিজিট ফি, চেম্বার শিডিউল এবং সরাসরি অফিশিয়াল সিরিয়াল নম্বরের পাশাপাশি হেলথ ক্লাব কনসিয়ার্জ ও মেম্বারশিপ বেনিফিট লিড ইঞ্জিন প্রতিস্থাপিত।
+       - ফ্রাইডে ডক্টর রোস্টারে (`DoctorDirectory.tsx`, `selectedDay === 5`) আকর্ষণীয় "শুক্রবার ও ছুটির দিনে বিশেষজ্ঞ ডাক্তার সিরিয়াল সহায়তা" ব্যানার ও সরাসরি হোয়াটসঅ্যাপ কনসিয়ার্জ লিংক যুক্ত করা হয়েছে।
+    2. **Direct WhatsApp Concierge Integration (`whatsappHelper.ts` & `DoctorModals.tsx`)**:
+       - ওয়ান-ক্লিক হোয়াটসঅ্যাপ লিংক আর্কিটেকচার তৈরি (`generateDoctorSerialWhatsAppMessage`, `getDoctorSerialWhatsAppUrl`, `openDoctorSerialWhatsApp`) যা স্বয়ংক্রিয়ভাবে ডাক্তারের নাম, ডিগ্রি, চেম্বার, সময়সূচী ও ভিজিট ফি প্রি-ফিল করে।
+       - সিরিয়াল রিকোয়েস্ট মেসেজে হেলথ ক্লাব মেম্বারশিপ এবং প্রেসক্রিপশনের টেস্টে ফেনী সদরে ১০-৩০% ডিসকাউন্ট সুবিধা যুক্ত করার অপশন/টগল রাখা হয়েছে।
+       - `DoctorSerialModal`-এ সরাসরি ওয়ান-ট্যাপ হোয়াটসঅ্যাপ কনসিয়ার্জ বাটন যুক্ত করা হয়েছে।
     3. **Clear Distinctions & Partner Facility Transparency**:
-       - পার্টনার চেম্বারের ক্ষেত্রে ভেরিফায়েড পার্টনার ব্যাজ ও হেলথ ক্লাব কার্ডের সুবিধা স্পষ্ট তুলে ধরা (শুধুমাত্র ফেনী সদরের জন্য প্রযোজ্য)।
-       - নন-পার্টনার চেম্বারের ক্ষেত্রে সাধারণ সিরিয়াল তথ্য প্রদান এবং সদরস্থ পার্টনার ডায়াগনস্টিক সেন্টারে টেস্ট করার ক্ষেত্রে ১০-৩০% মেম্বার ছাড়ের স্বচ্ছ তথ্য দেওয়া।
+       - পার্টনার চেম্বারের ক্ষেত্রে ভেরিফায়েড পার্টনার ব্যাজ (`পার্টনার চেম্বার (ফেনী সদর)`) ও অগ্রাধিকারমূলক সেবার স্পষ্ট বিবরণ দেওয়া হয়েছে (শুধুমাত্র ফেনী সদরের জন্য প্রযোজ্য)।
+       - নন-পার্টনার চেম্বারের ক্ষেত্রে স্বচ্ছ তথ্য প্রদান এবং সদরস্থ পার্টনার ডায়াগনস্টিক সেন্টারে টেস্ট করার ক্ষেত্রে ১০-৩০% মেম্বার ছাড়ের তথ্য তুলে ধরা হয়েছে।
     4. **Mobile UX & Micro-Interactions**:
-       - কল বাটনে ওয়ান-ট্যাপ ডায়াল (`tel:`) এবং হোয়াটসঅ্যাপ বাটনে ওয়ান-ট্যাপ মেসেজ।
-       - কোনো ডুপ্লিকেট ইনলাইন এরর ব্যানার না রাখা, প্রয়োজনে Sonner টোস্ট ব্যবহার।
+       - কল বাটনে ওয়ান-ট্যাপ ডায়াল (`tel:`), হোয়াটসঅ্যাপ বাটনে ওয়ান-ট্যাপ মেসেজ এবং কপি বাটনে Sonner টোস্ট নোটিফিকেশন (`toast.success`) প্রদান।
+       - কোনো ডুপ্লিকেট ইনলাইন এরর ব্যানার নেই।
     5. **Compliance & Verification**:
-       - সব সোর্স ফাইল ৫০০ লাইনের নিচে রাখা।
-       - TypeScript, ESLint ও `audit:geo` শতভাগ নিশ্চিত করা।
+       - সব সোর্স ফাইল কঠোরভাবে ৫০০ লাইনের নিচে রাখা হয়েছে (`whatsappHelper.ts`: 131 lines, `DoctorSerialCtaCard.tsx`: 352 lines, `doctorSeoData.ts`: 430 lines, `DoctorProfileView.tsx`: 356 lines, `DoctorModals.tsx`: 233 lines, `DoctorDirectory.tsx`: 445 lines, `page.tsx`: 148 lines).
+       - Zero fixed or calculated discounted Taka amounts (strictly text-based 10-30% discount).
+       - Passed TypeScript (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed GEO/AEO/SEO Suite (`npm run audit:geo`, 100% passed).
 
 - [ ] **TODO-393**: **Dedicated Diagnostic Tests Directory Hub (`/tests` বা `/diagnostics` ফিল্টারেবল ডিরেক্টরি)**
   - **Priority**: High (P1 - High-Volume Evergreen Diagnostic Search & User Navigation Engine)

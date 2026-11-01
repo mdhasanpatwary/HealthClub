@@ -7,8 +7,13 @@ import {
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { trackEvent } from "@/lib/analytics";
+import {
+  getDoctorSerialWhatsAppUrl,
+  openDoctorSerialWhatsApp,
+} from "@/lib/utils/whatsappHelper";
 
 import { DoctorAvatar } from "./DoctorAvatar";
 export { DoctorAvatar };
@@ -163,6 +168,56 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
               </span>
             </a>
           ))}
+        </div>
+
+        {/* Direct WhatsApp Concierge Button (TODO-392) */}
+        <div className="space-y-1.5 pt-1">
+          <a
+            href={getDoctorSerialWhatsAppUrl({
+              doctorName: doctor.name,
+              doctorNameEn: doctor.nameEn,
+              specialty: doctor.specialty,
+              chamberName: doctor.chamberName,
+              chamberAddress: doctor.chamberAddress,
+              visitingDays: doctor.visitingDays,
+              visitingHours: doctor.visitingHours,
+              consultationFee: doctor.consultationFee,
+              isPartnerChamber: Boolean(doctor.partnerId),
+              includeMemberDiscount: true,
+            })}
+            onClick={(e) => {
+              e.preventDefault();
+              trackEvent("doctor_serial_click", {
+                doctor_id: doctor.id,
+                doctor_name: doctor.name,
+                specialty: doctor.specialty,
+                hospital: doctor.chamberName,
+                phone: "whatsapp_concierge",
+              });
+              openDoctorSerialWhatsApp({
+                doctorName: doctor.name,
+                doctorNameEn: doctor.nameEn,
+                specialty: doctor.specialty,
+                chamberName: doctor.chamberName,
+                chamberAddress: doctor.chamberAddress,
+                visitingDays: doctor.visitingDays,
+                visitingHours: doctor.visitingHours,
+                consultationFee: doctor.consultationFee,
+                isPartnerChamber: Boolean(doctor.partnerId),
+                includeMemberDiscount: true,
+              });
+              onClose();
+            }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
+          >
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
+            <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল সহায়তা</span>
+          </a>
+          <p className="text-[10px] text-muted-foreground text-center">
+            * হেলথ ক্লাব কনসিয়ার্জ টিমের মাধ্যমে বিনামূল্যে সিরিয়াল সহায়তা
+          </p>
         </div>
 
         <Button

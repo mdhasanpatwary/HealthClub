@@ -79,7 +79,7 @@ export default function BottomNav() {
       <nav
         data-bottom-nav
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 min-[992px]:hidden bg-background/98 supports-[backdrop-filter]:backdrop-blur-xs border-t border-border/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-300"
+        className="fixed bottom-0 left-0 right-0 z-40 min-[992px]:hidden bg-background border-t border-border/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-300"
       >
         <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2 pb-[var(--safe-area-bottom,env(safe-area-inset-bottom,0px))]">
           {/* 1. Home Tab */}

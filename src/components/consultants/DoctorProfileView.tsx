@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DoctorPillarGuideCard } from "./DoctorPillarGuideCard";
 import { DoctorQuickSummary } from "./DoctorQuickSummary";
 import { DoctorChamberSchedule } from "./DoctorChamberSchedule";
+import { DoctorSerialCtaCard } from "./DoctorSerialCtaCard";
 import { DoctorClinicalGuidance } from "./DoctorClinicalGuidance";
 import { DoctorDepartmentFaq } from "./DoctorDepartmentFaq";
 import { DoctorProfileActions } from "./DoctorProfileActions";
@@ -37,7 +38,7 @@ export default function DoctorProfileView({
   const symptomKeywords = getDoctorSymptomKeywords(doctor);
 
   return (
-    <div className="bg-background min-h-screen py-4 sm:py-10">
+    <div className="bg-background min-h-screen py-4 sm:py-10 pb-20 sm:pb-12">
       {/* Breadcrumb Navigation */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4 sm:mb-6">
         <Breadcrumbs
@@ -174,6 +175,9 @@ export default function DoctorProfileView({
 
             {/* Chamber Schedule Card */}
             <DoctorChamberSchedule doctor={doctor} />
+
+            {/* High-Converting Serial & Member Benefit Concierge Engine (TODO-392) */}
+            <DoctorSerialCtaCard doctor={doctor} variant="full" />
 
             {/* Clinical Focus, Clinical Scope & Symptom Keyword Engine */}
             <section
