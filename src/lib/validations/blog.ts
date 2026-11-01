@@ -63,6 +63,7 @@ export const blogPostSchema = z.object({
   orthopedicCarePricingBn: z.any().optional(),
   entCarePricingBn: z.any().optional(),
   surgicalCarePricingBn: z.any().optional(),
+  surgeryGuideBn: z.any().optional(),
   neurologyCarePricingBn: z.any().optional(),
   diabetesCarePricingBn: z.any().optional(),
   psychiatryCarePricingBn: z.any().optional(),

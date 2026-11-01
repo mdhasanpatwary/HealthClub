@@ -438,6 +438,7 @@ export interface BlogPost {
   clinicalSources?: BlogClinicalSource[];
   labReportInterpretationBn?: import("./labReportBlog").LabReportInterpretationData;
   dietPlanBn?: import("./dietPlan").DietPlanData;
+  surgeryGuideBn?: import("./surgery").SurgeryGuideData;
 }
 
 export interface BlogPostCardItem {
@@ -477,4 +478,5 @@ export * from "./oxygenBlog";
 export * from "./blogCarePackages";
 export * from "./labReportBlog";
 export * from "./dietPlan";
+export * from "./surgery";
 

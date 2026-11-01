@@ -4288,3 +4288,87 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Automated SERP, AEO & GEO Verification Suite (`npm run audit:geo`, 100% compliant across 1065 source files).
        - Passed Next.js production build (`npm run build`, all 689/689 static pages compiled successfully with pure SSG).
+
+---
+
+## 🚀 Phase 39: Healthcare Services Hub, Surgical Procedures & Conversion Optimization (TODO-391 to TODO-393)
+
+- [x] **TODO-391**: **Dedicated Surgery & Operational Procedures Hub (ফেনীতে সাধারণ সার্জারি, অপারেশন খরচ ও প্রস্তুতি গাইড)**
+  - **Priority**: High (P1 - High-Value Search Volume & Critical Patient Decision Guidance)
+  - **Files**: `src/types/surgery.ts`, `src/data/blog/posts/feniSurgeryData.ts`, `src/data/blog/posts/feniSurgeryGuide.ts`, `src/app/blog/components/SurgeryGuideSection.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/data/blog/famousBlogRanking.ts`, `src/proxy.ts`, `public/llms.txt`, `public/llms-full.txt`, `todo.md`
+  - **Details**:
+    1. **Dedicated Surgery Domain Types (`src/types/surgery.ts`)**:
+       - Implemented complete, strongly typed interfaces for `SurgeryProcedureItem`, `PreOpPacTestItem`, `NpoFastingGuidelineItem`, `SurgeryFacilityItem`, and `SurgeryGuideData`.
+       - Re-exported in `src/types/blog.ts` and registered `surgeryGuideBn?: import("./surgery").SurgeryGuideData;` in `BlogPost` and zod validation schema.
+    2. **High-Demand Surgical Procedures Corpus (`feniSurgeryData.ts`)**:
+       - **Caesarean Section vs Normal Delivery (সিজারিয়ান বনাম নরমাল ডেলিভারি)**: Normal delivery prioritised, clinical indicators for emergency C-section, Sadar Hospital nominal charges vs private hospital packages.
+       - **Laparoscopic Cholecystectomy (ল্যাপারোস্কোপিক পিত্তপাথরি অপারেশন)**: Minimally invasive 3-4 port gallbladder removal, no large cuts, fast discharge (24-48 hrs).
+       - **Hernia Mesh Repair (ইনগুইনাল ও অ্যাবডোমিনাল হার্নিয়া)**: Synthetic prolene mesh placement for preventing recurrence, post-op precautions.
+       - **Acute Appendectomy (জরুরি অ্যাপেন্ডিসাইটিস অপারেশন)**: Right lower quadrant pain indicators, burst appendix / peritonitis emergency protocol, 3-port laparoscopic appendectomy.
+       - **Cataract Phaco Surgery (সেলাইবিহীন ছানি ফ্যাকো ও ফোল্ডেবল আইওএল)**: High-precision ultrasonic lens emulsification, topical drop anesthesia, day-care procedure.
+       - **Laser Piles & Fissure Treatment (পাইলস ও ফিশার লেজার অপারেশন LHP / FiLaC)**: German diode laser ablation, no painful incisions or prolonged dressings.
+    3. **Pre-Operative Preparation & PAC Protocol**:
+       - 8 essential PAC screening tests (CBC with ESR, FBS/RBS, Serum Creatinine, 12-Lead ECG, Digital Chest X-ray, Blood Grouping & Cross-matching, Viral Serology HBsAg/HCV/HIV, Coagulation Profile PT/INR).
+       - NPO fasting timeline (clear liquids 2 hrs, breast milk 4 hrs, light meals 6 hrs, heavy/fried food 8 hrs) with scientific pulmonary aspiration prevention rationale.
+       - Post-op emergency warning signs (fever >101°F, bleeding, wound purulence, DVT signs).
+    4. **Verified Feni Sadar Partner Boundary & 10-30% Discount Compliance**:
+       - Contracted partner facilities strictly within Feni Sadar (Al-Aqsa Hospital, Feni Care Hospital, Al-Kamy Hospital, Pacific Health Care) with 10-30% member discount badges.
+       - Reference market fees (`regularPriceRangeBn`) provided for all procedures and PAC tests; zero fixed discounted Taka amounts.
+    5. **AEO/GEO BLUF Direct Answer Capsules & E-E-A-T Reviewer**:
+       - BLUF direct answer capsules (BN & EN), 6 high-density conversational FAQs, and reference fee matrices.
+       - Reviewer attribution strictly set to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` (`Organization`).
+    6. **Interactive Component & Routing**:
+       - Created mobile-friendly, printable `SurgeryGuideSection.tsx` integrated into `BlogPostDetailView.tsx`.
+       - Registered slug `feni-surgery-operation-cost-and-preparation-guide` in `blogPosts.ts`, `departmentBlogMapping.ts`, and `famousBlogRanking.ts`.
+       - Added search aliases (`feni-surgery-guide`, `feni-operation-cost`, `operation-cost-in-feni`, etc.) in `proxy.ts`.
+       - Synced `public/llms.txt` and `public/llms-full.txt`.
+    7. **Code Architecture & Verification**:
+       - Strict 500-line code limit maintained: `surgery.ts` (72 lines), `feniSurgeryData.ts` (417 lines), `feniSurgeryGuide.ts` (261 lines), `SurgeryGuideSection.tsx` (388 lines), `BlogPostDetailView.tsx` (494 lines).
+       - Passed TypeScript typecheck (`npx tsc --noEmit`, 0 errors).
+       - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
+       - Passed Automated GEO/AEO/SEO Audit Suite (`npm run audit:geo`, 100% compliant across 1061 source files).
+
+- [ ] **TODO-392**: **Doctor Serial & Membership Conversion Concierge Engine (ডক্টর সিরিয়াল, হোয়াটসঅ্যাপ ও হেল্পলাইন লিড অপটিমাইজেশন)**
+  - **Priority**: High (P1 - Converting High-Traffic Doctor Profiles into Active Members & Serial Leads)
+  - **Files**: `src/app/consultants/[slug]/page.tsx`, `src/components/consultants/DoctorSerialCtaCard.tsx`, `src/data/doctorSeoData.ts`, `src/lib/utils/whatsappHelper.ts`, `todo.md`
+  - **Scope & Deliverables**:
+    1. **High-Converting Serial & Member Benefit CTA Component**:
+       - প্রতিটি ডক্টর প্রোফাইল পেজ (`/consultants/[slug]`) এবং ফ্রাইডে ডক্টর রোস্টারে দৃষ্টিগ্রাহ্য, মোবাইল-অপ্টিমাইজড "সিরিয়াল সহায়তা ও মেম্বার ডিসকাউন্ট" ইন্টারেক্টিভ কার্ড/ফ্লোটিং বার যুক্ত করা।
+       - ডাক্তারের ভিজিট ফি, চেম্বার শিডিউল এবং সরাসরি অফিশিয়াল সিরিয়াল নম্বরের পাশাপাশি হেলথ ক্লাব কনসিয়ার্জ সুবিধা প্রদর্শন।
+    2. **Direct WhatsApp Concierge Integration**:
+       - ওয়ান-ক্লিক হোয়াটসঅ্যাপ লিংক যাতে স্বয়ংক্রিয়ভাবে ডাক্তারের নাম, হাসপাতাল/চেম্বার এবং ইউজারের সিরিয়াল রিকোয়েস্ট মেসেজ প্রি-ফিল হয়ে যায়।
+       - মেসেজে হেলথ ক্লাব মেম্বারশিপ এবং টেস্টে ১০-৩০% ডিসকাউন্ট সুবিধা যুক্ত করার অপশন রাখা।
+    3. **Clear Distinctions & Partner Facility Transparency**:
+       - পার্টনার চেম্বারের ক্ষেত্রে ভেরিফায়েড পার্টনার ব্যাজ ও হেলথ ক্লাব কার্ডের সুবিধা স্পষ্ট তুলে ধরা (শুধুমাত্র ফেনী সদরের জন্য প্রযোজ্য)।
+       - নন-পার্টনার চেম্বারের ক্ষেত্রে সাধারণ সিরিয়াল তথ্য প্রদান এবং সদরস্থ পার্টনার ডায়াগনস্টিক সেন্টারে টেস্ট করার ক্ষেত্রে ১০-৩০% মেম্বার ছাড়ের স্বচ্ছ তথ্য দেওয়া।
+    4. **Mobile UX & Micro-Interactions**:
+       - কল বাটনে ওয়ান-ট্যাপ ডায়াল (`tel:`) এবং হোয়াটসঅ্যাপ বাটনে ওয়ান-ট্যাপ মেসেজ।
+       - কোনো ডুপ্লিকেট ইনলাইন এরর ব্যানার না রাখা, প্রয়োজনে Sonner টোস্ট ব্যবহার।
+    5. **Compliance & Verification**:
+       - সব সোর্স ফাইল ৫০০ লাইনের নিচে রাখা।
+       - TypeScript, ESLint ও `audit:geo` শতভাগ নিশ্চিত করা।
+
+- [ ] **TODO-393**: **Dedicated Diagnostic Tests Directory Hub (`/tests` বা `/diagnostics` ফিল্টারেবল ডিরেক্টরি)**
+  - **Priority**: High (P1 - High-Volume Evergreen Diagnostic Search & User Navigation Engine)
+  - **Files**: `src/app/tests/page.tsx`, `src/app/tests/components/*.tsx`, `src/data/diagnosticTestsData.ts`, `src/app/sitemap.ts`, `src/proxy.ts`, `public/llms.txt`, `todo.md`
+  - **Scope & Deliverables**:
+    1. **Dedicated `/tests` Hub Architecture**:
+       - মেডিসিন ও সিম্পটম ডিরেক্টরির অনুরূপ একটি ক্লিন, সুপারফাস্ট এবং রেসপনসিভ ডায়াগনস্টিক টেস্ট হাব তৈরি।
+       - ক্যাটাগরিভিত্তিক ফিল্টারিং:
+         - প্যাথলজি ও রক্ত পরীক্ষা (CBC, Blood Sugar, HbA1c, Lipid Profile, Creatinine, SGPT, Thyroid Panel)
+         - রেডিওলজি ও ইমেজিং (Digital X-Ray, 1.5T MRI, 128-Slice CT Scan)
+         - আল্ট্রাসনোগ্রাফি (USG of Whole Abdomen, Pregnancy USG, 4D Anomaly Scan, Pelvic USG)
+         - কার্ডিওলজি ও ভাস্কুলার (ECG, 2D Color Echo, ETT, Troponin-I)
+         - এন্ডোস্কোপি ও স্পেশাল টেস্ট (Upper GI Endoscopy, Colonoscopy, FNAC, Biopsy)
+    2. **Compact Diagnostic Test Cards**:
+       - টেস্টের দ্বৈত নাম (বাংলা ও ইংরেজি), কোন স্যাম্পল লাগে (Fasting Blood, Spot Urine, Empty Stomach), রিপোর্ট ডেলিভারি টাইম।
+       - সাধারণ মার্কেট ফি রেঞ্জ (`regularPriceRangeBn`) এবং কঠোরভাবে টেক্সট-ভিত্তিক **"১০-৩০% মেম্বার ছাড়"** ব্যাজ।
+       - সংশ্লিষ্ট ল্যাব রিপোর্ট ইন্টারপ্রিটেশন গাইডের সরাসরি ইন্টারনাল লিংক।
+    3. **AEO/GEO BLUF Direct Answers & Rich Schema**:
+       - হাব পেজের শুরুতে ৪৫-৫৫ শব্দের সরাসরি উত্তর ক্যাপসুল।
+       - Schema.org `MedicalWebPage`, `DiagnosticLab`, `FAQPage`, এবং `BreadcrumbList` ইন্টিগ্রেশন।
+       - `sitemap.ts` এবং `llms.txt`-এ ইনডেক্সিং সিঙ্ক।
+    4. **Compliance & Verification**:
+       - কোনো ফিক্সড ডিসকাউন্টেড টাকা নেই (strictly 10-30% discount text)।
+       - ফেনী সদর পার্টনার বাউন্ডারি অক্ষুণ্ণ রাখা।
+       - সব ফাইল ৫০০ লাইনের নিচে রাখা এবং টাইপচেক ও লিন্ট নিশ্চিত করা।

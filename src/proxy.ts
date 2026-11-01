@@ -220,6 +220,17 @@ export async function proxy(req: NextRequest) {
         "pregnancy-week-by-week": "pregnancy-week-by-week-development-guide",
         "gorvokalin-shoptaho-britto": "pregnancy-week-by-week-development-guide",
         "fetal-development-week-by-week": "pregnancy-week-by-week-development-guide",
+        "feni-surgery-guide": "feni-surgery-operation-cost-and-preparation-guide",
+        "feni-operation-cost": "feni-surgery-operation-cost-and-preparation-guide",
+        "operation-cost-in-feni": "feni-surgery-operation-cost-and-preparation-guide",
+        "surgery-cost-feni": "feni-surgery-operation-cost-and-preparation-guide",
+        "feni-surgery-packages": "feni-surgery-operation-cost-and-preparation-guide",
+        "feni-surgery-preparation-guide": "feni-surgery-operation-cost-and-preparation-guide",
+        "feni-te-kotai-normal-delivery-hoi": "where-to-do-normal-delivery-in-feni-hospitals-guide",
+        "feni-normal-delivery-hospitals": "where-to-do-normal-delivery-in-feni-hospitals-guide",
+        "where-normal-delivery-in-feni": "where-to-do-normal-delivery-in-feni-hospitals-guide",
+        "feni-normal-delivery-centers": "where-to-do-normal-delivery-in-feni-hospitals-guide",
+        "feni-maternity-hospitals": "where-to-do-normal-delivery-in-feni-hospitals-guide",
       };
 
       if (BLOG_ALIASES[subPath]) {

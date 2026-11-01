@@ -33,6 +33,7 @@ import { BlogMarkdownParagraphs } from "./BlogMarkdownParagraphs";
 import { BlogSelectionGuideSection } from "./BlogSelectionGuideSection";
 import { LabReportInterpretationSection } from "./LabReportInterpretationSection";
 import { DietPlanSection } from "./DietPlanSection";
+import { SurgeryGuideSection } from "./SurgeryGuideSection";
 import {
   formatAeoOverviewHeading,
   formatAeoEmergencyHeading,
@@ -259,6 +260,11 @@ export function BlogPostDetailView({
               {/* Diet & Disease Management Meal Plan */}
               {post.dietPlanBn && (
                 <DietPlanSection data={post.dietPlanBn} />
+              )}
+
+              {/* Dedicated Surgery Procedures & Operational Hub */}
+              {post.surgeryGuideBn && (
+                <SurgeryGuideSection data={post.surgeryGuideBn} />
               )}
 
               {/* Overview / Detailed Context with intro paragraphs */}

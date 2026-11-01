@@ -33,6 +33,7 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
 
   // 19-27: Critical Procedures, Maternity & Specialized Disciplines
   "feni-normal-delivery-and-cesarean-cost-guide",
+  "where-to-do-normal-delivery-in-feni-hospitals-guide",
   "pregnancy-trimester-care-guide",
   "pregnancy-week-by-week-development-guide",
   "best-neurologists-in-feni",
@@ -40,6 +41,7 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "best-eye-specialists-in-feni",
   "best-ent-doctors-in-feni",
   "best-surgeons-in-feni",
+  "feni-surgery-operation-cost-and-preparation-guide",
   "best-kidney-doctors-in-feni",
   "kidney-stone-laser-treatment-and-urology-guide-feni",
   "laser-piles-fissure-fistula-treatment-cost-in-feni",

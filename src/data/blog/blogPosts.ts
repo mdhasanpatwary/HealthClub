@@ -80,6 +80,8 @@ import { HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE } from "./posts/hairFallSkinDermatol
 import { CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE } from "./posts/childRespiratoryPediatricianGuide";
 import { PREGNANCY_TRIMESTER_CARE_GUIDE } from "./posts/pregnancyTrimesterCareGuide";
 import { PREGNANCY_WEEK_BY_WEEK_GUIDE } from "./posts/pregnancyWeekByWeekGuide";
+import { FENI_SURGERY_GUIDE } from "./posts/feniSurgeryGuide";
+import { FENI_NORMAL_DELIVERY_CENTERS_GUIDE } from "./posts/feniNormalDeliveryCentersGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -88,6 +90,8 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  FENI_NORMAL_DELIVERY_CENTERS_GUIDE,
+  FENI_SURGERY_GUIDE,
   PREGNANCY_TRIMESTER_CARE_GUIDE,
   PREGNANCY_WEEK_BY_WEEK_GUIDE,
   CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE,

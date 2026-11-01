@@ -359,8 +359,10 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (72 Guides)
+### Published Medical & Facility Guides (74 Guides)
 
+- [ফেনীতে কোথায় কোথায় নরমাল ডেলিভারি হয় ২০২৬ | Normal Delivery in Feni [হাসপাতাল তালিকা ও খরচ]](https://www.healthclubfeni.com/blog/where-to-do-normal-delivery-in-feni-hospitals-guide)
+- [ফেনীতে সাধারণ সার্জারি ও অপারেশন খরচ ২০২৬ | Surgery & Operation Guide in Feni [হাসপাতাল, ওটি ও প্রস্তুতি]](https://www.healthclubfeni.com/blog/feni-surgery-operation-cost-and-preparation-guide)
 - [ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/diabetes-diet-chart-bangladesh-guide)
 - [ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/fatty-liver-grade-1-2-diet-guide)
 - [ইউরিক এসিডের লক্ষণ, নিষিদ্ধ খাবার তালিকা ও কমানোর সহজ খাদ্যতালিকা ২০২৬: গাউট ও বাতব্যথা প্রতিকার | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/uric-acid-symptoms-diet-chart-guide)
