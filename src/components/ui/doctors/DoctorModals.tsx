@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import {
-  Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight
+  Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight, Layers
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
 } from "@/lib/utils/whatsappHelper";
+import { getDoctorChambers, parseChamberPhones } from "@/lib/doctorChamberUtils";
+import { toBanglaNums } from "@/lib/utils";
 
 import { DoctorAvatar } from "./DoctorAvatar";
 export { DoctorAvatar };
@@ -34,12 +36,17 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  const parsePhones = (phoneStr: string) => {
-    return phoneStr
-      .split(/[,/|]+/)
-      .map((p) => p.trim())
-      .filter(Boolean);
-  };
+  const chambers = getDoctorChambers(doctor);
+  const isMultiChamber = chambers.length > 1;
+
+  const chamberPhoneSets = chambers.map((chamber) => parseChamberPhones(chamber.serialPhone));
+  const firstChamberPhonesKey = (chamberPhoneSets[0] || []).join("|");
+  const allChambersSamePhone =
+    chamberPhoneSets.length > 1 &&
+    chamberPhoneSets.every((phones) => phones.join("|") === firstChamberPhonesKey);
+  const unifiedMultiPhones = allChambersSamePhone
+    ? chamberPhoneSets[0] || []
+    : [];
 
   return (
     <div
@@ -48,7 +55,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
       aria-labelledby="serial-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-md bg-card border border-border rounded-3xl p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-card border border-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
           className="absolute right-4 top-4 p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted cursor-pointer"
@@ -59,11 +66,20 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
 
         <div className="flex items-center gap-3 pr-6">
           <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-            <PhoneCall className="h-6 w-6" />
+            {isMultiChamber ? (
+              <Layers className="h-6 w-6" />
+            ) : (
+              <PhoneCall className="h-6 w-6" />
+            )}
           </div>
           <div className="space-y-1">
-            <h4 id="serial-modal-title" className="font-heading font-bold text-base text-foreground">
-              চেম্বার সিরিয়াল ও সরাসরি যোগাযোগ
+            <h4 id="serial-modal-title" className="font-heading font-bold text-base text-foreground flex items-center gap-2">
+              <span>চেম্বার সিরিয়াল ও বুকিং</span>
+              {isMultiChamber && (
+                <span className="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
+                  {toBanglaNums(chambers.length)}টি চেম্বার
+                </span>
+              )}
             </h4>
             <p className="text-xs text-primary font-semibold">
               {doctor.name}
@@ -78,23 +94,26 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
           <DoctorNoticeBanner notice={doctor.notice} />
         )}
 
-        <div className="bg-muted/40 p-3.5 rounded-2xl space-y-2 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2 font-medium text-foreground">
-            <Building2 className="h-4 w-4 text-primary shrink-0" />
-            <span>{doctor.chamberName}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
-            <span>
-              {doctor.visitingDays} ({doctor.visitingHours})
-            </span>
-          </div>
-          {doctor.consultationFee && (
-            <div className="text-primary font-bold">
-              পরামর্শ ফি: {doctor.consultationFee}
+        {/* Single Chamber info summary */}
+        {!isMultiChamber && (
+          <div className="bg-muted/40 p-3.5 rounded-2xl space-y-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 font-medium text-foreground">
+              <Building2 className="h-4 w-4 text-primary shrink-0" />
+              <span>{doctor.chamberName}</span>
             </div>
-          )}
-        </div>
+            <div className="flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
+              <span>
+                {doctor.visitingDays} ({doctor.visitingHours})
+              </span>
+            </div>
+            {doctor.consultationFee && (
+              <div className="text-primary font-bold">
+                পরামর্শ ফি: {doctor.consultationFee}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* In-Funnel Member Savings Smart Prompt (Presented BEFORE Dialing) */}
         <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-primary/5 to-teal-500/10 p-3.5 space-y-2.5">
@@ -129,46 +148,167 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
               });
               onClose();
             }}
-            className="flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30"
+            className="flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30"
           >
             <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        {/* Direct Chamber Dialing Hotlines */}
-        <div className="space-y-2.5">
-          <p className="text-xs text-muted-foreground font-medium flex items-center justify-between">
-            <span>সরাসরি চেম্বার বা রিসিপশনে কল করে সিরিয়াল নিন:</span>
-            <span className="text-[10px] text-primary font-semibold">হটলাইন কল</span>
-          </p>
-          {parsePhones(doctor.serialPhone).map((phone, idx) => (
-            <a
-              key={idx}
-              href={`tel:${phone.replace(/\s+/g, "")}`}
-              onClick={() => {
-                trackEvent("doctor_serial_click", {
-                  doctor_id: doctor.id,
-                  doctor_name: doctor.name,
-                  specialty: doctor.specialty,
-                  hospital: doctor.chamberName,
-                  phone: phone.trim(),
-                });
-              }}
-              className="flex items-center justify-between p-3.5 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors group cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-primary" />
-                <span className="font-heading font-bold text-sm sm:text-base text-foreground tracking-wide font-mono">
-                  {phone}
-                </span>
+        {/* Multi-Chamber List with Specific Calling Hotlines */}
+        {isMultiChamber ? (
+          allChambersSamePhone ? (
+            <div className="space-y-2.5">
+              <div className="p-3.5 rounded-2xl border border-border/80 bg-muted/20 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <h5 className="font-heading font-bold text-xs text-foreground truncate">
+                        {chambers.map((c) => c.chamberName).join(" • ")}
+                      </h5>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground pl-5.5">
+                      উভয় চেম্বারের জন্য সরাসরি হটলাইন
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md shrink-0">
+                    কমন সিরিয়াল
+                  </span>
+                </div>
+
+                <div className="space-y-1.5 pt-1">
+                  {unifiedMultiPhones.map((phone, pIdx) => (
+                    <a
+                      key={pIdx}
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      onClick={() => {
+                        trackEvent("doctor_serial_click", {
+                          doctor_id: doctor.id,
+                          doctor_name: doctor.name,
+                          specialty: doctor.specialty,
+                          hospital: chambers.map((c) => c.chamberName).join(", "),
+                          phone: phone.trim(),
+                        });
+                      }}
+                      className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2">
+                        <Phone className="h-3.5 w-3.5 text-primary" />
+                        <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono">
+                          {phone}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                        কল দিন
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
-              <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-xl group-hover:bg-primary group-hover:text-white transition-colors">
-                কল দিন
-              </span>
-            </a>
-          ))}
-        </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground font-medium flex items-center justify-between">
+                <span>যে চেম্বারে দেখাতে চান তার হটলাইনে কল দিন:</span>
+              </p>
+              {chambers.map((chamber, cIdx) => {
+                const phones = parseChamberPhones(chamber.serialPhone);
+                return (
+                  <div
+                    key={cIdx}
+                    className="p-3.5 rounded-2xl border border-border/80 bg-muted/20 space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                          <h5 className="font-heading font-bold text-xs text-foreground truncate">
+                            {chamber.chamberName}
+                          </h5>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground pl-5.5">
+                          {chamber.chamberAddress}
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md shrink-0">
+                        চেম্বার {toBanglaNums(cIdx + 1)}
+                      </span>
+                    </div>
+
+                    <div className="pl-5.5 text-[11px] text-muted-foreground">
+                      <span className="font-semibold text-foreground">সময়: </span>
+                      <span>{chamber.visitingDays} ({chamber.visitingHours})</span>
+                    </div>
+
+                    <div className="space-y-1.5 pt-1">
+                      {phones.map((phone, pIdx) => (
+                        <a
+                          key={pIdx}
+                          href={`tel:${phone.replace(/\s+/g, "")}`}
+                          onClick={() => {
+                            trackEvent("doctor_serial_click", {
+                              doctor_id: doctor.id,
+                              doctor_name: doctor.name,
+                              specialty: doctor.specialty,
+                              hospital: chamber.chamberName,
+                              phone: phone.trim(),
+                            });
+                          }}
+                          className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2">
+                            <Phone className="h-3.5 w-3.5 text-primary" />
+                            <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono">
+                              {phone}
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                            কল দিন
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )
+        ) : (
+          /* Single Chamber Direct Dialing Hotlines */
+          <div className="space-y-2.5">
+            <p className="text-xs text-muted-foreground font-medium flex items-center justify-between">
+              <span>সরাসরি চেম্বার বা রিসিপশনে কল করে সিরিয়াল নিন:</span>
+              <span className="text-[10px] text-primary font-semibold">হটলাইন কল</span>
+            </p>
+            {parseChamberPhones(doctor.serialPhone).map((phone, idx) => (
+              <a
+                key={idx}
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                onClick={() => {
+                  trackEvent("doctor_serial_click", {
+                    doctor_id: doctor.id,
+                    doctor_name: doctor.name,
+                    specialty: doctor.specialty,
+                    hospital: doctor.chamberName,
+                    phone: phone.trim(),
+                  });
+                }}
+                className="flex items-center justify-between p-3.5 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors group cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 text-primary" />
+                  <span className="font-heading font-bold text-sm sm:text-base text-foreground tracking-wide font-mono">
+                    {phone}
+                  </span>
+                </div>
+                <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-xl group-hover:bg-primary group-hover:text-white transition-colors">
+                  কল দিন
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
 
         {/* Direct WhatsApp Concierge Button (TODO-392) */}
         <div className="space-y-1.5 pt-1">

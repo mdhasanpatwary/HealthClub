@@ -13,6 +13,10 @@ import {
 } from "@/lib/rateLimit";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 import { generateDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
+import {
+  serializeDoctorWithChambers,
+  type DoctorChamberItem,
+} from "@/lib/doctorChamberUtils";
 
 function normalizePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
@@ -84,6 +88,34 @@ export async function submitDoctorRegistrationAction(
 
     const bmdcNote = `[নতুন রেজিস্ট্রেশন আবেদন] BMDC নং: ${data.bmdcNo} | ভেরিফিকেশন মোবাইল: ${cleanContactPhone}${data.notice ? ` | নোট: ${data.notice}` : ""}`;
 
+    const allChambers: DoctorChamberItem[] = [
+      {
+        chamberName: data.chamberName.trim(),
+        chamberAddress: data.chamberAddress.trim(),
+        roomNo: data.roomNo ? data.roomNo.trim() || undefined : undefined,
+        visitingDays: data.visitingDays.trim(),
+        visitingHours: data.visitingHours.trim(),
+        serialPhone: cleanSerialPhone,
+        consultationFee: data.consultationFee ? data.consultationFee.trim() || undefined : undefined,
+        upazila: data.upazila,
+      },
+      ...(data.additionalChambers || []).map((ac) => ({
+        chamberName: ac.chamberName.trim(),
+        chamberAddress: ac.chamberAddress.trim(),
+        roomNo: ac.roomNo ? ac.roomNo.trim() || undefined : undefined,
+        visitingDays: ac.visitingDays.trim(),
+        visitingHours: ac.visitingHours.trim(),
+        serialPhone: normalizePhone(ac.serialPhone),
+        consultationFee: ac.consultationFee ? ac.consultationFee.trim() || undefined : undefined,
+        upazila: data.upazila,
+      })),
+    ];
+
+    const { noticeWithChambers } = serializeDoctorWithChambers(
+      allChambers,
+      bmdcNote
+    );
+
     await prisma.doctor.create({
       data: {
         id: newDocId,
@@ -104,7 +136,7 @@ export async function submitDoctorRegistrationAction(
         upazila: data.upazila,
         isActive: false, // Requires admin review and BMDC verification before publishing
         availableToday: false,
-        notice: bmdcNote,
+        notice: noticeWithChambers || bmdcNote,
       },
     });
 

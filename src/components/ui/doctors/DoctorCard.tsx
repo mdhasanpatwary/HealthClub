@@ -13,6 +13,7 @@ import { DoctorAvatar } from "./DoctorAvatar";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { getUpazilaLabel } from "@/data/feniLocations";
 import { getDoctorClinicalScope } from "@/data/doctorSeoData";
+import { toBanglaNums } from "@/lib/utils";
 
 interface DoctorCardProps {
   doctor: Doctor & { resolvedUpazila?: string };
@@ -119,6 +120,14 @@ export function DoctorCard({
               <span className="truncate" title={doc.chamberName}>
                 {doc.chamberName}
               </span>
+              {doc.chambers && doc.chambers.length > 1 && (
+                <span
+                  title={`${doc.name}-এর মোট ${doc.chambers.length}টি চেম্বার রয়েছে`}
+                  className="inline-flex items-center text-[10px] font-bold text-primary bg-primary/10 border border-primary/25 px-1.5 py-0.2 rounded shrink-0"
+                >
+                  +{toBanglaNums(doc.chambers.length - 1)} চেম্বার
+                </span>
+              )}
             </div>
             {doc.resolvedUpazila && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">

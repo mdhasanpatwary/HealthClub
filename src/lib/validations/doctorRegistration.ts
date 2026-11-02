@@ -31,6 +31,46 @@ export const feniUpazilasEnum = [
   "fulgazi",
 ] as const;
 
+export const additionalChamberSchema = z.object({
+  chamberName: z
+    .string()
+    .trim()
+    .min(2, "চেম্বারের নাম দিন।")
+    .max(150, "চেম্বারের নাম ১৫০ অক্ষরের মধ্যে রাখুন।"),
+  chamberAddress: z
+    .string()
+    .trim()
+    .min(3, "চেম্বারের ঠিকানা দিন।")
+    .max(200, "ঠিকানা ২০০ অক্ষরের মধ্যে রাখুন।"),
+  roomNo: z
+    .string()
+    .trim()
+    .max(50, "কক্ষ নম্বর ৫০ অক্ষরের মধ্যে রাখুন।")
+    .optional(),
+  visitingDays: z
+    .string()
+    .trim()
+    .min(2, "রোগী দেখার দিন লিখুন।")
+    .max(150, "রোগী দেখার দিন ১৫০ অক্ষরের মধ্যে রাখুন।"),
+  visitingHours: z
+    .string()
+    .trim()
+    .min(2, "রোগী দেখার সময় লিখুন।")
+    .max(150, "রোগী দেখার সময় ১৫০ অক্ষরের মধ্যে রাখুন।"),
+  serialPhone: z
+    .string()
+    .trim()
+    .min(5, "সিরিয়াল নম্বর লিখুন।")
+    .max(100, "সিরিয়াল নম্বর ১০০ অক্ষরের মধ্যে রাখুন।"),
+  consultationFee: z
+    .string()
+    .trim()
+    .max(50, "ভিজিট ফি ৫০ অক্ষরের মধ্যে রাখুন।")
+    .optional(),
+});
+
+export type AdditionalChamberFormValues = z.infer<typeof additionalChamberSchema>;
+
 export const doctorRegistrationSchema = z.object({
   name: z
     .string()
@@ -106,6 +146,7 @@ export const doctorRegistrationSchema = z.object({
     .string()
     .trim()
     .regex(bangladeshiPhoneRegex, "ভেরিফিকেশনের জন্য আপনার/সহকারীর ব্যক্তিগত মোবাইল নম্বর দিন।"),
+  additionalChambers: z.array(additionalChamberSchema),
   notice: z
     .string()
     .trim()

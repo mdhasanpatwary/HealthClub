@@ -23,24 +23,11 @@ import {
   type DoctorRegistrationFormValues,
 } from "@/lib/validations/doctorRegistration";
 import { submitDoctorRegistrationAction } from "@/app/actions/doctorRegistrationActions";
-
-const DEPARTMENT_OPTIONS = [
-  { value: "medicine", label: "মেডিসিন (Medicine)" }, { value: "cardiology", label: "হৃদরোগ (Cardiology)" },
-  { value: "gynecology", label: "গাইনী ও প্রসূতিরোগ (Gynecology & Obs)" }, { value: "orthopedics", label: "অর্থোপেডিক ও হাড়-জোড় (Orthopedics)" },
-  { value: "pediatrics", label: "শিশু রোগ (Pediatrics)" }, { value: "psychiatry", label: "মানসিক ও ব্রেইন রোগ (Psychiatry)" },
-  { value: "nephrology", label: "কিডনি রোগ (Nephrology)" }, { value: "hepatology", label: "লিভার রোগ (Hepatology)" },
-  { value: "surgery", label: "জেনারেল ও ল্যাপারোস্কপিক সার্জারি (Surgery)" }, { value: "dermatology", label: "চর্ম ও যৌন রোগ (Dermatology)" },
-  { value: "ent", label: "নাক, কান ও গলা (ENT)" }, { value: "eye", label: "চক্ষুরোগ (Eye / Ophthalmology)" },
-  { value: "dental", label: "ডেন্টাল ও দন্তচিকিৎসা (Dental)" }, { value: "diabetes", label: "ডায়াবেটিস ও হরমোন (Endocrinology)" },
-  { value: "neurology", label: "নিউরোলজি ও স্নায়ুরোগ (Neurology)" }, { value: "rheumatology", label: "বাত-ব্যথা ও রিউমাটোলজি (Rheumatology)" },
-  { value: "nutrition", label: "পুষ্টি ও ডায়েট (Nutrition)" }, { value: "other", label: "অন্যান্য (Other)" },
-];
-
-const UPAZILA_OPTIONS = [
-  { value: "feni-sadar", label: "ফেনী সদর (Feni Sadar)" }, { value: "chhagalnaiya", label: "ছাগলনাইয়া (Chhagalnaiya)" },
-  { value: "daganbhuiyan", label: "দাগনভূঞা (Daganbhuiyan)" }, { value: "sonagazi", label: "সোনাগাজী (Sonagazi)" },
-  { value: "parshuram", label: "পরশুরাম (Parshuram)" }, { value: "fulgazi", label: "ফুলগাজী (Fulgazi)" },
-];
+import {
+  DEPARTMENT_OPTIONS,
+  UPAZILA_OPTIONS,
+} from "@/data/doctorRegistrationConstants";
+import { RegistrationChambersSection } from "./RegistrationChambersSection";
 
 export default function DoctorRegistrationForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -49,6 +36,7 @@ export default function DoctorRegistrationForm() {
   const {
     register,
     handleSubmit,
+    control,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<DoctorRegistrationFormValues>({
@@ -70,6 +58,7 @@ export default function DoctorRegistrationForm() {
       serialPhone: "",
       consultationFee: "",
       contactPhone: "",
+      additionalChambers: [],
       notice: "",
     },
   });
@@ -396,6 +385,13 @@ export default function DoctorRegistrationForm() {
               </div>
             </div>
           </div>
+
+          {/* Multi-Chamber Support: Additional Chambers */}
+          <RegistrationChambersSection
+            control={control}
+            register={register}
+            errors={errors}
+          />
 
           {/* Section 4: Contact & Serial */}
           <div className="space-y-4 pt-3 border-t border-border/60">

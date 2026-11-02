@@ -25,6 +25,8 @@ import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
 } from "@/lib/utils/whatsappHelper";
+import { getDoctorChambers, parseChamberPhones } from "@/lib/doctorChamberUtils";
+import { toBanglaNums } from "@/lib/utils";
 
 interface DoctorSerialCtaCardProps {
   doctor: Doctor & { partner?: Partner | null; resolvedUpazila?: string };
@@ -51,11 +53,19 @@ export function DoctorSerialCtaCard({
       (!doctor.partner?.upazila || doctor.partner?.upazila === "feni-sadar")
   );
 
-  const phoneNumbers = doctor.serialPhone
-    ? doctor.serialPhone
-        .split(/[,/|]+/)
-        .map((p) => p.trim())
-        .filter(Boolean)
+  const chambers = getDoctorChambers(doctor);
+  const isMultiChamber = chambers.length > 1;
+
+  const phoneNumbers = parseChamberPhones(doctor.serialPhone);
+
+  // Multi-chamber phone check: whether all chambers share the exact same hotline list
+  const chamberPhoneSets = chambers.map((chamber) => parseChamberPhones(chamber.serialPhone));
+  const firstChamberPhonesKey = (chamberPhoneSets[0] || []).join("|");
+  const allChambersSamePhone =
+    chamberPhoneSets.length > 1 &&
+    chamberPhoneSets.every((phones) => phones.join("|") === firstChamberPhonesKey);
+  const unifiedMultiPhones = allChambersSamePhone
+    ? chamberPhoneSets[0] || []
     : [];
 
   const conciergeOptions = {
@@ -181,48 +191,180 @@ export function DoctorSerialCtaCard({
             <span className="text-[11px]">এক ক্লিকে ডায়াল</span>
           </div>
 
-          <div className={`grid ${phoneNumbers.length > 1 && !isSidebar ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-2`}>
-            {phoneNumbers.map((phone, idx) => {
-              const cleanPhone = phone.replace(/[^0-9]/g, "");
-              const isCopied = copiedPhone === phone;
-              return (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-card border-2 border-primary/25 hover:border-primary/50 transition-all shadow-xs"
-                >
-                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <Phone className="h-4 w-4 text-primary shrink-0" />
-                    <span className="font-heading font-bold text-sm sm:text-base text-foreground font-mono tracking-wide truncate">
-                      {phone}
+          {isMultiChamber ? (
+            allChambersSamePhone ? (
+              <div className="space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-muted/20 border border-border/80 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-foreground">
+                    <span className="flex items-center gap-1.5 truncate">
+                      <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <span className="truncate">
+                        {chambers.map((c) => c.chamberName).join(" • ")}
+                      </span>
+                    </span>
+                    <span className="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded shrink-0">
+                      সকল চেম্বারের কমন সিরিয়াল
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(phone)}
-                      className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-                      title="নাম্বার কপি করুন"
-                      aria-label="নাম্বার কপি করুন"
-                    >
-                      {isCopied ? (
-                        <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </button>
-                    <a
-                      href={`tel:${cleanPhone}`}
-                      onClick={() => handleCallClick(phone)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
-                    >
-                      <span>কল দিন</span>
-                    </a>
+                  <div className={`grid ${unifiedMultiPhones.length > 1 && !isSidebar ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-2 pt-0.5`}>
+                    {unifiedMultiPhones.map((phone, idx) => {
+                      const cleanPhone = phone.replace(/[^0-9]/g, "");
+                      const isCopied = copiedPhone === phone;
+                      return (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-card border-2 border-primary/25 hover:border-primary/50 transition-all shadow-xs"
+                        >
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                            <Phone className="h-4 w-4 text-primary shrink-0" />
+                            <span className="font-heading font-bold text-sm sm:text-base text-foreground font-mono tracking-wide truncate">
+                              {phone}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(phone)}
+                              className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                              title="নাম্বার কপি করুন"
+                              aria-label="নাম্বার কপি করুন"
+                            >
+                              {isCopied ? (
+                                <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                              ) : (
+                                <Copy className="h-4 w-4" />
+                              )}
+                            </button>
+                            <a
+                              href={`tel:${cleanPhone}`}
+                              onClick={() => handleCallClick(phone)}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
+                            >
+                              <span>কল দিন</span>
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {chambers.map((chamber, cIdx) => {
+                  const cPhones = parseChamberPhones(chamber.serialPhone);
+                  return (
+                    <div
+                      key={cIdx}
+                      className="p-3 rounded-2xl bg-muted/20 border border-border/80 space-y-2"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-foreground">
+                        <span className="flex items-center gap-1.5 truncate">
+                          <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                          <span className="truncate">{chamber.chamberName}</span>
+                        </span>
+                        <span className="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded shrink-0">
+                          চেম্বার {toBanglaNums(cIdx + 1)}
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        {chamber.visitingDays} ({chamber.visitingHours})
+                      </p>
+
+                      <div className="space-y-1.5 pt-0.5">
+                        {cPhones.map((phone, idx) => {
+                          const cleanPhone = phone.replace(/[^0-9]/g, "");
+                          const isCopied = copiedPhone === phone;
+                          return (
+                            <div
+                              key={idx}
+                              className="flex items-center justify-between p-2 rounded-xl bg-card border border-primary/20 hover:border-primary/40 transition-all shadow-xs"
+                            >
+                              <div className="flex items-center gap-2 min-w-0 flex-1">
+                                <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                                <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono tracking-wide truncate">
+                                  {phone}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(phone)}
+                                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                                  title="নাম্বার কপি করুন"
+                                  aria-label="নাম্বার কপি করুন"
+                                >
+                                  {isCopied ? (
+                                    <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                                  ) : (
+                                    <Copy className="h-3.5 w-3.5" />
+                                  )}
+                                </button>
+                                <a
+                                  href={`tel:${cleanPhone}`}
+                                  onClick={() => handleCallClick(phone)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-dark text-white text-[11px] font-bold transition-all shadow-xs"
+                                >
+                                  <span>কল দিন</span>
+                                </a>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )
+          ) : (
+            <div className={`grid ${phoneNumbers.length > 1 && !isSidebar ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-2`}>
+              {phoneNumbers.map((phone, idx) => {
+                const cleanPhone = phone.replace(/[^0-9]/g, "");
+                const isCopied = copiedPhone === phone;
+                return (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-card border-2 border-primary/25 hover:border-primary/50 transition-all shadow-xs"
+                  >
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                      <Phone className="h-4 w-4 text-primary shrink-0" />
+                      <span className="font-heading font-bold text-sm sm:text-base text-foreground font-mono tracking-wide truncate">
+                        {phone}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(phone)}
+                        className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                        title="নাম্বার কপি করুন"
+                        aria-label="নাম্বার কপি করুন"
+                      >
+                        {isCopied ? (
+                          <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        ) : (
+                          <Copy className="h-4 w-4" />
+                        )}
+                      </button>
+                      <a
+                        href={`tel:${cleanPhone}`}
+                        onClick={() => handleCallClick(phone)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
+                      >
+                        <span>কল দিন</span>
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* WhatsApp Concierge Integration */}

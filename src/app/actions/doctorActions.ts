@@ -10,6 +10,7 @@ import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, sanitizeDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
+import { serializeDoctorWithChambers } from "@/lib/doctorChamberUtils";
 import {
   formatDoctor,
   DOCTOR_FULL_SELECT_FIELDS,
@@ -184,6 +185,27 @@ export async function addDoctorAction(
     const disambiguator = doctor.specialty || doctor.department || undefined;
     const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
 
+    const chambersList = doctor.chambers && doctor.chambers.length > 0
+      ? doctor.chambers
+      : [
+          {
+            chamberName: doctor.chamberName,
+            chamberAddress: doctor.chamberAddress,
+            roomNo: doctor.roomNo,
+            visitingDays: doctor.visitingDays,
+            visitingHours: doctor.visitingHours,
+            serialPhone: doctor.serialPhone,
+            consultationFee: doctor.consultationFee,
+            partnerId: doctor.partnerId,
+            upazila: doctor.upazila,
+          },
+        ];
+
+    const { primaryChamber, noticeWithChambers } = serializeDoctorWithChambers(
+      chambersList,
+      doctor.notice
+    );
+
     const d = await prisma.doctor.create({
       data: {
         id: newDocId,
@@ -194,20 +216,20 @@ export async function addDoctorAction(
         department: doctor.department,
         degrees: doctor.degrees,
         designation: doctor.designation,
-        chamberName: doctor.chamberName,
-        chamberAddress: doctor.chamberAddress,
-        roomNo: doctor.roomNo || null,
-        visitingDays: doctor.visitingDays,
-        visitingHours: doctor.visitingHours,
-        serialPhone: doctor.serialPhone,
-        consultationFee: doctor.consultationFee || null,
+        chamberName: primaryChamber.chamberName,
+        chamberAddress: primaryChamber.chamberAddress,
+        roomNo: primaryChamber.roomNo || null,
+        visitingDays: primaryChamber.visitingDays,
+        visitingHours: primaryChamber.visitingHours,
+        serialPhone: primaryChamber.serialPhone,
+        consultationFee: primaryChamber.consultationFee || null,
         imageUrl: (await ensureStorageUrl(doctor.imageUrl, "doctors")) || null,
-        partnerId: doctor.partnerId || null,
-        upazila: doctor.upazila || "feni-sadar",
+        partnerId: primaryChamber.partnerId || doctor.partnerId || null,
+        upazila: primaryChamber.upazila || doctor.upazila || "feni-sadar",
         isActive: doctor.isActive ?? true,
         availableToday: doctor.availableToday ?? true,
         onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
-        notice: doctor.notice ? doctor.notice.trim() || null : null,
+        notice: noticeWithChambers || null,
       },
       select: DOCTOR_FULL_SELECT_FIELDS,
     });
@@ -256,6 +278,27 @@ export async function updateDoctorAction(
       }
     }
 
+    let finalNotice = doctor.notice !== undefined ? (doctor.notice ? doctor.notice.trim() || null : null) : undefined;
+    let primaryChamberFields: Prisma.DoctorUncheckedUpdateInput = {};
+    if (doctor.chambers && doctor.chambers.length > 0) {
+      const serialized = serializeDoctorWithChambers(
+        doctor.chambers,
+        doctor.notice !== undefined ? doctor.notice : undefined
+      );
+      finalNotice = serialized.noticeWithChambers || null;
+      primaryChamberFields = {
+        chamberName: serialized.primaryChamber.chamberName,
+        chamberAddress: serialized.primaryChamber.chamberAddress,
+        roomNo: serialized.primaryChamber.roomNo || null,
+        visitingDays: serialized.primaryChamber.visitingDays,
+        visitingHours: serialized.primaryChamber.visitingHours,
+        serialPhone: serialized.primaryChamber.serialPhone,
+        consultationFee: serialized.primaryChamber.consultationFee || null,
+        ...(serialized.primaryChamber.partnerId !== undefined && { partnerId: serialized.primaryChamber.partnerId || null }),
+        ...(serialized.primaryChamber.upazila !== undefined && { upazila: serialized.primaryChamber.upazila || "feni-sadar" }),
+      };
+    }
+
     await prisma.doctor.update({
       where: { id },
       data: {
@@ -273,6 +316,7 @@ export async function updateDoctorAction(
         ...(doctor.visitingHours !== undefined && { visitingHours: doctor.visitingHours }),
         ...(doctor.serialPhone !== undefined && { serialPhone: doctor.serialPhone }),
         ...(doctor.consultationFee !== undefined && { consultationFee: doctor.consultationFee || null }),
+        ...primaryChamberFields,
         ...(doctor.imageUrl !== undefined && { imageUrl: (await ensureStorageUrl(doctor.imageUrl, "doctors", id)) || null }),
         ...(doctor.partnerId !== undefined && { partnerId: doctor.partnerId || null }),
         ...(doctor.upazila !== undefined && { upazila: doctor.upazila || "feni-sadar" }),
@@ -281,7 +325,7 @@ export async function updateDoctorAction(
         ...(doctor.onLeaveUntil !== undefined && {
           onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
         }),
-        ...(doctor.notice !== undefined && { notice: doctor.notice ? doctor.notice.trim() || null : null }),
+        ...(finalNotice !== undefined && { notice: finalNotice }),
       },
     });
 

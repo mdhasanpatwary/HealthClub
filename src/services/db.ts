@@ -218,7 +218,8 @@ export interface PublicMemberVerification {
 
 // Initial seed data from verified Feni Sadar partners
 export { initialPartners } from "@/data/initialPartnersData";
-
+export type { DoctorChamberItem } from "@/lib/doctorChamberUtils";
+import type { DoctorChamberItem } from "@/lib/doctorChamberUtils";
 
 export interface Doctor {
   id: string;
@@ -243,6 +244,7 @@ export interface Doctor {
   availableToday?: boolean;
   onLeaveUntil?: string;
   notice?: string;
+  chambers?: DoctorChamberItem[];
   createdAt?: string;
   updatedAt?: string;
 }

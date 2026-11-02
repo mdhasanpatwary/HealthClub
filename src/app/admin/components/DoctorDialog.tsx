@@ -6,6 +6,9 @@ import { Input } from "@/components/ui/input";
 import { ImageUpload } from "@/components/ui/ImageUpload";
 import { Doctor } from "@/services/db";
 import { generateDoctorSlug } from "@/lib/slugify";
+import { DoctorChamberItem } from "@/lib/doctorChamberUtils";
+import { DoctorChambersEditor } from "./DoctorChambersEditor";
+import { Building2 } from "lucide-react";
 
 export interface DoctorFormData {
   name: string;
@@ -28,6 +31,7 @@ export interface DoctorFormData {
   availableToday: boolean;
   onLeaveUntil: string;
   notice: string;
+  chambers: DoctorChamberItem[];
 }
 
 interface DoctorDialogProps {
@@ -35,7 +39,7 @@ interface DoctorDialogProps {
   onClose: () => void;
   editingDoctor: Doctor | null;
   newDoctor: DoctorFormData;
-  setNewDoctor: (doc: DoctorFormData) => void;
+  setNewDoctor: React.Dispatch<React.SetStateAction<DoctorFormData>> | ((doc: DoctorFormData) => void);
   onSubmit: (e: React.FormEvent) => void;
   t?: (key: string) => string;
 }
@@ -205,6 +209,11 @@ export function DoctorDialog({
             />
           </div>
 
+          <div className="pt-2 border-t border-border flex items-center gap-2 text-xs font-bold text-foreground">
+            <Building2 className="h-4 w-4 text-primary" />
+            <span>প্রধান চেম্বারের বিবরণ (চেম্বার ১)</span>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="admin-doc-chambername" className="text-xs font-semibold text-secondary cursor-pointer">চেম্বারের নাম *</label>
@@ -316,6 +325,27 @@ export function DoctorDialog({
               />
             </div>
           </div>
+
+          {/* Multi-Chamber Support: Additional Chambers */}
+          <DoctorChambersEditor
+            additionalChambers={newDoctor.chambers ? newDoctor.chambers.slice(1) : []}
+            onChange={(additional) => {
+              const primaryChamber = {
+                chamberName: newDoctor.chamberName,
+                chamberAddress: newDoctor.chamberAddress,
+                roomNo: newDoctor.roomNo,
+                visitingDays: newDoctor.visitingDays,
+                visitingHours: newDoctor.visitingHours,
+                serialPhone: newDoctor.serialPhone,
+                consultationFee: newDoctor.consultationFee,
+                upazila: newDoctor.upazila,
+              };
+              setNewDoctor({
+                ...newDoctor,
+                chambers: [primaryChamber, ...additional],
+              });
+            }}
+          />
 
           {/* Availability & Chamber Notices Section */}
           <div className="p-4 bg-muted/20 border border-border/80 rounded-2xl space-y-4">

@@ -14,6 +14,8 @@ import {
 } from "@/app/actions/doctorActions";
 import { useDebounce } from "@/hooks/useDebounce";
 import { logger } from "@/lib/logger";
+import { getDoctorChambers, type DoctorChamberItem } from "@/lib/doctorChamberUtils";
+import type { DoctorFormData } from "../components/DoctorDialog";
 
 export function useAdminDoctors() {
   const [loading, setLoading] = useState(true);
@@ -31,7 +33,7 @@ export function useAdminDoctors() {
   const [isDoctorOpen, setIsDoctorOpen] = useState(false);
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
 
-  const [newDoctor, setNewDoctor] = useState({
+  const [newDoctor, setNewDoctor] = useState<DoctorFormData>({
     name: "",
     nameEn: "",
     slug: "",
@@ -52,6 +54,7 @@ export function useAdminDoctors() {
     availableToday: true,
     onLeaveUntil: "",
     notice: "",
+    chambers: [] as DoctorChamberItem[],
   });
 
   const loadDoctors = useCallback(async () => {
@@ -112,12 +115,14 @@ export function useAdminDoctors() {
       availableToday: true,
       onLeaveUntil: "",
       notice: "",
+      chambers: [],
     });
     setIsDoctorOpen(true);
   };
 
   const handleEditDoctor = async (doc: Doctor) => {
     setEditingDoctor(doc);
+    const docChambers = getDoctorChambers(doc);
     setNewDoctor({
       name: doc.name,
       nameEn: doc.nameEn || "",
@@ -139,6 +144,7 @@ export function useAdminDoctors() {
       availableToday: doc.availableToday !== false,
       onLeaveUntil: doc.onLeaveUntil ? doc.onLeaveUntil.slice(0, 10) : "",
       notice: doc.notice || "",
+      chambers: docChambers,
     });
     setIsDoctorOpen(true);
 

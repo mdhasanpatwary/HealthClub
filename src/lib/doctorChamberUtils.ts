@@ -1,0 +1,176 @@
+export interface DoctorChamberItem {
+  id?: string;
+  chamberName: string;
+  chamberAddress: string;
+  roomNo?: string;
+  visitingDays: string;
+  visitingHours: string;
+  serialPhone: string;
+  consultationFee?: string;
+  partnerId?: string;
+  upazila?: string;
+  notice?: string;
+}
+
+const CHAMBERS_MARKER_REGEX = /<!--CHAMBERS:([\s\S]*?)-->/;
+
+export interface DoctorChamberSource {
+  chamberName?: string | null;
+  chamberAddress?: string | null;
+  roomNo?: string | null;
+  visitingDays?: string | null;
+  visitingHours?: string | null;
+  serialPhone?: string | null;
+  consultationFee?: string | null;
+  partnerId?: string | null;
+  upazila?: string | null;
+  notice?: string | null;
+  chambers?: unknown;
+}
+
+/**
+ * Strips the embedded multi-chamber JSON marker from notice text
+ * so end-users and admins only see the human-authored notice.
+ */
+export function cleanDoctorNotice(notice?: string | null): string | undefined {
+  if (!notice) return undefined;
+  const cleaned = notice.replace(CHAMBERS_MARKER_REGEX, "").trim();
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
+/**
+ * Extracts and normalizes all chambers for a doctor.
+ * Backward compatible:
+ * 1. Checks `doctor.chambers` if already parsed array.
+ * 2. Checks `doctor.notice` for embedded <!--CHAMBERS:[...]-->.
+ * 3. Falls back to root doctor chamber fields if only a single chamber exists.
+ */
+export function getDoctorChambers(
+  doctor?: DoctorChamberSource | null
+): DoctorChamberItem[] {
+  if (!doctor) return [];
+
+  // 1. Direct parsed chambers array on doctor object
+  if (Array.isArray(doctor.chambers) && doctor.chambers.length > 0) {
+    return doctor.chambers.filter(
+      (c) => Boolean(c && typeof c === "object" && c.chamberName?.trim())
+    );
+  }
+
+  // 2. Embedded JSON in doctor.notice
+  if (doctor.notice && CHAMBERS_MARKER_REGEX.test(doctor.notice)) {
+    try {
+      const match = doctor.notice.match(CHAMBERS_MARKER_REGEX);
+      if (match && match[1]) {
+        const parsed = JSON.parse(match[1]);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Graceful fallback to root fields if JSON parse fails
+    }
+  }
+
+  // 3. Fallback to primary root fields
+  if (doctor.chamberName || doctor.chamberAddress || doctor.serialPhone) {
+    return [
+      {
+        chamberName: doctor.chamberName || "",
+        chamberAddress: doctor.chamberAddress || "",
+        roomNo: doctor.roomNo || undefined,
+        visitingDays: doctor.visitingDays || "",
+        visitingHours: doctor.visitingHours || "",
+        serialPhone: doctor.serialPhone || "",
+        consultationFee: doctor.consultationFee || undefined,
+        partnerId: doctor.partnerId || undefined,
+        upazila: doctor.upazila || undefined,
+      },
+    ];
+  }
+
+  return [];
+}
+
+/**
+ * Serializes chambers with human notice text.
+ * Embeds the chambers JSON marker inside notice so it persists
+ * reliably across all database environments.
+ */
+export function serializeDoctorWithChambers(
+  chambers: DoctorChamberItem[],
+  humanNotice?: string | null
+): {
+  primaryChamber: DoctorChamberItem;
+  noticeWithChambers?: string;
+  chambers: DoctorChamberItem[];
+} {
+  const validChambers = (chambers || []).filter(
+    (c) => Boolean(c.chamberName?.trim())
+  );
+
+  const cleanHuman = cleanDoctorNotice(humanNotice) || "";
+
+  if (validChambers.length === 0) {
+    return {
+      primaryChamber: {
+        chamberName: "",
+        chamberAddress: "",
+        visitingDays: "",
+        visitingHours: "",
+        serialPhone: "",
+      },
+      noticeWithChambers: cleanHuman || undefined,
+      chambers: [],
+    };
+  }
+
+  const primaryChamber = validChambers[0];
+
+  // If there are multiple chambers, embed JSON in notice
+  if (validChambers.length > 1) {
+    const jsonMarker = `<!--CHAMBERS:${JSON.stringify(validChambers)}-->`;
+    const noticeWithChambers = cleanHuman
+      ? `${cleanHuman}\n\n${jsonMarker}`
+      : jsonMarker;
+
+    return {
+      primaryChamber,
+      noticeWithChambers,
+      chambers: validChambers,
+    };
+  }
+
+  return {
+    primaryChamber,
+    noticeWithChambers: cleanHuman || undefined,
+    chambers: validChambers,
+  };
+}
+
+/**
+ * Splits comma/slash separated phone numbers into a trimmed, deduplicated string array.
+ * Deduplicates by both exact match and numeric digit sequences to eliminate
+ * formatting variations of the same phone number.
+ */
+export function parseChamberPhones(phoneStr?: string | null): string[] {
+  if (!phoneStr) return [];
+  const rawList = phoneStr
+    .split(/[,/|]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const seen = new Set<string>();
+  const uniquePhones: string[] = [];
+
+  for (const phone of rawList) {
+    const digits = phone.replace(/[^0-9]/g, "");
+    const key = digits.length >= 7 ? digits : phone;
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniquePhones.push(phone);
+    }
+  }
+
+  return uniquePhones;
+}

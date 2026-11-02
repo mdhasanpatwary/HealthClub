@@ -1,6 +1,7 @@
 import { Doctor } from "@/services/db";
 import { detectUpazilaFromText } from "@/data/feniLocations";
 import { generateDoctorSlug } from "@/lib/slugify";
+import { getDoctorChambers, cleanDoctorNotice } from "@/lib/doctorChamberUtils";
 
 /**
  * Full selection projection for single doctor profile view (/consultants/[slug]),
@@ -60,6 +61,7 @@ export const DOCTOR_CARD_SELECT_FIELDS = {
   upazila: true,
   isActive: true,
   availableToday: true,
+  notice: true,
 } as const;
 
 
@@ -131,7 +133,8 @@ export function formatDoctor(d: PrismaDoctorRecord): Doctor {
         ? d.onLeaveUntil
         : d.onLeaveUntil.toISOString().slice(0, 10)
       : undefined,
-    notice: d.notice || undefined,
+    notice: cleanDoctorNotice(d.notice),
+    chambers: getDoctorChambers(d),
     createdAt: d.createdAt
       ? typeof d.createdAt === "string"
         ? d.createdAt
