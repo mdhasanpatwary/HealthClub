@@ -22,9 +22,7 @@ import { DashboardProfileTab } from "./components/DashboardProfileTab";
 import { AddMemberTxDialog } from "./components/AddMemberTxDialog";
 import { OfflineCardBanner } from "./components/OfflineCardBanner";
 import {
-  saveOfflineMemberCard,
-  getOfflineMemberCard,
-  saveOfflineEmergencyDirectory,
+  saveOfflineMemberCard, getOfflineMemberCard, saveOfflineEmergencyDirectory,
 } from "@/lib/safeStorage";
 import { INITIAL_AMBULANCES, INITIAL_EMERGENCY_HOTLINES } from "@/data/emergencyData";
 
@@ -100,7 +98,17 @@ function DashboardContent() {
     Promise.resolve().then(async () => {
       if (!isMounted) return;
 
+      const queryMemberId = searchParams.get("memberId")?.trim();
       let currentUser = authStore.getCurrentUser();
+
+      if (queryMemberId && (!currentUser || currentUser.id !== queryMemberId)) {
+        const queryBootstrap = await getMemberDashboardBootstrapAction(queryMemberId).catch(() => null);
+        if (queryBootstrap?.user) {
+          currentUser = queryBootstrap.user;
+          authStore.setCurrentUser(currentUser);
+        }
+      }
+
       // If not in local storage (e.g. offline cold start), attempt to recover from IndexedDB or active session
       if (!currentUser) {
         const offlineCard = await getOfflineMemberCard();
@@ -118,15 +126,19 @@ function DashboardContent() {
         }
       }
 
+      const applyProfile = (m: Member) => {
+        setProfileName(m.name);
+        setProfileEmail(m.email || "");
+        setProfilePhone(m.phone);
+        setProfileAddress(m.address || "");
+        setProfileBirthDate(m.birthDate || "");
+        setProfileProfession(m.profession || "");
+        setProfilePictureUrl(m.profilePictureUrl || "");
+      };
+
       // Set initial cached state immediately for fast response
       setUser(currentUser);
-      setProfileName(currentUser.name);
-      setProfileEmail(currentUser.email || "");
-      setProfilePhone(currentUser.phone);
-      setProfileAddress(currentUser.address || "");
-      setProfileBirthDate(currentUser.birthDate || "");
-      setProfileProfession(currentUser.profession || "");
-      setProfilePictureUrl(currentUser.profilePictureUrl || "");
+      applyProfile(currentUser);
 
       // Ensure active member card and emergency directory are safely cached in IndexedDB
       saveOfflineMemberCard(currentUser).catch(() => {});
@@ -164,13 +176,7 @@ function DashboardContent() {
         setUser(activeUser);
         saveOfflineMemberCard(activeUser).catch(() => {});
 
-        setProfileName(activeUser.name);
-        setProfileEmail(activeUser.email || "");
-        setProfilePhone(activeUser.phone);
-        setProfileAddress(activeUser.address || "");
-        setProfileBirthDate(activeUser.birthDate || "");
-        setProfileProfession(activeUser.profession || "");
-        setProfilePictureUrl(activeUser.profilePictureUrl || "");
+        applyProfile(activeUser);
 
         const freshExpiry = new Date(activeUser.expiryDate);
         freshExpiry.setHours(0, 0, 0, 0);
@@ -191,7 +197,7 @@ function DashboardContent() {
     return () => {
       isMounted = false;
     };
-  }, [router]);
+  }, [router, searchParams]);
 
   // Load partners lazily only when opening the add transaction dialog
   useEffect(() => {
@@ -444,18 +450,12 @@ function DashboardContent() {
                   handleUpdateProfile={handleUpdateProfile}
                   profilePictureUrl={profilePictureUrl}
                   setProfilePictureUrl={setProfilePictureUrl}
-                  profileName={profileName}
-                  setProfileName={setProfileName}
-                  profilePhone={profilePhone}
-                  setProfilePhone={setProfilePhone}
-                  profileEmail={profileEmail}
-                  setProfileEmail={setProfileEmail}
-                  profileAddress={profileAddress}
-                  setProfileAddress={setProfileAddress}
-                  profileBirthDate={profileBirthDate}
-                  setProfileBirthDate={setProfileBirthDate}
-                  profileProfession={profileProfession}
-                  setProfileProfession={setProfileProfession}
+                  profileName={profileName} setProfileName={setProfileName}
+                  profilePhone={profilePhone} setProfilePhone={setProfilePhone}
+                  profileEmail={profileEmail} setProfileEmail={setProfileEmail}
+                  profileAddress={profileAddress} setProfileAddress={setProfileAddress}
+                  profileBirthDate={profileBirthDate} setProfileBirthDate={setProfileBirthDate}
+                  profileProfession={profileProfession} setProfileProfession={setProfileProfession}
                 />
               </TabsContent>
             </Tabs>
@@ -469,14 +469,10 @@ function DashboardContent() {
           isAddTxOpen={isAddTxOpen}
           setIsAddTxOpen={setIsAddTxOpen}
           handleAddMemberTransaction={handleAddMemberTransaction}
-          newTxPartnerId={newTxPartnerId}
-          setNewTxPartnerId={setNewTxPartnerId}
-          newTxAmount={newTxAmount}
-          setNewTxAmount={setNewTxAmount}
-          newTxDiscountPercent={newTxDiscountPercent}
-          setNewTxDiscountPercent={setNewTxDiscountPercent}
-          partners={partners}
-          addTxSubmitting={addTxSubmitting}
+          newTxPartnerId={newTxPartnerId} setNewTxPartnerId={setNewTxPartnerId}
+          newTxAmount={newTxAmount} setNewTxAmount={setNewTxAmount}
+          newTxDiscountPercent={newTxDiscountPercent} setNewTxDiscountPercent={setNewTxDiscountPercent}
+          partners={partners} addTxSubmitting={addTxSubmitting}
         />
       )}
     </div>

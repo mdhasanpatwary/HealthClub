@@ -32,6 +32,14 @@ export const authStore = {
     }
   },
 
+  clearCurrentUser(): void {
+    if (isClient) {
+      safeStorage.removeItem(KEYS.CURRENT_USER);
+      safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
+      window.dispatchEvent(new Event("auth-change"));
+    }
+  },
+
   async logout(): Promise<void> {
     if (isClient) {
       safeStorage.removeItem(KEYS.CURRENT_USER);

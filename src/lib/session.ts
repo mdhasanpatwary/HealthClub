@@ -230,8 +230,8 @@ export async function getSessionUser(): Promise<SessionPayload | null> {
   const session = await decrypt(sessionCookie);
   if (!session) return null;
 
-  // Immediate session invalidation for member (role "user") if suspended, banned, or deleted
-  if (session.role === "user" && session.userId) {
+  // Immediate session invalidation for member (role "user") if suspended, banned, or deleted (skip if admin is impersonating)
+  if (session.role === "user" && session.userId && !session.impersonatorAdminId) {
     const isValid = await verifyActiveMemberUser(session.userId);
     if (!isValid) {
       logger.warn(`[AUTH] Revoking invalid/suspended member session for userId: ${session.userId}`);

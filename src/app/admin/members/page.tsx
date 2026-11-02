@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { Member } from "@/services/db";
+import { authStore } from "@/services/authStore";
 import {
   getPaginatedMembersAction,
   getMemberProfilePictureAction,
@@ -11,6 +12,7 @@ import {
   updateMemberStatusAction,
   updateMemberTierAction,
 } from "@/app/actions/memberAdminActions";
+import { impersonateMemberAction } from "@/app/actions/memberImpersonationActions";
 import { addMemberAction } from "@/app/actions/memberActions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
@@ -35,6 +37,7 @@ export default function AdminMembersPage() {
   const [isMemberOpen, setIsMemberOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [viewingMember, setViewingMember] = useState<Member | null>(null);
+  const [viewingDashboardId, setViewingDashboardId] = useState<string | null>(null);
   const [newMember, setNewMember] = useState({
     name: "",
     phone: "",
@@ -265,6 +268,25 @@ export default function AdminMembersPage() {
     }
   };
 
+  const handleViewDashboard = async (m: Member) => {
+    setViewingDashboardId(m.id);
+    try {
+      const res = await impersonateMemberAction(m.id);
+      if (!res.success || !res.member) {
+        toast.error(res.error || "মেম্বার ড্যাশবোর্ডে প্রবেশ করতে সমস্যা হয়েছে।");
+        setViewingDashboardId(null);
+        return;
+      }
+
+      authStore.setCurrentUser(res.member);
+      toast.success(`${m.name}-এর ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...`);
+      window.location.href = "/dashboard";
+    } catch {
+      toast.error("সার্ভার ত্রুটি। দয়া করে আবার চেষ্টা করুন।");
+      setViewingDashboardId(null);
+    }
+  };
+
   if (loading) {
     return (
       <div className="space-y-4 animate-pulse">
@@ -331,6 +353,8 @@ export default function AdminMembersPage() {
         }}
 
         onViewMemberClick={setViewingMember}
+        onViewDashboard={handleViewDashboard}
+        viewingDashboardId={viewingDashboardId}
         onToggleStatus={handleToggleMemberStatus}
         onToggleTier={handleToggleMemberTier}
         onEditClick={handleOpenEditMember}
@@ -366,6 +390,8 @@ export default function AdminMembersPage() {
         <MemberDetailsDialog
           viewingMember={viewingMember}
           onClose={() => setViewingMember(null)}
+          onViewDashboard={handleViewDashboard}
+          viewingDashboardId={viewingDashboardId}
           onToggleStatus={handleToggleMemberStatus}
           onToggleTier={handleToggleMemberTier}
           onEditClick={(m) => {

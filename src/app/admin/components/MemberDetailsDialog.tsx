@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   User, Mail, Phone, Calendar, MapPin, Briefcase, CreditCard, ShieldCheck, Edit3, Heart,
-  History as HistoryIcon, ZoomIn, ExternalLink, Loader2, Crown, Sparkles
+  History as HistoryIcon, ZoomIn, ExternalLink, Loader2, Crown, Sparkles, LayoutDashboard
 } from "lucide-react";
 import { Member, Transaction } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -21,6 +21,8 @@ interface MemberDetailsDialogProps {
   onToggleStatus: (id: string) => void;
   onToggleTier?: (id: string, targetTier: "free" | "premium") => void;
   onEditClick: (member: Member) => void;
+  onViewDashboard?: (member: Member) => void;
+  viewingDashboardId?: string | null;
 }
 
 export function MemberDetailsDialog({
@@ -30,6 +32,8 @@ export function MemberDetailsDialog({
   onToggleStatus,
   onToggleTier,
   onEditClick,
+  onViewDashboard,
+  viewingDashboardId,
 }: MemberDetailsDialogProps) {
   const [isImagePreviewOpen, setIsImagePreviewOpen] = useState(false);
   const [fetchedPic, setFetchedPic] = useState<string | null>(null);
@@ -362,6 +366,21 @@ export function MemberDetailsDialog({
                 >
                   <ShieldCheck className="h-4 w-4" />
                   অনুমোদন করুন
+                </Button>
+              )}
+              {onViewDashboard && (
+                <Button
+                  type="button"
+                  onClick={() => onViewDashboard(viewingMember)}
+                  disabled={viewingDashboardId === viewingMember.id}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold gap-1.5 flex-1 cursor-pointer"
+                >
+                  {viewingDashboardId === viewingMember.id ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <LayoutDashboard className="h-4 w-4" />
+                  )}
+                  <span>ড্যাশবোর্ড দেখুন</span>
                 </Button>
               )}
               <div className="flex gap-2 flex-1 w-full">

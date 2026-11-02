@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Search, User, Edit3, Trash2, Download, Crown, Sparkles, Users } from "lucide-react";
+import { Search, User, Edit3, Trash2, Download, Crown, Sparkles, Users, LayoutDashboard, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -29,6 +29,8 @@ interface MembersTabProps {
   onStatusFilterChange?: (status: "all" | "active" | "inactive" | "pending_approval") => void;
   onNewMemberClick: () => void;
   onViewMemberClick: (m: Member) => void;
+  onViewDashboard?: (m: Member) => void;
+  viewingDashboardId?: string | null;
   onToggleStatus: (id: string) => void;
   onToggleTier?: (id: string, targetTier: "free" | "premium") => void;
   onEditClick: (m: Member) => void;
@@ -52,6 +54,8 @@ export function MembersTab({
   onStatusFilterChange,
   onNewMemberClick,
   onViewMemberClick,
+  onViewDashboard,
+  viewingDashboardId,
   onToggleStatus,
   onToggleTier,
   onEditClick,
@@ -367,6 +371,26 @@ export function MembersTab({
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end items-center gap-1">
+                        {onViewDashboard && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onViewDashboard(m);
+                            }}
+                            disabled={viewingDashboardId === m.id}
+                            title="ইউজার ড্যাশবোর্ড দেখুন (১-ক্লিক অ্যাক্সেস)"
+                            aria-label={`${m.name} এর ড্যাশবোর্ড দেখুন`}
+                            className="h-8 w-8 text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/40 cursor-pointer"
+                          >
+                            {viewingDashboardId === m.id ? (
+                              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+                            ) : (
+                              <LayoutDashboard className="h-4 w-4" />
+                            )}
+                          </Button>
+                        )}
                         <Button
                           variant="ghost"
                           size="sm"

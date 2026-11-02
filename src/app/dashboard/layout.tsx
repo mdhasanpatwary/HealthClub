@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getSessionUser } from "@/lib/session";
+import { MemberImpersonationBanner } from "@/components/dashboard/MemberImpersonationBanner";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "User Dashboard",
@@ -8,10 +11,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const session = await getSessionUser();
+  const isImpersonating = Boolean(session?.impersonatorAdminId);
+
+  let memberName = "";
+  if (isImpersonating && session?.userId) {
+    const m = await prisma.member.findUnique({
+      where: { id: session.userId },
+      select: { name: true },
+    });
+    memberName = m?.name || "";
+  }
+
+  return (
+    <>
+      {isImpersonating && (
+        <MemberImpersonationBanner
+          adminName={session?.impersonatorAdminName || "সুপার অ্যাডমিন"}
+          memberName={memberName}
+          memberId={session?.userId}
+        />
+      )}
+      {children}
+    </>
+  );
 }
