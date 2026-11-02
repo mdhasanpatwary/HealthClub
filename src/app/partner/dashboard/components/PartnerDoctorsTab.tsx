@@ -334,8 +334,17 @@ export function PartnerDoctorsTab({ partner }: PartnerDoctorsTabProps) {
                         </Badge>
                       </div>
 
-                      <div className="flex items-center gap-1.5 pt-0.5">
-                        <DoctorAvailabilityBadge doctor={doc} size="sm" />
+                      <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
+                        {!doc.isActive ? (
+                          <Badge
+                            variant="outline"
+                            className="bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30 text-[10px] font-semibold py-0.5 px-2"
+                          >
+                            এডমিন রিভিউ অপেক্ষমাণ
+                          </Badge>
+                        ) : (
+                          <DoctorAvailabilityBadge doctor={doc} size="sm" />
+                        )}
                       </div>
 
                       <p className="text-xs font-medium text-slate-600 dark:text-slate-300 line-clamp-2 break-words">

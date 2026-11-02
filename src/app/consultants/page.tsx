@@ -125,7 +125,7 @@ export default async function ConsultantsPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
             >
               <UserPlus className="h-4 w-4 text-primary transition-transform group-hover:scale-110" />
-              <span>আপনি কি একজন চিকিৎসক? চেম্বার যুক্ত করুন (ফ্রি)</span>
+              <span>নতুন ডাক্তার বা চেম্বার যুক্ত করুন (ফ্রি)</span>
               <ArrowRight className="h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

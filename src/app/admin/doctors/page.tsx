@@ -16,6 +16,10 @@ export default function AdminDoctorsPage() {
     setPageSize,
     doctorSearch,
     setDoctorSearch,
+    statusFilter,
+    setStatusFilter,
+    pendingCount,
+    processingId,
     isDoctorOpen,
     setIsDoctorOpen,
     editingDoctor,
@@ -24,6 +28,7 @@ export default function AdminDoctorsPage() {
     handleOpenNewDoctor,
     handleEditDoctor,
     handleSaveDoctor,
+    handleApproveDoctor,
     handleDeleteDoctor,
   } = useAdminDoctors();
 
@@ -34,6 +39,11 @@ export default function AdminDoctorsPage() {
 
   const onDelete = async (id: string, name: string) => {
     await handleDeleteDoctor(id, name);
+    window.dispatchEvent(new Event("admin-data-change"));
+  };
+
+  const onApprove = async (id: string, name: string) => {
+    await handleApproveDoctor(id, name);
     window.dispatchEvent(new Event("admin-data-change"));
   };
 
@@ -52,6 +62,11 @@ export default function AdminDoctorsPage() {
         }}
         doctorSearch={doctorSearch}
         setDoctorSearch={setDoctorSearch}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        pendingCount={pendingCount}
+        onApprove={onApprove}
+        processingId={processingId}
         onNewDoctorClick={handleOpenNewDoctor}
         onEditClick={handleEditDoctor}
         onDeleteClick={onDelete}

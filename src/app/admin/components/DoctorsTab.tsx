@@ -1,9 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Edit3, Trash2, Phone, Stethoscope, Download, UploadCloud } from "lucide-react";
+import {
+  Search,
+  Edit3,
+  Trash2,
+  Phone,
+  Stethoscope,
+  Download,
+  UploadCloud,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toBanglaNums } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -37,6 +49,11 @@ interface DoctorsTabProps {
   onPageSizeChange: (size: number) => void;
   doctorSearch: string;
   setDoctorSearch: (val: string) => void;
+  statusFilter?: "all" | "pending" | "active";
+  onStatusFilterChange?: (status: "all" | "pending" | "active") => void;
+  pendingCount?: number;
+  onApprove?: (id: string, name: string) => void;
+  processingId?: string | null;
   onNewDoctorClick: () => void;
   onEditClick: (doc: Doctor) => void;
   onDeleteClick: (id: string, name: string) => void;
@@ -53,6 +70,11 @@ export function DoctorsTab({
   onPageSizeChange,
   doctorSearch,
   setDoctorSearch,
+  statusFilter = "all",
+  onStatusFilterChange,
+  pendingCount = 0,
+  onApprove,
+  processingId = null,
   onNewDoctorClick,
   onEditClick,
   onDeleteClick,
@@ -133,6 +155,87 @@ export function DoctorsTab({
         </CardHeader>
 
       <CardContent className="p-0">
+        {/* Status Filters and Notification Ribbon */}
+        {onStatusFilterChange && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-border bg-muted/20">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-background/80 rounded-xl border border-border/80 w-fit">
+              <Button
+                type="button"
+                variant={statusFilter === "all" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => {
+                  onStatusFilterChange("all");
+                  onPageChange(1);
+                }}
+                className={`text-xs h-7 px-3 rounded-lg cursor-pointer transition-colors ${
+                  statusFilter === "all" ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                সকল ডাক্তার ({toBanglaNums(totalItems)})
+              </Button>
+              <Button
+                type="button"
+                variant={statusFilter === "pending" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => {
+                  onStatusFilterChange("pending");
+                  onPageChange(1);
+                }}
+                className={`text-xs h-7 px-3 rounded-lg cursor-pointer transition-colors flex items-center gap-1.5 ${
+                  statusFilter === "pending"
+                    ? "bg-amber-600 text-white hover:bg-amber-700"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span>রিভিউ অপেক্ষমাণ</span>
+                {pendingCount > 0 && (
+                  <span
+                    className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      statusFilter === "pending"
+                        ? "bg-white text-amber-700"
+                        : "bg-amber-500/20 text-amber-700 dark:text-amber-300"
+                    }`}
+                  >
+                    {toBanglaNums(pendingCount)}
+                  </span>
+                )}
+              </Button>
+              <Button
+                type="button"
+                variant={statusFilter === "active" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => {
+                  onStatusFilterChange("active");
+                  onPageChange(1);
+                }}
+                className={`text-xs h-7 px-3 rounded-lg cursor-pointer transition-colors ${
+                  statusFilter === "active"
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                অনুমোদিত ও লাইভ
+              </Button>
+            </div>
+
+            {pendingCount > 0 && statusFilter !== "pending" && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  onStatusFilterChange("pending");
+                  onPageChange(1);
+                }}
+                className="text-xs h-7 text-amber-700 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 font-semibold gap-1.5 cursor-pointer"
+              >
+                <AlertCircle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                <span>{toBanglaNums(pendingCount)}টি আবেদন পর্যালোচনার অপেক্ষায়</span>
+              </Button>
+            )}
+          </div>
+        )}
+
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
@@ -151,6 +254,9 @@ export function DoctorsTab({
                 </TableHead>
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">
                   সিরিয়াল নম্বর
+                </TableHead>
+                <TableHead className="font-semibold text-secondary whitespace-nowrap">
+                  স্ট্যাটাস
                 </TableHead>
                 <TableHead className="font-semibold text-secondary text-right whitespace-nowrap">
                   অ্যাকশন
@@ -184,6 +290,9 @@ export function DoctorsTab({
                     </TableCell>
                     <TableCell>
                       <Skeleton className="h-4 w-24 font-mono" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-5 w-20 rounded-full" />
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
@@ -235,8 +344,47 @@ export function DoctorsTab({
                         <span>{doc.serialPhone}</span>
                       </div>
                     </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {doc.isActive ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                          অনুমোদিত
+                        </span>
+                      ) : (
+                        <div className="space-y-1 max-w-[150px]">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
+                            রিভিউ অপেক্ষমাণ
+                          </span>
+                          {doc.notice && (
+                            <p
+                              className="text-[10px] text-muted-foreground line-clamp-1 truncate"
+                              title={doc.notice}
+                            >
+                              {doc.notice}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
+                      <div className="flex justify-end items-center gap-1">
+                        {!doc.isActive && onApprove && (
+                          <Button
+                            size="sm"
+                            onClick={() => onApprove(doc.id, doc.name)}
+                            disabled={processingId === doc.id}
+                            className="h-8 px-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1 cursor-pointer shrink-0"
+                            title="অনুমোদন করে মূল ডিরেক্টরিতে যোগ করুন"
+                          >
+                            {processingId === doc.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                            )}
+                            <span>অনুমোদন</span>
+                          </Button>
+                        )}
                         <Button
                           variant="ghost"
                           size="icon"
@@ -261,7 +409,7 @@ export function DoctorsTab({
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                     কোনো ডাক্তার পাওয়া যায়নি
                   </TableCell>
                 </TableRow>

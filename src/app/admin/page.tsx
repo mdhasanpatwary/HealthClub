@@ -104,13 +104,17 @@ export default function AdminDashboardPage() {
       color: "purple",
     },
     {
-      title: "ডাক্তার তালিকা",
-      description: "বিশেষজ্ঞ ডাক্তার ও কনসালট্যান্টদের তালিকা ও চেম্বার শিডিউল",
+      title: "ডাক্তার ও চেম্বার তালিকা",
+      description: "বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও আবেদন পর্যালোচনা",
       href: "/admin/doctors",
       icon: Stethoscope,
-      count: doctorData.doctors.length,
+      count: doctorData.totalItems || doctorData.doctors.length,
       countLabel: "জন ডাক্তার",
-      badge: null,
+      badge:
+        doctorData.pendingCount > 0
+          ? `${toBanglaNums(doctorData.pendingCount)}টি আবেদন বাকি`
+          : null,
+      badgeColor: "amber",
       color: "blue",
     },
     {

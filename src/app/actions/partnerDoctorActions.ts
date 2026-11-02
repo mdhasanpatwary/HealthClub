@@ -8,6 +8,7 @@ import { logger } from "@/lib/logger";
 import { updateTag, revalidateTag, revalidatePath } from "next/cache";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
+import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 
 import {
   formatDoctor,
@@ -320,6 +321,7 @@ export async function addPartnerDoctorAction(
     const baseSlug = generateDoctorSlug(input.name.trim(), input.nameEn?.trim()) || `doc-${newDocId.replace(/^doc_/, "")}`;
     const disambiguator = input.specialty.trim() || input.department.trim() || undefined;
     const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
+    const partnerNotice = `[পার্টনার আবেদন: ${partner.name}]${input.notice ? ` | ${input.notice.trim()}` : ""}`;
     const created = await prisma.doctor.create({
       data: {
         id: newDocId,
@@ -340,12 +342,22 @@ export async function addPartnerDoctorAction(
         imageUrl: (await ensureStorageUrl(input.imageUrl?.trim(), "doctors")) || null,
         partnerId,
         upazila: input.upazila || partner.upazila || "feni-sadar",
-        isActive: input.isActive ?? true,
-        availableToday: input.availableToday ?? true,
+        isActive: false, // In admin review until approved
+        availableToday: false,
         onLeaveUntil: input.onLeaveUntil ? new Date(input.onLeaveUntil) : null,
-        notice: input.notice ? input.notice.trim() || null : null,
+        notice: partnerNotice,
       },
     });
+
+    try {
+      broadcastAdminAlert({
+        category: "partner_request",
+        titleBn: `পার্টনার চেম্বার আবেদন: ${input.name.trim()} (${partner.name})`,
+        titleEn: `Partner doctor chamber submission: ${input.name.trim()} (${partner.name})`,
+        id: newDocId,
+        timestamp: new Date().toISOString(),
+      });
+    } catch {}
 
     revalidateDoctorCaches(resolvedSlug);
     return {

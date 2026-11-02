@@ -24,6 +24,7 @@ export interface DoctorFormData {
   consultationFee: string;
   imageUrl: string;
   upazila: string;
+  isActive: boolean;
   availableToday: boolean;
   onLeaveUntil: string;
   notice: string;
@@ -366,6 +367,29 @@ export function DoctorDialog({
                 value={newDoctor.notice}
                 onChange={(e) => setNewDoctor({ ...newDoctor, notice: e.target.value })}
                 className="border-border bg-background"
+              />
+            </div>
+          </div>
+
+          {/* Status & Review Approval Section */}
+          <div className="p-4 bg-primary/5 border border-primary/20 rounded-2xl space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <label htmlFor="admin-doc-is-active" className="text-xs font-bold text-foreground block cursor-pointer">
+                  মূল ডিরেক্টরিতে প্রকাশিত (Active / Approved)
+                </label>
+                <span className="text-[10px] text-muted-foreground">
+                  {newDoctor.isActive
+                    ? "অনুমোদিত — রোগীরা সরাসরি মূল ডিরেক্টরি ও সার্চে এই চিকিৎসকের চেম্বার তথ্য দেখতে পাবেন"
+                    : "যাচাইাধীন (অপেক্ষমাণ) — ডিরেক্টরিতে এখনও প্রকাশিত হয়নি, এডমিন অনুমোদনের অপেক্ষায়"}
+                </span>
+              </div>
+              <input
+                id="admin-doc-is-active"
+                type="checkbox"
+                checked={newDoctor.isActive}
+                onChange={(e) => setNewDoctor({ ...newDoctor, isActive: e.target.checked })}
+                className="h-5 w-5 rounded border-border text-primary focus:ring-primary cursor-pointer accent-primary"
               />
             </div>
           </div>

@@ -6,6 +6,7 @@ import { logger } from "@/lib/logger";
 
 export interface AdminBadgeCounts {
   doctorsCount: number;
+  pendingDoctorsCount: number;
   pendingPartnerRequests: number;
   pendingRenewals: number;
   contactMessagesCount: number;
@@ -13,6 +14,7 @@ export interface AdminBadgeCounts {
 
 const DEFAULT_COUNTS: AdminBadgeCounts = {
   doctorsCount: 0,
+  pendingDoctorsCount: 0,
   pendingPartnerRequests: 0,
   pendingRenewals: 0,
   contactMessagesCount: 0,
@@ -29,9 +31,10 @@ export async function getAdminCountsAction(): Promise<AdminBadgeCounts> {
   }
 
   try {
-    const [doctorsCount, pendingPartnerRequests, pendingRenewals, contactMessagesCount] =
+    const [doctorsCount, pendingDoctorsCount, pendingPartnerRequests, pendingRenewals, contactMessagesCount] =
       await Promise.all([
         prisma.doctor.count(),
+        prisma.doctor.count({ where: { isActive: false } }),
         prisma.partnerRequest.count({ where: { status: "pending" } }),
         prisma.member.count({ where: { renewalStatus: "pending" } }),
         prisma.contactMessage.count(),
@@ -39,6 +42,7 @@ export async function getAdminCountsAction(): Promise<AdminBadgeCounts> {
 
     return {
       doctorsCount,
+      pendingDoctorsCount,
       pendingPartnerRequests,
       pendingRenewals,
       contactMessagesCount,

@@ -9,6 +9,8 @@ import {
   updateDoctorAction,
   addDoctorAction,
   deleteDoctorAction,
+  approveDoctorAction,
+  rejectDoctorAction,
 } from "@/app/actions/doctorActions";
 import { useDebounce } from "@/hooks/useDebounce";
 import { logger } from "@/lib/logger";
@@ -21,6 +23,9 @@ export function useAdminDoctors() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [doctorSearch, setDoctorSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active">("all");
+  const [pendingCount, setPendingCount] = useState(0);
+  const [processingId, setProcessingId] = useState<string | null>(null);
   const debouncedSearch = useDebounce(doctorSearch, 300);
 
   const [isDoctorOpen, setIsDoctorOpen] = useState(false);
@@ -43,6 +48,7 @@ export function useAdminDoctors() {
     consultationFee: "",
     imageUrl: "",
     upazila: "feni-sadar",
+    isActive: true,
     availableToday: true,
     onLeaveUntil: "",
     notice: "",
@@ -50,21 +56,25 @@ export function useAdminDoctors() {
 
   const loadDoctors = useCallback(async () => {
     try {
+      const activeParam =
+        statusFilter === "pending" ? false : statusFilter === "active" ? true : undefined;
       const res = await getPaginatedDoctorsAdminAction({
         page,
         pageSize,
         search: debouncedSearch,
+        isActive: activeParam,
       });
       setDoctors(res.data);
       setTotalItems(res.totalItems);
       setTotalPages(res.totalPages);
+      setPendingCount(res.pendingCount ?? 0);
     } catch (error) {
       logger.error("Failed to load admin doctors:", error);
       toast.error("ডাক্তারদের তথ্য লোড করতে সমস্যা হয়েছে।");
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, debouncedSearch]);
+  }, [page, pageSize, debouncedSearch, statusFilter]);
 
   useEffect(() => {
     let isMounted = true;
@@ -98,6 +108,7 @@ export function useAdminDoctors() {
       consultationFee: "",
       imageUrl: "",
       upazila: "feni-sadar",
+      isActive: true,
       availableToday: true,
       onLeaveUntil: "",
       notice: "",
@@ -124,6 +135,7 @@ export function useAdminDoctors() {
       consultationFee: doc.consultationFee || "",
       imageUrl: doc.imageUrl || "",
       upazila: doc.upazila || "feni-sadar",
+      isActive: doc.isActive !== false,
       availableToday: doc.availableToday !== false,
       onLeaveUntil: doc.onLeaveUntil ? doc.onLeaveUntil.slice(0, 10) : "",
       notice: doc.notice || "",
@@ -163,10 +175,7 @@ export function useAdminDoctors() {
           toast.error(res.error || "আপডেট ব্যর্থ হয়েছে।");
         }
       } else {
-        const res = await addDoctorAction({
-          ...newDoctor,
-          isActive: true,
-        });
+        const res = await addDoctorAction(newDoctor);
         if (res.success) {
           toast.success("নতুন ডাক্তার সফলভাবে যুক্ত হয়েছে!");
           setIsDoctorOpen(false);
@@ -178,6 +187,47 @@ export function useAdminDoctors() {
     } catch (error) {
       logger.error("Error saving doctor:", error);
       toast.error("প্রক্রিয়াটি সম্পন্ন করতে সমস্যা হয়েছে।");
+    }
+  };
+
+  const handleApproveDoctor = async (id: string, name: string) => {
+    if (processingId) return;
+    setProcessingId(id);
+    try {
+      const res = await approveDoctorAction(id);
+      if (res.success) {
+        toast.success(res.message || `"${name}" সফলভাবে অনুমোদিত হয়েছে এবং মূল ডিরেক্টরিতে যুক্ত করা হয়েছে!`);
+        await loadDoctors();
+        window.dispatchEvent(new Event("admin-data-change"));
+      } else {
+        toast.error(res.error || "অনুমোদন ব্যর্থ হয়েছে।");
+      }
+    } catch (error) {
+      logger.error("Error approving doctor:", error);
+      toast.error("সার্ভার ত্রুটি।");
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  const handleRejectDoctor = async (id: string, name: string) => {
+    if (processingId) return;
+    if (!confirm(`আপনি কি নিশ্চিতভাবে "${name}" ডাক্তারের আবেদনটি বাতিল করতে চান?`)) return;
+    setProcessingId(id);
+    try {
+      const res = await rejectDoctorAction(id);
+      if (res.success) {
+        toast.success(`"${name}" এর আবেদন সফলভাবে বাতিল করা হয়েছে।`);
+        await loadDoctors();
+        window.dispatchEvent(new Event("admin-data-change"));
+      } else {
+        toast.error(res.error || "বাতিল করতে সমস্যা হয়েছে।");
+      }
+    } catch (error) {
+      logger.error("Error rejecting doctor:", error);
+      toast.error("সার্ভার ত্রুটি।");
+    } finally {
+      setProcessingId(null);
     }
   };
 
@@ -209,6 +259,10 @@ export function useAdminDoctors() {
     setPageSize,
     doctorSearch,
     setDoctorSearch,
+    statusFilter,
+    setStatusFilter,
+    pendingCount,
+    processingId,
     isDoctorOpen,
     setIsDoctorOpen,
     editingDoctor,
@@ -217,6 +271,8 @@ export function useAdminDoctors() {
     handleOpenNewDoctor,
     handleEditDoctor,
     handleSaveDoctor,
+    handleApproveDoctor,
+    handleRejectDoctor,
     handleDeleteDoctor,
     loadDoctors,
   };

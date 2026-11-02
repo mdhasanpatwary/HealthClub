@@ -5,7 +5,7 @@ import { Prisma } from "@/generated/client/client";
 import { Doctor, initialDoctors } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { ensureStorageUrl } from "@/services/storageService";
@@ -65,9 +65,13 @@ export interface GetPaginatedDoctorsAdminParams {
   isActive?: boolean;
 }
 
+export interface PaginatedDoctorsAdminResult extends PaginatedResult<Doctor> {
+  pendingCount: number;
+}
+
 export async function getPaginatedDoctorsAdminAction(
   params?: GetPaginatedDoctorsAdminParams
-): Promise<PaginatedResult<Doctor>> {
+): Promise<PaginatedDoctorsAdminResult> {
   if (!await verifyDoctorAdmin()) {
     return {
       data: [],
@@ -75,6 +79,7 @@ export async function getPaginatedDoctorsAdminAction(
       totalPages: 1,
       currentPage: 1,
       pageSize: params?.pageSize || 10,
+      pendingCount: 0,
     };
   }
 
@@ -110,7 +115,7 @@ export async function getPaginatedDoctorsAdminAction(
   }
 
   try {
-    const [totalItems, data] = await Promise.all([
+    const [totalItems, data, pendingCount] = await Promise.all([
       prisma.doctor.count({ where }),
       prisma.doctor.findMany({
         where,
@@ -122,6 +127,7 @@ export async function getPaginatedDoctorsAdminAction(
           imageUrl: false,
         },
       }),
+      prisma.doctor.count({ where: { isActive: false } }),
     ]);
 
     return {
@@ -130,10 +136,11 @@ export async function getPaginatedDoctorsAdminAction(
       totalPages: Math.max(1, Math.ceil(totalItems / pageSize)),
       currentPage: page,
       pageSize,
+      pendingCount,
     };
   } catch (error) {
     logger.error("Error in getPaginatedDoctorsAdminAction:", error);
-    return { data: [], totalItems: 0, totalPages: 1, currentPage: 1, pageSize };
+    return { data: [], totalItems: 0, totalPages: 1, currentPage: 1, pageSize, pendingCount: 0 };
   }
 }
 
@@ -288,6 +295,67 @@ export async function updateDoctorAction(
 }
 
 /**
+ * Admin action to approve a pending doctor and publish to the main directory.
+ */
+export async function approveDoctorAction(
+  id: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  if (!await verifyDoctorAdmin()) {
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+  }
+
+  try {
+    const existing = await prisma.doctor.findUnique({
+      where: { id },
+      select: { id: true, name: true, slug: true, notice: true },
+    });
+
+    if (!existing) {
+      return { success: false, error: "ডাক্তারের তথ্য খুঁজে পাওয়া যায়নি।" };
+    }
+
+    let updatedNotice = existing.notice;
+    if (updatedNotice && updatedNotice.startsWith("[নতুন রেজিস্ট্রেশন আবেদন]")) {
+      updatedNotice = updatedNotice.replace("[নতুন রেজিস্ট্রেশন আবেদন]", "[ভেরিফাইড]");
+    }
+
+    await prisma.doctor.update({
+      where: { id },
+      data: {
+        isActive: true,
+        availableToday: true,
+        notice: updatedNotice,
+      },
+    });
+
+    updateTag(DOCTORS_TAG);
+    updateTag("admin-stats");
+    revalidatePath("/consultants");
+    revalidatePath("/admin/doctors");
+    if (existing.slug) {
+      revalidatePath(`/consultants/${existing.slug}`);
+    }
+
+    return {
+      success: true,
+      message: `"${existing.name}" সফলভাবে অনুমোদিত হয়েছে এবং মূল ডিরেক্টরিতে যুক্ত করা হয়েছে!`,
+    };
+  } catch (error) {
+    logger.error("Error in approveDoctorAction:", error);
+    return { success: false, error: "ডাক্তার অনুমোদন করতে সমস্যা হয়েছে।" };
+  }
+}
+
+/**
+ * Admin action to reject a pending doctor application.
+ */
+export async function rejectDoctorAction(
+  id: string
+): Promise<{ success: boolean; error?: string }> {
+  return deleteDoctorAction(id);
+}
+
+/**
  * Admin action to delete a doctor.
  */
 export async function deleteDoctorAction(id: string): Promise<{ success: boolean; error?: string }> {
@@ -301,6 +369,8 @@ export async function deleteDoctorAction(id: string): Promise<{ success: boolean
     });
     updateTag(DOCTORS_TAG);
     updateTag("admin-stats");
+    revalidatePath("/consultants");
+    revalidatePath("/admin/doctors");
     return { success: true };
   } catch (error) {
     logger.error("Error in deleteDoctorAction:", error);
