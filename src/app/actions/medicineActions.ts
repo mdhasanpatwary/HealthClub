@@ -206,31 +206,87 @@ export async function getAllMedicinesAction(): Promise<MedicineGuideItem[]> {
 }
 
 /**
+ * Internal cached helper for a single medicine guide by slug.
+ */
+const fetchCachedMedicineBySlug = unstable_cache(
+  async (targetSlug: string): Promise<MedicineGuideItem | null> => {
+    try {
+      const record = await prisma.medicine.findUnique({
+        where: { slug: targetSlug, isActive: true },
+      });
+      if (record) return formatMedicineFromDb(record);
+    } catch (error) {
+      logger.error(`[MedicineActions] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, error);
+    }
+    const fallback = await getFallbackSeedData();
+    return fallback.find((m) => m.slug === targetSlug) ?? null;
+  },
+  ["medicine-by-slug-v3"],
+  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
+);
+
+/**
  * Returns a single medicine guide by its unique slug.
  */
 export async function getMedicineBySlugAction(
   slug: string
 ): Promise<MedicineGuideItem | null> {
   const normalized = decodeURIComponent(slug).trim().toLowerCase();
-  const getCached = unstable_cache(
-    async (targetSlug: string): Promise<MedicineGuideItem | null> => {
-      try {
-        const record = await prisma.medicine.findUnique({
-          where: { slug: targetSlug, isActive: true },
-        });
-        if (record) return formatMedicineFromDb(record);
-      } catch (error) {
-        logger.error(`[MedicineActions] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, error);
-      }
-      const fallback = await getFallbackSeedData();
-      return fallback.find((m) => m.slug === targetSlug) ?? null;
-    },
-    [`medicine-slug-v2-${normalized}`],
-    { tags: [MEDICINES_CACHE_TAG, `medicine-${normalized}`], revalidate: false }
-  );
-
-  return getCached(normalized);
+  return fetchCachedMedicineBySlug(normalized);
 }
+
+/**
+ * Internal cached helper for related medicine items.
+ */
+const fetchCachedRelatedMedicines = unstable_cache(
+  async (currentSlug: string, category?: string, count: number = 3): Promise<MedicineGuideItem[]> => {
+    try {
+      const records = await prisma.medicine.findMany({
+        where: {
+          isActive: true,
+          slug: { not: currentSlug },
+          ...(category ? { category } : {}),
+        },
+        take: count,
+        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+      });
+
+      if (records.length < count) {
+        const needed = count - records.length;
+        const existingSlugs = [currentSlug, ...records.map((r) => r.slug)];
+        const fallbackRecords = await prisma.medicine.findMany({
+          where: {
+            isActive: true,
+            slug: { notIn: existingSlugs },
+          },
+          take: needed,
+          orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+        });
+        records.push(...fallbackRecords);
+      }
+
+      if (records.length > 0) {
+        return records.map(formatMedicineFromDb);
+      }
+    } catch (error) {
+      logger.error("[MedicineActions] Failed to fetch related medicines:", error);
+    }
+
+    const fallback = await getFallbackSeedData();
+    const related = fallback
+      .filter((m) => m.slug !== currentSlug && (!category || m.category === category))
+      .slice(0, count);
+    if (related.length < count) {
+      const needed = count - related.length;
+      const existingSlugs = new Set([currentSlug, ...related.map((r) => r.slug)]);
+      const remaining = fallback.filter((m) => !existingSlugs.has(m.slug)).slice(0, needed);
+      related.push(...remaining);
+    }
+    return related;
+  },
+  ["related-medicines-v3"],
+  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
+);
 
 /**
  * Returns related medicine items, prioritizing the same category.
@@ -240,34 +296,5 @@ export async function getRelatedMedicinesAction(
   category?: string,
   count: number = 3
 ): Promise<MedicineGuideItem[]> {
-  try {
-    const records = await prisma.medicine.findMany({
-      where: {
-        isActive: true,
-        slug: { not: currentSlug },
-        ...(category ? { category } : {}),
-      },
-      take: count,
-      orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-    });
-
-    if (records.length < count) {
-      const needed = count - records.length;
-      const existingSlugs = [currentSlug, ...records.map((r) => r.slug)];
-      const fallbackRecords = await prisma.medicine.findMany({
-        where: {
-          isActive: true,
-          slug: { notIn: existingSlugs },
-        },
-        take: needed,
-        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-      });
-      records.push(...fallbackRecords);
-    }
-
-    return records.map(formatMedicineFromDb);
-  } catch (error) {
-    logger.error("[MedicineActions] Failed to fetch related medicines:", error);
-    return [];
-  }
+  return fetchCachedRelatedMedicines(currentSlug, category, count);
 }

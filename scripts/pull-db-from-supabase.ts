@@ -62,6 +62,7 @@ const TABLES_TO_SYNC: { name: string; pk: string }[] = [
   { name: "push_subscriptions", pk: "id" },
   { name: "pwa_installations", pk: "id" },
   { name: "symptoms", pk: "id" },
+  { name: "medicines", pk: "id" },
 ];
 
 async function syncTable(

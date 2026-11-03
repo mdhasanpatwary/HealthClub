@@ -1,6 +1,8 @@
 import dotenv from "dotenv";
 dotenv.config();
-dotenv.config({ path: ".env.local", override: true });
+if (process.env.TARGET_ENV !== "remote" && process.env.REMOTE !== "true") {
+  dotenv.config({ path: ".env.local", override: true });
+}
 
 import fs from "fs";
 import path from "path";

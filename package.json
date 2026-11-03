@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
+    "db:push-remote-medicines": "npx tsx scripts/sync-medicines-to-remote.ts",
     "db:pull-remote": "npx tsx scripts/pull-db-from-supabase.ts",
     "llms:generate": "DOTENV_CONFIG_PATH=.env.local npx tsx -r dotenv/config scripts/generate-llms-txt.ts",
     "seo:audit": "node scripts/verify-sitemap.mjs",
