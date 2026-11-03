@@ -34,7 +34,7 @@ export function DashboardAssistanceBanner() {
         if (settings.hotline) setHotline(settings.hotline);
         if (settings.whatsapp) setWhatsapp(settings.whatsapp);
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
