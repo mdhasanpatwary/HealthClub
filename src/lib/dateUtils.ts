@@ -1,3 +1,5 @@
+import { toBanglaNums } from "@/lib/utils";
+
 /**
  * Utility functions for parsing and formatting dates across English and Bengali locales.
  */
@@ -134,6 +136,13 @@ export function getArticleIsoDate(
   return parsed.toISOString().split("T")[0];
 }
 
+const BN_ARTICLE_DATE_FORMATTER = new Intl.DateTimeFormat("bn-BD", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Dhaka",
+});
+
 /**
  * Formats a date string (ISO, timestamp, or localized string) into a clean, human-readable date.
  * E.g. "2026-03-16T13:00:00+06:00" -> "১৬ মার্চ, ২০২৬" (bn) or "March 16, 2026" (en).
@@ -151,14 +160,7 @@ export function formatArticleDate(
   // Check if string already contains a Bengali month name
   const hasBnMonth = Object.keys(BN_MONTHS_MAP).some((m) => trimmed.includes(m));
   if (hasBnMonth) {
-    const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    return trimmed
-      .split("")
-      .map((char) => {
-        const parsed = parseInt(char, 10);
-        return isNaN(parsed) ? char : banglaDigits[parsed];
-      })
-      .join("");
+    return toBanglaNums(trimmed);
   }
 
   const parsed = parseArticleDate(trimmed, fallbackDate);
@@ -167,25 +169,12 @@ export function formatArticleDate(
   }
 
   try {
-    const formatter = new Intl.DateTimeFormat("bn-BD", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Dhaka",
-    });
-    return formatter.format(parsed);
+    return BN_ARTICLE_DATE_FORMATTER.format(parsed);
   } catch {
     const day = parsed.getUTCDate();
     const monthIdx = parsed.getUTCMonth();
     const year = parsed.getUTCFullYear();
-    const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    const toBnNum = (n: number) =>
-      n
-        .toString()
-        .split("")
-        .map((d) => banglaDigits[parseInt(d, 10)] ?? d)
-        .join("");
-    return `${toBnNum(day)} ${BN_MONTH_NAMES[monthIdx]}, ${toBnNum(year)}`;
+    return `${toBanglaNums(day)} ${BN_MONTH_NAMES[monthIdx]}, ${toBanglaNums(year)}`;
   }
 }
 

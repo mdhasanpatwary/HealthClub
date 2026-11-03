@@ -31,7 +31,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { BlogPost } from "@/types/blog";
-import { BLOG_CATEGORIES } from "@/data/blog/blogPosts";
+import { BLOG_CATEGORIES } from "@/data/blog/blogCategories";
 import {
   getPaginatedBlogPostsAdminAction,
   deleteBlogPostAction,

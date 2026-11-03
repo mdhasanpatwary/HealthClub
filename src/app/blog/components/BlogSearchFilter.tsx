@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue } from "react";
 import { Search, SlidersHorizontal, BookOpen, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { BlogFilterPill, BLOG_FILTER_PILLS } from "@/data/blog/blogCategories";
@@ -36,6 +36,7 @@ export function BlogSearchFilter({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [searchQuery, setSearchQuery] = useState(currentSearch);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState(currentCategory);
   const [currentPage, setCurrentPage] = useState(initialCurrentPage);
 
@@ -60,10 +61,10 @@ export function BlogSearchFilter({
       page: currentPage,
       pageSize,
       category: selectedCategory,
-      search: searchQuery,
+      search: deferredSearchQuery,
       filterPills,
     });
-  }, [allPosts, currentPage, pageSize, selectedCategory, searchQuery, filterPills]);
+  }, [allPosts, currentPage, pageSize, selectedCategory, deferredSearchQuery, filterPills]);
 
   const totalItems = clientResult ? clientResult.totalItems : initialTotalItems ?? 0;
   const totalPages = clientResult ? clientResult.totalPages : initialTotalPages ?? 1;

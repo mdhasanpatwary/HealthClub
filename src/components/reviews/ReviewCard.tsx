@@ -6,23 +6,25 @@ interface ReviewCardProps {
   review: Review;
 }
 
+const REVIEW_DATE_FORMATTER = new Intl.DateTimeFormat("bn-BD", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+function formatReviewDate(dateStr: string): string {
+  try {
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return dateStr;
+    return REVIEW_DATE_FORMATTER.format(date);
+  } catch {
+    return dateStr;
+  }
+}
+
 export function ReviewCard({ review }: ReviewCardProps) {
   const memberName = review.member?.name || "সদস্য";
   const memberTier = review.member?.tier;
-
-  const formatDate = (dateStr: string) => {
-    try {
-      const date = new Date(dateStr);
-      if (isNaN(date.getTime())) return dateStr;
-      return new Intl.DateTimeFormat("bn-BD", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }).format(date);
-    } catch {
-      return dateStr;
-    }
-  };
 
   return (
     <div className="p-4 sm:p-5 rounded-2xl border border-border/70 bg-card hover:border-primary/30 transition-all duration-200 shadow-2xs space-y-3">
@@ -63,7 +65,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
               </span>
               <span>•</span>
               <span className="text-[11px] text-muted-foreground/80 font-mono">
-                {formatDate(review.createdAt)}
+                {formatReviewDate(review.createdAt)}
               </span>
             </div>
           </div>

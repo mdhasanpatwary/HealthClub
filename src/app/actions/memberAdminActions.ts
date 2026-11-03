@@ -68,14 +68,29 @@ export async function getPaginatedMembersAction(
     }
   }
   if (search) {
-    where.OR = [
-      { name: { contains: search, mode: "insensitive" } },
-      { phone: { contains: search, mode: "insensitive" } },
-      { email: { contains: search, mode: "insensitive" } },
-      { address: { contains: search, mode: "insensitive" } },
-      { profession: { contains: search, mode: "insensitive" } },
-      { id: { contains: search, mode: "insensitive" } },
-    ];
+    const isDigitsOnly = /^[0-9+]+$/.test(search);
+    const isMemberId = /^mem_/i.test(search);
+
+    if (isDigitsOnly) {
+      where.OR = [
+        { phone: { contains: search } },
+        { id: { contains: search, mode: "insensitive" } },
+      ];
+    } else if (isMemberId) {
+      where.OR = [
+        { id: { contains: search, mode: "insensitive" } },
+        { name: { contains: search, mode: "insensitive" } },
+      ];
+    } else {
+      where.OR = [
+        { name: { contains: search, mode: "insensitive" } },
+        { phone: { contains: search, mode: "insensitive" } },
+        { email: { contains: search, mode: "insensitive" } },
+        { address: { contains: search, mode: "insensitive" } },
+        { profession: { contains: search, mode: "insensitive" } },
+        { id: { contains: search, mode: "insensitive" } },
+      ];
+    }
   }
 
   try {

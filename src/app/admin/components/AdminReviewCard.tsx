@@ -23,6 +23,24 @@ interface AdminReviewCardProps {
   onDelete: (id: string) => void;
 }
 
+const ADMIN_REVIEW_DATE_FORMATTER = new Intl.DateTimeFormat("bn-BD", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+function formatAdminReviewDate(dateStr: string): string {
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return ADMIN_REVIEW_DATE_FORMATTER.format(d);
+  } catch {
+    return dateStr;
+  }
+}
+
 export function AdminReviewCard({
   review,
   moderating,
@@ -34,21 +52,6 @@ export function AdminReviewCard({
   const isPending = review.status === "pending";
   const isApproved = review.status === "approved";
   const isRejected = review.status === "rejected";
-
-  const formatDate = (dateStr: string) => {
-    try {
-      const d = new Date(dateStr);
-      return new Intl.DateTimeFormat("bn-BD", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }).format(d);
-    } catch {
-      return dateStr;
-    }
-  };
 
   return (
     <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-card hover:border-primary/30 transition-all shadow-2xs space-y-3">
@@ -87,7 +90,7 @@ export function AdminReviewCard({
               <span>{review.partner?.name || "পার্টনার"}</span>
             </span>
             <span>•</span>
-            <span className="font-mono text-[11px]">{formatDate(review.createdAt)}</span>
+            <span className="font-mono text-[11px]">{formatAdminReviewDate(review.createdAt)}</span>
           </div>
         </div>
 

@@ -101,6 +101,13 @@ export type PrismaPartnerRecord = {
   createdAt?: Date | string | null;
 };
 
+// Pre-index fallback partners for O(1) constant-time lookup during bulk formatting
+const INITIAL_PARTNERS_LOOKUP = new Map<string, (typeof initialPartners)[number]>();
+for (const ip of initialPartners) {
+  if (ip.id) INITIAL_PARTNERS_LOOKUP.set(ip.id, ip);
+  if (ip.slug) INITIAL_PARTNERS_LOOKUP.set(ip.slug, ip);
+}
+
 /**
  * Pure sync helper to format Prisma Partner records into the unified Partner interface.
  */
@@ -110,9 +117,10 @@ export function formatPartner(p: PrismaPartnerRecord): Partner {
     : generatePartnerSlug(p.name) || p.id;
   const canonicalSlug = KNOWN_PARTNER_ALIASES[rawSlug] || rawSlug;
 
-  const fallback = initialPartners.find(
-    (ip) => ip.id === p.id || ip.slug === canonicalSlug || ip.slug === rawSlug
-  );
+  const fallback =
+    INITIAL_PARTNERS_LOOKUP.get(p.id) ||
+    INITIAL_PARTNERS_LOOKUP.get(canonicalSlug) ||
+    (rawSlug !== canonicalSlug ? INITIAL_PARTNERS_LOOKUP.get(rawSlug) : undefined);
   const cleanName = p.name
     ? p.name.replace(/[|\s]+$/, "").trim().replace(/\s+/g, " ")
     : p.name;

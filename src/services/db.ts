@@ -340,5 +340,4 @@ export interface AdminReviewSummary {
   averageRating: number;
 }
 
-export { initialDoctors } from "./initialDoctors";
 

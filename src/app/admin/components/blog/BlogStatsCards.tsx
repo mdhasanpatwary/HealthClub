@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Newspaper, Layers, Sparkles, ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { BLOG_CATEGORIES } from "@/data/blog/blogPosts";
+import { BLOG_CATEGORIES } from "@/data/blog/blogCategories";
 import { toBanglaNums } from "@/lib/utils";
 
 interface BlogStatsCardsProps {

@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { logger } from "@/lib/logger";
+import { toBanglaNums } from "@/lib/utils";
 
 export interface RateLimitSuccess {
   success: true;
@@ -77,23 +78,15 @@ export async function getClientIp(): Promise<string> {
  * Formats seconds into Bengali text (e.g. "১ মিনিট ৩০ সেকেন্ড" or "৪৫ সেকেন্ড").
  */
 export function formatBanglaTime(seconds: number): string {
-  const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  const toBn = (num: number) =>
-    num
-      .toString()
-      .split("")
-      .map((d) => bnDigits[parseInt(d, 10)] ?? d)
-      .join("");
-
   if (seconds < 60) {
-    return `${toBn(seconds)} সেকেন্ড`;
+    return `${toBanglaNums(seconds)} সেকেন্ড`;
   }
   const mins = Math.floor(seconds / 60);
   const remSecs = seconds % 60;
   if (remSecs === 0) {
-    return `${toBn(mins)} মিনিট`;
+    return `${toBanglaNums(mins)} মিনিট`;
   }
-  return `${toBn(mins)} মিনিট ${toBn(remSecs)} সেকেন্ড`;
+  return `${toBanglaNums(mins)} মিনিট ${toBanglaNums(remSecs)} সেকেন্ড`;
 }
 
 /**

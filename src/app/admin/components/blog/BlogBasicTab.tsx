@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BLOG_CATEGORIES } from "@/data/blog/blogPosts";
+import { BLOG_CATEGORIES } from "@/data/blog/blogCategories";
 import { Sparkles } from "lucide-react";
 
 interface BlogBasicTabProps {

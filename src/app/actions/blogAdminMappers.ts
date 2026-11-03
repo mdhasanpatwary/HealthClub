@@ -103,9 +103,14 @@ export function mapSingleStaticPostToCard(post: BlogPost): BlogPostCardItem {
   };
 }
 
+let _cachedStaticCards: BlogPostCardItem[] | null = null;
+
 export function mapStaticPostsToCards(): BlogPostCardItem[] {
-  const cards: BlogPostCardItem[] = BLOG_POSTS.map(mapSingleStaticPostToCard);
-  return sortBlogPostsByFamousOrder(cards);
+  if (!_cachedStaticCards) {
+    const cards: BlogPostCardItem[] = BLOG_POSTS.map(mapSingleStaticPostToCard);
+    _cachedStaticCards = sortBlogPostsByFamousOrder(cards);
+  }
+  return _cachedStaticCards;
 }
 
 export function normalizeDiagnosticPricing(pricing: unknown): BlogPost["diagnosticTestPricingBn"] {

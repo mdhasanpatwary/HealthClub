@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useDeferredValue } from "react";
 import { useRouter } from "next/navigation";
 import { Search, MapPin, Hospital, X } from "lucide-react";
 import { getPartnersAction } from "@/app/actions/partnerActions";
@@ -38,6 +38,7 @@ export default function PartnerDirectory({
   const [loading, setLoading] = useState(!hasInitialData);
   const [prevInitialPartners, setPrevInitialPartners] = useState(initialPartners);
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || "all");
   const [selectedUpazila, setSelectedUpazila] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState(18);
@@ -110,9 +111,9 @@ export default function PartnerDirectory({
   };
 
   useEffect(() => {
-    // If initial partners were already provided and we only show a limited preview (e.g. homepage),
-    // skip the full directory fetch to prevent blocking the network and CPU on initial page load.
-    if (hasInitialData && limit) return;
+    // If initial partners were already provided from SSR/SSG, skip client-side re-fetch
+    // to eliminate redundant network round-trips and speed up Time-to-Interactive.
+    if (hasInitialData) return;
 
     let isMounted = true;
     getPartnersAction()
@@ -124,9 +125,7 @@ export default function PartnerDirectory({
       })
       .catch(() => {
         if (!isMounted) return;
-        if (!hasInitialData) {
-          toast.error("পার্টনার তালিকা লোড করা যায়নি।");
-        }
+        toast.error("পার্টনার তালিকা লোড করা যায়নি।");
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -135,7 +134,7 @@ export default function PartnerDirectory({
     return () => {
       isMounted = false;
     };
-  }, [hasInitialData, limit]);
+  }, [hasInitialData]);
 
   // Pre-resolve upazila for each partner once
   const partnersWithUpazila = useMemo(() => {
@@ -148,7 +147,7 @@ export default function PartnerDirectory({
   // Filter partners by search, category, and upazila
   const filteredPartners = useMemo(() => {
     return partnersWithUpazila.filter((p) => {
-      const q = searchQuery.toLowerCase().trim();
+      const q = deferredSearchQuery.toLowerCase().trim();
       let matchesSearch = true;
 
       if (q) {
@@ -172,7 +171,7 @@ export default function PartnerDirectory({
 
       return matchesSearch && matchesCategory && matchesUpazila;
     });
-  }, [partnersWithUpazila, searchQuery, selectedCategory, selectedUpazila]);
+  }, [partnersWithUpazila, deferredSearchQuery, selectedCategory, selectedUpazila]);
 
   // Apply limit or pagination slice
   const displayedPartners = limit ? filteredPartners.slice(0, limit) : filteredPartners.slice(0, visibleCount);

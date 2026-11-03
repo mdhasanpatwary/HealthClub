@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useDeferredValue } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Stethoscope, Sparkles } from "lucide-react";
 import { Doctor } from "@/services/db";
@@ -100,6 +100,7 @@ export default function DoctorDirectory({
     : "all";
 
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedDept, setSelectedDept] = useState(initialDept || "all");
   const [selectedUpazila, setSelectedUpazila] = useState(initialUpazila || "all");
   const [selectedChamber, setSelectedChamber] = useState(chamberQueryParam);
@@ -235,7 +236,7 @@ export default function DoctorDirectory({
   }, [doctorsWithUpazila]);
 
   const filteredDoctors = useMemo(() => {
-    const rawQ = searchQuery.trim();
+    const rawQ = deferredSearchQuery.trim();
     const { detectedDay, cleanedQuery } = extractDoctorDayIntent(rawQ);
     const q = normalizeBengaliQuery(cleanedQuery);
 
@@ -280,7 +281,7 @@ export default function DoctorDirectory({
 
       return matchesSearch && matchesDept && matchesUpazila && matchesChamber;
     });
-  }, [doctorsWithUpazila, searchQuery, selectedDay, selectedDept, selectedUpazila, selectedChamber]);
+  }, [doctorsWithUpazila, deferredSearchQuery, selectedDay, selectedDept, selectedUpazila, selectedChamber]);
 
   const displayedDoctors = limit ? filteredDoctors.slice(0, limit) : filteredDoctors.slice(0, visibleCount);
   const deptSeo = getDepartmentSeoConfig(selectedDept);

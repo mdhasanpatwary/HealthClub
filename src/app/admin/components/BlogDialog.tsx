@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BlogPost } from "@/types/blog";
-import { BLOG_CATEGORIES } from "@/data/blog/blogPosts";
+import { BLOG_CATEGORIES } from "@/data/blog/blogCategories";
 import { saveBlogPostAction } from "@/app/actions/blogAdminActions";
 import { toast } from "sonner";
 import { Loader2, Search } from "lucide-react";

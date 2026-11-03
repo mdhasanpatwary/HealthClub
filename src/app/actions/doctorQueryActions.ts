@@ -2,7 +2,8 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
-import { Doctor, Partner, initialDoctors } from "@/services/db";
+import { Doctor, Partner } from "@/services/db";
+import { initialDoctors } from "@/services/initialDoctors";
 import fallbackDoctors from "@/data/feniUniqueDoctors.json";
 import { generateDoctorSlug } from "@/lib/slugify";
 import { logger } from "@/lib/logger";
@@ -17,6 +18,23 @@ import {
 import { DOCTOR_SLUG_ALIASES, resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 
 const DOCTORS_TAG = "doctors";
+
+// Pre-index fallback doctors for instant O(1) resolution
+const FALLBACK_DOCTORS_LOOKUP = new Map<string, Doctor>();
+function registerFallbackDoctor(doc: Doctor) {
+  if (doc.id) FALLBACK_DOCTORS_LOOKUP.set(doc.id.toLowerCase(), doc);
+  if (doc.slug) FALLBACK_DOCTORS_LOOKUP.set(doc.slug.toLowerCase(), doc);
+  if (doc.name) FALLBACK_DOCTORS_LOOKUP.set(doc.name.toLowerCase(), doc);
+  if (doc.nameEn) FALLBACK_DOCTORS_LOOKUP.set(doc.nameEn.toLowerCase(), doc);
+}
+
+for (const d of initialDoctors) {
+  registerFallbackDoctor(d);
+}
+for (const raw of fallbackDoctors as unknown as PrismaDoctorRecord[]) {
+  const formatted = formatDoctor(raw);
+  registerFallbackDoctor(formatted);
+}
 
 const fetchDoctorsCached = unstable_cache(
   async (): Promise<Doctor[]> => {
@@ -215,38 +233,14 @@ const fetchDbDoctorByIdOrSlug = unstable_cache(
         };
       }
 
-      // Fast in-memory fallback check across all known catalog doctors
-      const fallbackFromInitial = initialDoctors.find(
-        (doc) =>
-          doc.slug === resolvedSlug ||
-          doc.slug === asciiSlug ||
-          doc.slug === decoded ||
-          doc.slug === idOrSlug ||
-          doc.id === resolvedSlug ||
-          doc.id === idOrSlug ||
-          doc.id === decoded ||
-          doc.name === decoded ||
-          (doc.nameEn && doc.nameEn.toLowerCase() === decoded.toLowerCase())
-      );
-      if (fallbackFromInitial) {
-        return { ...fallbackFromInitial, partner: null };
-      }
+      // Fast in-memory O(1) fallback check across pre-indexed catalog doctors
+      const match =
+        FALLBACK_DOCTORS_LOOKUP.get(resolvedSlug.toLowerCase()) ||
+        FALLBACK_DOCTORS_LOOKUP.get(asciiSlug.toLowerCase()) ||
+        FALLBACK_DOCTORS_LOOKUP.get(decoded.toLowerCase()) ||
+        FALLBACK_DOCTORS_LOOKUP.get(idOrSlug.toLowerCase());
 
-      const rawFallback = (fallbackDoctors as unknown as PrismaDoctorRecord[]).find((doc) => {
-        const docAscii = formatDoctor(doc).slug;
-        return (
-          docAscii === resolvedSlug ||
-          docAscii === asciiSlug ||
-          docAscii === decoded ||
-          docAscii === idOrSlug ||
-          doc.id === resolvedSlug ||
-          doc.id === idOrSlug ||
-          doc.id === decoded ||
-          doc.name === decoded ||
-          (doc.nameEn && doc.nameEn.toLowerCase() === decoded.toLowerCase())
-        );
-      });
-      return rawFallback ? { ...formatDoctor(rawFallback), partner: null } : null;
+      return match ? { ...match, partner: null } : null;
     } catch (error) {
       logger.error("Error in fetchDbDoctorByIdOrSlug:", error);
       return null;

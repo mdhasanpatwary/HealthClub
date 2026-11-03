@@ -2,7 +2,8 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
-import { Doctor, initialDoctors } from "@/services/db";
+import { Doctor } from "@/services/db";
+import { initialDoctors } from "@/services/initialDoctors";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { updateTag, revalidatePath } from "next/cache";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useDeferredValue } from "react";
 import {
   Search,
   X,
@@ -24,6 +24,7 @@ interface TestDirectoryProps {
 
 export function TestDirectory({ tests }: TestDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [activeCategory, setActiveCategory] = useState("all");
   const [onlyFasting, setOnlyFasting] = useState(false);
   const [onlyPopular, setOnlyPopular] = useState(false);
@@ -35,7 +36,7 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
 
   // Filter tests based on state
   const filteredTests = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim().toLowerCase();
 
     return tests.filter((test) => {
       // 1. Category check
@@ -80,7 +81,7 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
         departmentMatch
       );
     });
-  }, [tests, searchQuery, activeCategory, onlyFasting, onlyPopular]);
+  }, [tests, deferredSearchQuery, activeCategory, onlyFasting, onlyPopular]);
 
   const handleResetFilters = () => {
     setSearchQuery("");
