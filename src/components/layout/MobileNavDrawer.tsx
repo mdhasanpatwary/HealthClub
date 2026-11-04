@@ -40,8 +40,10 @@ export default function MobileNavDrawer({
   const { theme, toggleTheme } = useTheme();
   const {
     doctorsCount,
+    pendingDoctorsCount,
     pendingPartnerRequests,
     pendingRenewals,
+    pendingReviewsCount,
     contactMessagesCount,
   } = useAdminCounts();
 
@@ -122,8 +124,10 @@ export default function MobileNavDrawer({
               pathname={pathname}
               onClose={onClose}
               doctorsCount={doctorsCount}
+              pendingDoctorsCount={pendingDoctorsCount}
               pendingPartnerRequests={pendingPartnerRequests}
               pendingRenewals={pendingRenewals}
+              pendingReviewsCount={pendingReviewsCount}
               contactMessagesCount={contactMessagesCount}
               adminRole={user?.adminRole}
             />

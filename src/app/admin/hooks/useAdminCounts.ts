@@ -6,9 +6,11 @@ import { getAdminCountsAction, type AdminBadgeCounts } from "@/app/actions/admin
 
 export interface AdminCounts {
   doctorsCount: number;
+  pendingDoctorsCount: number;
   pendingPartnerRequests: number;
   pendingRenewals: number;
   contactMessagesCount: number;
+  pendingReviewsCount: number;
   loading: boolean;
 }
 
@@ -47,9 +49,11 @@ export function useAdminCounts() {
   const isAdmin = pathname.startsWith("/admin");
   const [counts, setCounts] = useState<AdminCounts>({
     doctorsCount: 0,
+    pendingDoctorsCount: 0,
     pendingPartnerRequests: 0,
     pendingRenewals: 0,
     contactMessagesCount: 0,
+    pendingReviewsCount: 0,
     loading: true,
   });
 
@@ -63,9 +67,11 @@ export function useAdminCounts() {
       const data = await fetchDedupedAdminCounts(force);
       setCounts({
         doctorsCount: data.doctorsCount,
+        pendingDoctorsCount: data.pendingDoctorsCount,
         pendingPartnerRequests: data.pendingPartnerRequests,
         pendingRenewals: data.pendingRenewals,
         contactMessagesCount: data.contactMessagesCount,
+        pendingReviewsCount: data.pendingReviewsCount,
         loading: false,
       });
     } catch {

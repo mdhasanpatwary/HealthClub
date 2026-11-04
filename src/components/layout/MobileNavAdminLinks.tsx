@@ -24,6 +24,7 @@ import {
   ExternalLink,
   Newspaper,
   ShoppingBag,
+  Star,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -32,8 +33,10 @@ interface MobileNavAdminLinksProps {
   pathname: string;
   onClose: () => void;
   doctorsCount: number;
+  pendingDoctorsCount?: number;
   pendingPartnerRequests: number;
   pendingRenewals: number;
+  pendingReviewsCount?: number;
   contactMessagesCount: number;
   adminRole?: AdminRole;
 }
@@ -42,8 +45,10 @@ export function MobileNavAdminLinks({
   pathname,
   onClose,
   doctorsCount,
+  pendingDoctorsCount = 0,
   pendingPartnerRequests,
   pendingRenewals,
+  pendingReviewsCount = 0,
   contactMessagesCount,
   adminRole,
 }: MobileNavAdminLinksProps) {
@@ -143,6 +148,26 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
+            href="/admin/reviews"
+            onClick={onClose}
+            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
+              isActive("/admin/reviews")
+                ? "bg-primary/10 text-primary font-bold"
+                : "text-foreground hover:bg-muted"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Star className="h-4 w-4 text-amber-500 shrink-0" />
+              <span>সদস্য রিভিউ</span>
+            </div>
+            {pendingReviewsCount > 0 && (
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                {toBanglaNums(pendingReviewsCount)} পেন্ডিং
+              </span>
+            )}
+          </Link>
+
+          <Link
             href="/admin/transactions"
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
@@ -193,11 +218,15 @@ export function MobileNavAdminLinks({
               <Stethoscope className="h-4 w-4 text-blue-500 shrink-0" />
               <span>ডাক্তার তালিকা</span>
             </div>
-            {doctorsCount > 0 && (
+            {pendingDoctorsCount > 0 ? (
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                {toBanglaNums(pendingDoctorsCount)} পেন্ডিং
+              </span>
+            ) : doctorsCount > 0 ? (
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-muted text-muted-foreground">
                 {toBanglaNums(doctorsCount)}
               </span>
-            )}
+            ) : null}
           </Link>
 
           <Link

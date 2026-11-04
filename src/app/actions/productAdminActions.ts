@@ -22,6 +22,7 @@ async function verifyProductAdmin(): Promise<boolean> {
 function revalidateProductCaches(slug?: string) {
   try {
     updateTag(PRODUCTS_CACHE_TAG);
+    updateTag("admin-stats");
     if (slug) {
       updateTag(`shop-product-${slug}`);
     }

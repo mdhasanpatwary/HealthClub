@@ -25,6 +25,7 @@ import {
   Newspaper,
   ShoppingBag,
   ExternalLink,
+  Star,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -109,9 +110,10 @@ interface AdminHeaderNavProps {
 export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) {
   const pathname = usePathname();
   const {
-    doctorsCount,
+    pendingDoctorsCount,
     pendingPartnerRequests,
     pendingRenewals,
+    pendingReviewsCount,
     contactMessagesCount,
   } = useAdminCounts();
 
@@ -149,7 +151,8 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     pathname.startsWith("/admin/members") ||
     pathname.startsWith("/admin/renewals") ||
     pathname.startsWith("/admin/transactions") ||
-    pathname.startsWith("/admin/analytics");
+    pathname.startsWith("/admin/analytics") ||
+    pathname.startsWith("/admin/reviews");
 
   const isNetworkActive =
     pathname.startsWith("/admin/doctors") ||
@@ -201,7 +204,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
         >
           <Users className="h-3.5 w-3.5" />
           <span>সদস্য ও লেনদেন</span>
-          {pendingRenewals > 0 && (
+          {(pendingRenewals > 0 || pendingReviewsCount > 0) && (
             <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
           )}
           <ChevronDown className="h-3 w-3 opacity-70" />
@@ -229,9 +232,20 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
             iconColor="text-purple-600 dark:text-purple-400"
             title="নবায়ন আবেদন"
             description="মেম্বারশিপ নবায়ন অনুমোদন"
-            badge={pendingRenewals > 0 ? toBanglaNums(pendingRenewals) : null}
+            badge={pendingRenewals > 0 ? `${toBanglaNums(pendingRenewals)} পেন্ডিং` : null}
             badgeVariant="amber"
             active={pathname.startsWith("/admin/renewals")}
+          />
+          <AdminNavDropdownItem
+            href="/admin/reviews"
+            icon={Star}
+            iconBg="bg-amber-500/15"
+            iconColor="text-amber-600 dark:text-amber-400"
+            title="সদস্য রিভিউ"
+            description="পার্টনার হাসপাতাল রেটিং ও রিভিউ"
+            badge={pendingReviewsCount > 0 ? `${toBanglaNums(pendingReviewsCount)} পেন্ডিং` : null}
+            badgeVariant="amber"
+            active={pathname.startsWith("/admin/reviews")}
           />
           <AdminNavDropdownItem
             href="/admin/transactions"
@@ -265,7 +279,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
         >
           <Building2 className="h-3.5 w-3.5" />
           <span>মেডিকেল নেটওয়ার্ক</span>
-          {pendingPartnerRequests > 0 && (
+          {(pendingPartnerRequests > 0 || pendingDoctorsCount > 0) && (
             <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
           )}
           <ChevronDown className="h-3 w-3 opacity-70" />
@@ -284,7 +298,8 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
             iconColor="text-blue-600 dark:text-blue-400"
             title="ডাক্তার তালিকা"
             description="বিশেষজ্ঞ ডাক্তার ও চেম্বার শিডিউল"
-            badge={doctorsCount > 0 ? toBanglaNums(doctorsCount) : null}
+            badge={pendingDoctorsCount > 0 ? `${toBanglaNums(pendingDoctorsCount)} পেন্ডিং` : null}
+            badgeVariant="amber"
             active={pathname.startsWith("/admin/doctors")}
           />
           <AdminNavDropdownItem
@@ -321,7 +336,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
             iconColor="text-amber-600 dark:text-amber-400"
             title="অংশীদার আবেদন"
             description="নতুন চিকিৎসাকেন্দ্রের আবেদন"
-            badge={pendingPartnerRequests > 0 ? toBanglaNums(pendingPartnerRequests) : null}
+            badge={pendingPartnerRequests > 0 ? `${toBanglaNums(pendingPartnerRequests)} পেন্ডিং` : null}
             badgeVariant="amber"
             active={pathname.startsWith("/admin/partner-requests")}
           />

@@ -388,6 +388,7 @@ export async function saveBlogPostAction(data: unknown) {
 
     updateTag(BLOG_POSTS_TAG);
     updateTag(BLOG_CARDS_TAG);
+    updateTag("admin-stats");
     revalidatePath("/blog");
     revalidatePath(`/blog/${post.slug}`);
     revalidatePath("/admin/blogs");
@@ -428,6 +429,7 @@ export async function deleteBlogPostAction(slug: string) {
 
     updateTag(BLOG_POSTS_TAG);
     updateTag(BLOG_CARDS_TAG);
+    updateTag("admin-stats");
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/admin/blogs");

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { toBanglaNums } from "@/lib/utils";
+import { cn, toBanglaNums } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -24,6 +24,7 @@ import {
   ArrowRight,
   Smartphone,
   CheckCircle2,
+  Stethoscope,
 } from "lucide-react";
 import { AdminEcosystemGrid } from "./AdminEcosystemGrid";
 
@@ -52,10 +53,17 @@ export interface AdminStatsData {
   pwaActive?: number;
   doctorsCount?: number;
   activeDoctorsCount?: number;
+  pendingDoctorsCount?: number;
   emergencyDonorsCount?: number;
   pendingDonorsCount?: number;
   ambulancesCount?: number;
+  pendingAmbulancesCount?: number;
   healthTipsCount?: number;
+  reviewsCount?: number;
+  pendingReviewsCount?: number;
+  blogPostsCount?: number;
+  productsCount?: number;
+  staffCount?: number;
   topPartners: Array<{
     id: string;
     name: string;
@@ -80,72 +88,114 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
     }
   };
 
-  const hasPendingAlerts =
-    stats.pendingPartnerRequests > 0 ||
-    stats.pendingRenewals > 0;
+  const pendingAlertItems = [
+    stats.pendingPartnerRequests > 0 && {
+      key: "partner-requests",
+      path: "/admin/partner-requests",
+      tab: "partnerRequests",
+      title: "পেন্ডিং পার্টনার আবেদন",
+      count: stats.pendingPartnerRequests,
+      icon: Building2,
+      desc: "পর্যালোচনা করতে ক্লিক করুন",
+      borderColor: "border-amber-300 dark:border-amber-700/50",
+      bgColor: "bg-amber-500/10 hover:bg-amber-500/15",
+      iconBg: "bg-amber-500/20 text-amber-600 dark:text-amber-400",
+      badgeClass: "bg-amber-600 hover:bg-amber-700",
+    },
+    stats.pendingRenewals > 0 && {
+      key: "renewals",
+      path: "/admin/renewals",
+      tab: "renewals",
+      title: "নবায়ন আবেদন",
+      count: stats.pendingRenewals,
+      icon: Clock,
+      desc: "অনুমোদন ও আপডেট করুন",
+      borderColor: "border-indigo-300 dark:border-indigo-700/50",
+      bgColor: "bg-indigo-500/10 hover:bg-indigo-500/15",
+      iconBg: "bg-indigo-500/20 text-indigo-600 dark:text-indigo-400",
+      badgeClass: "bg-indigo-600 hover:bg-indigo-700",
+    },
+    (stats.pendingDoctorsCount ?? 0) > 0 && {
+      key: "doctors",
+      path: "/admin/doctors",
+      tab: "doctors",
+      title: "ডাক্তার আবেদন",
+      count: stats.pendingDoctorsCount ?? 0,
+      icon: Stethoscope,
+      desc: "পর্যালোচনা করুন",
+      borderColor: "border-blue-300 dark:border-blue-700/50",
+      bgColor: "bg-blue-500/10 hover:bg-blue-500/15",
+      iconBg: "bg-blue-500/20 text-blue-600 dark:text-blue-400",
+      badgeClass: "bg-blue-600 hover:bg-blue-700",
+    },
+    (stats.pendingReviewsCount ?? 0) > 0 && {
+      key: "reviews",
+      path: "/admin/reviews",
+      tab: "reviews",
+      title: "সদস্য রিভিউ",
+      count: stats.pendingReviewsCount ?? 0,
+      icon: Sparkles,
+      desc: "মডারেশন করুন",
+      borderColor: "border-purple-300 dark:border-purple-700/50",
+      bgColor: "bg-purple-500/10 hover:bg-purple-500/15",
+      iconBg: "bg-purple-500/20 text-purple-600 dark:text-purple-400",
+      badgeClass: "bg-purple-600 hover:bg-purple-700",
+    },
+  ].filter(Boolean) as Array<{
+    key: string;
+    path: string;
+    tab: string;
+    title: string;
+    count: number;
+    icon: typeof Building2;
+    desc: string;
+    borderColor: string;
+    bgColor: string;
+    iconBg: string;
+    badgeClass: string;
+  }>;
 
   return (
     <div className="space-y-6">
       {/* 1. Actionable Pending Alerts Banner */}
-      {hasPendingAlerts && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {stats.pendingPartnerRequests > 0 && (
-            <Card
-              onClick={() => handleNavigate("/admin/partner-requests", "partnerRequests")}
-              className="cursor-pointer border-amber-300 dark:border-amber-700/50 bg-amber-500/10 hover:bg-amber-500/15 transition-all shadow-sm group"
-            >
-              <CardContent className="p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 group-hover:scale-105 transition-transform">
-                    <Building2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-semibold text-sm text-foreground">
-                        পেন্ডিং পার্টনার আবেদন
-                      </span>
-                      <Badge variant="destructive" className="bg-amber-600 hover:bg-amber-700 text-xs px-1.5 py-0">
-                        {toBanglaNums(stats.pendingPartnerRequests)}
-                      </Badge>
+      {pendingAlertItems.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {pendingAlertItems.map((alert) => {
+            const Icon = alert.icon;
+            return (
+              <Card
+                key={alert.key}
+                onClick={() => handleNavigate(alert.path, alert.tab)}
+                className={cn(
+                  "cursor-pointer transition-all shadow-sm group",
+                  alert.borderColor,
+                  alert.bgColor
+                )}
+              >
+                <CardContent className="p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className={cn("p-2.5 rounded-xl group-hover:scale-105 transition-transform", alert.iconBg)}>
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
-                      পর্যালোচনা করতে ক্লিক করুন
-                      <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {stats.pendingRenewals > 0 && (
-            <Card
-              onClick={() => handleNavigate("/admin/renewals", "renewals")}
-              className="cursor-pointer border-indigo-300 dark:border-indigo-700/50 bg-indigo-500/10 hover:bg-indigo-500/15 transition-all shadow-sm group"
-            >
-              <CardContent className="p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 group-hover:scale-105 transition-transform">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-semibold text-sm text-foreground">
-                        নবায়ন আবেদন
-                      </span>
-                      <Badge className="bg-indigo-600 hover:bg-indigo-700 text-xs px-1.5 py-0">
-                        {toBanglaNums(stats.pendingRenewals)}
-                      </Badge>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-semibold text-sm text-foreground">
+                          {alert.title}
+                        </span>
+                        <Badge className={cn("text-xs px-1.5 py-0", alert.badgeClass)}>
+                          {toBanglaNums(alert.count)}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
+                        {alert.desc}
+                        <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
-                      অনুমোদন ও আপডেট করুন
-                      <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                    </p>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
 
@@ -242,7 +292,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
         </Link>
 
         {/* Estimated Revenue */}
-        <Link href="/admin/members" className="block group">
+        <Link href="/admin/analytics" className="block group">
           <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-amber-300 dark:group-hover:border-amber-800 transition-all h-full">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
@@ -253,7 +303,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
                   ৳{toBanglaNums(stats.revenue)}
                 </p>
                 <p className="text-[11px] text-muted-foreground pt-1">
-                  সক্রিয় প্রিমিয়াম ফি থেকে
+                  সক্রিয় সাবস্ক্রিপশন ও নবায়ন ফি
                 </p>
               </div>
               <div className="h-12 w-12 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900 group-hover:scale-105 transition-transform">

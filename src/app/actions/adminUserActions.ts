@@ -6,7 +6,7 @@ import { AdminRole, AdminUser } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
 import { hashPassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 const createAdminUserSchema = z.object({
   name: z.string().trim().min(2, "নাম কমপক্ষে ২ অক্ষরের হতে হবে।").max(100),
@@ -139,6 +139,7 @@ export async function createAdminUserAction(
     });
 
     revalidatePath("/admin/staff");
+    updateTag("admin-stats");
 
     return {
       success: true,
@@ -229,6 +230,7 @@ export async function updateAdminUserAction(
     });
 
     revalidatePath("/admin/staff");
+    updateTag("admin-stats");
 
     return {
       success: true,
@@ -295,6 +297,7 @@ export async function toggleAdminUserStatusAction(
     });
 
     revalidatePath("/admin/staff");
+    updateTag("admin-stats");
 
     const statusText = isActive ? "সক্রিয়" : "নিষ্ক্রিয়";
     return { success: true, message: `"${existing.name}" এর অ্যাকাউন্ট ${statusText} করা হয়েছে।` };
@@ -388,6 +391,7 @@ export async function deleteAdminUserAction(
     });
 
     revalidatePath("/admin/staff");
+    updateTag("admin-stats");
 
     return { success: true, message: "এডমিন অ্যাকাউন্টটি সফলভাবে মুছে ফেলা হয়েছে।" };
   } catch (error) {

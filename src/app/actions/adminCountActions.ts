@@ -10,6 +10,7 @@ export interface AdminBadgeCounts {
   pendingPartnerRequests: number;
   pendingRenewals: number;
   contactMessagesCount: number;
+  pendingReviewsCount: number;
 }
 
 const DEFAULT_COUNTS: AdminBadgeCounts = {
@@ -18,6 +19,7 @@ const DEFAULT_COUNTS: AdminBadgeCounts = {
   pendingPartnerRequests: 0,
   pendingRenewals: 0,
   contactMessagesCount: 0,
+  pendingReviewsCount: 0,
 };
 
 /**
@@ -31,14 +33,21 @@ export async function getAdminCountsAction(): Promise<AdminBadgeCounts> {
   }
 
   try {
-    const [doctorsCount, pendingDoctorsCount, pendingPartnerRequests, pendingRenewals, contactMessagesCount] =
-      await Promise.all([
-        prisma.doctor.count(),
-        prisma.doctor.count({ where: { isActive: false } }),
-        prisma.partnerRequest.count({ where: { status: "pending" } }),
-        prisma.member.count({ where: { renewalStatus: "pending" } }),
-        prisma.contactMessage.count(),
-      ]);
+    const [
+      doctorsCount,
+      pendingDoctorsCount,
+      pendingPartnerRequests,
+      pendingRenewals,
+      contactMessagesCount,
+      pendingReviewsCount,
+    ] = await Promise.all([
+      prisma.doctor.count(),
+      prisma.doctor.count({ where: { isActive: false } }),
+      prisma.partnerRequest.count({ where: { status: "pending" } }),
+      prisma.member.count({ where: { renewalStatus: "pending" } }),
+      prisma.contactMessage.count(),
+      prisma.review.count({ where: { status: "pending" } }),
+    ]);
 
     return {
       doctorsCount,
@@ -46,6 +55,7 @@ export async function getAdminCountsAction(): Promise<AdminBadgeCounts> {
       pendingPartnerRequests,
       pendingRenewals,
       contactMessagesCount,
+      pendingReviewsCount,
     };
   } catch (error) {
     logger.error("Error in getAdminCountsAction:", error);

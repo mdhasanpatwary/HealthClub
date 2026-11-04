@@ -34,7 +34,6 @@ import { cn, toBanglaNums } from "@/lib/utils";
 import { TransactionDialog } from "./components/TransactionDialog";
 import { AdminStatsGrid } from "./components/AdminStatsGrid";
 import { useAdminData } from "./hooks/useAdminData";
-import { useAdminDoctors } from "./hooks/useAdminDoctors";
 import { useAdminNotifications } from "./hooks/useAdminNotifications";
 
 export default function AdminDashboardPage() {
@@ -48,7 +47,6 @@ export default function AdminDashboardPage() {
   }, [router]);
 
   const adminData = useAdminData();
-  const doctorData = useAdminDoctors();
   const notificationData = useAdminNotifications();
 
   const {
@@ -70,7 +68,11 @@ export default function AdminDashboardPage() {
       icon: Users,
       count: stats.totalMembers,
       countLabel: "জন সদস্য",
-      badge: null,
+      badge:
+        (stats.pendingMembers ?? 0) > 0
+          ? `${toBanglaNums(stats.pendingMembers ?? 0)} অপেক্ষমাণ`
+          : null,
+      badgeColor: "amber",
       color: "indigo",
     },
     {
@@ -108,11 +110,11 @@ export default function AdminDashboardPage() {
       description: "বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও আবেদন পর্যালোচনা",
       href: "/admin/doctors",
       icon: Stethoscope,
-      count: doctorData.totalItems || doctorData.doctors.length,
+      count: stats.doctorsCount ?? 0,
       countLabel: "জন ডাক্তার",
       badge:
-        doctorData.pendingCount > 0
-          ? `${toBanglaNums(doctorData.pendingCount)}টি আবেদন বাকি`
+        (stats.pendingDoctorsCount ?? 0) > 0
+          ? `${toBanglaNums(stats.pendingDoctorsCount ?? 0)} পেন্ডিং`
           : null,
       badgeColor: "amber",
       color: "blue",
@@ -144,7 +146,10 @@ export default function AdminDashboardPage() {
       icon: FileCheck,
       count: stats.pendingPartnerRequests,
       countLabel: "টি নতুন আবেদন",
-      badge: stats.pendingPartnerRequests > 0 ? toBanglaNums(stats.pendingPartnerRequests) : null,
+      badge:
+        stats.pendingPartnerRequests > 0
+          ? `${toBanglaNums(stats.pendingPartnerRequests)} পেন্ডিং`
+          : null,
       badgeColor: "amber",
       color: "amber",
     },
@@ -155,7 +160,10 @@ export default function AdminDashboardPage() {
       icon: RotateCcw,
       count: stats.pendingRenewals,
       countLabel: "টি নবায়ন আবেদন",
-      badge: stats.pendingRenewals > 0 ? toBanglaNums(stats.pendingRenewals) : null,
+      badge:
+        stats.pendingRenewals > 0
+          ? `${toBanglaNums(stats.pendingRenewals)} পেন্ডিং`
+          : null,
       badgeColor: "amber",
       color: "purple",
     },
@@ -164,8 +172,13 @@ export default function AdminDashboardPage() {
       description: "পার্টনার হাসপাতালসমূহের জন্য সদস্যদের দেওয়া রেটিং ও রিভিউ মডারেশন",
       href: "/admin/reviews",
       icon: Star,
-      count: 0,
-      countLabel: "রিভিউ মডারেশন",
+      count: stats.reviewsCount ?? 0,
+      countLabel: "টি রিভিউ",
+      badge:
+        (stats.pendingReviewsCount ?? 0) > 0
+          ? `${toBanglaNums(stats.pendingReviewsCount ?? 0)} পেন্ডিং`
+          : null,
+      badgeColor: "amber",
       color: "amber",
     },
     {
@@ -175,7 +188,7 @@ export default function AdminDashboardPage() {
       icon: Mail,
       count: stats.contactMessagesCount,
       countLabel: "টি বার্তা",
-      badge: stats.contactMessagesCount > 0 ? toBanglaNums(stats.contactMessagesCount) : null,
+      badge: null,
       badgeColor: "indigo",
       color: "rose",
     },
@@ -188,7 +201,7 @@ export default function AdminDashboardPage() {
       countLabel: "টি অপঠিত",
       badge:
         notificationData.unreadCount > 0
-          ? toBanglaNums(notificationData.unreadCount)
+          ? `${toBanglaNums(notificationData.unreadCount)} অপঠিত`
           : null,
       badgeColor:
         notificationData.highPriorityCount > 0 ? "rose" : "amber",
@@ -202,8 +215,8 @@ export default function AdminDashboardPage() {
       count: stats.emergencyDonorsCount ?? 0,
       countLabel: "জন রক্তদাতা",
       badge:
-        (stats.pendingDonorsCount ?? 0) > 0
-          ? toBanglaNums(stats.pendingDonorsCount ?? 0)
+        ((stats.pendingDonorsCount ?? 0) + (stats.pendingAmbulancesCount ?? 0)) > 0
+          ? `${toBanglaNums((stats.pendingDonorsCount ?? 0) + (stats.pendingAmbulancesCount ?? 0))} পেন্ডিং`
           : null,
       badgeColor: "rose",
       color: "rose",
@@ -222,8 +235,8 @@ export default function AdminDashboardPage() {
       description: "হাসপাতাল রিভিউ প্রোফাইল ও স্বাস্থ্য বিষয়ক ব্লগ আর্টিকেল ম্যানেজমেন্ট",
       href: "/admin/blogs",
       icon: Newspaper,
-      count: 0,
-      countLabel: "ব্লগ পরিচালনা",
+      count: stats.blogPostsCount ?? 0,
+      countLabel: "টি ব্লগ পোস্ট",
       color: "indigo",
     },
     {
@@ -231,8 +244,8 @@ export default function AdminDashboardPage() {
       description: "মেডিকেল ডিভাইস, সামগ্রী ও ইনভেন্টরি পরিচালনা",
       href: "/admin/products",
       icon: ShoppingBag,
-      count: 0,
-      countLabel: "শপ পরিচালনা",
+      count: stats.productsCount ?? 0,
+      countLabel: "টি প্রোডাক্ট",
       color: "emerald",
     },
     {
@@ -258,8 +271,8 @@ export default function AdminDashboardPage() {
       description: "সুপার এডমিন, কন্টেন্ট মডারেটর ও সাপোর্ট স্টাফ পারমিশন পরিচালনা",
       href: "/admin/staff",
       icon: ShieldCheck,
-      count: 0,
-      countLabel: "রোল পারমিশন",
+      count: stats.staffCount ?? 0,
+      countLabel: "জন এডমিন ও স্টাফ",
       color: "purple",
     },
   ];
@@ -360,8 +373,17 @@ export default function AdminDashboardPage() {
                         <Icon className="h-5 w-5" />
                       </div>
                       {item.badge && (
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                          {item.badge} পেন্ডিং
+                        <span
+                          className={cn(
+                            "text-[11px] font-mono px-2 py-0.5 rounded-full font-bold border",
+                            item.badgeColor === "rose"
+                              ? "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30"
+                              : item.badgeColor === "indigo"
+                              ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30"
+                              : "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                          )}
+                        >
+                          {item.badge}
                         </span>
                       )}
                     </div>

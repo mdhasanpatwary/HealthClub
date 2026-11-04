@@ -23,7 +23,9 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
                 {toBanglaNums(stats.doctorsCount ?? 0)}
               </p>
               <p className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">
-                {toBanglaNums(stats.activeDoctorsCount ?? stats.doctorsCount ?? 0)} জন সক্রিয়
+                {(stats.pendingDoctorsCount ?? 0) > 0
+                  ? `${toBanglaNums(stats.pendingDoctorsCount ?? 0)} পেন্ডিং আবেদন`
+                  : `${toBanglaNums(stats.activeDoctorsCount ?? stats.doctorsCount ?? 0)} জন সক্রিয়`}
               </p>
             </div>
             <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -69,7 +71,9 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
                 {toBanglaNums(stats.ambulancesCount ?? 0)}
               </p>
               <p className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">
-                জরুরি সার্ভিস
+                {(stats.pendingAmbulancesCount ?? 0) > 0
+                  ? `${toBanglaNums(stats.pendingAmbulancesCount ?? 0)} পেন্ডিং আবেদন`
+                  : "জরুরি সার্ভিস"}
               </p>
             </div>
             <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">

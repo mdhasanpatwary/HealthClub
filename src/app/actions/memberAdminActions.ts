@@ -58,7 +58,11 @@ export async function getPaginatedMembersAction(
 
   const where: Prisma.MemberWhereInput = {};
   if (status && status !== "all") {
-    where.status = status;
+    if (status === "pending_approval") {
+      where.status = { in: ["pending_approval", "pending", "pending_payment"] };
+    } else {
+      where.status = status;
+    }
   }
   if (tier && tier !== "all") {
     if (tier === "free") {
