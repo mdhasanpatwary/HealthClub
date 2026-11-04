@@ -168,7 +168,7 @@ export function BloodDonorDirectory({
         <div className="space-y-1">
           <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-rose-500" />
-            ফেনী স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি
+            ফেনী স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি <span className="text-xs font-medium text-rose-600 dark:text-rose-400 block sm:inline font-sans">(Blood Donors in Feni)</span>
           </h3>
           <p className="text-xs text-muted-foreground">
             ফেনীর সকল উপজেলার রক্তের গ্রুপভিত্তিক যাচাইকৃত রক্তদাতাদের তালিকা থেকে সরাসরি যোগাযোগ করুন।

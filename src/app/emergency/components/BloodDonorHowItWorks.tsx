@@ -67,16 +67,19 @@ export function BloodDonorHowItWorks() {
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-bold border border-rose-500/20">
           <HelpCircle className="h-3.5 w-3.5" />
-          <span>কার্যপ্রণালী ও উদ্দেশ্য</span>
+          <span>কার্যপ্রণালী ও উদ্দেশ্য • How It Works</span>
         </div>
         <h2
           id="blood-how-it-works-heading"
           className="text-2xl sm:text-3xl font-extrabold text-foreground font-heading tracking-tight"
         >
-          ফেনী রক্তদাতা ডিরেক্টরি <span className="text-rose-600 dark:text-rose-500">কীভাবে কাজ করে</span> ও আমাদের উদ্দেশ্য কী?
+          ফেনী রক্তদাতা ডিরেক্টরি <span className="text-rose-600 dark:text-rose-500">কীভাবে কাজ করে</span> ও আমাদের উদ্দেশ্য কী?{" "}
+          <span className="text-base sm:text-lg text-rose-600 dark:text-rose-500 block font-sans font-bold mt-1">
+            (How Blood Donors in Feni Directory Works)
+          </span>
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          জরুরি রক্তের প্রয়োজনে রোগী ও পরিবারের মানসিক উদ্বেগ কমাতে হেলথ ক্লাব ফেনীর স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি একটি নির্ভরযোগ্য প্ল্যাটফর্মে যুক্ত করেছে।
+          জরুরি রক্তের প্রয়োজনে রোগী ও পরিবারের মানসিক উদ্বেগ কমাতে হেলথ ক্লাব ফেনীর স্বেচ্ছাসেবী রক্তদাতাদের সরাসরি একটি নির্ভরযোগ্য প্ল্যাটফর্মে যুক্ত করেছে। Direct connection with voluntary blood donors in Feni.
         </p>
       </div>
 

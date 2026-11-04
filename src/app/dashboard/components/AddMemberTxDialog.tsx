@@ -27,8 +27,7 @@ export function AddMemberTxDialog({
   user,
   onSuccess,
 }: AddMemberTxDialogProps) {
-  const [partnersList, setPartnersList] = useState<Partner[]>(partners);
-  const [loadingPartners, setLoadingPartners] = useState(partners.length === 0);
+  const [fetchedPartners, setFetchedPartners] = useState<Partner[] | null>(null);
   const [partnerId, setPartnerId] = useState("");
   const [amount, setAmount] = useState("");
   const [discountType, setDiscountType] = useState<DiscountType>("percent");
@@ -36,27 +35,27 @@ export function AddMemberTxDialog({
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (partners.length > 0) {
-      setPartnersList(partners);
-      setLoadingPartners(false);
-    } else if (isOpen) {
+    if (partners.length === 0 && isOpen && fetchedPartners === null) {
       let isMounted = true;
-      setLoadingPartners(true);
       getPartnersAction()
         .then((data) => {
           if (isMounted) {
-            setPartnersList(data);
-            setLoadingPartners(false);
+            setFetchedPartners(data);
           }
         })
         .catch(() => {
-          if (isMounted) setLoadingPartners(false);
+          if (isMounted) {
+            setFetchedPartners([]);
+          }
         });
       return () => {
         isMounted = false;
       };
     }
-  }, [partners, isOpen]);
+  }, [partners.length, isOpen, fetchedPartners]);
+
+  const loadingPartners = partners.length === 0 && isOpen && fetchedPartners === null;
+  const partnersList = partners.length > 0 ? partners : (fetchedPartners ?? []);
 
   const selectedPartner = partnersList.find((p) => p.id === partnerId);
   const defaultDiscountRate = selectedPartner

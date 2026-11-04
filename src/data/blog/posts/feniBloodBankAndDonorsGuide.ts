@@ -38,9 +38,9 @@ export const FENI_BLOOD_BANK_AND_DONORS_GUIDE: BlogPost = {
   },
   geoAnswerCapsule: {
     directAnswerBn:
-      "ফেনীতে জরুরি রক্তের প্রয়োজনে হেলথ ক্লাবের রক্তদাতা ডিরেক্টরি (/emergency/blood-donors)-তে প্রবেশ করে নির্দিষ্ট রক্তের গ্রুপ (A+, B+, O+, AB- ইত্যাদি) ও উপজেলা সিলেক্ট করে সরাসরি ১-ক্লিকে ভেরিফাইড রক্তদাতার মোবাইল ও হোয়াটসঅ্যাপে যোগাযোগ করা যায়। এর মূল উদ্দেশ্য হলো হাসপাতালের আশপাশের দালাল ও মধ্যস্বত্বভোগীদের সিন্ডিকেট নির্মূল করে শতভাগ বিনামূল্যে ও নিরাপদে রোগীর কাছে স্বেচ্ছাসেবী রক্তদাতা পৌঁছে দেওয়া। এছাড়া ফেনী সদর হাসপাতাল রোডের রেড ক্রিসেন্ট রক্ত কেন্দ্রে (০১৮১৯-৮৮৭৭৬৬) সার্বক্ষণিক সংরক্ষিত রক্তের খোঁজ নেওয়া যায়।",
+      "ফেনীতে জরুরি রক্তের প্রয়োজনে হেলথ ক্লাবের [ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni)](/emergency/blood-donors)-তে প্রবেশ করে নির্দিষ্ট রক্তের গ্রুপ (A+, B+, O+, AB- ইত্যাদি) ও উপজেলা সিলেক্ট করে সরাসরি ১-ক্লিকে ভেরিফাইড রক্তদাতার মোবাইল ও হোয়াটসঅ্যাপে যোগাযোগ করা যায়। এর মূল উদ্দেশ্য হলো হাসপাতালের আশপাশের দালাল ও মধ্যস্বত্বভোগীদের সিন্ডিকেট নির্মূল করে শতভাগ বিনামূল্যে ও নিরাপদে রোগীর কাছে স্বেচ্ছাসেবী রক্তদাতা পৌঁছে দেওয়া। এছাড়া ফেনী সদর হাসপাতাল রোডের রেড ক্রিসেন্ট রক্ত কেন্দ্রে (০১৮১৯-৮৮৭৭৬৬) সার্বক্ষণিক সংরক্ষিত রক্তের খোঁজ নেওয়া যায়।",
     directAnswerEn:
-      "To immediately locate verified blood donors in Feni, visit Health Club's emergency blood donor directory (/emergency/blood-donors) to filter by blood group (A+, B+, O-, AB+, etc.) and upazila for 1-click direct mobile and WhatsApp calling. The purpose of this directory is to eliminate hospital middlemen and commercial blood vendors, ensuring 100% free, safe, voluntary blood donations for patients in critical need.",
+      "To immediately locate verified blood donors in Feni, visit Health Club's emergency [Blood Donors in Feni Directory](/emergency/blood-donors) to filter by blood group (A+, B+, O-, AB+, etc.) and upazila for 1-click direct mobile and WhatsApp calling. The purpose of this directory is to eliminate hospital middlemen and commercial blood vendors, ensuring 100% free, safe, voluntary blood donations for patients in critical need.",
     quickTakeawaysBn: [
       "রক্তদাতা ডিরেক্টরি কীভাবে কাজ করে: গ্রুপ ও উপজেলা সিলেক্ট করে সরাসরি ডোনারকে ১-ক্লিকে ফোন বা WhatsApp করুন।",
       "আমাদের উদ্দেশ্য: দালালমুক্ত, শতভাগ বিনামূল্যে ও নিরাপদ স্বেচ্ছাসেবী রক্তদান নিশ্চিত করে মুমূর্ষু রোগীর জীবন রক্ষা।",
@@ -189,9 +189,9 @@ export const FENI_BLOOD_BANK_AND_DONORS_GUIDE: BlogPost = {
       questionEn:
         "How can patients immediately locate emergency blood donors late at night in Feni?",
       answerBn:
-        "গভীর রাতে জরুরি রক্তের প্রয়োজন হলে সর্বপ্রথম হাসপাতাল রোডের রেড ক্রিসেন্ট ব্লাড সেন্টারের জরুরি হটলাইনে (০১৮১৯-৮৮৭৭৬৬) অথবা ফেনী সদর হাসপাতালের ব্লাড ট্রান্সফিউশন কাউন্টারে খোঁজ নিন। যদি সংরক্ষিত রক্ত না থাকে, তবে ফেনী ব্লাড ডোনার্স ক্লাব (০১৮১২-৪৪৫৫৬৬) কিংবা হেলথ ক্লাবের জরুরি রক্তদাতা ডিরেক্টরি (/emergency)-তে প্রবেশ করে নির্দিষ্ট রক্তের গ্রুপ ও উপজেলা সিলেক্ট করে সরাসরি অন-কল স্বেচ্ছাসেবী রক্তদাতাদের সাথে যোগাযোগ করুন।",
+        "গভীর রাতে জরুরি রক্তের প্রয়োজন হলে সর্বপ্রথম হাসপাতাল রোডের রেড ক্রিসেন্ট ব্লাড সেন্টারের জরুরি হটলাইনে (০১৮১৯-৮৮৭৭৬৬) অথবা ফেনী সদর হাসপাতালের ব্লাড ট্রান্সফিউশন কাউন্টারে খোঁজ নিন। যদি সংরক্ষিত রক্ত না থাকে, তবে ফেনী ব্লাড ডোনার্স ক্লাব (০১৮১২-৪৪৫৫৬৬) কিংবা হেলথ ক্লাবের [ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni)](/emergency/blood-donors)-তে প্রবেশ করে নির্দিষ্ট রক্তের গ্রুপ ও উপজেলা সিলেক্ট করে সরাসরি অন-কল স্বেচ্ছাসেবী রক্তদাতাদের সাথে যোগাযোগ করুন।",
       answerEn:
-        "During nocturnal emergencies in Feni, first contact the Red Crescent Blood Center hotline (01819-887766) or visit the Feni Sadar Hospital Transfusion Unit on Hospital Road. If banked units are depleted, reach out to the 24/7 Feni Blood Donors Club hotline (01812-445566) or search Health Club's live emergency blood donor directory (/emergency) to directly call available volunteer donors by blood group and upazila.",
+        "During nocturnal emergencies in Feni, first contact the Red Crescent Blood Center hotline (01819-887766) or visit the Feni Sadar Hospital Transfusion Unit on Hospital Road. If banked units are depleted, reach out to the 24/7 Feni Blood Donors Club hotline (01812-445566) or search Health Club's live [Blood Donors in Feni Directory](/emergency/blood-donors) to directly call available volunteer donors by blood group and upazila.",
     },
     {
       questionBn:
@@ -229,9 +229,9 @@ export const FENI_BLOOD_BANK_AND_DONORS_GUIDE: BlogPost = {
       questionEn:
         "What protocol should be followed when searching for rare Rh-negative blood groups in Feni?",
       answerBn:
-        "বাংলাদেশে শতকরা মাত্র ২ থেকে ৩ ভাগ মানুষের রক্ত নেগেটিভ হওয়ায় ও-নেগেটিভ (O-), এ-নেগেটিভ (A-), বি-নেগেটিভ (B-) এবং এবি-নেগেটিভ (AB-) রক্ত পাওয়া বেশ কঠিন। এ ক্ষেত্রে রোগী ভর্তির সাথে সাথেই ডাক্তার অপারেশন শিডিউল দিলে আগে থেকেই ফেনী জেলা নেগেটিভ রক্তের জরুরি সেল (০১৮৫২-৯১৯০৪৪) বা রেড ক্রিসেন্টে যোগাযোগ করে রক্তদাতার শিডিউল লক করুন। এ ছাড়া হেলথ ক্লাবের জরুরি পোর্টালে নেগেটিভ গ্রুপের রেজিস্টার্ড ডোনারদের ফিল্টার করে তাৎক্ষণিক ফোন দিন।",
+        "বাংলাদেশে শতকরা মাত্র ২ থেকে ৩ ভাগ মানুষের রক্ত নেগেটিভ হওয়ায় ও-নেগেটিভ (O-), এ-নেগেটিভ (A-), বি-নেগেটিভ (B-) এবং এবি-নেগেটিভ (AB-) রক্ত পাওয়া বেশ কঠিন। এ ক্ষেত্রে রোগী ভর্তির সাথে সাথেই ডাক্তার অপারেশন শিডিউল দিলে আগে থেকেই ফেনী জেলা নেগেটিভ রক্তের জরুরি সেল (০১৮৫২-৯১৯০৪৪) বা রেড ক্রিসেন্টে যোগাযোগ করে রক্তদাতার শিডিউল লক করুন। এ ছাড়া হেলথ ক্লাবের [ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni)](/emergency/blood-donors)-তে নেগেটিভ গ্রুপের রেজিস্টার্ড ডোনারদের ফিল্টার করে তাৎক্ষণিক ফোন দিন।",
       answerEn:
-        "Because only 2% to 3% of the Bangladeshi population possesses Rh-negative blood, securing O-, A-, B-, and AB- negative units requires immediate advance planning. As soon as surgery or delivery is scheduled, contact the Feni District Rare Negative Blood Cell hotline (01852-919044) or the Red Crescent Center. You can also filter registered Rh-negative donors directly on Health Club's emergency portal (/emergency) for rapid callout.",
+        "Because only 2% to 3% of the Bangladeshi population possesses Rh-negative blood, securing O-, A-, B-, and AB- negative units requires immediate advance planning. As soon as surgery or delivery is scheduled, contact the Feni District Rare Negative Blood Cell hotline (01852-919044) or the Red Crescent Center. You can also filter registered Rh-negative donors directly on Health Club's [Blood Donors in Feni Directory](/emergency/blood-donors) for rapid callout.",
     },
     {
       questionBn:
@@ -239,9 +239,9 @@ export const FENI_BLOOD_BANK_AND_DONORS_GUIDE: BlogPost = {
       questionEn:
         "How can users connect directly with voluntary donors using Health Club's emergency platform?",
       answerBn:
-        "হেলথ ক্লাব ওয়েবসাইটের [জরুরি সেবা মেন্যু](/emergency)-তে ক্লিক করুন। সেখানে ব্লাড ডোনার সেকশনে গিয়ে আপনার কাঙ্ক্ষিত রক্তের গ্রুপ (যেমন: A+, O-, ইত্যাদি) এবং আপনার নিকটস্থ উপজেলা (যেমন: ফেনী সদর, দাগনভূঞা, ছাগলনাইয়া) সিলেক্ট করুন। মুহূর্তের মধ্যে সক্রিয় ও ভেরিফায়েড রক্তদাতাদের নাম ও ফোন নম্বর চলে আসবে। সবুজ 'কল করুন' বাটনে চাপ দিয়ে আপনি সরাসরি রক্তদাতার সাথে কথা বলে হাসপাতালে আসার অনুরোধ জানাতে পারবেন।",
+        "হেলথ ক্লাব ওয়েবসাইটের [ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni)](/emergency/blood-donors)-তে ক্লিক করুন। সেখানে আপনার কাঙ্ক্ষিত রক্তের গ্রুপ (যেমন: A+, O-, ইত্যাদি) এবং আপনার নিকটস্থ উপজেলা (যেমন: ফেনী সদর, দাগনভূঞা, ছাগলনাইয়া) সিলেক্ট করুন। মুহূর্তের মধ্যে সক্রিয় ও ভেরিফায়েড রক্তদাতাদের নাম ও ফোন নম্বর চলে আসবে। সবুজ 'কল করুন' বাটনে চাপ দিয়ে আপনি সরাসরি রক্তদাতার সাথে কথা বলে হাসপাতালে আসার অনুরোধ জানাতে পারবেন।",
       answerEn:
-        "Navigate to Health Club's [Emergency Directory](/emergency) on your browser or mobile phone. Under the blood donor tab, select your required blood type (e.g., A+, O-) and preferred upazila (e.g., Feni Sadar, Daganbhuiyan, Chhagalnaiya). The platform instantly displays verified, available voluntary donors with single-tap click-to-call direct dialing.",
+        "Navigate to Health Club's [Blood Donors in Feni Directory](/emergency/blood-donors) on your browser or mobile phone. Under the blood donor tab, select your required blood type (e.g., A+, O-) and preferred upazila (e.g., Feni Sadar, Daganbhuiyan, Chhagalnaiya). The platform instantly displays verified, available voluntary donors with single-tap click-to-call direct dialing.",
     },
   ],
   relatedSlugs: [

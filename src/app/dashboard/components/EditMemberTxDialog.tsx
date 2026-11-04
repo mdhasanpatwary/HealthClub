@@ -29,45 +29,44 @@ export function EditMemberTxDialog({
   user,
   onSuccess,
 }: EditMemberTxDialogProps) {
-  const [partnersList, setPartnersList] = useState<Partner[]>(partners);
-  const [loadingPartners, setLoadingPartners] = useState(partners.length === 0);
-  const [partnerId, setPartnerId] = useState("");
-  const [amount, setAmount] = useState("");
+  const [fetchedPartners, setFetchedPartners] = useState<Partner[] | null>(null);
+  const [partnerId, setPartnerId] = useState(transaction?.partnerId || "");
+  const [amount, setAmount] = useState(String(transaction?.amount || ""));
   const [discountType, setDiscountType] = useState<DiscountType>("amount");
-  const [discountValue, setDiscountValue] = useState("");
+  const [discountValue, setDiscountValue] = useState(String(transaction?.saved ?? ""));
   const [submitting, setSubmitting] = useState(false);
 
+  const [prevTxId, setPrevTxId] = useState(transaction?.id);
+  if (transaction && transaction.id !== prevTxId) {
+    setPrevTxId(transaction.id);
+    setPartnerId(transaction.partnerId || "");
+    setAmount(String(transaction.amount || ""));
+    setDiscountType("amount");
+    setDiscountValue(String(transaction.saved ?? ""));
+  }
+
   useEffect(() => {
-    if (partners.length > 0) {
-      setPartnersList(partners);
-      setLoadingPartners(false);
-    } else if (isOpen) {
+    if (partners.length === 0 && isOpen && fetchedPartners === null) {
       let isMounted = true;
-      setLoadingPartners(true);
       getPartnersAction()
         .then((data) => {
           if (isMounted) {
-            setPartnersList(data);
-            setLoadingPartners(false);
+            setFetchedPartners(data);
           }
         })
         .catch(() => {
-          if (isMounted) setLoadingPartners(false);
+          if (isMounted) {
+            setFetchedPartners([]);
+          }
         });
       return () => {
         isMounted = false;
       };
     }
-  }, [partners, isOpen]);
+  }, [partners.length, isOpen, fetchedPartners]);
 
-  useEffect(() => {
-    if (transaction) {
-      setPartnerId(transaction.partnerId || "");
-      setAmount(String(transaction.amount || ""));
-      setDiscountType("amount");
-      setDiscountValue(String(transaction.saved ?? ""));
-    }
-  }, [transaction]);
+  const loadingPartners = partners.length === 0 && isOpen && fetchedPartners === null;
+  const partnersList = partners.length > 0 ? partners : (fetchedPartners ?? []);
 
   const selectedPartner = partnersList.find((p) => p.id === partnerId);
   const defaultDiscountRate = selectedPartner

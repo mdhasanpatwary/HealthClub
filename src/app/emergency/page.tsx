@@ -357,14 +357,14 @@ export default async function EmergencyPage() {
                 </span>
               </div>
               <h3 className="font-heading font-bold text-base text-foreground group-hover:text-rose-600 transition-colors">
-                স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি
+                স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি <span className="text-xs font-normal text-muted-foreground block font-sans">(Blood Donors in Feni)</span>
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 রক্তের ৮টি গ্রুপ ও ফেনীর ৬টি উপজেলার ভেরিফাইড রক্তদাতাদের সাথে সরাসরি যোগাযোগ।
               </p>
             </div>
             <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-rose-600">
-              <span>রক্তদাতা তালিকা দেখুন</span>
+              <span>রক্তদাতা তালিকা দেখুন (Blood Donors)</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>

@@ -174,6 +174,7 @@ export function DashboardHistoryTab({
       {/* Member Edit Transaction Dialog */}
       {isEditOpen && editingTx && (
         <EditMemberTxDialog
+          key={editingTx.id}
           isOpen={isEditOpen}
           onClose={() => {
             setIsEditOpen(false);
