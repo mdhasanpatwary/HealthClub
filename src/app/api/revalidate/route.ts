@@ -35,8 +35,10 @@ export async function GET(request: NextRequest) {
     // Default safe refresh for top listing tags only (never wildcard slug routes)
     revalidateTag("partners", "max");
     revalidateTag("doctors", "max");
+    revalidateTag("shop-products", "max");
     revalidatePath("/partner-hospitals");
     revalidatePath("/consultants");
+    revalidatePath("/shop");
     results["default_purge"] = true;
   }
 

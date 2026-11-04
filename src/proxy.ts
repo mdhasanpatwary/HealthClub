@@ -271,6 +271,15 @@ export async function proxy(req: NextRequest) {
       return NextResponse.next();
     }
 
+    // Fast-drop malformed shop product slugs (probe protection for dynamic rendering)
+    if (path.startsWith("/shop/")) {
+      const subPath = path.slice("/shop/".length);
+      if (isMalformedSlug(subPath)) {
+        return new NextResponse("Not Found", { status: 404, headers: PROBE_BLOCK_HEADERS });
+      }
+      return NextResponse.next();
+    }
+
     // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
     const userAgent = req.headers.get("user-agent") || "";
     if (/(Bytespider|MJ12bot|DotBot|SemrushBot|AhrefsBot)/i.test(userAgent)) {
@@ -372,6 +381,7 @@ export const config = {
     "/partner-hospitals/:path*",
     "/blog/:path*",
     "/medicines/:path*",
+    "/shop/:path*",
     // Scanner, secret probing & common vulnerability exploit patterns
     "/(.*\\.env.*)",
     "/(.*\\.git.*)",

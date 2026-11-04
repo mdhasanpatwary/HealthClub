@@ -185,6 +185,11 @@ export async function updateProductAction(
   const valid = parsed.data;
 
   try {
+    const current = await prisma.product.findUnique({
+      where: { id },
+      select: { slug: true },
+    });
+
     // Check if slug taken by another product
     const existing = await prisma.product.findFirst({
       where: {
@@ -220,6 +225,9 @@ export async function updateProductAction(
     });
 
     revalidateProductCaches(updated.slug);
+    if (current?.slug && current.slug !== updated.slug) {
+      revalidateProductCaches(current.slug);
+    }
     return { success: true };
   } catch (error) {
     logger.error("Failed to update product:", error);
