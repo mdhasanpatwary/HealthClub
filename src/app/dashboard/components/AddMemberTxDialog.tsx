@@ -1,42 +1,152 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { PlusCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Partner } from "@/services/db";
+import { Partner, Member } from "@/services/db";
 import { parseDiscountPercentage, toBanglaNums } from "@/lib/utils";
+import { TransactionDiscountField, DiscountType } from "@/components/common/TransactionDiscountField";
+import { addTransactionAction } from "@/app/actions/transactionActions";
+import { toast } from "sonner";
 
 interface AddMemberTxDialogProps {
-  isAddTxOpen: boolean;
-  setIsAddTxOpen: (open: boolean) => void;
-  handleAddMemberTransaction: (e: React.FormEvent) => void;
-  newTxPartnerId: string;
-  setNewTxPartnerId: (id: string) => void;
-  newTxAmount: string;
-  setNewTxAmount: (amount: string) => void;
-  newTxDiscountPercent: string;
-  setNewTxDiscountPercent: (percent: string) => void;
+  isOpen: boolean;
+  onClose: () => void;
   partners: Partner[];
-  addTxSubmitting: boolean;
+  user: Member;
+  onSuccess?: (saved: number) => Promise<void> | void;
 }
 
 export function AddMemberTxDialog({
-  isAddTxOpen,
-  setIsAddTxOpen,
-  handleAddMemberTransaction,
-  newTxPartnerId,
-  setNewTxPartnerId,
-  newTxAmount,
-  setNewTxAmount,
-  newTxDiscountPercent,
-  setNewTxDiscountPercent,
+  isOpen,
+  onClose,
   partners,
-  addTxSubmitting,
+  user,
+  onSuccess,
 }: AddMemberTxDialogProps) {
+  const [partnerId, setPartnerId] = useState("");
+  const [amount, setAmount] = useState("");
+  const [discountType, setDiscountType] = useState<DiscountType>("percent");
+  const [discountValue, setDiscountValue] = useState("10");
+  const [submitting, setSubmitting] = useState(false);
+
+  const selectedPartner = partners.find((p) => p.id === partnerId);
+  const defaultDiscountRate = selectedPartner
+    ? parseDiscountPercentage(selectedPartner.discount)
+    : undefined;
+
+  const handlePartnerChange = (newPartnerId: string) => {
+    setPartnerId(newPartnerId);
+    const p = partners.find((item) => item.id === newPartnerId);
+    if (p) {
+      const rate = parseDiscountPercentage(p.discount);
+      const safeRate = Math.min(rate, 0.70);
+      if (discountType === "percent") {
+        setDiscountValue(String(Math.round(safeRate * 100)));
+      } else {
+        const numBill = Number(amount);
+        if (!isNaN(numBill) && numBill > 0) {
+          setDiscountValue(String(Math.round(numBill * safeRate)));
+        }
+      }
+    } else {
+      if (discountType === "percent") {
+        setDiscountValue("10");
+      }
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!user) {
+      toast.error("সদস্য তথ্য পাওয়া যায়নি।");
+      return;
+    }
+
+    if (!partnerId) {
+      toast.error("অনুগ্রহ করে পার্টনার চিকিৎসাকেন্দ্র নির্বাচন করুন।");
+      return;
+    }
+
+    const partner = partners.find((p) => p.id === partnerId);
+    if (!partner) {
+      toast.error("নির্বাচিত পার্টনার চিকিৎসাকেন্দ্র পাওয়া যায়নি।");
+      return;
+    }
+
+    const billAmount = Number(amount);
+    if (isNaN(billAmount) || billAmount <= 0) {
+      toast.error("অনুগ্রহ করে সঠিক বিলের পরিমাণ লিখুন।");
+      return;
+    }
+
+    let saved = 0;
+    if (discountType === "amount") {
+      const parsedAmount = Number(discountValue);
+      if (isNaN(parsedAmount) || parsedAmount < 0) {
+        toast.error("অনুগ্রহ করে সঠিক ছাড়ের পরিমাণ লিখুন।");
+        return;
+      }
+      saved = Math.round(parsedAmount);
+    } else {
+      const parsedPercent = Number(discountValue);
+      if (isNaN(parsedPercent) || parsedPercent < 0) {
+        toast.error("অনুগ্রহ করে সঠিক ছাড়ের শতকরা হার লিখুন।");
+        return;
+      }
+      const safeRate = Math.min(Math.max(0, parsedPercent), 70) / 100;
+      saved = Math.round(billAmount * safeRate);
+    }
+
+    if (saved > billAmount) {
+      toast.error("ছাড়ের পরিমাণ মোট বিলের চেয়ে বেশি হতে পারে না।");
+      return;
+    }
+
+    const maxAllowedSaved = Math.round(billAmount * 0.70);
+    if (saved > maxAllowedSaved) {
+      toast.error(`সর্বোচ্চ ৭০% (৳${toBanglaNums(maxAllowedSaved)}) পর্যন্ত ছাড় দেওয়া সম্ভব।`);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await addTransactionAction({
+        memberId: user.id,
+        memberName: user.name,
+        partnerId: partner.id,
+        partnerName: partner.name,
+        amount: billAmount,
+        saved: saved,
+      });
+
+      if ("error" in res) {
+        toast.error(res.error || "ট্রানজেকশন যুক্ত করা সম্ভব হয়নি।");
+        return;
+      }
+
+      toast.success(`লেনদেন সফলভাবে রেকর্ড হয়েছে! ৳${toBanglaNums(saved)} সাশ্রয় হয়েছে।`);
+      setPartnerId("");
+      setAmount("");
+      setDiscountType("percent");
+      setDiscountValue("10");
+      onClose();
+
+      if (onSuccess) {
+        await onSuccess(saved);
+      }
+    } catch {
+      toast.error("ট্রানজেকশন যুক্ত করা সম্ভব হয়নি।");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <Dialog open={isAddTxOpen} onOpenChange={setIsAddTxOpen}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="border-border bg-background max-w-md">
         <DialogHeader>
           <DialogTitle className="font-heading font-bold text-secondary dark:text-white flex items-center gap-2">
@@ -48,28 +158,22 @@ export function AddMemberTxDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleAddMemberTransaction} className="space-y-4 pt-2">
+        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          {/* Partner Select */}
           <div className="space-y-2">
-            <label htmlFor="member-tx-partner" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+            <label
+              htmlFor="member-tx-partner"
+              className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
+            >
               পার্টনার চিকিৎসাকেন্দ্র নির্বাচন করুন *
             </label>
             <select
               id="member-tx-partner"
               required
-              value={newTxPartnerId}
-              onChange={(e) => {
-                const selectedId = e.target.value;
-                setNewTxPartnerId(selectedId);
-                const selectedPartner = partners.find((p) => p.id === selectedId);
-                if (selectedPartner) {
-                  const rate = parseDiscountPercentage(selectedPartner.discount);
-                  const percentVal = Math.round(rate * 100);
-                  setNewTxDiscountPercent(percentVal >= 0 ? String(percentVal) : "10");
-                } else {
-                  setNewTxDiscountPercent("10");
-                }
-              }}
-              className="w-full h-10 rounded-xl border border-border/60 bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary"
+              disabled={submitting}
+              value={partnerId}
+              onChange={(e) => handlePartnerChange(e.target.value)}
+              className="w-full h-10 rounded-xl border border-border/60 bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary font-medium"
             >
               <option value="">পার্টনার চিকিৎসাকেন্দ্র নির্বাচন করুন</option>
               {partners.map((p) => (
@@ -80,8 +184,12 @@ export function AddMemberTxDialog({
             </select>
           </div>
 
+          {/* Bill Amount */}
           <div className="space-y-2">
-            <label htmlFor="member-tx-amount" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+            <label
+              htmlFor="member-tx-amount"
+              className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
+            >
               মোট বিলের পরিমাণ (৳) *
             </label>
             <Input
@@ -89,47 +197,32 @@ export function AddMemberTxDialog({
               type="number"
               required
               min="1"
-              placeholder="e.g. 2000"
-              value={newTxAmount}
-              onChange={(e) => setNewTxAmount(e.target.value)}
-              className="border-border/60 rounded-xl focus:border-primary/40"
+              disabled={submitting}
+              placeholder="যেমন: ২০০০"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              className="border-border/60 rounded-xl focus:border-primary/40 font-medium"
             />
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor="member-tx-discount" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
-              ডিসকাউন্ট (%) *
-            </label>
-            <Input
-              id="member-tx-discount"
-              type="number"
-              required
-              min="0"
-              max="70"
-              placeholder="10"
-              value={newTxDiscountPercent}
-              onChange={(e) => setNewTxDiscountPercent(e.target.value)}
-              className="border-border/60 rounded-xl focus:border-primary/40"
-            />
-          </div>
-
-          {newTxPartnerId && newTxAmount && Number(newTxAmount) > 0 && (
-            <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-              আনুমানিক সাশ্রয়: ৳{toBanglaNums(
-                Math.round(
-                  Number(newTxAmount) *
-                    (Math.min(Math.max(0, Number(newTxDiscountPercent) || 0), 70) / 100)
-                )
-              )}
-            </div>
-          )}
+          {/* Discount % or Amount Field */}
+          <TransactionDiscountField
+            discountType={discountType}
+            onDiscountTypeChange={setDiscountType}
+            discountValue={discountValue}
+            onDiscountValueChange={setDiscountValue}
+            billAmount={amount}
+            defaultDiscountRate={defaultDiscountRate}
+            idPrefix="member-tx"
+            disabled={submitting}
+          />
 
           <Button
             type="submit"
-            disabled={addTxSubmitting}
-            className="w-full bg-primary hover:bg-primary-dark text-white font-semibold"
+            disabled={submitting}
+            className="w-full bg-primary hover:bg-primary-dark text-white font-semibold cursor-pointer"
           >
-            {addTxSubmitting ? "সংরক্ষণ হচ্ছে..." : "ট্রানজেকশন সংরক্ষণ করুন"}
+            {submitting ? "সংরক্ষণ হচ্ছে..." : "ট্রানজেকশন সংরক্ষণ করুন"}
           </Button>
         </form>
       </DialogContent>

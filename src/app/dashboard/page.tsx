@@ -8,7 +8,7 @@ import { authStore } from "@/services/authStore";
 import { Member, Partner, Transaction } from "@/services/db";
 import { getMemberByIdAction, getMemberDashboardBootstrapAction } from "@/app/actions/memberActions";
 import { updateMemberProfileAction } from "@/app/actions/memberAdminActions";
-import { getTransactionsAction, addTransactionAction } from "@/app/actions/transactionActions";
+import { getTransactionsAction } from "@/app/actions/transactionActions";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -86,10 +86,6 @@ function DashboardContent() {
   const [allowMemberTx, setAllowMemberTx] = useState(false);
   const [partners, setPartners] = useState<Partner[]>([]);
   const [isAddTxOpen, setIsAddTxOpen] = useState(false);
-  const [newTxPartnerId, setNewTxPartnerId] = useState("");
-  const [newTxAmount, setNewTxAmount] = useState("");
-  const [newTxDiscountPercent, setNewTxDiscountPercent] = useState("10");
-  const [addTxSubmitting, setAddTxSubmitting] = useState(false);
 
   // Load data on mount — all independent requests fire in parallel
   useEffect(() => {
@@ -206,71 +202,7 @@ function DashboardContent() {
     }
   }, [isAddTxOpen, allowMemberTx, partners.length]);
 
-  const handleAddMemberTransaction = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user || !newTxPartnerId || !newTxAmount) return;
 
-    const partner = partners.find((p) => p.id === newTxPartnerId);
-    if (!partner) {
-      toast.error("নির্বাচিত পার্টনার হাসপাতাল পাওয়া যায়নি।");
-      return;
-    }
-
-    const billAmount = Number(newTxAmount);
-    if (isNaN(billAmount) || billAmount <= 0) {
-      toast.error("অনুগ্রহ করে সঠিক বিলের পরিমাণ লিখুন।");
-      return;
-    }
-
-    const parsedPercent = Number(newTxDiscountPercent);
-    const discountRate = isNaN(parsedPercent) ? 0.10 : Math.min(Math.max(0, parsedPercent), 70) / 100;
-    const saved = Math.round(billAmount * discountRate);
-
-    setAddTxSubmitting(true);
-    try {
-      const res = await addTransactionAction({
-        memberId: user.id,
-        memberName: user.name,
-        partnerId: partner.id,
-        partnerName: partner.name,
-        amount: billAmount,
-        saved: saved,
-      });
-
-      if ("error" in res) {
-        toast.error(res.error || "ট্রানজেকশন যুক্ত করা সম্ভব হয়নি।");
-        return;
-      }
-
-      // Sync totalSaved in localStorage
-      const currentUser = authStore.getCurrentUser();
-      if (currentUser && currentUser.id === user.id) {
-        authStore.setCurrentUser({
-          ...currentUser,
-          totalSaved: currentUser.totalSaved + saved,
-        });
-      }
-
-      toast.success("ট্রানজেকশন সফলভাবে যুক্ত হয়েছে!");
-      setNewTxPartnerId("");
-      setNewTxAmount("");
-      setNewTxDiscountPercent("10");
-      setIsAddTxOpen(false);
-
-      // Refresh transactions and user stats
-      const updatedTx = await getTransactionsAction(user.id);
-      setTransactions(updatedTx);
-      const freshUser = await getMemberByIdAction(user.id);
-      if (freshUser) {
-        setUser(freshUser);
-        authStore.setCurrentUser(freshUser);
-      }
-    } catch {
-      toast.error("ট্রানজেকশন যুক্ত করা সম্ভব হয়নি।");
-    } finally {
-      setAddTxSubmitting(false);
-    }
-  };
 
   const handleDownloadCard = async () => {
     if (!cardRef.current) return;
@@ -464,15 +396,30 @@ function DashboardContent() {
       </div>
 
       {/* Member Add Transaction Dialog */}
-      {allowMemberTx && (
+      {allowMemberTx && user && (
         <AddMemberTxDialog
-          isAddTxOpen={isAddTxOpen}
-          setIsAddTxOpen={setIsAddTxOpen}
-          handleAddMemberTransaction={handleAddMemberTransaction}
-          newTxPartnerId={newTxPartnerId} setNewTxPartnerId={setNewTxPartnerId}
-          newTxAmount={newTxAmount} setNewTxAmount={setNewTxAmount}
-          newTxDiscountPercent={newTxDiscountPercent} setNewTxDiscountPercent={setNewTxDiscountPercent}
-          partners={partners} addTxSubmitting={addTxSubmitting}
+          isOpen={isAddTxOpen}
+          onClose={() => setIsAddTxOpen(false)}
+          partners={partners}
+          user={user}
+          onSuccess={async (saved) => {
+            const currentUser = authStore.getCurrentUser();
+            if (currentUser && currentUser.id === user.id) {
+              authStore.setCurrentUser({
+                ...currentUser,
+                totalSaved: currentUser.totalSaved + saved,
+              });
+            }
+            const [updatedTx, freshUser] = await Promise.all([
+              getTransactionsAction(user.id),
+              getMemberByIdAction(user.id),
+            ]);
+            setTransactions(updatedTx);
+            if (freshUser) {
+              setUser(freshUser);
+              authStore.setCurrentUser(freshUser);
+            }
+          }}
         />
       )}
     </div>

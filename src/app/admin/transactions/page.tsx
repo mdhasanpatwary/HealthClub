@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { TransactionsTab } from "../components/TransactionsTab";
-import { TransactionDialog } from "../components/TransactionDialog";
+import { TransactionDialog, AdminTxState } from "../components/TransactionDialog";
 
 export default function AdminTransactionsPage() {
   const [loading, setLoading] = useState(true);
@@ -28,7 +28,13 @@ export default function AdminTransactionsPage() {
 
   // Dialog States
   const [isTxOpen, setIsTxOpen] = useState(false);
-  const [newTx, setNewTx] = useState({ memberId: "", partnerId: "", amount: "" });
+  const [newTx, setNewTx] = useState<AdminTxState>({
+    memberId: "",
+    partnerId: "",
+    amount: "",
+    discountType: "percent",
+    discountValue: "",
+  });
 
   const loadData = useCallback(async () => {
     try {
@@ -90,9 +96,36 @@ export default function AdminTransactionsPage() {
         return;
       }
 
-      const discountRate = parseDiscountPercentage(partner.discount);
-      const safeRate = Math.min(discountRate, 0.70);
-      const saved = Math.round(billAmount * safeRate);
+      let saved = 0;
+      if (newTx.discountType === "amount") {
+        const parsedAmount = Number(newTx.discountValue);
+        if (isNaN(parsedAmount) || parsedAmount < 0) {
+          toast.error("সঠিক ছাড়ের পরিমাণ লিখুন।");
+          return;
+        }
+        saved = Math.round(parsedAmount);
+      } else {
+        const parsedPercent = newTx.discountValue !== ""
+          ? Number(newTx.discountValue)
+          : Math.round(parseDiscountPercentage(partner.discount) * 100);
+        if (isNaN(parsedPercent) || parsedPercent < 0) {
+          toast.error("সঠিক ছাড়ের শতকরা হার লিখুন।");
+          return;
+        }
+        const safeRate = Math.min(Math.max(0, parsedPercent), 70) / 100;
+        saved = Math.round(billAmount * safeRate);
+      }
+
+      if (saved > billAmount) {
+        toast.error("ছাড়ের পরিমাণ মোট বিলের চেয়ে বেশি হতে পারে না।");
+        return;
+      }
+
+      const maxAllowedSaved = Math.round(billAmount * 0.70);
+      if (saved > maxAllowedSaved) {
+        toast.error(`সর্বোচ্চ ৭০% (৳${toBanglaNums(maxAllowedSaved)}) পর্যন্ত ছাড় দেওয়া সম্ভব।`);
+        return;
+      }
 
       const res = await addTransactionAction({
         memberId: member.id,
@@ -109,7 +142,13 @@ export default function AdminTransactionsPage() {
       }
 
       toast.success(`মেম্বার সফলভাবে ৳${toBanglaNums(saved)} সাশ্রয় পেয়েছেন এবং লেনদেন রেকর্ড হয়েছে!`);
-      setNewTx({ memberId: "", partnerId: "", amount: "" });
+      setNewTx({
+        memberId: "",
+        partnerId: "",
+        amount: "",
+        discountType: "percent",
+        discountValue: "",
+      });
       setIsTxOpen(false);
       await loadData();
       window.dispatchEvent(new Event("admin-data-change"));
