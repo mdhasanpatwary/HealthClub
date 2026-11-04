@@ -19,8 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/ui/ImageUpload";
 import {
-  productSchema,
+  productDialogSchema,
   ProductFormValues,
+  ProductDialogFormValues,
   ProductItem,
 } from "@/lib/validations/product";
 import {
@@ -35,10 +36,6 @@ interface ProductDialogProps {
   product: ProductItem | null;
   onSuccess: () => void;
 }
-
-type ProductDialogFormValues = ProductFormValues & {
-  featuresText?: string;
-};
 
 export function ProductDialog({
   open,
@@ -56,9 +53,10 @@ export function ProductDialog({
     handleSubmit,
     setValue,
     reset,
+    getValues,
     formState: { errors },
   } = useForm<ProductDialogFormValues>({
-    resolver: zodResolver(productSchema),
+    resolver: zodResolver(productDialogSchema),
     defaultValues: {
       nameBn: "",
       nameEn: "",
@@ -86,6 +84,22 @@ export function ProductDialog({
 
   useEffect(() => {
     if (product) {
+      let initialFeatures = "";
+      if (Array.isArray(product.featuresBn)) {
+        initialFeatures = product.featuresBn.join("\n");
+      } else if (typeof product.featuresBn === "string") {
+        try {
+          const parsed = JSON.parse(product.featuresBn);
+          if (Array.isArray(parsed)) {
+            initialFeatures = parsed.join("\n");
+          } else {
+            initialFeatures = product.featuresBn;
+          }
+        } catch {
+          initialFeatures = product.featuresBn;
+        }
+      }
+
       reset({
         nameBn: product.nameBn,
         nameEn: product.nameEn,
@@ -102,7 +116,7 @@ export function ProductDialog({
         featured: product.featured,
         isActive: product.isActive ?? true,
         order: product.order,
-        featuresText: product.featuresBn ? product.featuresBn.join("\n") : "",
+        featuresText: initialFeatures,
       });
     } else {
       reset({
@@ -143,7 +157,8 @@ export function ProductDialog({
   const onSubmit = async (values: ProductDialogFormValues) => {
     setSubmitting(true);
     try {
-      const featuresArray = (values.featuresText || "")
+      const rawFeatures = values.featuresText ?? getValues("featuresText") ?? "";
+      const featuresArray = rawFeatures
         .split("\n")
         .map((f) => f.trim())
         .filter((f) => f.length > 0);

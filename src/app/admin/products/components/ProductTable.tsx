@@ -17,6 +17,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ProductItem } from "@/lib/validations/product";
 import { toBanglaNums, cn } from "@/lib/utils";
+import { Pagination } from "@/components/ui/pagination";
 import {
   toggleProductStockAction,
   toggleProductActiveAction,
@@ -25,6 +26,12 @@ import { toast } from "sonner";
 
 interface ProductTableProps {
   products: ProductItem[];
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+  onPageSizeChange: (size: number) => void;
   onEdit: (product: ProductItem) => void;
   onDelete: (product: ProductItem) => void;
   onStockChanged: () => void;
@@ -32,6 +39,12 @@ interface ProductTableProps {
 
 export function ProductTable({
   products,
+  totalItems,
+  totalPages,
+  currentPage,
+  pageSize,
+  onPageChange,
+  onPageSizeChange,
   onEdit,
   onDelete,
   onStockChanged,
@@ -82,7 +95,7 @@ export function ProductTable({
     }
   };
 
-  if (products.length === 0) {
+  if (totalItems === 0) {
     return (
       <div className="py-12 text-center text-muted-foreground bg-muted/20 rounded-2xl border border-dashed border-border">
         <PackageCheck className="h-10 w-10 mx-auto mb-2 text-muted-foreground/60" />
@@ -250,6 +263,20 @@ export function ProductTable({
           </TableBody>
         </Table>
       </div>
+
+      {/* Pagination Footer */}
+      {totalItems > 0 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          pageSize={pageSize}
+          totalItems={totalItems}
+          onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          pageSizeOptions={[10, 20, 50, 100]}
+          itemLabel="টি প্রোডাক্ট"
+        />
+      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ShoppingBag, ShieldCheck, Truck, RotateCcw, MessageCircle, PackageOpen } from "lucide-react";
+import { ShoppingBag, ShieldCheck, Truck, RotateCcw, MessageCircle } from "lucide-react";
 import { getProductsAction } from "@/app/actions/productActions";
-import { ProductCard } from "./components/ProductCard";
+import { ShopProductCatalog } from "./components/ShopProductCatalog";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProductCatalogJsonLd } from "@/lib/seo/productSchema";
@@ -113,26 +113,8 @@ export default async function ShopPage() {
             </div>
           </div>
 
-          {/* Static Products Grid */}
-          {products.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          ) : (
-            <div className="py-16 text-center bg-card rounded-3xl border border-dashed border-border/80 p-8 max-w-md mx-auto">
-              <div className="h-14 w-14 rounded-2xl bg-muted/60 text-muted-foreground flex items-center justify-center mx-auto mb-4">
-                <PackageOpen className="h-7 w-7" />
-              </div>
-              <h3 className="text-base font-bold text-foreground">
-                বর্তমানে কোনো প্রোডাক্ট যুক্ত নেই
-              </h3>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                শীঘ্রই নতুন মেডিকেল প্রোডাক্ট ও হেলথকেয়ার ডিভাইস যুক্ত করা হবে।
-              </p>
-            </div>
-          )}
+          {/* Interactive Products Catalog with Search, Category Filter, and Pagination */}
+          <ShopProductCatalog initialProducts={products} />
         </div>
       </div>
     </>

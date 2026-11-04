@@ -89,6 +89,12 @@ export const productSchema = z.object({
 
 export type ProductFormValues = z.infer<typeof productSchema>;
 
+export const productDialogSchema = productSchema.extend({
+  featuresText: z.string().optional().nullable(),
+});
+
+export type ProductDialogFormValues = z.infer<typeof productDialogSchema>;
+
 export interface ProductItem {
   id: string;
   slug: string;

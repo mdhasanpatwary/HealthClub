@@ -54,6 +54,15 @@ export async function getAdminProductsAction(): Promise<ProductItem[]> {
       let features: string[] | null = null;
       if (Array.isArray(p.featuresBn)) {
         features = p.featuresBn.map((f) => String(f));
+      } else if (typeof p.featuresBn === "string") {
+        try {
+          const parsed = JSON.parse(p.featuresBn);
+          if (Array.isArray(parsed)) {
+            features = parsed.map((f) => String(f));
+          }
+        } catch {
+          features = null;
+        }
       }
 
       return {

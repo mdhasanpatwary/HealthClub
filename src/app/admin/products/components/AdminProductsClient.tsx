@@ -39,6 +39,10 @@ export function AdminProductsClient({
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
+  // Pagination states
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
 
@@ -48,6 +52,16 @@ export function AdminProductsClient({
   // Sync state if server revalidates
   const handleRefresh = () => {
     router.refresh();
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearch(val);
+    setCurrentPage(1);
+  };
+
+  const handleCategoryChange = (val: string | null) => {
+    setSelectedCategory(val || "all");
+    setCurrentPage(1);
   };
 
   const handleOpenAdd = () => {
@@ -78,6 +92,15 @@ export function AdminProductsClient({
       return matchesCategory && matchesSearch;
     });
   }, [products, search, selectedCategory]);
+
+  const totalItems = filteredProducts.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const paginatedProducts = useMemo(() => {
+    const start = (safeCurrentPage - 1) * pageSize;
+    return filteredProducts.slice(start, start + pageSize);
+  }, [filteredProducts, safeCurrentPage, pageSize]);
 
   const stats = useMemo(() => {
     const total = products.length;
@@ -174,13 +197,13 @@ export function AdminProductsClient({
           <Input
             placeholder="প্রোডাক্ট নাম বা স্লাগ খুঁজুন..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
             className="pl-9 bg-background"
           />
         </div>
 
         <div className="w-full sm:w-56">
-          <Select value={selectedCategory} onValueChange={(val) => setSelectedCategory(val || "all")}>
+          <Select value={selectedCategory} onValueChange={handleCategoryChange}>
             <SelectTrigger className="bg-background">
               <SelectValue placeholder="ক্যাটাগরি ফিল্টার" />
             </SelectTrigger>
@@ -198,7 +221,16 @@ export function AdminProductsClient({
 
       {/* Table */}
       <ProductTable
-        products={filteredProducts}
+        products={paginatedProducts}
+        totalItems={totalItems}
+        totalPages={totalPages}
+        currentPage={safeCurrentPage}
+        pageSize={pageSize}
+        onPageChange={setCurrentPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setCurrentPage(1);
+        }}
         onEdit={handleOpenEdit}
         onDelete={handleOpenDelete}
         onStockChanged={handleRefresh}
