@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   getRelatedBlogPostCardsAction,
@@ -43,6 +44,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogPostPageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   const post = await getBlogPostBySlugAction(slug);
 
   if (!post) {
@@ -120,6 +126,11 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   const post = await getBlogPostBySlugAction(slug);
 
   if (!post) {

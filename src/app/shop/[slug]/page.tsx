@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isMalformedSlug } from "@/lib/slugValidation";
 import {
   CheckCircle2,
   ShieldCheck,
@@ -40,6 +41,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    return {
+      title: "প্রোডাক্ট পাওয়া যায়নি | হেলথ ক্লাব শপ",
+      description: "অনুরোধকৃত প্রোডাক্টটি খুঁজে পাওয়া যায়নি।",
+    };
+  }
+
   const product = await getProductBySlugAction(slug);
 
   if (!product) {
@@ -88,6 +97,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   const product = await getProductBySlugAction(slug);
 
   if (!product) {

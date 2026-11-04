@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { getHomepageStats, getHomepagePartners } from "@/lib/homepageData";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import type { Member } from "@/services/db";
 import JsonLd from "@/components/seo/JsonLd";
@@ -18,7 +17,7 @@ import { LandingHowItWorks } from "@/components/landing/LandingHowItWorks";
 import { LandingBenefits } from "@/components/landing/LandingBenefits";
 import { LandingPricing } from "@/components/landing/LandingPricing";
 import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
-import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
+import { getHomepageStats, getHomepagePartners, getHomepageBlogPosts } from "@/lib/homepageData";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
 export const dynamic = "force-static";
@@ -98,12 +97,12 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-
-  // Single cached query for all homepage stats & settings (60s cache)
-  const [stats, homepagePartners, contactSettings] = await Promise.all([
+  // Parallel cached query for homepage data (reads strictly 3 blog cards instead of all 207)
+  const [stats, homepagePartners, contactSettings, blogPosts] = await Promise.all([
     getHomepageStats(),
     getHomepagePartners(6),
     getCachedContactSettings(),
+    getHomepageBlogPosts(3),
   ]);
   const {
     hospitalCount,
@@ -113,9 +112,6 @@ export default async function Home() {
     bloodDonorCount,
     ambulanceCount,
   } = stats;
-
-  const allBlogCards = await getAllBlogPostCardsAction();
-  const blogPosts = allBlogCards.slice(0, 3);
 
   // Sample member data for the digital card visual in Hero
   const sampleMember: Member = {

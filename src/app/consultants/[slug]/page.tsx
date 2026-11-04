@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import DoctorProfileView from "@/components/consultants/DoctorProfileView";
 import { getDoctorByIdAction, getDoctorsAction, getRelatedDoctorsAction } from "@/app/actions/doctorActions";
@@ -31,6 +32,10 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
 
   // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
   const canonicalSlug = resolveCanonicalDoctorSlug(slug);
@@ -109,6 +114,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DoctorDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
 
   // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
   const canonicalSlug = resolveCanonicalDoctorSlug(slug);

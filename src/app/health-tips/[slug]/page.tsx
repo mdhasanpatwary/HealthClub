@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { isMalformedSlug } from "@/lib/slugValidation";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd from "@/components/seo/JsonLd";
@@ -60,6 +61,11 @@ interface ArticlePageProps {
 
 export async function generateMetadata({ params }: ArticlePageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   const article = await getHealthTipBySlugAction(slug);
   if (!article) {
     notFound();
@@ -107,6 +113,11 @@ export async function generateMetadata({ params }: ArticlePageProps) {
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   const article = await getHealthTipBySlugAction(slug);
   if (!article) notFound();
 

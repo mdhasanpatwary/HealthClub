@@ -3,7 +3,13 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import type { Partner } from "@/services/db";
+import type { BlogPostCardItem } from "@/types/blog";
 import { PARTNER_CARD_SELECT_FIELDS, formatPartner } from "@/lib/partnerFormat";
+import {
+  BLOG_CARD_SELECT_FIELDS,
+  mapDbCardRowToItem,
+  mapStaticPostsToCards,
+} from "@/app/actions/blogAdminMappers";
 
 /**
  * Fetches all 4 homepage stat counts in a single raw SQL query.
@@ -85,4 +91,29 @@ export const getHomepagePartners = unstable_cache(
   },
   ["homepage-partners"],
   { revalidate: false, tags: ["homepage-partners", "partners"] }
+);
+
+/**
+ * Fetches top blog cards for the homepage showcase.
+ * Loads strictly the requested slice instead of all 207 posts, saving ~45 ISR read units per homepage render.
+ */
+export const getHomepageBlogPosts = unstable_cache(
+  async (limit: number = 3): Promise<BlogPostCardItem[]> => {
+    try {
+      const posts = await prisma.blogPost.findMany({
+        take: limit,
+        select: BLOG_CARD_SELECT_FIELDS,
+        orderBy: { publishedDate: "desc" },
+      });
+      if (posts && posts.length > 0) {
+        return posts.map(mapDbCardRowToItem);
+      }
+      return mapStaticPostsToCards().slice(0, limit);
+    } catch (err) {
+      logger.error("Error fetching homepage blog posts:", err);
+      return mapStaticPostsToCards().slice(0, limit);
+    }
+  },
+  ["homepage-blog-cards-v1"],
+  { revalidate: false, tags: ["homepage-blog-cards", "blog-cards"] }
 );

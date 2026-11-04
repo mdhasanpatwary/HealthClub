@@ -4,6 +4,7 @@
  */
 
 import type { NextConfig } from "next";
+import { blogStaticRedirects } from "./blogRedirectRules";
 
 export type NextRedirectList = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>;
 
@@ -347,6 +348,37 @@ export const staticRedirects: NextRedirectList = [
     permanent: true,
   },
   {
+    source: "/partner-hospitals/feni-sadar-hospital",
+    destination: "/blog/feni-sadar-hospital-guide",
+    permanent: true,
+  },
+  {
+    source: "/partner-hospitals/feni-sadar-hospital-guide",
+    destination: "/blog/feni-sadar-hospital-guide",
+    permanent: true,
+  },
+  // Fast edge-level redirect for diagnostics hub aliases
+  {
+    source: "/diagnostics",
+    destination: "/tests",
+    permanent: true,
+  },
+  {
+    source: "/diagnostics/:path*",
+    destination: "/tests",
+    permanent: true,
+  },
+  {
+    source: "/diagnostic-tests",
+    destination: "/tests",
+    permanent: true,
+  },
+  {
+    source: "/diagnostic-test",
+    destination: "/tests",
+    permanent: true,
+  },
+  {
     source: "/cdn-cgi/l/email-protection",
     destination: "/",
     permanent: false,
@@ -362,4 +394,6 @@ export const staticRedirects: NextRedirectList = [
     destination: "/consultants/dr-md-munir-hossain",
     permanent: true,
   },
+  // Static Edge-level Blog Aliases (0 Node.js / Serverless CPU)
+  ...blogStaticRedirects,
 ];

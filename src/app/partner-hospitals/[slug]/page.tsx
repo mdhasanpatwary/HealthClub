@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import HospitalProfileView from "@/components/partner-hospitals/HospitalProfileView";
 import {
@@ -49,6 +50,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   let decodedParam = slug;
   try {
     decodedParam = decodeURIComponent(slug);
@@ -181,6 +187,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PartnerHospitalDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (isMalformedSlug(slug)) {
+    notFound();
+  }
+
   let decodedParam = slug;
   try {
     decodedParam = decodeURIComponent(slug);

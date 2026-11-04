@@ -44,9 +44,8 @@ export async function updateSystemSettingAction(key: string, value: string): Pro
       update: { value },
       create: { key, value },
     });
-    // Bust the unstable_cache so the new value is visible immediately.
-    // Tag-based invalidation is sufficient — avoids nuclear revalidatePath("/", "layout")
-    // which would invalidate CDN cache for all 450+ pages and spike ISR reads.
+    // Bust both in-memory cache and unstable_cache so the new value is visible immediately.
+    invalidateLayoutSettingsMemoryCache();
     updateTag(SYSTEM_SETTINGS_TAG);
     return true;
   } catch (error) {
@@ -77,11 +76,18 @@ const getCachedMemberTxSetting = unstable_cache(
   { revalidate: false, tags: [SYSTEM_SETTINGS_TAG] }
 );
 
+let inMemoryLayoutSettings: { data: PublicLayoutSettings; expiresAt: number } | null = null;
+const IN_MEMORY_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes container in-memory shield
+
+function invalidateLayoutSettingsMemoryCache(): void {
+  inMemoryLayoutSettings = null;
+}
+
 /**
  * Consolidated cached reader for both notice and contact settings.
  * Fused into a single DB query wrapped with retry to cut TTFB and connection contention.
  */
-export const getCachedLayoutSettings = unstable_cache(
+const fetchCachedLayoutSettings = unstable_cache(
   async (): Promise<PublicLayoutSettings> => {
     try {
       const settings = await withDbRetry(() =>
@@ -183,6 +189,20 @@ export const getCachedLayoutSettings = unstable_cache(
   { revalidate: false, tags: [SYSTEM_SETTINGS_TAG] }
 );
 
+/**
+ * High-performance layout reader with memory shielding.
+ * Serves repeat requests from active container memory with 0 Vercel Data Cache reads (0 ISR Read units).
+ */
+export const getCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
+  const now = Date.now();
+  if (inMemoryLayoutSettings && inMemoryLayoutSettings.expiresAt > now) {
+    return inMemoryLayoutSettings.data;
+  }
+  const data = await fetchCachedLayoutSettings();
+  inMemoryLayoutSettings = { data, expiresAt: now + IN_MEMORY_CACHE_TTL_MS };
+  return data;
+};
+
 export const getCachedNoticeSetting = async (): Promise<GlobalNoticeSetting> => {
   const { notice } = await getCachedLayoutSettings();
   return notice;
@@ -227,8 +247,8 @@ export async function updateMultipleSystemSettingsAction(
     );
 
     await prisma.$transaction(operations);
-    // Tag-based invalidation only — avoids nuclear revalidatePath("/", "layout")
-    // which would invalidate CDN cache for all 450+ pages and spike ISR reads.
+    // Bust both in-memory cache and unstable_cache immediately
+    invalidateLayoutSettingsMemoryCache();
     updateTag(SYSTEM_SETTINGS_TAG);
 
     return { success: true, message: "সকল সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে।" };

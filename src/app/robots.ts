@@ -21,6 +21,7 @@ const ALLOWED_PATHS = [
   "/llms-full.txt",
   "/tests",
   "/symptoms",
+  "/medicines",
   "/emergency",
   "/blog",
   "/consultants",
