@@ -195,12 +195,12 @@ function DashboardContent() {
     };
   }, [router, searchParams]);
 
-  // Load partners lazily only when opening the add transaction dialog
+  // Preload partners for add and edit transaction dialogs
   useEffect(() => {
-    if (isAddTxOpen && allowMemberTx && partners.length === 0) {
+    if (allowMemberTx && partners.length === 0) {
       getPartnersAction().then(setPartners).catch(() => {});
     }
-  }, [isAddTxOpen, allowMemberTx, partners.length]);
+  }, [allowMemberTx, partners.length]);
 
 
 
@@ -304,6 +304,26 @@ function DashboardContent() {
     }
   };
 
+  const handleTransactionsUpdated = async (savedDelta: number) => {
+    if (!user) return;
+    const currentUser = authStore.getCurrentUser();
+    if (currentUser && currentUser.id === user.id) {
+      authStore.setCurrentUser({
+        ...currentUser,
+        totalSaved: Math.max(0, currentUser.totalSaved + savedDelta),
+      });
+    }
+    const [updatedTx, freshUser] = await Promise.all([
+      getTransactionsAction(user.id),
+      getMemberByIdAction(user.id),
+    ]);
+    setTransactions(updatedTx);
+    if (freshUser) {
+      setUser(freshUser);
+      authStore.setCurrentUser(freshUser);
+    }
+  };
+
   if (!user) {
     return <DashboardSkeleton />;
   }
@@ -372,7 +392,9 @@ function DashboardContent() {
                   transactions={transactions}
                   allowMemberTx={allowMemberTx}
                   user={user}
+                  partners={partners}
                   setIsAddTxOpen={setIsAddTxOpen}
+                  onTransactionUpdated={handleTransactionsUpdated}
                 />
               </TabsContent>
 
@@ -402,24 +424,7 @@ function DashboardContent() {
           onClose={() => setIsAddTxOpen(false)}
           partners={partners}
           user={user}
-          onSuccess={async (saved) => {
-            const currentUser = authStore.getCurrentUser();
-            if (currentUser && currentUser.id === user.id) {
-              authStore.setCurrentUser({
-                ...currentUser,
-                totalSaved: currentUser.totalSaved + saved,
-              });
-            }
-            const [updatedTx, freshUser] = await Promise.all([
-              getTransactionsAction(user.id),
-              getMemberByIdAction(user.id),
-            ]);
-            setTransactions(updatedTx);
-            if (freshUser) {
-              setUser(freshUser);
-              authStore.setCurrentUser(freshUser);
-            }
-          }}
+          onSuccess={handleTransactionsUpdated}
         />
       )}
     </div>

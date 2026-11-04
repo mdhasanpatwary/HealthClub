@@ -7,6 +7,7 @@ import { Partner, Transaction } from "@/services/db";
 import {
   getPaginatedTransactionsAction,
   addTransactionAction,
+  updateTransactionAction,
 } from "@/app/actions/transactionActions";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { getMemberByIdOrPhoneAction } from "@/app/actions/memberAdminActions";
@@ -28,6 +29,8 @@ export default function AdminTransactionsPage() {
 
   // Dialog States
   const [isTxOpen, setIsTxOpen] = useState(false);
+  const [editingTx, setEditingTx] = useState<Transaction | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [newTx, setNewTx] = useState<AdminTxState>({
     memberId: "",
     partnerId: "",
@@ -35,6 +38,30 @@ export default function AdminTransactionsPage() {
     discountType: "percent",
     discountValue: "",
   });
+
+  const handleOpenAdd = () => {
+    setEditingTx(null);
+    setNewTx({
+      memberId: "",
+      partnerId: "",
+      amount: "",
+      discountType: "percent",
+      discountValue: "",
+    });
+    setIsTxOpen(true);
+  };
+
+  const handleOpenEdit = (tx: Transaction) => {
+    setEditingTx(tx);
+    setNewTx({
+      memberId: tx.memberId,
+      partnerId: tx.partnerId,
+      amount: String(tx.amount),
+      discountType: "amount",
+      discountValue: String(tx.saved),
+    });
+    setIsTxOpen(true);
+  };
 
   const loadData = useCallback(async () => {
     try {
@@ -69,9 +96,10 @@ export default function AdminTransactionsPage() {
     };
   }, [loadData]);
 
-  const handleAddTransaction = async (e: React.FormEvent) => {
+  const handleSubmitTransaction = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    setSubmitting(true);
     try {
       const member = await getMemberByIdOrPhoneAction(newTx.memberId);
       if (!member) {
@@ -84,7 +112,12 @@ export default function AdminTransactionsPage() {
         return;
       }
 
-      const partner = partners.find((p) => p.id === newTx.partnerId);
+      const partner =
+        partners.find((p) => p.id === newTx.partnerId) ||
+        (editingTx && editingTx.partnerId === newTx.partnerId
+          ? { id: editingTx.partnerId, name: editingTx.partnerName, discount: "10%" }
+          : null);
+
       if (!partner) {
         toast.error("নির্বাচিত পার্টনার পাওয়া যায়নি।");
         return;
@@ -127,21 +160,39 @@ export default function AdminTransactionsPage() {
         return;
       }
 
-      const res = await addTransactionAction({
-        memberId: member.id,
-        memberName: member.name,
-        partnerId: partner.id,
-        partnerName: partner.name,
-        amount: billAmount,
-        saved: saved,
-      });
+      if (editingTx) {
+        const res = await updateTransactionAction({
+          id: editingTx.id,
+          memberId: member.id,
+          partnerId: partner.id,
+          amount: billAmount,
+          saved: saved,
+        });
 
-      if ("error" in res) {
-        toast.error(res.error || "লেনদেন সেভ করতে সমস্যা হয়েছে।");
-        return;
+        if ("error" in res) {
+          toast.error(res.error || "লেনদেন আপডেট করতে সমস্যা হয়েছে।");
+          return;
+        }
+
+        toast.success(`লেনদেন সফলভাবে সংশোধন করা হয়েছে! (সাশ্রয়: ৳${toBanglaNums(saved)})`);
+      } else {
+        const res = await addTransactionAction({
+          memberId: member.id,
+          memberName: member.name,
+          partnerId: partner.id,
+          partnerName: partner.name,
+          amount: billAmount,
+          saved: saved,
+        });
+
+        if ("error" in res) {
+          toast.error(res.error || "লেনদেন সেভ করতে সমস্যা হয়েছে।");
+          return;
+        }
+
+        toast.success(`মেম্বার সফলভাবে ৳${toBanglaNums(saved)} সাশ্রয় পেয়েছেন এবং লেনদেন রেকর্ড হয়েছে!`);
       }
 
-      toast.success(`মেম্বার সফলভাবে ৳${toBanglaNums(saved)} সাশ্রয় পেয়েছেন এবং লেনদেন রেকর্ড হয়েছে!`);
       setNewTx({
         memberId: "",
         partnerId: "",
@@ -149,11 +200,14 @@ export default function AdminTransactionsPage() {
         discountType: "percent",
         discountValue: "",
       });
+      setEditingTx(null);
       setIsTxOpen(false);
       await loadData();
       window.dispatchEvent(new Event("admin-data-change"));
     } catch {
-      toast.error("লেনদেন সেভ করতে সমস্যা হয়েছে।");
+      toast.error(editingTx ? "লেনদেন আপডেট করতে সমস্যা হয়েছে।" : "লেনদেন সেভ করতে সমস্যা হয়েছে।");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -190,7 +244,7 @@ export default function AdminTransactionsPage() {
           </p>
         </div>
         <Button
-          onClick={() => setIsTxOpen(true)}
+          onClick={handleOpenAdd}
           className="bg-primary hover:bg-primary-dark text-white font-semibold gap-2"
           size="sm"
         >
@@ -211,17 +265,22 @@ export default function AdminTransactionsPage() {
           setPage(1);
         }}
         loading={loading}
+        onEdit={handleOpenEdit}
       />
-
 
       {isTxOpen && (
         <TransactionDialog
           isOpen={isTxOpen}
-          onClose={setIsTxOpen}
+          onClose={(open) => {
+            setIsTxOpen(open);
+            if (!open) setEditingTx(null);
+          }}
           partners={partners}
           newTx={newTx}
           setNewTx={setNewTx}
-          onSubmit={handleAddTransaction}
+          onSubmit={handleSubmitTransaction}
+          submitting={submitting}
+          mode={editingTx ? "edit" : "add"}
         />
       )}
     </div>

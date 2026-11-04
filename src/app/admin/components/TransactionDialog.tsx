@@ -1,12 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Partner } from "@/services/db";
 import { parseDiscountPercentage } from "@/lib/utils";
 import { TransactionDiscountField, DiscountType } from "@/components/common/TransactionDiscountField";
+import { getPartnersAction } from "@/app/actions/partnerActions";
 
 export interface AdminTxState {
   memberId: string;
@@ -19,29 +20,57 @@ export interface AdminTxState {
 interface TransactionDialogProps {
   isOpen: boolean;
   onClose: (open: boolean) => void;
-  partners: Partner[];
+  partners?: Partner[];
   newTx: AdminTxState;
   setNewTx: React.Dispatch<React.SetStateAction<AdminTxState>>;
   onSubmit: (e: React.FormEvent) => void;
   submitting?: boolean;
+  mode?: "add" | "edit";
 }
 
 export function TransactionDialog({
   isOpen,
   onClose,
-  partners,
+  partners = [],
   newTx,
   setNewTx,
   onSubmit,
   submitting = false,
+  mode = "add",
 }: TransactionDialogProps) {
-  const selectedPartner = partners.find((p) => p.id === newTx.partnerId);
+  const [partnersList, setPartnersList] = useState<Partner[]>(partners);
+  const [loadingPartners, setLoadingPartners] = useState(partners.length === 0);
+
+  useEffect(() => {
+    if (partners.length > 0) {
+      setPartnersList(partners);
+      setLoadingPartners(false);
+    } else if (isOpen) {
+      let isMounted = true;
+      setLoadingPartners(true);
+      getPartnersAction()
+        .then((data) => {
+          if (isMounted) {
+            setPartnersList(data);
+            setLoadingPartners(false);
+          }
+        })
+        .catch(() => {
+          if (isMounted) setLoadingPartners(false);
+        });
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [partners, isOpen]);
+
+  const selectedPartner = partnersList.find((p) => p.id === newTx.partnerId);
   const defaultDiscountRate = selectedPartner
     ? parseDiscountPercentage(selectedPartner.discount)
     : undefined;
 
   const handlePartnerChange = (selectedId: string) => {
-    const p = partners.find((item) => item.id === selectedId);
+    const p = partnersList.find((item) => item.id === selectedId);
     if (p) {
       const rate = parseDiscountPercentage(p.discount);
       const safeRate = Math.min(rate, 0.70);
@@ -70,7 +99,7 @@ export function TransactionDialog({
       <DialogContent className="border-border bg-background max-w-md">
         <DialogHeader>
           <DialogTitle className="font-heading font-bold text-secondary dark:text-white">
-            মেম্বার ডিসকাউন্ট এন্ট্রি করুন
+            {mode === "edit" ? "লেনদেন তথ্য সংশোধন করুন" : "মেম্বার ডিসকাউন্ট এন্ট্রি করুন"}
           </DialogTitle>
         </DialogHeader>
 
@@ -108,13 +137,24 @@ export function TransactionDialog({
             <select
               id="admin-tx-partnerid"
               required
-              disabled={submitting}
+              disabled={submitting || (loadingPartners && partnersList.length === 0)}
               value={newTx.partnerId}
               onChange={(e) => handlePartnerChange(e.target.value)}
               className="w-full h-10 rounded-xl border border-border/60 bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary font-medium"
             >
-              <option value="">পার্টনার নির্বাচন করুন</option>
-              {partners.map((p) => (
+              {loadingPartners && partnersList.length === 0 ? (
+                <option value="" disabled>
+                  পার্টনার তালিকা লোড হচ্ছে...
+                </option>
+              ) : (
+                <option value="">পার্টনার নির্বাচন করুন</option>
+              )}
+              {newTx.partnerId && !partnersList.some((p) => p.id === newTx.partnerId) && (
+                <option value={newTx.partnerId}>
+                  বর্তমান পার্টনার ({newTx.partnerId})
+                </option>
+              )}
+              {partnersList.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name} ({p.discount})
                 </option>
@@ -166,7 +206,11 @@ export function TransactionDialog({
             disabled={submitting}
             className="w-full bg-primary hover:bg-primary-dark text-white font-semibold cursor-pointer"
           >
-            {submitting ? "সংরক্ষণ হচ্ছে..." : "ডিসকাউন্ট হিসাব ও সেভ করুন"}
+            {submitting
+              ? "সংরক্ষণ হচ্ছে..."
+              : mode === "edit"
+                ? "পরিবর্তন সংরক্ষণ করুন"
+                : "ডিসকাউন্ট হিসাব ও সেভ করুন"}
           </Button>
         </form>
       </DialogContent>

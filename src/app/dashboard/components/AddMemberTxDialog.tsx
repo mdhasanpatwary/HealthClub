@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { PlusCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -9,12 +9,13 @@ import { Partner, Member } from "@/services/db";
 import { parseDiscountPercentage, toBanglaNums } from "@/lib/utils";
 import { TransactionDiscountField, DiscountType } from "@/components/common/TransactionDiscountField";
 import { addTransactionAction } from "@/app/actions/transactionActions";
+import { getPartnersAction } from "@/app/actions/partnerActions";
 import { toast } from "sonner";
 
 interface AddMemberTxDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  partners: Partner[];
+  partners?: Partner[];
   user: Member;
   onSuccess?: (saved: number) => Promise<void> | void;
 }
@@ -22,24 +23,49 @@ interface AddMemberTxDialogProps {
 export function AddMemberTxDialog({
   isOpen,
   onClose,
-  partners,
+  partners = [],
   user,
   onSuccess,
 }: AddMemberTxDialogProps) {
+  const [partnersList, setPartnersList] = useState<Partner[]>(partners);
+  const [loadingPartners, setLoadingPartners] = useState(partners.length === 0);
   const [partnerId, setPartnerId] = useState("");
   const [amount, setAmount] = useState("");
   const [discountType, setDiscountType] = useState<DiscountType>("percent");
   const [discountValue, setDiscountValue] = useState("10");
   const [submitting, setSubmitting] = useState(false);
 
-  const selectedPartner = partners.find((p) => p.id === partnerId);
+  useEffect(() => {
+    if (partners.length > 0) {
+      setPartnersList(partners);
+      setLoadingPartners(false);
+    } else if (isOpen) {
+      let isMounted = true;
+      setLoadingPartners(true);
+      getPartnersAction()
+        .then((data) => {
+          if (isMounted) {
+            setPartnersList(data);
+            setLoadingPartners(false);
+          }
+        })
+        .catch(() => {
+          if (isMounted) setLoadingPartners(false);
+        });
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [partners, isOpen]);
+
+  const selectedPartner = partnersList.find((p) => p.id === partnerId);
   const defaultDiscountRate = selectedPartner
     ? parseDiscountPercentage(selectedPartner.discount)
     : undefined;
 
   const handlePartnerChange = (newPartnerId: string) => {
     setPartnerId(newPartnerId);
-    const p = partners.find((item) => item.id === newPartnerId);
+    const p = partnersList.find((item) => item.id === newPartnerId);
     if (p) {
       const rate = parseDiscountPercentage(p.discount);
       const safeRate = Math.min(rate, 0.70);
@@ -71,7 +97,7 @@ export function AddMemberTxDialog({
       return;
     }
 
-    const partner = partners.find((p) => p.id === partnerId);
+    const partner = partnersList.find((p) => p.id === partnerId);
     if (!partner) {
       toast.error("নির্বাচিত পার্টনার চিকিৎসাকেন্দ্র পাওয়া যায়নি।");
       return;
@@ -170,13 +196,19 @@ export function AddMemberTxDialog({
             <select
               id="member-tx-partner"
               required
-              disabled={submitting}
+              disabled={submitting || (loadingPartners && partnersList.length === 0)}
               value={partnerId}
               onChange={(e) => handlePartnerChange(e.target.value)}
               className="w-full h-10 rounded-xl border border-border/60 bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary font-medium"
             >
-              <option value="">পার্টনার চিকিৎসাকেন্দ্র নির্বাচন করুন</option>
-              {partners.map((p) => (
+              {loadingPartners && partnersList.length === 0 ? (
+                <option value="" disabled>
+                  পার্টনার তালিকা লোড হচ্ছে...
+                </option>
+              ) : (
+                <option value="">পার্টনার চিকিৎসাকেন্দ্র নির্বাচন করুন</option>
+              )}
+              {partnersList.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name} ({p.discount})
                 </option>

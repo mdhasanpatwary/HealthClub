@@ -1,25 +1,31 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { History, PlusCircle, ReceiptText } from "lucide-react";
+import { History, PlusCircle, ReceiptText, Pencil } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Pagination } from "@/components/ui/pagination";
-import { Transaction, Member } from "@/services/db";
+import { Transaction, Member, Partner } from "@/services/db";
 import { getPaginatedTransactionsAction } from "@/app/actions/transactionActions";
+import { EditMemberTxDialog } from "./EditMemberTxDialog";
 
 interface DashboardHistoryTabProps {
   transactions?: Transaction[];
   allowMemberTx: boolean;
   user: Member;
+  partners?: Partner[];
   setIsAddTxOpen: (open: boolean) => void;
+  onTransactionUpdated?: (savedDiff: number) => Promise<void> | void;
 }
 
 export function DashboardHistoryTab({
+  transactions,
   allowMemberTx,
   user,
+  partners = [],
   setIsAddTxOpen,
+  onTransactionUpdated,
 }: DashboardHistoryTabProps) {
   const [paginatedTxs, setPaginatedTxs] = useState<Transaction[]>([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -27,6 +33,8 @@ export function DashboardHistoryTab({
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(false);
+  const [editingTx, setEditingTx] = useState<Transaction | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
 
   const userId = user?.id;
 
@@ -57,7 +65,7 @@ export function DashboardHistoryTab({
     return () => {
       isMounted = false;
     };
-  }, [loadData]);
+  }, [loadData, transactions]);
 
   return (
     <Card className="border-border/60 shadow-sm">
@@ -97,6 +105,7 @@ export function DashboardHistoryTab({
                     <TableHead className="font-semibold text-secondary dark:text-white whitespace-nowrap">তারিখ</TableHead>
                     <TableHead className="font-semibold text-secondary dark:text-white text-right whitespace-nowrap">বিলের পরিমাণ</TableHead>
                     <TableHead className="font-semibold text-primary text-right whitespace-nowrap">সাশ্রয়</TableHead>
+                    <TableHead className="font-semibold text-secondary dark:text-white text-right whitespace-nowrap">অ্যাকশন</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody className="text-xs sm:text-sm">
@@ -106,6 +115,30 @@ export function DashboardHistoryTab({
                       <TableCell className="text-muted-foreground">{tx.date}</TableCell>
                       <TableCell className="text-right font-mono">৳{tx.amount.toLocaleString("bn-BD")}</TableCell>
                       <TableCell className="text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">৳{tx.saved.toLocaleString("bn-BD")}</TableCell>
+                      <TableCell className="text-right whitespace-nowrap">
+                        {allowMemberTx && user.status === "active" && !tx.staffId ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setEditingTx(tx);
+                              setIsEditOpen(true);
+                            }}
+                            className="h-7 w-7 p-0 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-lg cursor-pointer"
+                            title="ট্রানজেকশন সংশোধন করুন"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                            <span className="sr-only">এডিট</span>
+                          </Button>
+                        ) : tx.staffId ? (
+                          <span
+                            className="text-[10px] text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded border border-border"
+                            title="হাসপাতাল কাউন্টার ভেরিফাইড লেনদেন"
+                          >
+                            কাউন্টার
+                          </span>
+                        ) : null}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -137,6 +170,26 @@ export function DashboardHistoryTab({
           </div>
         )}
       </CardContent>
+
+      {/* Member Edit Transaction Dialog */}
+      {isEditOpen && editingTx && (
+        <EditMemberTxDialog
+          isOpen={isEditOpen}
+          onClose={() => {
+            setIsEditOpen(false);
+            setEditingTx(null);
+          }}
+          transaction={editingTx}
+          partners={partners}
+          user={user}
+          onSuccess={async (savedDiff) => {
+            await loadData();
+            if (onTransactionUpdated) {
+              await onTransactionUpdated(savedDiff);
+            }
+          }}
+        />
+      )}
     </Card>
   );
 }
