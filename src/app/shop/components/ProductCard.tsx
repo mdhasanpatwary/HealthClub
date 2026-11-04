@@ -54,20 +54,15 @@ export function ProductCard({ product }: ProductCardProps) {
           aria-label={`${product.nameBn} বিস্তারিত দেখুন`}
         />
 
-        {/* Absolute Badges on Top-Left */}
-        <div className="absolute left-3 top-3 z-20 flex flex-col gap-1.5 items-start pointer-events-none">
-          {product.featured && (
+        {/* Absolute Featured Badge on Top-Left */}
+        {product.featured && (
+          <div className="absolute left-3 top-3 z-20 flex flex-col gap-1.5 items-start pointer-events-none">
             <Badge className="bg-amber-500/95 text-white text-[10px] font-bold border-none shadow-sm backdrop-blur-xs flex items-center gap-1">
               <Sparkles className="h-3 w-3" />
               <span>ফিচার্ড</span>
             </Badge>
-          )}
-          {product.discountBadge && (
-            <Badge className="bg-primary/95 text-white text-[10px] font-semibold border-none shadow-sm backdrop-blur-xs">
-              {product.discountBadge}
-            </Badge>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Absolute Stock Badge on Top-Right */}
         <div className="absolute right-3 top-3 z-20 pointer-events-none">

@@ -134,7 +134,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                         <span>ফিচার্ড</span>
                       </Badge>
                     )}
-                    {product.discountBadge && (
+                    {product.discountBadge && !product.discountBadge.includes("মেম্বার") && (
                       <Badge className="bg-primary text-white text-xs font-semibold border-none shadow-xs">
                         {product.discountBadge}
                       </Badge>
@@ -216,9 +216,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </div>
                 </div>
 
-                {product.discountBadge && (
+                {product.discountBadge && !product.discountBadge.includes("মেম্বার") && (
                   <div className="text-right">
-                    <span className="text-xs text-muted-foreground block font-medium">সুবিধা</span>
+                    <span className="text-xs text-muted-foreground block font-medium">অফার</span>
                     <span className="inline-block text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-lg">
                       {product.discountBadge}
                     </span>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShoppingBag, ShieldCheck, Truck, Percent, MessageCircle, PackageOpen } from "lucide-react";
+import { ShoppingBag, ShieldCheck, Truck, RotateCcw, MessageCircle, PackageOpen } from "lucide-react";
 import { getProductsAction } from "@/app/actions/productActions";
 import { ProductCard } from "./components/ProductCard";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -12,7 +12,7 @@ export const revalidate = false; // Pure static SSG (on-demand revalidated on ad
 export const metadata: Metadata = {
   title: "হেলথ ক্লাব শপ - জরুরি মেডিকেল ডিভাইস ও হেলথ কেয়ার প্রোডাক্ট",
   description:
-    "ডিজিটাল বিপি মেশিন, নেবুলাইজার, গ্লুকোমিটার, থার্মোমিটার ও জরুরি হোম হেলথকেয়ার প্রোডাক্ট সরাসরি ফেসবুক পেজে মেসেজ দিয়ে সহজে অর্ডার করুন। মেম্বারদের জন্য বিশেষ ছাড় ও ক্যাশ অন ডেলিভারি।",
+    "ডিজিটাল বিপি মেশিন, নেবুলাইজার, গ্লুকোমিটার, থার্মোমিটার ও জরুরি হোম হেলথকেয়ার প্রোডাক্ট সরাসরি ফেসবুক পেজে মেসেজ দিয়ে সহজে অর্ডার করুন। ১০০% আসল পণ্য ও ক্যাশ অন ডেলিভারি সুবিধা।",
   keywords: [
     "Health Club Shop",
     "মেডিকেল ইকুইপমেন্ট ফেনী",
@@ -94,11 +94,11 @@ export default async function ShopPage() {
 
             <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-card border border-border/80 shadow-xs">
               <div className="h-10 w-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-                <Percent className="h-5 w-5" />
+                <RotateCcw className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-foreground">মেম্বার বিশেষ ছাড়</h4>
-                <p className="text-[11px] text-muted-foreground">১০-৩০% পর্যন্ত বিশেষ সুবিধা</p>
+                <h4 className="text-xs font-bold text-foreground">ওয়ারেন্টি সাপোর্ট</h4>
+                <p className="text-[11px] text-muted-foreground">৭ দিনের রিপ্লেসমেন্ট সুবিধা</p>
               </div>
             </div>
 
