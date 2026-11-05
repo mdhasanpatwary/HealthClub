@@ -7,6 +7,8 @@ import {
   HeartPulse,
   FlaskConical,
   ArrowRight,
+  Heart,
+  Activity,
 } from "lucide-react";
 
 export interface HealthToolItem {
@@ -24,6 +26,18 @@ export interface HealthToolItem {
 
 export const HEALTH_TOOLS_LIST: HealthToolItem[] = [
   {
+    slug: "ovulation-calculator",
+    href: "/health-tools/ovulation-calculator",
+    titleBn: "ওভুলেশন ও উর্বর দিন ক্যালকুলেটর",
+    titleEn: "Ovulation & Fertile Days",
+    badgeBn: "গর্ভধারণের সেরা সময়",
+    descriptionBn: "মাসিক চক্র অনুযায়ী ডিম্বস্ফোটনের দিন, সর্বোচ্চ উর্বর ৬ দিনের উইন্ডো ও সম্ভাব্য প্রসবের তারিখ বের করুন।",
+    icon: Heart,
+    colorClass: "text-rose-600 dark:text-rose-400",
+    bgLightClass: "bg-rose-500/10",
+    borderColorClass: "border-rose-500/20 hover:border-rose-500/40",
+  },
+  {
     slug: "pregnancy-calculator",
     href: "/health-tools/pregnancy-calculator",
     titleBn: "গর্ভকালীন ডেলিভারি ডেট (EDD)",
@@ -34,6 +48,30 @@ export const HEALTH_TOOLS_LIST: HealthToolItem[] = [
     colorClass: "text-pink-600 dark:text-pink-400",
     bgLightClass: "bg-pink-500/10",
     borderColorClass: "border-pink-500/20 hover:border-pink-500/40",
+  },
+  {
+    slug: "child-growth-calculator",
+    href: "/health-tools/child-growth-calculator",
+    titleBn: "শিশুর আদর্শ ওজন ও বৃদ্ধি (WHO)",
+    titleEn: "Child Growth Percentile",
+    badgeBn: "WHO স্ট্যান্ডার্ড",
+    descriptionBn: "০-৫ বছর বয়সী ছেলে ও মেয়ে শিশুর বয়স অনুযায়ী আদর্শ ওজন, স্বাভাবিক রেঞ্জ ও পুষ্টি স্ট্যাটাস যাচাই করুন।",
+    icon: Baby,
+    colorClass: "text-blue-600 dark:text-blue-400",
+    bgLightClass: "bg-blue-500/10",
+    borderColorClass: "border-blue-500/20 hover:border-blue-500/40",
+  },
+  {
+    slug: "blood-sugar-converter",
+    href: "/health-tools/blood-sugar-converter",
+    titleBn: "ব্লাড সুগার কনভার্টার (mmol/L ⇄ mg/dL)",
+    titleEn: "Blood Sugar Converter",
+    badgeBn: "ডায়াবেটিস মনিটরিং",
+    descriptionBn: "রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে ৩ মাসের গড় গ্লুকোজে (eAG) রূপান্তর করুন।",
+    icon: Activity,
+    colorClass: "text-emerald-600 dark:text-emerald-400",
+    bgLightClass: "bg-emerald-500/10",
+    borderColorClass: "border-emerald-500/20 hover:border-emerald-500/40",
   },
   {
     slug: "bmi-calculator",

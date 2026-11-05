@@ -43,6 +43,12 @@ export const metadata: Metadata = {
     "Calorie calculator",
     "Pregnancy due date calculator bangla",
     "গর্ভকালীন প্রসবের তারিখ ইডিডি",
+    "Ovulation calculator bangla",
+    "ওভুলেশন ক্যালকুলেটর ও উর্বর দিন",
+    "Child growth calculator bangla",
+    "শিশুর আদর্শ ওজন ক্যালকুলেটর",
+    "Blood sugar converter mmoll to mgdl",
+    "ব্লাড সুগার কনভার্টার",
     "Health Club health tools",
   ],
 };
@@ -94,6 +100,9 @@ export default function HealthToolsPage() {
         "দৈনিক পানির প্রয়োজনীয় পরিমাণ নির্ণয়",
         "ক্যালোরি চাহিদা, ওজন হ্রাস ও বৃদ্ধির পরিমাপক",
         "গর্ভকালীন প্রসবের সম্ভাব্য তারিখ (EDD) ও শিশুর বর্তমান অবস্থা",
+        "ওভুলেশন ক্যালকুলেটর ও সর্বোচ্চ উর্বর দিনের উইন্ডো নির্ধারণ",
+        "বিশ্ব স্বাস্থ্য সংস্থা (WHO) শিশুর আদর্শ ওজন ও উচ্চতা বৃদ্ধি পরিমাপ",
+        "রক্তের শর্করা ও গ্লুকোজ কনভার্টার (mmol/L ⇄ mg/dL ও HbA1c to eAG)",
       ],
     },
     {

@@ -1,5 +1,19 @@
+"use client";
+
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { LayoutGrid, Scale, HeartPulse, Droplet, Flame, Baby } from "lucide-react";
+import {
+  LayoutGrid,
+  Scale,
+  HeartPulse,
+  Droplet,
+  Flame,
+  Baby,
+  Heart,
+  Activity,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 export type HealthToolTabKey =
   | "all"
@@ -7,7 +21,10 @@ export type HealthToolTabKey =
   | "bp-diabetes"
   | "water"
   | "calories"
-  | "pregnancy";
+  | "pregnancy"
+  | "ovulation"
+  | "child-growth"
+  | "blood-sugar";
 
 interface TabItem {
   key: HealthToolTabKey;
@@ -21,44 +38,65 @@ const TABS: TabItem[] = [
   {
     key: "all",
     href: "/health-tools",
-    labelBn: "সব টুলস",
+    labelBn: "সকল টুলস",
     icon: LayoutGrid,
-    activeColorClass: "text-primary dark:text-emerald-400",
+    activeColorClass: "bg-primary text-white border-primary shadow-xs",
+  },
+  {
+    key: "ovulation",
+    href: "/health-tools/ovulation-calculator",
+    labelBn: "ওভুলেশন ও উর্বর দিন",
+    icon: Heart,
+    activeColorClass: "bg-rose-600 text-white border-rose-600 shadow-xs",
+  },
+  {
+    key: "pregnancy",
+    href: "/health-tools/pregnancy-calculator",
+    labelBn: "গর্ভকালীন (EDD)",
+    icon: Baby,
+    activeColorClass: "bg-pink-600 text-white border-pink-600 shadow-xs",
+  },
+  {
+    key: "child-growth",
+    href: "/health-tools/child-growth-calculator",
+    labelBn: "শিশুর বৃদ্ধি (WHO)",
+    icon: Baby,
+    activeColorClass: "bg-blue-600 text-white border-blue-600 shadow-xs",
+  },
+  {
+    key: "blood-sugar",
+    href: "/health-tools/blood-sugar-converter",
+    labelBn: "সুগার কনভার্টার",
+    icon: Activity,
+    activeColorClass: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
   },
   {
     key: "bmi",
     href: "/health-tools/bmi-calculator",
-    labelBn: "বিএমআই",
+    labelBn: "বিএমআই ও ওজন",
     icon: Scale,
-    activeColorClass: "text-emerald-600 dark:text-emerald-400",
+    activeColorClass: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
   },
   {
     key: "bp-diabetes",
     href: "/health-tools/blood-pressure-evaluator",
-    labelBn: "রক্তচাপ ও সুগার",
+    labelBn: "রক্তচাপ মূল্যায়ন",
     icon: HeartPulse,
-    activeColorClass: "text-rose-600 dark:text-rose-400",
+    activeColorClass: "bg-rose-600 text-white border-rose-600 shadow-xs",
   },
   {
     key: "water",
     href: "/health-tools/water-intake-calculator",
     labelBn: "পানির চাহিদা",
     icon: Droplet,
-    activeColorClass: "text-cyan-600 dark:text-cyan-400",
+    activeColorClass: "bg-cyan-600 text-white border-cyan-600 shadow-xs",
   },
   {
     key: "calories",
     href: "/health-tools/calorie-calculator",
-    labelBn: "ক্যালোরি",
+    labelBn: "ক্যালোরি (BMR)",
     icon: Flame,
-    activeColorClass: "text-orange-600 dark:text-orange-400",
-  },
-  {
-    key: "pregnancy",
-    href: "/health-tools/pregnancy-calculator",
-    labelBn: "গর্ভকালীন ইডিডি",
-    icon: Baby,
-    activeColorClass: "text-pink-600 dark:text-pink-400",
+    activeColorClass: "bg-orange-600 text-white border-orange-600 shadow-xs",
   },
 ];
 
@@ -67,12 +105,80 @@ interface HealthToolsTabNavProps {
 }
 
 export function HealthToolsTabNav({ activeTool = "all" }: HealthToolsTabNavProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const activeTabRef = useRef<HTMLAnchorElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    // Center active tab smoothly on initial load
+    if (activeTabRef.current) {
+      activeTabRef.current.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [activeTool]);
+
+  const handleScroll = (direction: "left" | "right") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = 240;
+    el.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <div className="sticky top-14 min-[992px]:top-16 z-30 w-full py-2 bg-background/95 backdrop-blur-md sm:bg-transparent sm:backdrop-blur-none border-b sm:border-b-0 border-border/40">
-      <div className="mx-auto max-w-4xl px-2 sm:px-0 w-full">
-        <nav
-          aria-label="স্বাস্থ্য টুলস তালিকা"
-          className="flex flex-row flex-nowrap items-center justify-start sm:justify-center overflow-x-auto no-scrollbar scroll-smooth p-1.5 bg-muted/90 dark:bg-muted/70 rounded-2xl gap-1 sm:gap-1.5 border border-border/60 shadow-xs touch-pan-x w-full"
+    <div className="sticky top-14 min-[992px]:top-16 z-30 w-full py-2 bg-background/95 backdrop-blur-md border-b border-border/40">
+      <div className="relative mx-auto max-w-5xl px-3 sm:px-4 w-full">
+        {/* Left Scroll Button (Desktop) */}
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => handleScroll("left")}
+            aria-label="বামে স্ক্রোল করুন"
+            className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-background/95 border border-border shadow-md hover:bg-muted text-foreground transition-all"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        )}
+
+        {/* Right Scroll Button (Desktop) */}
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => handleScroll("right")}
+            aria-label="ডানে স্ক্রোল করুন"
+            className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full bg-background/95 border border-border shadow-md hover:bg-muted text-foreground transition-all"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
+
+        {/* Scrollable Chip Row */}
+        <div
+          ref={scrollContainerRef}
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1 px-1 touch-pan-x"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -81,19 +187,20 @@ export function HealthToolsTabNav({ activeTool = "all" }: HealthToolsTabNavProps
             return (
               <Link
                 key={tab.key}
+                ref={isActive ? activeTabRef : undefined}
                 href={tab.href}
-                className={`shrink-0 flex-1 min-w-[95px] sm:min-w-0 rounded-xl text-xs sm:text-sm py-2 px-2.5 sm:px-2 flex flex-row items-center justify-center gap-1.5 transition-all whitespace-nowrap text-center ${
+                className={`flex-none shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap border ${
                   isActive
-                    ? `bg-background font-bold shadow-xs ${tab.activeColorClass}`
-                    : "text-muted-foreground hover:text-secondary dark:hover:text-white hover:bg-background/60 font-medium"
+                    ? tab.activeColorClass
+                    : "bg-card hover:bg-muted/80 text-muted-foreground hover:text-foreground border-border/70 shadow-2xs"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-3.5 w-3.5 shrink-0" />
                 <span>{tab.labelBn}</span>
               </Link>
             );
           })}
-        </nav>
+        </div>
       </div>
     </div>
   );

@@ -74,7 +74,15 @@ export interface AnalyticsEventParams {
     url: string;
   };
   health_tool_used: {
-    tool_name: "bmi" | "pregnancy_edd" | "bp_diabetes" | "calorie" | "water";
+    tool_name:
+      | "bmi"
+      | "pregnancy_edd"
+      | "bp_diabetes"
+      | "calorie"
+      | "water"
+      | "ovulation"
+      | "child_growth"
+      | "blood_sugar";
     result_status?: string;
   };
   health_report_downloaded: {

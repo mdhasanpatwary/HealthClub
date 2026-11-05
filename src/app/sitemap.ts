@@ -45,7 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/health-tips",
     "/medicines",
     "/health-tools",
+    "/health-tools/ovulation-calculator",
     "/health-tools/pregnancy-calculator",
+    "/health-tools/child-growth-calculator",
+    "/health-tools/blood-sugar-converter",
     "/health-tools/bmi-calculator",
     "/health-tools/calorie-calculator",
     "/health-tools/water-intake-calculator",
@@ -79,7 +82,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       route === "/symptoms" ||
       route === "/tests" ||
       route === "/tools/test-calculator" ||
+      route === "/health-tools/ovulation-calculator" ||
       route === "/health-tools/pregnancy-calculator" ||
+      route === "/health-tools/child-growth-calculator" ||
+      route === "/health-tools/blood-sugar-converter" ||
       route === "/health-tools/bmi-calculator" ||
       route === "/health-tools/calorie-calculator" ||
       route === "/health-tools/water-intake-calculator" ||

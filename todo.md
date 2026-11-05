@@ -4685,26 +4685,40 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
-- [ ] **TODO-404**: **Viral Interactive Health Tools Suite Expansion (Ovulation, Child Growth & Blood Sugar Converters)**
+- [x] **TODO-404**: **Viral Interactive Health Tools Suite Expansion (Ovulation, Child Growth & Blood Sugar Converters)**
   - **Priority**: High (P1 - High Viral Traffic, Repeat Visits & Backlink Magnets)
   - **Target Keywords**: `"ovulation calculator bangla"`, `"fertile days calculator bangladesh"`, `"child growth percentile calculator who"`, `"shishur adorsho ojon calculator"`, `"blood sugar converter mmoll to mgdl"`, `"hba1c to eag calculator"`
-  - **Target Files / Routes**: `src/app/health-tools/ovulation-calculator/page.tsx`, `src/app/health-tools/child-growth-calculator/page.tsx`, `src/app/health-tools/blood-sugar-converter/page.tsx`, `src/components/tools/OvulationCalculator.tsx`, `src/components/tools/ChildGrowthCalculator.tsx`, `src/components/tools/BloodSugarConverter.tsx`
-  - **Core Concept & Objectives**:
-    - ব্যবহারকারীদের দীর্ঘ সময় ধরে সাইটে রাখা (Dwell Time) এবং সোশ্যাল মিডিয়া ব্যাকলিংক আকর্ষণের জন্য উচ্চ চাহিদাসম্পন্ন ৩টি নতুন ইন্টারেক্টিভ টুলস তৈরি।
-  - **Deliverables & Action Items**:
-    1. **`/health-tools/ovulation-calculator`**:
+  - **Target Files / Routes**: `src/app/health-tools/ovulation-calculator/page.tsx`, `src/app/health-tools/child-growth-calculator/page.tsx`, `src/app/health-tools/blood-sugar-converter/page.tsx`, `src/components/tools/OvulationCalculator.tsx`, `src/components/tools/ChildGrowthCalculator.tsx`, `src/components/tools/BloodSugarConverter.tsx`, `src/data/ovulationCalculatorData.ts`, `src/data/childGrowthData.ts`, `src/data/bloodSugarConverterData.ts`, `src/app/health-tools/ovulation-calculator/ovulationSeo.ts`, `src/app/health-tools/child-growth-calculator/childGrowthSeo.ts`, `src/app/health-tools/blood-sugar-converter/bloodSugarSeo.ts`, `src/app/health-tools/components/HealthToolsNavGrid.tsx`, `src/app/health-tools/components/HealthToolsTabNav.tsx`, `src/app/health-tools/page.tsx`, `src/app/sitemap.ts`, `src/lib/analytics.ts`
+  - **Details**:
+    1. **Ovulation & Fertile Days Calculator (`/health-tools/ovulation-calculator`)**:
        - Title: `ওভুলেশন ক্যালকুলেটর ও উর্বর দিন ২০২৬ | Ovulation Calculator Bangladesh [গর্ভধারণের সেরা সময়]`
        - Description: `ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।`
-       - Features: মাসিক চক্রের দৈর্ঘ্য ও শেষ মাসিকের তারিখ দিয়ে ওভুলেশন উইন্ডো, উর্বর দিন (Fertile Days), পরবর্তী সম্ভাব্য মাসিকের তারিখ গণনা এবং গাইনি বিশেষজ্ঞ পরামর্শ CTA।
-    2. **`/health-tools/child-growth-calculator`**:
+       - Features: LMP ও মাসিক চক্রের গড় দৈর্ঘ্য (২০-৪৫ দিন) দিয়ে ডিম্বস্ফোটন বা ওভুলেশন দিবস, সর্বোচ্চ উর্বর ৬ দিনের উইন্ডো (`fertileWindowStart` to `fertileWindowEnd`), পিক ফার্টিলিটি ডে, পরবর্তী সম্ভাব্য মাসিকের তারিখ, প্রেগন্যান্সি টেস্ট করার আদর্শ সময় এবং কনসিভ হলে সম্ভাব্য প্রসবের তারিখ (EDD)।
+       - আগামী ৪ মাসের ওভুলেশন ক্যালেন্ডার পূর্বাভাস (`generateUpcomingCycles`) এবং শারীরিক ৪টি প্রধান লক্ষণ গাইড (সারভাইকাল মিউকাস, BBT শিফট, মিটেলস্মার্জ, LH হরমোন সার্জ)।
+       - Feni Sadar গাইনি বিশেষজ্ঞদের পরামর্শ CTA এবং হরমোন/ফলিকুলার স্টাডিতে ১০-৩০% মেম্বার ছাড়ের নির্দেশিকা।
+    2. **Child Growth & Ideal Weight Calculator (`/health-tools/child-growth-calculator`)**:
        - Title: `শিশুর বয়স অনুযায়ী আদর্শ ওজন ও উচ্চতা ক্যালকুলেটর | Child Growth Calculator Bangladesh`
        - Description: `শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।`
-       - Features: WHO Growth Standards অনুযায়ী বয়স (মাস) ও লিঙ্গ অনুযায়ী স্বাভাবিক ওজন ও উচ্চতার রেঞ্জ, আন্ডারওয়েট বা স্বাভাবিক স্ট্যাটাস মূল্যায়ন এবং শিশু বিশেষজ্ঞ ডাক্তারের লিংক।
-    3. **`/health-tools/blood-sugar-converter`**:
+       - Features: বিশ্ব স্বাস্থ্য সংস্থা (WHO Child Growth Standards) অনুযায়ী ০ থেকে ৫ বছর (৬০ মাস) বয়সী ছেলে ও মেয়ে শিশুর বয়স, ওজন ও উচ্চতা বিশ্লেষণ।
+       - জন্ম তারিখ (DOB) বা সরাসরি বয়স (মাস) ইনপুট, WHO মিডিয়ান স্ট্যান্ডার্ড অনুযায়ী স্বাভাবিক ওজন রেঞ্জ (-1SD to +1SD), আন্ডারওয়েট (< -2SD), স্বাভাবিক বা অতিরিক্ত ওজন মূল্যায়ন, ওজনের পার্থক্য (+/- কেজি) এবং উচ্চতা/খর্বকায় স্ট্যাটাস মূল্যায়ন।
+       - বয়স উপযোগী পুষ্টি ও খাদ্যতালিকা গাইড (০-৬ মাস বুকের দুধ, ৬-১২ মাস ঘরের খিচুড়ি, ১-৫ বছর সুষম খাবার) এবং বিপৎচিহ্ন সতর্কতা।
+       - Feni Sadar শিশু বিশেষজ্ঞদের ওপিডি বুকিং CTA এবং শিশুদের রুটিন ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড়ের হাইলাইট।
+    3. **Blood Sugar Unit & HbA1c Converter (`/health-tools/blood-sugar-converter`)**:
        - Title: `ডায়াবেটিস রক্তের শর্করা কনভার্টার ২০২৬ | Blood Sugar Unit Converter (mmol/L to mg/dL)`
        - Description: `ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।`
-       - Features: দ্বিমুখী কনভার্সন ফর্মুলা (`mg/dL = mmol/L * 18.0182`), ফাস্টিং ও পোস্ট-প্রান্ডিয়াল ডায়াবেটিস রেফারেন্স চার্ট।
-    4. প্রতিটি টুলে `SoftwareApplication` ও `FAQPage` JSON-LD স্কিমা ইনজেকশন এবং zero Cumulative Layout Shift (CLS)।
+       - Features: দ্বিমুখী কনভার্সন ফর্মুলা (`mg/dL = mmol/L * 18.0182` ও `mmol/L = mg/dL / 18.0182`)। লাইভ দুই-মুখী ইনপুট—একটি ঘরে মান লিখলে অন্য ঘরটি স্বয়ংক্রিয়ভাবে পরিবর্তিত হয়।
+       - ফাস্টিং (FBS), খাওয়ার ২ ঘণ্টা পর (2h ABF / OGTT) এবং র‍্যান্ডম (RBS) ক্লিনিক্যাল কনটেক্সট সিলেক্টর সহ তাৎক্ষণিক ডায়াবেটিস স্ট্যাটাস মূল্যায়ন (স্বাভাবিক, প্রি-ডায়াবেটিস, ডায়াবেটিস, হাইপোগ্লাইসেমিয়া) ও খাদ্যাভ্যাস পরামর্শ।
+       - আমেরিকান ডায়াবেটিস অ্যাসোসিয়েশন (ADA) স্বীকৃত ফর্মুলায় HbA1c (%) থেকে ৩ মাসের গড় রক্তের শর্করা (`eAG mg/dL = 28.7 * A1c - 46.7` ও `eAG mmol/L = eAG mg/dL / 18.0182`) কনভার্টার ও সার্বিক নিয়ন্ত্রণ স্ট্যাটাস।
+       - Feni Sadar ডায়াবেটিস ও মেডিসিন বিশেষজ্ঞদের রেফারেল CTA এবং ল্যাব টেস্টে (FBS, 2h ABF, HbA1c, OGTT) ১০-৩০% মেম্বার ছাড়।
+    4. **SEO, AEO, GEO & Technical Standards**:
+       - প্রতিটি টুলে Schema.org `WebApplication`, `BreadcrumbList`, এবং conversational `FAQPage` JSON-LD স্কিমা ইনজেকশন।
+       - H2 এর নিচে 40-60 শব্দের ক্রিস্প GEO BLUF (Bottom Line Up Front) ডিরেক্ট অ্যানসার ক্যাপসুল এবং তথ্যবহুল টেবিল।
+       - `HealthToolsNavGrid`, `HealthToolsTabNav` এবং মূল `/health-tools` হাবে ৯টি টুলসের সমন্বিত নেভিগেশন।
+       - `sitemap.ts`-এ তিনটি রুটকে Priority 0.95 ও Daily ChangeFrequency সহ অন্তর্ভুক্তিকরণ।
+       - `src/lib/analytics.ts`-এ `"ovulation" | "child_growth" | "blood_sugar"` ইভেন্ট ট্র্যাকিং সংযুক্ত।
+    5. **Strict Line Limit & Build Verification**:
+       - প্রতিটি ফাইল ৫০০ লাইনের সীমার মধ্যে রাখা হয়েছে (`OvulationCalculator.tsx`: 422 lines, `ChildGrowthCalculator.tsx`: 464 lines, `BloodSugarConverter.tsx`: 405 lines, সংশ্লিষ্ট `page.tsx`: 225-238 lines)।
+       - ক্লিন ভেরিফিকেশন: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), এবং সফল প্রডাকশন বিল্ড (`npm run build`, exit code 0) যেখানে ৪৮০+ পেজ স্ট্যাটিকভাবে প্রিরেন্ডার হয়েছে।
 
 ---
 
