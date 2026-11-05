@@ -297,6 +297,11 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "child-frequent-cough-breathing-pediatrician-guide": "pediatrics",
   "pregnancy-trimester-care-guide": "gynecology",
   "pregnancy-week-by-week-development-guide": "gynecology",
+  "diabetes-diet-chart-bangladesh-guide": "diabetes",
+  "fatty-liver-grade-1-2-diet-guide": "medicine",
+  "uric-acid-symptoms-diet-chart-guide": "orthopedics",
+  "high-blood-pressure-dash-diet-chart-bangla-guide": "cardiology",
+  "kidney-disease-renal-diet-bangla-guide": "kidney",
 };
 
 /**

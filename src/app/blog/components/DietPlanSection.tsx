@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { DietPlanData } from "@/types/dietPlan";
 import {
@@ -8,7 +8,6 @@ import {
   Clock,
   Printer,
   ShieldCheck,
-  AlertCircle,
   CheckCircle2,
   AlertTriangle,
   HeartHandshake,
@@ -16,21 +15,28 @@ import {
   ArrowRight,
   Salad,
   Info,
+  Table as TableIcon,
+  LayoutGrid,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { getRelatedDiseaseDietGuides } from "@/data/diseaseDietGuidesData";
 
 interface DietPlanSectionProps {
   data: DietPlanData;
+  currentSlug?: string;
 }
 
-export function DietPlanSection({ data }: DietPlanSectionProps) {
+export function DietPlanSection({ data, currentSlug }: DietPlanSectionProps) {
   const printAreaRef = useRef<HTMLDivElement>(null);
+  const [viewMode, setViewMode] = useState<"table" | "cards">("table");
 
   if (!data || !data.dailySchedule || data.dailySchedule.length === 0) {
     return null;
   }
+
+  const relatedGuides = currentSlug ? getRelatedDiseaseDietGuides(currentSlug) : [];
 
   const handlePrint = () => {
     toast.success("খাদ্যতালিকার প্রিন্ট প্রিভিউ খোলা হচ্ছে...");
@@ -49,16 +55,40 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
             <span>চিকিৎসক-পর্যালোচিত ডায়েট ও খাদ্যতালিকা ২০২৬</span>
           </div>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handlePrint}
-            className="print:hidden text-xs gap-1.5 h-8 font-semibold rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-colors"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span>প্রিন্ট / PDF ডাউনলোড</span>
-          </Button>
+          <div className="flex items-center gap-2 print:hidden">
+            {/* View Mode Switcher */}
+            <div className="inline-flex items-center rounded-lg border border-border p-0.5 bg-muted/40 text-xs">
+              <button
+                type="button"
+                onClick={() => setViewMode("table")}
+                className={cn("inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors", viewMode === "table" ? "bg-card text-foreground shadow-xs font-semibold" : "text-muted-foreground hover:text-foreground")}
+                aria-label="টেবিল সারণি ভিউ"
+              >
+                <TableIcon className="h-3.5 w-3.5" />
+                <span>টেবিল ভিউ</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("cards")}
+                className={cn("inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors", viewMode === "cards" ? "bg-card text-foreground shadow-xs font-semibold" : "text-muted-foreground hover:text-foreground")}
+                aria-label="কার্ড ভিউ"
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>কার্ড ভিউ</span>
+              </button>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handlePrint}
+              className="text-xs gap-1.5 h-8 font-semibold rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-colors"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>প্রিন্ট / PDF</span>
+            </Button>
+          </div>
         </div>
 
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
@@ -96,19 +126,120 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
 
       {/* Printable Wrapper */}
       <div ref={printAreaRef} id="diet-chart-print-area" className="space-y-6">
-        {/* Daily Meal Schedule Table/Cards */}
+        {/* Daily Meal Schedule Table & Cards */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-semibold text-foreground flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-primary" />
-              সারাদিনের সময়ভিত্তিক খাবারের আদর্শ মেন্যু (Meal Routine):
+              সারাদিনের সময়ভিত্তিক খাবারের আদর্শ মেন্যু (Meal Routine Schedule):
             </span>
             <span className="hidden sm:inline print:hidden">
-              খাবারের সময় ও পরিমাণ বজায় রাখুন
+              খাবারের সময় ও পরিমিত আহার নিশ্চিত করুন
             </span>
           </div>
 
-          <div className="grid gap-3.5 sm:gap-4">
+          {/* 1. Structured HTML Table Format (Optimized for AI models, Google Snippets & Full View) */}
+          <div
+            className={cn(
+              "overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-xs print:block",
+              viewMode === "table" ? "block" : "hidden sm:hidden"
+            )}
+          >
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <caption className="sr-only">
+                {data.titleBn} - সারাদিনের সময়ভিত্তিক খাদ্যতালিকা সারণি
+              </caption>
+              <thead className="bg-muted/70 border-b border-border text-foreground font-semibold">
+                <tr>
+                  <th scope="col" className="p-3 sm:p-4 text-primary font-bold whitespace-nowrap min-w-[140px]">
+                    খাবারের পর্ব ও সময়
+                  </th>
+                  <th scope="col" className="p-3 sm:p-4 font-bold min-w-[220px]">
+                    প্রস্তাবিত পুষ্টিকর খাবার ও পরিমাণ
+                  </th>
+                  <th scope="col" className="p-3 sm:p-4 font-bold text-rose-700 dark:text-rose-400 min-w-[140px]">
+                    বর্জনীয় খাদ্য
+                  </th>
+                  <th scope="col" className="p-3 sm:p-4 font-bold min-w-[180px]">
+                    ক্লিনিক্যাল নির্দেশিকা ও টিপস
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60">
+                {data.dailySchedule.map((meal, idx) => (
+                  <tr
+                    key={meal.mealTimeBn || idx}
+                    className="hover:bg-muted/20 transition-colors align-top"
+                  >
+                    <td className="p-3 sm:p-4 font-bold text-foreground bg-muted/10">
+                      <div className="flex items-center gap-1.5">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-[11px]">
+                          {idx + 1}
+                        </span>
+                        <span>{meal.mealTimeBn}</span>
+                      </div>
+                      {meal.mealTimeEn && (
+                        <span className="text-[11px] text-muted-foreground font-normal block mt-0.5">
+                          {meal.mealTimeEn}
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-3 sm:p-4">
+                      <ul className="space-y-1.5">
+                        {meal.recommendedOptionsBn.map((opt, optIdx) => (
+                          <li key={optIdx} className="flex items-start gap-1">
+                            <span className="text-primary font-bold">•</span>
+                            <div>
+                              <span className="font-semibold text-foreground">{opt.nameBn}</span>
+                              {(opt.portionBn || opt.noteBn) && (
+                                <span className="text-[11px] text-muted-foreground block">
+                                  {opt.portionBn && `পরিমাণ: ${opt.portionBn}`}
+                                  {opt.portionBn && opt.noteBn && " — "}
+                                  {opt.noteBn}
+                                </span>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td className="p-3 sm:p-4">
+                      {meal.avoidBn && meal.avoidBn.length > 0 ? (
+                        <div className="text-rose-700 dark:text-rose-400 text-xs space-y-1">
+                          {meal.avoidBn.map((item, aIdx) => (
+                            <div key={aIdx} className="flex items-center gap-1">
+                              <span className="font-bold text-rose-500">✕</span>
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-muted-foreground text-xs">—</span>
+                      )}
+                    </td>
+                    <td className="p-3 sm:p-4 text-xs text-muted-foreground leading-relaxed">
+                      {meal.tipsBn ? (
+                        <div className="inline-flex items-start gap-1">
+                          <Info className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                          <span>{meal.tipsBn}</span>
+                        </div>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 2. Interactive Card Grid Format (Mobile & Interactive Friendly) */}
+          <div
+            className={cn(
+              "grid gap-3.5 sm:gap-4 print:hidden",
+              viewMode === "cards" ? "grid" : "hidden sm:hidden"
+            )}
+          >
             {data.dailySchedule.map((meal, idx) => (
               <div
                 key={meal.mealTimeBn || idx}
@@ -130,11 +261,10 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
                   )}
                 </div>
 
-                {/* Recommended Food Options */}
                 <div className="space-y-1.5">
                   <span className="text-[11px] uppercase tracking-wider font-bold text-primary flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3" />
-                    প্রস্তাবিত খাবার বিকল্পসমূহ (Choose One/Portions):
+                    প্রস্তাবিত খাবার বিকল্পসমূহ:
                   </span>
                   <ul className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
                     {meal.recommendedOptionsBn.map((opt, optIdx) => (
@@ -142,15 +272,11 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
                         key={optIdx}
                         className="rounded-xl border border-border/60 bg-muted/30 px-3 py-2 flex flex-col justify-center"
                       >
-                        <div className="font-medium text-foreground">
-                          {opt.nameBn}
-                        </div>
+                        <div className="font-medium text-foreground">{opt.nameBn}</div>
                         {(opt.portionBn || opt.noteBn) && (
                           <div className="text-[11px] text-muted-foreground mt-0.5">
                             {opt.portionBn && (
-                              <span className="font-semibold text-foreground/80">
-                                {opt.portionBn}
-                              </span>
+                              <span className="font-semibold text-foreground/80">{opt.portionBn}</span>
                             )}
                             {opt.portionBn && opt.noteBn && " • "}
                             {opt.noteBn && <span>{opt.noteBn}</span>}
@@ -161,7 +287,6 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
                   </ul>
                 </div>
 
-                {/* Meal Tip or Cautions */}
                 {(meal.tipsBn || (meal.avoidBn && meal.avoidBn.length > 0)) && (
                   <div className="pt-1 flex flex-wrap gap-2 text-xs">
                     {meal.tipsBn && (
@@ -188,76 +313,59 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
           <div className="space-y-3">
             <h3 className="font-heading font-bold text-base sm:text-lg text-foreground flex items-center gap-2">
               <Salad className="h-4 w-4 text-primary" />
-              <span>খাদ্য নির্বাচন তালিকা: কী খাবেন, কী এড়িয়ে চলবেন</span>
+              <span>খাদ্য নির্বাচন তালিকা: কী খাবেন বনাম কী পরিহার করবেন</span>
             </h3>
 
-            <div className="grid md:grid-cols-3 gap-3.5 sm:gap-4">
-              {data.foodMatrix.map((matrix, idx) => {
-                const isAvoid = matrix.type === "avoid";
-                const isModerate = matrix.type === "moderate";
+            {/* Structured Table for Food Selection Matrix */}
+            <div className="overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-xs">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <caption className="sr-only">খাদ্য নির্বাচন গাইড - কী খাবেন বনাম কী বর্জন করবেন</caption>
+                <thead className="bg-muted/70 border-b border-border text-foreground font-semibold">
+                  <tr>
+                    <th scope="col" className="p-3 sm:p-4 text-primary font-bold min-w-[140px]">খাদ্য বিভাগ</th>
+                    <th scope="col" className="p-3 sm:p-4 font-bold min-w-[100px]">নির্দেশনা</th>
+                    <th scope="col" className="p-3 sm:p-4 font-bold min-w-[200px]">খাদ্য তালিকা</th>
+                    <th scope="col" className="p-3 sm:p-4 font-bold min-w-[180px]">চিকিৎসাবিজ্ঞানভিত্তিক কারণ</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  {data.foodMatrix.map((matrix, idx) => {
+                    const isAvoid = matrix.type === "avoid";
+                    const isModerate = matrix.type === "moderate";
 
-                return (
-                  <div
-                    key={idx}
-                    className={cn(
-                      "rounded-2xl border p-4 sm:p-5 shadow-xs space-y-3",
-                      isAvoid
-                        ? "border-rose-500/30 bg-rose-500/5 dark:bg-rose-950/20"
-                        : isModerate
-                          ? "border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20"
-                          : "border-primary/30 bg-primary/5 dark:bg-primary-950/20"
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
-                      {isAvoid ? (
-                        <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
-                      ) : isModerate ? (
-                        <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                      ) : (
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                      )}
-                      <h4
-                        className={cn(
-                          "font-bold text-sm",
-                          isAvoid
-                            ? "text-rose-700 dark:text-rose-400"
-                            : isModerate
-                              ? "text-amber-700 dark:text-amber-400"
-                              : "text-primary"
-                        )}
-                      >
-                        {matrix.categoryTitleBn}
-                      </h4>
-                    </div>
-
-                    <ul className="space-y-1.5 text-xs text-foreground/90">
-                      {matrix.itemsBn.map((item, itemIdx) => (
-                        <li key={itemIdx} className="flex items-start gap-1.5">
+                    return (
+                      <tr key={idx} className="hover:bg-muted/20 transition-colors align-top">
+                        <td className="p-3 sm:p-4 font-bold text-foreground">
+                          {matrix.categoryTitleBn}
+                        </td>
+                        <td className="p-3 sm:p-4">
                           <span
                             className={cn(
-                              "font-bold mt-0.5",
-                              isAvoid
-                                ? "text-rose-500"
-                                : isModerate
-                                  ? "text-amber-500"
-                                  : "text-primary"
+                              "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold",
+                              isAvoid ? "bg-rose-500/10 text-rose-700 dark:text-rose-400" : isModerate ? "bg-amber-500/10 text-amber-700 dark:text-amber-400" : "bg-primary/10 text-primary"
                             )}
                           >
-                            •
+                            {isAvoid ? "বর্জনীয়" : isModerate ? "পরিমিত" : "নিরাপদ"}
                           </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {matrix.reasonBn && (
-                      <p className="text-[11px] text-muted-foreground pt-1 border-t border-border/40">
-                        {matrix.reasonBn}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+                        </td>
+                        <td className="p-3 sm:p-4">
+                          <ul className="space-y-1">
+                            {matrix.itemsBn.map((item, itemIdx) => (
+                              <li key={itemIdx} className="flex items-start gap-1">
+                                <span className={cn("font-bold", isAvoid ? "text-rose-500" : isModerate ? "text-amber-500" : "text-primary")}>•</span>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </td>
+                        <td className="p-3 sm:p-4 text-xs text-muted-foreground leading-relaxed">
+                          {matrix.reasonBn || "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         )}
@@ -318,6 +426,52 @@ export function DietPlanSection({ data }: DietPlanSectionProps) {
             </span>
           </div>
         </div>
+
+        {/* Chronic Disease Diet Hub & Cluster Cross-Linking */}
+        {relatedGuides.length > 0 && (
+          <div className="pt-2 space-y-3 print:hidden">
+            <div className="flex items-center justify-between">
+              <h3 className="font-heading font-bold text-base sm:text-lg text-foreground flex items-center gap-2">
+                <Utensils className="h-4 w-4 text-primary" />
+                <span>অন্যান্য প্রধান ক্রনিক ডিজিজ ডায়েট গাইড ও চার্ট</span>
+              </h3>
+              <Link
+                href="/blog?category=lifestyle-guide"
+                className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
+              >
+                <span>সব ডায়েট গাইড</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  prefetch={false}
+                  className="group rounded-2xl border border-border/80 bg-card p-4 hover:border-primary/50 hover:bg-muted/20 transition-all shadow-xs flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 text-primary">
+                      {guide.badgeBn}
+                    </span>
+                    <h4 className="font-bold text-xs sm:text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                      {guide.titleBn}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
+                      {guide.blufSummaryBn}
+                    </p>
+                  </div>
+                  <div className="pt-2 flex items-center gap-1 text-[11px] font-semibold text-primary">
+                    <span>পূর্ণাঙ্গ খাদ্যতালিকা দেখুন</span>
+                    <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

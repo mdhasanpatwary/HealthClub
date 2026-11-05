@@ -65,7 +65,7 @@ export const getAllBlogPostCardsAction = unstable_cache(
       return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
     }
   },
-  ["all-blog-post-cards-v4"],
+  ["all-blog-post-cards-v5"],
   { revalidate: false, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
 );
 
@@ -92,7 +92,7 @@ export const getAllBlogSlugsAction = unstable_cache(
       return BLOG_POSTS.map((p) => p.slug);
     }
   },
-  ["all-blog-slugs-v2"],
+  ["all-blog-slugs-v3"],
   { revalidate: false, tags: [BLOG_POSTS_TAG] }
 );
 

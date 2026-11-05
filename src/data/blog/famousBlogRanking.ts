@@ -72,7 +72,12 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "feni-hepatitis-b-c-virus-jaundice-liver-test-guide",
   "feni-urine-re-culture-test-guide",
 
-  // 46-54: Specific Clinical Interventions & Home Care
+  // 46-54: Specific Clinical Interventions, Disease Diet Charts & Home Care
+  "diabetes-diet-chart-bangladesh-guide",
+  "high-blood-pressure-dash-diet-chart-bangla-guide",
+  "fatty-liver-grade-1-2-diet-guide",
+  "kidney-disease-renal-diet-bangla-guide",
+  "uric-acid-symptoms-diet-chart-guide",
   "dengue-and-typhoid-test-cost-management-guide-feni",
   "feni-oxygen-cylinder-refill-and-home-rent-guide",
   "home-sample-collection-and-nursing-service-in-feni",

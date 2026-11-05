@@ -65,24 +65,10 @@ export function BlogPostDetailView({
 
 
   const isPurePriceList = post.slug === "feni-medical-test-price-list";
-  const isUpazilaArticle = Boolean(
-    post.slug.includes("healthcare-guide") || post.slug.includes("patient-guide")
-  );
-  const isHospitalArticle = Boolean(
-    post.category === "hospital-guide" ||
-    (post.hospitals && post.hospitals.length > 0) ||
-    post.slug.includes("hospital")
-  );
-  const isDoctorArticle = Boolean(
-    post.category === "doctor-guide" ||
-    (post.doctorGroups && post.doctorGroups.length > 0) ||
-    post.slug.includes("doctor")
-  );
-  const isEmergencyOnlyArticle = Boolean(
-    post.slug === "feni-ambulance-and-oxygen-service-guide" ||
-    post.slug === "feni-blood-bank-and-donors-guide" ||
-    post.slug === "24-hour-pharmacy-in-feni"
-  );
+  const isUpazilaArticle = post.slug.includes("healthcare-guide") || post.slug.includes("patient-guide");
+  const isHospitalArticle = post.category === "hospital-guide" || (post.hospitals && post.hospitals.length > 0) || post.slug.includes("hospital");
+  const isDoctorArticle = post.category === "doctor-guide" || (post.doctorGroups && post.doctorGroups.length > 0) || post.slug.includes("doctor");
+  const isEmergencyOnlyArticle = post.slug === "feni-ambulance-and-oxygen-service-guide" || post.slug === "feni-blood-bank-and-donors-guide" || post.slug === "24-hour-pharmacy-in-feni";
 
   const sectionNumbers = getBlogSectionNumbers(post);
   const bookingGuideTitle = bookingGuide?.titleBn
@@ -259,7 +245,7 @@ export function BlogPostDetailView({
 
               {/* Diet & Disease Management Meal Plan */}
               {post.dietPlanBn && (
-                <DietPlanSection data={post.dietPlanBn} />
+                <DietPlanSection data={post.dietPlanBn} currentSlug={post.slug} />
               )}
 
               {/* Dedicated Surgery Procedures & Operational Hub */}

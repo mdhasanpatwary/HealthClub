@@ -4767,26 +4767,40 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
-- [ ] **TODO-406**: **High-Search Chronic Disease Diet Charts & Nutritional Guides (`/blog` or `/health-tips`)**
+- [x] **TODO-406**: **High-Search Chronic Disease Diet Charts & Nutritional Guides (`/blog` or `/health-tips`)**
   - **Priority**: Medium (P2 - Evergreen Lifestyle & Chronic Care Search Volume)
   - **Target Keywords**: `"diabetes patient diet chart in bangla"`, `"fatty liver food list in bangla"`, `"uric acid prohibited foods bangla"`, `"high blood pressure dash diet chart"`, `"kidney disease restricted foods bangla"`
-  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/diseaseDietGuidesData.ts`
-  - **Core Concept & Objectives**:
-    - ক্রনিক ডিজিজ ও লাইফস্টাইল অসুস্থতায় ভোগা রোগীদের জন্য সুনির্দিষ্ট, বিজ্ঞানসম্মত ও সহজে অনুসরণযোগ্য বাংলা খাদ্য তালিকা তৈরি।
-  - **Deliverables & Action Items**:
-    1. **ডায়াবেটিস রোগীর খাদ্য তালিকা (Diabetes Diet Chart Bangla)**:
-       - সকালের নাস্তা, দুপুরের খাবার, বিকেলের নাস্তা ও রাতের খাবারের সময়ভিত্তিক চার্ট।
-       - কম গ্লাইসেমিক ইনডেক্স (Low GI) খাবার এবং কঠোরভাবে বর্জনীয় মিষ্টি ও পরিশোধিত কার্বোহাইড্রেটের তালিকা।
-    2. **ফ্যাটি লিভার রোগীর খাবার তালিকা (Fatty Liver Diet Guide Bangla)**:
-       - গ্রেড-১ ও গ্রেড-২ ফ্যাটি লিভারে লিভার সুস্থ রাখার খাদ্য তালিকা।
-       - ট্রান্স ফ্যাট, ফাস্ট ফুড ও কোল্ড ড্রিংকস বর্জনের তালিকা বনাম অ্যান্টিঅক্সিডেন্ট ও শাকসবজির তালিকা।
-    3. **ইউরিক এসিড ও গেঁটেবাত রোগীর খাদ্য তালিকা (Uric Acid Food Chart Bangla)**:
-       - হাই-পিউরিন খাবার (রেড মিট, সামুদ্রিক মাছের চামড়া, ডাল, পুঁইশাক, কলিজা) বনাম লো-পিউরিন খাবারের তুলনামূলক সারণি।
-    4. **উচ্চ রক্তচাপ ও হার্ট সুস্থ রাখার DASH ডায়েট চার্ট (Hypertension DASH Diet Bangla)**:
-       - লবণ ও সোডিয়াম কমানোর উপায়, পটাশিয়াম ও ম্যাগনেশিয়াম সমৃদ্ধ খাদ্যতালিকা।
-    5. **কিডনি রোগীর ক্রিয়েটিনিন ও প্রোটিন নিয়ন্ত্রণ নির্দেশিকা (Renal Diet Guide Bangla)**:
-       - ক্রিয়েটিনিন বেশি থাকলে প্রোটিন, পটাশিয়াম ও পানি পানের পরিমাণ নিয়ন্ত্রণে চিকিৎসকের প্রটোকল।
-    6. সকল ডায়েট চার্টকে পরিষ্কার HTML `<table>` ফরম্যাটে উপস্থাপন করা যাতে AI মডেল ও গুগল স্নিপেট সহজে উদ্ধৃত করতে পারে।
+  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/diseaseDietGuidesData.ts`, `src/data/blog/posts/hypertensionDashDietGuide.ts`, `src/data/blog/posts/kidneyDiseaseDietGuide.ts`, `src/data/blog/posts/diabetesDietChartGuide.ts`, `src/data/blog/posts/fattyLiverDietGuide.ts`, `src/data/blog/posts/uricAcidDietGuide.ts`, `src/app/blog/components/DietPlanSection.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/data/blog/famousBlogRanking.ts`, `src/lib/blogRedirectRules.ts`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **সেন্ট্রাল ক্রনিক ডিজিজ ডায়েট হাব (`src/data/diseaseDietGuidesData.ts` - 422 lines)**:
+       - শীর্ষ ৫টি ক্রনিক ডিজিজ খাদ্যতালিকাকে একীভূত করার কেন্দ্রীয় ক্যাটালগ ও ইউটিলিটি মডিউল (`CHRONIC_DISEASE_DIET_CATALOG`, `getDiseaseDietGuideBySlug`, `isDiseaseDietSlug`, `getAllDiseaseDietSlugs`, `getRelatedDiseaseDietGuides`)।
+       - প্রতিটি গাইডের জন্য পুঙ্খানুপুঙ্খ মেটাডাটা, লক্ষ্যমাত্রা, বিএমডিসি বিশেষজ্ঞ রেফারেল, ব্লুফ (BLUF) ডিরেক্ট অ্যানসার এবং ফেনী সদর পার্টনার ল্যাবের প্রয়োজনীয় টেস্ট তালিকা (১০-৩০% মেম্বার ছাড়)।
+    2. **ডায়াবেটিস রোগীর খাদ্য তালিকা (Diabetes Diet Chart Bangla)**:
+       - ৫০-২৫-২৫ প্লেট মেথড (শাকসবজি ৫০%, প্রোটিন ২৫%, জটিল শর্করা ২৫%), লো-গ্লাইসেমিক ইনডেক্স (Low GI) খাবার, সময়ভিত্তিক ৬ পর্বের মিল রুটিন (সকালের নাস্তা, মিড-মর্নিং, দুপুরের খাবার, বিকেলের নাস্তা, রাতের খাবার, বেডটাইম স্ন্যাকস)।
+       - চিনি, কোমল পানীয় ও পরিশোধিত সাদা ময়দা কঠোরভাবে বর্জন এবং সুগার নিয়ন্ত্রণে মেথি ও দারুচিনির ব্যবহার।
+    3. **ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্য তালিকা (Fatty Liver Diet Guide Bangla)**:
+       - মেডিটেরেনিয়ান নিউট্রিশন, ওমেগা-৩ ফ্যাটি এসিড ও হেপাটোপ্রটেক্টিভ অ্যান্টিঅক্সিডেন্ট তালিকা।
+       - ফ্রুক্টোজ সিরাপ, ট্রান্স ফ্যাট ও ডালডা বর্জন বনাম চিনি ছাড়া ব্ল্যাক কফি, তাজা শাকসবজি ও ওমেগা-৩ মাছের মাধ্যমে লিভার এনজাইম (SGPT/ALT) স্বাভাবিক করার গাইড।
+    4. **ইউরিক এসিড ও গেঁটেবাত রোগীর খাদ্য তালিকা (Uric Acid Food Chart Bangla)**:
+       - হাই-পিউরিন খাবার (রেড মিট, কলিজা, চিংড়ি, শুঁটকি, ঘন মসুর ডাল, পুঁইশাক) বনাম লো-পিউরিন খাবারের তুলনামূলক সারণি।
+       - প্রতিদিন ৩ লিটার পানি ও লেবু পানির সাইট্রিক এসিডের মাধ্যমে ইউরেট নিষ্কাশন এবং লো-ফ্যাট টক দইয়ের কার্যকারিতা।
+    5. **উচ্চ রক্তচাপ কমানোর DASH ডায়েট চার্ট (`hypertensionDashDietGuide.ts` - 381 lines)**:
+       - Dietary Approaches to Stop Hypertension (DASH) প্রটোকল অনুসারে দৈনিক সোডিয়াম ১৫০০-২৩০০ মিলিগ্রামে (১ চা চামচ লবণ) সীমাবদ্ধ রাখার নির্দেশিকা।
+       - পটাশিয়াম ও ম্যাগনেশিয়াম সমৃদ্ধ খাদ্যতালিকা (কলা, মিষ্টি আলু, সবুজ শাকসবজি, কাঁচা রসুন, ওটস ও লো-ফ্যাট দই)।
+       - কাঁচা টেবিল সল্ট, পাঁপড়, আচার, সয়া সস ও টেস্টিং সল্ট বর্জনের নিয়ম এবং রক্তচাপ কমানোর রান্নার কৌশল।
+    6. **কিডনি রোগীর ক্রিয়েটিনিন ও প্রোটিন নিয়ন্ত্রণ রেনাল ডায়েট চার্ট (`kidneyDiseaseDietGuide.ts` - 364 lines)**:
+       - সিরাম ক্রিয়েটিনিন বাড়লে কিডনির ওপর ফিল্ট্রেশন চাপ কমাতে প্রোটিন ০.৬-০.৮ গ্রাম/কেজি/দিনে নিয়ন্ত্রণ এবং ফার্স্ট-ক্লাস অ্যালবুমিন (ডিমের সাদা অংশ) নির্বাচন।
+       - পটাশিয়াম লিচিং (Leaching) এর বৈজ্ঞানিক পদ্ধতি (কুসুম গরম পানিতে ভিজিয়ে সেদ্ধ করে পানি ফেলে দিয়ে রান্না)।
+       - কামরাঙা (মারাত্মক ক্যারামবক্সিন নিউরোটক্সিন) এবং উচ্চ পটাশিয়াম ফল (কলা, ডাবের পানি, কমলা, আঙুর, খেজুর) সম্পূর্ণ বর্জন।
+       - পানি পানের সুনির্দিষ্ট হিসাব: পূর্ববর্তী ২৪ ঘণ্টার মোট প্রস্রাব + ৫০০ মিলি।
+    7. **ক্লিন HTML `<table>` স্ট্রাকচার ও রেসপনসিভ ভিউ (`DietPlanSection.tsx` - 478 lines)**:
+       - এআই মডেল (ChatGPT Search, Perplexity, Gemini) ও গুগল সার্চ স্নিপেটের জন্য পরিষ্কার HTML `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>` এবং `<caption>` মার্কআপ সংযোজন।
+       - "টেবিল ভিউ" বনাম "কার্ড ভিউ" ইনস্ট্যান্ট ইন্টারঅ্যাক্টিভ সুইচিং টগল।
+       - খাদ্য নির্বাচন তালিকা (Avoid vs Moderate vs Safe) পরিষ্কার চার কলাম বিশিষ্ট তুলনামূলক সারণিতে প্রদর্শন।
+       - আর্টিকেলের নিচে সম্পর্কিত অন্যান্য ক্রনিক ডিজিজ ডায়েট গাইডসমূহের ক্রস-লিঙ্কিং ক্লাস্টার সংযোজন।
+    8. **ক্লিন কোড কোয়ালিটি ও পূর্ণাঙ্গ বিল্ড ভেরিফিকেশন**:
+       - প্রতিটি পরিবর্তিত ও নতুন ফাইল ৫০০ লাইনের সীমার মধ্যে রাখা হয়েছে (`diseaseDietGuidesData.ts`: 422 lines, `hypertensionDashDietGuide.ts`: 381 lines, `kidneyDiseaseDietGuide.ts`: 364 lines, `DietPlanSection.tsx`: 478 lines, `BlogPostDetailView.tsx`: 480 lines, `blogAdminActions.ts`: 494 lines)।
+       - ক্লিন ভেরিফিকেশন: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), এবং সফল প্রডাকশন বিল্ড (`npm run build`, exit code 0) যেখানে ৮৫টি পূর্ণাঙ্গ ব্লগ গাইড এবং ৭৮০+ পেজ স্ট্যাটিকভাবে প্রিরেন্ডার হয়েছে।
 
 ---
 

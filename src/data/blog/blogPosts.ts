@@ -69,6 +69,8 @@ import { FENI_PRIVATE_HOSPITALS_GUIDE } from "./posts/feniPrivateHospitalsGuide"
 import { DIABETES_DIET_CHART_GUIDE } from "./posts/diabetesDietChartGuide";
 import { FATTY_LIVER_DIET_GUIDE } from "./posts/fattyLiverDietGuide";
 import { URIC_ACID_DIET_GUIDE } from "./posts/uricAcidDietGuide";
+import { HYPERTENSION_DASH_DIET_GUIDE } from "./posts/hypertensionDashDietGuide";
+import { KIDNEY_DISEASE_DIET_GUIDE } from "./posts/kidneyDiseaseDietGuide";
 import { FENI_FRIDAY_DOCTORS_GUIDE } from "./posts/feniFridayDoctorsGuide";
 import { FENI_EMERGENCY_SERVICES_GUIDE } from "./posts/feniEmergencyServicesGuide";
 import { FENI_EMERGENCY_FIRST_AID_GUIDE } from "./posts/feniEmergencyFirstAidGuide";
@@ -103,6 +105,8 @@ export const BLOG_POSTS: BlogPost[] = [
   DIABETES_DIET_CHART_GUIDE,
   FATTY_LIVER_DIET_GUIDE,
   URIC_ACID_DIET_GUIDE,
+  HYPERTENSION_DASH_DIET_GUIDE,
+  KIDNEY_DISEASE_DIET_GUIDE,
   FENI_PRIVATE_HOSPITALS_GUIDE,
   FENI_APPENDIX_SURGERY_GUIDE,
   FENI_TONSIL_ADENOID_SURGERY_GUIDE,
@@ -186,6 +190,12 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "diabetes-diet-chart": "diabetes-diet-chart-bangladesh-guide",
   "fatty-liver-diet-chart": "fatty-liver-grade-1-2-diet-guide",
   "uric-acid-diet-chart": "uric-acid-symptoms-diet-chart-guide",
+  "dash-diet-chart": "high-blood-pressure-dash-diet-chart-bangla-guide",
+  "hypertension-diet-chart": "high-blood-pressure-dash-diet-chart-bangla-guide",
+  "high-blood-pressure-diet": "high-blood-pressure-dash-diet-chart-bangla-guide",
+  "kidney-diet-chart": "kidney-disease-renal-diet-bangla-guide",
+  "renal-diet-chart": "kidney-disease-renal-diet-bangla-guide",
+  "creatinine-diet-chart": "kidney-disease-renal-diet-bangla-guide",
   "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
   "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
   "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
