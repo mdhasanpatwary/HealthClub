@@ -4638,3 +4638,141 @@ This roadmap outlines the strategic localized content cluster required to achiev
     3. **PWA Auto-Update Engine (`PwaTracker.tsx`)**: Added `controllerchange` listener and `visibilitychange`/`focus` listeners triggering `reg.update()`. This eliminates the stale PWA cache loop whenever new builds are deployed.
     4. **Profile & Offline Page Cache Clear Access (`DashboardProfileTab.tsx`, `offline/page.tsx`)**: Added a dedicated "অ্যাপ ক্যাশ ও ডেটা নিয়ন্ত্রণ" card in member profile settings and added cache clear action to the offline reconnect page.
     5. **Verification**: 0 TypeScript errors (`npm run typecheck`), 0 ESLint warnings (`npm run lint`), all touched files strictly under the 500-line limit.
+
+
+---
+
+## 🚀 Phase 41: Organic Traffic Hyper-Growth Engine — Nationwide Lab Reports, Viral Health Tools, Disease Diet Charts & Regional Corridors (TODO-403 to TODO-407)
+
+- [x] **TODO-403**: **Nationwide Diagnostic Lab Report Interpretation Hub & Normal Range Explainer (`/tests` & Lab Report Guides)**
+  - **Priority**: High (P1 - Massive Evergreen Search Intent in Bangladesh)
+  - **Target Keywords**: `"serum creatinine normal range bangla"`, `"sgpt beshi hole ki hoy"`, `"cbc report kivabe bujhte hoy"`, `"hba1c 7.5 mane ki"`, `"urine r/e pus cell normal range"`, `"lipid profile normal value bangla"`, `"dengue ns1 positive means in bangla"`, `"thyroid tsh test bangla"`
+  - **Target Files / Routes**: `src/app/tests/[slug]/page.tsx`, `src/data/diagnosticTestReportsData.ts`, `src/data/diagnosticReports/types.ts`, `src/data/diagnosticReports/bloodReports.ts`, `src/data/diagnosticReports/biochemReports.ts`, `src/data/diagnosticReports/specialReports.ts`, `src/components/diagnostic/TestReportExplainer.tsx`, `src/components/diagnostic/NormalRangeTable.tsx`, `src/components/diagnostic/TestRedFlagsCard.tsx`, `src/lib/seo/testReportSeo.ts`, `src/app/tests/components/TestCard.tsx`, `src/app/sitemap.ts`
+  - **Details**:
+    1. **Modular Diagnostic Report Architecture**:
+       - Created `src/data/diagnosticReports/` with strict modular division keeping every single file well under 500 lines: `types.ts` (65 lines), `bloodReports.ts` (380 lines - CBC, Serum Creatinine, SGPT/LFT), `biochemReports.ts` (365 lines - Lipid Profile, HbA1c/Glucose, Urine R/E), and `specialReports.ts` (408 lines - Thyroid Panel, Serum Uric Acid, Dengue NS1 & Antibody, Serum Electrolytes).
+       - Created central lookup hub `src/data/diagnosticTestReportsData.ts` (37 lines) providing `getTestReportBySlug()`, `getAllReportSlugs()`, and `isPillarLabReport()`.
+    2. **Top 10 High-Intent Lab Report Interpretation Guides**:
+       - Complete Blood Count (CBC with ESR): Hemoglobin, Platelets, WBC, ESR reference values (male, female, child), anemia/infection markers, critical thresholds.
+       - Serum Creatinine with eGFR: Kidney filtration staging, CKD warning signs, acute vs chronic injury etiology, prevention.
+       - Liver Function Test (LFT & SGPT/ALT): Fatty liver thresholds, viral hepatitis warnings, jaundice signs (Bilirubin).
+       - Lipid Profile Panel: Total Cholesterol, LDL bad cholesterol, HDL good cholesterol, Triglycerides, cardiac risk stratification.
+       - HbA1c Glycated Hemoglobin: 3-month average glucose calculation, prediabetes (5.7-6.4%), diabetes (≥6.5%), controlled diabetic targets (<7.0%).
+       - Urine Routine & Microscopic (R/M/E): Pus cells, RBC, Albumin/Protein leakage, UTI diagnosis.
+       - Comprehensive Thyroid Profile: TSH, Free T4, Free T3, pregnancy 1st trimester targets (<2.5 μIU/mL), hypo vs hyperthyroidism.
+       - Serum Uric Acid: Gout flare triggers, purine food guidance, joint pain & nephrolithiasis management.
+       - Dengue NS1 Antigen & Antibody Duo: Day 1-5 NS1 vs Day 5+ IgM/IgG, warning signs of severe dengue shock, platelet monitoring.
+       - Serum Electrolytes Panel: Sodium (135-145 mmol/L), Potassium (3.5-5.1 mmol/L), dehydration & cardiac arrhythmia alerts.
+    3. **Interactive Lab Report Value Checker (`TestReportExplainer.tsx` - 294 lines)**:
+       - Client component allowing patients to select parameters, demographic profiles (Male/Female/Child), enter numerical report values or select 1-click clinical presets.
+       - Real-time reactive status badges: Normal (Green), Low (Blue/Amber), High (Amber), and Critical Alert (Red pulse) with instant actionable advice.
+    4. **Tabular Reference Range Matrix (`NormalRangeTable.tsx` - 99 lines)**:
+       - Structured HTML `<table>` detailing parameter names, specimens, male, female, child normal ranges, units, and clinical significance for human readers and AI search citation.
+    5. **Red Flags & Urgent Care Guidance (`TestRedFlagsCard.tsx` - 144 lines)**:
+       - Clear warning symptoms requiring immediate medical evaluation, emergency hotlines (`01886-763849`, 999), direct specialist consultation booking links (`/consultants?department=[slug]`), and official Feni Sadar Partner Lab discount notice (10-30% member discount).
+    6. **Full RSC Static Page Engine & Directory Integration (`src/app/tests/[slug]/page.tsx` - 372 lines)**:
+       - Pure React Server Component with static pre-rendering (`generateStaticParams`) supporting all 62 diagnostic catalog investigations and 10 pillar interpretation reports (775/775 total site static routes generated).
+       - Injected BLUF 40-60 word Direct Answer Capsules for AI search engines (Perplexity, ChatGPT Search, Gemini).
+       - Linked test titles and dedicated "নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম" action buttons in `TestCard.tsx` (213 lines) for seamless directory-to-report navigation.
+       - Injected diagnostic test URLs into `src/app/sitemap.ts` (316 lines) with `priority: 0.9` and `daily` change frequency.
+    7. **Bilingual SERP & Technical SEO Engine (`src/lib/seo/testReportSeo.ts` - 235 lines)**:
+       - Mandatory 3-part title formula: `[বাংলা টেস্টের নাম] নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম ২০২৬ | [Test Name in English in Feni] [ল্যাব খরচ ও ১০-৩০% মেম্বার ছাড়]`.
+       - Bilingual 140-155 char meta descriptions with `fitMetaDescription`.
+       - Schema.org JSON-LD graph with `MedicalWebPage`, `MedicalTest`, `BreadcrumbList`, `FAQPage`, `DiagnosticLab` (Feni Sadar partner labs), `Organization` (`reviewedBy: "হেলথ ক্লাব এডিটোরিয়াল টিম"`), and `SpeakableSpecification`.
+    8. **Strict Line Limit & Build Verification**:
+       - All 12 created and touched files strictly obey the 500-line code limit.
+       - Cleanly verified with `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), and successful Next.js production build (`npm run build`) generating 775 static pages.
+
+---
+
+- [ ] **TODO-404**: **Viral Interactive Health Tools Suite Expansion (Ovulation, Child Growth & Blood Sugar Converters)**
+  - **Priority**: High (P1 - High Viral Traffic, Repeat Visits & Backlink Magnets)
+  - **Target Keywords**: `"ovulation calculator bangla"`, `"fertile days calculator bangladesh"`, `"child growth percentile calculator who"`, `"shishur adorsho ojon calculator"`, `"blood sugar converter mmoll to mgdl"`, `"hba1c to eag calculator"`
+  - **Target Files / Routes**: `src/app/health-tools/ovulation-calculator/page.tsx`, `src/app/health-tools/child-growth-calculator/page.tsx`, `src/app/health-tools/blood-sugar-converter/page.tsx`, `src/components/tools/OvulationCalculator.tsx`, `src/components/tools/ChildGrowthCalculator.tsx`, `src/components/tools/BloodSugarConverter.tsx`
+  - **Core Concept & Objectives**:
+    - ব্যবহারকারীদের দীর্ঘ সময় ধরে সাইটে রাখা (Dwell Time) এবং সোশ্যাল মিডিয়া ব্যাকলিংক আকর্ষণের জন্য উচ্চ চাহিদাসম্পন্ন ৩টি নতুন ইন্টারেক্টিভ টুলস তৈরি।
+  - **Deliverables & Action Items**:
+    1. **`/health-tools/ovulation-calculator`**:
+       - Title: `ওভুলেশন ক্যালকুলেটর ও উর্বর দিন ২০২৬ | Ovulation Calculator Bangladesh [গর্ভধারণের সেরা সময়]`
+       - Description: `ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।`
+       - Features: মাসিক চক্রের দৈর্ঘ্য ও শেষ মাসিকের তারিখ দিয়ে ওভুলেশন উইন্ডো, উর্বর দিন (Fertile Days), পরবর্তী সম্ভাব্য মাসিকের তারিখ গণনা এবং গাইনি বিশেষজ্ঞ পরামর্শ CTA।
+    2. **`/health-tools/child-growth-calculator`**:
+       - Title: `শিশুর বয়স অনুযায়ী আদর্শ ওজন ও উচ্চতা ক্যালকুলেটর | Child Growth Calculator Bangladesh`
+       - Description: `শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।`
+       - Features: WHO Growth Standards অনুযায়ী বয়স (মাস) ও লিঙ্গ অনুযায়ী স্বাভাবিক ওজন ও উচ্চতার রেঞ্জ, আন্ডারওয়েট বা স্বাভাবিক স্ট্যাটাস মূল্যায়ন এবং শিশু বিশেষজ্ঞ ডাক্তারের লিংক।
+    3. **`/health-tools/blood-sugar-converter`**:
+       - Title: `ডায়াবেটিস রক্তের শর্করা কনভার্টার ২০২৬ | Blood Sugar Unit Converter (mmol/L to mg/dL)`
+       - Description: `ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।`
+       - Features: দ্বিমুখী কনভার্সন ফর্মুলা (`mg/dL = mmol/L * 18.0182`), ফাস্টিং ও পোস্ট-প্রান্ডিয়াল ডায়াবেটিস রেফারেন্স চার্ট।
+    4. প্রতিটি টুলে `SoftwareApplication` ও `FAQPage` JSON-LD স্কিমা ইনজেকশন এবং zero Cumulative Layout Shift (CLS)।
+
+---
+
+- [ ] **TODO-405**: **Top 50 Daily High-Search Medicine & Generic Library Expansion (`/medicines`)**
+  - **Priority**: High (P1 - High-Intent Daily Medicine & OTC Search Traffic)
+  - **Target Keywords**: `"napa extra keno khay"`, `"sergel 20 khabar niyam"`, `"monas 10 side effects bangla"`, `"filwel gold koto din khaben"`, `"fexo 120 uses in bangla"`, `"alatrol tablet kaj ki"`, `"azithromycin 500 niyam"`
+  - **Target Files / Routes**: `src/app/medicines/page.tsx`, `src/app/medicines/[slug]/page.tsx`, `src/data/medicinesData.ts`, `scripts/seed-medicines.ts`
+  - **Core Concept & Objectives**:
+    - বাংলাদেশে সবচেয়ে বেশি সার্চ হওয়া ৫০টি নিত্যপ্রয়োজনীয় প্রেসক্রিপশন ও ওটিসি ওষুধের নির্ভরযোগ্য ও চিকিৎসাগতভাবে সঠিক গাইড ডেটাবেজে যুক্ত করা।
+  - **Key Medicine Categories**:
+    - **ব্যথানাশক ও জ্বর (Analgesics/Antipyretics)**: Paracetamol (Napa, Ace, Fast), Paracetamol + Caffeine (Napa Extra, Ace Plus).
+    - **গ্যাস, অম্বল ও আলসার (PPIs/Antacids)**: Esomeprazole (Sergel, Maxpro), Omeprazole (Seclo), Pantoprazole (Pantonix), Rabeprazole (Finix).
+    - **অ্যালার্জি, হাঁচি ও চুলকানি (Antihistamines)**: Fexofenadine (Fexo), Cetirizine (Alatrol), Bilastine (Bilaxten), Desloratadine (Deslor).
+    - **অ্যাজমা ও শ্বাসকষ্ট (Respiratory)**: Montelukast (Monas, Montene), Doxophylline (Doxiva), Salbutamol.
+    - **ভিটামিন ও পুষ্টি (Supplements)**: Multi-vitamin/Multi-mineral (Filwel Gold), Calcium + Vitamin D3 (Calbo D), Vitamin C (Ceevit), Vitamin E (E-Cap), Iron Polymaltose (Fefol-CI).
+    - **সর্দি ও কাশি (Cough & Cold)**: Dextromethorphan (Tusca, Adrylex), Ambroxol (Ambrox).
+  - **Deliverables & Action Items**:
+    1. প্রতিটি ওষুধের পাতায়:
+       - জেনেরিক গ্রুপ ও ফার্মাকোলজিক্যাল ক্লাস।
+       - প্রধান ক্লিনিক্যাল ব্যবহার ও ইঙ্গিত (Indication)।
+       - সাধারণ খাওয়ার নিয়ম ও সতর্কতা (প্রাপ্তবয়স্ক বনাম শিশু)।
+       - সাধারণ ও গুরুতর পার্শ্বপ্রতিক্রিয়া (Side Effects)।
+       - গর্ভাবস্থা ও স্তন্যদানকালে নির্দেশিকা (FDA Pregnancy Category)।
+       - চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক বা প্রেসক্রিপশন ড্রাগ না খাওয়ার সুস্পষ্ট রেড-বক্স ডিসক্লেইমার।
+    2. বাধ্যতামূলক বাইলিঙ্গুয়াল মেটা টাইটেল: `[ওষুধের নাম] কিসের ওষুধ ও খাবার নিয়ম | [Medicine Name in English] [পার্শ্বপ্রতিক্রিয়া ও সঠিক ডোজ]`
+    3. Schema.org `Drug` ও `MedicalWebPage` স্কিমা এবং Health Club Editorial Team রিভিউ স্ট্যাম্প।
+
+---
+
+- [ ] **TODO-406**: **High-Search Chronic Disease Diet Charts & Nutritional Guides (`/blog` or `/health-tips`)**
+  - **Priority**: Medium (P2 - Evergreen Lifestyle & Chronic Care Search Volume)
+  - **Target Keywords**: `"diabetes patient diet chart in bangla"`, `"fatty liver food list in bangla"`, `"uric acid prohibited foods bangla"`, `"high blood pressure dash diet chart"`, `"kidney disease restricted foods bangla"`
+  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/diseaseDietGuidesData.ts`
+  - **Core Concept & Objectives**:
+    - ক্রনিক ডিজিজ ও লাইফস্টাইল অসুস্থতায় ভোগা রোগীদের জন্য সুনির্দিষ্ট, বিজ্ঞানসম্মত ও সহজে অনুসরণযোগ্য বাংলা খাদ্য তালিকা তৈরি।
+  - **Deliverables & Action Items**:
+    1. **ডায়াবেটিস রোগীর খাদ্য তালিকা (Diabetes Diet Chart Bangla)**:
+       - সকালের নাস্তা, দুপুরের খাবার, বিকেলের নাস্তা ও রাতের খাবারের সময়ভিত্তিক চার্ট।
+       - কম গ্লাইসেমিক ইনডেক্স (Low GI) খাবার এবং কঠোরভাবে বর্জনীয় মিষ্টি ও পরিশোধিত কার্বোহাইড্রেটের তালিকা।
+    2. **ফ্যাটি লিভার রোগীর খাবার তালিকা (Fatty Liver Diet Guide Bangla)**:
+       - গ্রেড-১ ও গ্রেড-২ ফ্যাটি লিভারে লিভার সুস্থ রাখার খাদ্য তালিকা।
+       - ট্রান্স ফ্যাট, ফাস্ট ফুড ও কোল্ড ড্রিংকস বর্জনের তালিকা বনাম অ্যান্টিঅক্সিডেন্ট ও শাকসবজির তালিকা।
+    3. **ইউরিক এসিড ও গেঁটেবাত রোগীর খাদ্য তালিকা (Uric Acid Food Chart Bangla)**:
+       - হাই-পিউরিন খাবার (রেড মিট, সামুদ্রিক মাছের চামড়া, ডাল, পুঁইশাক, কলিজা) বনাম লো-পিউরিন খাবারের তুলনামূলক সারণি।
+    4. **উচ্চ রক্তচাপ ও হার্ট সুস্থ রাখার DASH ডায়েট চার্ট (Hypertension DASH Diet Bangla)**:
+       - লবণ ও সোডিয়াম কমানোর উপায়, পটাশিয়াম ও ম্যাগনেশিয়াম সমৃদ্ধ খাদ্যতালিকা।
+    5. **কিডনি রোগীর ক্রিয়েটিনিন ও প্রোটিন নিয়ন্ত্রণ নির্দেশিকা (Renal Diet Guide Bangla)**:
+       - ক্রিয়েটিনিন বেশি থাকলে প্রোটিন, পটাশিয়াম ও পানি পানের পরিমাণ নিয়ন্ত্রণে চিকিৎসকের প্রটোকল।
+    6. সকল ডায়েট চার্টকে পরিষ্কার HTML `<table>` ফরম্যাটে উপস্থাপন করা যাতে AI মডেল ও গুগল স্নিপেট সহজে উদ্ধৃত করতে পারে।
+
+---
+
+- [ ] **TODO-407**: **Regional Healthcare Corridor & Border Patient Transit Hub Guides (Greater Noakhali & Cumilla to Feni)**
+  - **Priority**: Medium (P2 - Cross-District Referral & Patient Search Demand)
+  - **Target Keywords**: `"senbag to feni hospital"`, `"chauddagram to feni doctor chamber"`, `"mirsharai to feni diagnostic center"`, `"begumganj to feni specialist doctor"`, `"companyganj to feni healthcare"`
+  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/regionalCorridorGuidesData.ts`
+  - **Core Concept & Objectives**:
+    - ফেনী সদর বৃহত্তর নোয়াখালী, দক্ষিণ কুমিল্লা ও উত্তর চট্টগ্রামের কেন্দ্রবিন্দু হওয়ায় পার্শ্ববর্তী উপজেলার হাজার হাজার রোগী ফেনীতে ডাক্তার ও ডায়াগনস্টিক সেবার জন্য আসেন।
+    - এই আঞ্চলিক সার্চ ট্র্যাফিক ক্যাপচার করে ফেনী সদর পার্টনার সুবিধা ও বিশেষজ্ঞ ডাক্তারদের সাথে সংযুক্ত করা।
+  - **Deliverables & Action Items**:
+    1. **সেনবাগ ও বেগমগঞ্জ (নোয়াখালী) থেকে ফেনী চিকিৎসা গাইড**:
+       - সিএনজি ও বাস রুট, দূরত্ব, আনুমানিক সময় এবং ফেনী ট্রাঙ্ক রোড ও এসএসকে রোডের প্রধান হাসপাতালসমূহ।
+    2. **চৌদ্দগ্রাম ও গুণবতী (কুমিল্লা) থেকে ফেনী ডাক্তার ও হাসপাতাল গাইড**:
+       - ঢাকা-চট্টগ্রাম মহাসড়ক সংযোগ, দ্রুত জরুরি চিকিৎসায় ফেনী সদর হাসপাতাল ও ট্রমা সেন্টার গাইড।
+    3. **মীরসরাই ও বারৈয়ারহাট (চট্টগ্রাম) থেকে ফেনী ডায়াগনস্টিক ও টেস্ট গাইড**:
+       - বারৈয়ারহাট থেকে ফেনী সদরের ডায়াগনস্টিক সেন্টারে সাশ্রয়ী এমআরআই, সিটি স্ক্যান ও টেস্ট সেবা।
+    4. **কোম্পানীগঞ্জ ও বসুরহাট (নোয়াখালী) থেকে ফেনী বিশেষজ্ঞ ডাক্তার চেম্বার গাইড**:
+       - শুক্রবার ও বিশেষ দিনে ফেনীতে বসা সিনিয়র কনসালট্যান্টদের সিরিয়াল ও চেম্বার শিডিউল।
+    5. **ভৌগোলিক পরিধি ও পার্টনার ডিসকাউন্ট বাধ্যবাধকতা**:
+       - স্পষ্টভাবে উল্লেখ করা যে হেলথ ক্লাব মেম্বারশিপের ১০-৩০% ডিসকাউন্ট সুবিধা ফেনী সদরের অফিশিয়াল পার্টনার প্রতিষ্ঠানে প্রযোজ্য।
+       - ফেনী সদরের বাইরে কোনো প্রতিষ্ঠানকে পার্টনার হিসেবে দাবি না করা।

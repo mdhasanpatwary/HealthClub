@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   BookOpen,
   ArrowRight,
+  Calculator,
 } from "lucide-react";
 import { DiagnosticTestItem } from "@/data/diagnosticTestsCatalog";
 
@@ -52,9 +53,11 @@ export function TestCard({ test }: TestCardProps) {
 
         {/* Test Name */}
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-            {test.nameBn}
-          </h3>
+          <Link href={`/tests/${test.slug}`} className="block group/title">
+            <h3 className="text-base sm:text-lg font-bold text-foreground group-hover/title:text-primary transition-colors leading-snug">
+              {test.nameBn}
+            </h3>
+          </Link>
           <p className="text-xs text-muted-foreground font-mono mt-0.5">
             {test.nameEn}
           </p>
@@ -125,6 +128,19 @@ export function TestCard({ test }: TestCardProps) {
 
       {/* Direct Linking & Actions */}
       <div className="space-y-2 pt-1">
+        {/* Direct Link to Detailed Test Report & Normal Range Explainer (TODO-403) */}
+        <Link
+          href={`/tests/${test.slug}`}
+          className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 font-bold text-xs transition-colors group/report"
+          title={`${test.nameBn} নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম`}
+        >
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <Calculator className="h-3.5 w-3.5 shrink-0 text-primary" />
+            <span className="truncate">নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম</span>
+          </span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover/report:translate-x-0.5 transition-transform" />
+        </Link>
+
         {/* Direct Link to Corresponding Lab Report Interpretation Guide (TODO-393) */}
         {test.guideSlug && (
           <Link

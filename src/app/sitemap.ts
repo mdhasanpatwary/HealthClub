@@ -15,6 +15,7 @@ import { getAllProductSlugsAction } from "@/app/actions/productActions";
 import { getMedicineSitemapEntriesAction } from "@/app/actions/medicineActions";
 import { getAllProtocolSlugs } from "@/data/firstAidData";
 import { getAllSymptomsAction } from "@/app/actions/symptomActions";
+import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
@@ -289,6 +290,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  // Dynamic diagnostic lab test & normal range explainer routes (e.g. /tests/cbc-blood-test)
+  const testEntries: MetadataRoute.Sitemap = ALL_DIAGNOSTIC_TESTS.map((test) => ({
+    url: `${baseUrl}/tests/${encodeURIComponent(test.slug)}`,
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
+
   return [
     ...staticEntries,
     ...departmentEntries,
@@ -302,5 +311,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...medicineEntries,
     ...firstAidEntries,
     ...symptomEntries,
+    ...testEntries,
   ];
 }
