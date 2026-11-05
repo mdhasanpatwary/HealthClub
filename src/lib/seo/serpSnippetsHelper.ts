@@ -414,8 +414,11 @@ export function formatBlogMetaDescription(post: BlogPost): string {
 
   // General blog post: clean excerpt and ensure power phrase is appended
   let baseExcerpt = (post.excerptBn || "").replace(/\s+/g, " ").trim();
-  if (baseExcerpt.length > 80) {
-    baseExcerpt = baseExcerpt.slice(0, 80).replace(/[,:; \-]+$/, "").trim() + "।";
+  if (baseExcerpt.length >= 135 && baseExcerpt.length <= 160) {
+    return fitMetaDescription(baseExcerpt);
+  }
+  if (baseExcerpt.length > 75) {
+    baseExcerpt = baseExcerpt.slice(0, 75).replace(/\s+\S*$/, "").replace(/[,:; \-]+$/, "").trim() + "।";
   }
 
   const generalCandidate = `${baseExcerpt} চেম্বার শিডিউল ও টেস্টে হেলথ ক্লাব মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ${hotline}।`;

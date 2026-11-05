@@ -142,8 +142,8 @@ export const abdomenSymptoms: SymptomItem[] = [
     guideSlug: "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
     titleBn: "পায়ুপথে রক্তপাত ও মাংসপিণ্ড বের হওয়া (Hemorrhoids / Piles)",
     titleEn: "Piles & Rectal Bleeding",
-    popularQueryBn: "পাইলসের রক্তপাত",
-    queryAliases: ["পাইলস", "মলদ্বারে রক্ত", "পায়ুপথে রক্ত", "মাংসপিণ্ড বের হওয়া", "হেমোরয়েড", "piles bleeding"],
+    popularQueryBn: "পাইলস ও অর্শ (অরিশ) রক্তপাত",
+    queryAliases: ["পাইলস", "অর্শ", "অরিশ", "অশ", "অর্শ্বরোগ", "গেজ রোগ", "মলদ্বারে রক্ত", "পায়ুপথে রক্ত", "মাংসপিণ্ড বের হওয়া", "হেমোরয়েড", "piles bleeding", "arsh", "orish"],
     bodyPartBn: "মলদ্বার ও কোলন",
     bodyPartCategory: "abdomen",
     blufAnswerBn:

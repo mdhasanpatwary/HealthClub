@@ -45,6 +45,7 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "best-kidney-doctors-in-feni",
   "kidney-stone-laser-treatment-and-urology-guide-feni",
   "laser-piles-fissure-fistula-treatment-cost-in-feni",
+  "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
 
   // 28-36: Emergency, Critical Care & Allied Health
   "feni-icu-ccu-nicu-bed-charges-and-facilities-guide",
