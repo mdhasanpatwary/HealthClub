@@ -103,6 +103,7 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "chauddagram-patient-guide",
   "senbag-patient-guide",
   "companiganj-patient-guide",
+  "mirsharai-patient-guide",
 ];
 
 const FAMOUS_RANK_MAP = new Map<string, number>(

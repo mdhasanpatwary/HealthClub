@@ -49,6 +49,7 @@ import { FULGAZI_PATIENT_GUIDE } from "./posts/fulgaziPatientGuide";
 import { CHAUDDAGRAM_PATIENT_GUIDE } from "./posts/chauddagramPatientGuide";
 import { SENBAG_PATIENT_GUIDE } from "./posts/senbagPatientGuide";
 import { COMPANIGANJ_PATIENT_GUIDE } from "./posts/companiganjPatientGuide";
+import { MIRSHARAI_PATIENT_GUIDE } from "./posts/mirsharaiPatientGuide";
 import { FENI_BLOOD_TEST_CBC_COST_GUIDE } from "./posts/feniCbcBloodTestGuide";
 import { FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE } from "./posts/feniLipidProfileGuide";
 import { FENI_THYROID_TSH_TEST_COST_GUIDE } from "./posts/feniThyroidTestGuide";
@@ -136,6 +137,7 @@ export const BLOG_POSTS: BlogPost[] = [
   CHAUDDAGRAM_PATIENT_GUIDE,
   SENBAG_PATIENT_GUIDE,
   COMPANIGANJ_PATIENT_GUIDE,
+  MIRSHARAI_PATIENT_GUIDE,
   FENI_DENGUE_TYPHOID_GUIDE,
   FENI_OXYGEN_GUIDE,
   FENI_HOME_CARE_GUIDE,
@@ -208,8 +210,13 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "full-body-checkup-feni": "full-body-health-checkup-packages-in-feni",
   "chauddagram-patient-referral-guide": "chauddagram-patient-guide",
   "senbag-patient-referral-guide": "senbag-patient-guide",
+  "begumganj-patient-guide": "senbag-patient-guide",
+  "begumganj-to-feni-healthcare-guide": "senbag-patient-guide",
   "companiganj-basurhat-patient-guide": "companiganj-patient-guide",
   "basurhat-patient-guide": "companiganj-patient-guide",
+  "mirsharai-patient-referral-guide": "mirsharai-patient-guide",
+  "baraiyarhat-patient-guide": "mirsharai-patient-guide",
+  "mirsharai-to-feni-diagnostic-guide": "mirsharai-patient-guide",
   "chest-pain-heart-attack-or-gastric": "chest-pain-palpitation-cardiologist-or-medicine-guide",
   "chest-pain-specialist-doctor-in-feni": "chest-pain-palpitation-cardiologist-or-medicine-guide",
   "buke-batha-doctor-feni": "chest-pain-palpitation-cardiologist-or-medicine-guide",

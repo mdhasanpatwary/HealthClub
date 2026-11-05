@@ -227,6 +227,7 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "chauddagram-patient-guide": "medicine",
   "senbag-patient-guide": "medicine",
   "companiganj-patient-guide": "medicine",
+  "mirsharai-patient-guide": "medicine",
   "daganbhuiyan-chhagalnaiya-sonagazi-healthcare-guide": "medicine",
   "parshuram-fulgazi-healthcare-guide": "medicine",
   "feni-health-club-membership-discount-guide": "medicine",

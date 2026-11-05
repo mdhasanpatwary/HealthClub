@@ -80,7 +80,7 @@ export const CHAUDDAGRAM_PATIENT_GUIDE: BlogPost = {
   categoryNameBn: "উপজেলা স্বাস্থ্যসেবা",
   categoryNameEn: "Upazila Healthcare",
   publishedDate: "2026-03-24",
-  modifiedDate: "2026-10-28",
+  modifiedDate: "2026-11-06",
   readTimeBn: "৮ মিনিট পাঠ",
   readTimeEn: "8 min read",
   author: {
@@ -102,6 +102,7 @@ export const CHAUDDAGRAM_PATIENT_GUIDE: BlogPost = {
     "Health Club Feni",
   ],
   metaKeywords: [
+    "chauddagram to feni doctor chamber",
     "চৌদ্দগ্রাম থেকে ফেনী ডাক্তার সিরিয়াল",
     "চৌদ্দগ্রাম স্বাস্থ্যসেবা",
     "চৌদ্দগ্রাম উপজেলা স্বাস্থ্য কমপ্লেক্স",

@@ -4804,22 +4804,117 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
-- [ ] **TODO-407**: **Regional Healthcare Corridor & Border Patient Transit Hub Guides (Greater Noakhali & Cumilla to Feni)**
+- [x] **TODO-407**: **Regional Healthcare Corridor & Border Patient Transit Hub Guides (Greater Noakhali & Cumilla to Feni)**
   - **Priority**: Medium (P2 - Cross-District Referral & Patient Search Demand)
   - **Target Keywords**: `"senbag to feni hospital"`, `"chauddagram to feni doctor chamber"`, `"mirsharai to feni diagnostic center"`, `"begumganj to feni specialist doctor"`, `"companyganj to feni healthcare"`
-  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/regionalCorridorGuidesData.ts`
+  - **Target Files / Routes**: `src/app/blog/[slug]/page.tsx`, `src/data/regionalCorridorGuidesData.ts`, `src/data/regionalCorridors/types.ts`, `src/data/regionalCorridors/noakhaliCorridors.ts`, `src/data/regionalCorridors/cumillaCtgCorridors.ts`, `src/app/blog/components/RegionalCorridorSection.tsx`, `src/data/blog/posts/mirsharaiPatientGuide.ts`, `src/data/blog/posts/senbagPatientGuide.ts`, `src/data/blog/posts/chauddagramPatientGuide.ts`, `src/data/blog/posts/companiganjPatientGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/famousBlogRanking.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/lib/blogRedirectRules.ts`, `public/llms.txt`, `public/llms-full.txt`
   - **Core Concept & Objectives**:
     - ফেনী সদর বৃহত্তর নোয়াখালী, দক্ষিণ কুমিল্লা ও উত্তর চট্টগ্রামের কেন্দ্রবিন্দু হওয়ায় পার্শ্ববর্তী উপজেলার হাজার হাজার রোগী ফেনীতে ডাক্তার ও ডায়াগনস্টিক সেবার জন্য আসেন।
     - এই আঞ্চলিক সার্চ ট্র্যাফিক ক্যাপচার করে ফেনী সদর পার্টনার সুবিধা ও বিশেষজ্ঞ ডাক্তারদের সাথে সংযুক্ত করা।
+  - **Details**:
+    1. **সেন্ট্রাল রিজিওনাল করিডোর হাব ও মড্যুলার আর্কিটেকচার (`src/data/regionalCorridorGuidesData.ts`)**:
+       - ৫০০ লাইনের কঠোর কোড সীমা রক্ষা করে মড্যুলার স্ট্রাকচার তৈরি: `regionalCorridors/types.ts` (৬৯ লাইন), `noakhaliCorridors.ts` (৩১৫ লাইন — সেনবাগ, বেগমগঞ্জ, কোম্পানীগঞ্জ, বসুরহাট), `cumillaCtgCorridors.ts` (৩১৫ লাইন — চৌদ্দগ্রাম, গুণবতী, মীরসরাই, বারৈয়ারহাট), এবং সেন্ট্রাল এগ্রিগেটর `regionalCorridorGuidesData.ts` (৬১ লাইন)।
+       - ইউটিলিটি ফাংশনসমূহ: `getRegionalCorridorBySlug`, `isRegionalCorridorSlug`, `getAllRegionalCorridorSlugs`, `getRelatedRegionalCorridors`।
+    2. **সেনবাগ ও বেগমগঞ্জ/চৌমুহনী (নোয়াখালী) ⇄ ফেনী সদর করিডোর (`senbag-patient-guide`)**:
+       - ফেনী-নোয়াখালী আঞ্চলিক মহাসড়ক (R140) দিয়ে সেবারহাট ও দাগনভূঞা হয়ে ৩৫-৫৫ মিনিটে যাতায়াতের রুট, দূরত্ব (১৮-৩৫ কিমি), লোকাল/এক্সপ্রেস বাস ও সিএনজি ভাড়ার তালিকা।
+       - ট্রাঙ্ক রোড ও এসএসকে রোডের প্রধান হাসপাতালসমূহ (ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল, ফেনী কেয়ার হসপিটাল, লাইফ কেয়ার ডায়াগনস্টিক, আল-আকসা হাসপাতাল)।
+       - হাই-ইনটেন্ট সার্চ কুয়েরি কভারেজ: `"senbag to feni hospital"`, `"begumganj to feni specialist doctor"`, `"sebarhat to feni hospital"`, `"chowmuhani to feni doctor chamber"`।
+    3. **চৌদ্দগ্রাম ও গুণবতী (কুমিল্লা) ⇄ ফেনী সদর করিডোর (`chauddagram-patient-guide`)**:
+       - ঢাকা-চট্টগ্রাম জাতীয় মহাসড়ক (N1) দিয়ে মাত্র ১৫-২৫ মিনিটে (১২-২২ কিমি) দ্রুত যাতায়াত (যা কুমিল্লা শহরের ৪৫+ কিমির চেয়ে ৩ গুণ কাছে ও দ্রুত)।
+       - বড় সড়ক দুর্ঘটনায় দ্রুত ফেনী ২৫০ শয্যা ট্রমা সেন্টার ও সদর হাসপাতালে স্থানান্তর গাইড এবং এসএসকে রোডের আধুনিক ডায়াগনস্টিক হাব সংযোগ।
+       - হাই-ইনটেন্ট সার্চ কুয়েরি কভারেজ: `"chauddagram to feni doctor chamber"`, `"gunabati to feni hospital"`, `"chauddagram to feni specialist doctor"`, `"chauddagram feni referral"`।
+    4. **মীরসরাই ও বারৈয়ারহাট (চট্টগ্রাম) ⇄ ফেনী সদর করিডোর (`mirsharai-patient-guide`)**:
+       - নতুন পূর্ণাঙ্গ ডেডিকেটেড গাইড তৈরি (`mirsharaiPatientGuide.ts` — ৩৭৮ লাইন)।
+       - চট্টগ্রাম শহরের তীব্র যানজট ও দীর্ঘ পথ (৬৫+ কিমি, ১.৫-২ ঘণ্টা) এড়িয়ে উত্তরমুখী N1 চার লেন মহাসড়ক দিয়ে মাত্র ১৫-৩৫ মিনিটে (১৪-২৮ কিমি) ফেনী সদরে আগমন।
+       - সাশ্রয়ী ১.৫ টেসলা এমআরআই, ১২৮-স্লাইস সিটি স্ক্যান, ৪ডি প্রেগন্যান্সি আল্ট্রাসাউন্ড ও শুক্রবার ঢাকা-চট্টগ্রামের শীর্ষ কনসালট্যান্টদের সিরিয়াল গাইড।
+       - হাই-ইনটেন্ট সার্চ কুয়েরি কভারেজ: `"mirsharai to feni diagnostic center"`, `"baraiyarhat to feni hospital"`, `"mirsharai to feni mri ct scan"`, `"baraiyarhat to feni specialist doctor"`।
+    5. **কোম্পানীগঞ্জ ও বসুরহাট (নোয়াখালী) ⇄ ফেনী সদর করিডোর (`companiganj-patient-guide`)**:
+       - দাগনভূঞা ও সোনাগাজী রুট দিয়ে ২৫-৩২ কিমি দূরত্বে ৩৫-৫০ মিনিটে ফেনী পৌঁছানোর গাইড।
+       - শুক্রবার ও ছুটির দিনে ফেনীতে বসা সিনিয়র কনসালট্যান্টদের চেম্বার শিডিউল, ইউরোলজি (কিডনি পাথর লেজার), ল্যাপারোস্কপিক সার্জারি ও আইসিইউ রেফারেল।
+       - হাই-ইনটেন্ট সার্চ কুয়েরি কভারেজ: `"companyganj to feni healthcare"`, `"companiganj to feni specialist doctor"`, `"basurhat to feni doctor chamber"`, `"বসুরহাট থেকে ফেনী ডাক্তার সিরিয়াল"`।
+    6. **ইন্টারঅ্যাক্টিভ রেসপনসিভ ইউআই সেকশন (`RegionalCorridorSection.tsx` — ৩৬৬ লাইন)**:
+       - করিডোর পরিচয় ও মেট্রিক ব্যানার (মহাসড়ক, দূরত্ব, আনুমানিক সময়, মেম্বার সুবিধা)।
+       - এআই সার্চ ইঞ্জিন (ChatGPT, Perplexity, Gemini)-এর জন্য BLUF (Bottom Line Up Front) ৪০-৬০ শব্দের ডিরেক্ট অ্যানসার ক্যাপসুল।
+       - যাতায়াত মাধ্যম, রুট ও সম্ভাব্য ভাড়ার রেসপনসিভ HTML `<table>` স্ট্রাকচার।
+       - ফেনী সদরে প্রধান গন্তব্য হাসপাতাল ও অত্যাধুনিক ডায়াগনস্টিক টেস্টের তুলনামূলক তালিকা।
+       - জরুরি রেফারেল প্রোটোকল ট্রায়াজ ও শুক্রবার চেম্বার শিডিউল হেল্পলাইন।
+       - আন্তঃকরিডোর নেভিগেটর লিঙ্ক পিলস।
+    7. **ভৌগোলিক পরিধি ও পার্টনার ডিসকাউন্ট বাধ্যবাধকতা কঠোরভাবে বাস্তবায়ন**:
+       - স্পষ্ট ও বাধ্যতামূলক নোটিশ অন্তর্ভুক্ত: হেলথ ক্লাব মেম্বারশিপের ১০-৩০% মেম্বার ছাড় সুবিধা শুধুমাত্র ফেনী সদরে অবস্থিত অফিসিয়াল পার্টনার প্রতিষ্ঠানে প্রযোজ্য।
+       - ফেনী সদরের বাইরে কোনো স্থানীয় ক্লিনিককে পার্টনার হিসেবে দাবি করা হয়নি (`partnerStatus: false`)।
+    8. **ক্লিন কোড কোয়ালিটি ও পূর্ণাঙ্গ বিল্ড ভেরিফিকেশন**:
+       - প্রতিটি পরিবর্তিত ও নতুন ফাইল ৫০০ লাইনের সীমার মধ্যে রাখা হয়েছে (`BlogPostDetailView.tsx`: 490 lines, `RegionalCorridorSection.tsx`: 366 lines, `mirsharaiPatientGuide.ts`: 378 lines, `cumillaCtgCorridors.ts`: 315 lines, `noakhaliCorridors.ts`: 315 lines, `types.ts`: 69 lines, `regionalCorridorGuidesData.ts`: 61 lines, `blogPosts.ts`: 295 lines, `senbagPatientGuide.ts`: 442 lines, `chauddagramPatientGuide.ts`: 440 lines, `companiganjPatientGuide.ts`: 441 lines)।
+       - ক্লিন ভেরিফিকেশন: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), এবং সফল প্রডাকশন বিল্ড (`npm run build`, exit code 0) যেখানে ৮৫টি পূর্ণাঙ্গ ব্লগ গাইড এবং ৭৮০+ পেজ স্ট্যাটিকভাবে প্রিরেন্ডার হয়েছে।
+
+---
+
+## ⚡ Phase 42: Vercel Compute Transfer (Fast Origin Transfer) Drastic Reduction & Payload Optimization (TODO-408 to TODO-412)
+
+- [ ] **TODO-408**: **Block Automated Bot & Crawler Scraping on Dynamic SSR Routes in `robots.ts`**
+  - **Priority**: Critical (P0 - Immediate Reduction of 24/7 Serverless Compute Invocations)
+  - **Target Files**: `src/app/robots.ts`
+  - **Core Concept & Objectives**:
+    - বর্তমানে `src/app/robots.ts`-এ প্রাইভেট ও ডাইনামিক রুটসমূহ (`/admin`, `/dashboard`, `/profile`, `/verify`, `/login/admin`) ব্লক না করে মেটা ট্যাগে `noindex` দেওয়া আছে।
+    - ফলে Googlebot, Bingbot, GPTBot, Ahrefs, Semrush ও বিভিন্ন স্ক্র্যাপার বট সার্বক্ষণিক এই ডাইনামিক SSR পেজগুলোতে হিট করছে, যা প্রতিবার Vercel Serverless Function চালু করে Fast Origin Transfer (Compute Transfer) বাড়িয়ে দিচ্ছে।
   - **Deliverables & Action Items**:
-    1. **সেনবাগ ও বেগমগঞ্জ (নোয়াখালী) থেকে ফেনী চিকিৎসা গাইড**:
-       - সিএনজি ও বাস রুট, দূরত্ব, আনুমানিক সময় এবং ফেনী ট্রাঙ্ক রোড ও এসএসকে রোডের প্রধান হাসপাতালসমূহ।
-    2. **চৌদ্দগ্রাম ও গুণবতী (কুমিল্লা) থেকে ফেনী ডাক্তার ও হাসপাতাল গাইড**:
-       - ঢাকা-চট্টগ্রাম মহাসড়ক সংযোগ, দ্রুত জরুরি চিকিৎসায় ফেনী সদর হাসপাতাল ও ট্রমা সেন্টার গাইড।
-    3. **মীরসরাই ও বারৈয়ারহাট (চট্টগ্রাম) থেকে ফেনী ডায়াগনস্টিক ও টেস্ট গাইড**:
-       - বারৈয়ারহাট থেকে ফেনী সদরের ডায়াগনস্টিক সেন্টারে সাশ্রয়ী এমআরআই, সিটি স্ক্যান ও টেস্ট সেবা।
-    4. **কোম্পানীগঞ্জ ও বসুরহাট (নোয়াখালী) থেকে ফেনী বিশেষজ্ঞ ডাক্তার চেম্বার গাইড**:
-       - শুক্রবার ও বিশেষ দিনে ফেনীতে বসা সিনিয়র কনসালট্যান্টদের সিরিয়াল ও চেম্বার শিডিউল।
-    5. **ভৌগোলিক পরিধি ও পার্টনার ডিসকাউন্ট বাধ্যবাধকতা**:
-       - স্পষ্টভাবে উল্লেখ করা যে হেলথ ক্লাব মেম্বারশিপের ১০-৩০% ডিসকাউন্ট সুবিধা ফেনী সদরের অফিশিয়াল পার্টনার প্রতিষ্ঠানে প্রযোজ্য।
-       - ফেনী সদরের বাইরে কোনো প্রতিষ্ঠানকে পার্টনার হিসেবে দাবি না করা।
+    1. **প্রাইভেট ও ডাইনামিক রাউট `disallow` তালিকাভুক্তকরণ**:
+       - `DISALLOWED_PATHS`-এ `/admin`, `/admin/*`, `/dashboard`, `/dashboard/*`, `/partner`, `/partner/*`, `/verify`, `/verify/*`, `/profile`, `/profile/*`, `/login/admin`, `/login/partner` যুক্ত করা।
+    2. **সার্চ ও এআই বটদের জন্য সুরক্ষা নিশ্চিতকরণ**:
+       - `AI_AND_SEARCH_BOTS` এবং সাধারণ ইউজার এজেন্ট (`*`) উভয়ের জন্যই এই প্রাইভেট রুটগুলো `disallow` করা, যেন কোনো বট অপ্রয়োজনীয়ভাবে সার্ভারলেস ফাংশন ও ডাটাবেজ কোয়েরি ট্রিগার না করে।
+    3. **পাবলিক স্ট্যাটিক এসইও রুট অক্ষুণ্ণ রাখা**:
+       - ইনডেক্সযোগ্য সব পাবলিক কন্টেন্ট (`/`, `/consultants`, `/partner-hospitals`, `/blog`, `/tests`, `/medicines`, `/symptoms`, `/emergency`, `/health-tips`, `/health-tools`, `/llms.txt`, `/llms-full.txt`) সম্পূর্ণভাবে `allow` রাখা।
+
+---
+
+- [ ] **TODO-409**: **Optimize PWA Telemetry & Eliminate Session-Start Server Action Invocations**
+  - **Priority**: High (P1 - Eliminates Automatic POST Compute Requests on Every Visitor Session)
+  - **Target Files**: `src/components/pwa/PwaTracker.tsx`, `src/lib/pwaTelemetry.ts`, `src/app/actions/pwaActions.ts`
+  - **Core Concept & Objectives**:
+    - `src/app/layout.tsx`-এ মাউন্ট থাকা `PwaTracker` কম্পোনেন্ট প্রতিটি নতুন সেশনে `sendPwaSessionPing()` চালায়, যা `recordPwaSessionAction` (একটি Server Action) কল করে।
+    - Server Action মূলত HTTP `POST` রিকোয়েস্ট হওয়ায় এজ সিডিএন এটি কখনো ক্যাশ করতে পারে না; ফলে প্রতিটি নতুন ভিজিটরেই ব্যাকগ্রাউন্ডে Vercel Compute চালু হয়ে অরিজিন ডাটা ট্র্যান্সফার কাউন্ট হয়।
+  - **Deliverables & Action Items**:
+    1. **টেলিমেট্রি পিং থ্রটলিং বৃদ্ধি ও PWA মোডে সীমাবদ্ধকরণ**:
+       - নিয়মিত ব্রাউজার ভিজিটরে পিং চালানো বন্ধ করে শুধুমাত্র ইনস্টল্ড PWA স্ট্যান্ডঅ্যালোন মোডে সীমাবদ্ধ করা (`if (!isStandalone) return;`) অথবা থ্রটলিং সময় ৪ ঘণ্টা থেকে বৃদ্ধি করে ৭ দিনে উন্নীত করা।
+    2. **অনাবশ্যক সার্ভার অ্যাকশন ইনভোকেশন দূরীকরণ**:
+       - সাধারণ ট্র্যাফিকের জন্য সার্ভার অ্যাকশন কল সম্পূর্ণরূপে বন্ধ রাখা, যেন ভিজিটরদের সাধারণ পেজ ব্রাউজিং কোনো ব্যাকগ্রাউন্ড Compute কল তৈরি না করে।
+
+---
+
+- [ ] **TODO-410**: **Trim Heavy Data Payloads & RSC Serialization Bloat on Core Directory Pages (`/medicines`, `/tests`, `/symptoms`, `/consultants`)**
+  - **Priority**: High (P1 - Slashes Edge-to-Compute Transfer Volume by 70-90%)
+  - **Target Files**: `src/app/medicines/page.tsx`, `src/app/actions/medicineActions.ts`, `src/app/tests/page.tsx`, `src/app/symptoms/page.tsx`, `src/app/consultants/page.tsx`
+  - **Core Concept & Objectives**:
+    - বর্তমানে ডিরেক্টরি পেজগুলোতে ক্লায়েন্ট কম্পোনেন্টে ডাটাবেজের সম্পূর্ণ মডেল অবজেক্ট পাস করা হচ্ছে, যার ফলে প্রিরেন্ডার ও অন-ডিমান্ড বিল্ডে `.html` এবং `.rsc` ফাইলের আকার অস্বাভাবিক বড় হয়ে গেছে (`medicines.html` = ১.৪ MB, `medicines.rsc` = ১.১ MB, `tests.html` = ১.২ MB, `symptoms.html` = ১.১ MB)।
+    - কোনো কারণে ক্যাশ মিস বা অন-ডিমান্ড রিভ্যালিডেশন হলে এই মেগাবাইট মেগাবাইট ভারী পে-লোড Compute থেকে CDN-এ ট্র্যান্সফার হতে গিয়ে বিলিং কোটা দ্রুত শেষ হয়।
+  - **Deliverables & Action Items**:
+    1. **হালকা কার্ড প্রজেকশন DTO তৈরি (`select` / mapper)**:
+       - লিস্টিং কার্ডের জন্য প্রয়োজনীয় ফিল্ড (`name`, `slug`, `category`, `price`, `specialty`) ছাড়া অপ্রয়োজনীয় বড় টেক্সট, বিস্তারিত গাইড ও প্রিকশন ক্লায়েন্ট কম্পোনেন্ট প্রপসে পাঠানো বন্ধ করা।
+    2. **RSC ফ্লাইট ডেটা সাইজ ৯০% হ্রাস**:
+       - প্রতিটি ডিরেক্টরির RSC পে-লোড সাইজ ১+ MB থেকে কমিয়ে ৫০–৮০ KB-এর নিচে নামিয়ে আনা।
+
+---
+
+- [ ] **TODO-411**: **Audit Next.js Link Viewport Prefetching Across Directory Cards & High-Traffic Hubs (`prefetch={false}`)**
+  - **Priority**: Medium (P2 - Prevents Background RSC Download Cascades During Page Scrolling)
+  - **Target Files**: `src/components/ui/PartnerDirectory.tsx`, `src/app/medicines/components/MedicineDirectoryClient.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/symptoms/components/SymptomNavigator.tsx`, `src/components/landing/LandingQuickServices.tsx`, `src/components/landing/HomepagePartnerGrid.tsx`
+  - **Core Concept & Objectives**:
+    - Next.js-এর `<Link>` ডিফল্টভাবে ভিউপোর্টে আসা মাত্রই ব্যাকগ্রাউন্ডে `.rsc` ফ্লাইট ডেটা ফেচ করে।
+    - ব্যবহারকারী যখন কয়েক ডজন কার্ড সংবলিত ডিরেক্টরি পেজে স্ক্রল করেন, তখন ব্রাউজার ব্যাকগ্রাউন্ডে শত শত কিলোবাইট/মেগাবাইট প্রিফেচ রিকোয়েস্ট তৈরি করে।
+  - **Deliverables & Action Items**:
+    1. **কার্ড লিঙ্কগুলোতে `prefetch={false}` নিশ্চিতকরণ**:
+       - ডাক্তার, ওষুধ, টেস্ট ও পার্টনার লিস্টিং কার্ডগুলোতে সুনির্দিষ্টভাবে `prefetch={false}` যুক্ত করা, যেন ব্যবহারকারী ক্লিক করলেই কেবল রুট লোড হয়।
+    2. **প্রাইমারি কল-টু-অ্যাকশন (CTA) প্রিফেচ বজায় রাখা**:
+       - মূল নেভিগেশন ও প্রাইমারি অ্যাকশন বাটনে প্রিফেচ বহাল রেখে সাইটের নেভিগেশন স্পিড অক্ষুণ্ণ রাখা।
+
+---
+
+- [ ] **TODO-412**: **Fine-Tune CDN Edge Cache-Control Headers & Cloudflare Edge Shielding**
+  - **Priority**: Medium (P2 - Absorbs Public Page Requests at Edge to Prevent Origin Misses)
+  - **Target Files**: `next.config.ts`, Vercel Dashboard Settings
+  - **Core Concept & Objectives**:
+    - `next.config.ts`-এ বর্তমানে `Cloudflare-CDN-Cache-Control: no-cache, no-store, max-age=0, must-revalidate` রয়েছে, যা ক্লাউডফ্লেয়ারের এজ ক্যাশিং সম্পূর্ণ নিষ্ক্রিয় করে ১০০% ট্রাফিক সরাসরি ভার্সেলে পাঠিয়ে দেয়।
+  - **Deliverables & Action Items**:
+    1. **স্ট্যাটিক অ্যাসেট ও ফিডে ক্লাউডফ্লেয়ার ক্যাশ অনুমোদন**:
+       - স্ট্যাটিক ফাইল (`/_next/static/*`, `/images/*`, `/icons/*`, `/llms.txt`, `/sitemap.xml`) ক্লাউডফ্লেয়ার এজে ক্যাশ করার ব্যবস্থা করা, যাতে ভার্সেল অরিজিনের আগেই তা ক্লাউডফ্লেয়ারে হ্যান্ডেল হয়।
+    2. **ভার্সেল বট প্রটেকশন চালুর সুপারিশ**:
+       - Vercel প্রজেক্ট সেটিংসে Attack Challenge Mode / Bot Management সক্ষম করে ক্ষতিকর অটোমেটেড ট্রাফিককে Compute-এ পৌঁছানোর আগেই ব্লক করা।

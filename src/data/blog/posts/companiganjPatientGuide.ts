@@ -80,7 +80,7 @@ export const COMPANIGANJ_PATIENT_GUIDE: BlogPost = {
   categoryNameBn: "উপজেলা স্বাস্থ্যসেবা",
   categoryNameEn: "Upazila Healthcare",
   publishedDate: "2026-03-24",
-  modifiedDate: "2026-10-28",
+  modifiedDate: "2026-11-06",
   readTimeBn: "৮ মিনিট পাঠ",
   readTimeEn: "8 min read",
   author: {
@@ -102,6 +102,9 @@ export const COMPANIGANJ_PATIENT_GUIDE: BlogPost = {
     "Health Club Feni",
   ],
   metaKeywords: [
+    "companyganj to feni healthcare",
+    "companiganj to feni specialist doctor",
+    "basurhat to feni doctor chamber",
     "কোম্পানীগঞ্জ রোগীর ফেনী টেস্ট গাইড",
     "বসুরহাট থেকে ফেনী ডাক্তার সিরিয়াল",
     "কোম্পানীগঞ্জ থেকে ফেনী হাসপাতাল",

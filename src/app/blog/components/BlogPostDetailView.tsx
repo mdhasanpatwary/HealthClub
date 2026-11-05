@@ -34,6 +34,8 @@ import { BlogSelectionGuideSection } from "./BlogSelectionGuideSection";
 import { LabReportInterpretationSection } from "./LabReportInterpretationSection";
 import { DietPlanSection } from "./DietPlanSection";
 import { SurgeryGuideSection } from "./SurgeryGuideSection";
+import { RegionalCorridorSection } from "./RegionalCorridorSection";
+import { getRegionalCorridorBySlug } from "@/data/regionalCorridorGuidesData";
 import {
   formatAeoOverviewHeading,
   formatAeoEmergencyHeading,
@@ -62,7 +64,7 @@ export function BlogPostDetailView({
   const emergencyDirectory = post.emergencyDirectoryBn;
   const bookingGuide = post.bookingGuideBn;
   const hubHeader = SPECIALIZED_HUB_HEADERS[post.slug];
-
+  const regionalCorridor = getRegionalCorridorBySlug(post.slug);
 
   const isPurePriceList = post.slug === "feni-medical-test-price-list";
   const isUpazilaArticle = post.slug.includes("healthcare-guide") || post.slug.includes("patient-guide");
@@ -251,6 +253,14 @@ export function BlogPostDetailView({
               {/* Dedicated Surgery Procedures & Operational Hub */}
               {post.surgeryGuideBn && (
                 <SurgeryGuideSection data={post.surgeryGuideBn} />
+              )}
+
+              {/* Regional Healthcare Corridor & Transit Hub */}
+              {regionalCorridor && (
+                <RegionalCorridorSection
+                  corridor={regionalCorridor}
+                  currentSlug={post.slug}
+                />
               )}
 
               {/* Overview / Detailed Context with intro paragraphs */}

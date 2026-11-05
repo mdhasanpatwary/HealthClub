@@ -30,6 +30,13 @@ Health Club's medical network, emergency response system, ambulance directory, a
 
 > **Geographic Discount Scope**: Health Club member discount benefits (10% to 30%) are honored at verified contracted partner hospitals, clinics, diagnostic centers, and pharmacies located within **Feni Sadar**. Patients referred from other upazilas receive full discounts when receiving care at Feni Sadar partner centers.
 
+### Regional Healthcare Corridors to Feni Sadar (আঞ্চলিক স্বাস্থ্যসেবা করিডোর)
+Feni Sadar serves as the central tertiary healthcare referral hub for adjacent sub-districts across Greater Noakhali, South Cumilla, and North Chittagong:
+- **Senbag & Begumganj / Chowmuhani Corridor (R140 Highway)**: 18-35 km, 35-55 mins transit via Sebarhat & Daganbhuiyan. Major patient referral route for Trunk Road and SSK Road hospitals, 1.5T MRI, 128-slice CT scans, and ICU backup.
+- **Chauddagram & Gunabati Corridor (N1 Highway)**: 12-22 km, 15-25 mins transit. 3x closer than Cumilla city (45+ km) for emergency polytrauma care at Feni 250-bed Trauma Center, cardiology, and weekend specialist chambers.
+- **Mirsharai & Baraiyarhat Corridor (N1 Highway Northbound)**: 14-28 km, 15-35 mins transit. 3x faster than heavy Chittagong city traffic (65+ km, 1.5-2 hrs) for same-day MRI, 4D USG, digital X-Ray, and 10-30% member discounts at Feni Sadar partner labs.
+- **Companiganj & Basurhat Corridor (R140 / Sonagazi Route)**: 25-32 km, 35-50 mins transit. High-volume referral corridor for senior Friday visiting consultants, urology laser procedures, and neonatal care.
+
 ---
 
 ## Core Services & Platform Features
