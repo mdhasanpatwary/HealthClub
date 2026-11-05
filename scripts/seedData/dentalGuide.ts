@@ -142,7 +142,7 @@ export const dentalGuidePost: BlogPost = {
     {
       rank: 1,
       nameBn: "মজুমদার ডেন্টাল ক্লিনিক",
-      nameEn: "Mazumder Dental Clinic",
+      nameEn: "Mojumder Dental Clinic",
       leadDentistBn: "অভিজ্ঞ ওরাল ও ডেন্টাল সার্জন",
       degreesBn: "বিডিএস, পিজিটি (ওএমএস), বিএমডিসি সনদপ্রাপ্ত",
       digitalRvg: true,

@@ -100,7 +100,7 @@ const PARTNER_MAPPINGS: PartnerMapping[] = [
   {
     partnerId: "p_9abc5886-459d-43a7-8d26-52d51ac9589c",
     name: "মজুমদার ডেন্টাল ক্লিনিক",
-    slug: "mazumder-dental-clinic",
+    slug: "mojumder-dental-clinic",
     match: (d) => {
       const ch = (d.chamber_name || "").trim();
       const phone = (d.serial_phone || "").replace(/[^0-9]/g, "");

@@ -5,7 +5,7 @@ export const DENTAL_COMPARISON_TABLE: DentalComparisonItem[] = [
   {
     rank: 1,
     nameBn: "মজুমদার ডেন্টাল ক্লিনিক",
-    nameEn: "Majumdar Dental Clinic",
+    nameEn: "Mojumder Dental Clinic",
     leadDentistBn: "ডাঃ জাহিদ হোসেন মজুমদার",
     degreesBn: "বি.ডি.এস, পি.জি.টি (ওএমএস, ঢামেক)",
     digitalRvg: true,

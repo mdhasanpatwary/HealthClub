@@ -27,8 +27,8 @@ export const staticRedirects: NextRedirectList = [
   },
   // Edge-level permanent redirects for legacy reviewer slugs (0 Active CPU)
   {
-    source: "/consultants/dr-zahid-hossain-mazumder",
-    destination: "/consultants/dr-jahid-hossain-mazumder",
+    source: "/consultants/dr-zahid-hossain-mojumder",
+    destination: "/consultants/dr-jahid-hossain-mojumder",
     permanent: true,
   },
   {

@@ -4,7 +4,7 @@ export const FENI_DENTAL_CLINICS: DentalClinicReviewItem[] = [
   {
     rank: 1,
     nameBn: "মজুমদার ডেন্টাল ক্লিনিক",
-    nameEn: "Majumdar Dental Clinic",
+    nameEn: "Mojumder Dental Clinic",
     doctorInChargeBn: "ডাঃ জাহিদ হোসেন মজুমদার",
     doctorInChargeEn: "Dr. Zahid Hossain Majumdar",
     degreesBn: "বি.ডি.এস (ডি.ইউ) সিটি ডেন্টাল কলেজ, পি.জি.টি (ওরাল এন্ড ম্যাক্সিলোফেসিয়াল সার্জারি, ঢামেক), ডেন্টাল ইমপ্ল্যান্ট, ফিক্সড অর্থোডন্টিক্স ও রোটারী এন্ডোডন্টিক্সে বিশেষ প্রশিক্ষণপ্রাপ্ত, বি.এম.ডি.সি. রেজিঃ ১০২৪৪",
@@ -47,8 +47,8 @@ export const FENI_DENTAL_CLINICS: DentalClinicReviewItem[] = [
     sterilizationStandardBn: "ক্লাস-বি প্রি-ভ্যাকুয়াম অটোক্লেভ ও ইউরোপীয় মানসম্পন্ন জীবাণুমুক্তকরণ",
     partnerStatus: true,
     partnerDiscountBn: "হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% পর্যন্ত বিশেষ ছাড়",
-    partnerProfileSlug: "mazumder-dental-clinic",
-    imageUrl: "/images/partners/mazumder-dental.webp",
+    partnerProfileSlug: "mojumder-dental-clinic",
+    imageUrl: "/images/partners/mojumder-dental.webp",
     mapQuery: "Zero Point Trunk Road Feni",
   },
   {

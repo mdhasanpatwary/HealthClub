@@ -91,7 +91,7 @@ const BENGALI_WORD_MAP: Record<string, string> = {
   "আকসা": "aqsa",
   "লাইফ": "life",
   "ম্যাক্স": "max",
-  "মজুমদার": "mazumder",
+  "মজুমদার": "mojumder",
   "ফেনী": "feni",
   "ফেনি": "feni",
   "সদর": "sadar",
@@ -336,8 +336,8 @@ export const PARTNER_HOSPITAL_ALIASES: Record<string, string> = {
   "islamia-physiotherapy-and-rehabilitation-center": "islamia physiotherapy rehabilitation center islamia physio",
   "islamia-physiotherapy-rehabilitation-center": "islamia physiotherapy rehabilitation center islamia physio",
   "ইসলামিয়া-ফিজিওথেরাপি-এন্ড-রিহ্যাবিলিটেশন-সেন্টার": "islamia physiotherapy rehabilitation center islamia physio",
-  "mazumder-dental-clinic": "mazumder dental clinic mojumdar dental",
-  "মজুমদার-ডেন্টাল-ক্লিনিক": "mazumder dental clinic mojumdar dental",
+  "mojumder-dental-clinic": "mojumder dental clinic mozumder dental mazumder dental majumder dental mojumdar dental",
+  "মজুমদার-ডেন্টাল-ক্লিনিক": "mojumder dental clinic mozumder dental mazumder dental majumder dental mojumdar dental",
   "central-physiotherapy-rehabilitation-center": "central physiotherapy rehabilitation center central physio",
   "সেন্ট্রাল-ফিজিওথেরাপি-এন্ড-রিহ্যাবিলিটেশন-সেন্টার": "central physiotherapy rehabilitation center central physio",
 };
@@ -359,7 +359,7 @@ export function getChamberSearchAliases(doc: { chamberName?: string; partnerId?:
   if (chamber.includes("ফেনী কেয়ার") || chamber.includes("ফেনী কেয়ার")) parts.push("feni care fenicare");
   if (chamber.includes("ইসলামিয়া") || chamber.includes("ইসলামিয়া")) parts.push("islamia");
   if (chamber.includes("নিরাময়") || chamber.includes("নিরাময়")) parts.push("niramoy");
-  if (chamber.includes("মজুমদার")) parts.push("mazumder");
+  if (chamber.includes("মজুমদার")) parts.push("mojumder mozumder mazumder majumder mojumdar");
   if (chamber.includes("আল আকসা") || chamber.includes("আল-আকসা")) parts.push("al aqsa");
   return parts.join(" ");
 }

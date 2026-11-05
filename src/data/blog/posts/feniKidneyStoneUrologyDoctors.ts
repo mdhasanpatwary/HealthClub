@@ -127,7 +127,7 @@ export const FENI_KIDNEY_STONE_UROLOGY_DOCTOR_GROUPS: DoctorSpecialtyGroup[] = [
       {
         id: "doc_ddlab_26",
         nameBn: "ডাঃ মো: কামাল উদ্দিন মজুমদার",
-        nameEn: "Dr. Md. Kamal Uddin Mazumder",
+        nameEn: "Dr. Md. Kamal Uddin Mojumder",
         specialtyBn: "ইউরোলজিস্ট, এন্ড্রোলজিস্ট ও এন্ডো-ল্যাপারোস্কপিক সার্জন",
         specialtyEn: "Urologist & Endoscopic Surgeon",
         department: "prostate-stone-prevention",
@@ -141,7 +141,7 @@ export const FENI_KIDNEY_STONE_UROLOGY_DOCTOR_GROUPS: DoctorSpecialtyGroup[] = [
         visitingHoursBn: "সিরিয়ালের মাধ্যমে সময় নির্ধারণ",
         serialPhone: "01898221111",
         consultationFeeBn: "৳৮০০ - ৳১,০০০",
-        consultantProfileUrl: "/consultants/dr-md-kamal-uddin-mazumder",
+        consultantProfileUrl: "/consultants/dr-md-kamal-uddin-mojumder",
         featuredBadgeBn: "ডিডি ল্যাব পার্টনার ও চমেক ইউরোলজি বিশেষজ্ঞ",
         partnerStatus: true,
       },

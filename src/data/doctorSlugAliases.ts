@@ -4,7 +4,9 @@
  */
 export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   // Dental
-  "dr-zahid-hossain-mazumder": "dr-jahid-hossain-mazumder",
+  "dr-zahid-hossain-mojumder": "dr-jahid-hossain-mojumder",
+  "dr-shuvo-mojumder": "dr-shuvo-majumder",
+  "dr-md-kamal-uddin-mojumder": "dr-md-kamal-uddin-majumder",
 
   // Gynecology & Obstetrics
   "dr-kamrun-nahar-roli": "asst-prof-dr-kamrun-nahar-rli",

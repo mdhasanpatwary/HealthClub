@@ -136,7 +136,7 @@ export const FENI_NEUROLOGY_GROUPS: DoctorSpecialtyGroup[] = [
       {
         id: "doc_fenir_742",
         nameBn: "ডাঃ পীযুষ মজুমদার",
-        nameEn: "Dr. Piyush Majumder",
+        nameEn: "Dr. Piyush Mojumder",
         specialtyBn: "নিউরোমেডিসিন, মৃগীরোগ ও স্নায়ুরোগ বিশেষজ্ঞ",
         specialtyEn: "Neurology, Epilepsy & Nerve Specialist",
         department: "headache-epilepsy",
@@ -148,7 +148,7 @@ export const FENI_NEUROLOGY_GROUPS: DoctorSpecialtyGroup[] = [
         visitingHoursBn: "বিকাল ৩:০০ - রাত ৮:০০ (যোগাযোগ সাপেক্ষে)",
         serialPhone: "01869865543",
         consultationFeeBn: "৳৮০০",
-        consultantProfileUrl: "/consultants/dr-piyush-mazumder",
+        consultantProfileUrl: "/consultants/dr-piyush-mojumder",
         featuredBadgeBn: "বিএসএমএমইউ নিউরোলজি ফেলো ও মহিপাল হাব",
         partnerStatus: true,
       },

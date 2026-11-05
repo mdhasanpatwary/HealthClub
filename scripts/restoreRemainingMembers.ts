@@ -279,7 +279,7 @@ const membersToRestore: MemberToRestore[] = [
   },
   {
     id: "HC-2026-62A1F8D9",
-    name: "Emam Hossain Mazumder",
+    name: "Emam Hossain Mojumder",
     email: "emam65270@gmail.com",
     phone: "01800000022",
     tier: "founding",

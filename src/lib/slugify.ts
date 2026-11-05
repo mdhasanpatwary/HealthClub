@@ -13,7 +13,7 @@ export { transliterateBengaliToEnglish, generateCleanAsciiSlug };
  *
  * Examples:
  * - ("ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার") -> "islamia-physiotherapy-and-rehabilitation-center"
- * - ("মজুমদার ডেন্টাল ক্লিনিক", "Mazumder Dental Clinic") -> "mazumder-dental-clinic"
+ * - ("মজুমদার ডেন্টাল ক্লিনিক", "Mojumder Dental Clinic") -> "mojumder-dental-clinic"
  * - ("Imperial Neurocare & Diagnostic Center") -> "imperial-neurocare-and-diagnostic-center"
  */
 export function generatePartnerSlug(input: string, nameEn?: string): string {

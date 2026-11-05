@@ -89,7 +89,7 @@ export function PartnerDialog({
             <Input
               id="admin-partner-slug"
               type="text"
-              placeholder="যেমন: islamia-physiotherapy-feni বা mazumder-dental-clinic"
+              placeholder="যেমন: islamia-physiotherapy-feni বা mojumder-dental-clinic"
               value={newPartner.slug || ""}
               onChange={(e) => setNewPartner({ ...newPartner, slug: e.target.value })}
               className="border-border bg-background font-mono text-xs"

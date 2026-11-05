@@ -138,7 +138,7 @@ export const FENI_HOSPITAL_TABLE_PART1: HospitalComparisonItem[] = [
   {
     rank: 11,
     nameBn: "মজুমদার ডেন্টাল ক্লিনিক",
-    nameEn: "Mazumder Dental Clinic",
+    nameEn: "Mojumder Dental Clinic",
     typeBn: "অফিসিয়াল পার্টনার ডেন্টাল সার্জারি",
     typeEn: "Official Partner Dental Surgery",
     bedCountBn: "ডেন্টাল চেয়ার ও ইউনিট",

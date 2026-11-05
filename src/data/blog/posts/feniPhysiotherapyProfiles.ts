@@ -225,7 +225,7 @@ export const FENI_PHYSIOTHERAPY_CENTERS: PhysiotherapyCenterReviewItem[] = [
     nameBn: "জেড.ইউ মডেল হাসপাতাল নিউরো ও ফিজিওথেরাপি ইউনিট",
     nameEn: "Z.U Model Hospital Neuro & Physiotherapy Unit",
     doctorInChargeBn: "ডা. সাইদুল হক মজুমদার (পিটি)",
-    doctorInChargeEn: "Dr. Saidul Haque Mazumder (PT)",
+    doctorInChargeEn: "Dr. Saidul Haque Mojumder (PT)",
     degreesBn: "বিপিটি (ঢা.বি), এমপিটি (নিউরো রিহ্যাবিলিটেশন)",
     degreesEn: "BPT (DU), MPT (Neuro Rehabilitation)",
     specialtiesBn: ["স্ট্রোক পরবর্তী রিহ্যাব", "ব্রেন ইনজুরি", "মাসল স্প্যাস্টিসিটি", "পার্কিনসন্স রোগ"],

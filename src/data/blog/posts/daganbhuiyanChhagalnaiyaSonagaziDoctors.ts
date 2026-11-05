@@ -73,7 +73,7 @@ export const DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_DOCTOR_GROUPS: DoctorSpecialtyGr
       {
         id: "doc-chg-med-1",
         nameBn: "ডাঃ আশরাফুল হক মজুমদার",
-        nameEn: "Dr. Ashraful Haque Mazumder",
+        nameEn: "Dr. Ashraful Haque Mojumder",
         specialtyBn: "মেডিসিন ও হৃদরোগ বিশেষজ্ঞ",
         specialtyEn: "Medicine & Cardiology Specialist",
         department: "cardiology",

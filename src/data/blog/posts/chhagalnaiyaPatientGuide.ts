@@ -226,7 +226,7 @@ export const CHHAGALNAIYA_PATIENT_GUIDE: BlogPost = {
         {
           id: "doc-chg-med-1",
           nameBn: "ডাঃ আশরাফুল হক মজুমদার",
-          nameEn: "Dr. Ashraful Haque Mazumder",
+          nameEn: "Dr. Ashraful Haque Mojumder",
           specialtyBn: "মেডিসিন ও হৃদরোগ বিশেষজ্ঞ",
           specialtyEn: "Medicine & Cardiology Specialist",
           department: "cardiology",

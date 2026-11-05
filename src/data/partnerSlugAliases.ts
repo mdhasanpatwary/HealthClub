@@ -55,10 +55,15 @@ export const KNOWN_PARTNER_ALIASES: Record<string, string> = {
   "dhaka-pharmacy": "dhaka-pharmacy",
   "ঢাকা-ফার্মেসি": "dhaka-pharmacy",
 
-  // Mazumder Dental
-  "mazumder-dental-clinic": "mazumder-dental-clinic",
-  "mojumdar-dental-clinic": "mazumder-dental-clinic",
-  "মজুমদার-ডেন্টাল-ক্লিনিক": "mazumder-dental-clinic",
+  // Mojumder Dental (all spelling variants routed to canonical)
+  "mojumder-dental-clinic": "mojumder-dental-clinic",
+  "mojumdar-dental-clinic": "mojumder-dental-clinic",
+  "mozumder-dental-clinic": "mojumder-dental-clinic",
+  "mazumder-dental-clinic": "mojumder-dental-clinic",
+  "majumder-dental-clinic": "mojumder-dental-clinic",
+  "mozumdar-dental-clinic": "mojumder-dental-clinic",
+  "majumdar-dental-clinic": "mojumder-dental-clinic",
+  "মজুমদার-ডেন্টাল-ক্লিনিক": "mojumder-dental-clinic",
 
   // Central Physiotherapy
   "central-physiotherapy": "central-physiotherapy-and-rehabilitation-center",

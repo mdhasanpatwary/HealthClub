@@ -92,7 +92,7 @@ All partner facilities maintain formal discount contracts with Health Club, stri
 | নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার (Niramoy Diagnostic and Consultation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার (Imperial Neurocare and Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| মজুমদার ডেন্টাল ক্লিনিক (Mazumder Dental Clinic Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
+| মজুমদার ডেন্টাল ক্লিনিক (Mojumder Dental Clinic Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | সেন্ট্রাল ফিজিওথেরাপি অ্যান্ড রিহ্যাবিলিটেশন সেন্টার (Central Physiotherapy & Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | সুজাত ম্যানশন (দিদার টাইলসের পাশে), এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 | ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার (Islamia Physiotherapy Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
 
@@ -506,7 +506,7 @@ Health Club maintains an active, verified directory of **229 specialist doctors*
 - **সাক্ষাতের দিন (Visiting Days)**: যোগাযোগ সাপেক্ষে / প্রতি সপ্তাহে নির্ধারিত দিনে
 - **সময় (Visiting Hours)**: সিরিয়ালের মাধ্যমে সময় জানানো হবে
 - **সিরিয়াল হটলাইন (Appointment Serial)**: 01898221111, 01898445555, 09666747575
-- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-shuvo-mazumder
+- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-shuvo-mojumder
 
 #### ডাঃ তামিম মাহমুদ
 - **ডিগ্রি ও যোগ্যতা (Qualifications)**: এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (হেমাটোলজি)
@@ -1466,7 +1466,7 @@ Health Club maintains an active, verified directory of **229 specialist doctors*
 - **সাক্ষাতের দিন (Visiting Days)**: যোগাযোগ সাপেক্ষে / প্রতি সপ্তাহে নির্ধারিত দিনে
 - **সময় (Visiting Hours)**: সিরিয়ালের মাধ্যমে সময় জানানো হবে
 - **সিরিয়াল হটলাইন (Appointment Serial)**: 01898221111, 01898445555, 09666747575
-- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-md-kamal-uddin-mazumder
+- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-md-kamal-uddin-mojumder
 
 #### ডাঃ মো: ফাহমিদুল হক (রিয়ন)
 - **ডিগ্রি ও যোগ্যতা (Qualifications)**: এমবিবিএস, বিসিএস (স্বাস্থ্য), এমএস (ইউরোলজি)
@@ -2562,7 +2562,7 @@ Health Club maintains an active, verified directory of **229 specialist doctors*
 - **সাক্ষাতের দিন (Visiting Days)**: বৃহস্পতিবার, শুক্রবার, সোমবার
 - **সময় (Visiting Hours)**: যোগাযোগ সাপেক্ষে
 - **সিরিয়াল হটলাইন (Appointment Serial)**: 01869865543
-- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-piyush-mazumder
+- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/dr-piyush-mojumder
 
 #### ডাঃ রনজিৎ কুমার ঘোষ
 - **ডিগ্রি ও যোগ্যতা (Qualifications)**: এমবিবিএস, এমডি (নিউরোমেডিসিন),এফসিপিএস (মেডিসিন) এফ পি
