@@ -30,7 +30,12 @@ export function MemberImpersonationBanner({
         return;
       }
 
+      const admin = authStore.getImpersonatorAdmin() || res.admin;
+      authStore.clearImpersonatorAdmin();
       authStore.clearCurrentUser();
+      if (admin) {
+        authStore.setCurrentUser(admin);
+      }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
       window.location.href = "/admin/members";
     } catch {

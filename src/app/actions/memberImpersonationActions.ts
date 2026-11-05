@@ -94,7 +94,11 @@ export async function impersonateMemberAction(memberId: string): Promise<MemberI
 /**
  * Reverts an active member impersonation session back to the original Admin session.
  */
-export async function stopImpersonatingMemberAction(): Promise<{ success: boolean; error?: string }> {
+export async function stopImpersonatingMemberAction(): Promise<{
+  success: boolean;
+  admin?: Member;
+  error?: string;
+}> {
   try {
     const session = await getSessionUser();
     if (!session || !session.impersonatorAdminId) {
@@ -126,7 +130,23 @@ export async function stopImpersonatingMemberAction(): Promise<{ success: boolea
       `[MEMBER_IMPERSONATION] Admin ${admin.id} (${admin.name}) exited member impersonation session.`
     );
 
-    return { success: true };
+    return {
+      success: true,
+      admin: {
+        id: admin.id,
+        name: admin.name,
+        email: admin.email,
+        phone: (admin as { phone?: string }).phone || "",
+        tier: "founding",
+        status: "active",
+        joinedDate: "2024-01-01",
+        expiryDate: "2099-12-31",
+        totalSaved: 0,
+        emailVerified: true,
+        role: "admin",
+        adminRole: admin.role,
+      } as Member,
+    };
   } catch (error) {
     logger.error("Error in stopImpersonatingMemberAction:", error);
     return {

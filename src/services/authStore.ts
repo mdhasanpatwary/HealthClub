@@ -8,6 +8,7 @@ const KEYS = {
   CURRENT_USER: "hc_current_user",
   CURRENT_PARTNER: "hc_current_partner",
   CURRENT_STAFF: "hc_current_staff",
+  IMPERSONATOR_ADMIN: "hc_impersonator_admin",
 };
 
 export interface StaffSessionUser {
@@ -44,10 +45,15 @@ export const authStore = {
     if (isClient) {
       safeStorage.removeItem(KEYS.CURRENT_USER);
       safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
+      const admin = this.getImpersonatorAdmin();
+      if (admin) {
+        this.clearImpersonatorAdmin();
+        safeStorage.setItem(KEYS.CURRENT_USER, admin);
+      }
       window.dispatchEvent(new Event("auth-change"));
     }
     try {
-      await logoutMemberAction(); // Clear server cookie session
+      await logoutMemberAction(); // Clear server cookie session (or revert if impersonating)
     } catch {
       // Ignore client-side cookie clearance errors
     }
@@ -55,6 +61,30 @@ export const authStore = {
 
   getCurrentPartner(): Partner | null {
     return safeStorage.getItem<Partner | null>(KEYS.CURRENT_PARTNER, null);
+  },
+
+  saveImpersonatorAdmin(admin: Member): void {
+    if (isClient) {
+      safeStorage.setItem(KEYS.IMPERSONATOR_ADMIN, admin);
+    }
+  },
+
+  getImpersonatorAdmin(): Member | null {
+    return safeStorage.getItem<Member | null>(KEYS.IMPERSONATOR_ADMIN, null);
+  },
+
+  clearImpersonatorAdmin(): void {
+    if (isClient) {
+      safeStorage.removeItem(KEYS.IMPERSONATOR_ADMIN);
+    }
+  },
+
+  clearCurrentPartner(): void {
+    if (isClient) {
+      safeStorage.removeItem(KEYS.CURRENT_PARTNER);
+      safeStorage.removeItem(KEYS.CURRENT_STAFF);
+      window.dispatchEvent(new Event("auth-change"));
+    }
   },
 
   setCurrentPartner(partner: Partner): void {
@@ -84,10 +114,15 @@ export const authStore = {
     if (isClient) {
       safeStorage.removeItem(KEYS.CURRENT_PARTNER);
       safeStorage.removeItem(KEYS.CURRENT_STAFF);
+      const admin = this.getImpersonatorAdmin();
+      if (admin) {
+        this.clearImpersonatorAdmin();
+        safeStorage.setItem(KEYS.CURRENT_USER, admin);
+      }
       window.dispatchEvent(new Event("auth-change"));
     }
     try {
-      await logoutMemberAction(); // Clear server cookie session
+      await logoutMemberAction(); // Clear server cookie session (or revert if impersonating)
     } catch {
       // Ignore client-side cookie clearance errors
     }

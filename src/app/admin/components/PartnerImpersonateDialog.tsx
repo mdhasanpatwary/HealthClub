@@ -41,6 +41,11 @@ export function PartnerImpersonateDialog({
         return;
       }
 
+      const currentAdmin = authStore.getCurrentUser();
+      if (currentAdmin) {
+        authStore.saveImpersonatorAdmin(currentAdmin);
+      }
+
       authStore.setCurrentPartner(res.partner);
       authStore.setCurrentStaff(null);
       toast.success(`${partner.name}-এর পার্টনার প্যানেলে প্রবেশ করা হয়েছে`);

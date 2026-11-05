@@ -55,7 +55,25 @@ export default function MobileNavDrawer({
     router.push("/");
   };
 
-  const handlePartnerLogout = () => {
+  const handlePartnerLogout = async () => {
+    const isImpersonating = Boolean(authStore.getImpersonatorAdmin());
+    if (isImpersonating) {
+      try {
+        const { stopImpersonatingPartnerAction } = await import("@/app/actions/partnerActions");
+        const res = await stopImpersonatingPartnerAction();
+        const admin = authStore.getImpersonatorAdmin() || res.admin;
+        authStore.clearImpersonatorAdmin();
+        authStore.clearCurrentPartner();
+        if (admin) {
+          authStore.setCurrentUser(admin);
+        }
+        onClose();
+        window.location.href = "/admin/partners";
+        return;
+      } catch {
+        // Fallback to normal logout
+      }
+    }
     authStore.logoutPartner();
     onClose();
     router.push("/");

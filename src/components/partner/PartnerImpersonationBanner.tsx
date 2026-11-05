@@ -28,7 +28,12 @@ export function PartnerImpersonationBanner({
         return;
       }
 
-      await authStore.logoutPartner();
+      const admin = authStore.getImpersonatorAdmin() || res.admin;
+      authStore.clearImpersonatorAdmin();
+      authStore.clearCurrentPartner();
+      if (admin) {
+        authStore.setCurrentUser(admin);
+      }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
       window.location.href = "/admin/partners";
     } catch {

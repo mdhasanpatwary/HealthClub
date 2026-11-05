@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { Partner } from "@/services/db";
+import { Partner, Member } from "@/services/db";
 import { getSessionUser, setSessionUser, clearSessionUser, verifyActiveAdminUser } from "@/lib/session";
 import { hasAdminPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
@@ -82,7 +82,11 @@ export async function impersonatePartnerAction(partnerId: string): Promise<Imper
 /**
  * Reverts an active partner impersonation session back to the original Super Admin session.
  */
-export async function stopImpersonatingPartnerAction(): Promise<{ success: boolean; error?: string }> {
+export async function stopImpersonatingPartnerAction(): Promise<{
+  success: boolean;
+  admin?: Member;
+  error?: string;
+}> {
   try {
     const session = await getSessionUser();
     if (!session || !session.impersonatorAdminId) {
@@ -112,7 +116,23 @@ export async function stopImpersonatingPartnerAction(): Promise<{ success: boole
 
     logger.info(`[IMPERSONATION] Admin ${admin.id} (${admin.name}) exited partner impersonation session.`);
 
-    return { success: true };
+    return {
+      success: true,
+      admin: {
+        id: admin.id,
+        name: admin.name,
+        email: admin.email,
+        phone: (admin as { phone?: string }).phone || "",
+        tier: "founding",
+        status: "active",
+        joinedDate: "2024-01-01",
+        expiryDate: "2099-12-31",
+        totalSaved: 0,
+        emailVerified: true,
+        role: "admin",
+        adminRole: admin.role,
+      } as Member,
+    };
   } catch (error) {
     logger.error("Error in stopImpersonatingPartnerAction:", error);
     return {

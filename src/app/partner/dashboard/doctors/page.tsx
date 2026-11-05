@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authStore } from "@/services/authStore";
 import { Partner } from "@/services/db";
-import { getPartnerProfileAction } from "@/app/actions/partnerActions";
+import { getPartnerProfileAction, stopImpersonatingPartnerAction } from "@/app/actions/partnerActions";
 import { PartnerDashboardSkeleton } from "../components/PartnerDashboardSkeleton";
 import { PartnerDashboardHeader } from "../components/PartnerDashboardHeader";
 import { PartnerDoctorsTab } from "../components/PartnerDoctorsTab";
@@ -16,6 +16,7 @@ import { toast } from "sonner";
 export default function PartnerDoctorsPage() {
   const router = useRouter();
   const [partner, setPartner] = useState<Partner | null>(null);
+  const [isImpersonating, setIsImpersonating] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -33,6 +34,9 @@ export default function PartnerDoctorsPage() {
           setPartner(activePartner);
           authStore.setCurrentPartner(activePartner);
         }
+        if (res.isImpersonating && isMounted) {
+          setIsImpersonating(true);
+        }
       } catch {
         // Fallback
       }
@@ -49,7 +53,23 @@ export default function PartnerDoctorsPage() {
     };
   }, [router]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (isImpersonating) {
+      const res = await stopImpersonatingPartnerAction();
+      if (!res.success) {
+        toast.error(res.error || "অ্যাডমিন প্যানেলে ফিরে যেতে সমস্যা হয়েছে।");
+        return;
+      }
+      const admin = authStore.getImpersonatorAdmin() || res.admin;
+      authStore.clearImpersonatorAdmin();
+      authStore.clearCurrentPartner();
+      if (admin) {
+        authStore.setCurrentUser(admin);
+      }
+      toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
+      window.location.href = "/admin/partners";
+      return;
+    }
     authStore.logoutPartner();
     toast.success("সফলভাবে লগআউট হয়েছেন");
     window.location.href = "/login/partner";
@@ -62,7 +82,11 @@ export default function PartnerDoctorsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Top Header */}
-      <PartnerDashboardHeader partner={partner} onLogout={handleLogout} />
+      <PartnerDashboardHeader
+        partner={partner}
+        isImpersonating={isImpersonating}
+        onLogout={handleLogout}
+      />
 
       {/* Navigation Breadcrumb / Back Button */}
       <div className="flex items-center justify-between">

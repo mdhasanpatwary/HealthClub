@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
-import { getSessionUser, type SessionPayload } from "./session";
+import { getSessionUser, setSessionUser, verifyActiveAdminUser, type SessionPayload } from "./session";
 import { AdminRole } from "@/services/db";
 
 /**
@@ -23,11 +23,37 @@ export const verifySession = cache(async (): Promise<SessionPayload> => {
  * or /admin if admin doesn't have required granular role.
  */
 export const verifyAdmin = async (allowedRoles?: AdminRole[]): Promise<SessionPayload> => {
-  const session = await getSessionUser();
+  let session = await getSessionUser();
   if (!session?.userId) {
     redirect("/login/admin");
   }
-  if (session.role !== "admin") {
+
+  // If user is accessing an /admin route while impersonating, automatically restore their admin session
+  if (session.role !== "admin" && session.impersonatorAdminId) {
+    const admin = await verifyActiveAdminUser(session.impersonatorAdminId, session.impersonatorAdminRole);
+    if (admin) {
+      await setSessionUser(admin.id, "admin", {
+        adminRole: admin.role,
+        adminName: admin.name,
+        adminEmail: admin.email,
+      });
+      const restored = await getSessionUser();
+      if (restored) {
+        session = restored;
+      } else {
+        session = {
+          userId: admin.id,
+          role: "admin",
+          adminRole: admin.role,
+          adminName: admin.name,
+          adminEmail: admin.email,
+          expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+        };
+      }
+    }
+  }
+
+  if (!session || session.role !== "admin") {
     redirect("/dashboard");
   }
   if (allowedRoles && allowedRoles.length > 0) {

@@ -182,8 +182,17 @@ export default function PartnerDashboardPage() {
 
   const handleLogout = async () => {
     if (isImpersonating) {
-      await stopImpersonatingPartnerAction();
-      await authStore.logoutPartner();
+      const res = await stopImpersonatingPartnerAction();
+      if (!res.success) {
+        toast.error(res.error || "অ্যাডমিন প্যানেলে ফিরে যেতে সমস্যা হয়েছে।");
+        return;
+      }
+      const admin = authStore.getImpersonatorAdmin() || res.admin;
+      authStore.clearImpersonatorAdmin();
+      authStore.clearCurrentPartner();
+      if (admin) {
+        authStore.setCurrentUser(admin);
+      }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
       window.location.href = "/admin/partners";
       return;

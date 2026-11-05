@@ -1,9 +1,9 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { Member } from "@/services/db";
+import { Member, AdminRole } from "@/services/db";
 import { verifyPassword } from "@/lib/crypto";
-import { getSessionUser, setSessionUser, clearSessionUser } from "@/lib/session";
+import { getSessionUser, setSessionUser, clearSessionUser, verifyActiveAdminUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 import { loginAdminAction as loginAdminActionImpl } from "./adminAuthActions";
@@ -139,6 +139,21 @@ export async function loginAdminAction(
 
 export async function logoutMemberAction(): Promise<boolean> {
   try {
+    const session = await getSessionUser();
+    // If this session is an admin currently impersonating, revert to the admin session rather than terminating it
+    if (session?.impersonatorAdminId) {
+      const admin = await verifyActiveAdminUser(session.impersonatorAdminId, session.impersonatorAdminRole);
+      if (admin) {
+        await setSessionUser(admin.id, "admin", {
+          adminRole: admin.role,
+          adminName: admin.name,
+          adminEmail: admin.email,
+        });
+        logger.info(`[AUTH] Impersonation session reverted to admin ${admin.id} during logoutMemberAction.`);
+        return true;
+      }
+    }
+
     await clearSessionUser();
     return true;
   } catch (error) {
@@ -151,6 +166,28 @@ export async function getCurrentSessionMemberAction(): Promise<Member | null> {
   try {
     const session = await getSessionUser();
     if (!session || !session.userId) return null;
+
+    if (session.role === "admin") {
+      const admin = await prisma.adminUser.findUnique({
+        where: { id: session.userId },
+        select: { id: true, name: true, email: true, phone: true, role: true, isActive: true },
+      });
+      if (!admin || !admin.isActive) return null;
+      return {
+        id: admin.id,
+        name: admin.name,
+        phone: admin.phone || "",
+        email: admin.email,
+        tier: "founding",
+        status: "active",
+        joinedDate: "2024-01-01",
+        expiryDate: "2099-12-31",
+        totalSaved: 0,
+        emailVerified: true,
+        role: "admin",
+        adminRole: admin.role as AdminRole,
+      } as Member;
+    }
 
     const m = await prisma.member.findUnique({
       where: { id: session.userId },

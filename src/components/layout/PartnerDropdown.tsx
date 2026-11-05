@@ -1,11 +1,14 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { LogOut, LayoutDashboard } from "lucide-react";
+import { LogOut, LayoutDashboard, ArrowLeft } from "lucide-react";
 import { Partner } from "@/services/db";
 import { authStore } from "@/services/authStore";
+import { stopImpersonatingPartnerAction } from "@/app/actions/partnerActions";
+import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,11 +21,42 @@ interface PartnerDropdownProps {
   partner: Partner;
 }
 
+const subscribeAuth = (callback: () => void) => {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("auth-change", callback);
+  return () => window.removeEventListener("auth-change", callback);
+};
+
 export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
   const router = useRouter();
+  const isImpersonating = useSyncExternalStore(
+    subscribeAuth,
+    () => Boolean(authStore.getImpersonatorAdmin()),
+    () => false
+  );
 
-  const handleLogout = () => {
-    authStore.logoutPartner();
+  const handleReturnToAdmin = async () => {
+    try {
+      const res = await stopImpersonatingPartnerAction();
+      const admin = authStore.getImpersonatorAdmin() || res.admin;
+      authStore.clearImpersonatorAdmin();
+      authStore.clearCurrentPartner();
+      if (admin) {
+        authStore.setCurrentUser(admin);
+      }
+      toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
+      window.location.href = "/admin/partners";
+    } catch {
+      toast.error("অ্যাডমিন প্যানেলে ফিরে যেতে সমস্যা হয়েছে।");
+    }
+  };
+
+  const handleLogout = async () => {
+    if (isImpersonating) {
+      await handleReturnToAdmin();
+      return;
+    }
+    await authStore.logoutPartner();
     router.push("/");
   };
 
@@ -57,6 +91,19 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
         </div>
         <DropdownMenuSeparator />
 
+        {isImpersonating && (
+          <>
+            <DropdownMenuItem
+              onClick={handleReturnToAdmin}
+              className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold hover:bg-amber-500/20 transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>অ্যাডমিন প্যানেলে ফিরুন</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
+
         <DropdownMenuItem
           render={<Link href="/partner/dashboard" />}
           className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
@@ -69,11 +116,20 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
 
         <DropdownMenuItem
           onClick={handleLogout}
-          variant="destructive"
+          variant={isImpersonating ? "default" : "destructive"}
           className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md transition-colors"
         >
-          <LogOut className="h-4 w-4" />
-          <span>লগআউট</span>
+          {isImpersonating ? (
+            <>
+              <ArrowLeft className="h-4 w-4" />
+              <span>অ্যাডমিনে ফিরুন</span>
+            </>
+          ) : (
+            <>
+              <LogOut className="h-4 w-4" />
+              <span>লগআউট</span>
+            </>
+          )}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

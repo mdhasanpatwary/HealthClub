@@ -278,6 +278,11 @@ export default function AdminMembersPage() {
         return;
       }
 
+      const currentAdmin = authStore.getCurrentUser();
+      if (currentAdmin) {
+        authStore.saveImpersonatorAdmin(currentAdmin);
+      }
+
       authStore.setCurrentUser(res.member);
       toast.success(`${m.name}-এর ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...`);
       window.location.href = "/dashboard";
