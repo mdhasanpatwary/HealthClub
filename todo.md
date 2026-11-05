@@ -4850,7 +4850,7 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ## ⚡ Phase 42: Vercel Compute Transfer (Fast Origin Transfer) Drastic Reduction & Payload Optimization (TODO-408 to TODO-412)
 
-- [ ] **TODO-408**: **Block Automated Bot & Crawler Scraping on Dynamic SSR Routes in `robots.ts`**
+- [x] **TODO-408**: **Block Automated Bot & Crawler Scraping on Dynamic SSR Routes in `robots.ts`**
   - **Priority**: Critical (P0 - Immediate Reduction of 24/7 Serverless Compute Invocations)
   - **Target Files**: `src/app/robots.ts`
   - **Core Concept & Objectives**:
@@ -4858,11 +4858,14 @@ This roadmap outlines the strategic localized content cluster required to achiev
     - ফলে Googlebot, Bingbot, GPTBot, Ahrefs, Semrush ও বিভিন্ন স্ক্র্যাপার বট সার্বক্ষণিক এই ডাইনামিক SSR পেজগুলোতে হিট করছে, যা প্রতিবার Vercel Serverless Function চালু করে Fast Origin Transfer (Compute Transfer) বাড়িয়ে দিচ্ছে।
   - **Deliverables & Action Items**:
     1. **প্রাইভেট ও ডাইনামিক রাউট `disallow` তালিকাভুক্তকরণ**:
-       - `DISALLOWED_PATHS`-এ `/admin`, `/admin/*`, `/dashboard`, `/dashboard/*`, `/partner`, `/partner/*`, `/verify`, `/verify/*`, `/profile`, `/profile/*`, `/login/admin`, `/login/partner` যুক্ত করা।
+       - `DISALLOWED_PATHS`-এ `/admin`, `/admin/*`, `/dashboard`, `/dashboard/*`, `/partner`, `/partner/*`, `/verify`, `/verify/*`, `/profile`, `/profile/*`, `/login/admin`, `/login/partner` যুক্ত করা হয়েছে।
     2. **সার্চ ও এআই বটদের জন্য সুরক্ষা নিশ্চিতকরণ**:
-       - `AI_AND_SEARCH_BOTS` এবং সাধারণ ইউজার এজেন্ট (`*`) উভয়ের জন্যই এই প্রাইভেট রুটগুলো `disallow` করা, যেন কোনো বট অপ্রয়োজনীয়ভাবে সার্ভারলেস ফাংশন ও ডাটাবেজ কোয়েরি ট্রিগার না করে।
+       - সাধারণ ইউজার এজেন্ট (`*`) এবং সমস্ত এআই ও সার্চ বট (`AI_AND_SEARCH_BOTS` যেমন `Googlebot`, `Bingbot`, `Applebot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `GrokBot`, `xAI-bot` ইত্যাদি)-এর জন্য এই সব সংবেদনশীল ডাইনামিক SSR রুট সুনির্দিষ্টভাবে `disallow` করা হয়েছে, যাতে সার্ভারলেস ফাংশন ইনভোকেশন ও ফাস্ট অরিজিন ট্র্যান্সফার অপচয় বন্ধ হয়।
     3. **পাবলিক স্ট্যাটিক এসইও রুট অক্ষুণ্ণ রাখা**:
-       - ইনডেক্সযোগ্য সব পাবলিক কন্টেন্ট (`/`, `/consultants`, `/partner-hospitals`, `/blog`, `/tests`, `/medicines`, `/symptoms`, `/emergency`, `/health-tips`, `/health-tools`, `/llms.txt`, `/llms-full.txt`) সম্পূর্ণভাবে `allow` রাখা।
+       - ইনডেক্সযোগ্য সমস্ত পাবলিক কন্টেন্ট রুট (`/`, `/consultants`, `/partner-hospitals`, `/blog`, `/tests`, `/medicines`, `/symptoms`, `/emergency`, `/health-tips`, `/health-tools`, `/llms.txt`, `/llms-full.txt`) পূর্ণভাবে `allow` তালিকায় সংরক্ষিত রয়েছে।
+    4. **কোড কোয়ালিটি ও ভেরিফিকেশন**:
+       - `src/app/robots.ts` ফাইলটি ১০০ লাইনের নিচে (৯৯ লাইন, ৫০০ লাইনের কঠোর সীমার মধ্যে) রয়েছে।
+       - `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস), `npx tsc --noEmit` (০ ত্রুটি), এবং `npm run lint` (০ ত্রুটি, ০ ওয়ার্নিং) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
 
 ---
 

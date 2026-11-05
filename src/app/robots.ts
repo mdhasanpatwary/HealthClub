@@ -2,30 +2,43 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 
 /**
- * Disallowed API endpoints for legitimate search bots.
- * Note: Private user/admin pages (/admin, /dashboard, /profile, /verify, /login/admin)
- * use <meta name="robots" content="noindex, nofollow"> in their layouts instead of robots.txt
- * disallow, so Googlebot can crawl and discover the noindex directive to prevent
- * "Indexed, though blocked by robots.txt" Search Console warnings.
+ * Disallowed API endpoints and private/dynamic SSR routes.
+ * Blocks automated crawlers and search bots from crawling private, authentication,
+ * and authenticated dynamic routes (/admin, /dashboard, /partner, /verify, /profile, /login/admin, /login/partner).
+ * This eliminates unnecessary Vercel Serverless Function compute invocations and prevents Fast Origin Transfer exhaustion.
  */
 const DISALLOWED_PATHS = [
   "/api",
   "/api/*",
   "/cdn-cgi",
   "/cdn-cgi/*",
+  "/admin",
+  "/admin/*",
+  "/dashboard",
+  "/dashboard/*",
+  "/partner",
+  "/partner/*",
+  "/verify",
+  "/verify/*",
+  "/profile",
+  "/profile/*",
+  "/login/admin",
+  "/login/partner",
 ];
 
 const ALLOWED_PATHS = [
   "/",
-  "/llms.txt",
-  "/llms-full.txt",
-  "/tests",
-  "/symptoms",
-  "/medicines",
-  "/emergency",
-  "/blog",
   "/consultants",
   "/partner-hospitals",
+  "/blog",
+  "/tests",
+  "/medicines",
+  "/symptoms",
+  "/emergency",
+  "/health-tips",
+  "/health-tools",
+  "/llms.txt",
+  "/llms-full.txt",
 ];
 
 const AI_AND_SEARCH_BOTS = [
