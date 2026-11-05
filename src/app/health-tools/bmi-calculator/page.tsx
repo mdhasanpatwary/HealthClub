@@ -18,16 +18,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "বাংলা বিএমআই (BMI) ক্যালকুলেটর: উচ্চতা অনুযায়ী আদর্শ ওজন নির্ণয় | হেলথ ক্লাব",
+  title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla [আদর্শ ওজন চার্ট]",
   description:
-    "আপনার উচ্চতা ও বর্তমান ওজন লিখে সহজে বডি ম্যাস ইনডেক্স (BMI) ও স্বাস্থ্যকর আদর্শ ওজনের পরিসীমা হিসাব করুন। বিশ্ব স্বাস্থ্য সংস্থা (WHO) ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
+    "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন। WHO ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/bmi-calculator`,
   },
   openGraph: {
-    title: "বাংলা বিএমআই (BMI) ক্যালকুলেটর ও আদর্শ ওজন পরিমাপক - হেলথ ক্লাব",
+    title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla - হেলথ ক্লাব",
     description:
-      "উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স এবং আপনার জন্য উপযুক্ত আদর্শ ওজন জেনে নিন। সাউথ এশিয়ান মানদণ্ডে ফ্রি হেলথ অ্যাসেসমেন্ট।",
+      "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন। WHO ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
     url: `${SITE_URL}/health-tools/bmi-calculator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "বাংলা বিএমআই (BMI) ক্যালকুলেটর - হেলথ ক্লাব",
-    description: "উচ্চতা ও ওজন অনুযায়ী আদর্শ ওজন ও বিএমআই হিসাবের ফ্রি টুল।",
+    title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla - হেলথ ক্লাব",
+    description:
+      "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -80,7 +81,10 @@ export default function BmiCalculatorPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            বাংলা বিএমআই (BMI) ও আদর্শ ওজন ক্যালকুলেটর
+            বাংলা বিএমআই ও আদর্শ ওজন ক্যালকুলেটর{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-emerald-600 dark:text-emerald-400 font-bold mt-1">
+              (BMI Calculator in Bangla)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

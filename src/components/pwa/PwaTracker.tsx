@@ -38,8 +38,43 @@ export default function PwaTracker() {
 
     window.addEventListener("appinstalled", handleAppInstalled);
 
+    // 3. Service Worker Auto-Update & Controller-Change Listener (breaks stale PWA cache loops)
+    let removeSwListeners = () => {};
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      let refreshing = false;
+      const handleControllerChange = () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      };
+
+      navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
+
+      // Check for Service Worker updates when app becomes visible or gains focus
+      const checkForUpdates = () => {
+        if (typeof document !== "undefined" && document.visibilityState === "visible") {
+          navigator.serviceWorker.getRegistration().then((reg) => {
+            if (reg) {
+              reg.update().catch(() => {});
+            }
+          }).catch(() => {});
+        }
+      };
+
+      document.addEventListener("visibilitychange", checkForUpdates);
+      window.addEventListener("focus", checkForUpdates);
+
+      removeSwListeners = () => {
+        navigator.serviceWorker.removeEventListener("controllerchange", handleControllerChange);
+        document.removeEventListener("visibilitychange", checkForUpdates);
+        window.removeEventListener("focus", checkForUpdates);
+      };
+    }
+
     return () => {
       window.removeEventListener("appinstalled", handleAppInstalled);
+      removeSwListeners();
     };
   }, []);
 

@@ -44,7 +44,7 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
             </span>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary dark:text-white leading-[1.25] tracking-tight">
-              ফেনীর বিশেষজ্ঞ ডাক্তার, হাসপাতাল ও টেস্টে <span className="gradient-text">১০-৩০% বিশেষ ছাড়</span>
+              হেলথ ক্লাব ফেনী (Health Club Feni) — বিশেষজ্ঞ ডাক্তার, হাসপাতাল ও টেস্টে <span className="gradient-text">১০-৩০% বিশেষ ছাড়</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">

@@ -24,8 +24,8 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pageTitle = "পার্টনার হোন - হাসপাতাল ও ডায়াগনস্টিক নেটওয়ার্ক অনবোর্ডিং | হেলথ ক্লাব ফেনী";
-  const pageDesc = "ফেনী সদরের অনুমোদিত বেসরকারি হাসপাতাল, ডায়াগনস্টিক সেন্টার, প্যাথলজি ল্যাব ও মডেল ফার্মেসির জন্য হেলথ ক্লাব পার্টনার অনবোর্ডিং পোর্টাল। পান নতুন পেশেন্ট প্রবাহ, ডিজিটাল কিউআর ভেরিফিকেশন ও ১০-৩০% মেম্বার ছাড় সুবিধা।";
+  const pageTitle = "পার্টনার অনবোর্ডিং পোর্টাল ২০২৬ | Become Partner Hospital in Feni [হেলথ ক্লাব]";
+  const pageDesc = "পার্টনার হোন (Become Partner Hospital in Feni): ফেনী সদর এলাকার হাসপাতাল, ডায়াগনস্টিক সেন্টার ও ফার্মেসির জন্য অফিশিয়াল নেটওয়ার্ক অনবোর্ডিং পোর্টাল।";
 
   return {
     title: pageTitle,
@@ -85,7 +85,9 @@ export default async function BecomePartnerPage() {
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
             হেলথ ক্লাব পার্টনার নেটওয়ার্কে যুক্ত হোন{" "}
-            <span className="text-primary">(হাসপাতাল ও ডায়াগনস্টিক)</span>
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Become Partner Hospital & Lab in Feni)
+            </span>
           </h1>
 
           {/* Subtitle */}

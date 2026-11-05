@@ -75,6 +75,9 @@ export function AmbulanceHowItWorks() {
         >
           ফেনী অ্যাম্বুলেন্স ডিরেক্টরি <span className="text-primary">কীভাবে কাজ করে</span> ও আমাদের উদ্দেশ্য কী?
         </h2>
+        <p className="text-xs font-semibold text-primary">
+          How 24/7 Emergency Ambulance Service in Feni Works
+        </p>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           জরুরি মুহূর্তে মুমূর্ষু রোগীকে হাসপাতালে স্থানান্তরে সময় অপচয় রোধে হেলথ ক্লাব ফেনীর যাচাইকৃত অ্যাম্বুলেন্স চালক ও মালিকদের সরাসরি তথ্য সরবরাহ করে।
         </p>

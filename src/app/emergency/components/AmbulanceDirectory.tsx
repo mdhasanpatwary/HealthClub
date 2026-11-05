@@ -150,7 +150,8 @@ export function AmbulanceDirectory({
         <div className="space-y-1">
           <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white flex items-center gap-2">
             <Truck className="h-4 w-4 text-primary" />
-            ২৪/৭ ফেনী জরুরি অ্যাম্বুলেন্স সেবা
+            <span>২৪/৭ ফেনী জরুরি অ্যাম্বুলেন্স সেবা</span>
+            <span className="text-xs font-semibold text-primary hidden sm:inline">(Ambulance in Feni)</span>
           </h3>
           <p className="text-xs text-muted-foreground">
             ফেনী ও মহাসড়কে জরুরি রোগীর জন্য আইসিইউ, এসি, নন-এসি ও ফ্রিজিং অ্যাম্বুলেন্সের সরাসরি যোগাযোগ নম্বর।

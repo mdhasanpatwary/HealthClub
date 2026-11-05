@@ -18,16 +18,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "দৈনিক পানির চাহিদা ক্যালকুলেটর: ওজন অনুযায়ী কত লিটার পানি প্রয়োজন | হেলথ ক্লাব",
+  title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla [হাইড্রেশন গাইড]",
   description:
-    "আপনার শরীরের ওজন, শারীরিক পরিশ্রম ও বর্তমান আবহাওয়ার ওপর ভিত্তি করে দৈনিক ঠিক কত লিটার ও কত গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন। ফ্রি ওয়াটার ইনটেক টুল।",
+    "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/water-intake-calculator`,
   },
   openGraph: {
-    title: "বাংলা দৈনিক পানির চাহিদা ক্যালকুলেটর - হেলথ ক্লাব",
+    title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla - হেলথ ক্লাব",
     description:
-      "ওজন ও পরিশ্রম অনুযায়ী দিনে কত লিটার পানি খাওয়া উচিত তা জেনে নিন। কিডনি সুরক্ষা ও হাইড্রেশনের ফ্রি ডিজিটাল হেলথ টুল।",
+      "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
     url: `${SITE_URL}/health-tools/water-intake-calculator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "দৈনিক পানির চাহিদা ক্যালকুলেটর - হেলথ ক্লাব",
-    description: "ওজন অনুযায়ী সঠিক পানির পরিমাণ হিসাব করার ফ্রি টুল।",
+    title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla - হেলথ ক্লাব",
+    description:
+      "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -79,7 +80,10 @@ export default function WaterIntakeCalculatorPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            দৈনিক পানির চাহিদা ক্যালকুলেটর
+            দৈনিক পানির চাহিদা ক্যালকুলেটর{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-cyan-600 dark:text-cyan-400 font-bold mt-1">
+              (Water Intake Calculator in Bangla)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

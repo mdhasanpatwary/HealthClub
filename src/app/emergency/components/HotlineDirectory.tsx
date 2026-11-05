@@ -60,7 +60,10 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 space-y-1">
         <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white flex items-center gap-2">
           <PhoneCall className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-          ফেনীর জরুরি হটলাইন ও মেডিকেল হেল্পলাইন নম্বর
+          <span>ফেনীর জরুরি হটলাইন ও মেডিকেল হেল্পলাইন নম্বর</span>
+          <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 hidden sm:inline">
+            (Emergency Hotlines in Feni)
+          </span>
         </h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
           হাসপাতাল জরুরি বিভাগ, অক্সিজেন সিলিন্ডার হোম ডেলিভারি, ফায়ার সার্ভিস, পুলিশ ও সরকারি স্বাস্থ্য বাতায়ন নম্বরে এক ক্লিকে সরাসরি কল করুন।

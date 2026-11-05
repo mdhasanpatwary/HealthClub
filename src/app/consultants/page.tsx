@@ -19,12 +19,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on doctor updates)
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogTitle = "ফেনী ডাক্তার তালিকা ও সিরিয়াল ২০২৬ | Feni Doctor List & Chamber Schedule | হেলথ ক্লাব";
-  const ogDesc = "ফেনীর সেরা মেডিসিন, গাইনী, শিশু, হৃদরোগ ও কিডনি বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল, রোগী দেখার সময় এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।";
+  const ogTitle = "ফেনী ডাক্তার তালিকা ২০২৬ | Feni Doctor List & Chamber Schedule [সিরিয়াল ও ভিজিট ফি]";
+  const ogDesc = "ফেনী ডাক্তার তালিকা (Feni Doctor List): মেডিসিন, গাইনী, শিশু ও হৃদরোগ বিশেষজ্ঞ ডাক্তারের চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন। টেস্টে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {
-    title: "ফেনী ডাক্তার তালিকা ও সিরিয়াল ২০২৬ | Feni Doctor List & Chamber Schedule",
-    description: "ফেনী ডাক্তার তালিকা, ফেনী সদর ও উপজেলা ভিত্তিক চেম্বার সময়সূচী, ডাক্তার সিরিয়াল এবং অ্যাপয়েন্টমেন্ট তথ্য। ফেনীর বিশেষজ্ঞ ডাক্তারদের মেডিসিন, গাইনী, শিশু, হৃদরোগ এবং ডায়াগনস্টিক সহযোগী সেবা খুঁজুন।",
+    title: "ফেনী ডাক্তার তালিকা ২০২৬ | Feni Doctor List & Chamber Schedule [সিরিয়াল ও ভিজিট ফি]",
+    description: ogDesc,
     alternates: {
       canonical: `${SITE_URL}/consultants`,
     },
@@ -114,7 +114,10 @@ export default async function ConsultantsPage() {
             <span>ফেনী ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি</span>
           </div>
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white tracking-tight">
-            ফেনী ডাক্তার তালিকা ও সিরিয়াল বুকিং ডিরেক্টরি
+            ফেনী ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Feni Doctor List & Chamber Schedule)
+            </span>
           </h1>
           <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             ফেনীর সকল হাসপাতালের বিশেষজ্ঞ ডাক্তারদের তালিকা, চেম্বার শিডিউল, রোগী দেখার সময়সূচী এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।

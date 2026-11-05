@@ -4416,3 +4416,225 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Passed ESLint (`npm run lint`, 0 errors, 0 warnings).
        - Passed Automated GEO/AEO/SEO Audit Suite (`npm run audit:geo`, 100% compliant across 1073 source files).
 
+
+---
+
+## 🎯 Phase 40: English & Bilingual Keyword SERP Ranking Recovery (গুগল ইনডেক্সিং কিন্তু ইংরেজি কিওয়ার্ডে র‍্যাংক না করার সমস্যা সমাধান)
+
+> ### ⚡ Background & Root Cause Analysis
+> **Core Finding**: গুগল সার্চে প্ল্যাটফর্মের বিভিন্ন পাবলিক পেজ সফলভাবে ইনডেক্স (`Indexed`) হওয়া সত্ত্বেও যখন ব্যবহারকারীরা ইংরেজিতে লোকাল সার্চ করেন (যেমন: *"ambulance in feni"*, *"feni doctor list"*, *"diagnostic tests in feni"*, *"feni hospital list"*, *"emergency hotlines in feni"*), সাইটটি গুগলের শীর্ষ ৪০ ফলাফলের মধ্যে দৃশ্যমান হয় না।
+>
+> **The 5 Systematic Deficiencies Identified Across The Codebase**:
+> 1. **Meta Title English Deficiency**: টাইটেল ১০০% বাংলায় সীমাবদ্ধ অথবা কোনো ইংরেজি লোকাল কুয়েরি কিওয়ার্ড (`in Feni`, `in Feni Sadar`) অন্তর্ভুক্ত নেই।
+> 2. **Meta Description 100% Bengali & Zero Entity Inclusion**: মেটা ডেসক্রিপশনে ইংরেজি অক্ষরের উপস্থিতি শূন্য। ফলে গুগল ইংরেজি সার্চ কোয়েরির ক্ষেত্রে কোনো কিওয়ার্ড বোল্ড করতে পারে না এবং পেজটিকে শুধুমাত্র বাংলা ভাষাভাষী কোয়েরির ক্যাটাগরিতে ফেলে দেয়।
+> 3. **`<h1>` Tag Zero English Match**: প্রধান `<h1>` হেডিংটিতে কোনো ইংরেজি টার্ম বা বাইলিঙ্গুয়াল সাবটাইটেল নেই। অ্যালগরিদম `<h1>` থেকে প্রধান প্রাসঙ্গিকতা নির্ধারণ করে।
+> 4. **BLUF / Quick Answer English Absence**: ডিরেক্ট আনসার ক্যাপসুল সম্পূর্ণ বাংলায় হওয়ায় গুগল AI ওভারভিউ ও পজিশন-জিরো স্নিপেট ইংরেজি প্রশ্নের ক্ষেত্রে ডেটা এক্সট্রাক্ট করতে পারে না।
+> 5. **Internal Link Anchor Text Deficiency**: ওয়েবসাইটের ইন্টারনাল লিংকগুলো শুধুমাত্র বাংলা অ্যাঙ্কর টেক্সটে থাকায় গুগলের কাছে ইংরেজি কিওয়ার্ডের অথোরিটি সিগন্যাল পৌঁছায় না।
+
+---
+
+- [x] **TODO-395**: **Emergency Ambulance & Fleet Directory English Keyword Optimization (`/emergency/ambulances`)**
+  - **Priority**: High (P1 - Urgent Emergency Search Intent)
+  - **Target Keywords**: `"ambulance in feni"`, `"feni ambulance number"`, `"feni ambulance service"`, `"icu ambulance feni"`, `"feni to dhaka ambulance fare"`, `"mohipal ambulance feni"`
+  - **Files**: `src/app/emergency/ambulances/page.tsx`, `src/app/emergency/components/AmbulanceDirectory.tsx`
+  - **Current Deficiencies**:
+    - Meta Description ১০০% বাংলায় (`ফেনীর ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবা: আইসিইউ (ICU), এসি...`), কোনো ইংরেজি কিওয়ার্ড নেই।
+    - প্রধান `<h1>` ১০০% বাংলায় (`ফেনী জরুরি অ্যাম্বুলেন্স সার্ভিস ও ড্রাইভার তালিকা`), শূন্য ইংরেজি ম্যাচ।
+    - BLUF ক্যাপসুলে কোনো ইংরেজি কুইক গাইড নেই।
+    - ডিরেক্টরির `<h2>` হেডিং `sr-only` দিয়ে স্ক্রিন থেকে লুকানো।
+    - Schema.org JSON-LD-তে `alternateName: "24/7 Emergency Ambulance Service in Feni"` এবং ইংরেজি ডেসক্রিপশন মিসিং।
+  - **Deliverables & Action Items**:
+    1. **Bilingual Meta Title**: `ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni [আইসিইউ ও এসি অ্যাম্বুলেন্স]`
+    2. **Bilingual 140–155 Char Meta Description**: `ফেনী অ্যাম্বুলেন্স সার্ভিস (Ambulance in Feni): ২৪/৭ আইসিইউ, এসি ও ফ্রিজার অ্যাম্বুলেন্স চালকদের সরাসরি মোবাইল নম্বর। ফেনী সদর ও হাইওয়েতে তাৎক্ষণিক কল করুন।` (Includes `Ambulance in Feni`)
+    3. **Bilingual H1**: `ফেনী জরুরি অ্যাম্বুলেন্স সার্ভিস (24/7 Emergency Ambulance Service in Feni)`
+    4. **Bilingual BLUF Capsule**: বাংলা কুইক আনসারের সাথে যুক্ত করুন: *"Quick English Guide: Looking for emergency ambulance service in Feni? Health Club provides verified direct contact numbers for 24/7 ICU, AC, non-AC, and freezing mortuary ambulances across Feni Sadar, Mohipal Highway, and all upazilas."*
+    5. **Visible H2**: `ফেনী অ্যাম্বুলেন্স ফ্লিট ও চালক তালিকা (Ambulance Fleet & Drivers in Feni)`
+    6. **Schema JSON-LD**: `alternateName` ও বাইলিঙ্গুয়াল ডেসক্রিপশন ইনজেকশন।
+
+---
+
+- [x] **TODO-396**: **Feni Emergency Hotlines & Central Emergency Hub English Keyword Optimization (`/emergency/hotlines`, `/emergency`)**
+  - **Priority**: High (P1 - High-Intent Medical Lifeline)
+  - **Target Keywords**: `"feni emergency hotlines"`, `"feni hospital emergency number"`, `"feni sadar hospital phone number"`, `"emergency oxygen cylinder feni"`, `"feni fire service contact"`, `"emergency services in feni"`
+  - **Files**: `src/app/emergency/hotlines/page.tsx`, `src/app/emergency/page.tsx`, `src/app/emergency/components/HotlineDirectory.tsx`
+  - **Current Deficiencies**:
+    - `/emergency/hotlines`: টাইটেল ১০০% বাংলায় (`ফেনী জরুরি হটলাইন নম্বর ও ২৪/৭ সরকারি-বেসরকারি মেডিকেল হেল্পলাইন`), ডেসক্রিপশন ও H1-এ শূন্য ইংরেজি কিওয়ার্ড।
+    - `/emergency`: টাইটেল ১০০% বাংলায় (`ফেনী রক্তদাতা, ২৪/৭ আইসিইউ অ্যাম্বুলেন্স ও জরুরি স্বাস্থ্য সেবা`), ডেসক্রিপশনে কোনো ইংরেজি নেই, H1 সম্পূর্ণ বাংলায়।
+  - **Deliverables & Action Items**:
+    1. **`/emergency/hotlines` Meta Title**: `ফেনী জরুরি হটলাইন নম্বর ২০২৬ | Emergency Hotlines & Helplines in Feni [হাসপাতাল ও অক্সিজেন]`
+    2. **`/emergency/hotlines` Description**: `ফেনী জরুরি হটলাইন (Emergency Hotlines in Feni): ২৫০ শয্যা সদর হাসপাতাল, অক্সিজেন সিলিন্ডার, ফায়ার সার্ভিস ও পুলিশের সরাসরি ফোন নম্বর ডিরেক্টরি।`
+    3. **`/emergency/hotlines` Bilingual H1**: `ফেনী জরুরি হটলাইন ও হেল্পলাইন ডিরেক্টরি (Emergency Hotlines in Feni)`
+    4. **`/emergency` Meta Title**: `ফেনী জরুরি স্বাস্থ্য সেবা ও মেডিকেল সহায়তা | 24/7 Emergency Services in Feni`
+    5. **`/emergency` Description**: `ফেনী জরুরি স্বাস্থ্য সেবা (Emergency Services in Feni): রক্তদাতা, ২৪/৭ অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার ও সদর হাসপাতাল জরুরি বিভাগের সরাসরি হটলাইন।`
+    6. **`/emergency` Bilingual H1**: `ফেনী জরুরি স্বাস্থ্য সেবা ও তাৎক্ষণিক সহায়তা কেন্দ্র (Emergency Services in Feni)`
+    7. **Schema.org Updates**: ইনজেক্ট করুন `alternateName: "Emergency Hotlines & Medical Helplines in Feni"` ও `Emergency Services Hub Feni`।
+
+---
+
+- [x] **TODO-397**: **Feni Doctor Directory & 6 Upazila Landing Pages English Keyword Optimization (`/consultants`, `/consultants/location/[upazila]`)**
+  - **Priority**: High (P1 - Core Doctor Search Intent)
+  - **Target Keywords**: `"feni doctor list"`, `"doctors in feni"`, `"feni doctor serial number"`, `"feni sadar doctor list"`, `"chhagalnaiya doctor list"`, `"daganbhuiyan doctor list"`, `"sonagazi doctor list"`, `"parshuram doctor list"`, `"fulgazi doctor list"`
+  - **Files**: `src/app/consultants/page.tsx`, `src/data/feniLocations.ts`, `src/app/consultants/location/[upazila]/page.tsx`
+  - **Current Deficiencies**:
+    - `/consultants`: ডেসক্রিপশন ১০০% বাংলায় (`ফেনী ডাক্তার তালিকা, ফেনী সদর ও উপজেলা ভিত্তিক চেম্বার সময়সূচী...`), কোনো ইংরেজি এনটিটি নেই। প্রধান `<h1>` সম্পূর্ণ বাংলায় (`ফেনী ডাক্তার তালিকা ও সিরিয়াল বুকিং ডিরেক্টরি`)।
+    - `/consultants/location/[upazila]`: `feniLocations.ts`-এ ৬টি উপজেলার সবগুলোর `metaTitleBn`, `metaDescriptionBn`, এবং `heroHeadlineBn` ১০০% বাংলায় সীমাবদ্ধ (যেমন: `"ফেনী সদর ডাক্তার তালিকা | বিশেষজ্ঞ ডাক্তারের চেম্বার..."`), ফলে ইংরেজি সার্চ কুয়েরি `"feni sadar doctor list"`-এ পেজটি পিছিয়ে থাকে।
+  - **Deliverables & Action Items**:
+    1. **`/consultants` Description**: `ফেনী ডাক্তার তালিকা (Feni Doctor List): মেডিসিন, গাইনী, শিশু, হৃদরোগ বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, রোগী দেখার সময় ও সরাসরি সিরিয়াল হটলাইন।`
+    2. **`/consultants` Bilingual H1**: `ফেনী ডাক্তার তালিকা ও সিরিয়াল ডিরেক্টরি (Feni Doctor List & Chamber Schedule)`
+    3. **`feniLocations.ts` Updates for All 6 Upazilas**:
+       - **Feni Sadar**:
+         - Title: `ফেনী সদর ডাক্তার তালিকা ২০২৬ | Feni Sadar Doctor List [চেম্বার ও সরাসরি সিরিয়াল]`
+         - Description: `ফেনী সদর ডাক্তার তালিকা (Feni Sadar Doctor List): ট্রাঙ্ক রোড, এসএসকে রোড ও হাসপাতাল রোডের বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল ও সিরিয়াল নম্বর।`
+         - H1: `ফেনী সদর ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি (Feni Sadar Doctor List)`
+       - **Chhagalnaiya**:
+         - Title: `ছাগলনাইয়া ডাক্তার তালিকা ২০২৬ | Chhagalnaiya Doctor List [চেম্বার ও সিরিয়াল]`
+         - Description: `ছাগলনাইয়া ডাক্তার তালিকা (Chhagalnaiya Doctor List): রোগীদের জন্য ফেনীর শীর্ষ বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন।`
+         - H1: `ছাগলনাইয়ার রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Chhagalnaiya Doctor List)`
+       - **Daganbhuiyan**:
+         - Title: `দাগনভূঞা ডাক্তার তালিকা ২০২৬ | Daganbhuiyan Doctor List [চেম্বার ও সিরিয়াল]`
+         - Description: `দাগনভূঞা ডাক্তার তালিকা (Daganbhuiyan Doctor List): দাগনভূঞার রোগীদের জন্য ফেনী শহরের বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও সিরিয়াল গাইড।`
+         - H1: `দাগনভূঞার রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Daganbhuiyan Doctor List)`
+       - **Sonagazi**:
+         - Title: `সোনাগাজী ডাক্তার তালিকা ২০২৬ | Sonagazi Doctor List [চেম্বার ও সিরিয়াল]`
+         - Description: `সোনাগাজী ডাক্তার তালিকা (Sonagazi Doctor List): সোনাগাজীর রোগীদের জন্য ফেনী সদর ও ট্রাঙ্ক রোডের বিশেষজ্ঞ ডাক্তারদের চেম্বার সময়সূচী।`
+         - H1: `সোনাগাজীর রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Sonagazi Doctor List)`
+       - **Parshuram**:
+         - Title: `পরশুরাম ডাক্তার তালিকা ২০২৬ | Parshuram Doctor List [চেম্বার ও সিরিয়াল]`
+         - Description: `পরশুরাম ডাক্তার তালিকা (Parshuram Doctor List): পরশুরাম এলাকার রোগীদের জন্য ফেনী সদরের বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও সিরিয়াল।`
+         - H1: `পরশুরামের রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Parshuram Doctor List)`
+       - **Fulgazi**:
+         - Title: `ফুলগাজী ডাক্তার তালিকা ২০২৬ | Fulgazi Doctor List [চেম্বার ও সিরিয়াল]`
+         - Description: `ফুলগাজী ডাক্তার তালিকা (Fulgazi Doctor List): ফুলগাজী এলাকার রোগীদের জন্য ফেনী শহরের বিশেষজ্ঞ ডাক্তারের চেম্বার ও সিরিয়াল হটলাইন।`
+         - H1: `ফুলগাজীর রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Fulgazi Doctor List)`
+
+---
+
+- [x] **TODO-398**: **Partner Hospitals Hub & 3 Category Pages English Keyword Optimization (`/partner-hospitals`, `/partner-hospitals/category/[type]`)**
+  - **Priority**: High (P1 - Hospital & Diagnostic Center Queries)
+  - **Target Keywords**: `"feni hospital list"`, `"diagnostic center in feni"`, `"hospitals in feni"`, `"feni private hospital list"`, `"feni diagnostic center list"`, `"feni model pharmacy"`
+  - **Files**: `src/app/partner-hospitals/page.tsx`, `src/data/partnerCategorySeoData.ts`, `src/app/partner-hospitals/category/[type]/page.tsx`
+  - **Current Deficiencies**:
+    - `/partner-hospitals`: মেটা ডেসক্রিপশন ১০০% বাংলায় (`ফেনী সদর, এসএসকে রোড, ট্রাঙ্ক রোড...`), কোনো ইংরেজি কিওয়ার্ড নেই। H1 সম্পূর্ণ বাংলায় (`পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (ফেনী)`).
+    - `partnerCategorySeoData.ts`: ৩টি ক্যাটাগরির (`hospital`, `diagnostic`, `pharmacy`) প্রতিটির `metaTitleBn`, `metaDescriptionBn`, এবং `h1TitleBn` সম্পূর্ণ বাংলায় সীমাবদ্ধ (যেমন: `"ফেনী সদর পার্টনার হাসপাতাল তালিকা | কেবিন, ভর্তি..."`), কোনো ইংরেজি নেই।
+  - **Deliverables & Action Items**:
+    1. **`/partner-hospitals` Description**: `ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (Feni Hospital & Diagnostic Center List): ফেনী সদরের পার্টনার হাসপাতাল, ল্যাব ও ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।`
+    2. **`/partner-hospitals` Bilingual H1**: `পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (Feni Hospital & Diagnostic Center List)`
+    3. **`partnerCategorySeoData.ts` Updates**:
+       - **Category `hospital`**:
+         - Title: `ফেনী সদর পার্টনার হাসপাতাল তালিকা ২০২৬ | Private Hospitals in Feni [১০-৩০% মেম্বার ছাড়]`
+         - Description: `ফেনী সদর পার্টনার হাসপাতাল (Private Hospitals in Feni): অনুমোদিত বেসরকারি হাসপাতালের তালিকা। কেবিন ভাড়া ও অপারেশনে পান ১০-৩০% মেম্বার ছাড়।`
+         - H1: `পার্টনার হাসপাতাল তালিকা (Private Hospitals in Feni Sadar)`
+       - **Category `diagnostic`**:
+         - Title: `ফেনী ডায়াগনস্টিক সেন্টার ও ল্যাব ২০২৬ | Diagnostic Centers in Feni [১০-৩০% মেম্বার ছাড়]`
+         - Description: `ফেনী ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাব (Diagnostic Centers in Feni): রক্ত পরীক্ষা, এক্স-রে, ইউএসজি ও সিটি স্ক্যানে পান ১০-৩০% মেম্বার ছাড়।`
+         - H1: `পার্টনার ডায়াগনস্টিক ও ল্যাব তালিকা (Diagnostic Centers in Feni Sadar)`
+       - **Category `pharmacy`**:
+         - Title: `ফেনী মডেল ফার্মেসি তালিকা ২০২৬ | Model Pharmacies in Feni [জেনুইন ঔষধে ছাড়]`
+         - Description: `ফেনী মডেল ফার্মেসি (Model Pharmacies in Feni): অনুমোদিত পার্টনার ফার্মেসির তালিকা। হেলথ ক্লাব মেম্বার কার্ডে জেনুইন ঔষধে বিশেষ ডিসকাউন্ট পান।`
+         - H1: `পার্টনার মডেল ফার্মেসি তালিকা (Model Pharmacies in Feni Sadar)`
+
+---
+
+- [x] **TODO-399**: **Diagnostic Tests Catalog & Cost Calculator English Keyword Optimization (`/tests`, `/tools/test-calculator`)**
+  - **Priority**: High (P1 - High-Value Diagnostic Searches)
+  - **Target Keywords**: `"diagnostic test in feni"`, `"feni diagnostic lab test price"`, `"blood test cost in feni"`, `"mri in feni"`, `"ct scan price in feni"`, `"diagnostic test cost calculator"`
+  - **Files**: `src/app/tests/page.tsx`, `src/app/tools/test-calculator/page.tsx`
+  - **Current Deficiencies**:
+    - `/tests`: মেটা ডেসক্রিপশন ১০০% বাংলায় (`ফেনী সদরে সিবিসি, ব্লাড সুগার...`), কোনো ইংরেজি টেস্টের নাম বা লোকেশন নেই। H1 সম্পূর্ণ বাংলায় (`ডায়াগনস্টিক টেস্ট ক্যাটালগ ও পরীক্ষার প্রস্তুতি নির্দেশিকা`)। BLUF ক্যাপসুল সম্পূর্ণ বাংলায়।
+    - `/tools/test-calculator`: টাইটেল ১০০% বাংলায় (`ডায়াগনস্টিক টেস্ট খরচ ও মেম্বার সেভিংস ক্যালকুলেটর | হেলথ ক্লাব`), ডেসক্রিপশন সম্পূর্ণ বাংলায়।
+  - **Deliverables & Action Items**:
+    1. **`/tests` Description**: `ডায়াগনস্টিক টেস্ট ক্যাটালগ (Diagnostic Tests in Feni): সিবিসি, রক্ত পরীক্ষা, ইউএসজি, সিটি স্ক্যান ও এমআরআই টেস্টের প্রস্তুতি ও বাজারদর। মেম্বারদের ১০-৩০% ছাড়।`
+    2. **`/tests` Bilingual H1**: `ডায়াগনস্টিক টেস্ট ক্যাটালগ ও পরীক্ষার প্রস্তুতি (Diagnostic Tests in Feni & Lab Cost Guide)`
+    3. **`/tests` Bilingual BLUF**: যুক্ত করুন ইংরেজি গাইড: *"Quick English Guide: In Feni Sadar, essential blood tests (CBC, FBS, Creatinine, Lipid Profile) and advanced radiology (USG, CT Scan, 1.5T MRI) are available at verified diagnostic labs with 10-30% member discount through Health Club."*
+    4. **`/tools/test-calculator` Title**: `ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni`
+    5. **`/tools/test-calculator` Description**: `ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর (Diagnostic Test Cost Calculator in Feni): প্যাথলজি ও রেডিওলজি পরীক্ষার নিয়মিত বাজারদর ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।`
+    6. **`/tools/test-calculator` Bilingual H1**: `ডায়াগনস্টিক টেস্ট খরচ ও সেভিংস ক্যালকুলেটর (Diagnostic Test Cost Calculator in Feni)`
+
+---
+
+- [x] **TODO-400**: **Medicines Library & Symptoms Navigator English Keyword Optimization (`/medicines`, `/symptoms`)**
+  - **Priority**: Medium (P2 - Medical Information Queries)
+  - **Target Keywords**: `"medicine guide bangladesh"`, `"bangladesh medicine dosage rules"`, `"generic medicines bd"`, `"symptoms checker bangladesh"`, `"chest pain doctor in feni"`, `"symptom navigator bd"`
+  - **Files**: `src/app/medicines/page.tsx`, `src/app/symptoms/page.tsx`
+  - **Current Deficiencies**:
+    - `/medicines`: টাইটেল ১০০% বাংলায় (`ওষুধের ব্যবহার, সঠিক ডোজ ও পার্শ্বপ্রতিক্রিয়া গাইড`), ডেসক্রিপশনে কোনো ইংরেজি নেই, H1 সম্পূর্ণ বাংলায়।
+    - `/symptoms`: টাইটেল ১০০% বাংলায় (`লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও ক্লিনিক্যাল রেড-ফ্ল্যাগ গাইড | হেলথ ক্লাব`), ডেসক্রিপশনে কোনো ইংরেজি নেই, H1 সম্পূর্ণ বাংলায়।
+  - **Deliverables & Action Items**:
+    1. **`/medicines` Title**: `ওষুধের ব্যবহার ও সঠিক ডোজ গাইড ২০২৬ | Medicine Guide Bangladesh (BD Drug Index)`
+    2. **`/medicines` Description**: `ওষুধ গাইড (Medicine Guide Bangladesh): বাংলাদেশে বহুল ব্যবহৃত ওষুধের জেনেরিক তথ্য, সঠিক ডোজ, খাবার নিয়ম ও পার্শ্বপ্রতিক্রিয়া সম্পর্কে বিস্তারিত জানুন।`
+    3. **`/medicines` Bilingual H1**: `ওষুধের সঠিক ব্যবহার, ডোজ ও পার্শ্বপ্রতিক্রিয়া গাইড (Medicine Guide Bangladesh)`
+    4. **`/symptoms` Title**: `লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার গাইড ২০২৬ | Symptoms Checker & Specialist Doctor Guide`
+    5. **`/symptoms` Description**: `লক্ষণ দেখে ডাক্তার (Symptoms Checker Bangladesh): বুকে ব্যথা, শ্বাসকষ্ট, পেটে ব্যথাসহ বিভিন্ন উপসর্গে কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও জরুরি রেড-ফ্ল্যাগ জানুন।`
+    6. **`/symptoms` Bilingual H1**: `লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও রেড-ফ্ল্যাগ গাইড (Symptoms Checker & Specialist Doctor Guide)`
+
+---
+
+- [x] **TODO-401**: **Health Tools & Calculators Hub English Keyword Optimization (`/health-tools`, `/health-tools/*`)**
+  - **Priority**: Medium (P2 - Health Tool Searches)
+  - **Target Keywords**: `"health tools feni"`, `"free health calculators bangladesh"`, `"bmi calculator bangla"`, `"pregnancy calculator bangla"`, `"water intake calculator"`, `"calorie calculator bangla"`
+  - **Files**: `src/app/health-tools/page.tsx`, `src/app/health-tools/bmi-calculator/page.tsx`, `src/app/health-tools/pregnancy-calculator/page.tsx`, `src/app/health-tools/calorie-calculator/page.tsx`, `src/app/health-tools/water-intake-calculator/page.tsx`, `src/app/health-tools/blood-pressure-evaluator/page.tsx`
+  - **Current Deficiencies**:
+    - `/health-tools` এবং সাব-ক্যালকুলেটর পেজগুলোর টাইটেল ও ডেসক্রিপশন প্রধানত বাংলায় সীমাবদ্ধ, ফলে ইংরেজি সার্চ কোয়েরি যেমন `"bmi calculator bangla"` বা `"pregnancy due date calculator bangladesh"`-এ সার্চ ইঞ্জিন পর্যাপ্ত ইংরেজি রিলেভেন্স পায় না।
+  - **Deliverables & Action Items**:
+    1. **`/health-tools` Title**: `ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Interactive Health Calculators & Assessment Tools`
+    2. **`/health-tools` Description**: `স্বাস্থ্য ক্যালকুলেটর (Health Calculators Bangladesh): বিএমআই, রক্তচাপ ও ডায়াবেটিস মূল্যায়ন, দৈনিক পানির চাহিদা ও গর্ভকালীন ইডিডি হিসাবের ফ্রি টুলস।`
+    3. **`/health-tools` Bilingual H1**: `ইন্টারেক্টিভ হেলথ ক্যালকুলেটরস (Interactive Health Calculators & Tools)`
+    4. **Sub-Calculators**:
+       - `bmi-calculator`: `বাংলা বিএমআই ক্যালকুলেটর | BMI Calculator Bangladesh [উচ্চতা অনুযায়ী আদর্শ ওজন]`
+       - `pregnancy-calculator`: `গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর | Pregnancy Due Date (EDD) Calculator Bangladesh`
+       - `calorie-calculator`: `দৈনিক ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator Bangladesh`
+       - `water-intake-calculator`: `পানির চাহিদা ক্যালকুলেটর | Daily Water Intake Calculator Bangladesh`
+       - `blood-pressure-evaluator`: `রক্তচাপ ও ডায়াবেটিস মূল্যায়ন | Blood Pressure & Diabetes Evaluator Bangladesh`
+
+---
+
+- [x] **TODO-402**: **Emergency First Aid, Public Portals, Brand & Registration English Keyword Alignment**
+  - **Priority**: Medium (P2 - Conversational Brand & Enlistment Queries)
+  - **Target Keywords**: `"health club feni"`, `"feni first aid guide"`, `"health club feni membership"`, `"health club feni contact"`, `"doctor registration feni"`, `"become partner hospital feni"`
+  - **Files**: `src/app/emergency/first-aid/page.tsx`, `src/app/emergency/first-aid/firstAidSeo.ts`, `src/components/landing/LandingHero.tsx`, `src/app/membership/page.tsx`, `src/app/contact/page.tsx`, `src/app/become-partner/page.tsx`, `src/app/doctor-registration/page.tsx`, `src/app/blog/page.tsx`, `src/app/shop/page.tsx`
+  - **Current Deficiencies**:
+    - `/emergency/first-aid`: টাইটেল ও ডেসক্রিপশন ১০০% বাংলায় (`জরুরি প্রাথমিক চিকিৎসা, বিষক্রিয়া...`), H1 সম্পূর্ণ বাংলায়।
+    - হোমপেজ `LandingHero.tsx`: H1-এ ব্র্যান্ড নাম `Health Club Feni` অনুপস্থিত।
+    - `/membership`: টাইটেল ও ডেসক্রিপশন ১০০% বাংলায় (`মেম্বারশিপ প্ল্যান ও ফ্রি রেজিস্ট্রেশন`).
+    - `/contact`: টাইটেল ১০০% বাংলায় (`যোগাযোগ করুন - হটলাইন ও অফিস`).
+    - `/become-partner` ও `/doctor-registration`: ১০০% বাংলা মেটা টাইটেল ও ডেসক্রিপশন।
+    - `/blog`: H1 সম্পূর্ণ বাংলায় (`স্বাস্থ্যসেবা ব্লগ ও হাসপাতাল গাইড`).
+    - `/shop`: টাইটেল ও H1 সম্পূর্ণ বাংলায় (`হেলথ ক্লাব শপ - জরুরি মেডিকেল ডিভাইস...`).
+  - **Deliverables & Action Items**:
+    1. **`/emergency/first-aid`**:
+       - Title: `জরুরি প্রাথমিক চিকিৎসা ও ট্রমা প্রটোকল | Emergency First Aid Guide in Feni`
+       - Description: `জরুরি প্রাথমিক চিকিৎসা (Emergency First Aid Guide in Feni): সাপে কাটা, আগুনে পোড়া, পানিতে ডোবা ও বিষক্রিয়ায় জীবনরক্ষাকারী জরুরি পদক্ষেপ ও প্রটোকল।`
+       - Bilingual H1: `জরুরি প্রাথমিক চিকিৎসা ও ট্রমা প্রটোকল (Emergency First Aid & Trauma Protocols)`
+    2. **Homepage H1 (`LandingHero.tsx`)**:
+       - H1-এ ব্র্যান্ড ও লোকেশন সমন্বয়: `হেলথ ক্লাব ফেনী (Health Club Feni) - বিশেষজ্ঞ ডাক্তার, হাসপাতাল ও টেস্টে ১০-৩০% বিশেষ ছাড়`
+    3. **`/membership`**:
+       - Title: `মেম্বারশিপ প্ল্যান ও কার্ড রেজিস্ট্রেশন ২০২৬ | Health Club Feni Membership Plans`
+       - Description: `মেম্বারশিপ প্ল্যান (Health Club Feni Membership): ফ্রি ও প্রিমিয়াম মেম্বার কার্ডে ফেনীর সেরা হাসপাতাল, ডায়াগনস্টিক ল্যাব ও টেস্টে পান ১০-৩০% মেম্বার ছাড়।`
+       - Bilingual H1: `সাশ্রয়ী স্বাস্থ্য মেম্বারশিপ প্ল্যান (Health Club Feni Membership Plans)`
+    4. **`/contact`**:
+       - Title: `যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni`
+       - Description: `যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তা।`
+       - Bilingual H1: `আমাদের সাথে যোগাযোগ করুন (Contact Health Club Feni)`
+    5. **`/become-partner`**:
+       - Title: `পার্টনার অনবোর্ডিং পোর্টাল ২০২৬ | Become Partner Hospital in Feni | হেলথ ক্লাব`
+       - Description: `পার্টনার হোন (Become Partner Hospital in Feni): ফেনী সদর এলাকার হাসপাতাল, ডায়াগনস্টিক সেন্টার ও ফার্মেসির জন্য অফিশিয়াল নেটওয়ার্ক অনবোর্ডিং।`
+    6. **`/doctor-registration`**:
+       - Title: `ডাক্তার ও চেম্বার নিবন্ধন ২০২৬ | Doctor & Chamber Registration in Feni`
+       - Description: `ডাক্তার চেম্বার নিবন্ধন (Doctor Registration in Feni): ফেনীর চিকিৎসকদের জন্য ফ্রি চেম্বার তালিকাভুক্তি পোর্টাল। যুক্ত করুন ভিজিটিং শিডিউল ও সিরিয়াল।`
+    7. **`/blog`**:
+       - Description: `স্বাস্থ্যসেবা ব্লগ (Health Guide & Hospital Reviews in Feni): ফেনীর সেরা হাসপাতাল, টেস্ট ফি, ডাক্তার চেম্বার ও সাশ্রয়ী চিকিৎসার নির্ভরযোগ্য গাইড।`
+       - Bilingual H1: `স্বাস্থ্যসেবা ব্লগ ও হাসপাতাল গাইড (Health Guide & Hospital Reviews in Feni)`
+    8. **`/shop`**:
+       - Title: `মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ | Medical Equipment & Health Products Shop in Feni`
+       - Description: `হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই।`
+       - Bilingual H1: `হেলথ ক্লাব প্রোডাক্ট শপ (Medical Equipment Shop in Feni)`
+
+- [x] **TODO-300**: **Fix PWA Cache Clear Button Visibility & Stale Service Worker Auto-Update**
+  - **Priority**: High (P1 - PWA usability & cache-busting issue)
+  - **Files**: `src/components/layout/MobileNavDrawer.tsx`, `src/components/pwa/ClearCacheButton.tsx`, `src/components/pwa/PwaTracker.tsx`, `src/app/dashboard/components/DashboardProfileTab.tsx`, `src/app/offline/page.tsx`
+  - **Details**:
+    1. **Mobile Drawer Safe-Area Inset Fix (`MobileNavDrawer.tsx`)**: In standalone PWA mode, `viewportFit: cover` was causing the drawer footer to be hidden behind Android's physical navigation bar (48-56px) and iOS Home Indicator (34px) due to missing safe-area bottom padding. Added `pt-[var(--safe-area-top)]` and `pb-[calc(4.5rem+var(--safe-area-bottom))]`, and redesigned the footer as a prominent PWA utility card.
+    2. **Guaranteed Cache-Busting Reload (`ClearCacheButton.tsx`)**: Added URL query param cache-buster (`hc_cb`) with `window.location.replace` to prevent mobile webviews from serving cached HTTP document snapshots after cache clear.
+    3. **PWA Auto-Update Engine (`PwaTracker.tsx`)**: Added `controllerchange` listener and `visibilitychange`/`focus` listeners triggering `reg.update()`. This eliminates the stale PWA cache loop whenever new builds are deployed.
+    4. **Profile & Offline Page Cache Clear Access (`DashboardProfileTab.tsx`, `offline/page.tsx`)**: Added a dedicated "অ্যাপ ক্যাশ ও ডেটা নিয়ন্ত্রণ" card in member profile settings and added cache clear action to the offline reconnect page.
+    5. **Verification**: 0 TypeScript errors (`npm run typecheck`), 0 ESLint warnings (`npm run lint`), all touched files strictly under the 500-line limit.

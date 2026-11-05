@@ -34,7 +34,7 @@ export const revalidate = false; // Pure static SSG (zero ISR writes)
 export const metadata: Metadata = {
   title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Tests in Feni [১০-৩০% মেম্বার ছাড়]",
   description:
-    "ফেনী সদরে সিবিসি, ব্লাড সুগার, ক্রিয়েটিনিন, লিপিড প্রোফাইল, আল্ট্রাসাউন্ড, এমআরআই ও সিটি স্ক্যান টেস্টের বাজারদর ও প্রস্তুতি গাইড। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
+    "ডায়াগনস্টিক টেস্ট তালিকা (Diagnostic Tests in Feni): সিবিসি, ইউএসজি, সিটি স্ক্যান ও রক্তের পরীক্ষার সঠিক প্রস্তুতি ও খরচ। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
   alternates: {
     canonical: `${SITE_URL}/tests`,
   },
@@ -108,8 +108,10 @@ export default function TestsHubPage() {
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
-                ডায়াগনস্টিক টেস্ট ক্যাটালগ ও{" "}
-                <span className="gradient-text">পরীক্ষার প্রস্তুতি নির্দেশিকা</span>
+                ডায়াগনস্টিক টেস্ট ক্যাটালগ ও প্রস্তুতি গাইড{" "}
+                <span className="block text-xl sm:text-2xl lg:text-3xl text-primary font-bold mt-1">
+                  (Diagnostic Lab Tests & Price in Feni)
+                </span>
               </h1>
 
               <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">

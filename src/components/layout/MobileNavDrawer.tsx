@@ -80,7 +80,7 @@ export default function MobileNavDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Mobile Navigation Menu"
-        className={`fixed inset-0 z-50 min-[992px]:hidden flex flex-col bg-background/98 backdrop-blur-xl transition-all duration-300 ease-in-out ${
+        className={`fixed inset-0 z-50 min-[992px]:hidden flex flex-col bg-background/98 backdrop-blur-xl pt-[var(--safe-area-top,env(safe-area-inset-top,0px))] transition-all duration-300 ease-in-out ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
@@ -118,7 +118,7 @@ export default function MobileNavDrawer({
         </div>
 
         {/* Scrollable Navigation Body */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 space-y-5 pb-[calc(4.5rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))]">
           {isAdminMode ? (
             <MobileNavAdminLinks
               pathname={pathname}
@@ -276,11 +276,23 @@ export default function MobileNavDrawer({
             )}
 
             {/* PWA Utility & App Version Footer */}
-            <div className="pt-3 border-t border-border/50 flex items-center justify-between text-muted-foreground">
-              <span className="text-[11px] font-mono tracking-tight text-muted-foreground/80">
-                Health Club PWA
-              </span>
-              <ClearCacheButton onCleared={onClose} />
+            <div className="pt-3 border-t border-border/50">
+              <div className="rounded-xl border border-border/70 bg-muted/40 p-3 flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                    Health Club PWA
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    নতুন আপডেট পেতে ক্যাশ মুছুন
+                  </span>
+                </div>
+                <ClearCacheButton
+                  variant="outline"
+                  size="sm"
+                  onCleared={onClose}
+                  className="bg-background text-foreground hover:bg-muted font-medium border-border shadow-xs shrink-0"
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -18,16 +18,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল: ব্লাড প্রেসার ও সুগার চার্ট | হেলথ ক্লাব",
+  title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator [চার্ট ও নরমাল রেঞ্জ]",
   description:
-    "আপনার রক্তচাপ (BP) এবং খালি পেটে বা খাওয়ার পরের ব্লাড সুগার রিডিং লিখে তাৎক্ষণিকভাবে স্বাভাবিক, প্রি-ডায়াবেটিস নাকি হাই রিস্কে আছেন তা মূল্যায়ন করুন। ফ্রি অনলাইন টুল।",
+    "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/blood-pressure-evaluator`,
   },
   openGraph: {
-    title: "বাংলা রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল - হেলথ ক্লাব",
+    title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator - হেলথ ক্লাব",
     description:
-      "AHA ও ADA আন্তর্জাতিক মানদণ্ডে আপনার রক্তচাপ ও রক্তের শর্করার রিডিং যাচাই করুন। ফ্রি স্বাস্থ্য রিপোর্ট ও জীবনযাপন পরামর্শ।",
+      "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
     url: `${SITE_URL}/health-tools/blood-pressure-evaluator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল - হেলথ ক্লাব",
-    description: "স্বাভাবিক রক্তচাপ ও ব্লাড সুগার রিডিং যাচাইয়ের ফ্রি ডিজিটাল টুল।",
+    title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator - হেলথ ক্লাব",
+    description:
+      "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -80,7 +81,10 @@ export default function BloodPressureEvaluatorPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল
+            রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-rose-600 dark:text-rose-400 font-bold mt-1">
+              (Blood Pressure & Diabetes Evaluator)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

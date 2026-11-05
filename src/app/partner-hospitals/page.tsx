@@ -12,9 +12,9 @@ import { generatePartnerHospitalsHubJsonLd } from "./utils/hospitalJsonLd";
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on partner updates)
 
-const PAGE_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List | ১০-৩০% ছাড়";
-const OG_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List | হেলথ ক্লাব";
-const PAGE_DESC = "ফেনী সদর, এসএসকে রোড, ট্রাঙ্ক রোড, হাসপাতাল রোড ও আশেপাশের পার্টনার হাসপাতাল, প্যাথলজি ল্যাব, ডায়াগনস্টিক সেন্টার ও মডেল ফার্মেসির তালিকা। হেলথ ক্লাব মেম্বার কার্ডে পান ১০% থেকে ৩০% নিশ্চিত ডিসকাউন্ট।";
+const PAGE_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List [১০-৩০% মেম্বার ছাড়]";
+const OG_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List [১০-৩০% মেম্বার ছাড়]";
+const PAGE_DESC = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (Feni Hospital & Diagnostic Center List): ফেনী সদরের পার্টনার হাসপাতাল, ল্যাব ও ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।";
 
 export async function generateMetadata() {
   const pageTitle = PAGE_TITLE;
@@ -118,8 +118,10 @@ export default async function PartnerHospitalsPage() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার{" "}
-            <span className="text-primary">তালিকা (ফেনী)</span>
+            পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Feni Hospital & Diagnostic Center List)
+            </span>
           </h1>
 
           {/* Subtitle */}

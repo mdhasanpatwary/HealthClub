@@ -13,11 +13,15 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
 
 export async function generateMetadata() {
+  const title = "ফেনী জরুরি হটলাইন নম্বর ২০২৬ | Emergency Hotlines & Helplines in Feni [হাসপাতাল ও অক্সিজেন]";
+  const description = "ফেনী জরুরি হটলাইন (Emergency Hotlines in Feni): ২৫০ শয্যা সদর হাসপাতাল, অক্সিজেন সিলিন্ডার, ফায়ার সার্ভিস ও পুলিশের সরাসরি ফোন নম্বর ডিরেক্টরি।";
+  const canonicalUrl = `${SITE_URL}/emergency/hotlines`;
+
   return {
-    title: "ফেনী জরুরি হটলাইন নম্বর ও ২৪/৭ সরকারি-বেসরকারি মেডিকেল হেল্পলাইন",
-    description: "ফেনীর ২৪/৭ জরুরি হটলাইন ডিরেক্টরি: ফেনী ২৫০ শয্যা সদর হাসপাতাল জরুরি বিভাগ, জরুরি অক্সিজেন সিলিন্ডার হোম ডেলিভারি, রেড ক্রিসেন্ট ব্লাড ব্যাংক, ফায়ার সার্ভিস ও ৯৯৯ হেল্পলাইন।",
+    title,
+    description,
     alternates: {
-      canonical: `${SITE_URL}/emergency/hotlines`,
+      canonical: canonicalUrl,
     },
     keywords: [
       "feni emergency hotlines",
@@ -127,9 +131,10 @@ export default async function EmergencyHotlinesPage() {
       "@context": "https://schema.org",
       "@type": ["EmergencyService", "MedicalBusiness", "LocalBusiness"],
       name: "ফেনী জরুরি হটলাইন ও মেডিকেল হেল্পলাইন ডিরেক্টরি",
+      alternateName: "Emergency Hotlines & Medical Helplines in Feni",
       url: `${SITE_URL}/emergency/hotlines`,
       logo: `${SITE_URL}/images/member-card-logo.webp`,
-      description: "ফেনী জেলার জরুরি সরকারি ও বেসরকারি হটলাইন ডিরেক্টরি: সদর হাসপাতাল জরুরি বিভাগ, অক্সিজেন সিলিন্ডার, ফায়ার সার্ভিস ও রেড ক্রিসেন্ট হেল্পলাইন।",
+      description: "24/7 verified emergency medical helpline directory in Feni, Bangladesh: 250-bed Sadar Hospital ER, oxygen cylinders, blood banks, fire service, and national 999 hotline.",
       areaServed: "Feni, Bangladesh",
       telephone: formattedTel,
       priceRange: "Free / Public Emergency Hotline",
@@ -189,7 +194,10 @@ export default async function EmergencyHotlinesPage() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            ফেনী <span className="text-amber-600 dark:text-amber-500">জরুরি হটলাইন</span> ও হেল্পলাইন ডিরেক্টরি
+            ফেনী জরুরি হটলাইন ও হেল্পলাইন ডিরেক্টরি{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-amber-600 dark:text-amber-400 font-bold mt-1">
+              (Emergency Hotlines & Helplines in Feni)
+            </span>
           </h1>
 
           {/* Subtitle */}
@@ -200,7 +208,7 @@ export default async function EmergencyHotlinesPage() {
           {/* Direct Answer Capsule (BLUF - Bottom Line Up Front) for GEO & AEO */}
           <div
             id="hotlines-bluf"
-            className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-left space-y-2 shadow-xs"
+            className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-left space-y-2.5 shadow-xs"
           >
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               <PhoneCall className="h-3.5 w-3.5" />
@@ -208,6 +216,9 @@ export default async function EmergencyHotlinesPage() {
             </div>
             <p id="hotlines-summary" className="text-xs sm:text-sm text-foreground leading-relaxed font-medium">
               ফেনীতে যেকোনো জরুরি মুহূর্তে পুলিশের সহায়তার জন্য <strong>৯৯৯</strong>, সরকারি স্বাস্থ্য বাতায়ন ফ্রি ডাক্তারি পরামর্শের জন্য <strong>১৬২৬৩</strong>, ফেনী ২৫০ শয্যা জেনারেল হাসপাতালের জরুরি বিভাগের জন্য <strong>০৩৩১-৭৪০১১</strong>, এবং জরুরি অক্সিজেন সিলিন্ডার হোম ডেলিভারির জন্য <strong>০১৮১৫-৯৯৮৮৭৭</strong> নম্বরে সরাসরি যোগাযোগ করতে পারবেন।
+            </p>
+            <p className="text-xs text-muted-foreground border-t border-amber-500/20 pt-2 leading-relaxed">
+              <strong className="text-foreground">Quick English Guide:</strong> Looking for verified emergency hotlines in Feni? Dial 999 for national emergency police and fire services, 16263 for government health guidance, 0331-74011 for 250-Bed Feni Sadar Hospital emergency room, and 01815-998877 for rapid oxygen cylinder delivery.
             </p>
           </div>
 
@@ -236,9 +247,17 @@ export default async function EmergencyHotlinesPage() {
 
         {/* Hotlines Directory */}
         <section aria-labelledby="hotlines-directory-heading" className="space-y-4">
-          <h2 id="hotlines-directory-heading" className="sr-only">
-            ফেনী জরুরি হটলাইন তালিকা ও ফিল্টার
-          </h2>
+          <div className="space-y-1">
+            <h2 id="hotlines-directory-heading" className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+              জরুরি হটলাইন ও সরকারি হেল্পলাইন তালিকা{" "}
+              <span className="text-sm sm:text-base text-amber-600 dark:text-amber-400 font-semibold block sm:inline sm:ml-2">
+                (Emergency Hotlines & Services in Feni)
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              হাসপাতাল, অ্যাম্বুলেন্স, অক্সিজেন ও প্রশাসনিক জরুরি ফোন নম্বরে তাৎক্ষণিক কল করুন।
+            </p>
+          </div>
           <HotlineDirectory initialHotlines={hotlines} />
         </section>
 

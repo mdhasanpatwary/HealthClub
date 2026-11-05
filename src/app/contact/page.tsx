@@ -11,14 +11,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "যোগাযোগ করুন - হটলাইন ও অফিস",
-  description: "হেলথ ক্লাবের সাথে যোগাযোগ করুন। আমাদের ফোন নাম্বার, ইমেইল, অফিস ঠিকানা ও সাপোর্ট সেন্টার।",
+  title: "যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni",
+  description: "যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তার মাধ্যম।",
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
-    title: "যোগাযোগ করুন - হেলথ ক্লাব",
-    description: "মেম্বারশিপ অথবা পার্টনারশিপ সংক্রান্ত যেকোনো প্রশ্ন নিয়ে আমাদের সাথে কথা বলুন।",
+    title: "যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni",
+    description: "যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তার মাধ্যম।",
     url: `${SITE_URL}/contact`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "যোগাযোগ করুন - হেলথ ক্লাব",
-    description: "মেম্বারশিপ অথবা পার্টনারশিপ সংক্রান্ত যেকোনো প্রশ্ন নিয়ে আমাদের সাথে কথা বলুন।",
+    title: "যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni",
+    description: "যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তার মাধ্যম।",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
@@ -73,7 +73,10 @@ export default async function ContactPage() {
             যোগাযোগ করুন
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white">
-            আমাদের সাথে যোগাযোগ করুন
+            আমাদের সাথে যোগাযোগ করুন{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Contact Health Club Feni)
+            </span>
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground">
             মেম্বারশিপ নিয়ে আপনার যেকোনো প্রশ্ন, পার্টনার হতে আবেদন অথবা যেকোনো পরামর্শ জানাতে আমাদের মেসেজ দিন।

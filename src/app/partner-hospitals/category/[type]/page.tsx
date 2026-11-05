@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps) {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${seo.metaTitleBn} - হেলথ ক্লাব`,
+      title: seo.metaTitleBn,
       description: seo.metaDescriptionBn,
       url: canonicalUrl,
       siteName: "হেলথ ক্লাব (Health Club)",
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: PageProps) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${seo.metaTitleBn} - হেলথ ক্লাব`,
+      title: seo.metaTitleBn,
       description: seo.metaDescriptionBn,
       images: DEFAULT_TWITTER_IMAGES,
     },

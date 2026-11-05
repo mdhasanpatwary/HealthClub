@@ -10,9 +10,9 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export const metadata: Metadata = {
-  title: "হেলথ ক্লাব শপ - জরুরি মেডিকেল ডিভাইস ও হেলথ কেয়ার প্রোডাক্ট",
+  title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
   description:
-    "ডিজিটাল বিপি মেশিন, নেবুলাইজার, গ্লুকোমিটার, থার্মোমিটার ও জরুরি হোম হেলথকেয়ার প্রোডাক্ট সরাসরি ফেসবুক পেজে মেসেজ দিয়ে সহজে অর্ডার করুন। ১০০% আসল পণ্য ও ক্যাশ অন ডেলিভারি সুবিধা।",
+    "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
   keywords: [
     "Health Club Shop",
     "মেডিকেল ইকুইপমেন্ট ফেনী",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/shop`,
   },
   openGraph: {
-    title: "হেলথ ক্লাব শপ - জরুরি মেডিকেল ডিভাইস ও হেলথ কেয়ার প্রোডাক্ট",
+    title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
     description:
-      "ডিজিটাল বিপি মেশিন, নেবুলাইজার, গ্লুকোমিটার, থার্মোমিটার ও জরুরি হোম হেলথকেয়ার প্রোডাক্ট সহজে অর্ডার করুন।",
+      "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
     url: `${SITE_URL}/shop`,
     siteName: "Health Club",
     locale: "bn_BD",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "হেলথ ক্লাব শপ - জরুরি মেডিকেল ডিভাইস ও হেলথ কেয়ার প্রোডাক্ট",
+    title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
     description:
-      "ডিজিটাল বিপি মেশিন, নেবুলাইজার, গ্লুকোমিটার, থার্মোমিটার ও জরুরি হোম হেলথকেয়ার প্রোডাক্ট সহজে অর্ডার করুন।",
+      "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
@@ -63,7 +63,10 @@ export default async function ShopPage() {
               <span>সহজ ম্যানুয়াল অর্ডার প্রক্রিয়া</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              হেলথ ক্লাব <span className="text-primary">প্রোডাক্ট শপ</span>
+              হেলথ ক্লাব প্রোডাক্ট শপ{" "}
+              <span className="block text-xl sm:text-2xl text-primary font-bold mt-1">
+                (Medical Equipment & Health Products Shop in Feni)
+              </span>
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               জরুরি মেডিকেল ইকুইপমেন্ট ও হোম হেলথকেয়ার ডিভাইস সরাসরি ফেসবুক পেজে মেসেজ পাঠিয়ে অর্ডার করুন। কোনো কার্ড বা পেমেন্ট গেটওয়ের ঝামেলা নেই।

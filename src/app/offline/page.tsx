@@ -25,6 +25,7 @@ import {
 import { Member } from "@/services/db";
 import { INITIAL_AMBULANCES, INITIAL_EMERGENCY_HOTLINES } from "@/data/emergencyData";
 import { cn } from "@/lib/utils";
+import { ClearCacheButton } from "@/components/pwa/ClearCacheButton";
 
 export default function OfflinePage() {
   const [offlineMember, setOfflineMember] = useState<Member | null>(null);
@@ -84,6 +85,11 @@ export default function OfflinePage() {
               <RotateCw className="h-3.5 w-3.5" />
               পুনরায় চেষ্টা করুন
             </Button>
+            <ClearCacheButton
+              variant="outline"
+              size="sm"
+              className="rounded-xl border-border text-xs"
+            />
             <Link
               href="/dashboard"
               className={cn(

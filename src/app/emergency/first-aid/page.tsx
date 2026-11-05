@@ -71,7 +71,10 @@ export default async function EmergencyFirstAidPage() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            জরুরি প্রাথমিক চিকিৎসা, বিষক্রিয়া ও <span className="text-rose-600 dark:text-rose-500">ট্রমা প্রটোকল</span>
+            জরুরি প্রাথমিক চিকিৎসা ও ট্রমা প্রটোকল{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-rose-600 dark:text-rose-500 font-bold mt-1">
+              (Emergency First Aid & Trauma Protocols in Feni)
+            </span>
           </h1>
 
           {/* Subtitle */}

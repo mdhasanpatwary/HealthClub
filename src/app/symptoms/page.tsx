@@ -22,16 +22,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও ক্লিনিক্যাল রেড-ফ্ল্যাগ গাইড | হেলথ ক্লাব",
+  title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide [ক্লিনিক্যাল রেড-ফ্ল্যাগ]",
   description:
-    "বুকে চিনচিন ব্যথা, শ্বাসকষ্ট, পেটের ডানপাশে তীব্র ব্যথা, প্রস্রাবে জ্বালাপোড়া, মাথা ঘোরা বা শিশুর জ্বরে কোন বিশেষজ্ঞ ডাক্তার দেখাবেন, প্রাথমিক করণীয় ও জরুরি রেড-ফ্ল্যাগ সতর্কতা জানুন।",
+    "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
   alternates: {
     canonical: `${SITE_URL}/symptoms`,
   },
   openGraph: {
-    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও ক্লিনিক্যাল রেড-ফ্ল্যাগ গাইড - হেলথ ক্লাব",
+    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide - হেলথ ক্লাব",
     description:
-      "শারীরিক উপসর্গ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন, জরুরি রেড-ফ্ল্যাগ লক্ষণ ও ডায়াগনস্টিক পরীক্ষার তথ্যনির্ভর গাইড।",
+      "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
     url: `${SITE_URL}/symptoms`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও জরুরি রেড-ফ্ল্যাগ গাইড - হেলথ ক্লাব",
+    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide - হেলথ ক্লাব",
     description:
-      "শারীরিক উপসর্গ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন, জরুরি রেড-ফ্ল্যাগ লক্ষণ ও ডায়াগনস্টিক পরীক্ষার তথ্যনির্ভর গাইড।",
+      "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -88,8 +88,10 @@ export default async function SymptomsHubPage() {
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
-                লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার ও{" "}
-                <span className="gradient-text">জরুরি রেড-ফ্ল্যাগ গাইড</span>
+                লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা{" "}
+                <span className="block text-xl sm:text-2xl lg:text-3xl text-primary font-bold mt-1">
+                  (Symptoms to Specialist Doctor Guide)
+                </span>
               </h1>
 
               <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">

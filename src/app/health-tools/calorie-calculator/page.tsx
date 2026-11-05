@@ -18,16 +18,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ক্যালোরি ক্যালকুলেটর বাংলা: দৈনিক ক্যালোরি চাহিদা ও ওজন নিয়ন্ত্রণ | হেলথ ক্লাব",
+  title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla [বিএমআর ও ডায়েট]",
   description:
-    "আপনার বয়স, লিঙ্গ, উচ্চতা ও ওজন দিয়ে বিএমআর (BMR) এবং ওজন বজায় রাখা, কমানো বা বাড়ানোর দৈনিক ক্যালোরি চাহিদা সহজে হিসাব করুন। বৈজ্ঞানিক মিফলিন-সেন্ট জিওর সূত্র।",
+    "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/calorie-calculator`,
   },
   openGraph: {
-    title: "বাংলা ক্যালোরি ক্যালকুলেটর ও ডায়েট চার্ট - হেলথ ক্লাব",
+    title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla - হেলথ ক্লাব",
     description:
-      "বয়স, উচ্চতা ও শারীরিক পরিশ্রম অনুযায়ী দৈনিক ক্যালোরি খরচ ও ওজন কমানোর সঠিক পরিমাপক। ফ্রি ইন্টারেক্টিভ হেলথ টুল।",
+      "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
     url: `${SITE_URL}/health-tools/calorie-calculator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ক্যালোরি ক্যালকুলেটর বাংলা - হেলথ ক্লাব",
-    description: "দৈনিক ক্যালোরি চাহিদা ও ওজন কমানোর নিরাপদ ক্যালোরি হিসাবের ফ্রি টুল।",
+    title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla - হেলথ ক্লাব",
+    description:
+      "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -80,7 +81,10 @@ export default function CalorieCalculatorPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            বাংলা ক্যালোরি ক্যালকুলেটর ও বিএমআর
+            বাংলা ক্যালোরি ক্যালকুলেটর ও বিএমআর{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-orange-600 dark:text-orange-400 font-bold mt-1">
+              (Daily Calorie Calculator in Bangla)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

@@ -21,16 +21,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "গর্ভকালীন ডেলিভারি ডেট (EDD) ক্যালকুলেটর: প্রসবের সম্ভাব্য তারিখ ও সপ্তাহ | হেলথ ক্লাব",
+  title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator [EDD ও সপ্তাহ]",
   description:
-    "শেষ মাসিকের তারিখ (LMP) বা আল্ট্রাসাউন্ড দিয়ে নির্ভুলভাবে প্রসবের সম্ভাব্য তারিখ (EDD), গর্ভকালীন সপ্তাহ, ট্রাইমেস্টার ও শিশুর সাপ্তাহিক শারীরিক বৃদ্ধি সহজে হিসাব করুন।",
+    "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/pregnancy-calculator`,
   },
   openGraph: {
-    title: "গর্ভকালীন ডেলিভারি ডেট (EDD) ক্যালকুলেটর ও প্রেগন্যান্সি ট্র্যাকার - হেলথ ক্লাব",
+    title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator - হেলথ ক্লাব",
     description:
-      "শেষ মাসিকের তারিখ (LMP) বা আল্ট্রাসাউন্ড দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD), গর্ভকালীন সপ্তাহ ও শিশুর সাপ্তাহিক বৃদ্ধি হিসাব করার ফ্রি ডিজিটাল টুল।",
+      "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
     url: `${SITE_URL}/health-tools/pregnancy-calculator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "গর্ভকালীন ডেলিভারি ডেট (EDD) ক্যালকুলেটর - হেলথ ক্লাব",
+    title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator - হেলথ ক্লাব",
     description:
-      "শেষ মাসিকের তারিখ বা আল্ট্রাসাউন্ড দিয়ে নির্ভুলভাবে প্রসবের সম্ভাব্য তারিখ ও সপ্তাহ হিসাব করুন।",
+      "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -85,7 +85,10 @@ export default function PregnancyCalculatorPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            গর্ভকালীন ডেলিভারি ডেট (EDD) ক্যালকুলেটর
+            গর্ভকালীন ডেলিভারি ডেট (EDD) ক্যালকুলেটর{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-pink-600 dark:text-pink-400 font-bold mt-1">
+              (Pregnancy Due Date Calculator in Bangla)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

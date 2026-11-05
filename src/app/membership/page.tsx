@@ -20,12 +20,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata() {
-  const ogTitle = "মেম্বারশিপ প্ল্যান - হেলথ ক্লাব";
-  const ogDesc = "ফ্রি মেম্বারশিপে ১০-২৫% ছাড় এবং প্রিমিয়াম মেম্বারশিপে ১৫-৩০% ছাড় ও প্রায়োরিটি সুবিধা।";
+  const ogTitle = "মেম্বারশিপ প্ল্যান ও কার্ড রেজিস্ট্রেশন ২০২৬ | Health Club Feni Membership Plans";
+  const ogDesc = "মেম্বারশিপ প্ল্যান (Health Club Feni Membership): ফ্রি ও প্রিমিয়াম মেম্বার কার্ডে ফেনীর সেরা হাসপাতাল, ডায়াগনস্টিক ল্যাব ও টেস্টে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {
-    title: "মেম্বারশিপ প্ল্যান ও ফ্রি রেজিস্ট্রেশন",
-    description: "ফ্রি মেম্বারশিপ (১০-২৫% ছাড়) ও প্রিমিয়াম মেম্বারশিপ (১৫-৩০% ছাড় ও প্রায়োরিটি)-এর সুবিধা দেখে নিন এবং সেরা প্ল্যানটি বেছে নিন।",
+    title: ogTitle,
+    description: ogDesc,
     alternates: {
       canonical: `${SITE_URL}/membership`,
     },
@@ -231,7 +231,10 @@ export default async function MembershipPage() {
             </div>
           </div>
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white mt-2">
-            সাশ্রয়ী স্বাস্থ্য মেম্বারশিপ প্ল্যান
+            সাশ্রয়ী স্বাস্থ্য মেম্বারশিপ প্ল্যান{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Health Club Feni Membership Plans)
+            </span>
           </h1>
           <p className="text-xs sm:text-base text-muted-foreground max-w-xl mx-auto">
             আপনার পরিবারের প্রয়োজন ও বাজেট অনুযায়ী মানানসই প্ল্যানটি বেছে নিন।

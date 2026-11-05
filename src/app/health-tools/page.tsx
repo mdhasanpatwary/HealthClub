@@ -12,14 +12,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর: বিএমআই, রক্তচাপ ও ডায়াবেটিস, পানির চাহিদা, ক্যালোরি ও গর্ভকালীন ইডিডি",
-  description: "সহজেই আপনার বডি ম্যাস ইনডেক্স (BMI), রক্তচাপ ও ডায়াবেটিস মাত্রা মূল্যায়ন, দৈনিক পানির প্রয়োজনীয়তা, ক্যালোরি চাহিদা ও গর্ভকালীন প্রসবের সম্ভাব্য তারিখ (EDD) হিসাব করুন।",
+  title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators [বিএমআই ও ক্যালোরি]",
+  description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
   alternates: {
     canonical: `${SITE_URL}/health-tools`,
   },
   openGraph: {
-    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর: বিএমআই, রক্তচাপ ও ডায়াবেটিস, পানির চাহিদা, ক্যালোরি ও গর্ভকালীন ইডিডি - হেলথ ক্লাব",
-    description: "সহজেই আপনার বডি ম্যাস ইনডেক্স (BMI), রক্তচাপ ও ডায়াবেটিস মাত্রা মূল্যায়ন, দৈনিক পানির প্রয়োজনীয়তা, ক্যালোরি চাহিদা ও গর্ভকালীন প্রসবের সম্ভাব্য তারিখ (EDD) হিসাব করুন।",
+    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators - হেলথ ক্লাব",
+    description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
     url: `${SITE_URL}/health-tools`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর টুলস - হেলথ ক্লাব",
-    description: "সহজেই আপনার বডি ম্যাস ইনডেক্স (BMI), রক্তচাপ ও ডায়াবেটিস মাত্রা মূল্যায়ন, দৈনিক পানির প্রয়োজনীয়তা, ক্যালোরি চাহিদা ও গর্ভকালীন প্রসবের সম্ভাব্য তারিখ (EDD) হিসাব করুন।",
+    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators - হেলথ ক্লাব",
+    description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -210,7 +210,10 @@ export default function HealthToolsPage() {
           </div>
 
           <h1 className="font-heading text-xl sm:text-4xl md:text-5xl font-extrabold text-secondary dark:text-white tracking-tight">
-            ইন্টারেক্টিভ হেলথ ক্যালকুলেটরস
+            ইন্টারেক্টিভ হেলথ ক্যালকুলেটরস{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Interactive Health Tools & Calculators)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">

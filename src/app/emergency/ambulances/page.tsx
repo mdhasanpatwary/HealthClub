@@ -14,8 +14,8 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
 
 export async function generateMetadata() {
-  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni";
-  const description = "ফেনীর ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবা: আইসিইউ (ICU), এসি, নন-এসি ও ফ্রিজার অ্যাম্বুলেন্স চালক ও সার্ভিসের সরাসরি ফোন নম্বর।";
+  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni [আইসিইউ ও এসি অ্যাম্বুলেন্স]";
+  const description = "ফেনী অ্যাম্বুলেন্স সার্ভিস (Ambulance in Feni): ২৪/৭ আইসিইউ, এসি ও ফ্রিজার অ্যাম্বুলেন্স চালকদের সরাসরি মোবাইল নম্বর। ফেনী সদর ও হাইওয়েতে দ্রুত কল করুন।";
   const canonicalUrl = `${SITE_URL}/emergency/ambulances`;
 
   return {
@@ -135,9 +135,10 @@ export default async function EmergencyAmbulancesPage() {
       "@context": "https://schema.org",
       "@type": ["EmergencyService", "MedicalBusiness", "LocalBusiness"],
       name: "ফেনী ২৪/৭ জরুরি অ্যাম্বুলেন্স সার্ভিস ও ড্রাইভার নেটওয়ার্ক",
+      alternateName: "24/7 Emergency Ambulance Service in Feni",
       url: pageCanonicalUrl,
       logo: `${SITE_URL}/images/member-card-logo.webp`,
-      description: "ফেনীর ২৪/৭ আইসিইউ, এসি, নন-এসি ও ফ্রিজিং অ্যাম্বুলেন্স সার্ভিসের সরাসরি ড্রাইভার যোগাযোগ নম্বর ও রুট ডিরেক্টরি।",
+      description: "24/7 emergency ICU, AC, non-AC, and freezing mortuary ambulance driver directory and hospital emergency transport hotline in Feni Sadar and highways.",
       areaServed: [
         "Feni Sadar",
         "Daganbhuiyan",
@@ -205,7 +206,10 @@ export default async function EmergencyAmbulancesPage() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            ফেনী <span className="text-primary">জরুরি অ্যাম্বুলেন্স</span> সার্ভিস ও ড্রাইভার তালিকা
+            ফেনী জরুরি অ্যাম্বুলেন্স সার্ভিস{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (24/7 Emergency Ambulance Service in Feni)
+            </span>
           </h1>
 
           {/* Subtitle */}
@@ -216,7 +220,7 @@ export default async function EmergencyAmbulancesPage() {
           {/* Direct Answer Capsule (BLUF) */}
           <div
             id="ambulance-bluf"
-            className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl bg-primary/10 border border-primary/25 text-left space-y-2 shadow-xs"
+            className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl bg-primary/10 border border-primary/25 text-left space-y-2.5 shadow-xs"
           >
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
               <PhoneCall className="h-3.5 w-3.5" />
@@ -224,6 +228,9 @@ export default async function EmergencyAmbulancesPage() {
             </div>
             <p id="ambulance-summary" className="text-xs sm:text-sm text-foreground leading-relaxed font-medium">
               ফেনীতে জরুরি রোগী পরিবহনের জন্য ফেনী সেন্ট্রাল অ্যাম্বুলেন্স <strong>০১৮৭৬০৭৭৭৭৭</strong>, মেদিনোভা অ্যাম্বুলেন্স <strong>০১৮১৯৭৬৭৮৯১</strong>, এবং মহিপাল হাইওয়ে অ্যাম্বুলেন্স সার্বক্ষণিক প্রস্তুত থাকে। আশঙ্কাজনক রোগীর ক্ষেত্রে লাইফ সাপোর্ট ও ভেন্টিলেটরযুক্ত আইসিইউ (ICU) অ্যাম্বুলেন্সের জন্য অবিলম্বে অনুরোধ করুন।
+            </p>
+            <p className="text-xs text-muted-foreground border-t border-primary/15 pt-2 leading-relaxed">
+              <strong className="text-foreground">Quick English Guide:</strong> Looking for an emergency ambulance service in Feni? Health Club provides verified direct contact numbers for 24/7 ICU, AC, non-AC, and freezing mortuary ambulances across Feni Sadar, Mohipal Highway, and all upazilas.
             </p>
           </div>
 
@@ -267,9 +274,17 @@ export default async function EmergencyAmbulancesPage() {
 
         {/* Ambulance Directory with Server-Side Pagination */}
         <section aria-labelledby="ambulance-directory-heading" className="space-y-4">
-          <h2 id="ambulance-directory-heading" className="sr-only">
-            ফেনী অ্যাম্বুলেন্স সেবা তালিকা ও ফিল্টার
-          </h2>
+          <div className="space-y-1">
+            <h2 id="ambulance-directory-heading" className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+              ফেনী অ্যাম্বুলেন্স ফ্লিট ও চালক তালিকা{" "}
+              <span className="text-sm sm:text-base text-primary font-semibold block sm:inline sm:ml-2">
+                (Ambulance Fleet & Drivers in Feni)
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              আইসিইউ, এসি ও ফ্রিজিং অ্যাম্বুলেন্স চালকদের সরাসরি মোবাইল নম্বর, গাড়ির ধরণ ও লোকেশন ফিল্টার।
+            </p>
+          </div>
           <AmbulanceDirectory
             initialAmbulances={approvedAmbulances}
           />

@@ -21,12 +21,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogTitle = "ডাক্তার ও চেম্বার নিবন্ধন ফর্ম | ফেনী ডাক্তার তালিকাভুক্তি - হেলথ ক্লাব";
-  const ogDesc = "ফেনীর সকল হাসপাতালের বিশেষজ্ঞ চিকিৎসকদের জন্য সম্পূর্ণ ফ্রি চেম্বার রেজিস্ট্রেশন ফর্ম। আপনার ভিজিটিং সময়সূচী ও সিরিয়াল নম্বর হেলথ ক্লাব ডিরেক্টরিতে যুক্ত করুন।";
+  const ogTitle = "ডাক্তার ও চেম্বার নিবন্ধন ২০২৬ | Doctor & Chamber Registration in Feni";
+  const ogDesc = "ডাক্তার চেম্বার নিবন্ধন (Doctor Registration in Feni): ফেনীর চিকিৎসকদের জন্য ফ্রি চেম্বার তালিকাভুক্তি পোর্টাল। যুক্ত করুন ভিজিটিং শিডিউল ও সিরিয়াল।";
 
   return {
-    title: "ডাক্তার ও চেম্বার নিবন্ধন ফর্ম | ফেনী ডাক্তার তালিকাভুক্তি ও সিরিয়াল",
-    description: "ফেনীর বিশেষজ্ঞ চিকিৎসকদের জন্য ১০০% ফ্রি চেম্বার রেজিস্ট্রেশন পোর্টাল। আপনার চেম্বার, ভিজিটিং সময়সূচী ও রোগী দেখার সিরিয়াল নম্বর হেলথ ক্লাব ডিরেক্টরিতে যুক্ত করুন।",
+    title: ogTitle,
+    description: ogDesc,
     alternates: {
       canonical: `${SITE_URL}/doctor-registration`,
     },
@@ -168,7 +168,10 @@ export default async function DoctorRegistrationPage() {
           </div>
 
           <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white tracking-tight">
-            হেলথ ক্লাব ডাক্তার ডিরেক্টরিতে আপনার চেম্বার যুক্ত করুন
+            হেলথ ক্লাব ডাক্তার ও চেম্বার নিবন্ধন পোর্টাল{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Doctor & Chamber Registration in Feni)
+            </span>
           </h1>
 
           <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">

@@ -29,16 +29,16 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ডায়াগনস্টিক টেস্ট খরচ ও মেম্বার সেভিংস ক্যালকুলেটর | হেলথ ক্লাব",
+  title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni [১০-৩০% মেম্বার সাশ্রয়]",
   description:
-    "ফেনী সদরের নিয়মিত ডায়াগনস্টিক টেস্টের বাজারদর ও হেলথ ক্লাব মেম্বারদের ১০-৩০% নিশ্চিত সাশ্রয় হিসাব করুন। রক্ত পরীক্ষা, সুগার, লিপিড প্রোফাইল, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও বার্ষিক পারিবারিক সাশ্রয়।",
+    "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/tools/test-calculator`,
   },
   openGraph: {
-    title: "ডায়াগনস্টিক টেস্ট খরচ ও মেম্বার সেভিংস ক্যালকুলেটর - হেলথ ক্লাব",
+    title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni",
     description:
-      "ফেনী সদরের প্যাথলজি ও রেডিওলজি টেস্টের নিয়মিত বাজারদর ও হেলথ ক্লাব মেম্বারদের ১০-৩০% নিশ্চিত সাশ্রয় হিসাব করার ফ্রি ইন্টারেক্টিভ টুল।",
+      "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
     url: `${SITE_URL}/tools/test-calculator`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ডায়াগনস্টিক টেস্ট খরচ ও মেম্বার সেভিংস ক্যালকুলেটর - হেলথ ক্লাব",
+    title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni",
     description:
-      "ফেনী সদরের প্যাথলজি ও রেডিওলজি টেস্টের নিয়মিত বাজারদর ও হেলথ ক্লাব মেম্বারদের ১০-৩০% নিশ্চিত সাশ্রয় হিসাব করার ফ্রি ইন্টারেক্টিভ টুল।",
+      "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,
   },
   keywords: [
@@ -93,8 +93,10 @@ export default function TestCalculatorPage() {
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
-                ডায়াগনস্টিক টেস্ট খরচ ও{" "}
-                <span className="gradient-text">মেম্বার সেভিংস ক্যালকুলেটর</span>
+                ডায়াগনস্টিক টেস্ট খরচ ও সেভিংস ক্যালকুলেটর{" "}
+                <span className="block text-xl sm:text-2xl lg:text-3xl text-primary font-bold mt-1">
+                  (Diagnostic Test Cost Calculator in Feni)
+                </span>
               </h1>
 
               <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">

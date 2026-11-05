@@ -54,9 +54,17 @@ export function ClearCacheButton({
         onCleared();
       }
 
-      // 3. Brief delay so the user sees the confirmation toast, then perform a hard reload
+      // 3. Brief delay so the user sees the confirmation toast, then perform a guaranteed cache-busting reload
       setTimeout(() => {
-        window.location.reload();
+        if (typeof window !== "undefined") {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("hc_cb", Date.now().toString());
+            window.location.replace(url.toString());
+          } catch {
+            window.location.reload();
+          }
+        }
       }, 800);
     } catch (error) {
       console.error("Failed to clear cache:", error);

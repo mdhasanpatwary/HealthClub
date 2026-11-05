@@ -26,11 +26,15 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
 
 export async function generateMetadata() {
+  const title = "ফেনী জরুরি স্বাস্থ্য সেবা ও মেডিকেল সহায়তা | 24/7 Emergency Services in Feni";
+  const description = "ফেনী জরুরি স্বাস্থ্য সেবা (Emergency Services in Feni): রক্তদাতা, ২৪/৭ অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার ও সদর হাসপাতাল জরুরি বিভাগের সরাসরি হটলাইন।";
+  const canonicalUrl = `${SITE_URL}/emergency`;
+
   return {
-    title: "ফেনী রক্তদাতা, ২৪/৭ আইসিইউ অ্যাম্বুলেন্স ও জরুরি স্বাস্থ্য সেবা",
-    description: "ফেনীর ২৪/৭ জরুরি স্বাস্থ্য সহায়তা: রক্তের গ্রুপভিত্তিক স্বেচ্ছাসেবী রক্তদাতা, আইসিইউ ও এসি অ্যাম্বুলেন্স নম্বর, জরুরি অক্সিজেন সিলিন্ডার এবং সদর হাসপাতাল মেডিকেল হটলাইন ডিরেক্টরি।",
+    title,
+    description,
     alternates: {
-      canonical: `${SITE_URL}/emergency`,
+      canonical: canonicalUrl,
     },
     keywords: [
       "joruri sheba feni",
@@ -129,9 +133,10 @@ export default async function EmergencyPage() {
       "@context": "https://schema.org",
       "@type": ["EmergencyService", "MedicalBusiness", "LocalBusiness"],
       name: "হেলথ ক্লাব জরুরি স্বাস্থ্য সেবা ও রক্তদাতা নেটওয়ার্ক (ফেনী)",
+      alternateName: "24/7 Emergency Services Hub in Feni",
       url: `${SITE_URL}/emergency`,
       logo: `${SITE_URL}/images/member-card-logo.webp`,
-      description: "ফেনীর ২৪/৭ জরুরি স্বাস্থ্য সহায়তা ডিরেক্টরি। রক্তের গ্রুপ অনুযায়ী ভেরিফাইড রক্তদাতা, আইসিইউ ও এসি অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার এবং হাসপাতাল জরুরি হটলাইন।",
+      description: "24/7 emergency medical assistance directory in Feni, Bangladesh: voluntary blood donors, ICU ambulances, oxygen cylinder delivery, and hospital ER hotlines.",
       areaServed: [
         "Feni Sadar",
         "Daganbhuiyan",
@@ -309,7 +314,10 @@ export default async function EmergencyPage() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            ফেনী জরুরি স্বাস্থ্য সেবা ও <span className="text-rose-600 dark:text-rose-500">তাৎক্ষণিক সহায়তা কেন্দ্র</span>
+            ফেনী জরুরি স্বাস্থ্য সেবা ও সহায়তা কেন্দ্র{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-rose-600 dark:text-rose-500 font-bold mt-1">
+              (24/7 Emergency Services in Feni)
+            </span>
           </h1>
 
           {/* Subtitle */}
@@ -384,14 +392,14 @@ export default async function EmergencyPage() {
                 </span>
               </div>
               <h3 className="font-heading font-bold text-base text-foreground group-hover:text-primary transition-colors">
-                ২৪/৭ জরুরি অ্যাম্বুলেন্স বহর
+                ২৪/৭ জরুরি অ্যাম্বুলেন্স বহর <span className="text-xs font-normal text-muted-foreground block font-sans">(Ambulance in Feni)</span>
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 আইসিইউ, এসি, নন-এসি ও ফ্রিজিং অ্যাম্বুলেন্সের সরাসরি চালক ও কাউন্টার নম্বর।
               </p>
             </div>
             <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-primary">
-              <span>অ্যাম্বুলেন্স বহর দেখুন</span>
+              <span>জরুরি অ্যাম্বুলেন্স (Ambulance in Feni)</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
@@ -411,14 +419,14 @@ export default async function EmergencyPage() {
                 </span>
               </div>
               <h3 className="font-heading font-bold text-base text-foreground group-hover:text-amber-600 transition-colors">
-                জরুরি হটলাইন ও অক্সিজেন
+                জরুরি হটলাইন ও অক্সিজেন <span className="text-xs font-normal text-muted-foreground block font-sans">(Emergency Hotlines in Feni)</span>
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 সদর হাসপাতাল, অক্সিজেন সিলিন্ডার হোম ডেলিভারি, ফায়ার সার্ভিস ও ৯৯৯ হেল্পলাইন।
               </p>
             </div>
             <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-amber-600">
-              <span>সকল হটলাইন দেখুন</span>
+              <span>সকল হটলাইন (Emergency Hotlines)</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>

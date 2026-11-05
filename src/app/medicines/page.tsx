@@ -13,11 +13,11 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata() {
-  const ogTitle = "ওষুধের ব্যবহার, সঠিক ডোজ ও পার্শ্বপ্রতিক্রিয়া গাইড | হেলথ ক্লাব";
-  const ogDesc = "বাংলাদেশে বহুল ব্যবহৃত ওষুধের জেনেরিক তথ্য, পরিচিত ব্র্যান্ড নাম (নাপা, সেক্লো, মোনাস, ওরস্যালাইন, ফেক্সো), বয়সভিত্তিক খাবার নিয়ম, পার্শ্বপ্রতিক্রিয়া ও সতর্কতা।";
+  const ogTitle = "ওষুধের নাম, সঠিক ডোজ ও ব্যবহার গাইড ২০২৬ | Medicine Guide Bangladesh [পার্শ্বপ্রতিক্রিয়া ও সতর্কতা]";
+  const ogDesc = "ওষুধ গাইড (Medicine Guide Bangladesh): নাপা, সেক্লো, ফেক্সো ও প্রয়োজনীয় ওষুধের সঠিক ডোজ, খাবার নিয়ম ও সতর্কতা। ফার্মেসিতে পান বিশেষ মেম্বার ছাড়।";
 
   return {
-    title: "ওষুধের ব্যবহার, সঠিক ডোজ ও পার্শ্বপ্রতিক্রিয়া গাইড",
+    title: ogTitle,
     description: ogDesc,
     alternates: {
       canonical: `${SITE_URL}/medicines`,
@@ -143,7 +143,10 @@ export default async function MedicinesDirectoryPage() {
           </div>
 
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-            ওষুধের সঠিক ব্যবহার, ডোজ ও পার্শ্বপ্রতিক্রিয়া গাইড
+            ওষুধের সঠিক ব্যবহার, ডোজ ও নির্দেশিকা{" "}
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              (Common Medicine Guide & Dosage in Bangladesh)
+            </span>
           </h1>
 
           {/* GEO BLUF Direct Answer Capsule */}

@@ -6,9 +6,9 @@ export function getFirstAidMetadata(): Metadata {
   const pageUrl = `${SITE_URL}/emergency/first-aid`;
 
   return {
-    title: "জরুরি প্রাথমিক চিকিৎসা, বিষক্রিয়া ও ট্রমা প্রটোকল | হেলথ ক্লাব ফেনী",
+    title: "জরুরি প্রাথমিক চিকিৎসা ও ট্রমা প্রটোকল ২০২৬ | Emergency First Aid Guide in Feni",
     description:
-      "সাপে কাটা (অ্যান্টিভেনম গাইড), আগুনে পোড়া, পানিতে ডোবা ও সিপিআর (CPR), কীটনাশক/হারপিক বিষক্রিয়া, কুকুর-বিড়ালের কামড় ও ইলেকট্রিক শকে তাৎক্ষণিক জীবনরক্ষাকারী প্রথম পদক্ষেপ ও নিষেধাজ্ঞা জানুন।",
+      "জরুরি প্রাথমিক চিকিৎসা (Emergency First Aid Guide in Feni): সাপে কাটা, আগুনে পোড়া, পানিতে ডোবা ও বিষক্রিয়ায় জীবনরক্ষাকারী জরুরি পদক্ষেপ ও প্রটোকল।",
     alternates: {
       canonical: pageUrl,
     },
