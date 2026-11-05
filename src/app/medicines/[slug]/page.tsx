@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -6,6 +6,8 @@ import {
   getMedicineBySlugAction,
   getRelatedMedicinesAction,
 } from "@/app/actions/medicineActions";
+import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
+import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
 import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
 import { MedicineDosageTable } from "../components/MedicineDosageTable";
 import { MedicineSideEffectsSection } from "../components/MedicineSideEffectsSection";
@@ -27,7 +29,7 @@ import { Button } from "@/components/ui/button";
 
 // Pure static SSG: all medicine guides pre-rendered at build time
 export const revalidate = false;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getAllMedicineSlugsAction();
@@ -40,21 +42,35 @@ interface MedicinePageProps {
 
 export async function generateMetadata({ params }: MedicinePageProps) {
   const { slug } = await params;
-  const medicine = await getMedicineBySlugAction(slug);
+  const canonicalSlug = resolveCanonicalMedicineSlug(slug);
+  const targetSlug = canonicalSlug || slug;
+  const medicine = await getMedicineBySlugAction(targetSlug);
   if (!medicine) notFound();
 
-  const ogTitle = `${medicine.genericNameBn} খাওয়ার নিয়ম, ডোজ ও পার্শ্বপ্রতিক্রিয়া | হেলথ ক্লাব`;
-  const ogDesc = `${medicine.brandNamesBn.slice(0, 3).join(", ")} সহ ${medicine.genericNameEn} এর সঠিক খাবার নিয়ম, বয়স ভিত্তিক ডোজ, পার্শ্বপ্রতিক্রিয়া ও গর্ভকালীন সতর্কতা গাইড।`;
+  const primaryBrandBn = medicine.brandNamesBn[0]?.split("(")[0]?.trim() || medicine.genericNameBn.split("(")[0]?.trim();
+  const primaryBrandEn = medicine.brandNamesEn[0]?.split("(")[0]?.trim() || medicine.genericNameEn.split("(")[0]?.trim();
+  const cleanGenericEn = medicine.genericNameEn.split("(")[0]?.trim();
+
+  const titleEnPart = primaryBrandEn === cleanGenericEn
+    ? cleanGenericEn
+    : `${primaryBrandEn} (${cleanGenericEn})`;
+
+  // Mandatory 3-Part Bilingual Title Formula:
+  // [ওষুধের নাম] কিসের ওষুধ ও খাবার নিয়ম | [Medicine Name in English] [পার্শ্বপ্রতিক্রিয়া ও সঠিক ডোজ]
+  const metaTitle = `${primaryBrandBn} কিসের ওষুধ ও খাবার নিয়ম | ${titleEnPart} [পার্শ্বপ্রতিক্রিয়া ও সঠিক ডোজ]`;
+
+  const rawDesc = `${primaryBrandBn} (${titleEnPart}) কিসের ওষুধ, খাওয়ার নিয়ম, বয়স ভিত্তিক সঠিক ডোজ, পার্শ্বপ্রতিক্রিয়া ও গর্ভকালীন সতর্কতা গাইড। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।`;
+  const metaDesc = fitMetaDescription(rawDesc, 140, 155);
 
   return {
-    title: `${medicine.genericNameBn} খাওয়ার নিয়ম, ডোজ ও পার্শ্বপ্রতিক্রিয়া`,
-    description: ogDesc,
+    title: metaTitle,
+    description: metaDesc,
     alternates: {
       canonical: `${SITE_URL}/medicines/${medicine.slug}`,
     },
     openGraph: {
-      title: ogTitle,
-      description: ogDesc,
+      title: metaTitle,
+      description: metaDesc,
       url: `${SITE_URL}/medicines/${medicine.slug}`,
       siteName: "হেলথ ক্লাব (Health Club)",
       type: "article",
@@ -64,18 +80,21 @@ export async function generateMetadata({ params }: MedicinePageProps) {
     },
     twitter: {
       card: "summary_large_image",
-      title: ogTitle,
-      description: ogDesc,
+      title: metaTitle,
+      description: metaDesc,
       images: DEFAULT_TWITTER_IMAGES,
     },
     keywords: [
+      primaryBrandBn,
+      primaryBrandEn,
+      `${primaryBrandEn} tablet bangla`,
       medicine.genericNameBn,
       medicine.genericNameEn,
       ...medicine.brandNamesBn,
       ...medicine.brandNamesEn,
       `${medicine.genericNameEn} dosage bangla`,
-      `${medicine.genericNameBn} খাওয়ার নিয়ম`,
-      `${medicine.genericNameBn} পার্শ্বপ্রতিক্রিয়া`,
+      `${primaryBrandBn} খাওয়ার নিয়ম`,
+      `${primaryBrandBn} পার্শ্বপ্রতিক্রিয়া`,
       "ওষুধের সঠিক মাত্রা",
     ],
   };
@@ -83,6 +102,11 @@ export async function generateMetadata({ params }: MedicinePageProps) {
 
 export default async function MedicineDetailPage({ params }: MedicinePageProps) {
   const { slug } = await params;
+  const canonicalSlug = resolveCanonicalMedicineSlug(slug);
+  if (canonicalSlug && canonicalSlug !== slug) {
+    redirect(`/medicines/${canonicalSlug}`);
+  }
+
   const medicine = await getMedicineBySlugAction(slug);
   if (!medicine) notFound();
 

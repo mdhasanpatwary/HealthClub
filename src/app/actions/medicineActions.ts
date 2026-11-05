@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import { unstable_cache } from "next/cache";
 import { MedicineGuideItem } from "@/types/medicineGuide";
+import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
 
 const MEDICINES_CACHE_TAG = "medicines-data";
 
@@ -316,13 +317,20 @@ const fetchCachedMedicineBySlug = unstable_cache(
 );
 
 /**
- * Returns a single medicine guide by its unique slug.
+ * Returns a single medicine guide by its unique slug, resolving aliases if needed.
  */
 export async function getMedicineBySlugAction(
   slug: string
 ): Promise<MedicineGuideItem | null> {
   const normalized = decodeURIComponent(slug).trim().toLowerCase();
-  return fetchCachedMedicineBySlug(normalized);
+  const direct = await fetchCachedMedicineBySlug(normalized);
+  if (direct) return direct;
+
+  const canonical = resolveCanonicalMedicineSlug(normalized);
+  if (canonical && canonical !== normalized) {
+    return fetchCachedMedicineBySlug(canonical);
+  }
+  return null;
 }
 
 /**

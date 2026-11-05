@@ -6,15 +6,16 @@ import { PediatricDoseCalculator } from "./components/PediatricDoseCalculator";
 import { MedicineSafeUsageRules } from "./components/MedicineSafeUsageRules";
 import { MedicineHomeBoxGuide } from "./components/MedicineHomeBoxGuide";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
-import { Pill, ShieldAlert, BookOpen, ChevronRight, HelpCircle } from "lucide-react";
+import { Pill, ShieldAlert, BookOpen, ChevronRight, HelpCircle, Sparkles, CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata() {
   const ogTitle = "ওষুধের নাম, সঠিক ডোজ ও ব্যবহার গাইড ২০২৬ | Medicine Guide Bangladesh [পার্শ্বপ্রতিক্রিয়া ও সতর্কতা]";
-  const ogDesc = "ওষুধ গাইড (Medicine Guide Bangladesh): নাপা, সেক্লো, ফেক্সো ও প্রয়োজনীয় ওষুধের সঠিক ডোজ, খাবার নিয়ম ও সতর্কতা। ফার্মেসিতে পান বিশেষ মেম্বার ছাড়।";
+  const ogDesc = "ওষুধ গাইড (Medicine Guide Bangladesh): নাপা এক্সট্রা, সারজেল ২০, মোনাস ১০, ফিলওয়েল গোল্ড ও প্রয়োজনীয় ওষুধের সঠিক ডোজ, খাবার নিয়ম ও সতর্কতা। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {
     title: ogTitle,
@@ -39,12 +40,13 @@ export async function generateMetadata() {
     keywords: [
       "Medicine guide bangla",
       "ওষুধের নাম ও কাজ",
-      "নাপা খাওয়ার নিয়ম",
-      "গ্যাস্ট্রিকের ওষুধ সেক্লো সার্জেল",
-      "মোনাস ১০ খাওয়ার নিয়ম",
-      "স্যালাইন বানানোর নিয়ম",
-      "ফেক্সো অ্যালার্জি ওষুধ",
-      "অ্যান্টিবায়োটিক খাওয়ার সতর্কতা",
+      "napa extra keno khay",
+      "sergel 20 khabar niyam",
+      "monas 10 side effects bangla",
+      "filwel gold koto din khaben",
+      "fexo 120 uses in bangla",
+      "alatrol tablet kaj ki",
+      "azithromycin 500 niyam",
       "Bangladesh medicine dosage rules",
       "OTC medicine BD",
     ],
@@ -71,6 +73,41 @@ const MEDICINE_HUB_FAQS = [
     questionBn: "অ্যান্টিবায়োটিক কোর্স মাঝপথে বন্ধ করলে কী মারাত্মক ক্ষতি হয়?",
     answerBn:
       "২-৩ দিন ওষুধ খাওয়ার পর উপসর্গ কমে গেলেও শরীরে লুকিয়ে থাকা শক্তিশালী ব্যাকটেরিয়াগুলো সম্পূর্ণ ধ্বংস হয় না। কোর্স অসম্পূর্ণ রাখলে সেই ব্যাকটেরিয়াগুলো ওষুধ প্রতিরোধী (Antibiotic Resistant) হয়ে ওঠে; যার ফলে পরবর্তীতে ওই অ্যান্টিবায়োটিক আর কোনো কাজ করে না।",
+  },
+];
+
+const HIGH_SEARCH_TOPICS = [
+  {
+    categoryTitle: "ব্যথানাশক ও জ্বর",
+    items: [
+      { nameBn: "নাপা ও এইস (Paracetamol)", slug: "paracetamol", query: "জ্বর ও ডেঙ্গুতে নিরাপদ" },
+      { nameBn: "নাপা এক্সট্রা ও এইস প্লাস", slug: "paracetamol-caffeine", query: "তীব্র মাথাব্যথা ও মাইগ্রেন" },
+      { nameBn: "ফ্লেক্সি ও একলাক (Aceclofenac)", slug: "aceclofenac", query: "বাতব্যথা ও মাংসপেশির টান" },
+    ],
+  },
+  {
+    categoryTitle: "গ্যাস, অম্বল ও আলসার",
+    items: [
+      { nameBn: "সারজেল ও ম্যাক্সপ্রো (Esomeprazole)", slug: "esomeprazole", query: "GERD ও খালি পেটে নিয়ম" },
+      { nameBn: "সেক্লো ও লোসেকটিল (Omeprazole)", slug: "omeprazole", query: "আলসার ও বুক জ্বালা" },
+      { nameBn: "প্যান্টোনিক্স (Pantoprazole)", slug: "pantoprazole", query: "ব্যথানাশকের সাথে সুরক্ষা" },
+    ],
+  },
+  {
+    categoryTitle: "অ্যালার্জি, হাঁচি ও চুলকানি",
+    items: [
+      { nameBn: "আলাট্রল ও সেট্রিজ (Cetirizine)", slug: "cetirizine", query: "হাঁচি ও আমবাতে ওটিসি" },
+      { nameBn: "ফেক্সো (Fexofenadine 120)", slug: "fexofenadine", query: "নন-সিডেটিভ (ঘুম হয় না)" },
+      { nameBn: "বিলাক্সটেন (Bilastine)", slug: "bilastine", query: "খালি পেটে সেবনের নিয়ম" },
+    ],
+  },
+  {
+    categoryTitle: "ভিটামিন ও পুষ্টি",
+    items: [
+      { nameBn: "ফিলওয়েল গোল্ড (A to Z)", slug: "multivitamin-multimineral", query: "ক্লান্তি ও দুর্বলতা রোধ" },
+      { nameBn: "ক্যালবো ডি (Calcium + D3)", slug: "calcium-vitamin-d3", query: "হাড় ও দাঁতের সুরক্ষা" },
+      { nameBn: "ই-ক্যাপ ৪০০ (Vitamin E)", slug: "vitamin-e", query: "ত্বক, চুল ও পায়ের টান" },
+    ],
   },
 ];
 
@@ -139,7 +176,7 @@ export default async function MedicinesDirectoryPage() {
         <header className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold">
             <Pill className="h-4 w-4" />
-            <span>বাংলাদেশ কমন ড্রাগস ও জেনেরিক লাইব্রেরি</span>
+            <span>বাংলাদেশ নিত্যপ্রয়োজনীয় ওষুধ ও জেনেরিক লাইব্রেরি</span>
           </div>
 
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
@@ -156,7 +193,7 @@ export default async function MedicinesDirectoryPage() {
               <span>নির্ভরযোগ্য মেডিকেল তথ্য নির্দেশনা (BLUF Overview)</span>
             </div>
             <p>
-              বাংলাদেশে প্রতিদিন কোটি মানুষ জ্বর, গ্যাস্ট্রিক, শ্বাসকষ্ট ও এলার্জির জন্য বিভিন্ন ওষুধ সেবন করেন। যেকোনো ওষুধের সর্বোচ্চ সুফল পেতে এর সঠিক ডোজ, খাবারের আগে বা পরে খাওয়ার নিয়ম এবং সম্ভাব্য পার্শ্বপ্রতিক্রিয়া জানা অত্যন্ত জরুরি। নিচে বাংলাদেশে সর্বাধিক প্রচলিত প্রয়োজনীয় ওষুধের নির্ভরযোগ্য তথ্য সংকলন করা হলো।
+              বাংলাদেশে প্রতিদিন কোটি মানুষ জ্বর, গ্যাস্ট্রিক, শ্বাসকষ্ট ও এলার্জির জন্য বিভিন্ন ওষুধ সেবন করেন। যেকোনো ওষুধের সর্বোচ্চ সুফল পেতে এর সঠিক ডোজ, খাবারের আগে বা পরে খাওয়ার নিয়ম এবং সম্ভাব্য পার্শ্বপ্রতিক্রিয়া জানা অত্যন্ত জরুরি। নিচে বাংলাদেশে সর্বাধিক প্রচলিত ৫০+ নিত্যপ্রয়োজনীয় ওষুধের চিকিৎসাগতভাবে যাচাইকৃত পূর্ণাঙ্গ নির্দেশিকা দেওয়া হলো।
             </p>
           </div>
         </header>
@@ -184,6 +221,50 @@ export default async function MedicinesDirectoryPage() {
             </div>
           </div>
         </div>
+
+        {/* Top High-Search Quick Hub */}
+        <section aria-label="টপ সার্চ নিত্যপ্রয়োজনীয় ওষুধ" className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-primary" />
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+              টপ সার্চ নিত্যপ্রয়োজনীয় ওষুধ ও ডোজ গাইড
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {HIGH_SEARCH_TOPICS.map((topic, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-xs space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
+                    {topic.categoryTitle}
+                  </h3>
+                  <Badge variant="outline" className="text-[10px] px-2 py-0 border-primary/30 text-primary">
+                    পপুলার
+                  </Badge>
+                </div>
+                <div className="space-y-2">
+                  {topic.items.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/medicines/${item.slug}`}
+                      className="block p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
+                    >
+                      <div className="flex items-start gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                        <span>{item.nameBn}</span>
+                      </div>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 pl-5 block">
+                        {item.query}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Search & Directory Grid */}
         <section aria-label="ওষুধ তালিকা ও অনুসন্ধান">

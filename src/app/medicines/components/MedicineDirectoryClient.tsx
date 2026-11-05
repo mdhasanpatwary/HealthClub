@@ -3,10 +3,12 @@
 import { useState, useMemo } from "react";
 import { MedicineGuideItem } from "@/types/medicineGuide";
 import { MEDICINE_CATEGORIES } from "@/data/medicineGuideData";
+import { POPULAR_SEARCH_PILLS } from "@/data/medicinesData";
 import { MedicineCard } from "./MedicineCard";
 import { MedicineTableView } from "./MedicineTableView";
-import { Pill, LayoutGrid, List, ChevronDown } from "lucide-react";
+import { Pill, LayoutGrid, List, ChevronDown, Search, X, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const PAGE_SIZE = 18;
 
@@ -15,6 +17,7 @@ interface MedicineDirectoryClientProps {
 }
 
 export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryClientProps) {
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
@@ -29,14 +32,44 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
   }, [initialMedicines]);
 
   const filteredMedicines = useMemo(() => {
-    if (selectedCategory === "all") {
-      return initialMedicines;
+    let result = initialMedicines;
+
+    if (selectedCategory !== "all") {
+      result = result.filter((med) => med.category === selectedCategory);
     }
-    return initialMedicines.filter((med) => med.category === selectedCategory);
-  }, [initialMedicines, selectedCategory]);
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      result = result.filter((med) => {
+        return (
+          med.genericNameEn.toLowerCase().includes(q) ||
+          med.genericNameBn.includes(q) ||
+          med.brandNamesEn.some((b) => b.toLowerCase().includes(q)) ||
+          med.brandNamesBn.some((b) => b.includes(q)) ||
+          med.categoryNameBn.includes(q) ||
+          med.therapeuticClassEn.toLowerCase().includes(q) ||
+          med.therapeuticClassBn.includes(q) ||
+          med.indicationsBn.some((ind) => ind.includes(q))
+        );
+      });
+    }
+
+    return result;
+  }, [initialMedicines, selectedCategory, searchQuery]);
 
   const handleCategoryChange = (catId: string) => {
     setSelectedCategory(catId);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChipClick = (query: string) => {
+    setSearchQuery(query);
+    setSelectedCategory("all");
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery("");
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -45,6 +78,55 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
 
   return (
     <div className="space-y-6">
+      {/* High-Search Real-Time Search Box */}
+      <div className="max-w-2xl mx-auto space-y-3">
+        <div className="relative">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+          <Input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+            placeholder="ওষুধ বা ব্র্যান্ড খুঁজুন (যেমন: নাপা এক্সট্রা, সারজেল, মোনাস, ফ্লেক্সি, ফেক্সো, আলাট্রল)..."
+            className="pl-11 pr-10 py-6 text-sm sm:text-base rounded-2xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm focus-visible:ring-primary"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              aria-label="Clear search"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Popular Daily Search Intent Chips */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-500">
+          <span className="font-semibold text-slate-600 dark:text-slate-400 inline-flex items-center gap-1">
+            <Sparkles className="h-3 w-3 text-primary" />
+            জনপ্রিয় সার্চ:
+          </span>
+          {POPULAR_SEARCH_PILLS.slice(0, 8).map((pill) => (
+            <button
+              key={pill.slug}
+              type="button"
+              onClick={() => handleSearchChipClick(pill.query)}
+              className={`px-2.5 py-1 rounded-lg border transition-all text-[11px] sm:text-xs font-medium ${
+                searchQuery.toLowerCase() === pill.query.toLowerCase()
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary"
+              }`}
+            >
+              {pill.labelBn}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Category Filter Pills with Item Counts */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {MEDICINE_CATEGORIES.map((cat) => {
@@ -78,7 +160,7 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
 
       {/* Controls Bar: Total Results & View Switcher */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <span>
             {filteredMedicines.length > 0 ? (
               <>
@@ -89,17 +171,18 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
               "কোনো ওষুধ পাওয়া যায়নি"
             )}
           </span>
-          {selectedCategory !== "all" && (
+          {(selectedCategory !== "all" || searchQuery) && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => {
                 setSelectedCategory("all");
+                setSearchQuery("");
                 setVisibleCount(PAGE_SIZE);
               }}
               className="h-7 text-xs text-primary px-2"
             >
-              সবগুলো দেখুন
+              ফিল্টার মুছুন
             </Button>
           )}
         </div>
@@ -186,8 +269,16 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
             কোনো ওষুধ পাওয়া যায়নি
           </h4>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
-            এই ক্যাটাগরিতে এখনো কোনো ওষুধ যুক্ত করা হয়নি।
+            &ldquo;{searchQuery}&rdquo; দিয়ে কোনো ওষুধ বা ব্র্যান্ড পাওয়া যায়নি। বানান চেক করুন অথবা ক্যাটাগরি ফিল্টার দেখুন।
           </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={clearSearch}
+            className="rounded-xl"
+          >
+            সার্চ মুছুন
+          </Button>
         </div>
       )}
     </div>
