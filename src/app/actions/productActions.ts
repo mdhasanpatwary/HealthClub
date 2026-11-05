@@ -173,7 +173,7 @@ const fetchCachedProducts = unstable_cache(
     const fallback = await getFallbackProductData();
     return fallback.filter((p) => p.isActive);
   },
-  ["all-shop-products-v6"],
+  ["all-shop-products-v7"],
   {
     revalidate: false,
     tags: [PRODUCTS_CACHE_TAG],
@@ -193,7 +193,7 @@ const fetchCachedProductBySlug = unstable_cache(
     const fallback = await getFallbackProductData();
     return fallback.find((p) => p.slug === itemSlug && p.isActive) ?? null;
   },
-  ["shop-product-by-slug-v6"],
+  ["shop-product-by-slug-v7"],
   {
     revalidate: false,
     tags: [PRODUCTS_CACHE_TAG],
