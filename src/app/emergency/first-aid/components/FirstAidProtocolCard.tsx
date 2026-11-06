@@ -87,6 +87,7 @@ export function FirstAidProtocolCard({ protocol }: FirstAidProtocolCardProps) {
         <div>
           <Link
             href={`/emergency/first-aid/${protocol.slug}`}
+            prefetch={false}
             className="group inline-flex items-center gap-1.5"
           >
             <h2 className="text-lg sm:text-xl font-extrabold text-foreground group-hover:text-primary transition-colors font-heading leading-snug">
@@ -173,6 +174,7 @@ export function FirstAidProtocolCard({ protocol }: FirstAidProtocolCardProps) {
 
           <Link
             href={`/emergency/first-aid/${protocol.slug}`}
+            prefetch={false}
             className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-all shadow-xs active:scale-95"
           >
             <span>সম্পূর্ণ প্রটোকল পড়ুন</span>

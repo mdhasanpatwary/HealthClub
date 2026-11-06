@@ -207,6 +207,7 @@ export function LandingQuickServices({
                 <div className="pt-6 mt-2 border-t border-border/40">
                   <Link
                     href={item.href}
+                    prefetch={false}
                     title={`${item.title} - Health Club Feni`}
                     aria-label={`${item.title} - ${item.actionText}`}
                     itemProp="url"
@@ -253,6 +254,7 @@ export function LandingQuickServices({
               <Link
                 key={topic.href}
                 href={topic.href}
+                prefetch={false}
                 className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium bg-card hover:bg-primary/10 border border-border/80 hover:border-primary/40 text-foreground transition-all duration-200 shadow-xs hover:shadow-sm group"
               >
                 <span>{topic.label}</span>

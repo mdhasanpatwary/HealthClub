@@ -288,6 +288,7 @@ export default function HospitalContactSidebar({
               <Link
                 key={p.id}
                 href={`/partner-hospitals/${encodeURIComponent(p.slug || p.id)}`}
+                prefetch={false}
                 className="group block p-2.5 rounded-xl border border-border/60 hover:border-primary/40 bg-muted/20 hover:bg-muted/50 transition-all"
               >
                 <div className="flex items-center justify-between gap-2">

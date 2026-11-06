@@ -157,6 +157,7 @@ export function AmbulanceHowItWorks() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/blog/feni-ambulance-and-oxygen-service-guide"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs transition-colors shadow-xs"
           >
             <span>সম্পূর্ণ অ্যাম্বুলেন্স গাইড</span>

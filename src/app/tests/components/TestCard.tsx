@@ -53,7 +53,7 @@ export function TestCard({ test }: TestCardProps) {
 
         {/* Test Name */}
         <div>
-          <Link href={`/tests/${test.slug}`} className="block group/title">
+          <Link href={`/tests/${test.slug}`} prefetch={false} className="block group/title">
             <h3 className="text-base sm:text-lg font-bold text-foreground group-hover/title:text-primary transition-colors leading-snug">
               {test.nameBn}
             </h3>
@@ -131,6 +131,7 @@ export function TestCard({ test }: TestCardProps) {
         {/* Direct Link to Detailed Test Report & Normal Range Explainer (TODO-403) */}
         <Link
           href={`/tests/${test.slug}`}
+          prefetch={false}
           className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 font-bold text-xs transition-colors group/report"
           title={`${test.nameBn} নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম`}
         >
@@ -145,6 +146,7 @@ export function TestCard({ test }: TestCardProps) {
         {test.guideSlug && (
           <Link
             href={`/blog/${test.guideSlug}`}
+            prefetch={false}
             className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25 font-bold text-xs transition-colors group/guide"
             title={`${test.nameBn} রিপোর্ট নির্দেশিকা পড়ুন`}
           >
@@ -159,6 +161,7 @@ export function TestCard({ test }: TestCardProps) {
         <div className="grid grid-cols-2 gap-2 text-xs">
           <Link
             href={`/consultants?department=${test.relevantDepartmentSlug}`}
+            prefetch={false}
             className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors text-center"
           >
             <Stethoscope className="h-3.5 w-3.5 shrink-0" />
@@ -167,6 +170,7 @@ export function TestCard({ test }: TestCardProps) {
 
           <Link
             href="/partner-hospitals"
+            prefetch={false}
             className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-border/80 hover:bg-muted text-foreground font-semibold transition-colors text-center"
           >
             <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

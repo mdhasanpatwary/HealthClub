@@ -208,6 +208,7 @@ export default function PregnancyCalculatorPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <Link
               href="/blog/pregnancy-trimester-care-guide"
+              prefetch={false}
               className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
@@ -229,6 +230,7 @@ export default function PregnancyCalculatorPage() {
 
             <Link
               href="/blog/pregnancy-week-by-week-development-guide"
+              prefetch={false}
               className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
@@ -250,6 +252,7 @@ export default function PregnancyCalculatorPage() {
 
             <Link
               href="/blog/pregnancy-ultrasonography-4d-anomaly-scan-in-feni"
+              prefetch={false}
               className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
@@ -271,6 +274,7 @@ export default function PregnancyCalculatorPage() {
 
             <Link
               href="/blog/feni-normal-delivery-and-cesarean-cost-guide"
+              prefetch={false}
               className="p-4 sm:p-5 rounded-2xl bg-card border border-border/60 hover:border-pink-500/40 hover:shadow-md transition-all group flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">

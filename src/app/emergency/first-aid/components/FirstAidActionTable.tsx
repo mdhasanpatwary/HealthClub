@@ -53,6 +53,7 @@ export function FirstAidActionTable({ protocols }: FirstAidActionTableProps) {
                 <td className="p-3 sm:p-3.5">
                   <Link
                     href={`/emergency/first-aid/${protocol.slug}`}
+                    prefetch={false}
                     className="font-bold text-foreground hover:text-primary transition-colors underline decoration-dotted underline-offset-4 inline-flex items-center gap-1 group"
                   >
                     <span>{protocol.titleBn.split(" ")[0]} {protocol.titleBn.split(" ")[1]}</span>

@@ -35,6 +35,7 @@ export function RelatedProtocolsSection({ protocols }: RelatedProtocolsSectionPr
           <Link
             key={item.id}
             href={`/emergency/first-aid/${item.slug}`}
+            prefetch={false}
             className="group block p-4 rounded-2xl border border-border/70 bg-card hover:bg-muted/40 hover:border-primary/40 transition-all shadow-2xs space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">

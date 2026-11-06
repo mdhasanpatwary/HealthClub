@@ -88,6 +88,7 @@ export function FeniBloodBanksSection() {
         </div>
         <Link
           href="/blog/feni-blood-bank-and-donors-guide"
+          prefetch={false}
           className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline shrink-0"
         >
           ব্লাড ব্যাংক গাইড পড়ুন &rarr;

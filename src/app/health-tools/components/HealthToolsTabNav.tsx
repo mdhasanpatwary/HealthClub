@@ -189,6 +189,7 @@ export function HealthToolsTabNav({ activeTool = "all" }: HealthToolsTabNavProps
                 key={tab.key}
                 ref={isActive ? activeTabRef : undefined}
                 href={tab.href}
+                prefetch={false}
                 className={`flex-none shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap border ${
                   isActive
                     ? tab.activeColorClass

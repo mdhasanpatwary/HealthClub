@@ -265,6 +265,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
               <Link
                 key={hospital.id}
                 href={`/partner-hospitals/${hospital.partnerSlug}`}
+                prefetch={false}
                 className="p-3.5 rounded-2xl bg-card hover:bg-primary/5 border border-border/80 hover:border-primary/40 transition-all duration-200 group flex flex-col justify-between gap-2 shadow-2xs"
               >
                 <div className="space-y-1">
@@ -330,6 +331,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
               <Link
                 key={dept.slug}
                 href={`/consultants/department/${dept.slug}`}
+                prefetch={false}
                 className="px-3 py-1.5 rounded-xl bg-card hover:bg-primary/10 hover:text-primary hover:border-primary/40 border border-border/80 text-xs font-medium text-foreground transition-all duration-200"
               >
                 {dept.nameBn}

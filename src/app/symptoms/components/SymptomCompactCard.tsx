@@ -20,6 +20,7 @@ export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {
       {/* Full-card overlay link for backdrop clicks */}
       <Link
         href={`/symptoms/${symptom.slug}`}
+        prefetch={false}
         className="absolute inset-0 z-0 rounded-2xl focus:outline-hidden focus:ring-2 focus:ring-primary/40"
         aria-label={`${symptom.titleBn} - বিস্তারিত লক্ষণ ও পরামর্শ`}
         tabIndex={-1}
@@ -53,6 +54,7 @@ export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {
           <h3 className="text-base font-bold tracking-tight text-foreground group-hover:text-primary transition-colors leading-snug">
             <Link
               href={`/symptoms/${symptom.slug}`}
+              prefetch={false}
               className="hover:underline focus:outline-hidden"
             >
               {symptom.titleBn}
@@ -76,6 +78,7 @@ export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {
       <div className="relative z-10 pt-3 mt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs">
         <Link
           href={`/symptoms/${symptom.slug}`}
+          prefetch={false}
           className="inline-flex items-center gap-1 font-bold text-primary hover:text-primary/80 group-hover:translate-x-0.5 transition-all py-0.5"
           aria-label={`${symptom.popularQueryBn} - বিস্তারিত লক্ষণ ও পরামর্শ`}
         >
@@ -86,6 +89,7 @@ export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {
         {symptom.guideSlug && (
           <Link
             href={`/blog/${symptom.guideSlug}`}
+            prefetch={false}
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors"
             title="উপসর্গ সমাধান গাইড পড়ুন"
           >

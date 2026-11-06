@@ -32,6 +32,7 @@ export function MedicineTableView({ medicines }: MedicineTableViewProps) {
                 <td className="py-3.5 px-4">
                   <Link
                     href={`/medicines/${med.slug}`}
+                    prefetch={false}
                     className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors flex items-center gap-2"
                   >
                     <Pill className="h-4 w-4 text-primary shrink-0" />
@@ -95,6 +96,7 @@ export function MedicineTableView({ medicines }: MedicineTableViewProps) {
                 <td className="py-3.5 px-4 text-right">
                   <Link
                     href={`/medicines/${med.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline group-hover:translate-x-0.5 transition-transform"
                   >
                     <span>ডোজ দেখুন</span>
@@ -113,6 +115,7 @@ export function MedicineTableView({ medicines }: MedicineTableViewProps) {
           <Link
             key={med.slug}
             href={`/medicines/${med.slug}`}
+            prefetch={false}
             className="p-3.5 block hover:bg-slate-50 dark:hover:bg-slate-900/40 transition-colors"
           >
             <div className="flex items-start justify-between gap-2 mb-1">

@@ -170,6 +170,7 @@ export function HealthToolsNavGrid({
             <Link
               key={tool.slug}
               href={tool.href}
+              prefetch={false}
               className={`group p-4 sm:p-5 rounded-2xl bg-card border ${tool.borderColorClass} transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between`}
             >
               <div className="space-y-3">

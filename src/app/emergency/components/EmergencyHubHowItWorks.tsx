@@ -153,6 +153,7 @@ export function EmergencyHubHowItWorks() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/blog/feni-emergency-services-guide"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors shadow-xs"
           >
             <span>সম্পূর্ণ জরুরি সেবা গাইড পড়ুন</span>

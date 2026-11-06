@@ -154,6 +154,7 @@ export function FirstAidHowItWorks() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/blog/feni-emergency-first-aid-guide"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs"
           >
             <span>ফার্স্ট এইড বিশদ গাইড পড়ুন</span>

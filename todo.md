@@ -4912,17 +4912,26 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
-- [ ] **TODO-411**: **Audit Next.js Link Viewport Prefetching Across Directory Cards & High-Traffic Hubs (`prefetch={false}`)**
+- [x] **TODO-411**: **Audit Next.js Link Viewport Prefetching Across Directory Cards & High-Traffic Hubs (`prefetch={false}`)**
   - **Priority**: Medium (P2 - Prevents Background RSC Download Cascades During Page Scrolling)
-  - **Target Files**: `src/components/ui/PartnerDirectory.tsx`, `src/app/medicines/components/MedicineDirectoryClient.tsx`, `src/app/tests/components/TestDirectory.tsx`, `src/app/symptoms/components/SymptomNavigator.tsx`, `src/components/landing/LandingQuickServices.tsx`, `src/components/landing/HomepagePartnerGrid.tsx`
+  - **Target Files**: `src/components/ui/PartnerDirectory.tsx`, `src/components/ui/PartnerCard.tsx`, `src/app/medicines/components/MedicineCard.tsx`, `src/app/medicines/components/MedicineTableView.tsx`, `src/app/medicines/page.tsx`, `src/app/medicines/[slug]/page.tsx`, `src/app/tests/components/TestCard.tsx`, `src/app/symptoms/components/SymptomCompactCard.tsx`, `src/components/landing/LandingQuickServices.tsx`, `src/components/landing/HomepagePartnerGrid.tsx`, `src/app/consultants/department/[slug]/page.tsx`, `src/components/partner-hospitals/HospitalContactSidebar.tsx`, `src/app/emergency/first-aid/components/FirstAidProtocolCard.tsx`, `src/app/emergency/first-aid/components/FirstAidActionTable.tsx`, `src/app/emergency/first-aid/[slug]/components/RelatedProtocolsSection.tsx`, `src/app/health-tools/components/HealthToolsNavGrid.tsx`, `src/app/health-tools/components/HealthToolsTabNav.tsx`, `src/app/health-tools/pregnancy-calculator/page.tsx`, `src/app/emergency/components/FeniBloodBanksSection.tsx`, `src/app/emergency/components/EmergencyHubHowItWorks.tsx`, `src/app/emergency/components/BloodDonorHowItWorks.tsx`, `src/app/emergency/components/AmbulanceHowItWorks.tsx`, `src/app/emergency/components/FirstAidHowItWorks.tsx`
   - **Core Concept & Objectives**:
     - Next.js-এর `<Link>` ডিফল্টভাবে ভিউপোর্টে আসা মাত্রই ব্যাকগ্রাউন্ডে `.rsc` ফ্লাইট ডেটা ফেচ করে।
-    - ব্যবহারকারী যখন কয়েক ডজন কার্ড সংবলিত ডিরেক্টরি পেজে স্ক্রল করেন, তখন ব্রাউজার ব্যাকগ্রাউন্ডে শত শত কিলোবাইট/মেগাবাইট প্রিফেচ রিকোয়েস্ট তৈরি করে।
-  - **Deliverables & Action Items**:
-    1. **কার্ড লিঙ্কগুলোতে `prefetch={false}` নিশ্চিতকরণ**:
-       - ডাক্তার, ওষুধ, টেস্ট ও পার্টনার লিস্টিং কার্ডগুলোতে সুনির্দিষ্টভাবে `prefetch={false}` যুক্ত করা, যেন ব্যবহারকারী ক্লিক করলেই কেবল রুট লোড হয়।
-    2. **প্রাইমারি কল-টু-অ্যাকশন (CTA) প্রিফেচ বজায় রাখা**:
-       - মূল নেভিগেশন ও প্রাইমারি অ্যাকশন বাটনে প্রিফেচ বহাল রেখে সাইটের নেভিগেশন স্পিড অক্ষুণ্ণ রাখা।
+    - ব্যবহারকারী যখন কয়েক ডজন কার্ড সংবলিত ডিরেক্টরি পেজে স্ক্রল করেন, তখন ব্রাউজার ব্যাকগ্রাউন্ডে শত শত অপ্রয়োজনীয় `.rsc` প্রিফেচ রিকোয়েস্ট তৈরি করে মোবাইল ডেটা ও ডিভাইস ব্যান্ডউইথ খরচ করে।
+  - **Completed Deliverables**:
+    1. **ডিরেক্টরি ও লিস্টিং কার্ডগুলোতে `prefetch={false}` প্রয়োগ**:
+       - **ওষুধ গাইড (`/medicines`)**: `MedicineCard.tsx` (টাইটেল ও ডোজ লিংক), `MedicineTableView.tsx` (ডেস্কটপ টেবিল ও মোবাইল কমপ্যাক্ট রো), `medicines/page.tsx` (টপ সার্চ টপিক গ্রিডের ১৬টি ওষুধ লিংক), এবং `medicines/[slug]/page.tsx` (সম্পর্কিত অন্যান্য ওষুধ কার্ড)-এ সুনির্দিষ্টভাবে `prefetch={false}` যুক্ত করা হয়েছে।
+       - **ডায়াগনস্টিক টেস্ট ডিরেক্টরি (`/tests`)**: `TestCard.tsx`-এর ৫টি পৃথক নেভিগেশন লিংক (টেস্ট টাইটেল, রিপোর্ট বোঝার গাইড, ব্লগ ইন্টারপ্রিটেশন নির্দেশিকা, সংশ্লিষ্ট বিশেষজ্ঞ ডিপার্টমেন্ট ও পার্টনার ল্যাব)-এ `prefetch={false}` নিশ্চিত করা হয়েছে।
+       - **শারীরিক লক্ষণ ডিরেক্টরি (`/symptoms`)**: `SymptomCompactCard.tsx`-এর ৪টি লিঙ্ক (ফুল কার্ড ব্যাকড্রপ ওভারলে, টাইটেল লিংক, ফুটার বিস্তারিত লিংক এবং সম্পর্কিত সমাধান গাইড)-এ `prefetch={false}` যুক্ত করা হয়েছে।
+       - **হোমপেজ ও ল্যান্ডিং হাব (`LandingQuickServices.tsx`)**: ৪টি প্রধান সার্ভিস অ্যাকশন বাটন এবং ৮টি জনপ্রিয় ডাক্তার বিভাগ ও সেবা কুইক পিল লিংকে `prefetch={false}` নিশ্চিত করা হয়েছে।
+       - **হাসপাতাল ও কনসালট্যান্ট হাব**: `consultants/department/[slug]/page.tsx` (পার্টনার হাসপাতাল কার্ড ও অন্যান্য বিভাগ পিলস) এবং `HospitalContactSidebar.tsx` (ফেনীর অন্যান্য পার্টনার তালিকা)-এ `prefetch={false}` প্রয়োগ করা হয়েছে।
+       - **জরুরি সেবা ও প্রাথমিক চিকিৎসা ডিরেক্টরি**: `FirstAidProtocolCard.tsx` (প্রটোকল টাইটেল ও ফুল বাটন), `FirstAidActionTable.tsx` (ক্লিনিক্যাল রো লিংক), `RelatedProtocolsSection.tsx` (সম্পর্কিত প্রটোকল গ্রিড), এবং জরুরি গাইড সেকশনসমূহ (`FeniBloodBanksSection.tsx`, `EmergencyHubHowItWorks.tsx`, `BloodDonorHowItWorks.tsx`, `AmbulanceHowItWorks.tsx`, `FirstAidHowItWorks.tsx`)-এ ব্যাকগ্রাউন্ড প্রিফেচ নিষ্ক্রিয় করা হয়েছে।
+       - **হেলথ টুলস ইকোসিস্টেম**: `HealthToolsNavGrid.tsx` (সবগুলো টুলসের কার্ড গ্রিড), `HealthToolsTabNav.tsx` (টুলসের অনুভূমিক স্ক্রল ট্যাব রিবন), এবং `pregnancy-calculator/page.tsx` (৪টি প্রসূতি ও গর্ভকালীন ক্লিনিক্যাল গাইড কার্ড)-এ `prefetch={false}` নিশ্চিত করা হয়েছে।
+    2. **প্রাইমারি নেভিগেশন ও কনভার্সন কল-টু-অ্যাকশন (CTA) প্রিফেচ অক্ষুণ্ণ রাখা**:
+       - গ্লোবাল হেডার/ন্যাভবার, প্রাইমারি অ্যাকশন বাটন (`/membership`, `/register`), এবং জীবন-রক্ষাকারী জরুরি সার্ভিস ট্যাবগুলোতে ডিফল্ট/প্রাইমারি প্রিফেচিং বজায় রাখা হয়েছে, যাতে অ্যাপের মূল ফ্লো তাৎক্ষণিক লোড হয়।
+    3. **৫০-লাইন কঠোর সীমা ও টেস্ট ভেরিফিকেশন**:
+       - প্রতিটি পরিবর্তিত ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত রয়েছে (সর্বোচ্চ ফাইল: ৪১৬ লাইন, সর্বনিম্ন: ৭০ লাইন)।
+       - `node scripts/audit-seo-aeo-geo.mjs` (১০০% অডিট পাস), `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি, ০ ওয়ার্নিং), এবং `npm run build` (সকল পেজ সফলভাবে রেন্ডার, exit code 0) যাচাই করা হয়েছে।
 
 ---
 

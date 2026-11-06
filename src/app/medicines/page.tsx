@@ -249,6 +249,7 @@ export default async function MedicinesDirectoryPage() {
                     <Link
                       key={item.slug}
                       href={`/medicines/${item.slug}`}
+                      prefetch={false}
                       className="block p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                     >
                       <div className="flex items-start gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary">

@@ -375,6 +375,7 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
                   <Link
                     key={rel.slug}
                     href={`/medicines/${rel.slug}`}
+                    prefetch={false}
                     className="block p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/60 hover:bg-muted/50 transition-colors group"
                   >
                     <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">

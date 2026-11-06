@@ -40,6 +40,7 @@ export function MedicineCard({ medicine }: MedicineCardProps) {
         <div className="space-y-1 mb-2.5">
           <Link
             href={`/medicines/${medicine.slug}`}
+            prefetch={false}
             className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors flex items-center gap-1.5"
           >
             <Pill className="h-4 w-4 text-primary shrink-0" />
@@ -95,6 +96,7 @@ export function MedicineCard({ medicine }: MedicineCardProps) {
           </div>
           <Link
             href={`/medicines/${medicine.slug}`}
+            prefetch={false}
             className="font-semibold text-primary group-hover:translate-x-0.5 transition-transform flex items-center gap-1"
           >
             <span>ডোজ ও তথ্য দেখুন</span>
