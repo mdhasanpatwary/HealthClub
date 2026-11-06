@@ -1,7 +1,4 @@
-import Link from "next/link";
-import { Check, Star, ShieldCheck, ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Check, Star } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   LazyTestimonialsSection,
@@ -15,6 +12,8 @@ import {
   getDigitalMerchantReturnPolicy,
   getDigitalShippingDetails,
 } from "@/lib/seo/productSchema";
+import { MembershipPlanCards } from "@/components/membership/MembershipPlanCards";
+import { MembershipRoiBreakdown } from "@/components/membership/MembershipRoiBreakdown";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -244,106 +243,11 @@ export default async function MembershipPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-20 space-y-10 sm:space-y-20">
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch max-w-3xl mx-auto">
+        {/* High-Converting Membership Plan Cards (Free vs. Premium VIP) */}
+        <MembershipPlanCards />
 
-          {/* Free Member */}
-          <div className="relative bg-gradient-to-b from-primary/10 via-primary/5 to-background dark:from-primary/15 dark:via-primary/8 dark:to-slate-900 border-2 border-primary rounded-3xl p-5 sm:p-8 flex flex-col justify-between shadow-xl ring-4 ring-primary/10 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/5 to-transparent rounded-3xl" />
-            <div className="absolute top-4 right-4 bg-gradient-to-r from-primary to-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
-              জনপ্রিয়
-            </div>
-            <div className="relative space-y-6">
-              <div>
-                <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-3">
-                  <Star className="h-5 w-5 text-primary fill-primary/20" />
-                </div>
-                <h3 className="font-heading text-xl font-bold text-secondary dark:text-white">ফ্রি মেম্বারশিপ</h3>
-                <p className="text-xs text-muted-foreground mt-1">চিকিৎসায় ১০-২৫% ডিসকাউন্ট উপভোগ করুন।</p>
-              </div>
-              <div className="flex items-baseline gap-2 text-secondary dark:text-white">
-                <span className="text-5xl font-extrabold font-mono">৳০</span>
-                <span className="text-sm text-muted-foreground font-semibold">/ সম্পূর্ণ ফ্রি</span>
-              </div>
-              <ul className="space-y-3 text-sm">
-                {[
-                  "হাসপাতাল ও টেস্টে ১০-২৫% নিশ্চিত ডিসকাউন্ট",
-                  "১টি কার্ডে পরিবার ও সকল আত্মীয়দের ডিসকাউন্ট কভারেজ",
-                  "ডিজিটাল মেম্বারশিপ কার্ড ও ভেরিফাইড কিউআর",
-                  "সম্পূর্ণ বিনামূল্যে মেম্বারশিপ সুবিধা",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <div className="h-5 w-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="h-3 w-3 text-primary" />
-                    </div>
-                    <span className="text-secondary/80 dark:text-slate-300">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative pt-8">
-              <Link
-                href="/register?plan=free"
-                className={buttonVariants({
-                  size: "lg",
-                  className: "w-full",
-                })}
-              >
-                <span>ফ্রি জয়েন করুন</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Premium Member */}
-          <div className="bg-background dark:bg-slate-900 border border-border rounded-3xl p-5 sm:p-8 flex flex-col justify-between shadow-md hover-lift">
-            <div className="space-y-6">
-              <div>
-                <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3">
-                  <ShieldCheck className="h-5 w-5 text-slate-600 dark:text-slate-300" />
-                </div>
-                <h3 className="font-heading text-xl font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বারশিপ</h3>
-                <p className="text-xs text-muted-foreground mt-1">১৫-৩০% সর্বোচ্চ ছাড় ও প্রায়োরিটি সুবিধা।</p>
-              </div>
-              <div className="flex items-baseline gap-2 text-secondary dark:text-white">
-                <span className="text-5xl font-extrabold font-mono">৳৫০০</span>
-                <span className="text-sm text-muted-foreground font-semibold">/ বাৎসরিক সাবস্ক্রিপশন</span>
-              </div>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                {[
-                  "হাসপাতাল ও টেস্টে ১৫-৩০% সর্বোচ্চ ডিসকাউন্ট",
-                  "প্রাইওরিটি কাস্টমার সাপোর্ট ও ডেডিকেটেড হেল্পলাইন",
-                  "ডাক্তার চেম্বার ও সিরিয়ালে অগ্রাধিকার সুবিধা",
-                  "১টি কার্ডে পরিবার ও সকল আত্মীয়দের ডিসকাউন্ট কভারেজ",
-                  "প্রিমিয়াম ডিজিটাল মেম্বারশিপ কার্ড ও কিউআর",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <div className="h-5 w-5 rounded-full bg-muted border border-border flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="h-3 w-3 text-muted-foreground" />
-                    </div>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="pt-8">
-              <Link
-                href="/register?plan=premium"
-                className={cn(
-                  buttonVariants({
-                    variant: "secondary",
-                    size: "lg",
-                  }),
-                  "w-full shadow-md font-bold transition-all hover:shadow-lg"
-                )}
-              >
-                <span>প্রিমিয়াম মেম্বার হোন</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-        </div>
+        {/* Concrete ROI & Value Demonstration */}
+        <MembershipRoiBreakdown />
 
         {/* WhatsApp Assisted Onboarding & Helpline Support Banner */}
         <div className="max-w-3xl mx-auto w-full">

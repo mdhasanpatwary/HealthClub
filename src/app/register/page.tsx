@@ -137,9 +137,9 @@ function RegisterForm() {
               <span>✓ কোনো ফি বা পেমেন্ট ছাড়াই সাথে সাথে কার্ড চালু</span>
               <Link
                 href="/register?plan=premium"
-                className="text-amber-600 dark:text-amber-400 font-semibold hover:underline inline-flex items-center gap-1"
+                className="text-amber-600 dark:text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
               >
-                <span>প্রিমিয়াম মেম্বারশিপ নিতে চান?</span>
+                <span>১৫-৩০% সর্বোচ্চ ছাড় ও সিরিয়াল প্রায়োরিটি চান? প্রিমিয়াম নিন</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>

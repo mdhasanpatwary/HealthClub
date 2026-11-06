@@ -29,6 +29,7 @@ import {
 import { TestReportExplainer } from "@/components/diagnostic/TestReportExplainer";
 import { NormalRangeTable } from "@/components/diagnostic/NormalRangeTable";
 import { TestRedFlagsCard } from "@/components/diagnostic/TestRedFlagsCard";
+import { PremiumUpgradeCallout } from "@/components/membership/PremiumUpgradeCallout";
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -276,6 +277,14 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
               </p>
             )}
           </section>
+
+          {/* High-Converting Member Discount & Premium Upgrade Callout */}
+          <PremiumUpgradeCallout
+            context="test"
+            itemName={nameBn}
+            regularPriceRange={regularPrice}
+            sourceSlug={`tests-${slug}`}
+          />
 
           {/* Red Flags & Specialist Doctor Links */}
           {report ? (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, CreditCard, Percent, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, CreditCard, Percent, ShieldCheck, Crown } from "lucide-react";
 
 interface MemberSavingsCardCTAProps {
   className?: string;
@@ -7,9 +7,13 @@ interface MemberSavingsCardCTAProps {
 }
 
 export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSavingsCardCTAProps) {
-  const registerUrl = sourceContext
+  const freeRegisterUrl = sourceContext
     ? `/register?plan=free&ref=${encodeURIComponent(sourceContext)}`
     : "/register?plan=free";
+
+  const premiumRegisterUrl = sourceContext
+    ? `/register?plan=premium&ref=${encodeURIComponent(sourceContext)}`
+    : "/register?plan=premium";
 
   return (
     <section
@@ -28,10 +32,10 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                হেলথ ক্লাব ডিজিটাল হেলথ কার্ড
+                হেলথ ক্লাব মেম্বারশিপ কার্ড
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <Sparkles className="h-2.5 w-2.5" /> ফ্রি রেজিস্ট্রেশন
+                <Crown className="h-2.5 w-2.5" /> ফ্রি ও প্রিমিয়াম প্ল্যান
               </span>
             </div>
             <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
@@ -61,13 +65,13 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
         </div>
 
         <div className="rounded-2xl border border-border/60 bg-card/80 p-3.5 flex items-start gap-2.5">
-          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+          <Crown className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="text-xs font-bold text-foreground block">
-              ১ মিনিটে ফ্রি ডিজিটাল কার্ড
+              প্রিমিয়ামে সিরিয়াল প্রায়োরিটি
             </span>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              অনলাইনে রেজিস্ট্রেশন করলেই ফোনে পাবেন আজীবন মেয়াদের ডিজিটাল কার্ড (৳০)।
+              ১৫-৩০% সর্বোচ্চ ছাড় ও বড় ডাক্তারদের দ্রুত চেম্বার সিরিয়াল হেল্পডেস্ক।
             </p>
           </div>
         </div>
@@ -76,10 +80,10 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
           <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="text-xs font-bold text-foreground block">
-              সরাসরি কাউন্টারে ডিসকাউন্ট
+              ১ কার্ডে পুরো পরিবার কভার্ড
             </span>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              হাসপাতাল বিলিং কাউন্টারে কার্ড দেখালেই বিল থেকে ১০-৩০% মেম্বার ছাড়।
+              আলাদা কার্ডের প্রয়োজন নেই — পরিবারের সকল সদস্য একই কার্ডে ছাড় পাবেন।
             </p>
           </div>
         </div>
@@ -89,26 +93,35 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={registerUrl}
+            href={premiumRegisterUrl}
             prefetch={false}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-bold shadow-xs hover:bg-primary/90 transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-all"
           >
-            <span>১ মিনিটে ফ্রি মেম্বারশিপ নিন (৳০)</span>
+            <Crown className="h-4 w-4" />
+            <span>প্রিমিয়াম কার্ড নিন (৳৫০০/বছর)</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
 
           <Link
-            href="/partner-hospitals"
+            href={freeRegisterUrl}
             prefetch={false}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-all"
           >
-            <span>সকল পার্টনার হাসপাতাল দেখুন</span>
+            <span>ফ্রি মেম্বারশিপ (৳০)</span>
+          </Link>
+
+          <Link
+            href="/membership"
+            prefetch={false}
+            className="text-xs font-bold text-primary hover:underline px-2 py-1"
+          >
+            <span>প্ল্যান তুলনা দেখুন &rarr;</span>
           </Link>
         </div>
 
         <span className="text-[11px] text-muted-foreground flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-          কোনো গোপন চার্জ নেই • সম্পূর্ণ ডিজিটাল সেবা
+          কোনো গোপন চার্জ নেই • তাৎক্ষণিক ডিজিটাল কার্ড
         </span>
       </div>
     </section>
