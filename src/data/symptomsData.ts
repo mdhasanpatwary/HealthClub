@@ -1,4 +1,11 @@
-import { SymptomItem, SymptomCategory, SymptomDiagnosticTest, SymptomFaq } from "./symptoms/types";
+import {
+  SymptomItem,
+  SymptomCardItem,
+  toSymptomCardItem,
+  SymptomCategory,
+  SymptomDiagnosticTest,
+  SymptomFaq,
+} from "./symptoms/types";
 import { SYMPTOM_CATEGORIES } from "./symptoms/categories";
 import { chestSymptoms } from "./symptoms/chestSymptoms";
 import { abdomenSymptoms } from "./symptoms/abdomenSymptoms";
@@ -11,8 +18,14 @@ import { skinSymptoms } from "./symptoms/skinSymptoms";
 import { entEyeSymptoms } from "./symptoms/entEyeSymptoms";
 import { generalEndocrineSymptoms } from "./symptoms/generalEndocrineSymptoms";
 
-export type { SymptomItem, SymptomCategory, SymptomDiagnosticTest, SymptomFaq };
-export { SYMPTOM_CATEGORIES };
+export type {
+  SymptomItem,
+  SymptomCardItem,
+  SymptomCategory,
+  SymptomDiagnosticTest,
+  SymptomFaq,
+};
+export { SYMPTOM_CATEGORIES, toSymptomCardItem };
 
 export const SYMPTOMS_DATA: SymptomItem[] = [
   ...chestSymptoms,

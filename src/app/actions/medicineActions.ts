@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import { unstable_cache } from "next/cache";
-import { MedicineGuideItem } from "@/types/medicineGuide";
+import { MedicineGuideItem, MedicineCardItem } from "@/types/medicineGuide";
 import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
 
 const MEDICINES_CACHE_TAG = "medicines-data";
@@ -19,7 +19,7 @@ function formatMedicineFromDb(record: {
   brandNamesEn: unknown;
   category: string;
   categoryNameBn: string;
-  foodTimingBn: string | null;
+  foodTimingBn?: string | null;
   therapeuticClassBn: string;
   therapeuticClassEn: string;
   availableFormsBn: unknown;
@@ -188,19 +188,14 @@ const MEDICINE_CARD_SELECT_FIELDS = {
   foodTimingBn: true,
   therapeuticClassBn: true,
   therapeuticClassEn: true,
-  availableFormsBn: true,
   prescriptionRequired: true,
-  otcStatusBn: true,
   pregnancyCategory: true,
-  pregnancyLactationSafetyBn: true,
   readTimeBn: true,
-  publishedDate: true,
-  lastUpdatedDate: true,
   blufAnswerBn: true,
   indicationsBn: true,
 } as const;
 
-// Lean formatter for /medicines directory to avoid storing massive 1 MB clinical guidance in Vercel Data Cache
+// Lean formatter for /medicines directory to avoid storing massive 1 MB clinical guidance in Vercel Data Cache & RSC
 function formatMedicineCardFromDb(record: {
   slug: string;
   genericNameBn: string;
@@ -209,20 +204,15 @@ function formatMedicineCardFromDb(record: {
   brandNamesEn: unknown;
   category: string;
   categoryNameBn: string;
-  foodTimingBn: string | null;
+  foodTimingBn?: string | null;
   therapeuticClassBn: string;
   therapeuticClassEn: string;
-  availableFormsBn: unknown;
   prescriptionRequired: boolean;
-  otcStatusBn: string;
   pregnancyCategory: string;
-  pregnancyLactationSafetyBn: string;
   readTimeBn: string;
-  publishedDate: string;
-  lastUpdatedDate: string;
   blufAnswerBn: string;
   indicationsBn: unknown;
-}): MedicineGuideItem {
+}): MedicineCardItem {
   return {
     slug: record.slug,
     genericNameBn: record.genericNameBn,
@@ -234,43 +224,20 @@ function formatMedicineCardFromDb(record: {
     foodTimingBn: record.foodTimingBn ?? undefined,
     therapeuticClassBn: record.therapeuticClassBn,
     therapeuticClassEn: record.therapeuticClassEn,
-    availableFormsBn: Array.isArray(record.availableFormsBn)
-      ? (record.availableFormsBn as string[])
-      : [],
     prescriptionRequired: record.prescriptionRequired,
-    otcStatusBn: record.otcStatusBn,
     pregnancyCategory: record.pregnancyCategory as MedicineGuideItem["pregnancyCategory"],
-    pregnancyLactationSafetyBn: record.pregnancyLactationSafetyBn,
     readTimeBn: record.readTimeBn,
-    publishedDate: record.publishedDate,
-    lastUpdatedDate: record.lastUpdatedDate,
     blufAnswerBn: record.blufAnswerBn,
     indicationsBn: Array.isArray(record.indicationsBn) ? (record.indicationsBn as string[]) : [],
-    dosageGuidelines: [],
-    administrationRulesBn: [],
-    missedDoseGuidanceBn: "",
-    overdoseWarningBn: "",
-    sideEffects: {
-      commonBn: [],
-      rareOrSevereBn: [],
-    },
-    safetyWarningsBn: [],
-    mandatoryMedicalWarningBn: "",
-    contraindicationsBn: [],
-    drugInteractionsBn: [],
-    storageInstructionsBn: "",
-    faqs: [],
-    reviewerBn: "হেলথ ক্লাব এডিটোরিয়াল টিম",
-    reviewerRoleBn: "মেডিকেল রিভিউ টিম",
   };
 }
 
 /**
  * Internal cached helper for all medicine items (lean card projection).
- * Cuts Data Cache payload by ~96% (saving ~120 ISR units per operation).
+ * Cuts Data Cache & RSC payload by ~96% (saving ~120 ISR units per operation).
  */
 const fetchCachedAllMedicines = unstable_cache(
-  async (): Promise<MedicineGuideItem[]> => {
+  async (): Promise<MedicineCardItem[]> => {
     try {
       const records = await prisma.medicine.findMany({
         where: { isActive: true },
@@ -283,16 +250,17 @@ const fetchCachedAllMedicines = unstable_cache(
     } catch (error) {
       logger.error("[MedicineActions] Failed to fetch all medicines from DB, using fallback:", error);
     }
-    return getFallbackSeedData();
+    const fallback = await getFallbackSeedData();
+    return fallback.map(formatMedicineCardFromDb);
   },
-  ["all-medicines-cards-v3"],
+  ["all-medicines-cards-v4"],
   { tags: [MEDICINES_CACHE_TAG], revalidate: false }
 );
 
 /**
- * Returns all active medicine items for the /medicines directory listing.
+ * Returns all active medicine items formatted as lightweight card DTOs for the /medicines directory.
  */
-export async function getAllMedicinesAction(): Promise<MedicineGuideItem[]> {
+export async function getAllMedicinesAction(): Promise<MedicineCardItem[]> {
   return fetchCachedAllMedicines();
 }
 

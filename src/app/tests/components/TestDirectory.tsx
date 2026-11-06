@@ -11,7 +11,7 @@ import {
   Flame,
 } from "lucide-react";
 import {
-  DiagnosticTestItem,
+  DiagnosticTestCardItem,
   getDiagnosticCategoryCounts,
 } from "@/data/diagnosticTestsCatalog";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,7 @@ import { TestCategoryFilter } from "./TestCategoryFilter";
 import { TestCard } from "./TestCard";
 
 interface TestDirectoryProps {
-  tests: DiagnosticTestItem[];
+  tests: DiagnosticTestCardItem[];
 }
 
 export function TestDirectory({ tests }: TestDirectoryProps) {

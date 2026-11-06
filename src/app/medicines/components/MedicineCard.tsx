@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { MedicineGuideItem } from "@/types/medicineGuide";
+import { MedicineCardItem } from "@/types/medicineGuide";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Pill, ArrowRight, Clock, Utensils } from "lucide-react";
 
 interface MedicineCardProps {
-  medicine: MedicineGuideItem;
+  medicine: MedicineCardItem;
 }
 
 export function MedicineCard({ medicine }: MedicineCardProps) {

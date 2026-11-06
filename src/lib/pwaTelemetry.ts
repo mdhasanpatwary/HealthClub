@@ -5,6 +5,7 @@ import { recordPwaSessionAction } from "@/app/actions/pwaActions";
 const DEVICE_ID_KEY = "hc_pwa_device_id";
 const SESSION_PINGED_KEY = "hc_pwa_session_pinged_at";
 const INSTALLED_FLAG_KEY = "hc_app_installed";
+const PWA_PING_THROTTLE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days throttle
 
 export interface ClientDeviceInfo {
   deviceId: string;
@@ -106,33 +107,47 @@ export function getClientDeviceInfo(): ClientDeviceInfo {
 }
 
 /**
- * Sends a lightweight telemetry heartbeat on app/session start.
- * Throttled to once every 4 hours or once per browser session.
+ * Sends a lightweight telemetry heartbeat strictly for installed PWA standalone mode.
+ * Eliminates automatic Server Action POST compute invocations for standard browser visitors.
+ * Throttled to once every 7 days per device using persistent storage.
  */
 export async function sendPwaSessionPing(userId?: string): Promise<void> {
   if (typeof window === "undefined") return;
 
+  const info = getClientDeviceInfo();
+  // 1. Strictly restrict session telemetry to installed PWA standalone mode.
+  // Standard browser visitors will NEVER trigger server action compute invocations.
+  if (!info.deviceId || !info.isStandalone) return;
+
   const now = Date.now();
-  const lastPingStr = sessionStorage.getItem(SESSION_PINGED_KEY);
+  let lastPingStr: string | null = null;
+  try {
+    lastPingStr = localStorage.getItem(SESSION_PINGED_KEY);
+  } catch {
+    // LocalStorage might be disabled or restricted
+  }
+
   if (lastPingStr) {
     const elapsed = now - parseInt(lastPingStr, 10);
-    // Throttle to 4 hours in the same session
-    if (elapsed < 4 * 60 * 60 * 1000) {
+    // Throttle to 7 days
+    if (elapsed < PWA_PING_THROTTLE_MS) {
       return;
     }
   }
 
-  const info = getClientDeviceInfo();
-  if (!info.deviceId) return;
-
   try {
-    sessionStorage.setItem(SESSION_PINGED_KEY, now.toString());
+    try {
+      localStorage.setItem(SESSION_PINGED_KEY, now.toString());
+    } catch {
+      // Storage unavailable or quota exceeded
+    }
+
     await recordPwaSessionAction({
       deviceId: info.deviceId,
       platform: info.platform,
       browser: info.browser,
       deviceType: info.deviceType,
-      isStandalone: info.isStandalone,
+      isStandalone: true,
       userId,
     });
   } catch {

@@ -1,18 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  FlaskConical,
-  Sparkles,
-  Clock,
-  ShieldCheck,
-  CheckCircle2,
-  Building2,
-  HelpCircle,
-  ArrowRight,
-  Stethoscope,
-  Info,
-  Calculator,
-  Calendar,
+  FlaskConical, Sparkles, Clock, ShieldCheck, CheckCircle2,
+  Building2, HelpCircle, ArrowRight, Stethoscope, Info, Calculator, Calendar,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -24,6 +14,7 @@ import {
 import {
   ALL_DIAGNOSTIC_TESTS,
   getPopularDiagnosticTests,
+  toDiagnosticTestCardItem,
 } from "@/data/diagnosticTestsCatalog";
 import { generateTestsHubJsonLd } from "./testsSeo";
 import { TestDirectory } from "./components/TestDirectory";
@@ -84,6 +75,7 @@ export default function TestsHubPage() {
   const tests = ALL_DIAGNOSTIC_TESTS;
   const jsonLdData = generateTestsHubJsonLd(tests);
   const popularTests = getPopularDiagnosticTests();
+  const testCards = tests.map(toDiagnosticTestCardItem);
 
   return (
     <>
@@ -213,7 +205,7 @@ export default function TestsHubPage() {
 
           {/* Interactive Search & Filter Catalog Component */}
           <section aria-label="ডায়াগনস্টিক টেস্ট ক্যাটালগ ও অনুসন্ধান">
-            <TestDirectory tests={tests} />
+            <TestDirectory tests={testCards} />
           </section>
 
           {/* High Information Density Structured Comparison Table for AI Search Engines (GEO) */}

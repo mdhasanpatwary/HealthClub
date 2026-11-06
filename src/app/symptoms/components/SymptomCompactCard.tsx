@@ -5,11 +5,11 @@ import {
   BookOpen,
   Sparkles,
 } from "lucide-react";
-import { SymptomItem } from "@/data/symptomsData";
+import { SymptomCardItem } from "@/data/symptomsData";
 import { Badge } from "@/components/ui/badge";
 
 interface SymptomCompactCardProps {
-  symptom: SymptomItem;
+  symptom: SymptomCardItem;
 }
 
 export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {

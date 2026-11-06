@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { MedicineGuideItem } from "@/types/medicineGuide";
+import { MedicineCardItem } from "@/types/medicineGuide";
 import { MEDICINE_CATEGORIES } from "@/data/medicineGuideData";
 import { POPULAR_SEARCH_PILLS } from "@/data/medicinesData";
 import { MedicineCard } from "./MedicineCard";
@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 const PAGE_SIZE = 18;
 
 interface MedicineDirectoryClientProps {
-  initialMedicines: MedicineGuideItem[];
+  initialMedicines: MedicineCardItem[];
 }
 
 export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryClientProps) {

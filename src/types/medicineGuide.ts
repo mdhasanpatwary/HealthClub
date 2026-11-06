@@ -16,6 +16,29 @@ export interface MedicineFaq {
   answerBn: string;
 }
 
+/**
+ * Lightweight card projection DTO for /medicines directory listing.
+ * Strips heavy clinical text (dosage guidelines, side effects, precautions, FAQs)
+ * to slash RSC flight serialization payload by ~96%.
+ */
+export interface MedicineCardItem {
+  slug: string;
+  genericNameBn: string;
+  genericNameEn: string;
+  brandNamesBn: string[];
+  brandNamesEn: string[];
+  category: MedicineGuideItem["category"];
+  categoryNameBn: string;
+  foodTimingBn?: string;
+  therapeuticClassBn: string;
+  therapeuticClassEn: string;
+  prescriptionRequired: boolean;
+  pregnancyCategory: MedicineGuideItem["pregnancyCategory"];
+  readTimeBn: string;
+  blufAnswerBn: string;
+  indicationsBn: string[];
+}
+
 export interface MedicineGuideItem {
   slug: string;
   genericNameBn: string;

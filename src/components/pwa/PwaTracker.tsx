@@ -9,12 +9,15 @@ const INSTALLED_KEY = "hc_app_installed";
 
 export default function PwaTracker() {
   useEffect(() => {
-    // 1. Initial Session Ping
-    const currentUser = authStore.getCurrentUser();
-    const currentPartner = authStore.getCurrentPartner();
-    const activeUserId = currentUser?.id || currentPartner?.id || undefined;
+    // 1. Initial Session Ping (strictly for installed standalone PWA users to eliminate serverless compute invocations)
+    const info = getClientDeviceInfo();
+    if (info.isStandalone) {
+      const currentUser = authStore.getCurrentUser();
+      const currentPartner = authStore.getCurrentPartner();
+      const activeUserId = currentUser?.id || currentPartner?.id || undefined;
 
-    sendPwaSessionPing(activeUserId);
+      sendPwaSessionPing(activeUserId);
+    }
 
     // 2. Global listener for native PWA installation event
     const handleAppInstalled = () => {
@@ -24,13 +27,17 @@ export default function PwaTracker() {
         // storage disabled
       }
 
-      const info = getClientDeviceInfo();
-      if (info.deviceId) {
+      const currentUser = authStore.getCurrentUser();
+      const currentPartner = authStore.getCurrentPartner();
+      const activeUserId = currentUser?.id || currentPartner?.id || undefined;
+
+      const currentInfo = getClientDeviceInfo();
+      if (currentInfo.deviceId) {
         recordPwaInstallAction({
-          deviceId: info.deviceId,
-          platform: info.platform,
-          browser: info.browser,
-          deviceType: info.deviceType,
+          deviceId: currentInfo.deviceId,
+          platform: currentInfo.platform,
+          browser: currentInfo.browser,
+          deviceType: currentInfo.deviceType,
           userId: activeUserId,
         }).catch(() => {});
       }

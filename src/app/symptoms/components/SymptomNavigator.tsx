@@ -2,12 +2,12 @@
 
 import { useState, useMemo } from "react";
 import { Filter, Sparkles, AlertCircle, ChevronDown } from "lucide-react";
-import { SymptomItem, SYMPTOM_CATEGORIES } from "@/data/symptomsData";
+import { SymptomCardItem, SYMPTOM_CATEGORIES } from "@/data/symptomsData";
 import { SymptomCompactCard } from "./SymptomCompactCard";
 import { Button } from "@/components/ui/button";
 
 interface SymptomNavigatorProps {
-  symptoms: SymptomItem[];
+  symptoms: SymptomCardItem[];
 }
 
 const PAGE_SIZE = 15;

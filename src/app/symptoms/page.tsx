@@ -15,6 +15,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { getAllSymptomsAction } from "@/app/actions/symptomActions";
+import { toSymptomCardItem } from "@/data/symptomsData";
 import { generateSymptomsHubJsonLd } from "./symptomSeo";
 import { SymptomNavigator } from "./components/SymptomNavigator";
 
@@ -64,6 +65,7 @@ export const metadata: Metadata = {
 export default async function SymptomsHubPage() {
   const symptoms = await getAllSymptomsAction();
   const jsonLdData = generateSymptomsHubJsonLd(symptoms);
+  const symptomCards = symptoms.map(toSymptomCardItem);
 
   return (
     <>
@@ -152,7 +154,7 @@ export default async function SymptomsHubPage() {
 
           {/* Interactive Search & Symptom Cards Navigator */}
           <section aria-label="শারীরিক লক্ষণ অনুসন্ধান ও ডিরেক্টরি">
-            <SymptomNavigator symptoms={symptoms} />
+            <SymptomNavigator symptoms={symptomCards} />
           </section>
 
           {/* Partner Facility & Geographic Scope Notice */}

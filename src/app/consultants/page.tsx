@@ -8,6 +8,7 @@ import ConsultantsFAQ from "@/components/consultants/ConsultantsFAQ";
 import HospitalDoctorQuickLinks from "@/components/consultants/HospitalDoctorQuickLinks";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { detectUpazilaFromText } from "@/data/feniLocations";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight } from "lucide-react";
@@ -85,6 +86,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ConsultantsPage() {
   // Fetch doctors server-side (cached with ISR)
   const doctors = await getDoctorsAction();
+  const doctorCards = doctors.map(toDoctorCardItem);
 
   // Precompute department and upazila counts server-side for SEO directory links
   const departmentCounts: Record<string, number> = {};
@@ -171,7 +173,7 @@ export default async function ConsultantsPage() {
         <section aria-label="ডাক্তার ডিরেক্টরি ও অনুসন্ধান">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted/20 rounded-3xl" />}>
             <DoctorDirectory
-              doctors={doctors}
+              doctors={doctorCards}
               initialDept="all"
               initialUpazila="all"
             />

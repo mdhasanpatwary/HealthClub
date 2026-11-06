@@ -49,6 +49,66 @@ export interface DiagnosticTestItem {
   }[];
 }
 
+/**
+ * Lightweight card projection DTO for /tests directory listing.
+ * Strips unused English clinical texts (indicationEn, preparationEn, categoryNameEn, faqs[].qEn, faqs[].aEn)
+ * to slash client RSC serialization payload.
+ */
+export interface DiagnosticTestCardItem {
+  id: string;
+  slug: string;
+  nameBn: string;
+  nameEn: string;
+  aliases: string[];
+  category: DiagnosticTestCategory;
+  categoryNameBn: string;
+  indicationBn: string;
+  preparationBn: string;
+  fastingRequired: boolean;
+  fastingDurationBn?: string;
+  specimenTypeBn: string;
+  regularPriceRangeBn: string;
+  memberBenefitBn: string;
+  turnaroundTimeBn: string;
+  sampleLocationBn: string;
+  relevantDepartmentSlug: string;
+  relevantDepartmentNameBn: string;
+  popular: boolean;
+  guideSlug?: string;
+  guideTitleBn?: string;
+  faqs: {
+    qBn: string;
+    aBn: string;
+  }[];
+}
+
+export function toDiagnosticTestCardItem(test: DiagnosticTestItem): DiagnosticTestCardItem {
+  return {
+    id: test.id,
+    slug: test.slug,
+    nameBn: test.nameBn,
+    nameEn: test.nameEn,
+    aliases: test.aliases,
+    category: test.category,
+    categoryNameBn: test.categoryNameBn,
+    indicationBn: test.indicationBn,
+    preparationBn: test.preparationBn,
+    fastingRequired: test.fastingRequired,
+    fastingDurationBn: test.fastingDurationBn,
+    specimenTypeBn: test.specimenTypeBn,
+    regularPriceRangeBn: test.regularPriceRangeBn,
+    memberBenefitBn: test.memberBenefitBn,
+    turnaroundTimeBn: test.turnaroundTimeBn,
+    sampleLocationBn: test.sampleLocationBn,
+    relevantDepartmentSlug: test.relevantDepartmentSlug,
+    relevantDepartmentNameBn: test.relevantDepartmentNameBn,
+    popular: test.popular,
+    guideSlug: test.guideSlug,
+    guideTitleBn: test.guideTitleBn,
+    faqs: test.faqs?.map((f) => ({ qBn: f.qBn, aBn: f.aBn })) || [],
+  };
+}
+
 export const DIAGNOSTIC_CATEGORIES: DiagnosticCategoryMeta[] = [
   {
     id: "blood",

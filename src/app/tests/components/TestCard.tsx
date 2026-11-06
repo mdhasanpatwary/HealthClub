@@ -15,10 +15,10 @@ import {
   ArrowRight,
   Calculator,
 } from "lucide-react";
-import { DiagnosticTestItem } from "@/data/diagnosticTestsCatalog";
+import { DiagnosticTestCardItem } from "@/data/diagnosticTestsCatalog";
 
 interface TestCardProps {
-  test: DiagnosticTestItem;
+  test: DiagnosticTestCardItem;
 }
 
 export function TestCard({ test }: TestCardProps) {

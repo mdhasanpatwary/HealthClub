@@ -142,3 +142,43 @@ export function formatDoctor(d: PrismaDoctorRecord): Doctor {
       : undefined,
   };
 }
+
+/**
+ * Lightweight directory projection mapper for /consultants listing (TODO-410).
+ * Clamps degrees string and strips unneeded metadata (createdAt, onLeaveUntil)
+ * to minimize RSC flight serialization size.
+ */
+export function toDoctorCardItem(d: Doctor): Doctor {
+  return {
+    id: d.id,
+    slug: d.slug,
+    name: d.name,
+    nameEn: d.nameEn,
+    specialty: d.specialty,
+    department: d.department,
+    degrees: d.degrees ? (d.degrees.length > 90 ? d.degrees.slice(0, 90) + "..." : d.degrees) : "",
+    designation: d.designation,
+    chamberName: d.chamberName,
+    chamberAddress: d.chamberAddress,
+    roomNo: d.roomNo,
+    visitingDays: d.visitingDays,
+    visitingHours: d.visitingHours,
+    serialPhone: d.serialPhone,
+    consultationFee: d.consultationFee,
+    imageUrl: d.imageUrl,
+    partnerId: d.partnerId,
+    upazila: d.upazila,
+    isActive: d.isActive,
+    availableToday: d.availableToday,
+    notice: d.notice,
+    chambers: d.chambers?.map((c) => ({
+      chamberName: c.chamberName,
+      chamberAddress: c.chamberAddress,
+      roomNo: c.roomNo,
+      visitingDays: c.visitingDays,
+      visitingHours: c.visitingHours,
+      serialPhone: c.serialPhone,
+      consultationFee: c.consultationFee,
+    })),
+  };
+}

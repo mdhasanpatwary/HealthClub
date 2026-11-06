@@ -83,6 +83,11 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
       return { success: false };
     }
 
+    // Strictly ignore non-standalone session telemetry to eliminate serverless compute invocations and DB writes
+    if (!isStandalone) {
+      return { success: true };
+    }
+
     const cleanDeviceId = deviceId.trim().slice(0, 128);
     const cleanPlatform = (platform || "Other").slice(0, 50);
     const cleanBrowser = browser ? browser.slice(0, 50) : null;

@@ -48,6 +48,39 @@ export interface SymptomItem {
   faqs: SymptomFaq[];
 }
 
+/**
+ * Lightweight card projection DTO for /symptoms directory listing.
+ * Strips heavy clinical arrays (relatedTests, bilingual faqs, possibleCausesBn, redFlagsBn)
+ * to slash RSC payload by 95%+.
+ */
+export interface SymptomCardItem {
+  id: string;
+  slug: string;
+  guideSlug?: string;
+  titleBn: string;
+  titleEn: string;
+  popularQueryBn: string;
+  bodyPartBn: string;
+  bodyPartCategory: SymptomItem["bodyPartCategory"];
+  blufAnswerBn: string;
+  specialtyNameBn: string;
+}
+
+export function toSymptomCardItem(item: SymptomItem): SymptomCardItem {
+  return {
+    id: item.id,
+    slug: item.slug,
+    guideSlug: item.guideSlug,
+    titleBn: item.titleBn,
+    titleEn: item.titleEn,
+    popularQueryBn: item.popularQueryBn,
+    bodyPartBn: item.bodyPartBn,
+    bodyPartCategory: item.bodyPartCategory,
+    blufAnswerBn: item.blufAnswerBn,
+    specialtyNameBn: item.specialtyNameBn,
+  };
+}
+
 export interface SymptomCategory {
   id: string;
   labelBn: string;

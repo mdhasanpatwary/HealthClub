@@ -2,6 +2,8 @@ import {
   DiagnosticTestCategory,
   DiagnosticCategoryMeta,
   DiagnosticTestItem,
+  DiagnosticTestCardItem,
+  toDiagnosticTestCardItem,
   DIAGNOSTIC_CATEGORIES,
 } from "./diagnosticTests/types";
 import { BLOOD_HEMATOLOGY_TESTS } from "./diagnosticTests/bloodHematology";
@@ -20,8 +22,9 @@ export type {
   DiagnosticTestCategory,
   DiagnosticCategoryMeta,
   DiagnosticTestItem,
+  DiagnosticTestCardItem,
 };
-export { DIAGNOSTIC_CATEGORIES };
+export { DIAGNOSTIC_CATEGORIES, toDiagnosticTestCardItem };
 
 const RAW_DIAGNOSTIC_TESTS: DiagnosticTestItem[] = [
   ...BLOOD_HEMATOLOGY_TESTS,
