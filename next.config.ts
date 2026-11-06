@@ -101,11 +101,31 @@ const nextConfig: NextConfig = {
       { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" },
     ];
 
+    // Immutable caching headers for static content-hashed chunks, images, icons, and logos.
+    // Completely safe to cache forever at Cloudflare edge, Vercel edge, and client browsers (365 days).
     const immutableStaticHeaders = [
       { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
       { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
       { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
       { key: "Vary", value: "Accept-Encoding" },
+    ];
+
+    // Root-level static branding assets (cached for 7-30 days at edge to shield origin while allowing updates)
+    const rootStaticAssetSources = [
+      "/favicon.ico",
+      "/icon.png",
+      "/apple-icon.png",
+      "/og-image.jpg",
+      "/og-image.png",
+      "/og-image.webp",
+    ];
+
+    const rootStaticAssetHeaders = [
+      { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
     ];
 
     const publicRouteSources = [
@@ -142,6 +162,7 @@ const nextConfig: NextConfig = {
       "/editorial-policy",
       "/privacy-policy",
       "/terms-conditions",
+      "/offline",
     ];
 
     // Static XML, text, and manifest feeds (NO RSC flight payloads — completely safe to cache at Cloudflare edge)
@@ -179,6 +200,8 @@ const nextConfig: NextConfig = {
             {
               source: "/_next/static/:path*",
               headers: [
+                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+                { key: "Vercel-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
                 { key: "CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
                 { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=31536000, immutable" },
                 { key: "Vary", value: "Accept-Encoding" },
@@ -196,6 +219,15 @@ const nextConfig: NextConfig = {
         source: "/icons/:path*",
         headers: immutableStaticHeaders,
       },
+      {
+        source: "/logo/:path*",
+        headers: immutableStaticHeaders,
+      },
+      // Root static branding assets cached at Cloudflare and Vercel edge
+      ...rootStaticAssetSources.map((source) => ({
+        source,
+        headers: rootStaticAssetHeaders,
+      })),
       // Public directory Edge CDN caching for all static/SSG public pages
       ...publicRouteSources.map((source) => ({
         source,

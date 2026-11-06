@@ -4935,13 +4935,26 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
-- [ ] **TODO-412**: **Fine-Tune CDN Edge Cache-Control Headers & Cloudflare Edge Shielding**
+- [x] **TODO-412**: **Fine-Tune CDN Edge Cache-Control Headers & Cloudflare Edge Shielding**
   - **Priority**: Medium (P2 - Absorbs Public Page Requests at Edge to Prevent Origin Misses)
   - **Target Files**: `next.config.ts`, Vercel Dashboard Settings
   - **Core Concept & Objectives**:
-    - `next.config.ts`-এ বর্তমানে `Cloudflare-CDN-Cache-Control: no-cache, no-store, max-age=0, must-revalidate` রয়েছে, যা ক্লাউডফ্লেয়ারের এজ ক্যাশিং সম্পূর্ণ নিষ্ক্রিয় করে ১০০% ট্রাফিক সরাসরি ভার্সেলে পাঠিয়ে দেয়।
-  - **Deliverables & Action Items**:
-    1. **স্ট্যাটিক অ্যাসেট ও ফিডে ক্লাউডফ্লেয়ার ক্যাশ অনুমোদন**:
-       - স্ট্যাটিক ফাইল (`/_next/static/*`, `/images/*`, `/icons/*`, `/llms.txt`, `/sitemap.xml`) ক্লাউডফ্লেয়ার এজে ক্যাশ করার ব্যবস্থা করা, যাতে ভার্সেল অরিজিনের আগেই তা ক্লাউডফ্লেয়ারে হ্যান্ডেল হয়।
-    2. **ভার্সেল বট প্রটেকশন চালুর সুপারিশ**:
-       - Vercel প্রজেক্ট সেটিংসে Attack Challenge Mode / Bot Management সক্ষম করে ক্ষতিকর অটোমেটেড ট্রাফিককে Compute-এ পৌঁছানোর আগেই ব্লক করা।
+    - `next.config.ts`-এ পূর্বে রুট অ্যাসেট ও লোগো ডিরেক্টরি ক্যাশ হেডারের বাইরে ছিল এবং স্ট্যাটিক অ্যাসেটগুলোতে পূর্ণ এজ প্রটেকশন অপ্টিমাইজেশন প্রয়োজন ছিল।
+    - একই সাথে Next.js App Router-এর RSC ফ্লাইট ডাটা ক্যাশ পয়জনিং রোধ করে স্ট্যাটিক ফাইল ও ফিডগুলোকে ক্লাউডফ্লেয়ার এজে ক্যাশ করা এবং ডাইনামিক রুটগুলোকে ভার্সেল এজে নিরাপদে ক্যাশ করার সমন্বিত পলিসি প্রণয়ন।
+  - **Completed Deliverables**:
+    1. **স্ট্যাটিক অ্যাসেট ও ফিডে ক্লাউডফ্লেয়ার ও ভার্সেল এজ ক্যাশ অনুমোদন**:
+       - **স্ট্যাটিক জেএস/সিএসএস চাঙ্ক (`/_next/static/:path*`)**: `Cache-Control: public, max-age=31536000, immutable`, `Vercel-CDN-Cache-Control`, `CDN-Cache-Control`, এবং `Cloudflare-CDN-Cache-Control` যুক্ত করে ক্লাউডফ্লেয়ার ও ভার্সেল এজে ৩৬৫ দিনের জন্য অপরিবর্তনীয় (immutable) ক্যাশিং নিশ্চিত করা হয়েছে।
+       - **মিডিয়া ও আইকন ডিরেক্টরি**: `/images/:path*`, `/icons/:path*`, এবং নতুন যুক্ত `/logo/:path*`-এর জন্য `immutableStaticHeaders` নির্ধারণ করা হয়েছে।
+       - **রুট ব্র্যান্ডিং ও সোশ্যাল ইমেজ**: `/favicon.ico`, `/icon.png`, `/apple-icon.png`, `/og-image.jpg`, `/og-image.png`, `/og-image.webp`-এর জন্য `rootStaticAssetHeaders` তৈরি করে ক্লাউডফ্লেয়ার ও ভার্সেল এজে ৭–৩০ দিনের ক্যাশ (`max-age=604800, stale-while-revalidate=2592000`) কনফিগার করা হয়েছে।
+       - **সার্চ ও এআই ফিডস (`staticFeedSources`)**: `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`-এর জন্য ক্লাউডফ্লেয়ার ও ভার্সেল এজে ২৪ ঘণ্টার ক্যাশ ও ৭ দিনের SWR নিশ্চিত করে ক্রলার বটের রিকোয়েস্টকে ক্লাউডফ্লেয়ার এজে সফলভাবে শোষণ (absorb) করার ব্যবস্থা করা হয়েছে।
+    2. **Next.js App Router RSC ক্যাশ পয়জনিং মুক্ত সেফ গার্ড ও রুট ক্যাশিং**:
+       - `publicRouteSources`-এ `/offline` রুটটি যুক্ত করা হয়েছে।
+       - পাবলিক পেজ রুটগুলোতে `Vercel-CDN-Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800` নিশ্চিত করা হয়েছে, যা ভার্সেল এজ নেটওয়ার্কে `RSC` ও `Accept` হেডারের ভিত্তিতে স্বয়ংক্রিয়ভাবে ক্যাশ পার্টিশন করে কোনো সার্ভারলেস কম্পিউট ছাড়াই তাৎক্ষণিক রেসপন্স দেয়।
+       - ক্লাউডফ্লেয়ার ডিফল্ট ক্যাশিংয়ে `Vary: RSC` অবহেলাজনিত কারণে ক্লায়েন্ট নেভিগেশনে ব্রাউজার সরাসরি র RSC ফ্লাইট টেক্সট পাওয়ার ঝুঁকি এড়াতে `Cloudflare-CDN-Cache-Control: no-cache, no-store, max-age=0, must-revalidate` সুরক্ষা বজায় রাখা হয়েছে।
+    3. **ভার্সেল ও ক্লাউডফ্লেয়ার বট প্রটেকশন ও এজ শিল্ডিং গাইডলাইন**:
+       - **Vercel Attack Challenge Mode / Bot Management**: Vercel Dashboard -> Project -> Settings -> Security-তে Bot Management অথবা Challenge Automated Traffic সক্রিয় করার সুনির্দিষ্ট নির্দেশিকা প্রস্তুত।
+       - **Cloudflare Cache Rules (Zero-Compute Edge Shielding)**: ক্লাউডফ্লেয়ার ড্যাশবোর্ডে Cache Rule তৈরি করে `not any(http.request.headers.names[*] == "rsc")` কন্ডিশনে পাবলিক এইচটিএমএল পেজগুলো নিরাপদে ক্লাউডফ্লেয়ার এজে ক্যাশ করার কনফিগারেশন রুল প্রস্তুত।
+       - **Cloudflare Bot Fight Mode**: Cloudflare Security -> Bots-এ Bot Fight Mode চালু করে ক্ষতিকর অটোমেটেড ট্রাফিককে অরিজিনে পৌঁছানোর আগেই ব্লক করার সুপারিশ প্রদান।
+    4. **কোড কোয়ালিটি ও পূর্ণাঙ্গ বিল্ড ভেরিফিকেশন**:
+       - `next.config.ts` ফাইলটি ২৫৮ লাইনে সংরক্ষিত রয়েছে (৫০০ লাইনের কঠোর সীমার অর্ধেকের সামান্য বেশি)।
+       - `node scripts/audit-seo-aeo-geo.mjs` (১০০% অডিট পাস), `npx tsc --noEmit` (০ ত্রুটি), এবং `npm run lint` (০ ত্রুটি, ০ ওয়ার্নিং) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
