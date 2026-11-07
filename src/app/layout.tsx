@@ -10,7 +10,6 @@ import { getCachedLayoutSettings } from "@/app/actions/systemSettingsActions";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const notoSansBengali = Noto_Sans_Bengali({
   variable: "--font-noto-sans-bengali",
@@ -309,7 +308,6 @@ export default async function RootLayout({
           <Footer />
           <BottomNav />
           <DeferredClientComponents />
-          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
