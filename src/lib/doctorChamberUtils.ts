@@ -29,13 +29,28 @@ export interface DoctorChamberSource {
 }
 
 /**
- * Strips the embedded multi-chamber JSON marker from notice text
- * so end-users and admins only see the human-authored notice.
+ * Strips internal review and application tags (e.g. [পার্টনার আবেদন: ...], [নতুন রেজিস্ট্রেশন আবেদন])
+ * from notice text so that only legitimate human notices remain.
+ */
+export function stripInternalDoctorNotice(notice?: string | null): string | null {
+  if (!notice) return null;
+  let cleaned = notice.replace(/^\[পার্টনার আবেদন:[^\]]+\]\s*(\|\s*)?/, "").trim();
+  if (cleaned.startsWith("[নতুন রেজিস্ট্রেশন আবেদন]")) {
+    const noteMatch = cleaned.match(/\|\s*নোট:\s*(.+)$/);
+    cleaned = noteMatch ? noteMatch[1].trim() : "";
+  }
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+/**
+ * Strips embedded multi-chamber JSON markers and internal review/submission
+ * tags so end-users and directory visitors only see genuine public notices.
  */
 export function cleanDoctorNotice(notice?: string | null): string | undefined {
   if (!notice) return undefined;
-  const cleaned = notice.replace(CHAMBERS_MARKER_REGEX, "").trim();
-  return cleaned.length > 0 ? cleaned : undefined;
+  const stripped = notice.replace(CHAMBERS_MARKER_REGEX, "");
+  const cleaned = stripInternalDoctorNotice(stripped);
+  return cleaned || undefined;
 }
 
 /**

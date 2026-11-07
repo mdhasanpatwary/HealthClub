@@ -356,14 +356,21 @@ export function DoctorsTab({
                             <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
                             রিভিউ অপেক্ষমাণ
                           </span>
-                          {doc.notice && (
+                          {doc.partnerId ? (
+                            <p
+                              className="text-[10px] text-amber-700 dark:text-amber-400 font-medium line-clamp-1 truncate"
+                              title={`পার্টনার আবেদন: ${doc.chamberName}`}
+                            >
+                              পার্টনার: {doc.chamberName}
+                            </p>
+                          ) : doc.notice ? (
                             <p
                               className="text-[10px] text-muted-foreground line-clamp-1 truncate"
                               title={doc.notice}
                             >
                               {doc.notice}
                             </p>
-                          )}
+                          ) : null}
                         </div>
                       )}
                     </TableCell>

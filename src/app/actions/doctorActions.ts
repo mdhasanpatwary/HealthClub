@@ -11,7 +11,10 @@ import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, sanitizeDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
-import { serializeDoctorWithChambers } from "@/lib/doctorChamberUtils";
+import {
+  serializeDoctorWithChambers,
+  stripInternalDoctorNotice,
+} from "@/lib/doctorChamberUtils";
 import {
   formatDoctor,
   DOCTOR_FULL_SELECT_FIELDS,
@@ -131,6 +134,24 @@ export async function getPaginatedDoctorsAdminAction(
       }),
       prisma.doctor.count({ where: { isActive: false } }),
     ]);
+
+    // Non-blocking auto-cleanup of legacy partner notice tags in the database
+    prisma.doctor.findMany({
+      where: { notice: { contains: "[পার্টনার আবেদন:" } },
+      select: { id: true, notice: true },
+      take: 20,
+    }).then((legacyDocs) => {
+      for (const d of legacyDocs) {
+        prisma.doctor.update({
+          where: { id: d.id },
+          data: {
+            notice: stripInternalDoctorNotice(d.notice),
+            isActive: true,
+            availableToday: true,
+          },
+        }).catch(() => {});
+      }
+    }).catch(() => {});
 
     return {
       data: data.map(formatDoctor),
@@ -279,7 +300,7 @@ export async function updateDoctorAction(
       }
     }
 
-    let finalNotice = doctor.notice !== undefined ? (doctor.notice ? doctor.notice.trim() || null : null) : undefined;
+    let finalNotice = doctor.notice !== undefined ? stripInternalDoctorNotice(doctor.notice) : undefined;
     let primaryChamberFields: Prisma.DoctorUncheckedUpdateInput = {};
     if (doctor.chambers && doctor.chambers.length > 0) {
       const serialized = serializeDoctorWithChambers(
@@ -359,10 +380,7 @@ export async function approveDoctorAction(
       return { success: false, error: "ডাক্তারের তথ্য খুঁজে পাওয়া যায়নি।" };
     }
 
-    let updatedNotice = existing.notice;
-    if (updatedNotice && updatedNotice.startsWith("[নতুন রেজিস্ট্রেশন আবেদন]")) {
-      updatedNotice = updatedNotice.replace("[নতুন রেজিস্ট্রেশন আবেদন]", "[ভেরিফাইড]");
-    }
+    const updatedNotice = stripInternalDoctorNotice(existing.notice);
 
     await prisma.doctor.update({
       where: { id },

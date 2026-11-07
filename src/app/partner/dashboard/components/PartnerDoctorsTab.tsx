@@ -338,9 +338,9 @@ export function PartnerDoctorsTab({ partner }: PartnerDoctorsTabProps) {
                         {!doc.isActive ? (
                           <Badge
                             variant="outline"
-                            className="bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30 text-[10px] font-semibold py-0.5 px-2"
+                            className="bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20 text-[10px] font-semibold py-0.5 px-2"
                           >
-                            এডমিন রিভিউ অপেক্ষমাণ
+                            লুকানো / নিষ্ক্রিয়
                           </Badge>
                         ) : (
                           <DoctorAvailabilityBadge doctor={doc} size="sm" />

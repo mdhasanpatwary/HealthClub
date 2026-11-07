@@ -322,7 +322,7 @@ export async function addPartnerDoctorAction(
     const baseSlug = generateDoctorSlug(input.name.trim(), input.nameEn?.trim()) || `doc-${newDocId.replace(/^doc_/, "")}`;
     const disambiguator = input.specialty.trim() || input.department.trim() || undefined;
     const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
-    const partnerNotice = `[পার্টনার আবেদন: ${partner.name}]${input.notice ? ` | ${input.notice.trim()}` : ""}`;
+    const cleanNotice = input.notice ? input.notice.trim() || null : null;
     const created = await prisma.doctor.create({
       data: {
         id: newDocId,
@@ -343,18 +343,18 @@ export async function addPartnerDoctorAction(
         imageUrl: (await ensureStorageUrl(input.imageUrl?.trim(), "doctors")) || null,
         partnerId,
         upazila: input.upazila || partner.upazila || "feni-sadar",
-        isActive: false, // In admin review until approved
-        availableToday: false,
+        isActive: input.isActive ?? true, // Auto-approved for verified partners
+        availableToday: input.availableToday ?? true,
         onLeaveUntil: input.onLeaveUntil ? new Date(input.onLeaveUntil) : null,
-        notice: partnerNotice,
+        notice: cleanNotice,
       },
     });
 
     try {
       broadcastAdminAlert({
         category: "partner_request",
-        titleBn: `পার্টনার চেম্বার আবেদন: ${input.name.trim()} (${partner.name})`,
-        titleEn: `Partner doctor chamber submission: ${input.name.trim()} (${partner.name})`,
+        titleBn: `পার্টনার চেম্বারে নতুন ডাক্তার যুক্ত: ${input.name.trim()} (${partner.name})`,
+        titleEn: `Partner added doctor to chamber: ${input.name.trim()} (${partner.name})`,
         id: newDocId,
         timestamp: new Date().toISOString(),
       });
