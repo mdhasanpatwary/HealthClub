@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -65,6 +65,10 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   if (!post) {
     notFound();
+  }
+
+  if (post.slug && slug !== post.slug) {
+    permanentRedirect(`/blog/${encodeURIComponent(post.slug)}`);
   }
 
   // 1. Systematic Blog Meta Title (with high-converting brackets for Diagnostic Guides)
@@ -147,6 +151,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   if (!post) {
     notFound();
+  }
+
+  if (post.slug && slug !== post.slug) {
+    permanentRedirect(`/blog/${encodeURIComponent(post.slug)}`);
   }
 
   const title = post.titleBn;

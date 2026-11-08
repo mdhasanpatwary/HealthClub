@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -115,7 +115,7 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
   const { slug } = await params;
   const canonicalSlug = resolveCanonicalMedicineSlug(slug);
   if (canonicalSlug && canonicalSlug !== slug) {
-    redirect(`/medicines/${canonicalSlug}`);
+    permanentRedirect(`/medicines/${canonicalSlug}`);
   }
 
   const medicine = await getMedicineBySlugAction(slug);
