@@ -4,11 +4,12 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { Review, AdminReviewSummary } from "@/services/db";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
 import {
   submitReviewSchema,
   serializeReview,
   canAdminManageReviews,
+  fetchCachedInitialPartnerReviews,
+  revalidatePartnerReviewCache,
 } from "./reviewHelpers";
 import { createMemberNotification } from "./memberNotificationActions";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
@@ -18,23 +19,6 @@ import type {
   GetPartnerReviewsOptions,
   GetPartnerReviewsResult,
 } from "./reviewHelpers";
-
-const PARTNERS_TAG = "partners";
-
-function revalidatePartnerReviewCache(partnerId?: string | null) {
-  try {
-    updateTag(PARTNERS_TAG);
-    updateTag("homepage-partners");
-    updateTag("admin-stats");
-    revalidateTag(PARTNERS_TAG, "max");
-    revalidatePath("/partner-hospitals");
-    if (partnerId) revalidatePath(`/partner-hospitals/${partnerId}`);
-    revalidatePath("/admin/reviews");
-    revalidatePath("/admin/partners");
-  } catch (err) {
-    logger.warn("Cache revalidation failed in reviewActions:", err);
-  }
-}
 
 export async function canMemberReviewPartnerAction(
   partnerId: string
@@ -245,6 +229,15 @@ export async function getPartnerReviewsAction(
   partnerId: string,
   options?: GetPartnerReviewsOptions
 ): Promise<GetPartnerReviewsResult> {
+  const isDefaultInitial =
+    (!options?.page || options.page === 1) &&
+    (!options?.pageSize || options.pageSize === 5) &&
+    !options?.rating;
+
+  if (isDefaultInitial) {
+    return fetchCachedInitialPartnerReviews(partnerId);
+  }
+
   try {
     const page = Math.max(Number(options?.page || 1), 1);
     const pageSize = Math.max(Number(options?.pageSize || 5), 1);

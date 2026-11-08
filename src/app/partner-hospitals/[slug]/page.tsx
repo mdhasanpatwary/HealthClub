@@ -24,7 +24,7 @@ export const revalidate = false;
 export const dynamicParams = true; // Allow newly added partners from admin to render on demand without rebuild
 
 
-// Pre-render all active partner hospital pages at build time
+// Pre-render all active partner hospital pages & aliases at build time
 export async function generateStaticParams() {
   const partners = await getPartnersAction();
   const slugSet = new Set<string>();
@@ -38,6 +38,19 @@ export async function generateStaticParams() {
       if (p.slug && p.slug.trim().length > 2) {
         slugSet.add(p.slug);
       }
+      if (p.id && p.id.trim().length > 2) {
+        slugSet.add(p.id);
+      }
+    }
+  }
+
+  // Pre-render all partner aliases to eliminate on-demand serverless execution
+  for (const [alias, target] of Object.entries(KNOWN_PARTNER_ALIASES)) {
+    if (target && target.trim().length > 2) {
+      slugSet.add(target);
+    }
+    if (alias && alias.trim().length > 2) {
+      slugSet.add(alias);
     }
   }
 

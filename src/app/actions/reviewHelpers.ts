@@ -1,6 +1,26 @@
 import { z } from "zod";
 import { Review, ReviewStatus, PartnerReviewStats, AdminRole } from "@/services/db";
 import { hasAdminPermission } from "@/lib/permissions";
+import { unstable_cache, updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { logger } from "@/lib/logger";
+
+export const PARTNERS_TAG = "partners";
+
+export function revalidatePartnerReviewCache(partnerId?: string | null) {
+  try {
+    updateTag(PARTNERS_TAG);
+    updateTag("homepage-partners");
+    updateTag("admin-stats");
+    revalidateTag(PARTNERS_TAG, "max");
+    revalidatePath("/partner-hospitals");
+    if (partnerId) revalidatePath(`/partner-hospitals/${partnerId}`);
+    revalidatePath("/admin/reviews");
+    revalidatePath("/admin/partners");
+  } catch (err) {
+    logger.warn("Cache revalidation failed in reviewActions:", err);
+  }
+}
 
 export const submitReviewSchema = z.object({
   partnerId: z.string().min(1, "Partner ID is required"),
@@ -80,3 +100,85 @@ export function canAdminManageReviews(role: AdminRole | undefined): boolean {
   const r = role || "super_admin";
   return hasAdminPermission(r, "manage_reviews") || hasAdminPermission(r, "manage_partners");
 }
+
+/**
+ * Cached initial partner reviews query at Edge / Next.js Data Cache.
+ * Prevents 3 un-cached PostgreSQL queries on every single partner profile render.
+ */
+export const fetchCachedInitialPartnerReviews = unstable_cache(
+  async (partnerId: string): Promise<GetPartnerReviewsResult> => {
+    try {
+      if (!prisma?.review) {
+        return {
+          success: true,
+          reviews: [],
+          stats: { averageRating: 0, totalReviews: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } },
+          totalItems: 0,
+          totalPages: 1,
+          currentPage: 1,
+          pageSize: 5,
+          hasMore: false,
+        };
+      }
+
+      const where = {
+        partnerId,
+        status: "approved",
+      };
+
+      const [filteredCount, rawReviews, allApprovedReviews] = await Promise.all([
+        prisma.review.count({ where }),
+        prisma.review.findMany({
+          where,
+          include: {
+            member: { select: { id: true, name: true, tier: true, profilePictureUrl: true } },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 5,
+        }),
+        prisma.review.findMany({
+          where: { partnerId, status: "approved" },
+          select: { rating: true },
+        }),
+      ]);
+
+      const totalApproved = allApprovedReviews.length;
+      const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let ratingSum = 0;
+
+      for (const r of allApprovedReviews) {
+        const star = Math.min(Math.max(r.rating, 1), 5) as 1 | 2 | 3 | 4 | 5;
+        distribution[star] = (distribution[star] || 0) + 1;
+        ratingSum += r.rating;
+      }
+
+      const averageRating = totalApproved > 0 ? Number((ratingSum / totalApproved).toFixed(1)) : 0;
+      const totalPages = Math.ceil(filteredCount / 5) || 1;
+
+      return {
+        success: true,
+        reviews: rawReviews.map(serializeReview),
+        stats: { averageRating, totalReviews: totalApproved, distribution },
+        totalItems: filteredCount,
+        totalPages,
+        currentPage: 1,
+        pageSize: 5,
+        hasMore: 1 < totalPages,
+      };
+    } catch (error) {
+      logger.error("Error fetching cached partner reviews:", error);
+      return {
+        success: false,
+        reviews: [],
+        stats: { averageRating: 0, totalReviews: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } },
+        totalItems: 0,
+        totalPages: 1,
+        currentPage: 1,
+        pageSize: 5,
+        hasMore: false,
+      };
+    }
+  },
+  ["initial-partner-reviews-v2"],
+  { revalidate: false, tags: ["partners"] }
+);

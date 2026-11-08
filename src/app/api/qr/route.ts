@@ -37,6 +37,9 @@ export async function GET(request: NextRequest) {
       headers: {
         "Content-Type": "image/png",
         "Cache-Control": "public, max-age=31536000, s-maxage=31536000, stale-while-revalidate=86400, immutable",
+        "Vercel-CDN-Cache-Control": "public, max-age=31536000, immutable",
+        "CDN-Cache-Control": "public, max-age=31536000, immutable",
+        "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, immutable",
       },
     });
   } catch {

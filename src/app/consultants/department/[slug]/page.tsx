@@ -17,7 +17,7 @@ import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { getDepartmentSeoConfig, getAllDepartmentSlugs, DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 import { generateConsultantDepartmentJsonLd, getHighDensityDepartmentFaqs } from "../../utils/consultantJsonLd";
-import { resolveCanonicalDepartmentSlug } from "@/data/doctorSlugAliases";
+import { resolveCanonicalDepartmentSlug, DEPARTMENT_SLUG_ALIASES } from "@/data/doctorSlugAliases";
 import { DepartmentIntroCapsule } from "./components/DepartmentIntroCapsule";
 import { DepartmentChamberBookingGuide } from "./components/DepartmentChamberBookingGuide";
 
@@ -29,7 +29,19 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllDepartmentSlugs().map((slug) => ({ slug }));
+  const deptSlugs = getAllDepartmentSlugs();
+  const slugSet = new Set<string>(deptSlugs);
+
+  for (const [alias, target] of Object.entries(DEPARTMENT_SLUG_ALIASES)) {
+    if (alias && alias.trim().length > 1) {
+      slugSet.add(alias);
+    }
+    if (target && target.trim().length > 1) {
+      slugSet.add(target);
+    }
+  }
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps) {

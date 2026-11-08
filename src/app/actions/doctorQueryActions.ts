@@ -173,41 +173,56 @@ const fetchDbDoctorByIdOrSlug = unstable_cache(
 
       const asciiSlug = generateDoctorSlug(resolvedSlug);
 
-      const d = await prisma.doctor.findFirst({
+      // Fast-path: Index scan on slug or id (both indexed in PostgreSQL)
+      const candidateKeys = Array.from(
+        new Set([resolvedSlug, asciiSlug, decoded, idOrSlug].filter(Boolean))
+      );
+
+      const partnerSelect = {
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          category: true,
+          address: true,
+          discount: true,
+          phone: true,
+          logoText: true,
+          mapLink: true,
+          imageUrl: true,
+          emergencyPhone: true,
+          workingHours: true,
+          departmentDiscounts: true,
+          upazila: true,
+        },
+      };
+
+      let d = await prisma.doctor.findFirst({
         where: {
           OR: [
-            { slug: resolvedSlug },
-            { slug: asciiSlug },
-            { slug: decoded },
-            { slug: idOrSlug },
-            { id: resolvedSlug },
-            { id: idOrSlug },
-            { id: decoded },
-            { name: decoded },
-            { nameEn: { equals: decoded, mode: "insensitive" } },
+            { slug: { in: candidateKeys } },
+            { id: { in: candidateKeys } },
           ],
         },
         include: {
-          partner: {
-            select: {
-              id: true,
-              slug: true,
-              name: true,
-              category: true,
-              address: true,
-              discount: true,
-              phone: true,
-              logoText: true,
-              mapLink: true,
-              imageUrl: true,
-              emergencyPhone: true,
-              workingHours: true,
-              departmentDiscounts: true,
-              upazila: true,
-            },
-          },
+          partner: partnerSelect,
         },
       });
+
+      // Fallback: only if slug/id didn't match, search by name or case-insensitive nameEn
+      if (!d) {
+        d = await prisma.doctor.findFirst({
+          where: {
+            OR: [
+              { name: decoded },
+              { nameEn: { equals: decoded, mode: "insensitive" } },
+            ],
+          },
+          include: {
+            partner: partnerSelect,
+          },
+        });
+      }
 
       if (d) {
         return {
@@ -289,7 +304,7 @@ const fetchRelatedDoctorsCached = unstable_cache(
           isActive: true,
         },
         take: limit,
-        orderBy: { createdAt: "asc" },
+        orderBy: { createdAt: "desc" },
         select: DOCTOR_CARD_SELECT_FIELDS,
       });
 

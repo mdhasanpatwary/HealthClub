@@ -6,7 +6,7 @@ import {
   getMedicineBySlugAction,
   getRelatedMedicinesAction,
 } from "@/app/actions/medicineActions";
-import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
+import { resolveCanonicalMedicineSlug, MEDICINE_SLUG_ALIASES } from "@/data/medicineSlugAliases";
 import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
 import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
 import { MedicineDosageTable } from "../components/MedicineDosageTable";
@@ -33,7 +33,18 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const slugs = await getAllMedicineSlugsAction();
-  return slugs.map((slug) => ({ slug }));
+  const slugSet = new Set<string>(slugs);
+
+  for (const [alias, target] of Object.entries(MEDICINE_SLUG_ALIASES)) {
+    if (alias && alias.trim().length > 1) {
+      slugSet.add(alias);
+    }
+    if (target && target.trim().length > 1) {
+      slugSet.add(target);
+    }
+  }
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 interface MedicinePageProps {

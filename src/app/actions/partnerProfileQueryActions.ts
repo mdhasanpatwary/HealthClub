@@ -20,12 +20,10 @@ import { generatePartnerSlug } from "@/lib/slugify";
 
 
 /**
- * Fetch a single partner by ID or Slug.
- * Request-memoized via React cache() to deduplicate DB queries between generateMetadata and page body.
- * Falls back to initialPartners if not found in database.
- * Retains full field selection (including heavy JSON strings & gallery) for single profile view.
+ * Cached single partner query at the Edge / Next.js Data Cache.
+ * Prevents repeat PostgreSQL queries on partner profile routes.
  */
-export const getPartnerByIdAction = cache(
+const fetchDbPartnerByIdOrSlug = unstable_cache(
   async (idOrSlug: string): Promise<Partner | null> => {
     try {
       let decoded = idOrSlug;
@@ -54,6 +52,8 @@ export const getPartnerByIdAction = cache(
         }
       }
 
+      const candidateList = Array.from(candidateSlugs);
+
       if (!prisma?.partner) {
         const fallback = initialPartners.find(
           (p) =>
@@ -65,20 +65,19 @@ export const getPartnerByIdAction = cache(
         return fallback || null;
       }
 
-      // 1. Direct query with candidate slugs or IDs
+      // 1. Direct indexed query with candidate slugs or IDs (instant index scan)
       let p = await prisma.partner.findFirst({
         where: {
           isPartner: true,
           OR: [
-            ...Array.from(candidateSlugs).map((s) => ({ slug: s })),
-            { id: idOrSlug },
-            { id: decoded },
+            { slug: { in: candidateList } },
+            { id: { in: candidateList } },
           ],
         },
         select: PARTNER_FULL_SELECT_FIELDS,
       });
 
-      // 2. Fallback: if not found by stored slug, scan active partners with lean projection and match on formatted slug
+      // 2. Fallback: if not found by stored slug/id, scan active partners with lean projection and match on formatted slug
       if (!p) {
         const allPartners = await prisma.partner.findMany({
           where: { isPartner: true },
@@ -116,7 +115,7 @@ export const getPartnerByIdAction = cache(
 
       return formatPartner(p);
     } catch (error) {
-      logger.error("Error in getPartnerByIdAction:", error);
+      logger.error("Error in fetchDbPartnerByIdOrSlug:", error);
       const fallback = initialPartners.find(
         (item) =>
           item.isPartner !== false &&
@@ -124,6 +123,20 @@ export const getPartnerByIdAction = cache(
       );
       return fallback || null;
     }
+  },
+  ["single-partner-by-id-or-slug-v3"],
+  { revalidate: false, tags: [PARTNERS_TAG] }
+);
+
+/**
+ * Fetch a single partner by ID or Slug.
+ * Combines Next.js unstable_cache (Data Cache with PARTNERS_TAG) with React cache()
+ * (per-request in-memory deduplication between generateMetadata & page body).
+ */
+export const getPartnerByIdAction = cache(
+  async (idOrSlug: string): Promise<Partner | null> => {
+    if (!idOrSlug) return null;
+    return fetchDbPartnerByIdOrSlug(idOrSlug.trim().toLowerCase());
   }
 );
 

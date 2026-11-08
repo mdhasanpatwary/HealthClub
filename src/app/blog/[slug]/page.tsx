@@ -17,6 +17,7 @@ import { resolveBlogReviewer } from "../utils/blogReviewerUtils";
 import { computeBlogDateModified } from "../utils/blogDateFreshnessUtils";
 import { BlogStickyActionBar } from "../components/BlogStickyActionBar";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
+import { BLOG_SLUG_ALIASES } from "@/data/blog/blogPosts";
 import {
   formatBlogMetaTitle,
   formatBlogMetaDescription,
@@ -37,7 +38,18 @@ export const dynamicParams = true; // Allow newly published blog posts from admi
 
 export async function generateStaticParams() {
   const slugs = await getAllBlogSlugsAction();
-  return slugs.map((slug) => ({
+  const slugSet = new Set<string>(slugs);
+
+  for (const [alias, target] of Object.entries(BLOG_SLUG_ALIASES)) {
+    if (alias && alias.trim().length > 2) {
+      slugSet.add(alias);
+    }
+    if (target && target.trim().length > 2) {
+      slugSet.add(target);
+    }
+  }
+
+  return Array.from(slugSet).map((slug) => ({
     slug,
   }));
 }
@@ -139,19 +151,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const title = post.titleBn;
   const pageUrl = `${SITE_URL}/blog/${post.slug}`;
-  const relatedPosts = await getRelatedBlogPostCardsAction(
-    post.slug,
-    post.category,
-    post.relatedSlugs,
-    3
-  );
 
   // Fetch live active doctors for this department to augment blog guides
   const targetDepartment = getBlogDoctorDepartment(
     post.slug,
     post.doctorGroups?.[0]?.department
   );
-  const liveDoctors = await getDoctorsByDepartmentAction(targetDepartment);
+
+  // Parallelize independent data fetches to eliminate sequential server latency
+  const [relatedPosts, liveDoctors, contact] = await Promise.all([
+    getRelatedBlogPostCardsAction(
+      post.slug,
+      post.category,
+      post.relatedSlugs,
+      3
+    ),
+    getDoctorsByDepartmentAction(targetDepartment),
+    getCachedContactSettings(),
+  ]);
 
   // Compute fresh programmatic dateModified (signals ongoing freshness with live roster and partner fee updates)
   const freshDateModified = computeBlogDateModified(post, liveDoctors);
@@ -166,9 +183,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   // Schema.org Structured Data
   const jsonLdData = generateBlogJsonLd(postWithReviewer, title, pageUrl, relatedPosts, { liveDoctors });
-
-  // Fetch site contact settings for emergency hotline and serial assistance
-  const contact = await getCachedContactSettings();
 
   return (
     <>

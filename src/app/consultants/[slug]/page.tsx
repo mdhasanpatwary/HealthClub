@@ -11,19 +11,38 @@ import {
   formatDoctorMetaDescription,
   generateDoctorKeywords,
 } from "@/data/doctorSeoData";
-import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
+import { resolveCanonicalDoctorSlug, DOCTOR_SLUG_ALIASES } from "@/data/doctorSlugAliases";
 
 // Pre-rendered static pages; busted on-demand via updateTag("doctors") or revalidatePath
 export const revalidate = false;
 export const dynamicParams = true; // Allow newly added doctors from admin to render on demand without rebuild
 
 
-// Pre-render all active doctor pages at build time so zero CPU is spent on first visit
+// Pre-render all active doctor pages & known aliases at build time so zero CPU is spent on visit
 export async function generateStaticParams() {
   const doctors = await getDoctorsAction();
-  return doctors.map((doc) => ({
-    slug: doc.slug || doc.id,
-  }));
+  const slugSet = new Set<string>();
+
+  for (const doc of doctors) {
+    if (doc.slug && doc.slug.trim().length > 2) {
+      slugSet.add(doc.slug);
+    }
+    if (doc.id && doc.id.trim().length > 2) {
+      slugSet.add(doc.id);
+    }
+  }
+
+  // Pre-render known canonical aliases and targets so alias visits never invoke on-demand compute
+  for (const [alias, target] of Object.entries(DOCTOR_SLUG_ALIASES)) {
+    if (target && target.trim().length > 2) {
+      slugSet.add(target);
+    }
+    if (alias && alias.trim().length > 2) {
+      slugSet.add(alias);
+    }
+  }
+
+  return Array.from(slugSet).map((slug) => ({ slug }));
 }
 
 interface PageProps {
