@@ -49,6 +49,8 @@ export const metadata: Metadata = {
     "শিশুর আদর্শ ওজন ক্যালকুলেটর",
     "Blood sugar converter mmoll to mgdl",
     "ব্লাড সুগার কনভার্টার",
+    "Body age calculator bangla",
+    "বডি বয়স ও লাইফস্টাইল ক্যালকুলেটর",
     "Health Club health tools",
   ],
 };
@@ -103,6 +105,7 @@ export default function HealthToolsPage() {
         "ওভুলেশন ক্যালকুলেটর ও সর্বোচ্চ উর্বর দিনের উইন্ডো নির্ধারণ",
         "বিশ্ব স্বাস্থ্য সংস্থা (WHO) শিশুর আদর্শ ওজন ও উচ্চতা বৃদ্ধি পরিমাপ",
         "রক্তের শর্করা ও গ্লুকোজ কনভার্টার (mmol/L ⇄ mg/dL ও HbA1c to eAG)",
+        "লাইফস্টাইল বডি বয়স ও অভ্যাস অনুযায়ী বায়োলজিক্যাল ফিটনেস মিটার",
       ],
     },
     {

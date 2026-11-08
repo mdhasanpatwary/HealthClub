@@ -82,7 +82,8 @@ export interface AnalyticsEventParams {
       | "water"
       | "ovulation"
       | "child_growth"
-      | "blood_sugar";
+      | "blood_sugar"
+      | "body_age";
     result_status?: string;
   };
   health_report_downloaded: {

@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Heart,
   Activity,
+  Sparkles,
 } from "lucide-react";
 
 export interface HealthToolItem {
@@ -25,6 +26,18 @@ export interface HealthToolItem {
 }
 
 export const HEALTH_TOOLS_LIST: HealthToolItem[] = [
+  {
+    slug: "body-age-calculator",
+    href: "/health-tools/body-age-calculator",
+    titleBn: "লাইফস্টাইল বডি বয়স ও শেয়ার কার্ড",
+    titleEn: "Body Age & Health Meter",
+    badgeBn: "🔥 ভাইরাল কুইজ",
+    descriptionBn: "আপনার আসল বয়স বনাম অভ্যাসের শরীরের বয়স জেনে নিন। ১ মিনিটের মজার টেস্ট দিয়ে স্টোরি কার্ড শেয়ার করুন।",
+    icon: Sparkles,
+    colorClass: "text-emerald-600 dark:text-emerald-400",
+    bgLightClass: "bg-emerald-500/10",
+    borderColorClass: "border-emerald-500/20 hover:border-emerald-500/40",
+  },
   {
     slug: "ovulation-calculator",
     href: "/health-tools/ovulation-calculator",

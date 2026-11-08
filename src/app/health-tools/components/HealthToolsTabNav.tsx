@@ -11,12 +11,14 @@ import {
   Baby,
   Heart,
   Activity,
+  Sparkles,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 
 export type HealthToolTabKey =
   | "all"
+  | "body-age"
   | "bmi"
   | "bp-diabetes"
   | "water"
@@ -41,6 +43,13 @@ const TABS: TabItem[] = [
     labelBn: "সকল টুলস",
     icon: LayoutGrid,
     activeColorClass: "bg-primary text-white border-primary shadow-xs",
+  },
+  {
+    key: "body-age",
+    href: "/health-tools/body-age-calculator",
+    labelBn: "বডি বয়স কুইজ 🔥",
+    icon: Sparkles,
+    activeColorClass: "bg-emerald-600 text-white border-emerald-600 shadow-xs",
   },
   {
     key: "ovulation",
