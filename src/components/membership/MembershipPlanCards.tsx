@@ -14,11 +14,11 @@ export function MembershipPlanCards() {
       {/* 1. Basic Free Member Card */}
       <div className="bg-card dark:bg-slate-900 border border-border/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:border-border transition-all">
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="h-11 w-11 rounded-2xl bg-muted border border-border/60 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-3">
+            <div className="h-11 w-11 rounded-2xl bg-muted border border-border/60 flex items-center justify-center shrink-0">
               <Star className="h-5 w-5 text-muted-foreground" />
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground border border-border/60">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground border border-border/60 shrink-0">
               বেসিক কার্ড
             </span>
           </div>
@@ -83,30 +83,30 @@ export function MembershipPlanCards() {
         {/* Decorative corner glow */}
         <div className="absolute -top-16 -right-16 w-40 h-40 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Featured Ribbon Badge */}
-        <div className="absolute top-4 right-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-          <Crown className="h-3.5 w-3.5 fill-white text-white" />
-          <span>সর্বোচ্চ ভ্যালু ও প্রায়োরিটি</span>
-        </div>
-
         <div className="relative space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+          {/* Header Row: Icon & VIP Best Value Badge */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="h-11 w-11 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm shrink-0">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
-                ভিআইপি স্বাস্থ্য সুবিধা
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-secondary dark:text-white">
-                প্রিমিয়াম মেম্বারশিপ
-              </h3>
+            <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 shrink-0">
+              <Crown className="h-3.5 w-3.5 fill-white text-white shrink-0" />
+              <span>সর্বোচ্চ ভ্যালু ও প্রায়োরিটি</span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed">
-            ১৫-৩০% সর্বোচ্চ ছাড়, ডাক্তার চেম্বার ও সিরিয়ালে ফার্স্ট প্রায়োরিটি এবং সার্বক্ষণিক হেল্পডেস্ক সহায়তা।
-          </p>
+          {/* Title & Description */}
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
+              ভিআইপি স্বাস্থ্য সুবিধা
+            </span>
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-secondary dark:text-white mt-0.5">
+              প্রিমিয়াম মেম্বারশিপ
+            </h3>
+            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mt-1">
+              ১৫-৩০% সর্বোচ্চ ছাড়, ডাক্তার চেম্বার ও সিরিয়ালে ফার্স্ট প্রায়োরিটি এবং সার্বক্ষণিক হেল্পডেস্ক সহায়তা।
+            </p>
+          </div>
 
           <div className="pt-1">
             <div className="flex items-baseline gap-2 text-secondary dark:text-white">
@@ -116,7 +116,7 @@ export function MembershipPlanCards() {
               </span>
             </div>
             <p className="text-[11px] text-amber-700 dark:text-amber-400 font-bold mt-1 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3 w-3 shrink-0" />
               <span>প্রতি মাসে মাত্র ৳৪২ — প্রথম দিনেই কার্ডের খরচ উসুল!</span>
             </p>
           </div>
