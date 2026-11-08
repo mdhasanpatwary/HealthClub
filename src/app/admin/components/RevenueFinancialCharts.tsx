@@ -13,13 +13,14 @@ import {
   Building2,
   Receipt,
   Sparkles,
+  Users,
 } from "lucide-react";
 
 interface RevenueFinancialChartsProps {
   monthlyFinancials: MonthlyFinancialPoint[];
 }
 
-type ChartMetric = "revenue" | "savings" | "billed" | "transactions";
+type ChartMetric = "revenue" | "savings" | "billed" | "transactions" | "members";
 
 export function RevenueFinancialCharts({
   monthlyFinancials,
@@ -37,6 +38,8 @@ export function RevenueFinancialCharts({
         return m.medicalBilled;
       case "transactions":
         return m.transactionCount;
+      case "members":
+        return m.newMembersCount;
     }
   };
 
@@ -50,6 +53,8 @@ export function RevenueFinancialCharts({
         return "গ্রস মেডিকেল বিলিং (৳)";
       case "transactions":
         return "রোগী লেনদেন সংখ্যা";
+      case "members":
+        return "নতুন সদস্য সংখ্যা";
     }
   };
 
@@ -63,6 +68,8 @@ export function RevenueFinancialCharts({
         return "bg-gradient-to-t from-blue-600 via-blue-500 to-indigo-400";
       case "transactions":
         return "bg-gradient-to-t from-purple-600 via-purple-500 to-pink-400";
+      case "members":
+        return "bg-gradient-to-t from-indigo-600 via-indigo-500 to-purple-400";
     }
   };
 
@@ -154,6 +161,21 @@ export function RevenueFinancialCharts({
             <Receipt className="h-3 w-3 mr-1.5" />
             লেনদেন
           </Button>
+
+          <Button
+            type="button"
+            variant={metric === "members" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setMetric("members")}
+            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
+              metric === "members"
+                ? "bg-indigo-600 text-white shadow-xs hover:bg-indigo-700"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Users className="h-3 w-3 mr-1.5" />
+            সদস্য
+          </Button>
         </div>
       </CardHeader>
 
@@ -182,7 +204,9 @@ export function RevenueFinancialCharts({
                       <p className="text-emerald-400 font-mono">
                         {metric === "transactions"
                           ? `${formatNum(val)} টি ভিজিট`
-                            : `৳${formatNum(val)}`}
+                          : metric === "members"
+                          ? `${formatNum(val)} জন নতুন`
+                          : `৳${formatNum(val)}`}
                       </p>
                       <p className="text-[10px] text-slate-400">
                         নতুন সদস্য: {formatNum(point.newMembersCount)} জন
@@ -192,6 +216,8 @@ export function RevenueFinancialCharts({
                     {/* Value above Bar */}
                     <span className="text-[10px] sm:text-xs font-mono font-bold text-muted-foreground group-hover:text-primary transition-colors mb-2 truncate max-w-full">
                       {metric === "transactions"
+                        ? formatNum(val)
+                        : metric === "members"
                         ? formatNum(val)
                         : `৳${formatNum(val)}`}
                     </span>
@@ -229,6 +255,8 @@ export function RevenueFinancialCharts({
                   <strong className="text-foreground font-mono">
                     {metric === "transactions"
                       ? `${formatNum(totalMetricSum)} টি`
+                      : metric === "members"
+                      ? `${formatNum(totalMetricSum)} জন`
                       : `৳${formatNum(totalMetricSum)}`}
                   </strong>
                 </span>
@@ -238,7 +266,13 @@ export function RevenueFinancialCharts({
                 <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>
-                    {`শীর্ষ মাস: ${peakMonth.monthLabelBn} (${metric === "transactions" ? formatNum(getMetricValue(peakMonth)) : "৳" + formatNum(getMetricValue(peakMonth))})`}
+                    {`শীর্ষ মাস: ${peakMonth.monthLabelBn} (${
+                      metric === "transactions"
+                        ? formatNum(getMetricValue(peakMonth)) + " টি"
+                        : metric === "members"
+                        ? formatNum(getMetricValue(peakMonth)) + " জন"
+                        : "৳" + formatNum(getMetricValue(peakMonth))
+                    })`}
                   </span>
                 </div>
               )}

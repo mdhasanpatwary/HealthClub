@@ -33,6 +33,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn, toBanglaNums } from "@/lib/utils";
 import { TransactionDialog } from "./components/TransactionDialog";
 import { AdminStatsGrid } from "./components/AdminStatsGrid";
+import { MonthlyMemberGrowthCard } from "./components/MonthlyMemberGrowthCard";
 import { useAdminData } from "./hooks/useAdminData";
 import { useAdminNotifications } from "./hooks/useAdminNotifications";
 
@@ -349,6 +350,9 @@ export default function AdminDashboardPage() {
 
       {/* Admin Stats Grid & Alerts */}
       <AdminStatsGrid stats={stats} />
+
+      {/* Monthly Member Growth & MoM Comparison */}
+      <MonthlyMemberGrowthCard />
 
       {/* Quick Management Hub */}
       <div className="space-y-4">
