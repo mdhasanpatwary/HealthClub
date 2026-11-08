@@ -4961,6 +4961,19 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 ---
 
+- [x] **TODO-414**: **Harmonize Homepage & Membership Page Plan Sections via Unified Component**
+  - **Priority**: High (P1 - Eliminates Inconsistent Plan Messaging & Convergent UI Hierarchy)
+  - **Target Files**: `src/components/landing/LandingPricing.tsx`, `src/components/membership/MembershipPlanCards.tsx`, `src/app/page.tsx`, `src/app/membership/page.tsx`
+  - **Core Concept & Fixes**:
+    - হোম পেজের প্ল্যান সেকশন (`LandingPricing.tsx`) এবং মেম্বারশিপ পেজের (`/membership`) প্ল্যান সেকশনের মধ্যে অমিল দূর করা হয়েছে।
+    - হোম পেজে পূর্বে একটি পুরোনো ডুপ্লিকেট কার্ড কোড ছিল যাতে ফ্রি প্ল্যান হাইলাইট করা ছিল এবং প্রিমিয়াম প্ল্যানের ফিচার ও ব্যাজ অসঙ্গত ছিল।
+    - `LandingPricing.tsx`-কে আপডেট করে সরাসরি `MembershipPlanCards` কম্পোনেন্ট রিইউজ করা হয়েছে যাতে হোম পেজ ও মেম্বারশিপ পেজ উভয় স্থানেই সম্পূর্ণ একই ডিজাইন, পারকস, গোল্ডেন ক্রাউন ব্যাজ এবং কল-টু-অ্যাকশন রেন্ডার হয়।
+    - হোম পেজের প্ল্যান সেকশনে অতিরিক্তভাবে "সকল সুবিধা ও বিস্তারিত তুলনা দেখুন" বাটন যুক্ত করা হয়েছে যা ভিজিটরদের সরাসরি `/membership`-এ নিয়ে যায়।
+    - কোড কোয়ালিটি: `npm run lint` (০ ত্রুটি), `npx tsc --noEmit` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস)।
+
+
+---
+
 - [x] **TODO-413**: **High-Converting Membership Tier Rebalance, ROI Value Proof & In-Guide Premium Upgrade Funnel**
   - **Priority**: High (P1 - Solves Free-to-Premium Member Conversion Bottleneck & Accelerates Revenue)
   - **Target Files**: `src/components/membership/MembershipPlanCards.tsx`, `src/components/membership/MembershipRoiBreakdown.tsx`, `src/components/membership/PremiumUpgradeCallout.tsx`, `src/app/membership/page.tsx`, `src/components/blog/MemberSavingsCardCTA.tsx`, `src/app/blog/components/BlogMembershipBanner.tsx`, `src/app/tests/[slug]/page.tsx`, `src/app/register/page.tsx`
