@@ -33,19 +33,19 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
   const count = selectedTests.length;
 
   return (
-    <div className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6 shadow-sm space-y-5 sticky top-20">
+    <div className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-6 shadow-sm space-y-5 sticky top-20 w-full min-w-0 max-w-full">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-border/70">
-        <div className="space-y-0.5">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/70">
+        <div className="space-y-0.5 min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>খরচ ও সাশ্রয় সারাংশ</span>
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">খরচ ও সাশ্রয় সারাংশ</span>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground truncate">
             নির্বাচিত টেস্ট: <span className="font-bold text-foreground font-mono">{count.toLocaleString("bn-BD")}</span> টি
           </p>
         </div>
-        <Badge variant="outline" className="border-primary/30 text-primary bg-primary/5 text-xs font-bold">
+        <Badge variant="outline" className="border-primary/30 text-primary bg-primary/5 text-xs font-bold shrink-0">
           ১০-৩০% মেম্বার সুবিধা
         </Badge>
       </div>
@@ -53,9 +53,9 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
       {/* Primary Figures */}
       <div className="space-y-3">
         {/* Regular Market Price */}
-        <div className="flex items-center justify-between text-xs sm:text-sm">
+        <div className="flex items-center justify-between text-xs sm:text-sm gap-2">
           <span className="text-muted-foreground">ফেনী সদর নিয়মিত বাজারদর:</span>
-          <span className="font-bold text-foreground font-mono tabular-nums">
+          <span className="font-bold text-foreground font-mono tabular-nums shrink-0">
             {count > 0
               ? `${formatTakaBn(totalMinRegular)} - ${formatTakaBn(totalMaxRegular)}`
               : "৳০"}
@@ -63,10 +63,10 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
         </div>
 
         {/* Member Benefit Rate */}
-        <div className="flex items-center justify-between text-xs sm:text-sm">
+        <div className="flex items-center justify-between text-xs sm:text-sm gap-2">
           <span className="text-muted-foreground">হেলথ ক্লাব সুবিধা:</span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
-            <CheckCircle2 className="h-3 w-3" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold text-xs shrink-0">
+            <CheckCircle2 className="h-3 w-3 shrink-0" />
             ১০-৩০% মেম্বার ছাড়
           </span>
         </div>
@@ -75,11 +75,11 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
         <div className="p-4 rounded-xl bg-gradient-to-br from-primary/10 via-emerald-500/10 to-transparent border border-primary/20 space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
-              <TrendingDown className="h-4 w-4 text-primary" />
+              <TrendingDown className="h-4 w-4 text-primary shrink-0" />
               এই টেস্টগুলোতে সম্ভাব্য সাশ্রয়:
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-primary font-mono tabular-nums">
+          <div className="text-2xl sm:text-3xl font-extrabold text-primary font-mono tabular-nums break-words">
             {count > 0
               ? `${formatTakaBn(minSavings)} - ${formatTakaBn(maxSavings)}`
               : "৳০"}
@@ -99,7 +99,7 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
               পারিবারিক বার্ষিক সম্ভাব্য সাশ্রয়
             </h4>
           </div>
-          <div className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
+          <div className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400 font-mono tabular-nums break-words">
             {formatTakaBn(annualFamilyMinSavings)} - {formatTakaBn(annualFamilyMaxSavings)}
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -116,11 +116,11 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
           className={buttonVariants({
             size: "lg",
             className:
-              "w-full font-bold text-sm h-11 bg-primary text-white hover:bg-primary/90 shadow-md flex items-center justify-center gap-2",
+              "w-full font-bold text-sm h-auto min-h-11 py-2.5 px-4 bg-primary text-white hover:bg-primary/90 shadow-md flex items-center justify-center gap-2 whitespace-normal text-center leading-tight",
           })}
         >
           <span>মেম্বারশিপ নিন (মাত্র ৳৫০০/বছর)</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4 shrink-0" />
         </Link>
 
         <a
@@ -128,10 +128,11 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
           className={buttonVariants({
             variant: "outline",
             size: "default",
-            className: "w-full font-medium text-xs h-9 border-border/80 text-muted-foreground hover:text-foreground",
+            className:
+              "w-full font-medium text-xs h-auto min-h-9 py-2 px-3 border-border/80 text-muted-foreground hover:text-foreground whitespace-normal text-center justify-center leading-tight",
           })}
         >
-          <PhoneCall className="h-3.5 w-3.5 mr-1.5 text-primary" />
+          <PhoneCall className="h-3.5 w-3.5 mr-1.5 text-primary shrink-0" />
           <span>টেস্ট সিরিয়াল ও পরামর্শে কল করুন</span>
         </a>
       </div>

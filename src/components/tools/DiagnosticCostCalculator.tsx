@@ -114,22 +114,22 @@ export default function DiagnosticCostCalculator() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 w-full min-w-0 max-w-full">
       {/* 1. Quick Presets Bar */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-primary" />
-            <h2 className="font-heading font-bold text-sm sm:text-base text-foreground">
+      <section className="space-y-3 w-full min-w-0">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <SlidersHorizontal className="h-4 w-4 text-primary shrink-0" />
+            <h2 className="font-heading font-bold text-sm sm:text-base text-foreground truncate">
               জনপ্রিয় চেকআপ প্যাকেজ (এক ক্লিকে নির্বাচন)
             </h2>
           </div>
-          <span className="text-xs text-muted-foreground hidden sm:inline">
+          <span className="text-xs text-muted-foreground hidden sm:inline shrink-0">
             প্রয়োজন অনুযায়ী টেস্ট কাস্টমাইজ করতে পারবেন
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 w-full min-w-0">
           {POPULAR_TEST_PRESETS.map((preset) => {
             const isActive = activePresetId === preset.id;
             return (
@@ -137,22 +137,22 @@ export default function DiagnosticCostCalculator() {
                 key={preset.id}
                 type="button"
                 onClick={() => handleApplyPreset(preset)}
-                className={`p-3 rounded-xl border text-left transition-all duration-150 flex flex-col justify-between gap-2 cursor-pointer ${
+                className={`p-3 rounded-xl border text-left transition-all duration-150 flex flex-col justify-between gap-2 cursor-pointer w-full min-w-0 ${
                   isActive
                     ? "bg-primary text-white border-primary shadow-sm ring-2 ring-primary/20"
                     : "bg-card hover:bg-muted/60 border-border/80 text-foreground"
                 }`}
               >
-                <div className="flex items-center justify-between w-full">
+                <div className="flex items-center justify-between w-full min-w-0 gap-1">
                   <span
-                    className={`p-1.5 rounded-lg ${
+                    className={`p-1.5 rounded-lg shrink-0 ${
                       isActive ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
                     }`}
                   >
                     {getPresetIcon(preset.iconName)}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
                       isActive
                         ? "bg-white/20 text-white"
                         : "bg-muted text-muted-foreground"
@@ -161,10 +161,10 @@ export default function DiagnosticCostCalculator() {
                     {preset.testIds.length.toLocaleString("bn-BD")} টি
                   </span>
                 </div>
-                <div>
-                  <div className="font-bold text-xs line-clamp-1">{preset.nameBn}</div>
+                <div className="w-full min-w-0">
+                  <div className="font-bold text-xs truncate">{preset.nameBn}</div>
                   <div
-                    className={`text-[10px] line-clamp-1 ${
+                    className={`text-[10px] truncate ${
                       isActive ? "text-white/80" : "text-muted-foreground"
                     }`}
                   >
@@ -178,9 +178,9 @@ export default function DiagnosticCostCalculator() {
       </section>
 
       {/* 2. Main 2-Column Responsive Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full min-w-0 max-w-full">
         {/* Left Column (7 cols): Test Picker & Selected Table */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 w-full min-w-0 max-w-full">
           {/* Selected Tests Table Section */}
           <CalculatorSelectedTable
             selectedTests={savings.selectedTests}
@@ -190,10 +190,10 @@ export default function DiagnosticCostCalculator() {
           />
 
           {/* Test Catalog & Search Card */}
-          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 space-y-4 shadow-xs">
+          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 space-y-4 shadow-xs w-full min-w-0 overflow-hidden">
             <div className="space-y-1">
               <h3 className="font-heading font-bold text-sm sm:text-base text-foreground flex items-center gap-2">
-                <Filter className="h-4 w-4 text-primary" />
+                <Filter className="h-4 w-4 text-primary shrink-0" />
                 <span>টেস্ট ব্রাউজ ও নির্বাচন করুন</span>
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -202,14 +202,14 @@ export default function DiagnosticCostCalculator() {
             </div>
 
             {/* Search Input */}
-            <div className="relative">
+            <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="টেস্টের নাম দিয়ে খুঁজুন (উদাঃ CBC, Creatinine, লিপিড, সুগার, আল্ট্রাসাউন্ড)..."
-                className="pl-9 h-10 text-xs sm:text-sm bg-muted/40 border-border/70"
+                className="pl-9 h-10 text-xs sm:text-sm bg-muted/40 border-border/70 w-full"
               />
               {searchQuery && (
                 <button
@@ -223,7 +223,7 @@ export default function DiagnosticCostCalculator() {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs w-full max-w-full overscroll-x-contain">
               {CATEGORY_TABS.map((tab) => {
                 const isActive = selectedCategory === tab.id;
                 return (
@@ -231,7 +231,7 @@ export default function DiagnosticCostCalculator() {
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedCategory(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer text-xs ${
+                    className={`px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer text-xs shrink-0 ${
                       isActive
                         ? "bg-secondary text-white dark:bg-primary dark:text-white"
                         : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -244,7 +244,7 @@ export default function DiagnosticCostCalculator() {
             </div>
 
             {/* Test Cards Selector Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1 w-full min-w-0">
               {filteredTests.length === 0 ? (
                 <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
                   কোনো টেস্টের ফলাফল পাওয়া যায়নি। অন্য কোনো নাম বা কি-ওয়ার্ড দিয়ে খুঁজুন।
@@ -265,26 +265,26 @@ export default function DiagnosticCostCalculator() {
                           handleToggleTest(test.id);
                         }
                       }}
-                      className={`p-3 rounded-xl border text-left transition-all duration-150 flex items-start justify-between gap-3 cursor-pointer select-none ${
+                      className={`p-3 rounded-xl border text-left transition-all duration-150 flex items-start justify-between gap-3 cursor-pointer select-none w-full min-w-0 ${
                         isSelected
                           ? "bg-primary/5 border-primary/40 shadow-xs ring-1 ring-primary/20"
                           : "bg-background hover:bg-muted/40 border-border/70"
                       }`}
                     >
                       <div className="space-y-1 min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-xs sm:text-sm text-foreground line-clamp-1">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="font-semibold text-xs sm:text-sm text-foreground truncate block">
                             {test.nameBn}
                           </span>
                         </div>
-                        <div className="text-[10px] text-muted-foreground font-mono line-clamp-1">
+                        <div className="text-[10px] text-muted-foreground font-mono truncate block">
                           {test.nameEn}
                         </div>
-                        <div className="flex items-center gap-2 pt-1">
-                          <span className="text-[11px] font-mono font-bold text-foreground">
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <span className="text-[11px] font-mono font-bold text-foreground shrink-0">
                             {test.regularPriceRangeBn}
                           </span>
-                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.2 rounded">
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.2 rounded shrink-0">
                             ১০-৩০% ছাড়
                           </span>
                         </div>
@@ -308,7 +308,7 @@ export default function DiagnosticCostCalculator() {
         </div>
 
         {/* Right Column (5 cols): Dynamic Summary & Conversion Card */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 w-full min-w-0 max-w-full">
           <CalculatorSummaryCard savings={savings} />
         </div>
       </div>

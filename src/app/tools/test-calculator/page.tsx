@@ -73,8 +73,8 @@ export default function TestCalculatorPage() {
     <>
       <JsonLd data={jsonLdData} />
 
-      <main className="min-h-screen bg-background py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div className="min-h-screen bg-background py-8 sm:py-12 w-full max-w-full overflow-x-clip">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 w-full min-w-0 max-w-full">
           {/* Breadcrumbs */}
           <Breadcrumbs
             items={[
@@ -92,7 +92,7 @@ export default function TestCalculatorPage() {
                 <span>ইন্টারেক্টিভ ডায়াগনস্টিক ক্যালকুলেটর</span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading break-words">
                 ডায়াগনস্টিক টেস্ট খরচ ও সেভিংস ক্যালকুলেটর{" "}
                 <span className="block text-xl sm:text-2xl lg:text-3xl text-primary font-bold mt-1">
                   (Diagnostic Test Cost Calculator in Feni)
@@ -208,7 +208,7 @@ export default function TestCalculatorPage() {
                 href="/partner-hospitals"
                 className={buttonVariants({
                   variant: "outline",
-                  className: "shrink-0 font-bold text-xs h-10 border-primary/30 text-primary hover:bg-primary/10",
+                  className: "w-full sm:w-auto shrink-0 font-bold text-xs h-10 border-primary/30 text-primary hover:bg-primary/10 justify-center",
                 })}
               >
                 <span>পার্টনার ল্যাব তালিকা দেখুন</span>
@@ -263,7 +263,7 @@ export default function TestCalculatorPage() {
                 className={buttonVariants({
                   size: "lg",
                   className:
-                    "shrink-0 font-extrabold h-12 px-6 text-sm bg-primary text-white hover:bg-primary/90 shadow-lg",
+                    "w-full sm:w-auto shrink-0 font-extrabold h-12 px-6 text-sm bg-primary text-white hover:bg-primary/90 shadow-lg justify-center",
                 })}
               >
                 <span>মেম্বারশিপ নিন</span>
@@ -272,7 +272,7 @@ export default function TestCalculatorPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   );
 }
