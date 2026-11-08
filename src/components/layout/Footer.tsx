@@ -68,6 +68,7 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
     title: "প্ল্যাটফর্ম ও মেম্বারশিপ",
     links: [
       { href: "/membership", label: "মেম্বারশিপ প্ল্যান" },
+      { href: "/install", label: "মোবাইল অ্যাপ ইনস্টল" },
       { href: "/become-partner", label: "পার্টনার হোন" },
       { href: "/doctor-registration", label: "ডাক্তার রেজিস্ট্রেশন" },
       { href: "/about-us", label: "আমাদের সম্পর্কে" },

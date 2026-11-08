@@ -15,6 +15,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
+declare global {
+  interface Window {
+    __pwaDeferredPrompt?: BeforeInstallPromptEvent | null;
+  }
+}
+
 const DISMISSAL_KEY = "hc_app_prompt_dismissed_at";
 const INSTALLED_KEY = "hc_app_installed";
 const DISMISS_DAYS = 14;
@@ -32,6 +38,12 @@ function isPromptDismissed(): boolean {
 
     if (isStandalone) {
       return true;
+    }
+
+    // Explicit install trigger via URL parameter bypasses 14-day dismissal
+    const search = window.location.search || "";
+    if (search.includes("install=") || search.includes("pwa=")) {
+      return false;
     }
 
     // 2. Session check (ensures banner never reappears in the current session after dismissal)
@@ -59,7 +71,7 @@ function isPromptDismissed(): boolean {
 }
 
 export default function InstallAppBanner() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const deferredPromptRef = useRef<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [showIosTip, setShowIosTip] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
@@ -67,19 +79,37 @@ export default function InstallAppBanner() {
   const isDismissedRef = useRef(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // Suppress bottom popup banner on dedicated /install page (page has its own full hero UI)
+    if (window.location.pathname === "/install") {
+      return;
+    }
+
+    const search = window.location.search || "";
+    const isDirectInstallTrigger = search.includes("install=") || search.includes("pwa=");
+
+    // When directly triggered with URL parameter, wipe previous dismissal
+    if (isDirectInstallTrigger) {
+      try {
+        sessionStorage.removeItem(DISMISSAL_KEY);
+        localStorage.removeItem(DISMISSAL_KEY);
+      } catch {}
+    }
+
     // 1. Check if user already dismissed or installed the app
-    if (isPromptDismissed()) {
+    if (!isDirectInstallTrigger && isPromptDismissed()) {
       isDismissedRef.current = true;
       return;
     }
 
     // 2. Mobile screen check & delayed display
-    const isMobile = typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches;
-    let isDelayFinished = false;
+    const isMobile = window.matchMedia?.("(max-width: 767px)").matches;
+    let isDelayFinished = isDirectInstallTrigger;
     let timer: NodeJS.Timeout | null = null;
 
     const showBannerIfReady = () => {
-      if (isDismissedRef.current || isPromptDismissed()) return;
+      if (!isDirectInstallTrigger && (isDismissedRef.current || isPromptDismissed())) return;
       if (!isMobile) return;
 
       setIsVisible(true);
@@ -98,26 +128,50 @@ export default function InstallAppBanner() {
       }
     };
 
-    if (isMobile) {
-      // Delay banner display by 15 seconds to maximize PageSpeed score and avoid intrusive initial interstitials
-      timer = setTimeout(() => {
-        isDelayFinished = true;
-        showBannerIfReady();
-      }, 15000);
+    // Grab early deferred prompt from window if already captured by head script
+    if (window.__pwaDeferredPrompt) {
+      deferredPromptRef.current = window.__pwaDeferredPrompt;
     }
 
-    // Listener for PWA installation prompt
+    if (isMobile) {
+      if (isDirectInstallTrigger) {
+        // Immediate show on direct install link click (scheduled via timer to avoid synchronous render in effect)
+        timer = setTimeout(() => {
+          showBannerIfReady();
+        }, 50);
+      } else {
+        // Delay banner display by 15 seconds to maximize PageSpeed score and avoid intrusive initial interstitials
+        timer = setTimeout(() => {
+          isDelayFinished = true;
+          showBannerIfReady();
+        }, 15000);
+      }
+    }
+
+    // Listener for custom event when early script captures prompt
+    const handlePromptReadyCustom = () => {
+      if (window.__pwaDeferredPrompt) {
+        deferredPromptRef.current = window.__pwaDeferredPrompt;
+        if ((isDelayFinished || isDirectInstallTrigger) && isMobile) {
+          showBannerIfReady();
+        }
+      }
+    };
+
+    // Listener for standard PWA installation prompt
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      const promptEvent = e as BeforeInstallPromptEvent;
+      window.__pwaDeferredPrompt = promptEvent;
+      deferredPromptRef.current = promptEvent;
 
       // Do NOT show banner if user already dismissed or installed the app
-      if (isDismissedRef.current || isPromptDismissed()) {
+      if (!isDirectInstallTrigger && (isDismissedRef.current || isPromptDismissed())) {
         return;
       }
 
-      // If the 15-second delay has already elapsed, display banner
-      if (isDelayFinished && isMobile) {
+      // If delay has elapsed or direct URL triggered, display banner
+      if ((isDelayFinished || isDirectInstallTrigger) && isMobile) {
         showBannerIfReady();
       }
     };
@@ -129,7 +183,8 @@ export default function InstallAppBanner() {
         localStorage.setItem(INSTALLED_KEY, "true");
       } catch {}
       setIsVisible(false);
-      setDeferredPrompt(null);
+      deferredPromptRef.current = null;
+      window.__pwaDeferredPrompt = null;
       setIsInstalling(false);
       const info = getClientDeviceInfo();
       if (info.deviceId) {
@@ -142,11 +197,13 @@ export default function InstallAppBanner() {
       }
     };
 
+    window.addEventListener("hc:pwa-prompt-available", handlePromptReadyCustom);
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
       if (timer) clearTimeout(timer);
+      window.removeEventListener("hc:pwa-prompt-available", handlePromptReadyCustom);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
@@ -159,7 +216,7 @@ export default function InstallAppBanner() {
       localStorage.setItem(DISMISSAL_KEY, Date.now().toString());
     } catch {}
     setIsVisible(false);
-    setDeferredPrompt(null);
+    deferredPromptRef.current = null;
 
     trackEvent("pwa_action", { action: "install_dismissed" });
 
@@ -180,11 +237,13 @@ export default function InstallAppBanner() {
     setIsInstalling(true);
 
     const info = getClientDeviceInfo();
+    const promptToUse =
+      deferredPromptRef.current || (typeof window !== "undefined" ? window.__pwaDeferredPrompt : null);
 
-    if (deferredPrompt) {
+    if (promptToUse) {
       try {
-        await deferredPrompt.prompt();
-        const choiceResult = await deferredPrompt.userChoice;
+        await promptToUse.prompt();
+        const choiceResult = await promptToUse.userChoice;
         if (choiceResult.outcome === "accepted") {
           isDismissedRef.current = true;
           try {
@@ -223,7 +282,10 @@ export default function InstallAppBanner() {
         logger.error("PWA install error:", err);
         setIsVisible(false);
       } finally {
-        setDeferredPrompt(null);
+        deferredPromptRef.current = null;
+        if (typeof window !== "undefined") {
+          window.__pwaDeferredPrompt = null;
+        }
         setIsInstalling(false);
       }
     } else {
@@ -307,13 +369,12 @@ export default function InstallAppBanner() {
           <Button
             onClick={handleInstallClick}
             disabled={isInstalling}
-            size="sm"
-            className="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2 h-10 rounded-xl text-xs shadow-md border border-emerald-500/30 gap-2 justify-center transition-all disabled:opacity-75"
+            className="w-full sm:w-auto h-9 sm:h-10 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 rounded-xl text-xs shadow-md border border-emerald-500/30 gap-2 justify-center transition-all disabled:opacity-75"
           >
             {isInstalling ? (
-              <Loader2 className="size-4 animate-spin" />
+              <Loader2 className="size-4 animate-spin shrink-0" />
             ) : (
-              <Download className="size-4" />
+              <Download className="size-4 shrink-0" />
             )}
             <span>
               {isInstalling ? "প্রসেসিং..." : "ইনস্টল করুন"}

@@ -284,7 +284,7 @@ export default async function RootLayout({
             }}
           />
         )}
-        {/* Detect Facebook and other In-App Browsers to prevent duplicate safe-area spacing */}
+        {/* Detect Facebook and other In-App Browsers to prevent duplicate safe-area spacing & register early PWA prompt listener */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -293,6 +293,18 @@ export default async function RootLayout({
                 if (/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Barcelon/i.test(ua)) {
                   document.documentElement.classList.add('in-app-browser');
                 }
+              } catch (e) {}
+              try {
+                window.addEventListener('beforeinstallprompt', function(e) {
+                  e.preventDefault();
+                  window.__pwaDeferredPrompt = e;
+                  window.dispatchEvent(new CustomEvent('hc:pwa-prompt-available'));
+                });
+                window.addEventListener('appinstalled', function() {
+                  window.__pwaDeferredPrompt = null;
+                  try { localStorage.setItem('hc_app_installed', 'true'); } catch (err) {}
+                  window.dispatchEvent(new CustomEvent('hc:pwa-installed'));
+                });
               } catch (e) {}
             `,
           }}
