@@ -5098,13 +5098,24 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - প্রতিটি ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`partnerRequestActions.ts`: ৪০৪ লাইন, `partnerAuthActions.ts`: ২৫৫ লাইন, `memberActions.ts`: ৪৩৫ লাইন, `partnerActions.ts`: ৪৭৯ লাইন)।
        - `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
 
-- [ ] **TODO-419**: **Enforce Session Authentication & Strict Mime-Type Checks on Image Uploads**
+- [x] **TODO-419**: **Enforce Session Authentication & Strict Mime-Type Checks on Image Uploads**
   - **Priority**: High (P1 - Prevents Storage Bucket Flooding, Abuse & High Cloud Egress Costs)
-  - **Target Files**: `src/app/actions/uploadActions.ts`, `src/services/storageService.ts`, `src/components/ui/ImageUpload.tsx`
+  - **Files**: `src/app/actions/uploadActions.ts`, `src/services/storageService.ts`, `src/components/ui/ImageUpload.tsx`
   - **Details**:
-    1. Require an authenticated user, partner, or admin session in `uploadImageAction` before processing file uploads.
-    2. Validate image magic bytes / MIME types strictly (JPEG, PNG, WebP) and reject SVG/executable payloads.
-    3. Use `import type { StorageFolder }` in `ImageUpload.tsx` to prevent accidental server-side storage imports in client bundles.
+    1. **সেশন অথেনটিকেশন ও অ্যাক্সেস কন্ট্রোল এনফোর্সমেন্ট (`uploadActions.ts`)**:
+       - `uploadImageAction`-এ আন-অথেনটিকেটেড রিকোয়েস্ট বাতিল করে সক্রিয় ভেরিফাইড সেশন (`getSessionUser()`) বাধ্যতামূলক করা হয়েছে (`user`, `admin`, `partner`, `partner_staff`)।
+       - রোল-ভিত্তিক স্টোরেজ ফোল্ডার এক্সেস কন্ট্রোল কার্যকর করা হয়েছে: সাধারণ মেম্বার শুধু `members`, পার্টনার শুধু `partners`/`doctors`, এবং অ্যাডমিন সকল ফোল্ডারে আপলোড করতে পারবেন।
+       - আইপি ও ইউজার আইডি ভিত্তিক ডুয়েল রেট লিমিটিং (`checkRateLimit`) যুক্ত করে স্টোরেজ বাকেট স্প্যামিং ও অপব্যবহার রোধ করা হয়েছে।
+    2. **কঠোর ম্যাজিক বাইটস ও MIME-টাইপ ভ্যালিডেশন (`storageService.ts`, `uploadActions.ts`)**:
+       - `validateImageMagicBytes` ফাংশন তৈরি করে বাইনারি সিগনেচার দিয়ে শুধুমাত্র আসল JPEG (`FF D8 FF`), PNG (`89 50 4E 47 0D 0A 1A 0A`), এবং WebP (`RIFF...WEBP...VP8`) ফরম্যাট নিশ্চিত করা হয়েছে।
+       - SVG, XML, HTML, স্ক্রিপ্ট এবং এক্সিকিউটেবল পে-লোড (`MZ`, `ELF`) বাইনারি লেভেলে স্বয়ংক্রিয়ভাবে শনাক্ত ও ব্লক করা হয়েছে।
+       - ডেটা ইউআরএল এবং ফাইল এক্সটেনশন সরাসরি বাইনারি হেডার যাচাইয়ের মাধ্যমে নির্ভরযোগ্যভাবে নির্ধারণ করা হয়েছে।
+    3. **ক্লায়েন্ট বান্ডল অপ্টিমাইজেশন ও UI নিরাপত্তা (`ImageUpload.tsx`)**:
+       - `import type { StorageFolder }` ব্যবহার করে ক্লায়েন্ট বান্ডলে অপ্রয়োজনীয় সার্ভার-সাইড স্টোরেজ লাইব্রেরি ইমপোর্ট ও লিকেজ সম্পূর্ণ বন্ধ করা হয়েছে।
+       - ক্লায়েন্ট সাইড ফাইল পিকারে SVG ব্লকিং এবং `accept="image/jpeg,image/png,image/webp,image/heic,image/heif"` যুক্ত করা হয়েছে।
+    4. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
+       - প্রতিটি ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`uploadActions.ts`: ২২৪ লাইন, `storageService.ts`: ৩৪০ লাইন, `ImageUpload.tsx`: ২৭২ লাইন)।
+       - `npm run typecheck` (০ ত্রুটি), `npm run lint` (০ ত্রুটি) এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
 
 - [ ] **TODO-420**: **Implement Content-Security-Policy (CSP) & Sanitize Breadcrumbs JSON-LD**
   - **Priority**: Medium (P2 - Mitigates XSS Risks and Unauthorized Script Injections)

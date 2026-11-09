@@ -59,6 +59,99 @@ export function isStorageConfigured(): boolean {
 
 export type StorageFolder = "members" | "partners" | "doctors" | "products";
 
+export type AllowedImageMimeType = "image/jpeg" | "image/png" | "image/webp";
+
+export interface ImageValidationResult {
+  valid: boolean;
+  mimeType?: AllowedImageMimeType;
+  extension?: "jpg" | "png" | "webp";
+  error?: string;
+}
+
+/**
+ * Validates whether a buffer matches the magic bytes of supported raster image types:
+ * JPEG, PNG, or WebP. Strictly rejects SVG, HTML, scripts, and executable payloads.
+ */
+export function validateImageMagicBytes(buffer: Buffer): ImageValidationResult {
+  if (!buffer || buffer.length < 12) {
+    return { valid: false, error: "ফাইলের সাইজ খুবই ছোট বা অসম্পূর্ণ।" };
+  }
+
+  // Check for JPEG: starts with FF D8 FF
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return { valid: true, mimeType: "image/jpeg", extension: "jpg" };
+  }
+
+  // Check for PNG: starts with 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47 &&
+    buffer[4] === 0x0d &&
+    buffer[5] === 0x0a &&
+    buffer[6] === 0x1a &&
+    buffer[7] === 0x0a
+  ) {
+    return { valid: true, mimeType: "image/png", extension: "png" };
+  }
+
+  // Check for WebP: starts with "RIFF" at 0-3 and "WEBP" at 8-11
+  if (
+    buffer.length >= 12 &&
+    buffer[0] === 0x52 && // R
+    buffer[1] === 0x49 && // I
+    buffer[2] === 0x46 && // F
+    buffer[3] === 0x46 && // F
+    buffer[8] === 0x57 && // W
+    buffer[9] === 0x45 && // E
+    buffer[10] === 0x42 && // B
+    buffer[11] === 0x50 // P
+  ) {
+    // Verify WebP chunk header VP8, VP8L, or VP8X if present
+    if (buffer.length >= 16) {
+      const chunkType = buffer.subarray(12, 16).toString("latin1");
+      if (chunkType !== "VP8 " && chunkType !== "VP8L" && chunkType !== "VP8X") {
+        return { valid: false, error: "অবৈধ WebP ইমেজ ফাইল ফরম্যাট।" };
+      }
+    }
+    return { valid: true, mimeType: "image/webp", extension: "webp" };
+  }
+
+  // Explicit security inspection: detect and reject SVG, XML, HTML, scripts, or executables
+  const headerSample = buffer.subarray(0, Math.min(buffer.length, 512)).toString("ascii").toLowerCase();
+  if (
+    headerSample.includes("<svg") ||
+    headerSample.includes("<?xml") ||
+    headerSample.includes("<!doctype") ||
+    headerSample.includes("<html") ||
+    headerSample.includes("<script") ||
+    headerSample.includes("xmlns=")
+  ) {
+    return {
+      valid: false,
+      error: "নিরাপত্তাজনিত কারণে SVG বা স্ক্রিপ্ট ফাইল গ্রহণযোগ্য নয়। শুধুমাত্র JPG, PNG বা WebP ছবি দিন।",
+    };
+  }
+
+  // Executable headers (Windows PE 'MZ', Linux ELF '\x7fELF')
+  if (
+    (buffer[0] === 0x4d && buffer[1] === 0x5a) || // MZ
+    (buffer[0] === 0x7f && buffer[1] === 0x45 && buffer[2] === 0x4c && buffer[3] === 0x46) // ELF
+  ) {
+    return {
+      valid: false,
+      error: "নিরাপত্তাজনিত কারণে এক্সিকিউটেবল ফাইল গ্রহণযোগ্য নয়।",
+    };
+  }
+
+  return {
+    valid: false,
+    error: "শুধুমাত্র বৈধ ছবি (JPG, PNG বা WebP) ফাইল গ্রহণযোগ্য।",
+  };
+}
+
 export interface StorageUploadResult {
   success: boolean;
   url?: string;
@@ -85,17 +178,17 @@ export async function uploadBase64Image(
 
   try {
     let buffer: Buffer;
-    let mimeType = explicitMimeType || "image/jpeg";
+    let declaredMimeType = explicitMimeType?.toLowerCase();
 
     if (Buffer.isBuffer(dataUrlOrBuffer)) {
       buffer = dataUrlOrBuffer;
     } else if (typeof dataUrlOrBuffer === "string") {
       if (dataUrlOrBuffer.startsWith("data:")) {
-        const matches = dataUrlOrBuffer.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+        const matches = dataUrlOrBuffer.match(/^data:([A-Za-z0-9\/+.-]+);base64,(.+)$/);
         if (!matches || matches.length !== 3) {
           return { success: false, error: "Invalid base64 data format." };
         }
-        mimeType = matches[1];
+        declaredMimeType = matches[1].toLowerCase();
         buffer = Buffer.from(matches[2], "base64");
       } else {
         buffer = Buffer.from(dataUrlOrBuffer, "base64");
@@ -104,11 +197,36 @@ export async function uploadBase64Image(
       return { success: false, error: "Unsupported image input format." };
     }
 
-    // Determine clean file extension
-    let extension = "jpg";
-    if (mimeType.includes("png")) extension = "png";
-    else if (mimeType.includes("webp")) extension = "webp";
-    else if (mimeType.includes("gif")) extension = "gif";
+    // Reject SVGs, XML, HTML, or scripts from declared MIME type immediately
+    if (
+      declaredMimeType &&
+      (declaredMimeType.includes("svg") ||
+        declaredMimeType.includes("xml") ||
+        declaredMimeType.includes("html") ||
+        declaredMimeType.includes("script"))
+    ) {
+      return {
+        success: false,
+        error: "নিরাপত্তাজনিত কারণে SVG বা স্ক্রিপ্ট ফাইল গ্রহণযোগ্য নয়।",
+      };
+    }
+
+    // Enforce 5MB size limit
+    if (buffer.length > 5 * 1024 * 1024) {
+      return { success: false, error: "ছবির সাইজ সর্বোচ্চ ৫ মেগাবাইট হতে পারবে।" };
+    }
+
+    // Validate binary magic bytes strictly (JPEG, PNG, WebP)
+    const validation = validateImageMagicBytes(buffer);
+    if (!validation.valid || !validation.mimeType || !validation.extension) {
+      return {
+        success: false,
+        error: validation.error || "শুধুমাত্র JPG, PNG বা WebP ছবি গ্রহণযোগ্য।",
+      };
+    }
+
+    const mimeType = validation.mimeType;
+    const extension = validation.extension;
 
     const cleanEntityId = (entityId || "img")
       .replace(/[^a-zA-Z0-9_-]/g, "_")
@@ -168,6 +286,11 @@ export async function ensureStorageUrl(
 
   // Base64 data URL to be migrated to CDN
   if (trimmed.startsWith("data:image/")) {
+    if (trimmed.startsWith("data:image/svg")) {
+      logger.warn(`[Storage] Rejected SVG data URL for ${folder}/${entityId || "unknown"}: SVG format is not permitted.`);
+      return null;
+    }
+
     if (!isStorageConfigured()) {
       logger.warn(`[Storage] Cannot migrate base64 image for ${folder}/${entityId || "unknown"}: Storage not configured.`);
       return null;

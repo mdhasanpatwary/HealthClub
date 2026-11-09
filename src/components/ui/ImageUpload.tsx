@@ -6,7 +6,7 @@ import { User, Building, Camera, Trash2, Stethoscope, Loader2 } from "lucide-rea
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { uploadImageAction } from "@/app/actions/uploadActions";
-import { StorageFolder } from "@/services/storageService";
+import type { StorageFolder } from "@/services/storageService";
 import { toast } from "sonner";
 
 interface ImageUploadProps {
@@ -61,12 +61,23 @@ export function ImageUpload({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file type (supports camera captures and common formats)
-    const isImage =
-      file.type.startsWith("image/") ||
-      /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name);
+    // Reject SVG files explicitly to prevent stored XSS and XML attacks
+    const lowerName = file.name.toLowerCase();
+    const isSvg = file.type === "image/svg+xml" || lowerName.endsWith(".svg");
+    if (isSvg) {
+      toast.error("নিরাপত্তাজনিত কারণে SVG ফাইল গ্রহণযোগ্য নয়। শুধুমাত্র JPG, PNG বা WebP ছবি দিন।");
+      e.target.value = "";
+      return;
+    }
 
-    if (!isImage) {
+    // Validate file type strictly (supports camera captures and common formats: JPEG, PNG, WebP)
+    const isAllowedImage =
+      file.type === "image/jpeg" ||
+      file.type === "image/png" ||
+      file.type === "image/webp" ||
+      /\.(jpe?g|png|webp|heic|heif)$/i.test(lowerName);
+
+    if (!isAllowedImage) {
       toast.error("শুধুমাত্র ছবি (JPG, PNG বা WebP) আপলোড করা যাবে।");
       e.target.value = "";
       return;
@@ -229,7 +240,7 @@ export function ImageUpload({
           <Input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
             disabled={disabled || isUploading}
             aria-label={label || "ছবি আপলোড করুন"}
             onChange={handleFileChange}
