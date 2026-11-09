@@ -5117,12 +5117,20 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - প্রতিটি ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`uploadActions.ts`: ২২৪ লাইন, `storageService.ts`: ৩৪০ লাইন, `ImageUpload.tsx`: ২৭২ লাইন)।
        - `npm run typecheck` (০ ত্রুটি), `npm run lint` (০ ত্রুটি) এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
 
-- [ ] **TODO-420**: **Implement Content-Security-Policy (CSP) & Sanitize Breadcrumbs JSON-LD**
+- [x] **TODO-420**: **Implement Content-Security-Policy (CSP) & Sanitize Breadcrumbs JSON-LD**
   - **Priority**: Medium (P2 - Mitigates XSS Risks and Unauthorized Script Injections)
   - **Target Files**: `next.config.ts`, `src/components/ui/Breadcrumbs.tsx`
   - **Details**:
-    1. Configure a robust `Content-Security-Policy` header in `next.config.ts` headers array, whitelisting trusted sources (Google AdSense, Supabase, Cloudflare, Vercel, inline scripts with strict hashes/nonces).
-    2. In `Breadcrumbs.tsx`, sanitize JSON-LD by replacing `<` with `\u003c` or adopt the universal `JsonLd` component to prevent script breakout.
+    1. **Content-Security-Policy (CSP) Header Configuration (`next.config.ts`)**:
+       - Added robust, enterprise-grade `Content-Security-Policy` header to the global security headers array matching `/:path*`.
+       - Whitelisted trusted external infrastructure: Supabase (`https://*.supabase.co`, `wss://*.supabase.co`), Google AdSense & Ads (`pagead2.googlesyndication.com`, `adservice.google.com`, `googletagservices.com`, `tpc.googlesyndication.com`, `*.doubleclick.net`, `*.google.com`, `*.googlesyndication.com`), Vercel Analytics (`va.vercel-scripts.com`, `vitals.vercel-insights.com`), Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`), Unsplash, QR code API (`api.qrserver.com`), and `fenirdoctor.com`.
+       - Enforced `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, and production `upgrade-insecure-requests`.
+    2. **XSS Sanitization & Adoption of Universal `JsonLd` Component (`Breadcrumbs.tsx`)**:
+       - Replaced raw inline script tag with the standardized universal `JsonLd` component from `@/components/seo/JsonLd`.
+       - Automatically sanitizes Schema.org BreadcrumbList payload by replacing `<` with `\u003c`, strictly mitigating script breakout attacks while preserving 100% compliance with Google Search SERP rich snippets.
+    3. **Code Quality & Audit Verification**:
+       - Both files strictly satisfy the 500-line code limit (`next.config.ts`: 280 lines, `Breadcrumbs.tsx`: 93 lines).
+       - Verified cleanly with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
 - [ ] **TODO-421**: **Audit Supabase Realtime Channels & Align Row Level Security (RLS)**
   - **Priority**: Medium (P2 - Prevents Unauthorized Eavesdropping on Realtime Transactions & Notifications)

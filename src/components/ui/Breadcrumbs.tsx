@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SITE_URL } from "@/lib/siteConfig";
+import JsonLd from "@/components/seo/JsonLd";
 
 export interface BreadcrumbItem {
   label: string;
@@ -52,12 +53,7 @@ export function Breadcrumbs({
 
   return (
     <>
-      {jsonLdData && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
-        />
-      )}
+      {jsonLdData && <JsonLd data={jsonLdData} />}
       <nav
         aria-label="Breadcrumb"
         className={`flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto no-scrollbar py-1 ${className}`}
