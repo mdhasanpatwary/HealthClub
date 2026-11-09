@@ -5205,3 +5205,865 @@ This roadmap outlines the strategic localized content cluster required to achiev
     4. **Line Limit & Verification**:
        - `src/lib/bulkImportUtils.ts` complies strictly with the 500-line limit (346 lines).
        - Cleanly verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
+
+
+---
+
+## 🚀 Phase 44: 101 Nationwide Generalized Healthcare & SEO Growth Articles (TODO-425 to TODO-525)
+
+> **Strategic Objective**: Accelerate organic search impressions, click-through rates (CTR) via Google Search & Discover, capture Generative Engine Optimization (GEO) citations across AI answer engines (ChatGPT Search, Perplexity, Google Gemini, Grok, Copilot), and convert nationwide health seekers into **registered Health Club members** (`/membership`).
+>
+> **Nationwide Scope & Reversal Guardrails**:
+> 1. **100% Generalized for Bangladesh**: Covers universal medical conditions, symptoms, diagnostics, surgeries, and nutrition relevant to all 170+ million people nationwide, completely avoiding narrow geographic confinement while maintaining high-intent Bangladeshi search queries.
+> 2. **Member Conversion Funnel on Every Article**: Directly funnels readers to Health Club membership benefits: 10-30% savings on diagnostic tests & partner hospital surgeries, free access to interactive health tools (`/health-tools`), digital medical document locker, and verified doctor serial hotlines.
+> 3. **Strict Compliance with Platform Rules**:
+>    - **No Direct Discounted Taka Amounts in Pricing Tables**: Exclusively display `১০-৩০% মেম্বার ছাড়` / `10-30% Member Discount` badges (zero fixed discounted prices).
+>    - **Geographic Scope Integrity**: Contracted partner healthcare facilities remain strictly within Feni Sadar; nationwide guides direct regional patients to travel or connect via telemedicine/referral to receive partner discounts.
+>    - **Medical Review Attribution**: Reviewer strictly declared as `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema; no individual doctor names per policy).
+>    - **Bilingual 3-Part Title Formula**: Every article title combines `[Bengali Intent] + [English Query / Location] + [High-Converting CTR Bracket]`.
+>    - **Strict 500-Line Code Limit**: When implementing post files or components, code must be divided modularly into subcomponents and helper modules.
+
+### 🩺 Cluster 1: Common Clinical Symptoms & Differential Diagnosis (সচরাচর শারীরিক লক্ষণ ও রোগ নির্ণয় গাইড)
+
+- [x] **TODO-425**: **Article #1** — `migraine-headache-symptoms-relief-bangladesh-guide`
+  - **Bangla Title**: মাইগ্রেন মাথাব্যথার লক্ষণ ও স্থায়ী প্রতিকার ২০২৬ | Migraine Headache Relief & Symptoms in Bangladesh [ঘরোয়া চিকিৎসা ও প্রেসক্রিপশন গাইড]
+  - **English Title**: Migraine Headache Symptoms, Triggers & Long-Term Relief Guide in Bangladesh 2026
+  - **Primary Keywords**: মাইগ্রেন মাথাব্যথার লক্ষণ, মাইগ্রেন দূর করার উপায়, মাইগ্রেনের ঘরোয়া চিকিৎসা, Migraine headache symptoms Bangladesh, migraine treatment medicine
+  - **Target Intent & BLUF Strategy**: উচ্চ সার্চ ভলিউমযুক্ত নিউরো-ভাস্কুলার সমস্যা। মাইগ্রেন বনাম সাইনাস মাথাব্যথার পার্থক্য, ট্রিগার উপাদান (রোদে যাওয়া, চা-কফি, অনিদ্রা), একিউট অ্যাটাক প্রশমন ও প্রতিরোধমূলক ওষুধ গাইড।
+  - **Member Conversion & CRO Funnel**: ফ্রি হেডেক ডায়রি ডাউনলোড ও হেলথ ক্লাবের মাধ্যমে নিউরোলজিস্ট কনসালটেশন বুকিং এবং সিটি/এমআরআই টেস্টে ১০-৩০% মেম্বার ছাড়।
+  - **Files Created/Modified**: `src/data/blog/posts/migraineHeadacheReliefGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Master Pillar Guide Implementation (`migraineHeadacheReliefGuide.ts`)**: Authored comprehensive nationwide clinical guide adhering to the 3-part title formula and 152-character bilingual meta description (`(Migraine in Bangladesh)` with 10-30% member discount & hotline).
+    2. **Direct Answer Capsule (BLUF) & Structured Comparison Table**: Provided 50-word direct answer capsule and structured 4-column comparison table differentiating Migraine, Tension Headache, Sinus Headache, and Cluster Headache across location, pain type, duration, accompanying symptoms, movement impact, and gender ratios.
+    3. **Clinical Protocols & Medication Safety**: Outlined acute abortive management (NSAIDs, Triptans, Antiemetics) vs. long-term preventive therapies (Beta-blockers, Flunarizine, Amitriptyline, Topiramate) with explicit warnings on Medication Overuse Headache (MOH) and emergency red flags (Thunderclap headache, neurological deficits).
+    4. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference fee panel with strict `১০-৩০% মেম্বার ছাড়` badges for Brain MRI, CT Scan, EEG, and Cervical Spine X-Ray; highlighted contracted partner hospital facilities in Feni Sadar while maintaining nationwide applicability.
+    5. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified citations from WHO, International Headache Society (ICHD-3), and BMDC.
+    6. **Routing, AI Knowledge Base & Validation**: Registered post and route aliases in `blogPosts.ts` and department mapping in `departmentBlogMapping.ts`, updated `backups/blog_posts_backup_2026-10-18.json` (113 posts) and regenerated `llms.txt` / `llms-full.txt`.
+    7. **Strict Line Limit & Build Verification**: `migraineHeadacheReliefGuide.ts` is 267 lines, `blogPosts.ts` is 301 lines (both < 500 lines). Cleanly verified with `npm run audit:geo` (100% passed across all 113 guides & 1,148 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-426**: **Article #2** — `gerd-acidity-gastric-ulcer-permanent-relief-guide`
+  - **Bangla Title**: ক্রনিক এসিডিটি, বুকজ্বালা ও গ্যাস্ট্রিক আলসারের স্থায়ী সমাধান ২০২৬ | GERD & Gastric Ulcer Relief in Bangladesh [লক্ষণ, বর্জনীয় খাবার ও ওষুধ]
+  - **English Title**: GERD, Severe Acidity & Gastric Ulcer Permanent Relief Guide in Bangladesh 2026
+  - **Primary Keywords**: গ্যাস্ট্রিকের স্থায়ী চিকিৎসা, ক্রনিক এসিডিটি দূর করার উপায়, গ্যাস্ট্রিক আলসারের লক্ষণ, GERD treatment in Bangladesh, acid reflux permanent cure
+  - **Target Intent & BLUF Strategy**: অতিরিক্ত অ্যান্টাসিড ও পিপিআই সেবনের কুফল, গ্যাস্ট্রোইসোফেজিয়াল রিফ্লাক্স (GERD), হেলিকোব্যাক্টার পাইলোরি ইনফেকশন ও এন্ডোস্কপির প্রয়োজনীয়তা বিশ্লেষণ।
+  - **Member Conversion & CRO Funnel**: গ্যাস্ট্রোএন্টারোলজিস্ট রেফারেল, এন্ডোস্কপি টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং হেলথ টুলস ডায়রি ব্যবহারের জন্য মেম্বার রেজিস্ট্রেশন।
+  - **Files Created/Modified**: `src/data/blog/posts/gerdAcidityGastricUlcerReliefGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Master Pillar Guide Implementation (`gerdAcidityGastricUlcerReliefGuide.ts`)**: Authored comprehensive nationwide clinical guide following the 3-part title formula and 146-character bilingual meta description (`(GERD in Bangladesh)` with 10-30% member discount & hotline).
+    2. **Direct Answer Capsule (BLUF) & Decision Framework**: Provided 52-word direct answer capsule explaining underlying etiologies (H. pylori, lower esophageal sphincter laxity) and a 4-step action framework detailing lifestyle changes, clinical triage, video endoscopy, and member savings.
+    3. **Clinical Protocols, H. Pylori & PPI Safety**: Detailed the severe consequences of chronic unguided PPI use (hypochlorhydria, bone fractures/osteoporosis, B12/calcium malabsorption, CKD risks), red-flag alarm signs (dysphagia, hematemesis, melena, weight loss), and H. pylori eradication therapy.
+    4. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference fee panel with strict `১০-৩০% মেম্বার ছাড়` badges for Upper GI Video Endoscopy, Painless Sedation Endoscopy, H. Pylori RUT, Endoscopic Biopsy, and Abdomen USG; accurately highlighted contracted partner facilities in Feni Sadar while serving nationwide patient inquiries.
+    5. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified citations from WGO, American College of Gastroenterology (ACG), and Bangladesh Gastroenterology Society/BMDC.
+    6. **Routing, AI Knowledge Base & Validation**: Registered post and route aliases in `blogPosts.ts` and department mapping in `departmentBlogMapping.ts`, updated `backups/blog_posts_backup_2026-10-18.json` (114 posts) and regenerated `llms.txt` / `llms-full.txt`.
+    7. **Strict Line Limit & Build Verification**: `gerdAcidityGastricUlcerReliefGuide.ts` is 272 lines, `blogPosts.ts` is 308 lines, `departmentBlogMapping.ts` is 321 lines (all < 500 lines). Cleanly verified with `npm run audit:geo` (100% passed across all 114 guides & 1,149 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-427**: **Article #3** — `liver-cirrhosis-causes-ascites-prevention-guide`
+  - **Bangla Title**: লিভার সিরোসিস এর কারণ, লক্ষণ ও পেটে পানি আসা প্রতিরোধ ২০২৬ | Liver Cirrhosis & Ascites in Bangladesh [চিকিৎসা ও বিশেষজ্ঞ পরামর্শ]
+  - **English Title**: Liver Cirrhosis Causes, Early Symptoms & Ascites Prevention Guide in Bangladesh 2026
+  - **Primary Keywords**: লিভার সিরোসিস লক্ষণ, পেটে পানি আসা চিকিৎসা, লিভার ফেইলিওর প্রতিরোধ, Liver cirrhosis symptoms Bangladesh, ascites treatment and care
+  - **Target Intent & BLUF Strategy**: হেপাটাইটিস বি/সি ও দীর্ঘমেয়াদী ফ্যাটি লিভার থেকে লিভার সিরোসিস প্রতিরোধ, পোর্টাল হাইপারটেনশন ও রক্তবমি প্রতিরোধে হেপাটোলজি প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: লিভার ফাংশন টেস্ট (LFT), ফাইব্রোস্ক্যান ও আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল হেলথ লকারে টেস্ট রিপোর্ট সংরক্ষণ।
+  - **Files Created/Modified**: `src/data/blog/posts/liverCirrhosisCausesAscitesGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Master Pillar Guide Implementation (`liverCirrhosisCausesAscitesGuide.ts`)**: Authored comprehensive nationwide clinical guide following the 3-part title formula and 141-character bilingual meta description (`(Liver Cirrhosis in Bangladesh)` with 10-30% member discount & hotline).
+    2. **Direct Answer Capsule (BLUF) & Decision Framework**: Provided 55-word direct answer capsule explaining underlying etiologies (Hepatitis B/C, NASH/MASH progression, portal hypertension) and a 4-step action framework detailing serology screening, Doppler ultrasound, dietary sodium restriction, and member savings.
+    3. **Clinical Protocols, Portal Hypertension & Variceal Bleeding**: Detailed the severe consequences of portal hypertension, esophageal variceal rupture (hematemesis/melena), hepatic encephalopathy (ammonia neurotoxicity), ascites/SBP risk, and Child-Pugh / MELD clinical staging.
+    4. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference fee panel with strict `১০-৩০% মেম্বার ছাড়` badges for Liver Function Test (LFT) Profile, Whole Abdomen USG with Portal Doppler, FibroScan Elastography, Viral Hepatitis Serology (HBsAg & Anti-HCV), and Serum Albumin / PT-INR; accurately highlighted contracted partner facilities in Feni Sadar while serving nationwide patient inquiries.
+    5. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified citations from EASL, AASLD, and Association for the Study of Liver Diseases Bangladesh (ASLDB) / BMDC.
+    6. **Routing, AI Knowledge Base & Validation**: Registered post and route aliases in `blogPosts.ts` and department mapping in `departmentBlogMapping.ts`, updated `backups/blog_posts_backup_2026-10-18.json` (115 posts) and regenerated `llms.txt` / `llms-full.txt`.
+    7. **Strict Line Limit & Build Verification**: `liverCirrhosisCausesAscitesGuide.ts` is 273 lines, `blogPosts.ts` is 315 lines, `departmentBlogMapping.ts` is 322 lines (all < 500 lines). Cleanly verified with `npm run audit:geo` (100% passed across all 115 guides & 1,150 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-428**: **Article #4** — `sudden-vertigo-dizziness-stroke-warning-guide`
+  - **Bangla Title**: হঠাৎ মাথা ঘোরার কারণ ও স্ট্রোকের পূর্বলক্ষণ ২০২৬ | Sudden Vertigo, Dizziness & Stroke Signs in Bangladesh [জরুরি সতর্কতা ও চিকিৎসা]
+  - **English Title**: Sudden Vertigo, Dizziness Causes & Stroke Warning Signs Guide in Bangladesh 2026
+  - **Primary Keywords**: হঠাৎ মাথা ঘোরার কারণ, মাথা ঘোরা ও বমি, স্ট্রোকের পূর্বলক্ষণ, Vertigo and dizziness causes Bangladesh, stroke warning signs FAST
+  - **Target Intent & BLUF Strategy**: কানের সমস্যা (BPPV/ল্যাবিরিন্থাইটিস) বনাম ব্রেন স্ট্রোকের মাথা ঘোরার পার্থক্য (FAST প্রোটোকল), তাৎক্ষণিক ফার্স্ট এইড ও ইপলি ম্যানুভার গাইড।
+  - **Member Conversion & CRO Funnel**: স্ট্রোক ইমার্জেন্সি সাপোর্ট হটলাইন, ব্রেন এমআরআই/সিটি স্ক্যানে ১০-৩০% ডিসকাউন্ট ও মেম্বারদের জন্য ২৪/৭ ডিজিটাল সহায়তা।
+  - **Files Created/Modified**: `src/data/blog/posts/suddenVertigoDizzinessStrokeGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Master Pillar Guide Implementation (`suddenVertigoDizzinessStrokeGuide.ts`)**: Authored comprehensive nationwide clinical guide following the 3-part title formula and 147-character bilingual meta description (`(Vertigo & Stroke in Bangladesh)` with 10-30% member discount & hotline).
+    2. **Direct Answer Capsule (BLUF) & Decision Framework**: Provided 53-word direct answer capsule explaining peripheral vestibular etiologies (BPPV canalithiasis) vs life-threatening central etiologies (cerebellar ischemic/hemorrhagic stroke) and a 4-step action framework detailing FAST assessment, Dix-Hallpike/Epley maneuver, Brain CT/MRI, and member savings.
+    3. **Clinical Protocols, FAST Warning & Epley Maneuver**: Detailed the emergency FAST alert signs (Face, Arm, Speech, Time) for golden hour treatment, BPPV otolith repositioning via the Epley maneuver, red-flag alarms (thunderclap headache, diplopia, severe ataxia), and diagnostic differentials.
+    4. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference fee panel with strict `১০-৩০% মেম্বার ছাড়` badges for Brain CT Scan Plain, Brain MRI with MRA 1.5T, Carotid Duplex Doppler, PTA & Tympanometry, and Serum Electrolytes & RBS; accurately highlighted contracted partner facilities in Feni Sadar while serving nationwide patient inquiries.
+    5. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified citations from World Stroke Organization (WSO), American Academy of Neurology (AAN), and Society of Neurologists of Bangladesh / BMDC.
+    6. **Routing, AI Knowledge Base & Validation**: Registered post and route aliases in `blogPosts.ts` and department mapping in `departmentBlogMapping.ts`, updated `backups/blog_posts_backup_2026-10-18.json` (116 posts) and regenerated `llms.txt` / `llms-full.txt`.
+    7. **Strict Line Limit & Build Verification**: `suddenVertigoDizzinessStrokeGuide.ts` is 301 lines, `blogPosts.ts` is 322 lines, `departmentBlogMapping.ts` is 323 lines (all < 500 lines). Cleanly verified with `npm run audit:geo` (100% passed across all 116 guides & 1,151 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-429**: **Article #5** — `ibs-irritable-bowel-syndrome-fodmap-diet-guide`
+  - **Bangla Title**: আইবিএস (IBS) রোগের লক্ষণ ও লো-ফডম্যাপ খাদ্যতালিকা ২০২৬ | IBS Symptoms & FODMAP Diet in Bangladesh [পেট ফাঁপা ও পাতলা পায়খানা নিয়ন্ত্রণ]
+  - **English Title**: IBS Symptoms, Low-FODMAP Diet Chart & Gut Health Guide in Bangladesh 2026
+  - **Primary Keywords**: আইবিএস রোগের লক্ষণ, আইবিএস এর খাবার তালিকা, পেটে গ্যাস ও পেট ফাঁপা, IBS symptoms in Bangladesh, low FODMAP diet chart Bangla
+  - **Target Intent & BLUF Strategy**: আইবিএস ডায়রিয়া বনাম কনস্টিপেশন, অন্ত্রের ব্যাকটেরিয়াল ভারসাম্য (Gut Microbiome), স্ট্রেস ম্যানেজমেন্ট ও লো-ফডম্যাপ খাবার তালিকা।
+  - **Member Conversion & CRO Funnel**: ফ্রি গাট-হেলথ চেকলিস্ট, স্টুল কালচার ও কোলোনোস্কপি পরীক্ষায় ১০-৩০% মেম্বার ছাড় পেতে হেলথ ক্লাব রেজিস্ট্রেশন।
+  - **Files Created/Modified**: `src/data/blog/posts/ibsIrritableBowelSyndromeFodmapDietGuide.ts`, `src/data/blog/blogPosts.ts`, `src/data/blog/departmentBlogMapping.ts`, `backups/blog_posts_backup_2026-10-18.json`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**:
+    1. **Master Pillar Guide Implementation (`ibsIrritableBowelSyndromeFodmapDietGuide.ts`)**: Authored comprehensive nationwide clinical guide following the 3-part title formula and 147-character bilingual meta description (`(IBS in Bangladesh)` with 10-30% member discount & hotline).
+    2. **Direct Answer Capsule (BLUF) & Decision Framework**: Provided 52-word direct answer capsule explaining Rome IV criteria, subtypes (IBS-D vs IBS-C vs IBS-M), Brain-Gut Axis & gut microbiome dysbiosis, and a 4-step action framework detailing symptom tracking, 3-phase Low-FODMAP protocol, stool calprotectin/colonoscopy differential screening, and member savings.
+    3. **Clinical Protocols, Low-FODMAP Diet & Red Flags**: Detailed the 3-phase Low-FODMAP dietary approach (eliminating high-FODMAP triggers like onion, garlic, dairy lactose, legumes, and wheat for 2-4 weeks), gut microbiome restoration, stress modulation, and red-flag alarms (rectal bleeding, unexplained weight loss, anemia, nocturnal diarrhea) requiring colonoscopy.
+    4. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference fee panel with strict `১০-৩০% মেম্বার ছাড়` badges for Video Colonoscopy, Stool Calprotectin, Stool R/E, Stool Culture & Sensitivity, and Whole Abdomen USG; accurately highlighted contracted partner facilities in Feni Sadar while serving nationwide patient inquiries.
+    5. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified citations from American College of Gastroenterology (ACG), Monash University FODMAP Research Group, and Bangladesh Gastroenterology Society / BMDC.
+    6. **Routing, AI Knowledge Base & Validation**: Registered post and route aliases in `blogPosts.ts` and department mapping in `departmentBlogMapping.ts`, updated `backups/blog_posts_backup_2026-10-18.json` (117 posts) and regenerated `llms.txt` / `llms-full.txt`.
+    7. **Strict Line Limit & Build Verification**: `ibsIrritableBowelSyndromeFodmapDietGuide.ts` is 302 lines, `blogPosts.ts` is 329 lines, `departmentBlogMapping.ts` is 324 lines (all < 500 lines). Cleanly verified with `npm run audit:geo` (100% passed across all 117 guides & 1,152 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
+
+- [ ] **TODO-430**: **Article #6** — `insomnia-sleep-apnea-treatment-tips-guide`
+  - **Bangla Title**: অনিদ্রা ও রাতে ঘন ঘন ঘুম ভাঙার কারণ ও প্রতিকার ২০২৬ | Insomnia & Sleep Apnea Treatment in Bangladesh [ন্যাচারাল স্লিপ থেরাপি]
+  - **English Title**: Chronic Insomnia, Night Awakenings & Sleep Apnea Relief Guide in Bangladesh 2026
+  - **Primary Keywords**: ঘুম না হওয়ার কারণ, অনিদ্রা দূর করার উপায়, রাতে ভালো ঘুমের টিপস, Insomnia treatment Bangladesh, sleep apnea snoring cure
+  - **Target Intent & BLUF Strategy**: স্লিপ হাইজিন, মেলাটোনিন হরমোনের ভূমিকা, অবস্ট্রাকটিভ স্লিপ অ্যাপনিয়ার বিপদ (নাক ডাকা ও উচ্চ রক্তচাপ) ও সাইকিয়াট্রিক থেরাপি গাইড।
+  - **Member Conversion & CRO Funnel**: ডিজিটাল স্লিপ ট্র্যাকিং রিসোর্স, স্লিপ টেস্ট ও পলিসমনোগ্রাফিতে ১০-৩০% ছাড় এবং হেলথ ক্লাব মেম্বারশিপ অ্যাক্টিভেশন।
+
+- [ ] **TODO-431**: **Article #7** — `thyroid-nodule-goiter-swelling-causes-treatment-guide`
+  - **Bangla Title**: গলায় গিলটি, থাইরয়েড নোডিউল ও গলগণ্ড রোগের চিকিৎসা ২০২৬ | Thyroid Nodule & Goiter in Bangladesh [ক্যান্সার ঝুঁকি ও এফএনএসি গাইড]
+  - **English Title**: Thyroid Nodule, Neck Lump & Goiter Swelling Treatment Guide in Bangladesh 2026
+  - **Primary Keywords**: গলায় গিলটি বা চাকা, থাইরয়েড নোডিউল চিকিৎসা, গলগণ্ড রোগের লক্ষণ, Thyroid nodule causes Bangladesh, goiter neck swelling FNAC
+  - **Target Intent & BLUF Strategy**: থাইরয়েড নোডিউলের বিনাইন বনাম ম্যালিগন্যান্ট রূপ, আল্ট্রাসাউন্ড টি-রাডস (TI-RADS) স্কোর ও এফএনএসি (FNAC) টেস্টের প্রয়োজনীয়তা।
+  - **Member Conversion & CRO Funnel**: থাইরয়েড ইউএসজি, এফএনএসি বায়োপসি ও হরমোন টেস্টে ১০-৩০% ডিসকাউন্ট সুবিধা এবং মেম্বার পোর্টালে সরাসরি সিরিয়াল।
+
+- [ ] **TODO-432**: **Article #8** — `chronic-dry-cough-bronchitis-allergy-treatment-guide`
+  - **Bangla Title**: দীর্ঘদিনের খুশখুশে কাশি ও এলার্জিজনিত ব্রঙ্কাইটিসের প্রতিকার ২০২৬ | Chronic Dry Cough & Allergy Bronchitis in Bangladesh [ইনহেলার ও সিরাপ গাইড]
+  - **English Title**: Chronic Dry Cough, Allergic Bronchitis & Throat Irritation Guide in Bangladesh 2026
+  - **Primary Keywords**: দীর্ঘদিনের খুশখুশে কাশি, এলার্জি কাশির ওষুধ, শুকনো কাশির সিরাপ, Chronic dry cough treatment Bangladesh, allergic bronchitis cure
+  - **Target Intent & BLUF Strategy**: ধূমপান, ধুলাবালি ও এলার্জিক রাইনাইটিস পরবর্তী খুশখুশে কাশি, কফ ভ্যারিয়েন্ট অ্যাজমা শনাক্তকরণ ও নিরাপদ ইনহেলার ব্যবহারের নিয়ম।
+  - **Member Conversion & CRO Funnel**: চেস্ট এক্স-রে, স্পাইরোমেট্রি (PFT) টেস্টে ১০-৩০% মেম্বার ছাড় এবং বক্ষব্যাধি বিশেষজ্ঞ সিরিয়াল বুকিং সুবিধা।
+
+- [ ] **TODO-433**: **Article #9** — `peripheral-neuropathy-burning-feet-diabetes-guide`
+  - **Bangla Title**: হাত-পা জ্বালাপোড়া ও অবশ হওয়ার কারণ ও চিকিৎসা ২০২৬ | Peripheral Neuropathy & Burning Feet in Bangladesh [ডায়াবেটিক নার্ভ কেয়ার]
+  - **English Title**: Peripheral Neuropathy, Burning Feet & Nerve Numbness Guide in Bangladesh 2026
+  - **Primary Keywords**: পা জ্বালাপোড়া করার কারণ ও প্রতিকার, হাত পা অবশ ভাব, নার্ভের ব্যথার ওষুধ, Burning feet sensation Bangladesh, peripheral neuropathy diabetes
+  - **Target Intent & BLUF Strategy**: ডায়াবেটিক নিউরোপ্যাথি, ভিটামিন বি১২ ঘাটতি ও নার্ভ কম্প্রেশনের লক্ষণ, পা কাটার হাত থেকে বাঁচার প্রতিরোধমূলক ফুট কেয়ার নির্দেশিকা।
+  - **Member Conversion & CRO Funnel**: ডায়াবেটিক হেলথ প্যাকেজ ও নার্ভ কন্ডাকশন স্টাডি (NCS) টেস্টে ১০-৩০% ছাড় এবং ডিজিটাল হেলথ পাস সুবিধা।
+
+- [ ] **TODO-434**: **Article #10** — `hand-tremor-shaking-parkinsons-early-signs-guide`
+  - **Bangla Title**: হাত কাঁপার কারণ ও পারকিনসন্স রোগের প্রাথমিক লক্ষণ ২০২৬ | Hand Tremor & Parkinson's Disease in Bangladesh [নিউরোলজি পরীক্ষা ও থেরাপি]
+  - **English Title**: Hand Tremor Causes, Involuntary Shaking & Parkinson's Early Signs in Bangladesh 2026
+  - **Primary Keywords**: হাত কাঁপার কারণ, হাত কাঁপা দূর করার ব্যায়াম, পারকিনসন্স রোগের লক্ষণ, Hand tremor causes Bangladesh, Parkinson disease early symptoms
+  - **Target Intent & BLUF Strategy**: এসেনশিয়াল ট্রেমর বনাম পারকিনসন্স ট্রেমরের পার্থক্য, থাইরয়েড ও অতিরিক্ত ক্যাফেইনের ভূমিকা এবং নিউরোলজি ডায়াগনোসিস প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: ব্রেন এমআরআই ও নিউরো কনসালটেশনে মেম্বার সুবিধা (১০-৩০% ছাড়) এবং হেলথ ক্লাব মেম্বারশিপে ফ্রি নিউরোলজি হেল্পলাইন।
+
+- [ ] **TODO-435**: **Article #11** — `unexplained-weight-loss-fatigue-fever-causes-guide`
+  - **Bangla Title**: হঠাৎ ওজন হ্রাস, দীর্ঘমেয়াদী ক্লান্তি ও লো-গ্রেড জ্বরের কারণ ২০২৬ | Unexplained Weight Loss & Chronic Fatigue in Bangladesh [ক্যান্সার ও টিবি স্ক্রিনিং]
+  - **English Title**: Unexplained Weight Loss, Chronic Fatigue & Low-Grade Fever Guide in Bangladesh 2026
+  - **Primary Keywords**: হঠাৎ ওজন কমে যাওয়ার কারণ, সবসময় ক্লান্তি লাগার কারণ, সন্ধ্যাবেলা হালকা জ্বর, Sudden weight loss causes Bangladesh, chronic fatigue screening
+  - **Target Intent & BLUF Strategy**: অজানা কারণে ওজন হ্রাস ও ক্লান্তির রেড-ফ্ল্যাগ লক্ষণ (যক্ষ্মা, লিম্ফোমা, ডায়াবেটিস, থাইরয়েড) এবং প্রাথমিক স্ক্রিনিং রক্ত পরীক্ষা।
+  - **Member Conversion & CRO Funnel**: হোল বডি চেকআপ প্যাকেজে ১০-৩০% ডিসকাউন্ট ও রিপোর্ট হেলথ ক্লাবের ডিজিটাল লকারে আজীবন বিনামূল্যে সংরক্ষণ।
+
+- [ ] **TODO-436**: **Article #12** — `jaundice-causes-bilirubin-liver-care-guide`
+  - **Bangla Title**: জন্ডিসের লক্ষণ, রক্তে বিলিরুবিন বৃদ্ধির কারণ ও ঘরোয়া যত্ন ২০২৬ | Jaundice Symptoms & Bilirubin Care in Bangladesh [খাবার তালিকা ও লিভার সুরক্ষা]
+  - **English Title**: Jaundice Symptoms, High Bilirubin Causes & Safe Liver Care in Bangladesh 2026
+  - **Primary Keywords**: জন্ডিসের লক্ষণ ও প্রতিকার, জন্ডিস হলে করণীয়, জন্ডিস রোগীর খাবার তালিকা, Jaundice symptoms Bangladesh, high bilirubin diet liver care
+  - **Target Intent & BLUF Strategy**: হেপাটাইটিস এ/ই ভাইরাস বনাম অবস্ট্রাকটিভ জন্ডিস (পিত্তনালীর পাথর/টিউমার), ভুয়া ঝাড়ফুঁক পরিহার ও সঠিক বৈজ্ঞানিক ডায়েট গাইড।
+  - **Member Conversion & CRO Funnel**: লিভার ফাংশন প্যানেল (বিলিরুবিন, এসজিপিটি) ও পেটের ইউএসজিতে ১০-৩০% ছাড় এবং দ্রুত বিশেষজ্ঞ ডাক্তারের সিরিয়াল।
+
+- [ ] **TODO-437**: **Article #13** — `gallbladder-sludge-vs-stone-treatment-guide`
+  - **Bangla Title**: পিত্তথলিতে পাথর বনাম পিত্তের স্লাজ চেনার উপায় ২০২৬ | Gallbladder Stone vs Sludge in Bangladesh [লক্ষণ, আল্ট্রাসাউন্ড ও অপারেশন সিদ্ধান্ত]
+  - **English Title**: Gallbladder Stone vs Biliary Sludge: Symptoms, Ultrasound & Treatment in Bangladesh 2026
+  - **Primary Keywords**: পিত্তথলির পাথরের লক্ষণ, পিত্তথলিতে স্লাজ বা কাদা, পিত্তথলির পাথর গলানোর ওষুধ, Gallbladder stone vs sludge Bangladesh, biliary colic pain
+  - **Target Intent & BLUF Strategy**: পিত্তের স্লাজ ওষুধে ভালো হয় কিনা, বিলিয়ারি কোলিক ব্যথা ও প্যানক্রিয়াটাইটিসের ঝুঁকি, ল্যাপারোস্কপিক সার্জারির সঠিক সময় নির্ধারণ।
+  - **Member Conversion & CRO Funnel**: হোল অ্যাবডোমেন আল্ট্রাসনোগ্রাম ও সার্জারি ওটি প্যাকেজে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব সার্জিক্যাল অ্যাসিস্ট্যান্স।
+
+- [ ] **TODO-438**: **Article #14** — `frothy-urine-proteinuria-kidney-warning-guide`
+  - **Bangla Title**: প্রস্রাবে অতিরিক্ত ফেনা হওয়া ও প্রোটিন লিকের কারণ ২০২৬ | Frothy Urine & Proteinuria in Bangladesh [কিডনি রোগের পূর্বলক্ষণ ও টেস্ট]
+  - **English Title**: Frothy Foamy Urine & Proteinuria Kidney Warning Signs Guide in Bangladesh 2026
+  - **Primary Keywords**: প্রস্রাবে অতিরিক্ত ফেনা হওয়ার কারণ, প্রস্রাবে প্রোটিন যাওয়া লক্ষণ, কিডনি দুর্বল হওয়ার লক্ষণ, Frothy urine causes Bangladesh, proteinuria kidney disease
+  - **Target Intent & BLUF Strategy**: স্বাভাবিক প্রস্রাবের ফেনা বনাম প্রোটিনুরিয়া (অ্যালবুমিন লিক), গ্লোমেরুলোনেফ্রাইটিস ও ডায়াবেটিক কিডনি রোগ দ্রুত শনাক্তকরণের নিয়ম।
+  - **Member Conversion & CRO Funnel**: ইউরিন মাইক্রোঅ্যালবুমিন, সিরাম ক্রিয়েটিনিন ও ইলেক্ট্রোলাইট টেস্টে ১০-৩০% ছাড় এবং কিডনি সুরক্ষায় মেম্বারশিপ।
+
+- [ ] **TODO-439**: **Article #15** — `chronic-constipation-relief-bowel-cleansing-guide`
+  - **Bangla Title**: দীর্ঘদিনের পুরাতন কোষ্ঠকাঠিন্য দূর করার স্থায়ী উপায় ২০২৬ | Chronic Constipation Relief in Bangladesh [খাদ্যভ্যাস, ইসবগুলের ভুসি ও সিরাপ]
+  - **English Title**: Chronic Constipation Permanent Relief & Safe Bowel Cleansing in Bangladesh 2026
+  - **Primary Keywords**: কোষ্ঠকাঠিন্য দূর করার স্থায়ী উপায়, পেট পরিষ্কার করার উপায়, ইসবগুলের ভুসি খাওয়ার সঠিক নিয়ম, Chronic constipation relief Bangladesh, safe laxative guide
+  - **Target Intent & BLUF Strategy**: অন্ত্রের গতি বাড়ানো, সঠিক ফাইবার গ্রহণ, ইসবগুলের ভুসির সঠিক নিয়ম (পানি দেওয়ার পরপরই পান করা) এবং কোলন ক্যান্সার স্ক্রিনিং ওয়ার্নিং।
+  - **Member Conversion & CRO Funnel**: কোলোনোস্কপি ও পেলভিক ইনভেস্টিগেশনে ১০-৩০% মেম্বার ডিসকাউন্ট এবং ডিজিটাল ফুড ট্র্যাকার এক্সেস।
+
+### 🫀 Cluster 2: Chronic Disease Management & Reversal Protocols (ক্রনিক ও দীর্ঘমেয়াদী রোগ নিয়ন্ত্রণ ও রিভার্সাল)
+
+- [ ] **TODO-440**: **Article #16** — `prediabetes-reversal-lifestyle-diet-plan-guide`
+  - **Bangla Title**: প্রি-ডায়াবেটিস রিভার্স করার উপায় ও সুগার স্বাভাবিক করার নিয়ম ২০২৬ | Prediabetes Reversal in Bangladesh [এইচবিএ১সি কমানোর বিজ্ঞানসম্মত কৌশল]
+  - **English Title**: Prediabetes Reversal Guide, Lifestyle Modifications & Normalizing HbA1c in Bangladesh 2026
+  - **Primary Keywords**: প্রি ডায়াবেটিস কি, প্রি ডায়াবেটিস দূর করার উপায়, সুগার নরমাল করার খাদ্যতালিকা, Prediabetes reversal diet Bangladesh, normalize HbA1c naturally
+  - **Target Intent & BLUF Strategy**: HbA1c ৫.৭-৬.৪% থেকে ৫.৪%-এ নামিয়ে আনার কৌশল, মাসল মাস বৃদ্ধি ও ইনসুলিন সেনসিটিভিটি বাড়ানোর ব্যায়াম ও লো-কার্ব মিল প্ল্যান।
+  - **Member Conversion & CRO Funnel**: ফ্রি অনলাইন ডায়াবেটিস রিস্ক ক্যালকুলেটর (/health-tools), কোয়ার্টারলি HbA1c টেস্টে ১০-৩০% ছাড় এবং হেলথ কার্ড রেজিস্ট্রেশন।
+
+- [ ] **TODO-441**: **Article #17** — `resistant-hypertension-sudden-bp-spike-management-guide`
+  - **Bangla Title**: হঠাৎ রক্তচাপ বেড়ে গেলে দ্রুত করণীয় ও উচ্চ রক্তচাপ নিয়ন্ত্রণ ২০২৬ | High Blood Pressure Spike Emergency in Bangladesh [ফার্স্ট এইড ও ওষুধ সমন্বয়]
+  - **English Title**: Sudden High Blood Pressure Spike Emergency Action & Resistant Hypertension Guide in Bangladesh 2026
+  - **Primary Keywords**: হঠাৎ প্রেসার বেড়ে গেলে করণীয়, ব্লাড প্রেসার কমানোর ঘরোয়া উপায়, হাই প্রেসার ফার্স্ট এইড, High blood pressure spike emergency Bangladesh, resistant hypertension management
+  - **Target Intent & BLUF Strategy**: হাইপারটেনসিভ ক্রাইসিস (১৮০/১২০+) বনাম সাধারণ প্রেশার স্পাইকের লক্ষণ, অতিরিক্ত লবণ বর্জন ও ইমার্জেন্সি হসপিটালাইজেশন চেকলিস্ট।
+  - **Member Conversion & CRO Funnel**: ডিজিটাল ব্লাড প্রেশার ক্যাটাগরি টুল (/health-tools?tab=bp-evaluator), ইসিজি ও ইকোতে ১০-৩০% ছাড় এবং ইমার্জেন্সি সাপোর্ট।
+
+- [ ] **TODO-442**: **Article #18** — `lower-triglycerides-cholesterol-scientifically-guide`
+  - **Bangla Title**: রক্তে ট্রাইগ্লিসারাইড ও খারাপ কোলেস্টেরল কমানোর বিজ্ঞানসম্মত উপায় ২০২৬ | Lower Triglycerides & Bad LDL in Bangladesh [ওমেগা-৩ ও প্রাকৃতিক প্রতিকার]
+  - **English Title**: How to Lower Triglycerides and LDL Cholesterol Scientifically in Bangladesh 2026
+  - **Primary Keywords**: ট্রাইগ্লিসারাইড কমানোর উপায়, খারাপ কোলেস্টেরল কমানোর খাবার, রক্তে চর্বি কমানোর প্রাকৃতিক উপায়, Lower triglycerides Bangladesh, reduce LDL cholesterol diet
+  - **Target Intent & BLUF Strategy**: ট্রাইগ্লিসারাইড ৫০০+ এর ঝুঁকি (একিউট প্যানক্রিয়াটাইটিস), চিনি ও প্রক্রিয়াজাত তেল পরিহার এবং মেথি, ইসবগুল ও ওমেগা-৩ যুক্ত ফ্যাটি ফিশের ভূমিকা।
+  - **Member Conversion & CRO Funnel**: লিপিড প্রোফাইল ও কার্ডিয়াক মার্কার টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং হেলথ ক্লাবের মাধ্যমে বিশেষজ্ঞ কার্ডিওলজিস্ট সিরিয়াল।
+
+- [ ] **TODO-443**: **Article #19** — `ckd-chronic-kidney-disease-prevention-stages-guide`
+  - **Bangla Title**: ক্রনিক কিডনি ডিজিজ (CKD) স্টেজ ১-৫ ও কিডনি বিকল ঠেকানোর উপায় ২০২৬ | Chronic Kidney Disease Prevention in Bangladesh [ইজিএফআর ও ক্রিয়েটিনিন সুরক্ষা]
+  - **English Title**: Chronic Kidney Disease (CKD) Stages 1-5 Prevention & Kidney Health Guide in Bangladesh 2026
+  - **Primary Keywords**: ক্রনিক কিডনি ডিজিজ স্টেজ, কিডনি নষ্ট হওয়া ঠেকানোর উপায়, ক্রিয়েটিনিন ও ইজিএফআর টেস্ট, CKD prevention in Bangladesh, chronic kidney disease stages eGFR
+  - **Target Intent & BLUF Strategy**: স্টেজ ১ থেকে স্টেজ ৫ এর অগ্রগতি ধীর করার বৈজ্ঞানিক উপায়, ব্যথানাশক ওষুধ পরিহার, প্রেশার-সুগার কঠোর নিয়ন্ত্রণ ও লো-প্রোটিন ডায়েট।
+  - **Member Conversion & CRO Funnel**: রেনাল প্যানেল (Creatinine, Urea, Electrolytes) টেস্টে ১০-৩০% ছাড় এবং ফ্রি ডিজিটাল রেনাল হেলথ ট্র্যাকার এক্সেস।
+
+- [ ] **TODO-444**: **Article #20** — `diabetic-foot-ulcer-prevention-wound-care-guide`
+  - **Bangla Title**: ডায়াবেটিক ফুট আলসার ও পায়ের ঘা নিরাময়ের সঠিক গাইড ২০২৬ | Diabetic Foot Ulcer Care & Prevention in Bangladesh [ড্রেসিং, জুতো ও ইনফেকশন রোধ]
+  - **English Title**: Diabetic Foot Ulcer Care, Prevention & Advanced Wound Dressing Guide in Bangladesh 2026
+  - **Primary Keywords**: ডায়াবেটিক ফুট আলসার চিকিৎসা, ডায়াবেটিসে পায়ের ঘা সারানোর উপায়, ডায়াবেটিক জুতা, Diabetic foot ulcer care Bangladesh, diabetic wound healing
+  - **Target Intent & BLUF Strategy**: স্নায়ু অবশ হয়ে পায়ে ছোট ক্ষত থেকে গ্যাংগ্রিনের ঝুঁকি, সঠিক ড্রেসিং উপাদান, অফ-লোডিং থেরাপি ও অ্যাম্পুটেশন প্রতিরোধের গাইড।
+  - **Member Conversion & CRO Funnel**: ফুট ডপলার, এক্স-রে ও সিবিসি/সিআরপি টেস্টে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব হোম কেয়ার সাপোর্ট।
+
+- [ ] **TODO-445**: **Article #21** — `asthma-copd-inhaler-proper-usage-emergency-guide`
+  - **Bangla Title**: অ্যাজমা ও সিওপিডি ইনহেলার ব্যবহারের সঠিক নিয়ম ও ডোজ ২০২৬ | Asthma & COPD Inhaler Technique in Bangladesh [স্পেসার ও রেসকিউ মেডিকেশন]
+  - **English Title**: Asthma & COPD Inhaler Proper Usage Technique & Emergency Action Guide in Bangladesh 2026
+  - **Primary Keywords**: ইনহেলার ব্যবহারের সঠিক নিয়ম, শ্বাসকষ্টের ইনহেলার, অ্যাজমা রোগের ঘরোয়া প্রতিকার, Inhaler technique with spacer Bangladesh, COPD asthma emergency action
+  - **Target Intent & BLUF Strategy**: এমডিআই বনাম ডিপিআই ইনহেলার, স্পেসার ব্যবহারের প্রয়োজনীয়তা, ইনহেলার নেওয়ার পর মুখ কুলকুচা করার গুরুত্ব এবং অ্যাকিউট অ্যাটাক রেসকিউ প্ল্যান।
+  - **Member Conversion & CRO Funnel**: চেস্ট স্পাইরোমেট্রি (PFT) ও এক্স-রে টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং ২৪/৭ অক্সিজেন সিলিন্ডার রেফারেল সুবিধা।
+
+- [ ] **TODO-446**: **Article #22** — `knee-osteoarthritis-pain-relief-without-surgery-guide`
+  - **Bangla Title**: অপারেশন ছাড়াই হাঁটুর ক্ষয়রোগ ও অস্টিওআর্থ্রাইটিস ব্যথা মুক্তির উপায় ২০২৬ | Knee Osteoarthritis Pain Relief in Bangladesh [ব্যায়াম, ইনজেকশন ও ফিজিওথেরাপি]
+  - **English Title**: Knee Osteoarthritis Pain Relief Without Surgery Guide in Bangladesh 2026
+  - **Primary Keywords**: হাঁটুর ক্ষয়রোগের চিকিৎসা, হাঁটু ব্যথা দূর করার উপায়, অপারেশন ছাড়া হাঁটু ভালো করার ব্যায়াম, Knee osteoarthritis treatment Bangladesh, knee pain without surgery
+  - **Target Intent & BLUF Strategy**: কার্টিলেজ ক্ষয় রোধ, কোয়াড্রিসেপস পেশির শক্তি বাড়ানোর নিরাপদ ব্যায়াম, পিআরপি ও ভিসকোসাপ্লিমেন্টেশন ইনজেকশন ও সঠিক হাঁটু সুরক্ষার গাইড।
+  - **Member Conversion & CRO Funnel**: হাঁটুর ডিজিটাল এক্স-রে ও ফিজিওথেরাপি সেশনে ১০-৩০% মেম্বার ছাড় এবং অর্থোপেডিক বিশেষজ্ঞ চেম্বার বুকিং।
+
+- [ ] **TODO-447**: **Article #23** — `gout-uric-acid-flare-up-prevention-management-guide`
+  - **Bangla Title**: গাউট বা গেঁটেবাতের তীব্র ব্যথা ও ইউরিক এসিড ফ্লেয়ার-আপ নিয়ন্ত্রণ ২০২৬ | Gout Pain Relief & Flare-Up Management in Bangladesh [জরুরি ওষুধ ও সতর্কতা]
+  - **English Title**: Gout Pain Relief, Acute Flare-Up Management & Uric Acid Control in Bangladesh 2026
+  - **Primary Keywords**: গেঁটে বাত ব্যথার ওষুধ, পায়ের বুড়ো আঙুলে তীব্র ব্যথা, গাউট ফ্লেয়ার আপ কমানোর উপায়, Gout flare-up treatment Bangladesh, acute gout pain relief
+  - **Target Intent & BLUF Strategy**: পায়ের বুড়ো আঙুলে হঠাৎ অসহ্য লালচে ব্যথা, কোলচিসিন ও এনএসএআইডি সতর্কতা, আইস প্যাক ও ইউরিক এসিড ক্রিস্টাল দূরীকরণের প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: সিরাম ইউরিক এসিড ও সাইনোভিয়াল ফ্লুইড টেস্টে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব রিউমাটোলজি কনসালটেশন।
+
+- [ ] **TODO-448**: **Article #24** — `pcos-insulin-resistance-weight-loss-diet-guide`
+  - **Bangla Title**: পিসিওএস (PCOS) ইনসুলিন রেজিস্ট্যান্স ও দ্রুত ওজন কমানোর কৌশল ২০২৬ | PCOS Weight Loss & Insulin Resistance in Bangladesh [হরমোন নিয়ন্ত্রণ ও সাপ্লিমেন্ট]
+  - **English Title**: PCOS Insulin Resistance Management & Safe Weight Loss Guide in Bangladesh 2026
+  - **Primary Keywords**: পিসিওএস হলে ওজন কমানোর উপায়, পলিসিস্টিক ওভারিয়ান সিন্ড্রোম চিকিৎসা, পিসিওএস ডায়েট চার্ট, PCOS weight loss diet Bangladesh, reverse PCOS insulin resistance
+  - **Target Intent & BLUF Strategy**: ইনসুলিন রেজিস্ট্যান্স বনাম টেস্টোস্টেরন বৃদ্ধি, অনিয়মিত পিরিয়ড ও ব্রণ দূরীকরণে মেটফর্মিন ও মায়ো-ইনোসিটল সাপ্লিমেন্টেশনের সত্যতা।
+  - **Member Conversion & CRO Funnel**: হরমোন প্রোফাইল (LH, FSH, Prolactin, AMH) ও পেলভিক আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় এবং গাইনোকোলজিস্ট সিরিয়াল।
+
+- [ ] **TODO-449**: **Article #25** — `endometriosis-adenomyosis-pelvic-pain-treatment-guide`
+  - **Bangla Title**: এন্ডোমেট্রিওসিস ও অ্যাডিনোমায়োসিস: মাসিকের তীব্র তলপেট ব্যথার আধুনিক চিকিৎসা ২০২৬ | Endometriosis Pelvic Pain in Bangladesh [ল্যাপারোস্কপি ও ফার্টিলিটি কেয়ার]
+  - **English Title**: Endometriosis & Adenomyosis Severe Pelvic Pain Management Guide in Bangladesh 2026
+  - **Primary Keywords**: মাসিকের সময় অসহ্য পেট ব্যথা, এন্ডোমেট্রিওসিস রোগের চিকিৎসা, অ্যাডিনোমায়োসিস লক্ষণ, Endometriosis treatment Bangladesh, severe dysmenorrhea laparoscopy
+  - **Target Intent & BLUF Strategy**: ডিসমেনোরিয়া (তীব্র পেইন) সাধারণ ব্যথা নাকি এন্ডোমেট্রিওসিস? চকোলেট সিস্ট, ল্যাপারোস্কপিক এক্সিসন এবং সন্তান ধারণের আধুনিক পরিকল্পনা।
+  - **Member Conversion & CRO Funnel**: টিভিএস আল্ট্রাসাউন্ড, সিএ-১২৫ টেস্ট ও ল্যাপারোস্কপিক সার্জারি প্যাকেজে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-450**: **Article #26** — `rheumatoid-arthritis-vs-osteoarthritis-symptoms-guide`
+  - **Bangla Title**: রিউমাটয়েড আর্থ্রাইটিস বনাম অস্টিওআর্থ্রাইটিস: লক্ষণ, টেস্ট ও চিকিৎসা ২০২৬ | Rheumatoid vs Osteoarthritis in Bangladesh [আরএ ফ্যাক্টর ও জয়েন্ট সুরক্ষা]
+  - **English Title**: Rheumatoid Arthritis vs Osteoarthritis Differences, Diagnosis & Care in Bangladesh 2026
+  - **Primary Keywords**: রিউমাটয়েড আর্থ্রাইটিস লক্ষণ, বাত ব্যথার সেরা ওষুধ, আরএ টেস্ট কি, Rheumatoid arthritis vs osteoarthritis Bangladesh, joint inflammation DMARDs
+  - **Target Intent & BLUF Strategy**: অটোইমিউন রিউমাটয়েড আর্থ্রাইটিসে সকালের আড়ষ্টতা (Morning stiffness) বনাম বয়সোচিত অস্টিওআর্থ্রাইটিসের পার্থক্য, জয়েন্ট বিকৃতি রোধে ডিএমএআরডি গাইড।
+  - **Member Conversion & CRO Funnel**: আরএ টেস্ট, অ্যান্টি-সিসিপি ও সিআরপি টেস্টে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল হেলথ ডায়েরি সুবিধা।
+
+- [ ] **TODO-451**: **Article #27** — `post-stroke-rehabilitation-paralysis-recovery-guide`
+  - **Bangla Title**: স্ট্রোক পরবর্তী প্যারালাইসিস পুনর্বাসন ও ফিজিওথেরাপি গাইড ২০২৬ | Post-Stroke Paralysis Rehabilitation in Bangladesh [স্পিচ থেরাপি ও হোম কেয়ার]
+  - **English Title**: Post-Stroke Paralysis Rehabilitation, Physiotherapy & Home Care Guide in Bangladesh 2026
+  - **Primary Keywords**: স্ট্রোকের পর প্যারালাইসিস চিকিৎসা, স্ট্রোক রোগীর ফিজিওথেরাপি, মুখের বাঁকা ঠিক করার উপায়, Post stroke rehabilitation Bangladesh, stroke paralysis recovery physiotherapy
+  - **Target Intent & BLUF Strategy**: গোল্ডেন আওয়ার পরবর্তী নিউরোপ্লাস্টিসিটি ও পুনর্বাসন, জয়েন্ট স্টিফনেস রোধ, বেড সোর প্রতিরোধ এবং কথা বলার স্পিচ থেরাপি টেকনিক।
+  - **Member Conversion & CRO Funnel**: হোম ফিজিওথেরাপি সার্ভিস ও ব্রেন নিউরো-ইমেজিং টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং হেলথ ক্লাব কেয়ারগিভার গাইড।
+
+- [ ] **TODO-452**: **Article #28** — `heart-failure-early-warning-signs-survival-guide`
+  - **Bangla Title**: হার্ট ফেইলিওরের প্রাথমিক লক্ষণ, শ্বাসকষ্ট ও বাঁচার উপায় ২০২৬ | Heart Failure Warning Signs in Bangladesh [ইজেকশন ফ্র্যাকশন ও লবণ নিয়ন্ত্রণ]
+  - **English Title**: Congestive Heart Failure (CHF) Early Signs, Ejection Fraction & Survival Guide in Bangladesh 2026
+  - **Primary Keywords**: হার্ট ফেইলিওর লক্ষণ, হার্ট দুর্বল হওয়ার কারণ, হার্টের ইজেকশন ফ্র্যাকশন কি, Heart failure early symptoms Bangladesh, ejection fraction low treatment
+  - **Target Intent & BLUF Strategy**: শোবার পর শ্বাসকষ্ট (Orthopnea), পায়ে পানি আসা (Edema), ইকোকার্ডিওগ্রাফিতে এলভিইএফ (LVEF) শতাংশ এবং দৈনিক তরল গ্রহণের হিসাব।
+  - **Member Conversion & CRO Funnel**: কালার ডপলার ২ডি ইকো ও এনটি-প্রোবিএনপি টেস্টে ১০-৩০% মেম্বার ছাড় এবং অভিজ্ঞ কার্ডিওলজিস্ট সিরিয়াল সহায়তা।
+
+- [ ] **TODO-453**: **Article #29** — `chronic-pancreatitis-digestive-enzyme-care-guide`
+  - **Bangla Title**: ক্রনিক প্যানক্রিয়াটাইটিস, পেটব্যথা ও এনজাইমের ঘাটতি পূরণ ২০২৬ | Chronic Pancreatitis Treatment in Bangladesh [ফ্যাট হজম ও খাদ্যতালিকা]
+  - **English Title**: Chronic Pancreatitis Management, Digestive Enzyme Replacement & Diet Guide in Bangladesh 2026
+  - **Primary Keywords**: প্যানক্রিয়াসের সমস্যা লক্ষণ, প্যানক্রিয়াটাইটিস খাবার তালিকা, হজমের এনজাইম ওষুধ, Chronic pancreatitis treatment Bangladesh, digestive enzyme replacement therapy
+  - **Target Intent & BLUF Strategy**: পিঠের দিকে ছড়িয়ে যাওয়া পেটব্যথা, তৈলাক্ত মল (স্টিয়াটোরিয়া), রক্তে সুগার বৃদ্ধি এবং প্যানক্রিয়াটিক এনজাইম রিপ্লেসমেন্ট থেরাপির নিয়ম।
+  - **Member Conversion & CRO Funnel**: সিরাম অ্যামাইলেস, লাইপেস ও পেটের সিটি স্ক্যানে ১০-৩০% মেম্বার ছাড় এবং গ্যাস্ট্রোএন্টারোলজি রেফারেল।
+
+- [ ] **TODO-454**: **Article #30** — `hypothyroidism-fatigue-weight-gain-solution-guide`
+  - **Bangla Title**: হাইপোথাইরয়েডিজমের কারণে ওজন বৃদ্ধি, চুল পড়া ও অলসতার সমাধান ২০২৬ | Hypothyroidism Weight Gain & Fatigue in Bangladesh [থাইরক্সিন ওষুধ সেবনের নিয়ম]
+  - **English Title**: Hypothyroidism Fatigue, Stubborn Weight Gain & Levothyroxine Guide in Bangladesh 2026
+  - **Primary Keywords**: থাইরয়েডের কারণে ওজন বাড়ে কেন, হাইপোথাইরয়েডিজম দূর করার উপায়, থাইরক্সিন খাওয়ার সঠিক নিয়ম, Hypothyroidism weight gain Bangladesh, levothyroxine empty stomach rule
+  - **Target Intent & BLUF Strategy**: সকালে খালি পেটে থাইরক্সিন ট্যাবলেট খাওয়ার বিজ্ঞানসম্মত নিয়ম (পানি ছাড়া কিছু না খাওয়া, ১ ঘণ্টা অপেক্ষা), ওজন নিয়ন্ত্রণ ও চুল পড়া রোধ।
+  - **Member Conversion & CRO Funnel**: কমপ্লিট থাইরয়েড প্রোফাইল (TSH, FT3, FT4) টেস্টে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল মেডিকেশন রিমাইন্ডার।
+
+### 🧪 Cluster 3: Essential Lab Reports & Medical Test Interpretation (ল্যাব টেস্ট রিপোর্ট বিশ্লেষণ ও নরমাল রেঞ্জ)
+
+- [ ] **TODO-455**: **Article #31** — `complete-blood-count-cbc-report-parameters-guide`
+  - **Bangla Title**: রক্তের সিবিসি (CBC) টেস্ট রিপোর্ট বোঝার সহজ নিয়ম ২০২৬ | Complete Blood Count CBC Report in Bangladesh [Hb, WBC, Platelets ও ESR বিশ্লেষণ]
+  - **English Title**: Complete Blood Count (CBC) Report Interpretation & Normal Range Guide in Bangladesh 2026
+  - **Primary Keywords**: সিবিসি টেস্ট রিপোর্ট বোঝার উপায়, রক্তের সিবিসি নরমাল মান, ডাব্লিউবিসি বেশি হলে কি হয়, CBC report interpretation Bangladesh, normal hemoglobin platelet count
+  - **Target Intent & BLUF Strategy**: হিমোগ্লোবিন, শ্বেত রক্তকণিকা (Neutrophil, Lymphocyte), প্লাটিলেট ও ইএসআর এর প্রতিটি মান কীভাবে পড়বেন এবং ইনফেকশন/অ্যানিমিয়া চেনার নিয়ম।
+  - **Member Conversion & CRO Funnel**: ১০-৩০% মেম্বার ছাড়ে সিবিসি রক্ত পরীক্ষা এবং হেলথ ক্লাবের ফ্রি ল্যাব রিপোর্ট ইন্টারপ্রিটেশন টুল।
+
+- [ ] **TODO-456**: **Article #32** — `urine-routine-culture-report-interpretation-guide`
+  - **Bangla Title**: প্রস্রাবের রুটিন ও কালচার (Urine R/M/E & Culture) রিপোর্ট বোঝার গাইড ২০২৬ | Urine Test Report Interpretation in Bangladesh [পুঁজ, প্রোটিন ও ব্যাকটেরিয়া রেঞ্জ]
+  - **English Title**: Urine Routine & Culture (R/M/E) Report Interpretation Guide in Bangladesh 2026
+  - **Primary Keywords**: প্রস্রাবের ইনফেকশন টেস্ট রিপোর্ট, ইউরিন আরএমই নরমাল রেঞ্জ, পুঁজ কোষ বেশি হলে কি হয়, Urine routine culture report Bangladesh, pus cells in urine normal value
+  - **Target Intent & BLUF Strategy**: ইউরিন আর/এম/ই টেস্টে পাস সেল (Pus cells), আরবিসি, এপিথেলিয়াল সেল, কাস্ট এবং ইউরিন কালচারে অ্যান্টিবায়োটিক সেনসিটিভিটি বোঝার উপায়।
+  - **Member Conversion & CRO Funnel**: ইউরিন রুটিন ও কালচার টেস্টে ১০-৩০% মেম্বার ছাড় এবং নেফ্রোলজি/ইউরোলজি কনসালটেশন রেফারেল।
+
+- [ ] **TODO-457**: **Article #33** — `lipid-profile-hdl-ldl-triglyceride-report-guide`
+  - **Bangla Title**: লিপিড প্রোফাইল রিপোর্ট বিশ্লেষণ ও ব্লাড কোলেস্টেরল মাত্রা ২০২৬ | Lipid Profile Test Report in Bangladesh [HDL, LDL, TG ও হার্ট অ্যাটাক ঝুঁকি]
+  - **English Title**: Lipid Profile Test Report Interpretation: HDL, LDL, Triglycerides Normal Value in Bangladesh 2026
+  - **Primary Keywords**: লিপিড প্রোফাইল রিপোর্ট বোঝার উপায়, কোলেস্টেরল টেস্টের নরমাল রেঞ্জ, এলডিএল ও ট্রাইগ্লিসারাইড চার্ট, Lipid profile report analysis Bangladesh, LDL HDL normal ranges
+  - **Target Intent & BLUF Strategy**: টোটাল কোলেস্টেরল, ভালো কোলেস্টেরল (HDL), খারাপ কোলেস্টেরল (LDL) এবং ট্রাইগ্লিসারাইডের বিপজ্জনক মাত্রা ও হার্টের ব্লকেজ ঝুঁকি নির্ণয়।
+  - **Member Conversion & CRO Funnel**: লিপিড প্যানেল টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং হেলথ ক্লাবের মাধ্যমে কার্ডিওলজিস্ট সিরিয়াল সুবিধা।
+
+- [ ] **TODO-458**: **Article #34** — `kidney-function-test-creatinine-egfr-urea-report-guide`
+  - **Bangla Title**: কিডনি ফাংশন টেস্ট (KFT) রিপোর্ট: ক্রিয়েটিনিন ও ইজিএফআর রেঞ্জ বোঝার গাইড ২০২৬ | Kidney Function Test Report in Bangladesh [Urea ও eGFR স্বাভাবিক মাত্রা]
+  - **English Title**: Kidney Function Test (KFT) Report: Serum Creatinine, eGFR & Blood Urea Guide in Bangladesh 2026
+  - **Primary Keywords**: সিরাম ক্রিয়েটিনিন নরমাল রেঞ্জ, কিডনি টেস্ট রিপোর্ট বোঝার নিয়ম, ইজিএফআর স্বাভাবিক মাত্রা, Kidney function test report Bangladesh, serum creatinine eGFR normal value
+  - **Target Intent & BLUF Strategy**: সিরাম ক্রিয়েটিনিনের বয়স ও লিঙ্গভিত্তিক স্বাভাবিক রেঞ্জ, ইজিএফআর (eGFR) হিসাব করে কিডনি কার্যক্ষমতা যাচাই এবং বিপজ্জনক সতর্কবার্তা।
+  - **Member Conversion & CRO Funnel**: কিডনি ফাংশন টেস্টে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল হেলথ পাস দিয়ে দ্রুত নেফ্রোলজিস্ট সিরিয়াল।
+
+- [ ] **TODO-459**: **Article #35** — `liver-function-test-lft-sgpt-sgot-bilirubin-report-guide`
+  - **Bangla Title**: লিভার ফাংশন টেস্ট (LFT) রিপোর্ট বিশ্লেষণ: SGPT, SGOT ও বিলিরুবিন ২০২৬ | Liver Function Test LFT Report in Bangladesh [এনজাইম বৃদ্ধি ও জন্ডিস রেঞ্জ]
+  - **English Title**: Liver Function Test (LFT) Report Interpretation: SGPT, SGOT, Bilirubin Guide in Bangladesh 2026
+  - **Primary Keywords**: এসজিপিটি কত হলে বিপদ, লিভার টেস্ট রিপোর্ট বোঝার নিয়ম, এসজিওটি বেশি হলে করণীয়, Liver function test LFT report Bangladesh, SGPT normal range ALT
+  - **Target Intent & BLUF Strategy**: এসজিপিটি (ALT) ও এসজিওটি (AST) বৃদ্ধির তাৎপর্য (ফ্যাটি লিভার, ভাইরাল হেপাটাইটিস, ওষুধের পার্শ্বপ্রতিক্রিয়া) এবং অ্যালকালাইন ফসফেটেজ বিশ্লেষণ।
+  - **Member Conversion & CRO Funnel**: লিভার প্যানেল টেস্টে ১০-৩০% মেম্বার ছাড় এবং মেম্বার প্রোফাইলে সকল ল্যাব রিপোর্ট ব্যাকআপ সংরক্ষণ।
+
+- [ ] **TODO-460**: **Article #36** — `hba1c-three-month-diabetes-report-ranges-guide`
+  - **Bangla Title**: ডায়াবেটিস তিন মাসের গড় টেস্ট HbA1c রিপোর্ট বোঝার সহজ নিয়ম ২০২৬ | HbA1c Diabetes Test Report in Bangladesh [স্বাভাবিক মাত্রা ও প্রি-ডায়াবেটিস চার্ট]
+  - **English Title**: HbA1c 3-Month Diabetes Blood Test Report Interpretation & Range Chart in Bangladesh 2026
+  - **Primary Keywords**: এইচবিএ১সি টেস্ট নরমাল রেঞ্জ, তিন মাসের ডায়াবেটিস পরীক্ষার রিপোর্ট, HbA1c চার্ট বাংলা, HbA1c test report Bangladesh, 3 month average blood sugar normal range
+  - **Target Intent & BLUF Strategy**: HbA1c ৫.৭ এর নিচে (স্বাভাবিক), ৫.৭-৬.৪ (প্রি-ডায়াবেটিস) ও ৬.৫+ (ডায়াবেটিস); রক্তে আনুমানিক গড় গ্লুকোজ (eAG) হিসাবের নিয়ম।
+  - **Member Conversion & CRO Funnel**: ফ্রি ডায়াবেটিস ট্র্যাকার টুল ও পার্টনার ল্যাবে HbA1c টেস্টে ১০-৩০% মেম্বার ছাড়।
+
+- [ ] **TODO-461**: **Article #37** — `thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide`
+  - **Bangla Title**: থাইরয়েড টেস্ট প্যানেল রিপোর্ট: TSH, FT3, FT4 ও অ্যান্টি-টিপিও বোঝার উপায় ২০২৬ | Thyroid Function Test Report in Bangladesh [হাইপো বনাম হাইপারথাইরয়েড]
+  - **English Title**: Thyroid Profile Report Interpretation: TSH, FT3, FT4 & Anti-TPO Guide in Bangladesh 2026
+  - **Primary Keywords**: টিএসএইচ নরমাল রেঞ্জ কত, থাইরয়েড টেস্ট রিপোর্ট বোঝার উপায়, এফটি৪ বেশি হলে কি হয়, Thyroid panel test report Bangladesh, TSH FT4 normal range chart
+  - **Target Intent & BLUF Strategy**: টিএসএইচ হাই বনাম লো এর অর্থ, সাবক্লিনিক্যাল হাইপোথাইরয়েডিজম, গর্ভকালীন বিশেষ টিএসএইচ লক্ষ্যমাত্রা এবং অ্যান্টি-টিপিও অ্যান্টিবডি স্ক্রিনিং।
+  - **Member Conversion & CRO Funnel**: থাইরয়েড প্যানেল টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং এন্ডোক্রাইনোলজিস্ট সিরিয়াল বুকিং।
+
+- [ ] **TODO-462**: **Article #38** — `serum-electrolytes-sodium-potassium-report-guide`
+  - **Bangla Title**: রক্তের ইলেক্ট্রোলাইট (Sodium, Potassium, Chloride) টেস্ট রিপোর্ট বিশ্লেষণ ২০২৬ | Serum Electrolytes Test Report in Bangladesh [লবণ ও পটাশিয়াম ভারসাম্যহীনতা]
+  - **English Title**: Serum Electrolytes Test Report: Sodium, Potassium & Chloride Normal Range in Bangladesh 2026
+  - **Primary Keywords**: রক্তে সোডিয়াম কমে গেলে কি হয়, পটাশিয়াম টেস্টের নরমাল রেঞ্জ, ইলেক্ট্রোলাইট রিপোর্ট বোঝার নিয়ম, Serum electrolytes test report Bangladesh, sodium potassium imbalance
+  - **Target Intent & BLUF Strategy**: হাইপোনাট্রেমিয়া (সোডিয়াম কমে মস্তিষ্কে বিভ্রান্তি ও অজ্ঞান হওয়া), হাইপারক্যালেমিয়া (পটাশিয়াম বেড়ে হার্ট অ্যারেস্ট ঝুঁকি) ও স্যালাইন সতর্কবার্তা।
+  - **Member Conversion & CRO Funnel**: ইলেক্ট্রোলাইট ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় এবং বয়োবৃদ্ধদের ইমার্জেন্সি হসপিটালাইজেশন গাইডেন্স।
+
+- [ ] **TODO-463**: **Article #39** — `vitamin-d3-vitamin-b12-deficiency-test-report-guide`
+  - **Bangla Title**: ভিটামিন ডি৩ ও ভিটামিন বি১২ টেস্ট রিপোর্ট ও ঘাটতি পূরণের নিয়ম ২০২৬ | Vitamin D3 & B12 Test Report in Bangladesh [হাড়ের দুর্বলতা ও নার্ভের যত্ন]
+  - **English Title**: Vitamin D3 & Vitamin B12 Blood Test Report Interpretation Guide in Bangladesh 2026
+  - **Primary Keywords**: ভিটামিন ডি টেস্ট রিপোর্ট নরমাল রেঞ্জ, ভিটামিন বি১২ এর অভাব লক্ষণ, হাড় ও পেশি ব্যথা টেস্ট, Vitamin D3 B12 test report Bangladesh, normal levels and supplements
+  - **Target Intent & BLUF Strategy**: বাংলাদেশীদের মধ্যে ৮০%+ ভিটামিন ডি ঘাটতির কারণ, অস্টিওম্যালাসিয়া, হাত-পা ঝিমঝিম ও স্মৃতিশক্তি হ্রাসে ভিটামিন বি১২ এর প্রয়োজনীয় ডোজ।
+  - **Member Conversion & CRO Funnel**: ভিটামিন ডি ও বি১২ রক্ত পরীক্ষায় ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল হেলথ মেম্বারশিপ বেনিফিট।
+
+- [ ] **TODO-464**: **Article #40** — `serum-uric-acid-test-report-danger-levels-guide`
+  - **Bangla Title**: রক্তে ইউরিক এসিডের মাত্রা ও টেস্ট রিপোর্ট বিশ্লেষণ ২০২৬ | Serum Uric Acid Test Report in Bangladesh [বিপজ্জনক রেঞ্জ ও কিডনি সুরক্ষায় টেস্ট]
+  - **English Title**: Serum Uric Acid Blood Test Report Interpretation & Danger Levels in Bangladesh 2026
+  - **Primary Keywords**: ইউরিক এসিড নরমাল রেঞ্জ কত, ইউরিক এসিড বেশি হলে কি হয়, ইউরিক এসিড রিপোর্ট বোঝার উপায়, Serum uric acid test report Bangladesh, hyperuricemia normal range
+  - **Target Intent & BLUF Strategy**: পুরুষ (৩.৫-৭.২ mg/dL) ও নারী (২.৬-৬.০ mg/dL) এর স্বাভাবিক রেঞ্জ, অ্যাসিম্পটোম্যাটিক হাইপারইউরিসেমিয়া এবং কিডনিতে ইউরিক এসিড স্টোন সতর্কতা।
+  - **Member Conversion & CRO Funnel**: ইউরিক এসিড রক্ত পরীক্ষায় ১০-৩০% ছাড় এবং রিউমাটোলজি কনসালটেশন রেফারেন্স।
+
+- [ ] **TODO-465**: **Article #41** — `semen-analysis-sperm-count-motility-report-guide`
+  - **Bangla Title**: বীর্য পরীক্ষা বা সিমেন অ্যানালাইসিস রিপোর্ট বোঝার পূর্ণাঙ্গ গাইড ২০২৬ | Semen Analysis Test Report in Bangladesh [শুক্রাণুর সংখ্যা, গতি ও বন্ধ্যাত্ব পরীক্ষা]
+  - **English Title**: Semen Analysis Test Report Interpretation: Sperm Count & Motility Guide in Bangladesh 2026
+  - **Primary Keywords**: সিমেন এনালাইসিস রিপোর্ট বোঝার উপায়, শুক্রাণু বৃদ্ধির উপায়, স্পার্ম কাউন্ট কত থাকা দরকার, Semen analysis report interpretation Bangladesh, sperm count motility normal range
+  - **Target Intent & BLUF Strategy**: হু (WHO) মানদণ্ড অনুযায়ী স্পার্ম কাউন্ট (১৫+ মিলিয়ন/মিলি), প্রগ্রেসিভ মটিলিটি (৩২%+), মরফোলজি এবং এজোস্পার্মিয়া বনাম ওলিগোস্পার্মিয়া বোঝার নিয়ম।
+  - **Member Conversion & CRO Funnel**: কনফিডেনশিয়াল সিমেন এনালাইসিস টেস্টে ১০-৩০% মেম্বার ছাড় এবং অভিজ্ঞ ইউরোলজিস্ট/এন্ড্রোলজিস্ট সিরিয়াল।
+
+- [ ] **TODO-466**: **Article #42** — `pap-smear-hpv-cervical-screening-report-guide`
+  - **Bangla Title**: জরায়ুমুখের ক্যান্সার নির্ণয়ে প্যাপ স্মিয়ার ও এইচপিভি টেস্ট রিপোর্ট গাইড ২০২৬ | Pap Smear & HPV Test Report in Bangladesh [ক্যান্সার পূর্বলক্ষণ ও বায়োপসি]
+  - **English Title**: Pap Smear & HPV DNA Test Report Interpretation for Cervical Cancer in Bangladesh 2026
+  - **Primary Keywords**: প্যাপ স্মিয়ার টেস্ট কি, জরায়ুমুখের ক্যান্সার টেস্ট রিপোর্ট, এইচপিভি টেস্ট খরচ, Pap smear test report interpretation Bangladesh, cervical screening NILM CIN
+  - **Target Intent & BLUF Strategy**: এনআইএলএম (স্বাভাবিক), এএসসি-ইউএস, সিআইএন ১-৩ (ক্যান্সার পূর্বলক্ষণ), কোলপোস্কপি ও বায়োপসির পরবর্তী ধাপের পূর্ণাঙ্গ গাইড।
+  - **Member Conversion & CRO Funnel**: গাইনোকোলজিক্যাল ক্যান্সার স্ক্রিনিং ও ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় এবং ফিমেল গাইনি বিশেষজ্ঞ অ্যাপয়েন্টমেন্ট।
+
+- [ ] **TODO-467**: **Article #43** — `stool-routine-occult-blood-test-report-guide`
+  - **Bangla Title**: মলের রুটিন পরীক্ষা ও ওকাল্ট ব্লাড (Stool R/E & FOBT) রিপোর্ট বিশ্লেষণ ২০২৬ | Stool Test Report & Occult Blood in Bangladesh [আমাশয়, কৃমি ও অন্ত্রের রক্তক্ষরণ]
+  - **English Title**: Stool Routine & Occult Blood Test (FOBT) Report Interpretation Guide in Bangladesh 2026
+  - **Primary Keywords**: স্টুল টেস্ট রিপোর্ট বোঝার উপায়, মলের পরীক্ষায় পুঁজ ও রক্ত, ওকাল্ট ব্লাড পজিটিভ মানে কি, Stool routine occult blood test report Bangladesh, FOBT positive colon cancer
+  - **Target Intent & BLUF Strategy**: আমাশয়ের প্রোটোজোয়া (Entamoeba/Giardia), হেলমিন্থ ডিম্ব, মলে অদৃশ্য রক্ত (FOBT পজিটিভ) ও কোলন পলিপ/ক্যান্সার শনাক্তকরণ গাইড।
+  - **Member Conversion & CRO Funnel**: স্টুল ও গ্যাস্ট্রো ইনভেস্টিগেশনে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল হেলথ ডায়েরি সুবিধা।
+
+- [ ] **TODO-468**: **Article #44** — `coagulation-profile-pt-inr-aptt-report-guide`
+  - **Bangla Title**: রক্ত জমাট বাঁধার পরীক্ষা (PT-INR ও APTT) রিপোর্ট বোঝার উপায় ২০২৬ | Coagulation Profile PT INR APTT in Bangladesh [অপারেশন পূর্ববর্তী স্ক্রিনিং]
+  - **English Title**: Coagulation Profile Test: PT, INR & APTT Report Interpretation Guide in Bangladesh 2026
+  - **Primary Keywords**: পিটি আইএনআর টেস্ট কি, রক্ত জমাট বাঁধার টেস্ট রিপোর্ট, আইএনআর বেশি হলে কি হয়, Coagulation profile PT INR APTT Bangladesh, pre-surgery bleeding test
+  - **Target Intent & BLUF Strategy**: যেকোনো সার্জারির পূর্বে পিটি-আইএনআর কেন বাধ্যতামূলক, ওয়ারফারিন ওষুধে আইএনআর এর টার্গেট রেঞ্জ (২.০-৩.০) ও রক্তক্ষরণ ঝুঁকি প্রতিরোধ।
+  - **Member Conversion & CRO Funnel**: সার্জারি প্রি-অপ ল্যাব প্যানেলে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব সার্জিক্যাল সাপোর্ট।
+
+- [ ] **TODO-469**: **Article #45** — `dengue-ns1-igm-igg-platelet-curve-report-guide`
+  - **Bangla Title**: ডেঙ্গু টেস্ট রিপোর্ট (NS1, IgM, IgG) ও প্লাটিলেট চার্ট বোঝার গাইড ২০২৬ | Dengue Test Report & Platelet Count Curve in Bangladesh [বিপদসীমা ও হেমোরেজিক সতর্কবার্তা]
+  - **English Title**: Dengue NS1 Antigen, IgM, IgG & Platelet Count Trend Report Guide in Bangladesh 2026
+  - **Primary Keywords**: ডেঙ্গু এনএস১ পজিটিভ মানে কি, প্লাটিলেট কত হলে রক্ত দিতে হয়, ডেঙ্গু টেস্ট রিপোর্ট বোঝার নিয়ম, Dengue NS1 test report Bangladesh, platelet count danger level
+  - **Target Intent & BLUF Strategy**: জ্বরের ১ম-৩য় দিনে NS1 টেস্ট, ৫ম দিন থেকে অ্যান্টিবডি, হেমাটোক্রিট (HCT) ২০% বৃদ্ধি ও প্লাটিলেট ৫০ হাজারের নিচে নামলে ক্রিটিক্যাল ফেজ প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: জরুরি সিবিসি ও ডেঙ্গু প্যানেলে ১০-৩০% মেম্বার ছাড় এবং ২৪/৭ ফ্রি ব্লাড ডোনার ডিরেক্টরি এক্সেস।
+
+### 🩻 Cluster 4: Radiology & Advanced Imaging Diagnostics Guide (রেডিওলজি, সিটি স্ক্যান ও এমআরআই প্রস্তুতি ও খরচ)
+
+- [ ] **TODO-470**: **Article #46** — `whole-abdomen-ultrasound-usg-fasting-preparation-guide`
+  - **Bangla Title**: পেটের আল্ট্রাসনোগ্রাম (USG of Whole Abdomen) প্রস্তুতি ও খালি পেটের নিয়ম ২০২৬ | Whole Abdomen Ultrasound Preparation in Bangladesh [পিত্তথলি ও ইউরিন ব্লাডার নিয়ম]
+  - **English Title**: Whole Abdomen Ultrasound (USG) Fasting Rules & Bladder Preparation Guide in Bangladesh 2026
+  - **Primary Keywords**: আল্ট্রাসনোগ্রাম করার আগে কি করতে হয়, পেটের আল্ট্রাসাউন্ড খালি পেটে কেন করে, প্রস্রাবের বেগ রাখার নিয়ম, Whole abdomen USG preparation Bangladesh, ultrasound fasting bladder rules
+  - **Target Intent & BLUF Strategy**: ৬-৮ ঘণ্টা খালি পেটের গুরুত্ব (পিত্তথলি সংকোচন রোধ ও গ্যাসের বাধা দূর করা) এবং ইউরিন ব্লাডার ফুল রাখার পানি পানের সঠিক টেকনিক।
+  - **Member Conversion & CRO Funnel**: আল্ট্রাসনোগ্রাফি টেস্টে ১০-৩০% মেম্বার ছাড় এবং দক্ষ রেডিওলজিস্ট সিরিয়াল বুকিং।
+
+- [ ] **TODO-471**: **Article #47** — `ct-scan-vs-mri-scan-differences-safety-guide`
+  - **Bangla Title**: সিটি স্ক্যান বনাম এমআরআই স্ক্যান: পার্থক্য, খরচ ও কোনটি কখন প্রয়োজন? ২০২৬ | CT Scan vs MRI Scan Differences in Bangladesh [রেডিয়েশন ও কন্ট্রাস্ট সতর্কতা]
+  - **English Title**: CT Scan vs MRI Scan: Differences, Costs, Radiation Safety & When to Do Which in Bangladesh 2026
+  - **Primary Keywords**: সিটি স্ক্যান ও এমআরআই এর পার্থক্য, সিটি স্ক্যান খরচ কত, এমআরআই করার সতর্কতা, CT scan vs MRI differences Bangladesh, MRI cost and safety contrast
+  - **Target Intent & BLUF Strategy**: এক্স-রে রেডিয়েশন বনাম চৌম্বক ক্ষেত্র, পেসমেকার বা মেটালিক ইমপ্ল্যান্টে এমআরআই নিষেধাজ্ঞা এবং ব্রেন/হাড়/অ্যাবডোমেনের জন্য সঠিক নির্বাচন।
+  - **Member Conversion & CRO Funnel**: সিটি স্ক্যান ও ১.৫ টেসলা এমআরআই টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং হেলথ কার্ড অগ্রাধিকার।
+
+- [ ] **TODO-472**: **Article #48** — `chest-hrct-scan-lung-infection-guide`
+  - **Bangla Title**: ফুসফুসের এইচআরসিটি চেস্ট (HRCT Chest) স্ক্যান প্রস্তুতি ও রিপোর্ট বোঝার উপায় ২০২৬ | HRCT Chest Scan for Lung Infection in Bangladesh [নিউমোনিয়া ও টিবি স্ক্রিনিং]
+  - **English Title**: HRCT Chest Scan for Lung Diseases, Pneumonia & Fibrosis Guide in Bangladesh 2026
+  - **Primary Keywords**: এইচআরসিটি চেস্ট স্ক্যান কি, ফুসফুসের সিটি স্ক্যান খরচ, ফুসফুসে ইনফেকশন টেস্ট, HRCT chest scan Bangladesh, lung CT scan pneumonia fibrosis
+  - **Target Intent & BLUF Strategy**: হাই রেজোলিউশন সিটি স্ক্যানে গ্রাউন্ড গ্লাস ওপাসিটি (GGO), ফুসফুসের ফাইব্রোসিস, ব্রঙ্কিয়েকটেসিস ও টিবি সনাক্তকরণ প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: চেস্ট এইচআরসিটি ও ডিজিটাল রেডিওলজিতে ১০-৩০% মেম্বার ছাড় এবং বক্ষব্যাধি বিশেষজ্ঞ সিরিয়াল।
+
+- [ ] **TODO-473**: **Article #49** — `brain-mri-mra-scan-headache-stroke-guide`
+  - **Bangla Title**: মস্তিষ্কের ব্রেন এমআরআই ও এমআরএ স্ক্যান খরচ ও প্রস্তুতি ২০২৬ | Brain MRI & MRA Scan in Bangladesh [মাথাব্যথা, স্ট্রোক ও ব্রেন টিউমার টেস্ট]
+  - **English Title**: Brain MRI & MRA Scan for Chronic Headaches, Stroke & Aneurysm Guide in Bangladesh 2026
+  - **Primary Keywords**: ব্রেন এমআরআই স্ক্যান খরচ, মাথার এমআরআই করার নিয়ম, এমআরএ টেস্ট কি, Brain MRI scan cost in Bangladesh, brain MRA aneurysm stroke imaging
+  - **Target Intent & BLUF Strategy**: মস্তিষ্কের টিস্যু বনাম রক্তনালী (MRA) স্ক্যান, দীর্ঘমেয়াদী তীব্র মাথাব্যথা, খিঁচুনি ও ব্রেন স্ট্রোক ডায়াগনোসিসের প্রস্তুতি ও সময়কাল (২০-৩০ মিনিট)।
+  - **Member Conversion & CRO Funnel**: ব্রেন এমআরআই ও এমআরএ টেস্টে ১০-৩০% মেম্বার ছাড় এবং অভিজ্ঞ নিউরোলজিস্ট অ্যাপয়েন্টমেন্ট।
+
+- [ ] **TODO-474**: **Article #50** — `digital-xray-vs-opg-dental-xray-guide`
+  - **Bangla Title**: ডিজিটাল এক্স-রে ও ওপিজি ডেন্টাল এক্স-রে প্রস্তুতি ও সতর্কতা ২০২৬ | Digital X-Ray & OPG Dental X-Ray in Bangladesh [হাড়ভাঙা, দাঁত ও রেডিয়েশন নিরাপত্তা]
+  - **English Title**: Digital X-Ray vs OPG Dental Panoramic X-Ray Guide & Radiation Safety in Bangladesh 2026
+  - **Primary Keywords**: ডিজিটাল এক্স-রে খরচ, ওপিজি দাঁতের এক্সরে কি, এক্সরে করার আগে সতর্কতা, Digital X-Ray vs OPG dental X-ray Bangladesh, radiation safety pregnant women
+  - **Target Intent & BLUF Strategy**: অর্থোপেডিক ডিজিটাল এক্স-রে বনাম ফুল মাউথ ওপিজি (Panoramic) এক্স-রে, গর্ভাবস্থায় রেডিয়েশন প্রটেকশন (লেড অ্যাপ্রন) ব্যবহারের নির্দেশিকা।
+  - **Member Conversion & CRO Funnel**: ডিজিটাল এক্স-রে ও ওপিজি টেস্টে ১০-৩০% মেম্বার ছাড় এবং ডেন্টাল/অর্থোপেডিক কনসালটেশন রেফারেল।
+
+- [ ] **TODO-475**: **Article #51** — `color-doppler-ultrasound-dvt-varicose-veins-guide`
+  - **Bangla Title**: পায়ের কালার ডপলার আল্ট্রাসাউন্ড: ডিভিটি ও ভেরিকোজ ভেইন পরীক্ষা গাইড ২০২৬ | Color Doppler Ultrasound for DVT in Bangladesh [রক্তনালীর ব্লকেজ ও শিরা ফোলা]
+  - **English Title**: Lower Limb Color Doppler Ultrasound for DVT & Varicose Veins in Bangladesh 2026
+  - **Primary Keywords**: কালার ডপলার টেস্ট খরচ, পায়ের রক্তনালী পরীক্ষা, ভেরিকোজ ভেইন টেস্ট, Color Doppler ultrasound DVT Bangladesh, varicose veins venous duplex scan
+  - **Target Intent & BLUF Strategy**: ডিপ ভেইন থ্রম্বোসিস (DVT) এর কারণে পা ফোলা বনাম ক্রনিক ভেনাস ইনসাফিসিয়েন্সি, রক্ত জমাট বাঁধা শনাক্তকরণ ও পালমোনারি এমবোলিজম প্রতিরোধ।
+  - **Member Conversion & CRO Funnel**: কালার ডপলার টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং ভাস্কুলার সার্জন সিরিয়াল সুবিধা।
+
+- [ ] **TODO-476**: **Article #52** — `dexa-scan-bone-mineral-density-osteoporosis-guide`
+  - **Bangla Title**: হাড়ের ঘনত্ব পরীক্ষা (DEXA Scan) প্রস্তুতি, খরচ ও অস্টিওপোরোসিস স্কোর ২০২৬ | DEXA Bone Density Scan in Bangladesh [টি-স্কোর ও হাড় ভাঙার ঝুঁকি]
+  - **English Title**: DEXA Bone Mineral Density (BMD) Scan Preparation, T-Score & Osteoporosis in Bangladesh 2026
+  - **Primary Keywords**: হাড়ের ঘনত্ব পরীক্ষা ডেক্সা স্ক্যান, ডেক্সা স্ক্যান খরচ কত, অস্টিওপোরোসিস টেস্ট, DEXA scan bone density Bangladesh, T-score osteoporosis interpretation
+  - **Target Intent & BLUF Strategy**: মেনোপজ পরবর্তী নারী ও বয়োবৃদ্ধদের টি-স্কোর (-১.০ স্বাভাবিক, -২.৫ অস্টিওপোরোসিস), সামান্য আঘাতেই হিপ ও স্পাইন ফ্র্যাকচার প্রতিরোধ গাইড।
+  - **Member Conversion & CRO Funnel**: বিএমডি ডেক্সা স্ক্যান টেস্টে ১০-৩০% মেম্বার ছাড় এবং বোন হেলথ সাপ্লিমেন্ট নির্দেশিকা।
+
+- [ ] **TODO-477**: **Article #53** — `endoscopy-vs-colonoscopy-painless-sedation-guide`
+  - **Bangla Title**: এন্ডোস্কপি বনাম কোলনোস্কপি: প্রস্তুতি, ঘুম পাড়িয়ে ব্যথামুক্ত পরীক্ষা ও খরচ ২০২৬ | Endoscopy vs Colonoscopy in Bangladesh [আলসার ও অন্ত্রের পলিপ পরীক্ষা]
+  - **English Title**: Upper GI Endoscopy vs Colonoscopy: Painless Sedation, Bowel Prep & Costs in Bangladesh 2026
+  - **Primary Keywords**: এন্ডোস্কপি করার নিয়ম, ঘুম পাড়িয়ে এন্ডোস্কপি খরচ, কোলনোস্কপির প্রস্তুতি বাওয়েল প্রিপারেশন, Painless endoscopy colonoscopy Bangladesh, sedation gastroscopy cost
+  - **Target Intent & BLUF Strategy**: গলায় অসাড়কারী স্প্রে বনাম প্রোপোফল ঘুম ইনজেকশন (ব্যথামুক্ত), কোলনোস্কপির জন্য পেট পরিষ্কারের ওষুধ (PEG সলিউশন) খাওয়ার সঠিক সময়সূচি।
+  - **Member Conversion & CRO Funnel**: ব্যথামুক্ত এন্ডোস্কপি ও কোলনোস্কপিতে ১০-৩০% মেম্বার ডিসকাউন্ট এবং গ্যাস্ট্রোএন্টারোলজি সিরিয়াল।
+
+- [ ] **TODO-478**: **Article #54** — `echocardiography-echo-vs-ett-heart-test-guide`
+  - **Bangla Title**: কালার ইকোকার্ডিওগ্রাফি (2D Echo) বনাম ইটিটি (ETT): হার্টের কোন টেস্টটি করবেন? ২০২৬ | Echocardiogram vs ETT Heart Test in Bangladesh [হার্ট ব্লক ও ভালভ পরীক্ষা]
+  - **English Title**: 2D Color Doppler Echocardiogram vs ETT Treadmill Test for Heart in Bangladesh 2026
+  - **Primary Keywords**: হার্টের ইকো টেস্ট খরচ, ইটিটি টেস্ট কি ও কেন করে, হার্টে ব্লক চেনার উপায়, 2D Echocardiogram vs ETT test Bangladesh, heart block treadmill test
+  - **Target Intent & BLUF Strategy**: রেস্টিং ইকোকার্ডিওগ্রাফি (ভালভ ও পাম্পিং ক্ষমতা) বনাম এক্সারসাইজ ট্রেডমিল টেস্ট (ETT - পরিশ্রমের সময় ব্লকেজ প্রকাশ), ঝুঁকি ও প্রস্তুতি।
+  - **Member Conversion & CRO Funnel**: ইকো ও ইটিটি কার্ডিয়াক টেস্টে ১০-৩০% মেম্বার ছাড় এবং সিনিয়র কার্ডিওলজিস্ট অ্যাপয়েন্টমেন্ট।
+
+- [ ] **TODO-479**: **Article #55** — `mammography-breast-ultrasound-lump-screening-guide`
+  - **Bangla Title**: ম্যামোগ্রাফি ও ব্রেস্ট আল্ট্রাসাউন্ড: স্তনে চাকা ও ক্যান্সার স্ক্রিনিং গাইড ২০২৬ | Mammography & Breast Ultrasound in Bangladesh [স্তনের পিণ্ড ও বায়োপসি সিদ্ধান্ত]
+  - **English Title**: Mammography vs Breast Ultrasound for Breast Lump & Cancer Screening in Bangladesh 2026
+  - **Primary Keywords**: ম্যামোগ্রাফি টেস্ট কি ও খরচ কত, স্তনে চাকা হলে করণীয়, ব্রেস্ট আল্ট্রাসাউন্ড করার নিয়ম, Mammography breast ultrasound Bangladesh, breast lump biopsy screening
+  - **Target Intent & BLUF Strategy**: ৪০ বছরের নিচে ঘন স্তনে আল্ট্রাসাউন্ড বনাম ৪০ ঊর্ধ্ব নারীদের লো-ডোজ ম্যামোগ্রাফি, বি-রাডস (BI-RADS) স্কোর ও ব্যথাহীন লাম্প স্ক্রিনিং।
+  - **Member Conversion & CRO Funnel**: ফিমেল ব্রেস্ট স্ক্রিনিং ও আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় এবং ফিমেল সার্জন সিরিয়াল বুকিং।
+
+### 🤰 Cluster 5: Women's Health, Pregnancy Care & Postpartum Wellness (নারী স্বাস্থ্য, নিরাপদ মাতৃত্ব ও প্রসবকালীন যত্ন)
+
+- [ ] **TODO-480**: **Article #56** — `first-month-pregnancy-symptoms-precautions-guide`
+  - **Bangla Title**: গর্ভধারণের প্রথম মাসের লক্ষণ, সতর্কতা ও করণীয় খাবার তালিকা ২০২৬ | First Month Pregnancy Symptoms in Bangladesh [ফলিক এসিড ও মিসক্যারেজ রোধ]
+  - **English Title**: First Month Pregnancy Early Signs, Crucial Precautions & Diet Guide in Bangladesh 2026
+  - **Primary Keywords**: গর্ভবতী হওয়ার প্রথম সপ্তাহের লক্ষণ, গর্ভধারণের প্রথম মাসে করণীয়, ফলিক এসিডের গুরুত্ব, First month pregnancy symptoms Bangladesh, early pregnancy precautions miscarriage
+  - **Target Intent & BLUF Strategy**: পিরিয়ড মিসের পূর্বে প্রাথমিক ইমপ্লান্টেশন লক্ষণ, ফলিক এসিড ৫ মিগ্রা শুরু করার সময়, ভারী কাজ ও নিষিদ্ধ ওষুধ পরিহার করে মিসক্যারেজ প্রতিরোধ।
+  - **Member Conversion & CRO Funnel**: ফ্রি প্রেগন্যান্সি ডিউ ডেট ক্যালকুলেটর (/health-tools), প্রসবপূর্ব রক্ত পরীক্ষায় ১০-৩০% মেম্বার ছাড় ও গাইনি ডাক্তার সিরিয়াল।
+
+- [ ] **TODO-481**: **Article #57** — `gestational-diabetes-gdm-meal-plan-control-guide`
+  - **Bangla Title**: গর্ভকালীন ডায়াবেটিস (GDM) নিয়ন্ত্রণ ও নিরাপদ ডেলিভারি খাদ্যতালিকা ২০২৬ | Gestational Diabetes Meal Plan in Bangladesh [ইনসুলিন বনাম ওজিটিটি চার্ট]
+  - **English Title**: Gestational Diabetes Mellitus (GDM) Control, OGTT Chart & Meal Plan in Bangladesh 2026
+  - **Primary Keywords**: গর্ভকালীন ডায়াবেটিস খাবার তালিকা, গর্ভাবস্থায় সুগার বেশি হলে করণীয়, ওজিটিটি টেস্ট নরমাল রেঞ্জ, Gestational diabetes diet chart Bangladesh, GDM blood sugar control insulin
+  - **Target Intent & BLUF Strategy**: ২৪-২৮ সপ্তাহে ৭৫ গ্রাম ওজিটিটি টেস্ট, গর্ভের শিশুর ম্যাক্রোসোমিয়া (অতিরিক্ত ওজন) প্রতিরোধ এবং নিরাপদ ডেলিভারির ব্লাড সুগার লক্ষ্যমাত্রা।
+  - **Member Conversion & CRO Funnel**: জিডিএম ডায়াবেটিস ট্র্যাকার ও আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় এবং বিশেষজ্ঞ প্রসূতি বিশেষজ্ঞ সিরিয়াল।
+
+- [ ] **TODO-482**: **Article #58** — `pregnancy-high-blood-pressure-preeclampsia-warning-guide`
+  - **Bangla Title**: গর্ভকালীন উচ্চ রক্তচাপ ও প্রি-এক্লাম্পশিয়ার বিপদচিহ্ন ও করণীয় ২০২৬ | Preeclampsia High Blood Pressure in Pregnancy Bangladesh [প্রোটিনুরিয়া ও খিঁচুনি প্রতিরোধ]
+  - **English Title**: Preeclampsia & High Blood Pressure During Pregnancy Danger Signs in Bangladesh 2026
+  - **Primary Keywords**: গর্ভাবস্থায় প্রেসার বেড়ে গেলে করণীয়, প্রি এক্লাম্পশিয়া লক্ষণ, গর্ভবতী মায়ের খিঁচুনি প্রতিরোধ, Preeclampsia in pregnancy Bangladesh, gestational hypertension proteinuria
+  - **Target Intent & BLUF Strategy**: চোখে ঝাপসা দেখা, তীব্র মাথাব্যথা, পেটের ডানপাশে ব্যথা, প্রস্রাবে অ্যালবুমিন লিক ও ইমার্জেন্সি ম্যাগনেসিয়াম সালফেট চিকিৎসা প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: গর্ভকালীন ইমার্জেন্সি হটলাইন সাপোর্ট ও পার্টনার হাসপাতালে ভর্তি ও টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-483**: **Article #59** — `severe-morning-sickness-hyperemesis-remedies-guide`
+  - **Bangla Title**: গর্ভাবস্থায় অতিরিক্ত বমি ও মাথা ঘোরার নিরাপদ প্রতিকার ২০২৬ | Severe Morning Sickness Hyperemesis in Bangladesh [আইভি স্যালাইন ও ঘরোয়া সমাধান]
+  - **English Title**: Severe Morning Sickness & Hyperemesis Gravidarum Safe Relief in Bangladesh 2026
+  - **Primary Keywords**: গর্ভাবস্থায় বমি কমানোর উপায়, গর্ভবতী মায়ের অতিরিক্ত বমি, প্রেগন্যান্সিতে বমির নিরাপদ ওষুধ, Severe morning sickness remedies Bangladesh, hyperemesis gravidarum treatment
+  - **Target Intent & BLUF Strategy**: স্বাভাবিক মর্নিং সিকনেস বনাম হাইপারেমেসিস গ্র্যাভিডারাম (ডিহাইড্রেশন ও কিটোনুরিয়া), নিরাপদ অ্যান্টি-এমেটিক ওষুধ ও আদা-লেবুর ব্যবহার।
+  - **Member Conversion & CRO Funnel**: সিরাম ইলেক্ট্রোলাইট ও ইউরিন কিটোন টেস্টে ১০-৩০% মেম্বার ছাড় এবং হোম স্যালাইন সাপোর্ট।
+
+- [ ] **TODO-484**: **Article #60** — `low-amniotic-fluid-oligohydramnios-treatment-guide`
+  - **Bangla Title**: গর্ভে পানি কমে যাওয়ার (অলিগোহাইড্রামনিওস) কারণ, ঝুঁকি ও পানি বাড়ানোর উপায় ২০২৬ | Low Amniotic Fluid in Pregnancy Bangladesh [বেবি গ্রোথ ও ডেলিভারি ঝুঁকি]
+  - **English Title**: Low Amniotic Fluid (Oligohydramnios) in Pregnancy: Causes & Management in Bangladesh 2026
+  - **Primary Keywords**: গর্ভে পানি কমে যাওয়ার কারণ, এমনিওটিক ফ্লুইড বাড়ানোর উপায়, প্রেগন্যান্সিতে এএফআই কত থাকা দরকার, Low amniotic fluid in pregnancy Bangladesh, oligohydramnios AFI index
+  - **Target Intent & BLUF Strategy**: এমনিওটিক ফ্লুইড ইনডেক্স (AFI ৫ সেমির নিচে ঝুঁকি), হাইড্রেশন থেরাপি, গর্ভস্থ শিশুর ফুসফুস ও নড়াচড়া পর্যবেক্ষণ এবং সি-সেকশন সিদ্ধান্ত।
+  - **Member Conversion & CRO Funnel**: কালার আল্ট্রাসাউন্ড বায়োফিজিক্যাল প্রোফাইল (BPP) টেস্টে ১০-৩০% মেম্বার ছাড় এবং এনআইসিইউ সাপোর্ট ব্যাকআপ।
+
+- [ ] **TODO-485**: **Article #61** — `normal-delivery-exercises-perineal-massage-guide`
+  - **Bangla Title**: নরমাল ডেলিভারির নিরাপদ ব্যায়াম ও পেরিনিয়াল ম্যাসাজ টেকনিক ২০২৬ | Normal Delivery Exercises in Bangladesh [সহজে সন্তান প্রসবের প্রস্তুতি]
+  - **English Title**: Safe Normal Delivery Exercises & Perineal Massage Techniques in Bangladesh 2026
+  - **Primary Keywords**: নরমাল ডেলিভারির ব্যায়াম, সহজে প্রসবের টিপস, পেরিনিয়াল ম্যাসাজ করার নিয়ম, Normal delivery exercises Bangladesh, pelvic floor workout perineal massage
+  - **Target Intent & BLUF Strategy**: তৃতীয় ট্রাইমেস্টারে পেলভিক ফ্লোর শক্তিশালী করার বাটারফ্লাই আসন, স্কোয়াট, কেগেল এক্সারসাইজ এবং প্রসবের কাটাছেঁড়া কমাতে তেল ম্যাসাজ টেকনিক।
+  - **Member Conversion & CRO Funnel**: ফ্রি মাতৃত্ব সহায়িকা গাইড ও পার্টনার হাসপাতালে নরমাল ডেলিভারিতে মেম্বার অগ্রাধিকার ও বিশেষ সেবা।
+
+- [ ] **TODO-486**: **Article #62** — `postpartum-depression-baby-blues-recovery-guide`
+  - **Bangla Title**: সন্তান প্রসবের পর বিষণ্ণতা (Postpartum Depression) ও মানসিক যত্ন ২০২৬ | Postpartum Depression Recovery in Bangladesh [বেবি ব্লুজ বনাম চিকিৎসা]
+  - **English Title**: Postpartum Depression (PPD) vs Baby Blues: Emotional Healing Guide in Bangladesh 2026
+  - **Primary Keywords**: প্রসব পরবর্তী বিষণ্ণতা, সন্তান জন্ম দেওয়ার পর কান্না লাগার কারণ, পোস্টপার্টাম ডিপ্রেশন চিকিৎসা, Postpartum depression recovery Bangladesh, baby blues emotional care
+  - **Target Intent & BLUF Strategy**: হরমোনের আকস্মিক পতন, অনিদ্রা ও নবজাতকের যত্নের চাপ, বেবি ব্লুজ বনাম ক্লিনিক্যাল ডিপ্রেশনের পার্থক্য এবং পরিবারের করণীয় মানসিক সাপোর্ট।
+  - **Member Conversion & CRO Funnel**: সাইকোলজিক্যাল কাউন্সিলিং রেফারেল ও হেলথ ক্লাবের মাধ্যমে ফিমেল কনসালটেন্ট সহায়তা।
+
+- [ ] **TODO-487**: **Article #63** — `breastfeeding-latch-low-milk-supply-solution-guide`
+  - **Bangla Title**: নবজাতককে বুকের দুধ খাওয়ানোর সঠিক পজিশন ও বুকের দুধ বাড়ানোর উপায় ২০২৬ | Breastfeeding Latch & Low Milk Supply in Bangladesh [নিপল ক্র্যাক ও ঘরোয়া খাবার]
+  - **English Title**: Breastfeeding Proper Latch Technique & Low Breast Milk Supply Solutions in Bangladesh 2026
+  - **Primary Keywords**: বুকের দুধ বাড়ানোর খাবার তালিকা, নবজাতককে দুধ খাওয়ানোর সঠিক নিয়ম, নিপল ফেটে যাওয়া প্রতিকার, How to increase breast milk supply Bangladesh, proper breastfeeding latch technique
+  - **Target Intent & BLUF Strategy**: ডিপ ল্যাচিং টেকনিক, মা ও শিশুর ত্বকে ত্বক স্পর্শ (Skin-to-skin), দুধ উৎপাদন বাড়ানোর প্রাকৃতিক খাবার (কালিজিরা, ওটস, সুপ) ও পাম্পিং নিয়ম।
+  - **Member Conversion & CRO Funnel**: ল্যাকটেশন গাইডেন্স রিসোর্স ও শিশু বিশেষজ্ঞ ডাক্তারের দ্রুত অ্যাপয়েন্টমেন্ট সুবিধা।
+
+- [ ] **TODO-488**: **Article #64** — `neonatal-jaundice-phototherapy-home-care-guide`
+  - **Bangla Title**: নবজাতকের জন্ডিস কেন হয়? ফটোথেরাপি ও ঘরের রোদ লাগানোর সঠিক নিয়ম ২০২৬ | Newborn Jaundice Treatment in Bangladesh [বিলিরুবিন বিপদসীমা ও সতর্কতা]
+  - **English Title**: Neonatal Jaundice Causes, Phototherapy & Safe Home Sun Exposure in Bangladesh 2026
+  - **Primary Keywords**: নবজাতকের জন্ডিস লক্ষণ, শিশুর জন্ডিস হলে করণীয়, ফটোথেরাপি কি, Newborn jaundice phototherapy Bangladesh, neonatal bilirubin danger level
+  - **Target Intent & BLUF Strategy**: ফিজিওলজিক্যাল জন্ডিস বনাম প্যাথলজিক্যাল জন্ডিস, বিলিরুবিন ১৫+ হলে ফটোথেরাপির প্রয়োজনীয়তা এবং ভুল ধারণায় শিশুকে তীব্র রোদে পোড়ানো প্রতিরোধ।
+  - **Member Conversion & CRO Funnel**: মাইক্রো-বিলিরুবিন ল্যাব টেস্ট ও ফটোথেরাপি ডে-কেয়ারে ১০-৩০% মেম্বার ছাড় এবং পেডিয়াট্রিক রেফারেল।
+
+- [ ] **TODO-489**: **Article #65** — `infant-colic-gas-crying-relief-tips-guide`
+  - **Bangla Title**: শিশুর পেটে গ্যাস, কলিক পেইন ও সন্ধ্যায় অতিরিক্ত কান্নার প্রতিকার ২০২৬ | Infant Colic & Gas Relief in Bangladesh [ঢেকুর তোলানো ও নিরাপদ ড্রপস]
+  - **English Title**: Infant Colic Pain, Trapped Gas & Evening Inconsolable Crying Relief in Bangladesh 2026
+  - **Primary Keywords**: শিশুর পেটে গ্যাসের ওষুধ, বাচ্চা সন্ধ্যায় অতিরিক্ত কান্নাকাটি করার কারণ, কলিক পেইন দূর করার উপায়, Infant colic relief Bangladesh, baby trapped gas burping techniques
+  - **Target Intent & BLUF Strategy**: রুল অব থ্রি (৩ ঘণ্টার বেশি কান্না), দুধ খাওয়ানোর পর সঠিক বার্পিং (ঢেকুর তোলা), সাইকেল লেগ মুভমেন্ট ও সিমেথিকন ড্রপের নিরাপদ ব্যবহার।
+  - **Member Conversion & CRO Funnel**: পেডিয়াট্রিশিয়ান টেলিমেডিসিন সহায়তা ও হেলথ ক্লাবে শিশু বিকাশ ট্র্যাকিং সুবিধা।
+
+- [ ] **TODO-490**: **Article #66** — `irregular-periods-unmarried-girls-hormonal-guide`
+  - **Bangla Title**: অবিবাহিত মেয়েদের অনিয়মিত মাসিক ও হরমোন ভারসাম্যের সহজ সমাধান ২০২৬ | Irregular Periods in Unmarried Girls Bangladesh [থাইরয়েড ও ডিম্বাশয় সুরক্ষা]
+  - **English Title**: Irregular Periods in Unmarried Teenage Girls: Hormonal Imbalance Guide in Bangladesh 2026
+  - **Primary Keywords**: অবিবাহিত মেয়েদের অনিয়মিত মাসিক, পিরিয়ড নিয়মিত করার উপায়, হরমোনের সমস্যা দূর করার ওষুধ, Irregular periods unmarried girls Bangladesh, hormonal balance diet exercise
+  - **Target Intent & BLUF Strategy**: বয়ঃসন্ধিকালে হাইপোথ্যালামিক-পিটুইটারি অক্ষের অপরিপক্কতা, অতিরিক্ত পড়ার স্ট্রেস, জাঙ্ক ফুড, থাইরয়েড ও পিসিওডি থেকে মুক্তির প্রাকৃতিক ডায়েট।
+  - **Member Conversion & CRO Funnel**: হরমোন প্রোফাইল ও পেলভিক আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় এবং ফিমেল গাইনি বিশেষজ্ঞ কনসালটেশন।
+
+- [ ] **TODO-491**: **Article #67** — `white-discharge-leukorrhea-vs-infection-guide`
+  - **Bangla Title**: সাদা স্রাব বা লিকোরিয়া বনাম ভ্যাজাইনাল ইনফেকশন চেনার উপায় ২০২৬ | White Discharge vs Vaginal Infection in Bangladesh [চুলকানি, দুর্গন্ধ ও চিকিৎসা]
+  - **English Title**: Normal White Discharge (Leukorrhea) vs Vaginal Infection Treatment Guide in Bangladesh 2026
+  - **Primary Keywords**: সাদা স্রাব কমানোর ঘরোয়া উপায়, সাদা স্রাবের কারণ ও প্রতিকার, যৌনাঙ্গে চুলকানি ও দুর্গন্ধ, White discharge leukorrhea Bangladesh, vaginal yeast infection treatment
+  - **Target Intent & BLUF Strategy**: স্বাভাবিক ইস্ট্রোজেন নিঃসরণ বনাম ইস্ট ইনফেকশন (দইয়ের মতো স্রাব) ও ব্যাকটেরিয়াল ভ্যাজিনোসিস (মাছের আঁশটে গন্ধ), অন্তর্বাস পরিচ্ছন্নতা গাইড।
+  - **Member Conversion & CRO Funnel**: হাই-ভ্যাজাইনাল সোয়াব কালচার টেস্টে ১০-৩০% মেম্বার ছাড় এবং গোপনীয় ফিমেল ডক্টর কনসালটেশন।
+
+- [ ] **TODO-492**: **Article #68** — `menopause-symptoms-hot-flashes-bone-health-guide`
+  - **Bangla Title**: মেনোপজ বা মাসিক স্থায়ী বন্ধ হওয়ার লক্ষণ ও শারীরিক সমস্যা দূর করার উপায় ২০২৬ | Menopause Symptoms & Bone Health in Bangladesh [হট ফ্ল্যাশ ও ক্যালসিয়াম কেয়ার]
+  - **English Title**: Menopause Early Symptoms, Hot Flashes & Bone Health Guide in Bangladesh 2026
+  - **Primary Keywords**: মেনোপজ কি, মাসিক বন্ধের লক্ষণ, হট ফ্ল্যাশ দূর করার উপায়, Menopause symptoms Bangladesh, hot flashes bone loss calcium HRT
+  - **Target Intent & BLUF Strategy**: ৪৫-৫৫ বছর বয়সে হঠাৎ গা গরম হওয়া (Hot flashes), মেজাজ খিটখিটে হওয়া, যোনি শুষ্কতা ও এস্ট্রোজেন কমে হাড়ের ক্যালসিয়াম ক্ষয়রোধের উপায়।
+  - **Member Conversion & CRO Funnel**: ডেক্সা স্ক্যান ও হরমোন টেস্টে ১০-৩০% মেম্বার ছাড় এবং ফিমেল সিনিয়র হেলথ প্যাকেজ।
+
+- [ ] **TODO-493**: **Article #69** — `hpv-vaccine-cervical-cancer-schedule-cost-bangladesh-guide`
+  - **Bangla Title**: জরায়ুমুখের ক্যান্সার প্রতিরোধে এইচপিভি (HPV) টিকার বয়স, ডোজ ও খরচ ২০২৬ | HPV Vaccine Cervical Cancer in Bangladesh [সারভারিক্স বনাম গার্ডাসিল গাইড]
+  - **English Title**: HPV Vaccine for Cervical Cancer Prevention: Age, Dosing & Costs in Bangladesh 2026
+  - **Primary Keywords**: এইচপিভি ভ্যাকসিন খরচ কত, জরায়ুমুখের ক্যান্সার টিকা দেয়ার বয়স, গার্ডাসিল ভ্যাকসিন বাংলাদেশ, HPV vaccine cervical cancer Bangladesh, Cervarix Gardasil cost schedule
+  - **Target Intent & BLUF Strategy**: ৯-১৪ বছর বয়সী কিশোরীদের ১ ডোজ সরকারি ইপিআই প্রোটোকল বনাম ১৫+ নারীদের ২/৩ ডোজ গার্ডাসিল ৪/৯ ভ্যাকসিন ও সুরক্ষার মেয়াদকাল।
+  - **Member Conversion & CRO Funnel**: এইচপিভি ভ্যাকসিন ও প্যাপ স্মিয়ার টেস্টে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব টিকাদান সাপোর্ট।
+
+- [ ] **TODO-494**: **Article #70** — `iron-deficiency-anemia-women-hemoglobin-boost-guide`
+  - **Bangla Title**: নারীদের রক্তস্বল্পতা ও দ্রুত হিমোগ্লোবিন বাড়ানোর উপায় ২০২৬ | Iron Deficiency Anemia in Women Bangladesh [আয়রন ট্যাবলেট ও খাদ্যতালিকা]
+  - **English Title**: Iron Deficiency Anemia in Women: Symptoms & How to Boost Hemoglobin Fast in Bangladesh 2026
+  - **Primary Keywords**: রক্তস্বল্পতার লক্ষণ ও প্রতিকার, দ্রুত রক্ত বাড়ানোর খাবার, হিমোগ্লোবিন বাড়ানোর উপায়, Iron deficiency anemia women Bangladesh, boost hemoglobin foods tablets
+  - **Target Intent & BLUF Strategy**: ভারী মাসিকের কারণে আয়রন ঘাটতি, সিরাম ফেরিটিন টেস্ট, আয়রন ট্যাবলেটের সাথে ভিটামিন সি গ্রহণ ও চা-কফি পানের ফাঁক বজায় রাখা।
+  - **Member Conversion & CRO Funnel**: সিবিসি ও সিরাম ফেরিটিন টেস্টে ১০-৩০% মেম্বার ছাড় এবং পুষ্টিবিদ কনসালটেশন বুকিং।
+
+### 👶 Cluster 6: Pediatric Health, Newborn Care & Childhood Illnesses (শিশু স্বাস্থ্য, নবজাতকের পরিচর্যা ও পুষ্টি)
+
+- [ ] **TODO-495**: **Article #71** — `newborn-baby-care-first-28-days-danger-signs-guide`
+  - **Bangla Title**: নবজাতকের প্রথম ২৮ দিনের বিশেষ যত্ন ও জরুরি বিপদচিহ্ন ২০২৬ | Newborn Baby Care First 28 Days in Bangladesh [নাভি কাটা, গোসল ও তাপমাত্রা]
+  - **English Title**: Newborn Baby Care First 28 Days & Critical Danger Signs Guide in Bangladesh 2026
+  - **Primary Keywords**: নবজাতকের যত্ন নেওয়ার নিয়ম, নবজাতক শিশুর বিপদচিহ্ন, শিশুর নাভির যত্ন, Newborn care first 28 days Bangladesh, umbilical cord care danger signs
+  - **Target Intent & BLUF Strategy**: হাইপোথার্মিয়া (ঠান্ডা হয়ে যাওয়া) প্রতিরোধে ক্যাঙ্গারু মাদার কেয়ার, নাভিতে ৭.১% ক্লোরহেক্সিডিন নিয়ম এবং খিঁচুনি ও দুধ না টানার বিপদচিহ্ন।
+  - **Member Conversion & CRO Funnel**: ফ্রি বেবি কেয়ার ট্র্যাকার ডাউনলোড ও শিশু বিশেষজ্ঞ ডাক্তারের জরুরি সিরিয়াল সুবিধা।
+
+- [ ] **TODO-496**: **Article #72** — `baby-fever-management-febrile-seizure-safety-guide`
+  - **Bangla Title**: শিশুর জ্বর কমানোর সঠিক নিয়ম ও জ্বরের খিঁচুনি (Febrile Seizure) সতর্কতা ২০২৬ | Baby Fever Management in Bangladesh [প্যারাসিটামল ডোজ ও পানি পট্টি]
+  - **English Title**: Baby Fever Safe Management & Febrile Seizure Prevention Guide in Bangladesh 2026
+  - **Primary Keywords**: শিশুর জ্বর কমানোর ঘরোয়া উপায়, বাচ্চার জ্বরের প্যারাসিটামল ড্রপ ডোজ, জ্বরের খিঁচুনি হলে করণীয়, Baby fever safe management Bangladesh, febrile seizure paracetamol dose
+  - **Target Intent & BLUF Strategy**: ওজন অনুযায়ী প্যারাসিটামলের সঠিক ডোজ (১৫ মিগ্রা/কেজি), বরফ পানির বদলে সাধারণ তাপমাত্রার পানির পট্টি ও খিঁচুনি হলে একপাশে কাত করে রাখা।
+  - **Member Conversion & CRO Funnel**: জরুরি পেডিয়াট্রিক হটলাইন ও শিশুদের রক্ত পরীক্ষায় ১০-৩০% মেম্বার ছাড়।
+
+- [ ] **TODO-497**: **Article #73** — `child-diarrhea-dehydration-ors-hydration-guide`
+  - **Bangla Title**: শিশুর ডায়রিয়া ও বমি হলে পানিশূন্যতা রোধে স্যালাইন খাওয়ানোর নিয়ম ২০২৬ | Child Diarrhea & Dehydration ORS in Bangladesh [জিংক সিরাপ ও খাবার চার্ট]
+  - **English Title**: Child Diarrhea, Vomiting & Dehydration Prevention with ORS Guide in Bangladesh 2026
+  - **Primary Keywords**: শিশুর ডায়রিয়া হলে করণীয়, বাচ্চাকে ওরস্যালাইন খাওয়ানোর নিয়ম, জিংক সিরাপ এর কাজ, Child diarrhea dehydration ORS Bangladesh, zinc tablet 14 days protocol
+  - **Target Intent & BLUF Strategy**: প্রতিবার পাতলা পায়খানার পর চামচে ওরস্যালাইন খাওয়ানো, ১৪ দিনের বাধ্যতামূলক জিংক থেরাপি এবং অ্যান্টিবায়োটিক না দিয়ে অন্ত্র সুরক্ষার নিয়ম।
+  - **Member Conversion & CRO Funnel**: শিশুর ডায়াগনস্টিক টেস্টে ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল প্যারেন্টিং গাইড।
+
+- [ ] **TODO-498**: **Article #74** — `baby-weight-gain-food-chart-6-to-24-months-guide`
+  - **Bangla Title**: ৬ মাস থেকে ২ বছর বয়সী শিশুর ওজন বাড়ানোর আদর্শ পুষ্টিকর খাবার চার্ট ২০২৬ | Baby Weight Gain Food Chart in Bangladesh [খিচুড়ি, ডিম ও ফল পিউরি]
+  - **English Title**: Healthy Weight Gain Food Chart for Babies 6-24 Months in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চার ওজন বাড়ানোর খাবার তালিকা, ৬ মাসের শিশুর প্রথম খাবার, শিশুর পুষ্টিকর খিচুড়ি রেসিপি, Baby weight gain food chart Bangladesh, 6 to 24 months weaning diet
+  - **Target Intent & BLUF Strategy**: মায়ের দুধের পাশাপাশি কমপ্লিমেন্টারি ফিডিং, ঘন পুষ্টিকর খিচুড়ি (ডাল, তেল, ডিম, সবজি), কলা-মিষ্টি কুমড়ার পিউরি ও কৃত্রিম সিরিয়ালের অপকারিতা।
+  - **Member Conversion & CRO Funnel**: ফ্রি গ্রোথ ট্র্যাকার ও হেলথ ক্লাবে পেডিয়াট্রিক নিউট্রিশনিস্ট কনসালটেশন রেফারেল।
+
+- [ ] **TODO-499**: **Article #75** — `child-pneumonia-respiratory-distress-warning-guide`
+  - **Bangla Title**: শিশুর নিউমোনিয়া ও বুকের খাঁচা দেবে যাওয়ার বিপদচিহ্ন ২০২৬ | Child Pneumonia & Fast Breathing in Bangladesh [নেবুলাইজার ও অক্সিজেন নির্দেশিকা]
+  - **English Title**: Childhood Pneumonia Early Warning Signs, Fast Breathing & Hospitalization in Bangladesh 2026
+  - **Primary Keywords**: শিশুর নিউমোনিয়ার লক্ষণ, বাচ্চা ঘন ঘন শ্বাস নিলে করণীয়, বুকের খাঁচা দেবে যাওয়া, Child pneumonia symptoms Bangladesh, fast breathing chest indrawing
+  - **Target Intent & BLUF Strategy**: দ্রুত শ্বাস নেওয়া (Fast breathing - মিনিটে ৫০-৬০ বার), বুকের নিচের খাঁচা ভেতরে ঢুকে যাওয়া (Chest indrawing) এবং দ্রুত অ্যান্টিবায়োটিক ও অক্সিজেন।
+  - **Member Conversion & CRO Funnel**: পার্টনার হাসপাতালের এনআইসিইউ/পিকিউ ও নেবুলাইজার সার্ভিসে ১০-৩০% মেম্বার সুবিধা।
+
+- [ ] **TODO-500**: **Article #76** — `bangladesh-child-epi-vaccine-schedule-guide`
+  - **Bangla Title**: বাংলাদেশে শিশুদের সরকারি ইপিআই ও বেসরকারি টিকার পূর্ণাঙ্গ চার্ট ২০২৬ | Bangladesh Child EPI Vaccine Schedule [বিসিজি, পেন্টা ও টাইফয়েড ভ্যাকসিন]
+  - **English Title**: Comprehensive Child EPI & Optional Vaccine Schedule & Costs in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চাদের টিকার চার্ট বাংলাদেশ, সরকারি টিকার সময়সূচি, টাইফয়েড ভ্যাকসিনের দাম, Bangladesh child EPI vaccine schedule 2026, optional vaccines MMR varicella flu
+  - **Target Intent & BLUF Strategy**: জন্ম থেকে ১৫ মাস পর্যন্ত ১০টি রোগের সরকারি ফ্রি ভ্যাকসিন এবং বেসরকারি রোটাভাইরাস, হেপাটাইটিস এ, চিকেনপক্স ও এমএমআর ভ্যাকসিনের তালিকা।
+  - **Member Conversion & CRO Funnel**: ডিজিটাল ভ্যাকসিন ট্র্যাকার ও বেসরকারি ভ্যাকসিনে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-501**: **Article #77** — `child-constipation-hard-stool-relief-guide`
+  - **Bangla Title**: শিশুর শক্ত পায়খানা, মলত্যাগে কান্না ও কোষ্ঠকাঠিন্যের সহজ ঘরোয়া সমাধান ২০২৬ | Child Constipation Hard Stool Relief in Bangladesh [ফাইবার খাবার ও সিরাপ]
+  - **English Title**: Toddler & Child Constipation Relief, Hard Stool & Potty Training in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চার শক্ত পায়খানা দূর করার উপায়, শিশুর কোষ্ঠকাঠিন্যের সিরাপ, পটি ট্রেনিং করার নিয়ম, Child constipation relief Bangladesh, lactulose safe pediatric dose
+  - **Target Intent & BLUF Strategy**: গরুর দুধের অতিরিক্ত সেবন বনাম কোষ্ঠকাঠিন্য, পেঁপে-আলুবোখারা-সবজির ফাইবার, ল্যাকটুলোজ সিরাপের নিরাপদ ব্যবহার ও মল চেপে রাখার ভয় দূরীকরণ।
+  - **Member Conversion & CRO Funnel**: পেডিয়াট্রিক কনসালটেশন ও ল্যাব পরীক্ষায় ১০-৩০% মেম্বার ছাড় সুবিধা।
+
+- [ ] **TODO-502**: **Article #78** — `picky-eater-toddler-nutrition-appetite-boost-guide`
+  - **Bangla Title**: শিশুর খাবারে চরম অরুচি ও ওজন না বাড়ার কারণ ও ক্ষুধা বাড়ানোর টিপস ২০২৬ | Picky Eater Toddler Nutrition in Bangladesh [পুষ্টিকর রেসিপি ও মাল্টিভিটামিন]
+  - **English Title**: Picky Eater Toddler Nutrition, Loss of Appetite & Healthy Weight in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চার খাবারে অরুচি দূর করার উপায়, শিশুর ক্ষুধা বাড়ানোর ওষুধ, বাচ্চা খেতে না চাইলে করণীয়, Picky eater toddler solutions Bangladesh, boost baby appetite naturally
+  - **Target Intent & BLUF Strategy**: স্ক্রিন টাইম দেখতে দেখতে খাওয়ানোর অপকারিতা, কৃমির উপদ্রব, আয়রন ঘাটতিজনিত অরুচি এবং রঙিন প্লেটে ফিঙ্গার ফুড পরিবেশনের কৌশল।
+  - **Member Conversion & CRO Funnel**: শিশু পুষ্টি প্যাকেজ ও রক্ত পরীক্ষায় ১০-৩০% মেম্বার ছাড় এবং ডিজিটাল প্যারেন্টিং টিপস।
+
+- [ ] **TODO-503**: **Article #79** — `worm-infection-deworming-medicines-children-guide`
+  - **Bangla Title**: শিশুর পেটে কৃমির লক্ষণ ও কৃমিনাশক ওষুধ খাওয়ানোর সঠিক বয়স ও নিয়ম ২০২৬ | Worm Infection & Deworming in Children Bangladesh [অ্যালবেন্ডাজল ও পরিবার সুরক্ষা]
+  - **English Title**: Worm Infection Symptoms & Safe Deworming Protocol for Kids in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চার পেটে কৃমির লক্ষণ, কৃমির ওষুধ খাওয়ার নিয়ম, অ্যালবেন্ডাজল সিরাপ ডোজ, Deworming medicine for children Bangladesh, albendazole mebendazole family dosing
+  - **Target Intent & BLUF Strategy**: মলদ্বারে চুলকানি ও ঘুমের মধ্যে দাঁত কিড়মিড়, ২ বছর বয়স থেকে অ্যালবেন্ডাজল ৪০০ মিগ্রা এক ডোজ ও পুরো পরিবারের একসাথে কৃমির ওষুধ খাওয়ার প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: স্টুল আর/ই ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় এবং ফ্রি ফ্যামিলি হেলথ প্রোফাইল তৈরি।
+
+- [ ] **TODO-504**: **Article #80** — `child-ear-infection-pain-discharge-prevention-guide`
+  - **Bangla Title**: শিশুর কানে তীব্র ব্যথা, কান পাকা ও পুঁজ পড়ার ঘরোয়া ও মেডিকেল চিকিৎসা ২০২৬ | Child Ear Infection & Discharge in Bangladesh [ড্রপ ব্যবহারের নিয়ম ও সতর্কতা]
+  - **English Title**: Child Acute Ear Infection (Otitis Media), Pain & Ear Discharge in Bangladesh 2026
+  - **Primary Keywords**: বাচ্চার কান ব্যথার ড্রপ, শিশুর কান পাকার চিকিৎসা, কানে পুঁজ পড়ার কারণ, Child ear infection treatment Bangladesh, acute otitis media antibiotics drops
+  - **Target Intent & BLUF Strategy**: সর্দি-কাশির পর ইউস্টেশিয়ান টিউব দিয়ে কানে ইনফেকশন, ড্রপ দেওয়ার পূর্বে কান পরিষ্কারের ড্রপ সতর্কতা ও কানের পর্দা ফুটো হওয়া রোধ।
+  - **Member Conversion & CRO Funnel**: ইএনটি বিশেষজ্ঞ কনসালটেশন ও অডিওমেট্রি টেস্টে ১০-৩০% মেম্বার ছাড়।
+
+### 🥗 Cluster 7: Disease-Specific Nutrition, Meal Plans & Diet Charts (রোগভিত্তিক খাদ্যতালিকা, ডায়েট ও নিউট্রিশন চার্ট)
+
+- [ ] **TODO-505**: **Article #81** — `weight-loss-diet-chart-bangladeshi-food-guide`
+  - **Bangla Title**: বাঙালি খাবারে সুস্থভাবে ওজন কমানোর ১ মাসের সহজ ডায়েট চার্ট ২০২৬ | Weight Loss Diet Chart Bangladeshi Food [ভাত, মাছ ও কম তেলে রান্নার মেনু]
+  - **English Title**: 1-Month Healthy Weight Loss Diet Chart with Bangladeshi Everyday Foods 2026
+  - **Primary Keywords**: ওজন কমানোর সহজ ডায়েট চার্ট, ভাত খেয়ে ওজন কমানোর উপায়, মেদ ভুঁড়ি কমানোর ব্যায়াম ও খাবার, Weight loss diet chart Bangladeshi food, 1500 calorie meal plan Bangla
+  - **Target Intent & BLUF Strategy**: ভাত সম্পূর্ণ না ছেড়ে পরিমিত অংশ নির্ধারণ (প্লেট মেথড), তেল পরিমাপ করে রান্না, সালাদ ও দেশি মাছ-ডালের সমন্বয়ে ১২০০-১৫০০ ক্যালোরির মেনু।
+  - **Member Conversion & CRO Funnel**: ফ্রি বিএমআই ও ক্যালোরি ক্যালকুলেটর (/health-tools?tab=bmi) এবং মেম্বারদের জন্য এক্সক্লুসিভ ডায়েট চার্ট।
+
+- [ ] **TODO-506**: **Article #82** — `intermittent-fasting-bangladeshi-diet-weight-loss-guide`
+  - **Bangla Title**: বাঙালি খাবারে ইন্টারমিটেন্ট ফাস্টিং (১৬/৮) এর সঠিক নিয়ম ও মেদ কমানোর চার্ট ২০২৬ | Intermittent Fasting Bangladeshi Meal Plan [ডায়াবেটিস ও পেটের চর্বি কমানো]
+  - **English Title**: Intermittent Fasting (16/8) Guide with Bangladeshi Traditional Meals 2026
+  - **Primary Keywords**: ইন্টারমিটেন্ট ফাস্টিং এর নিয়ম, ১৬/৮ ডায়েট চার্ট বাংলা, ফাস্টিং এর সময় কি খাওয়া যায়, Intermittent fasting Bangladeshi meal plan, 16/8 fasting belly fat loss
+  - **Target Intent & BLUF Strategy**: ১৬ ঘণ্টা না খেয়ে ৮ ঘণ্টার উইন্ডোতে দুপুর ১টা ও রাত ৯টায় সুষম পুষ্টিকর খাবার গ্রহণ, ফাস্টিং উইন্ডোতে ব্ল্যাক কফি ও গ্রিন টির ভূমিকা।
+  - **Member Conversion & CRO Funnel**: ডিজিটাল ফাস্টিং ট্র্যাকার ও লিপিড/সুগার স্ক্রিনিং টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-507**: **Article #83** — `keto-diet-chart-bangladesh-food-benefits-risks-guide`
+  - **Bangla Title**: কিটো ডায়েট কি, সঠিক নিয়ম ও ৭ দিনের বাঙালি চার্ট ২০২৬ | Keto Diet Chart in Bangladesh [উপকারিতা, স্বাস্থ্যঝুঁকি ও খাবার তালিকা]
+  - **English Title**: Keto Diet Chart with Everyday Bangladeshi Foods: Benefits, Meal Plan & Health Risks 2026
+  - **Primary Keywords**: কিটো ডায়েট কি ও কীভাবে করবেন, কিটো ডায়েট চার্ট বাংলা, কিটো ডায়েটের খাবার তালিকা, কিটো ডায়েটের ক্ষতিকর দিক, Keto diet chart in Bangladesh, ketogenic diet meal plan Bangla
+  - **Target Intent & BLUF Strategy**: কিটোসিস (Ketosis) এর মেটাবলিক মেকানিজম, কার্বোহাইড্রেট কমিয়ে ফ্যাট বার্নিং, কিটো ফ্লু ও ইলেক্ট্রোলাইট ব্যালেন্স, দেশীয় সহজলভ্য উপাদান দিয়ে ৭ দিনের মেনু এবং কাদের জন্য কিটো ক্ষতিকর (কিডনি, লিভার, গাউট রোগী)।
+  - **Member Conversion & CRO Funnel**: কিটো শুরু করার পূর্বে লিপিড প্রোফাইল, লিভার ফাংশন ও ইউরিক এসিড টেস্টে ১০-৩০% মেম্বার ছাড় এবং বিশেষজ্ঞ পুষ্টিবিদ সিরিয়াল।
+
+- [ ] **TODO-508**: **Article #84** — `hypothyroidism-diet-chart-foods-to-eat-avoid-guide`
+  - **Bangla Title**: থাইরয়েড রোগীর খাদ্যতালিকা: কী কী খাবেন আর কী কী একদম খাবেন না ২০২৬ | Hypothyroidism Diet Chart Foods to Eat & Avoid [আয়োডিন, বাঁধাকপি ও সয়া সতর্কতা]
+  - **English Title**: Hypothyroidism Diet Chart: Best Foods to Eat & Foods to Strictly Avoid in Bangladesh 2026
+  - **Primary Keywords**: থাইরয়েড রোগীর খাবার তালিকা, থাইরয়েডে কি কি খাওয়া নিষেধ, বাঁধাকপি থাইরয়েডে খাওয়া যায় কি, Hypothyroidism diet chart Bangladesh, goitrogenic foods soy cabbage
+  - **Target Intent & BLUF Strategy**: গয়ট্রোজেনিক খাবার (কাঁচা বাঁধাকপি, ফুলকপি, ব্রকলি) রান্না করে খাওয়া, সয়া প্রোটিন পরিহার ও আয়োডিনযুক্ত লবণ ও সেলেনিয়াম সমৃদ্ধ খাদ্যাভ্যাস।
+  - **Member Conversion & CRO Funnel**: থাইরয়েড হরমোন টেস্টে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাবের মাধ্যমে পুষ্টিবিদ পরামর্শ।
+
+- [ ] **TODO-509**: **Article #85** — `dialysis-patient-nutrition-fluid-management-guide`
+  - **Bangla Title**: ডায়ালাইসিস রোগীর খাদ্যতালিকা ও দৈনিক তরল/পানি পানের কঠোর হিসাব ২০২৬ | Dialysis Patient Nutrition & Fluid Management in Bangladesh [পটাশিয়াম ও প্রোটিন চার্ট]
+  - **English Title**: Hemodialysis Patient Nutrition, Strict Fluid Intake & Low-Potassium Diet in Bangladesh 2026
+  - **Primary Keywords**: ডায়ালাইসিস রোগীর খাবার তালিকা, ডায়ালাইসিস রোগীকে কতটুকু পানি দিতে হয়, পটাশিয়াম যুক্ত খাবার, Dialysis patient nutrition fluid restriction Bangladesh, low potassium foods list
+  - **Target Intent & BLUF Strategy**: হিমোডায়ালাইসিসে হাই-প্রোটিন গ্রহণ (ডিমের সাদা অংশ, মাছ), উচ্চ পটাশিয়াম (কলা, ডাবের পানি) সম্পূর্ণ বর্জন এবং দৈনিক ৫০০ মিলি + ইউরিন আউটপুট পানি হিসাব।
+  - **Member Conversion & CRO Funnel**: হিমোডায়ালাইসিস সেশন ও রেনাল প্যানেল টেস্টে ১০-৩০% মেম্বার ছাড় এবং নেফ্রোলজি কেয়ার সাপোর্ট।
+
+- [ ] **TODO-510**: **Article #86** — `calcium-vitamin-d-deficiency-bone-joint-health-guide`
+  - **Bangla Title**: শরীরে ক্যালসিয়াম ও ভিটামিন ডি এর ঘাটতি পূরণের খাবার তালিকা ২০২৬ | Calcium & Vitamin D Rich Foods in Bangladesh [হাড়ক্ষয় ও পেশির টান দূর করার ডায়েট]
+  - **English Title**: Calcium & Vitamin D Deficiency Diet: Best Foods for Strong Bones & Joints in Bangladesh 2026
+  - **Primary Keywords**: ক্যালসিয়াম যুক্ত খাবার তালিকা, ভিটামিন ডি এর প্রাকৃতিক উৎস, হাড়ের ক্ষয় রোধের খাবার, Calcium rich foods in Bangladesh, vitamin D bone joint health diet
+  - **Target Intent & BLUF Strategy**: দুধ-দই-ছানা, ছোট মাছের কাঁটা, তিল, তিসি এবং সকালের রোদে ১৫ মিনিট বসার মাধ্যমে অস্টিওপোরোসিস ও পেশির ক্র্যাম্প নিরাময়ের ডায়েট।
+  - **Member Conversion & CRO Funnel**: সিরাম ক্যালসিয়াম ও ভিটামিন ডি৩ টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং ডিজিটাল হেলথ পাস সুবিধা।
+
+- [ ] **TODO-511**: **Article #87** — `cardiac-diet-chart-heart-block-stent-patients-guide`
+  - **Bangla Title**: হার্ট অ্যাটাক, ব্লক ও রিং পরানো রোগীর বিজ্ঞানসম্মত স্বাস্থ্যকর খাদ্যতালিকা ২০২৬ | Cardiac Diet Chart for Heart Patients in Bangladesh [লবণ, তেল ও কোলেস্টেরল নিয়ন্ত্রণ]
+  - **English Title**: Cardiac Healthy Diet Chart for Heart Block, Post-Stent & Bypass Patients in Bangladesh 2026
+  - **Primary Keywords**: হার্টের রোগীর খাবার তালিকা, হার্টে রিং পরানোর পর খাদ্যাভ্যাস, হৃদরোগীদের রান্নার তেল, Cardiac diet chart for heart patients Bangladesh, low sodium low fat heart meal
+  - **Target Intent & BLUF Strategy**: দৈনিক লবণ ১ চা চামচের নিচে রাখা (সোডিয়াম ২ গ্রাম), ডালডা ও রেড মিট বর্জন, ওমেগা-৩ যুক্ত দেশি মাছ ও অলিভ/সরিষার তেলের বিজ্ঞানসম্মত অনুপাত।
+  - **Member Conversion & CRO Funnel**: লিপিড ও কার্ডিয়াক মার্কার টেস্টে ১০-৩০% মেম্বার ছাড় এবং শীর্ষ কার্ডিওলজিস্টদের সিরিয়াল বুকিং।
+
+- [ ] **TODO-512**: **Article #88** — `dengue-patient-nutrition-platelet-boost-diet-guide`
+  - **Bangla Title**: ডেঙ্গু রোগীর প্লাটিলেট বাড়ানো ও দ্রুত সুস্থতার বিশেষ খাদ্যতালিকা ২০২৬ | Dengue Patient Diet for Platelet Count Boost [পেঁপে পাতা, ডালিম ও ওরাল ফ্লুইড]
+  - **English Title**: Dengue Recovery Diet: Boosting Platelets & Essential Oral Fluids Guide in Bangladesh 2026
+  - **Primary Keywords**: ডেঙ্গু রোগীর খাবার তালিকা, প্লাটিলেট বাড়ানোর খাবার, পেঁপে পাতার রস ডেঙ্গু, Dengue patient diet platelet count boost Bangladesh, oral hydration fluids
+  - **Target Intent & BLUF Strategy**: দৈনিক ২.৫-৩ লিটার তরল (ওআরএস, ডাবের পানি, ডালের পানি), পেঁপে পাতার নির্যাস ও ডালিমের ভূমিকা এবং বমি হলে দ্রুত আইভি স্যালাইনের প্রয়োজনীয়তা।
+  - **Member Conversion & CRO Funnel**: জরুরি সিবিসি টেস্টে ১০-৩০% মেম্বার ছাড় এবং ২৪/৭ ফ্রি ব্লাড ডোনার ডিরেক্টরি সাপোর্ট।
+
+- [ ] **TODO-513**: **Article #89** — `high-protein-diet-elderly-muscle-weakness-guide`
+  - **Bangla Title**: বয়স্ক ও দুর্বল রোগীদের পেশি শক্তি বাড়াতে হাই-প্রোটিন খাদ্যতালিকা ২০২৬ | High Protein Diet for Elderly in Bangladesh [ক্ষুধা বৃদ্ধি ও পুষ্টির অভাব দূর]
+  - **English Title**: High-Protein Nutrition & Muscle Sarcopenia Prevention Diet for Seniors in Bangladesh 2026
+  - **Primary Keywords**: বয়স্কদের পুষ্টিকর খাবার তালিকা, বৃদ্ধ বয়সে দুর্বলতা দূর করার উপায়, পেশির শক্তি বাড়ানোর খাবার, High protein diet for elderly Bangladesh, sarcopenia prevention elderly nutrition
+  - **Target Intent & BLUF Strategy**: সারকোপেনিয়া (বয়সোচিত পেশি হ্রাস) প্রতিরোধে প্রতি কেজিতে ১.২ গ্রাম প্রোটিন, সহজে চিবানো ও হজম হওয়া প্রোটিন সোর্স (ডিমের সুপ, নরম মাছ, পনির)।
+  - **Member Conversion & CRO Funnel**: সিনিয়র সিটিজেন জেরিয়াট্রিক হেলথ স্ক্রিনিং প্যাকেজে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-514**: **Article #90** — `gastric-ulcer-acid-reflux-healing-diet-guide`
+  - **Bangla Title**: পেপটিক আলসার ও ক্রনিক বুকজ্বালা নিরাময়ে মসলাহীন পুষ্টিকর ডায়েট ২০২৬ | Gastric Ulcer & Acid Reflux Healing Diet in Bangladesh [দুধ, কলা ও নিরাপদ খাবার]
+  - **English Title**: Peptic Ulcer & Chronic Acid Reflux Healing Diet Plan in Bangladesh 2026
+  - **Primary Keywords**: আলসার হলে কি কি খাওয়া নিষেধ, গ্যাস্ট্রিক আলসারের খাবার তালিকা, পেট জ্বালাপোড়া কমানোর খাবার, Peptic ulcer healing diet Bangladesh, acid reflux foods to avoid
+  - **Target Intent & BLUF Strategy**: অতিরিক্ত গরম ও ঝাল খাবার বর্জন, কাঁচা কলা ও পেঁপে তরকারি, ওটস ও ছোট ছোট মিল বন্টন করে পাকস্থলীর মিউকোসা হিলিং প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: এন্ডোস্কপি টেস্টে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব গ্যাস্ট্রোএন্টারোলজি সিরিয়াল।
+
+- [ ] **TODO-515**: **Article #91** — `pcos-low-gi-diet-hormone-balance-meal-guide`
+  - **Bangla Title**: পিসিওএস ও অনিয়মিত পিরিয়ড নিরাময়ে লো-জিআই (Low-GI) খাদ্যতালিকা ২০২৬ | PCOS Low GI Diet Plan for Hormone Balance [সুগার স্পাইক ও ডিম্বস্ফোটন সহায়তা]
+  - **English Title**: PCOS Low Glycemic Index (Low-GI) Meal Plan for Hormonal Balance in Bangladesh 2026
+  - **Primary Keywords**: পিসিওএস রোগীদের খাবার তালিকা, লো জিআই খাবার কি কি, অনিয়মিত পিরিয়ডের ঘরোয়া চিকিৎসা, PCOS low GI diet chart Bangladesh, insulin sensitizing meals ovulation
+  - **Target Intent & BLUF Strategy**: সাদা চাল ও ময়দার বদলে লাল চাল ও আটা, পর্যাপ্ত শসা-টমেটো সালাদ, তিসির বীজ ও ফ্ল্যাক্সসিডের সাহায্যে এন্ড্রোজেন হরমোন কমানোর কৌশল।
+  - **Member Conversion & CRO Funnel**: হরমোন প্রোফাইল টেস্টে ১০-৩০% মেম্বার ডিসকাউন্ট এবং ডিজিটাল পিরিয়ড ট্র্যাকিং।
+
+### 🏥 Cluster 8: Surgeries, Modern Procedures & Hospitalization Decisions (অপারেশন, সার্জারি খরচ ও হাসপাতাল নির্বাচন)
+
+- [ ] **TODO-516**: **Article #92** — `gallbladder-stone-laparoscopic-vs-open-surgery-guide`
+  - **Bangla Title**: পিত্তথলির পাথর অপারেশন: ল্যাপারোস্কপিক বনাম ওপেন সার্জারি ও খরচ ২০২৬ | Gallbladder Stone Surgery Cost in Bangladesh [লেজার টেকনিক ও রিকভারি সময়]
+  - **English Title**: Gallbladder Stone Surgery Cost: Laparoscopic vs Open Cholecystectomy in Bangladesh 2026
+  - **Primary Keywords**: পিত্তথলির পাথর অপারেশন খরচ কত, ল্যাপারোস্কপিক সার্জারি কি, পিত্তথলি কেটে ফেলার পর কি হয়, Gallbladder stone surgery cost Bangladesh, laparoscopic cholecystectomy recovery
+  - **Target Intent & BLUF Strategy**: ৪টি ছোট ছিদ্রের ল্যাপারোস্কপিক সার্জারিতে ১ দিনে বাড়ি ফেরা বনাম ওপেন সার্জারির পার্থক্য, প্রি-অপ টেস্ট চেকলিস্ট ও অপারেশনের পর ফ্যাট হজম নিয়ম।
+  - **Member Conversion & CRO Funnel**: সার্জিক্যাল ওটি প্যাকেজ ও ল্যাবে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব ডেডিকেটেড সার্জারি অ্যাসিস্ট্যান্স।
+
+- [ ] **TODO-517**: **Article #93** — `kidney-stone-laser-treatment-rirs-pcnl-eswl-guide`
+  - **Bangla Title**: কিডনি পাথর অপসারণে আধুনিক লেজার চিকিৎসা (RIRS, PCNL, ESWL) ও খরচ ২০২৬ | Kidney Stone Laser Surgery in Bangladesh [কাটাছেঁড়াহীন ইউরোলজি চিকিৎসা]
+  - **English Title**: Kidney Stone Laser Removal: RIRS, PCNL & ESWL Costs and Procedure in Bangladesh 2026
+  - **Primary Keywords**: কিডনি পাথর লেজার অপারেশন খরচ, কাটাছেঁড়া ছাড়া কিডনি পাথর অপসারণ, আরআইআরএস সার্জারি কি, Kidney stone laser surgery cost Bangladesh, RIRS PCNL ESWL comparison
+  - **Target Intent & BLUF Strategy**: ১০-২০ মিমি পাথরে আরআইআরএস (ফ্লেক্সিবল ইউরেটেরোস্কোপি), ২০ মিমি ঊর্ধ্বের পাথরে পিসিএনএল ও শব্দতরঙ্গের ইএসডব্লিউএল এর তুলনামূলক বিশ্লেষণ।
+  - **Member Conversion & CRO Funnel**: রেনাল আল্ট্রাসাউন্ড, আইভিইউ ও লেজার ওটি প্যাকেজে ১০-৩০% মেম্বার ছাড় এবং অভিজ্ঞ ইউরোলজিস্ট সিরিয়াল।
+
+- [ ] **TODO-518**: **Article #94** — `appendix-laparoscopic-appendectomy-recovery-guide`
+  - **Bangla Title**: অ্যাপেন্ডিসাইটিস অপারেশন (ল্যাপারোস্কপিক অ্যাপেন্ডিসেক্টমি) খরচ ও রিকভারি ২০২৬ | Laparoscopic Appendix Surgery Cost in Bangladesh [জরুরি লক্ষণ ও ওটি প্রস্তুতি]
+  - **English Title**: Laparoscopic Appendix Surgery (Appendectomy) Cost & Fast Recovery Guide in Bangladesh 2026
+  - **Primary Keywords**: অ্যাপেন্ডিসাইটিস অপারেশন খরচ, অ্যাপেন্ডিক্স ফেটে যাওয়ার লক্ষণ, ল্যাপারোস্কপিক অ্যাপেন্ডিসেক্টমি, Laparoscopic appendectomy cost Bangladesh, acute appendicitis surgery emergency
+  - **Target Intent & BLUF Strategy**: পেটের ডানপাশের তীব্র ব্যথা, ফেটে গিয়ে পেরিটোনাইটিস হওয়ার মারাত্মক ঝুঁকি এবং ল্যাপারোস্কপিক অপারেশনের প্রস্তুতি ও দ্রুত ক্ষত নিরাময়।
+  - **Member Conversion & CRO Funnel**: ২৪/৭ ইমার্জেন্সি হসপিটালাইজেশন সাপোর্ট ও ওটি বিলে ১০-৩০% মেম্বার ডিসকাউন্ট।
+
+- [ ] **TODO-519**: **Article #95** — `hernia-surgery-mesh-repair-laparoscopy-guide`
+  - **Bangla Title**: হার্নিয়া অপারেশন: জাল বা মেশ বসানো ও ল্যাপারোস্কপিক সার্জারি খরচ ২০২৬ | Hernia Surgery Mesh Repair in Bangladesh [ইনগুইনাল ও আমবিলিকাল হার্নিয়া]
+  - **English Title**: Hernia Surgery Mesh Repair & Laparoscopic TAPP/TEP Costs in Bangladesh 2026
+  - **Primary Keywords**: হার্নিয়া অপারেশন খরচ বাংলাদেশ, হার্নিয়ায় জাল বা মেশ বসানো, ইনগুইনাল হার্নিয়ার লক্ষণ, Hernia surgery cost mesh repair Bangladesh, laparoscopic hernia surgery recovery
+  - **Target Intent & BLUF Strategy**: তলপেট বা কুঁচকিতে ফোলা, আটকে গিয়ে স্ট্র্যাংগুলেশন হওয়ার জরুরি ঝুঁকি, প্রোপ্রোইলিন মেশের দীর্ঘমেয়াদী স্থায়িত্ব ও ভারোত্তোলনের সতর্কতা।
+  - **Member Conversion & CRO Funnel**: সার্জিক্যাল প্যাকেজে ১০-৩০% মেম্বার ছাড় এবং হেলথ ক্লাব সার্জন রেফারেল নেটওয়ার্ক।
+
+- [ ] **TODO-520**: **Article #96** — `piles-fissure-fistula-laser-vs-open-surgery-guide`
+  - **Bangla Title**: পাইলস, ফিসার ও ফিস্টুলায় আধুনিক লেজার চিকিৎসা বনাম প্রচলিত অপারেশন ২০২৬ | Piles & Fistula Laser Surgery in Bangladesh [ব্যথামুক্ত চিকিৎসা ও খরচ গাইড]
+  - **English Title**: Piles, Anal Fissure & Fistula Laser Surgery vs Open Surgery Guide in Bangladesh 2026
+  - **Primary Keywords**: পাইলস লেজার অপারেশন খরচ বাংলাদেশ, ফিস্টুলা কি পুরোপুরি ভালো হয়, ব্যথামুক্ত পাইলস চিকিৎসা, Piles laser surgery cost in Bangladesh, anal fistula FiLaC recovery
+  - **Target Intent & BLUF Strategy**: মলদ্বারে রক্তক্ষরণ, লেজার হেমোরয়েডোপ্লাস্টি (LHP) ও ফিলেক (FiLaC) এর ব্যথাহীন সুবিধা এবং মল ধরে রাখার পেশি সুরক্ষিত রাখার কৌশল।
+  - **Member Conversion & CRO Funnel**: কলোরেক্টাল লেজার সার্জারিতে ১০-৩০% মেম্বার ডিসকাউন্ট এবং গোপনীয় কনসালটেশন বুকিং।
+
+- [ ] **TODO-521**: **Article #97** — `cataract-eye-surgery-phaco-iol-lens-types-guide`
+  - **Bangla Title**: চোখের ছানি অপারেশন: ফ্যাকো সার্জারি ও আইওএল লেন্সের প্রকারভেদ ও খরচ ২০২৬ | Cataract Phaco Eye Surgery & Lens Types in Bangladesh [আমেরিকান লেন্স বনাম ভারতীয়]
+  - **English Title**: Cataract Phaco Eye Surgery Cost & Intraocular Lens (IOL) Types Guide in Bangladesh 2026
+  - **Primary Keywords**: চোখের ছানি অপারেশন খরচ কত, ফ্যাকো সার্জারি কি, আমেরিকান লেন্সের দাম কত, Cataract phaco surgery cost Bangladesh, monofocal vs multifocal IOL lens types
+  - **Target Intent & BLUF Strategy**: মাইক্রো-ইনসিশন ফ্যাকো ইমালসিফিকেশন, মনোফোকাল বনাম মাল্টিফোকাল ও টরিক লেন্সের পার্থক্য এবং অপারেশন পরবর্তী চশমামুক্ত দৃষ্টি।
+  - **Member Conversion & CRO Funnel**: ছানি অপারেশন প্যাকেজ ও লেন্স সিলেকশনে ১০-৩০% মেম্বার ছাড় এবং অভিজ্ঞ চক্ষু বিশেষজ্ঞ রেফারেল।
+
+- [ ] **TODO-522**: **Article #98** — `knee-replacement-surgery-tkr-indications-recovery-guide`
+  - **Bangla Title**: হাঁটু প্রতিস্থাপন বা নি-রিপ্লেসমেন্ট (TKR) সার্জারি খরচ ও হাঁটাচলার নিয়ম ২০২৬ | Knee Replacement Surgery in Bangladesh [ইমপ্ল্যান্টের স্থায়িত্ব ও ফিজিওথেরাপি]
+  - **English Title**: Total Knee Replacement (TKR) Surgery Cost, Implant Life & Recovery in Bangladesh 2026
+  - **Primary Keywords**: হাঁটু প্রতিস্থাপন খরচ বাংলাদেশ, নি রিপ্লেসমেন্ট সার্জারি কি, অপারেশনের পর হাঁটা যায় কিনা, Total knee replacement surgery cost Bangladesh, TKR implant longevity physiotherapy
+  - **Target Intent & BLUF Strategy**: গ্রেড ৪ অস্টিওআর্থ্রাইটিসে তীব্র ব্যথায় হাঁটা বন্ধ হওয়া, ইমপ্ল্যান্টের ১৫-২০ বছরের স্থায়িত্ব ও অপারেশনের ২য় দিন থেকে ওয়াকার নিয়ে হাঁটার প্রোটোকল।
+  - **Member Conversion & CRO Funnel**: টিকেআর সার্জারি ও পোস্ট-অপ ফিজিওথেরাপিতে ১০-৩০% মেম্বার ছাড় এবং অর্থোপেডিক প্রি-অ্যাসেসমেন্ট।
+
+- [ ] **TODO-523**: **Article #99** — `tonsil-surgery-tonsillectomy-adult-child-guide`
+  - **Bangla Title**: শিশু ও বড়দের টনসিল অপারেশন (টনসিলেক্টমি): কখন করবেন ও খরচ কত? ২০২৬ | Tonsil Surgery Tonsillectomy in Bangladesh [কোবলেশন টেকনিক ও আইসক্রিম ডায়েট]
+  - **English Title**: Tonsillectomy Surgery for Children & Adults: Costs, Coblation & Recovery in Bangladesh 2026
+  - **Primary Keywords**: টনসিল অপারেশন খরচ কত, টনসিল কখন কাটতে হয়, কোবলেশন টনসিল সার্জারি, Tonsillectomy surgery cost Bangladesh, coblation tonsil surgery child recovery
+  - **Target Intent & BLUF Strategy**: বছরে ৫-৭ বার তীব্র টনসিলাইটিস, ঘুমের মধ্যে দম বন্ধ হওয়া (Sleep apnea) এবং কোবলেশন বা লেজারে রক্তপাতহীন দ্রুত নিরাময় টেকনিক।
+  - **Member Conversion & CRO Funnel**: ইএনটি ওটি প্যাকেজে ১০-৩০% মেম্বার ডিসকাউন্ট এবং শিশু বিশেষজ্ঞ সাপোর্ট।
+
+- [ ] **TODO-524**: **Article #100** — `cesarean-section-c-section-wound-care-recovery-guide`
+  - **Bangla Title**: সিজারিয়ান অপারেশনের পর পেটের কাটা অংশের যত্ন ও দ্রুত সুস্থতার নিয়ম ২০২৬ | C-Section Wound Care & Fast Recovery in Bangladesh [ইনফেকশন রোধ ও বেল্ট ব্যবহার]
+  - **English Title**: C-Section Post-Op Wound Care, Fast Recovery & Abdominal Belt Guide in Bangladesh 2026
+  - **Primary Keywords**: সিজারের পর পেটের কাটা অংশের যত্ন, সিজারের সেলাই পাকার লক্ষণ, সিজারের পর বেল্ট পরার নিয়ম, C-section wound care recovery Bangladesh, post cesarean infection signs
+  - **Target Intent & BLUF Strategy**: কাটা জায়গা শুষ্ক রাখা, ওয়াটারপ্রুফ ড্রেসিং, সেলাই ফেটে যাওয়া ও পুঁজ জমার ইনফেকশন সাইন এবং পোস্ট-সিজার পেট কমানোর বেল্ট ব্যবহারের নিয়ম।
+  - **Member Conversion & CRO Funnel**: পোস্ট-ডেলিভারি মেটারনিটি কেয়ার প্যাকেজে ১০-৩০% মেম্বার ছাড় এবং ২৪/৭ গাইনি হেল্পলাইন।
+
+- [ ] **TODO-525**: **Article #101** — `coronary-angiogram-angioplasty-heart-stent-guide`
+  - **Bangla Title**: করোনারি এনজিওগ্রাম ও হার্টে রিং পরানো (অ্যাঞ্জিওপ্লাস্টি) সম্পূর্ণ গাইড ২০২৬ | Coronary Angiogram & Heart Stent in Bangladesh [খরচ, ঝুঁকি ও রিকভারি]
+  - **English Title**: Coronary Angiogram & Angioplasty (Heart Stent) Procedure, Costs & Risks in Bangladesh 2026
+  - **Primary Keywords**: এনজিওগ্রাম করতে কত টাকা লাগে, হার্টে রিং পরানোর খরচ কত, হার্টে ব্লক খোলার উপায়, Coronary angiogram cost in Bangladesh, heart stent angioplasty drug eluting
+  - **Target Intent & BLUF Strategy**: হাতের কবজির রেডিয়াল আর্টারি দিয়ে ব্যথামুক্ত এনজিওগ্রাম, ড্রাগ-ইলুটিং স্টেন্ট (DES) এর কার্যকারিতা এবং রি-ব্লকেজ প্রতিরোধের রক্ত পাতলাকারী ওষুধ।
+  - **Member Conversion & CRO Funnel**: এনজিওগ্রাম ও কার্ডিয়াক প্যাকেজে ১০-৩০% মেম্বার ছাড় এবং শীর্ষ কার্ডিয়াক হসপিটাল রেফারেল।
+
+---
+
+## 📈 Phase 45: High-Impression GSC Query CTR Optimization & Diagnostic Test Guides (TODO-526 to TODO-533)
+
+> **Strategic Objective**: Convert high Google Search Console (GSC) impressions (CBC test: 923 imp, Thyroid: 736 imp, Varicocele: 637 imp, Cataract: 557 imp, Kidney: 484 imp, etc.) into organic clicks, top-3 SERP rankings, and Health Club member registrations. This is achieved by solving geographic intent mismatch, optimizing bilingual SERP snippets, publishing high-intent diagnostic pillar guides (100% database-driven), and injecting internal links from high-traffic directory hubs.
+
+### 🎯 Group 1: CTR Revision for Existing High-Impression Diagnostic & Surgical Guides
+
+- [ ] **TODO-526**: **Dual-Intent Title & Meta Snippet Optimization for Top Existing Diagnostic Posts**
+  - **Target Guides**:
+    1. `feni-blood-test-cbc-cost-guide` (923 imp, 0 clicks) -> Revise title to: `সিবিসি টেস্ট খরচ কত ২০২৬ | CBC Test Price in Bangladesh [সরকারি ও বেসরকারি ল্যাব রেট ও রিপোর্ট পড়ার নিয়ম]`
+    2. `feni-thyroid-tsh-test-cost-guide` (1,068 combined imp across Thyroid & TSH, 0 clicks) -> Revise title to: `থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid Test Price in Bangladesh [টেস্টের নিয়ম ও ল্যাব ফি]`
+    3. `feni-kidney-creatinine-urea-test-guide` (690 combined imp across Kidney & Creatinine, 2 clicks) -> Revise title to: `কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Kidney Function Test Price in BD [স্বাভাবিক মান ও ল্যাব তালিকা]`
+    4. `feni-lipid-profile-cholesterol-test-guide` (308 imp, 0 clicks) -> Revise title to: `লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile Test Price in BD [কোলেস্টেরল চার্ট ও নিয়ম]`
+    5. `feni-cataract-eye-surgery-cost-guide` (557 imp, 7 clicks - 1.2% CTR) -> Revise title to: `চোখের ছানি অপারেশন খরচ কত ২০২৬ | Cataract Surgery Cost in Bangladesh [ফ্যাকো ও লেন্সের দাম]`
+    6. `feni-endoscopy-colonoscopy-test-cost-guide` (270+ combined imp) -> Revise title to: `এন্ডোস্কোপি ও কোলনোস্কোপি খরচ কত ২০২৬ | Endoscopy & Colonoscopy Cost in Bangladesh [ব্যথাহীন টেস্ট ও প্রস্তুতি]`
+  - **Details**:
+    - Update both static fallback files and database records (`BlogPost` table).
+    - Ensure 140–155 character bilingual descriptions with explicit price ranges (e.g. সরকারি ৳১৫০-২০০, বেসরকারি ৳৩৫০-৬০০), test preparation hooks (খালি পেটের নিয়ম), and Health Club 10-30% member discount.
+
+- [ ] **TODO-527**: **AEO / BLUF Answer Capsules & Structured Comparison Tables for Diagnostic Posts**
+  - **Target Posts**: CBC, Thyroid, Kidney, Lipid, Endoscopy, Cataract.
+  - **Details**:
+    - Place 40–50 word concise direct answer capsules right under the main pricing H2 questions.
+    - Format 4-column structured HTML tables comparing: `হাসপাতাল / ল্যাবের ধরন | পরীক্ষার নাম | আনুমানিক সাধারণ ফি (টাকা) | ডেলিভারি সময় | হেলথ ক্লাব মেম্বার সুবিধা (১০-৩০% মেম্বার ছাড়)`.
+    - Validate FAQPage Schema with exact conversational queries from GSC (`সিবিসি টেস্ট করতে কত টাকা লাগে`, `থাইরয়েড পরীক্ষা করতে কত টাকা লাগে`, `কিডনি টেস্ট নাম এন্ড প্রাইস`).
+
+### 🧬 Group 2: High-Impression Uncovered Diagnostic Clusters (100% Database-Driven)
+
+- [ ] **TODO-528**: **Publish Semen Analysis & Male Fertility Test Guide (Database-Driven)**
+  - **Target Queries**: `বীর্য পরীক্ষার খরচ কত`, `সিমেন এনালাইসিস টেস্ট খরচ বাংলাদেশ`, `শুক্রাণু টেস্ট করতে কত টাকা লাগে` (550+ impressions).
+  - **Slug**: `semen-analysis-test-cost-bangladesh-guide`
+  - **Bangla Title**: বীর্য পরীক্ষার খরচ ও সিমেন এনালাইসিস রিপোর্ট বোঝার উপায় ২০২৬ | Semen Analysis Test Price in Bangladesh [স্বাভাবিক মান ও প্রস্তুতি]
+  - **English Title**: Semen Analysis Test Cost, Normal Sperm Count & Report Interpretation Guide in Bangladesh 2026
+  - **Details**: Sperm count, motility, morphology, 3-5 days abstinence preparation, lab pricing in Bangladesh, and 10-30% member discount.
+
+- [ ] **TODO-529**: **Publish Urine Routine Examination (R/E) & Culture Test Guide (Database-Driven)**
+  - **Target Queries**: `ইউরিন টেস্ট খরচ`, `urine rme test খরচ কত`, `ইউরিন কালচার টেস্ট কেন করা হয়`, `প্রস্রাব পরীক্ষা কত টাকা লাগে` (700+ impressions).
+  - **Slug**: `urine-rme-culture-sensitivity-test-cost-guide`
+  - **Bangla Title**: প্রস্রাব পরীক্ষা (Urine R/E ও কালচার) খরচ ও রিপোর্ট গাইড ২০২৬ | Urine Test Price in Bangladesh [ইউটিআই ও পুঁজ কোষের লক্ষণ]
+  - **English Title**: Urine R/E & Urine Culture Sensitivity Test Cost, UTI Signs & Normal Range in Bangladesh 2026
+  - **Details**: Routine Examination (R/E) vs Culture & Sensitivity (C/S), Pus cells / RBC interpretation, sample collection rules (midstream urine), and 10-30% member discount.
+
+- [ ] **TODO-530**: **Publish Liver Function Test (LFT), Jaundice & SGPT Guide (Database-Driven)**
+  - **Target Queries**: `লিভার ফাংশন টেস্ট খরচ`, `জন্ডিস টেস্ট কত টাকা`, `sgpt পরীক্ষা খরচ`, `বাংলাদেশে লিভার টেস্ট খরচ কত` (650+ impressions).
+  - **Slug**: `liver-function-lft-sgpt-jaundice-test-cost-guide`
+  - **Bangla Title**: লিভার ফাংশন টেস্ট (LFT) ও জন্ডিস পরীক্ষার খরচ ২০২৬ | Liver Function & SGPT Test Price in BD [বিলিরুবিন ও নরমাল রেঞ্জ]
+  - **English Title**: Liver Function Test (LFT), SGPT & Jaundice Test Cost Guide in Bangladesh 2026
+  - **Details**: Serum Bilirubin, SGPT (ALT), SGOT (AST), Alkaline Phosphatase, Albumin, fatty liver warning signs, lab fee comparisons, and 10-30% member discount.
+
+- [ ] **TODO-531**: **Publish Non-Invasive Cardiology (Echocardiogram & ECG) Guide (Database-Driven)**
+  - **Target Queries**: `ইকো টেস্ট খরচ কত`, `ইকো পরীক্ষা কত টাকা`, `বাচ্চাদের ইকো টেস্ট খরচ কত`, `ইকোকার্ডিওগ্রাম খরচ` (400+ impressions).
+  - **Slug**: `echocardiogram-echo-ecg-heart-test-cost-guide`
+  - **Bangla Title**: ইকোকার্ডিওগ্রাম (ইকো) ও ইসিজি টেস্ট খরচ কত ২০২৬ | Echocardiogram (Echo) & ECG Test Price in Bangladesh [ল্যাব ও হার্ট গাইড]
+  - **English Title**: 2D Color Doppler Echocardiogram (Echo) & ECG Test Cost in Bangladesh 2026
+  - **Details**: 2D Color Doppler Echo, Pediatric Echo, ECG, ETT indications, government vs private cardiology hospital rates, and 10-30% member discount.
+
+- [ ] **TODO-532**: **Publish EEG (Electroencephalogram) & Neurodiagnostic Test Guide (Database-Driven)**
+  - **Target Queries**: `ইইজি টেস্ট খরচ কত`, `eeg টেস্ট করতে কত টাকা লাগে`, `বাংলাদেশে ইইজি টেস্টের দাম` (400+ impressions).
+  - **Slug**: `eeg-electroencephalogram-test-cost-bangladesh-guide`
+  - **Bangla Title**: ইইজি (EEG) টেস্ট খরচ কত ২০২৬ | EEG Test Price in Bangladesh [মৃগীরোগ, খিঁচুনি ও ঘুমের নিয়ম]
+  - **English Title**: Electroencephalogram (EEG) Test Cost, Epilepsy Diagnosis & Preparation in Bangladesh 2026
+  - **Details**: Routine EEG, Video EEG, Sleep Deprived EEG for seizure/epilepsy, patient preparation (head wash, sleep cycle), government vs top neuro lab pricing, and 10-30% member discount.
+
+### 🔗 Group 3: Contextual Internal Linking & Topical Authority Transfer
+
+- [ ] **TODO-533**: **Inject Contextual Diagnostic Referral Links into High-Traffic Directory Hubs**
+  - **Target Pages**:
+    - Hospital Directory Hubs (`ফেনী সদর হাসপাতাল ডাক্তারের তালিকা` — 464 imp, 34 clicks) -> Link to General Diagnostic & Blood Test Guides
+    - Gynecologist Directory Hub (`ফেনীতে ভালো গাইনী ডাক্তার` — 271 imp, 24 clicks) -> Link to Urine R/E, CBC, Anomaly Scan, Semen Analysis Guides
+    - Medicine Specialist Directory Hub (`ফেনীতে মেডিসিন বিশেষজ্ঞ ডাক্তার` — 133 imp, 13 clicks) -> Link to CBC, Thyroid, Kidney, Liver Function, Lipid Profile Guides
+    - Eye Specialist Directory Hub (`ফেনী চক্ষু হাসপাতাল` / `চক্ষু বিশেষজ্ঞ`) -> Link to Cataract Eye Surgery Guide
+  - **Details**:
+    - Add semantic `<section>` with contextual anchor links (e.g. `সিবিসি টেস্টের খরচ ও রিপোর্ট গাইড`, `থাইরয়েড পরীক্ষার খরচ ও নরমাল রেঞ্জ`) into directory layouts.
+    - Directly transfers high PageRank and crawl frequency to diagnostic posts, boosting average ranking positions from Page 2 (pos 8-20) to Top 3.
+

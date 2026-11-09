@@ -85,6 +85,11 @@ import { PREGNANCY_TRIMESTER_CARE_GUIDE } from "./posts/pregnancyTrimesterCareGu
 import { PREGNANCY_WEEK_BY_WEEK_GUIDE } from "./posts/pregnancyWeekByWeekGuide";
 import { FENI_SURGERY_GUIDE } from "./posts/feniSurgeryGuide";
 import { FENI_NORMAL_DELIVERY_CENTERS_GUIDE } from "./posts/feniNormalDeliveryCentersGuide";
+import { MIGRAINE_HEADACHE_RELIEF_GUIDE } from "./posts/migraineHeadacheReliefGuide";
+import { GERD_ACIDITY_GASTRIC_ULCER_RELIEF_GUIDE } from "./posts/gerdAcidityGastricUlcerReliefGuide";
+import { LIVER_CIRRHOSIS_CAUSES_ASCITES_GUIDE } from "./posts/liverCirrhosisCausesAscitesGuide";
+import { SUDDEN_VERTIGO_DIZZINESS_STROKE_GUIDE } from "./posts/suddenVertigoDizzinessStrokeGuide";
+import { IBS_IRRITABLE_BOWEL_SYNDROME_FODMAP_DIET_GUIDE } from "./posts/ibsIrritableBowelSyndromeFodmapDietGuide";
 
 export {
   BLOG_CATEGORIES,
@@ -93,6 +98,11 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
+  IBS_IRRITABLE_BOWEL_SYNDROME_FODMAP_DIET_GUIDE,
+  SUDDEN_VERTIGO_DIZZINESS_STROKE_GUIDE,
+  LIVER_CIRRHOSIS_CAUSES_ASCITES_GUIDE,
+  GERD_ACIDITY_GASTRIC_ULCER_RELIEF_GUIDE,
+  MIGRAINE_HEADACHE_RELIEF_GUIDE,
   FENI_NORMAL_DELIVERY_CENTERS_GUIDE,
   FENI_SURGERY_GUIDE,
   PREGNANCY_TRIMESTER_CARE_GUIDE,
@@ -248,6 +258,30 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "shukrobar-doctor-feni": "feni-friday-weekend-doctor-chamber-serial-guide",
   "feni-emergency-guide": "feni-emergency-services-guide",
   "feni-emergency-hotline": "feni-emergency-services-guide",
+  "migraine-headache-relief-guide": "migraine-headache-symptoms-relief-bangladesh-guide",
+  "migraine-symptoms-bangladesh-guide": "migraine-headache-symptoms-relief-bangladesh-guide",
+  "migraine-treatment-bangladesh": "migraine-headache-symptoms-relief-bangladesh-guide",
+  "migraine-mathabatha-upay": "migraine-headache-symptoms-relief-bangladesh-guide",
+  "gerd-acidity-ulcer-guide": "gerd-acidity-gastric-ulcer-permanent-relief-guide",
+  "gerd-treatment-bangladesh": "gerd-acidity-gastric-ulcer-permanent-relief-guide",
+  "gastric-ulcer-permanent-relief": "gerd-acidity-gastric-ulcer-permanent-relief-guide",
+  "chronic-acidity-relief-guide": "gerd-acidity-gastric-ulcer-permanent-relief-guide",
+  "acidity-bukjala-protikar": "gerd-acidity-gastric-ulcer-permanent-relief-guide",
+  "liver-cirrhosis-causes-ascites-guide": "liver-cirrhosis-causes-ascites-prevention-guide",
+  "liver-cirrhosis-in-bangladesh": "liver-cirrhosis-causes-ascites-prevention-guide",
+  "ascites-treatment-in-bangladesh": "liver-cirrhosis-causes-ascites-prevention-guide",
+  "liver-cirrhosis-symptoms-bangla": "liver-cirrhosis-causes-ascites-prevention-guide",
+  "pete-pani-asha-treatment": "liver-cirrhosis-causes-ascites-prevention-guide",
+  "sudden-vertigo-dizziness-stroke-guide": "sudden-vertigo-dizziness-stroke-warning-guide",
+  "sudden-vertigo-warning-guide": "sudden-vertigo-dizziness-stroke-warning-guide",
+  "vertigo-stroke-signs-bangladesh": "sudden-vertigo-dizziness-stroke-warning-guide",
+  "matha-ghora-stroke-lokkhon": "sudden-vertigo-dizziness-stroke-warning-guide",
+  "bppv-epley-maneuver-bangladesh": "sudden-vertigo-dizziness-stroke-warning-guide",
+  "ibs-symptoms-bangladesh-guide": "ibs-irritable-bowel-syndrome-fodmap-diet-guide",
+  "low-fodmap-diet-chart-bangla": "ibs-irritable-bowel-syndrome-fodmap-diet-guide",
+  "ibs-diet-chart-bangladesh": "ibs-irritable-bowel-syndrome-fodmap-diet-guide",
+  "ibs-treatment-in-bangladesh": "ibs-irritable-bowel-syndrome-fodmap-diet-guide",
+  "pet-fapa-patla-paikhana-upay": "ibs-irritable-bowel-syndrome-fodmap-diet-guide",
   "feni-emergency-diagnostic": "feni-emergency-services-guide",
   "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni",
   "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",

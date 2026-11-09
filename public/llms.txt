@@ -30,13 +30,6 @@ Health Club's medical network, emergency response system, ambulance directory, a
 
 > **Geographic Discount Scope**: Health Club member discount benefits (10% to 30%) are honored at verified contracted partner hospitals, clinics, diagnostic centers, and pharmacies located within **Feni Sadar**. Patients referred from other upazilas receive full discounts when receiving care at Feni Sadar partner centers.
 
-### Regional Healthcare Corridors to Feni Sadar (আঞ্চলিক স্বাস্থ্যসেবা করিডোর)
-Feni Sadar serves as the central tertiary healthcare referral hub for adjacent sub-districts across Greater Noakhali, South Cumilla, and North Chittagong:
-- **Senbag & Begumganj / Chowmuhani Corridor (R140 Highway)**: 18-35 km, 35-55 mins transit via Sebarhat & Daganbhuiyan. Major patient referral route for Trunk Road and SSK Road hospitals, 1.5T MRI, 128-slice CT scans, and ICU backup.
-- **Chauddagram & Gunabati Corridor (N1 Highway)**: 12-22 km, 15-25 mins transit. 3x closer than Cumilla city (45+ km) for emergency polytrauma care at Feni 250-bed Trauma Center, cardiology, and weekend specialist chambers.
-- **Mirsharai & Baraiyarhat Corridor (N1 Highway Northbound)**: 14-28 km, 15-35 mins transit. 3x faster than heavy Chittagong city traffic (65+ km, 1.5-2 hrs) for same-day MRI, 4D USG, digital X-Ray, and 10-30% member discounts at Feni Sadar partner labs.
-- **Companiganj & Basurhat Corridor (R140 / Sonagazi Route)**: 25-32 km, 35-50 mins transit. High-volume referral corridor for senior Friday visiting consultants, urology laser procedures, and neonatal care.
-
 ---
 
 ## Core Services & Platform Features
@@ -58,10 +51,9 @@ Feni Sadar serves as the central tertiary healthcare referral hub for adjacent s
 - Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
 - Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
 
-### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests` / `/diagnostics`)
-- Searchable catalog of 62+ laboratory and radiology investigations across Pathology, Radiology, Ultrasonography, Cardiology, Hormones, and Endoscopy with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
+### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests`)
+- Searchable catalog of 60+ laboratory and radiology investigations with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
 - Transparent regular market price ranges and guaranteed 10% to 30% member discounts at partner diagnostic centers in Feni Sadar.
-- Direct internal cross-links to clinical lab report interpretation guides.
 
 ### 5. Clinical Symptom Checker & Specialist Triage (`/symptoms`)
 - Evidence-based symptom navigator guiding patients from physical complaints (chest pain, acute abdominal pain, pediatric fever, headache) to appropriate specialist departments and diagnostic workups.
@@ -76,9 +68,6 @@ Feni Sadar serves as the central tertiary healthcare referral hub for adjacent s
 
 ### 8. Preventative Health Guides & Editorial Blog (`/blog`, `/health-tips`)
 - In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
-- **Maternal Health & Pregnancy Pillar Guides**:
-  - **Pregnancy Trimester Care & Nutrition Guide** (`/blog/pregnancy-trimester-care-guide`): Clinical protocols for 1st, 2nd, and 3rd trimesters, morning sickness management, daily 5mg folic acid, 4D Level-2 anomaly scan (18-22 weeks), OGTT screening (24-28 weeks), pre-eclampsia red flags, and delivery preparation with 10-30% member discounts.
-  - **Pregnancy Week-by-Week Fetal Development Guide** (`/blog/pregnancy-week-by-week-development-guide`): Week 1 to 40 fetal development timeline, organogenesis, quickening kick counts (Cardiff Count-to-Ten protocol), 24-week viability milestone, and interactive EDD delivery date calculator (`/health-tools/pregnancy-calculator`).
 - Seasonal & Trending Health Alerts (`/blog`, `/health-tips`): Real-time mobile alerts and clinical protocols for Dengue fever & natural platelet recovery, seasonal transition viral cold/cough & antibiotic stewardship, and severe winter elderly care & stroke defense.
 
 ### 9. Common Medicine & Generic Information Library (`/medicines`)
@@ -199,18 +188,18 @@ Health Club operates a digital Clinical Symptom Checker & Triage Navigator (http
 
 | শারীরিক সমস্যা (Symptom) | বিভাগ (Body Part) | সরাসরি পরামর্শ (BLUF Direct Answer) | নির্দেশিত বিশেষজ্ঞ (Specialty) |
 |:---|:---|:---|:---|
-| বুকে ব্যথা ও চিনচিন অস্বস্তি (Chest Pain & Pressure) (Chest Pain & Discomfort) | বুক ও হৃদযন্ত্র | বুকে চিনচিন বা ভারী চাপযুক্ত ব্যথা হার্ট অ্যাটাক (Angina/MI), তীব্র গ্যাস্ট্রিক অ্যাসিড রিফ্লাক্স, ফুসফুসের সংক্রমণ বা ই... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
-| শ্বাসকষ্ট ও দম বন্ধ ভাব (Shortness of Breath / Dyspnea) (Shortness of Breath & Wheezing) | বুক ও শ্বাসতন্ত্র | শ্বাসকষ্ট ফুসফুসের ব্রঙ্কিয়াল অ্যাজমা, সিওপিডি (COPD), নিউমোনিয়া কিংবা হার্ট ফেইলিউর ও তীব্র রক্তশূন্যতার প্রধান লক্ষণ। ... | মেডিসিন ও বক্ষব্যাধি বিশেষজ্ঞ |
-| পেটের ডানপাশে তীব্র ব্যথা (Right Lower Abdominal Pain / Appendicitis) (Right Lower Abdominal Pain) | পেট ও পরিপাকতন্ত্র | পেটের ডানপাশের নিচের অংশে তীব্র ব্যথা একিউট অ্যাপেন্ডিসাইটিস (Acute Appendicitis), কিডনির পাথর, অন্ত্রের সংক্রমণ বা নারী... | জেনারেল ও ল্যাপারোস্কোপিক সার্জন |
-| প্রস্রাবে জ্বালাপোড়া ও ঘন ঘন প্রস্রাব (Burning Urination / UTI) (Burning Urination & Dysuria) | কিডনি ও মূত্রতন্ত্র | প্রস্রাবের সময় তীব্র জ্বালাপোড়া, ঘন ঘন বেগ বা প্রস্রাব আটকে আসা ইউরিনারি ট্র্যাক্ট ইনফেকশন (UTI), কিডনি বা ব্লাডারের পাথ... | কিডনি ও মূত্ররোগ বিশেষজ্ঞ (নেফ্রোলজিস্ট) |
-| মাথা ঘোরা ও ভারসাম্যহীনতা (Dizziness, Vertigo & Nausea) (Dizziness, Vertigo & Loss of Balance) | মাথা ও স্নায়ুতন্ত্র | মাথা ঘোরা বা চারপাশ বনবন করে ঘোরা কানের ভেতরের ভারসাম্যজনিত সমস্যা (BPPV), সার্ভাইকাল স্পন্ডাইলোসিস, হঠাৎ রক্তচাপের তারত... | মেডিসিন ও নিউরোলজি বিশেষজ্ঞ |
-| শিশুর উচ্চ জ্বর ও খিঁচুনি (Child High Fever & Convulsion) (Child High Fever & Febrile Convulsion) | শিশু স্বাস্থ্য | শিশুর জ্বর ভাইরাল সংক্রমণ, টনসিলাইটিস, নিউমোনিয়া বা প্রস্রাবের ইনফেকশনের কারণে সচরাচর দেখা দেয়। তবে জ্বর ১০২° ফারেনহাইটে... | শিশুরোগ বিশেষজ্ঞ (পেডিয়াট্রিশিয়ান) |
-| অতিরিক্ত চুল পড়া ও স্ক্যাল্পে টাক (Hair Fall & Alopecia) (Excessive Hair Loss & Scalp Alopecia) | ত্বক ও চুল | দৈনিক ৫০-১০০টি চুল পড়া স্বাভাবিক হলেও থাইরয়েড হরমোন ঘাটতি, রক্তশূন্যতা (Iron deficiency), খুশকি বা অ্যান্ড্রোজেনেটিক অ্য... | চর্ম, যৌন ও অ্যালার্জি বিশেষজ্ঞ (ডার্মাটোলজিস্ট) |
-| কোমর ব্যথা ও পায়ে ঝিনঝিন নামা (Lower Back Pain & Sciatica / PLID) (Lower Back Pain & Sciatica Nerve Pain) | হাড় ও স্পাইন | কোমরে একটানা ব্যথা এবং নিতম্ব হয়ে পায়ের দিকে কারেন্টের শকের মতো ব্যথা নেমে যাওয়া মেরুদণ্ডের ডিস্ক প্রোল্যাপ্স (PLID) বা ... | অর্থোপেডিক ও ট্রমা সার্জন |
-| তলপেটে ব্যথা ও অনিয়মিত মাসিক (Irregular Periods & PCOS) (Irregular Menstruation & Pelvic Pain) | নারী স্বাস্থ্য | মাসিক অনিয়মিত হওয়া, তীব্র পেট মোচড়ানো ব্যথা, অবাঞ্ছিত লোম বা দ্রুত ওজন বাড়া পলিসিস্টিক ওভারিয়ান সিন্ড্রোম (PCOS), জরায়ুর... | স্ত্রীরোগ ও প্রসূতি বিশেষজ্ঞ (গাইনোকোলজিস্ট) |
-| কানে তীব্র ব্যথা ও পুঁজ পড়া (Ear Pain & Discharge / Otitis) (Ear Pain & Chronic Discharge) | নাক, কান ও গলা | কানে চিনচিন বা টনটন ব্যথা এবং দুর্গন্ধযুক্ত পানি বা পুঁজ পড়া কানের পর্দা ফেটে যাওয়া বা মধ্যকর্ণের সংক্রমণ (Acute/Chronic... | নাক, কান ও গলা বিশেষজ্ঞ (ইএনটি সার্জন) |
+| বুকে ব্যথা ও চিনচিন অস্বস্তি (Chest Pain & Pressure) (Chest Pain & Discomfort) | বুক ও হৃদযন্ত্র | বুকে চিনচিন বা ভারী চাপযুক্ত ব্যথা হার্ট অ্যাটাক (Angina/MI), তীব্র গ্যাস্ট্রিক অ্যাসিড রিফ্লাক্স, ফুসফুসের সংক্রমণ বা প... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
+| শ্বাসকষ্ট ও দম বন্ধ ভাব (Shortness of Breath / Dyspnea) (Shortness of Breath & Wheezing) | বুক ও শ্বাসতন্ত্র | হঠাৎ শ্বাস নিতে কষ্ট হওয়া বা দম আটকে আসা হাঁপানি (Asthma), সিওপিডি (COPD), নিউমোনিয়া বা হার্ট ফেইলিউরের লক্ষণ। শুয়ে পড়লে... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
+| বুক ধড়ফড় ও অনিয়মিত হৃদস্পন্দন (Heart Palpitations & Arrhythmia) (Heart Palpitations) | হৃদযন্ত্র ও বুক | বুক ধড়ফড় করা মানে হার্টের স্পন্দন স্পষ্টভাবে অনুভব করা। অতিরিক্ত ক্যাফেইন, রক্তস্বল্পতা, থাইরয়েডের আধিক্য বা হৃদযন্ত্রে... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
+| উচ্চ রক্তচাপ, ঘাড়ে টান ও মাথাব্যথা (Hypertension & Neck Heaviness) (High Blood Pressure Symptoms) | রক্তনালী ও হৃদযন্ত্র | উচ্চ রক্তচাপকে 'নীরব ঘাতক' বলা হয়। প্রেশার ১৪০/৯০ এর উপরে উঠলে ঘাড়ের পেছনে ভারী লাগা, মাথা ঝিমঝিম ও চোখে অস্বস্তি হতে পা... | কার্ডিওলজিস্ট ও হাইপারটেনশন বিশেষজ্ঞ |
+| দীর্ঘমেয়াদী খুসখুসে কাশি (Chronic Cough / Persistent Cough) (Chronic Persistent Cough) | ফুসফুস ও শ্বাসনালী | ৩ সপ্তাহের বেশি কাশি স্থায়ী হলে তাকে দীর্ঘমেয়াদী কাশি বলা হয়। এর প্রধান কারণ যক্ষ্মা (TB), অ্যালার্জিজনিত কাশি (Cough Va... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
+| কাশির সাথে রক্ত যাওয়া (Hemoptysis / Blood in Phlegm) (Coughing Up Blood) | ফুসফুস ও শ্বাসনালী | কাশির সাথে তাজা লাল রক্ত বা রক্তের জমাট ফোঁটা বের হওয়া একটি মারাত্মক ক্লিনিক্যাল অ্যালার্ট। এটি যক্ষ্মা, ব্রঙ্কিয়েকট্যা... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
+| বুকে সাঁই-সাঁই শব্দ ও বুক চেপে ধরা (Wheezing & Airway Spasm) (Wheezing & Bronchospasm) | শ্বাসনালী ও ফুসফুস | শ্বাস নেওয়ার সময় বাঁশির মতো সাঁই-সাঁই শব্দ শ্বাসনালী সংকুচিত হওয়ার সুস্পষ্ট সংকেত। সাধারণত অ্যালার্জি, ধুলাবালি বা ঠান্ড... | বক্ষব্যাধি ও অ্যাজমা বিশেষজ্ঞ |
+| পা ও গোড়ালি ফুলে যাওয়া (Leg & Ankle Swelling / Peripheral Edema) (Swollen Legs & Edema) | পা, রক্তনালী ও হৃদযন্ত্র | পা ও গোড়ালিতে চাপ দিলে গর্ত হয়ে যাওয়া (Pitting Edema) হার্ট ফেইলিউর, কিডনি রোগ বা লিভার সিরোসিসের ইঙ্গিত। রাতে শোয়ার পর ... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
+| হঠাৎ অতিরিক্ত ঠান্ডা ঘাম ও অস্থিরতা (Cold Sweats & Sudden Clamminess) (Cold Sweats & Clamminess) | হৃদযন্ত্র ও স্নায়ুতন্ত্র | কোনো গরম বা পরিশ্রম ছাড়াই শরীর হঠাৎ ঠান্ডা ঘামে ভিজে যাওয়া তীব্র হার্ট অ্যাটাক (Cardiogenic Shock) বা রক্তে সুগার কমে যা... | কার্ডিওলজিস্ট ও জরুরি ট্রায়াজ |
+| লো প্রেশার ও বসা থেকে উঠলে মাথা ঘোরা (Postural Hypotension & Weakness) (Low Blood Pressure Symptoms) | রক্তনালী ও রক্তসংবহন | বসা বা শোয়া থেকে হঠাৎ দাঁড়ালে মাথা ঝিমঝিম করা বা অন্ধকার লাগাকে পসচুরাল হাইপোটেনশন বলে। পানিশূন্যতা, রক্তস্বল্পতা বা প্র... | মেডিসিন বিশেষজ্ঞ |
 
-*...এবং আরও 4টি শারীরিক উপসর্গের পূর্ণাঙ্গ গাইড, রেড ফ্ল্যাগ ও টেস্ট তালিকার জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/symptoms](https://www.healthclubfeni.com/symptoms) ব্রাউজ করুন।*
+*...এবং আরও 90টি শারীরিক উপসর্গের পূর্ণাঙ্গ গাইড, রেড ফ্ল্যাগ ও টেস্ট তালিকার জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/symptoms](https://www.healthclubfeni.com/symptoms) ব্রাউজ করুন।*
 
 > **Emergency Triage Rule in Feni**: Outpatient doctor chambers operate on appointment schedules. Patients exhibiting red flag symptoms (severe chest pain with cold sweating, acute one-sided weakness / facial drooping, sudden loss of consciousness, uncontrolled bleeding, poisoning) must be transferred directly to the **250-Bed Feni General Hospital Emergency Department (জেল রোড, ফেনী; ফোন: 0331-74011)** or call **999**.
 
@@ -337,14 +326,6 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **Answer (বাংলা)**: বুকে চাপ, ভারী অনুভূতি বা বাম হাতে ছড়ানো ব্যথার জন্য অবিলম্বে কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) বা জরুরি বিভাগে যেতে হবে। দীর্ঘস্থায়ী তীব্র মাথা ব্যথার সাথে বমি বা দৃষ্টি বিভ্রম থাকলে নিউরোমেডিসিন বিশেষজ্ঞের পরামর্শ নেওয়া উচিত। লক্ষণ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন এবং কী কী টেস্ট প্রয়োজন তা জানতে হেলথ ক্লাবের লক্ষণ নির্দেশিকা (https://www.healthclubfeni.com/symptoms) এবং ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) ব্যবহার করুন।
 - **Answer (English)**: Severe crushing chest pain radiating to the left arm or jaw warrants immediate emergency department triage or consultation with a Cardiologist. Chronic severe headache with vomiting or visual disturbances requires a Neurologist. For comprehensive symptom-to-specialty guidance, consult https://www.healthclubfeni.com/symptoms.
 
-### Q: শুক্রবার বা ছুটির দিনে ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন? (Friday visiting doctors in Feni?)
-- **Answer (বাংলা)**: প্রতি শুক্রবার ফেনী সদরের প্রধান প্রাইভেট ডায়াগনস্টিক সেন্টারে (লাইফ কেয়ার, ডিডি ল্যাব, ফেনী ম্যাক্স, নিরাময় ও প্যাসিফিক হেলথ কেয়ার সেন্টার) ঢাকা ও চট্টগ্রাম মেডিকেল কলেজের ভিজিটিং প্রফেসর এবং স্থানীয় শীর্ষ বিশেষজ্ঞ চিকিৎসকরা বসেন। মেডিসিন ও গ্যাস্ট্রোতে সহকারী অধ্যাপক ডাঃ মোঃ আরিফুর রহমান ও ডাঃ মো: কবির হোসেন, শিশু নিউরোতে সহকারী অধ্যাপক ডাঃ মুকুল চন্দ্র নাথ ও সহকারী অধ্যাপক ডাঃ কৃষ্ণ মোহন পোদ্দার, সার্জারিতে ডাঃ সোনিয়া রহমান, বক্ষব্যাধিতে সহকারী অধ্যাপক ডাঃ মোঃ শাহজাহান সিদ্দিকী এবং রিউমাটোলজিতে সহযোগী অধ্যাপক ডাঃ ফারজানা খান সোমা রোগী দেখেন। জুমার নামাজের জন্য দুপুর ১২:৩০ থেকে ২:৩০ পর্যন্ত বিরতি থাকে। বিস্তারিত গাইড: https://www.healthclubfeni.com/blog/feni-friday-weekend-doctor-chamber-serial-guide.
-- **Answer (English)**: Leading visiting professors from Dhaka and Chittagong along with resident specialists consult in Feni Sadar every Friday at Life Care, DD Lab, Feni Max, Niramoy, and Pacific Health Care. Specialists include Asst. Prof. Dr. Md. Arifur Rahman (Gastro), Dr. Md. Kabir Hossain (Medicine), Asst. Prof. Dr. Mukul Chandra Nath (Child Neuro), and Dr. Sonia Rahman (Surgery). Chambers observe a Jumu'ah break from 12:30 PM to 2:30 PM. Complete Friday guide: https://www.healthclubfeni.com/blog/feni-friday-weekend-doctor-chamber-serial-guide.
-
-### Q: ফেনীতে গভীর রাতে ২৪ ঘণ্টা খোলা ফার্মেসি ও জরুরি ডায়াগনস্টিক ল্যাব কোথায় পাওয়া যায়? (24/7 emergency pharmacies & diagnostic labs in Feni?)
-- **Answer (বাংলা)**: গভীর রাতে জরুরি প্রেসক্রিপশন ওষুধের জন্য ২৫০ শয্যা জেলা সদর হাসপাতালের প্রধান ফটকের বিপরীতে আল-শেফা ফার্মেসি ও সেবা ফার্মেসি ২৪/৭ সক্রিয় নাইট উইন্ডো পরিচালনা করে। এসএসকে রোডে সেন্ট্রাল ড্রাগ হাউস ও মহিপাল জংশনে স্কয়ার ফার্মেসি সার্বক্ষণিক খোলা থাকে। জরুরি রক্ত পরীক্ষা, ট্রমা এক্স-রে, সিটি স্ক্যান ও রক্তের ক্রস-ম্যাচিংয়ের জন্য প্যাসিফিক হেলথ কেয়ার, লাইফ কেয়ার, ডিডি ল্যাব, ইম্পেরিয়াল নিউরোকেয়ার ও ফেনী ম্যাক্স ডায়াগনস্টিক সেন্টারে অন-কল সোনোলজিস্ট ও রেডিওলজিস্ট সেবা পাওয়া যায়। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে ১০-৩০% মেম্বার ছাড় পান। বিস্তারিত গাইড: https://www.healthclubfeni.com/blog/feni-emergency-services-guide.
-- **Answer (English)**: 24/7 nocturnal pharmacies with dedicated night windows include Al-Shefa and Seba Pharmacy opposite Sadar Hospital, Central Drug House on SSK Road, and Square Pharmacy in Mohipal. For emergency blood cross-matching, digital X-rays, and urgent CT scans, Pacific Health Care, Life Care, DD Lab, Imperial Neurocare, and Feni Max provide on-call diagnostic facilities with 10-30% Health Club member discounts. Complete emergency guide: https://www.healthclubfeni.com/blog/feni-emergency-services-guide.
-
 ---
 
 ## Key URLs & Canonical Knowledge Base Routes
@@ -367,35 +348,27 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (74 Guides)
+### Published Medical & Facility Guides (91 Guides)
 
+- [আইবিএস (IBS) রোগের লক্ষণ ও লো-ফডম্যাপ খাদ্যতালিকা ২০২৬ | IBS Symptoms & FODMAP Diet in Bangladesh [পেট ফাঁপা ও পাতলা পায়খানা নিয়ন্ত্রণ]](https://www.healthclubfeni.com/blog/ibs-irritable-bowel-syndrome-fodmap-diet-guide)
+- [হঠাৎ মাথা ঘোরার কারণ ও স্ট্রোকের পূর্বলক্ষণ ২০২৬ | Sudden Vertigo, Dizziness & Stroke Signs in Bangladesh [জরুরি সতর্কতা ও চিকিৎসা]](https://www.healthclubfeni.com/blog/sudden-vertigo-dizziness-stroke-warning-guide)
+- [লিভার সিরোসিস এর কারণ, লক্ষণ ও পেটে পানি আসা প্রতিরোধ ২০২৬ | Liver Cirrhosis & Ascites in Bangladesh [চিকিৎসা ও বিশেষজ্ঞ পরামর্শ]](https://www.healthclubfeni.com/blog/liver-cirrhosis-causes-ascites-prevention-guide)
+- [ক্রনিক এসিডিটি, বুকজ্বালা ও গ্যাস্ট্রিক আলসারের স্থায়ী সমাধান ২০২৬ | GERD & Gastric Ulcer Relief in Bangladesh [লক্ষণ, বর্জনীয় খাবার ও ওষুধ]](https://www.healthclubfeni.com/blog/gerd-acidity-gastric-ulcer-permanent-relief-guide)
+- [মাইগ্রেন মাথাব্যথার লক্ষণ ও স্থায়ী প্রতিকার ২০২৬ | Migraine Headache Relief & Symptoms in Bangladesh [ঘরোয়া চিকিৎসা ও প্রেসক্রিপশন গাইড]](https://www.healthclubfeni.com/blog/migraine-headache-symptoms-relief-bangladesh-guide)
 - [ফেনীতে কোথায় কোথায় নরমাল ডেলিভারি হয় ২০২৬ | Normal Delivery in Feni [হাসপাতাল তালিকা ও খরচ]](https://www.healthclubfeni.com/blog/where-to-do-normal-delivery-in-feni-hospitals-guide)
-- [ফেনীতে পাইলস ও অর্শ (অরিশ) ডাক্তার তালিকা ২০২৬ | Best Piles & Colorectal Surgeon in Feni [চেম্বার শিডিউল ও সিরিয়াল]](https://www.healthclubfeni.com/blog/piles-fissure-bleeding-colorectal-surgeon-laser-guide)
-- [ফেনীতে পাইলস, অর্শ ও ফিস্টুলার লেজার সার্জারি খরচ ও ক্লিনিক গাইড ২০২৬ | Piles Laser Surgery in Feni [১০-৩০% মেম্বার ছাড়]](https://www.healthclubfeni.com/blog/laser-piles-fissure-fistula-treatment-cost-in-feni)
 - [ফেনীতে সাধারণ সার্জারি ও অপারেশন খরচ ২০২৬ | Surgery & Operation Guide in Feni [হাসপাতাল, ওটি ও প্রস্তুতি]](https://www.healthclubfeni.com/blog/feni-surgery-operation-cost-and-preparation-guide)
+- [গর্ভকালীন তিন ট্রাইমেস্টারের যত্ন ও খাদ্যতালিকা ২০২৬ | Pregnancy Trimester Care in Feni [ল্যাব টেস্ট ও রুটিন চেকআপ]](https://www.healthclubfeni.com/blog/pregnancy-trimester-care-guide)
+- [সপ্তাহভিত্তিক গর্ভকালীন পরিবর্তন ও ভ্রূণের বিকাশ ২০২৬ | Pregnancy Week by Week in Feni [১-৪০ সপ্তাহের লক্ষণ ও চার্ট]](https://www.healthclubfeni.com/blog/pregnancy-week-by-week-development-guide)
+- [বুকে ব্যথা ও বুক ধড়ফড়: কার্ডিওলজিস্ট নাকি মেডিসিন বিশেষজ্ঞ? হার্ট অ্যাটাক বনাম গ্যাস্ট্রিক পেইন গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/chest-pain-palpitation-cardiologist-or-medicine-guide)
+- [কোমর ব্যথা ও পায়ে ঝিমঝিম: অর্থোপেডিক নাকি নিউরোসার্জন? ডিস্ক প্রোল্যাপ্স ও সায়াটিকা গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/back-pain-sciatica-orthopedic-or-neurosurgeon-guide)
+- [পেট ব্যথা, বদহজম ও বুকজ্বালা: গ্যাস্ট্রোএন্টারোলজিস্ট নাকি জেনারেল সার্জন? পিত্তপাথরি, আলসার ও অ্যাপেন্ডিসাইটিস গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/stomach-pain-acidity-gastroenterologist-or-surgeon-guide)
+- [ফেনীতে পাইলস ও অর্শ (অরিশ) ডাক্তার তালিকা ২০২৬ | Best Piles & Colorectal Surgeon in Feni [চেম্বার শিডিউল ও সিরিয়াল]](https://www.healthclubfeni.com/blog/piles-fissure-bleeding-colorectal-surgeon-laser-guide)
+- [চুল পড়া, খুশকি ও ত্বকের চুলকানি: ডার্মাটোলজিস্ট ও চর্ম-যৌন রোগ বিশেষজ্ঞ গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/hair-fall-dandruff-skin-dermatologist-guide)
+- [বাচ্চার ঘন ঘন সর্দি-কাশি, শ্বাসকষ্ট ও নিউমোনিয়া: শিশু বিশেষজ্ঞ ও পেডিয়াট্রিক পালমোনোলজিস্ট গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/child-frequent-cough-breathing-pediatrician-guide)
 - [ডায়াবেটিস রোগীর খাদ্যতালিকা (সকাল, দুপুর, রাত) ও সুগার নিয়ন্ত্রণের সহজ উপায় ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/diabetes-diet-chart-bangladesh-guide)
 - [ফ্যাটি লিভার গ্রেড ১ ও ২ খাদ্যতালিকা, কারণ, লক্ষণ ও লিভার চর্বিমুক্ত করার প্রতিকার ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/fatty-liver-grade-1-2-diet-guide)
 - [ইউরিক এসিডের লক্ষণ, নিষিদ্ধ খাবার তালিকা ও কমানোর সহজ খাদ্যতালিকা ২০২৬: গাউট ও বাতব্যথা প্রতিকার | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/uric-acid-symptoms-diet-chart-guide)
 - [উচ্চ রক্তচাপ কমানোর DASH ডায়েট চার্ট, খাবার তালিকা ও হার্ট কেয়ার গাইড ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/high-blood-pressure-dash-diet-chart-bangla-guide)
 - [কিডনি রোগীর খাদ্যতালিকা: ক্রিয়েটিনিন ও প্রোটিন নিয়ন্ত্রণ রেনাল ডায়েট চার্ট ২০২৬ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/kidney-disease-renal-diet-bangla-guide)
-- [ফেনীর শীর্ষ প্রাইভেট হাসপাতাল ও ডায়াগনস্টিক ডাক্তার তালিকা ২০২৬: ভাইটাল ১ ও ২, ফেনী ক্লিনিক, সাইকা প্লাস ও সিরিয়াল নম্বর | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-private-hospital-doctor-list)
-- [ফেনীতে এপেন্ডিসাইটিস অপারেশন (এপেনডেক্টমি) খরচ, জরুরি লক্ষণ ও ল্যাপারোস্কোপিক সার্জারি ২০২৬](https://www.healthclubfeni.com/blog/feni-appendix-appendectomy-surgery-cost-guide)
-- [ফেনীতে টনসিল অপারেশন খরচ ও ফি তালিকা ২০২৬: কোবলেশন ও সেরা ইএনটি সার্জন (১০-৩০% মেম্বার ছাড়)](https://www.healthclubfeni.com/blog/feni-tonsil-adenoid-surgery-cost-guide)
-- [চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম: ফ্যাকো সার্জারি প্যাকেজ ও চক্ষু হাসপাতাল তালিকা | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-cataract-phaco-eye-surgery-cost-guide)
-- [ফেনীতে এফএনএসি (FNAC) ও বায়োপসি (Biopsy) টিউমার টেস্ট খরচ ও হিস্টোপ্যাথলজি ল্যাব ২০২৬](https://www.healthclubfeni.com/blog/feni-biopsy-fnac-tumor-test-guide)
-- [ফেনীতে সিমেন অ্যানালাইসিস (শুক্রাণু পরীক্ষা) খরচ, প্রস্তুতি ও বিশ্বস্ত ল্যাব গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-semen-analysis-infertility-test-guide)
-- [ফেনীতে অ্যালার্জি টেস্ট (Total IgE, Skin Prick) ও অ্যাজমা স্পাইরোমেট্রি টেস্ট খরচ ও ল্যাব গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-allergy-asthma-test-guide)
-- [ফেনীতে প্যাপ স্মিয়ার (Pap Smear) ও জরায়ুমুখের ক্যান্সার স্ক্রিনিং টেস্ট খরচ ও বিশেষজ্ঞ সেন্টার ২০২৬](https://www.healthclubfeni.com/blog/feni-pap-smear-cervical-cancer-screening-guide)
-- [ফেনীতে হরমোন টেস্ট (FSH, LH, Prolactin, Testosterone) খরচ ও প্রজনন স্বাস্থ্য পরীক্ষা ২০২৬](https://www.healthclubfeni.com/blog/feni-hormone-test-fertility-guide)
-- [ফেনীতে ডিজিটাল এক্স-রে খরচ ও ফি তালিকা ২০২৬: বুকের এক্স-রে ও সেরা ল্যাব (১০-৩০% মেম্বার ছাড়)](https://www.healthclubfeni.com/blog/feni-x-ray-digital-dr-cost-guide)
-- [ইউরিন টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: পুঁজ কোষ (Pus Cells), ইনফেকশন ও কালচার গাইড | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-urine-re-culture-test-guide)
-- [ক্রিয়েটিনিন টেস্ট রিপোর্ট পড়ার নিয়ম ও কমানোর উপায় ২০২৬: কিডনি ফাংশন, eGFR স্টেজ ও খরচ | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-kidney-creatinine-urea-test-guide)
-- [SGPT বেড়ে যাওয়ার কারণ ও কমানোর উপায় ২০২৬: লিভার ফাংশন টেস্ট, ফ্যাটি লিভার ও জন্ডিস গাইড | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-liver-function-sgpt-test-guide)
-- [ফেনীতে HbA1c (৩ মাসের গড় ডায়াবেটিস) ও ব্লাড সুগার টেস্ট খরচ ও ডায়াবেটিস গাইড ২০২৬](https://www.healthclubfeni.com/blog/feni-hba1c-diabetes-test-guide)
-- [থাইরয়েড টেস্ট খরচ কত ২০২৬: T3, T4, TSH ও FT4 পরীক্ষার মূল্য এবং সরকারি রেট | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-thyroid-tsh-test-cost-guide)
-- [লিপিড প্রোফাইল রিপোর্ট পড়ার নিয়ম ২০২৬: কোলেস্টেরল ও ট্রাইগ্লিসারাইড কমানোর উপায় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-lipid-profile-cholesterol-test-guide)
-- [সিবিসি টেস্ট রিপোর্ট পড়ার নিয়ম ২০২৬: স্বাভাবিক মান, প্লাটিলেট ও হিমোগ্লোবিন কমে গেলে করণীয় | হেলথ ক্লাব](https://www.healthclubfeni.com/blog/feni-blood-test-cbc-cost-guide)
-- [শুক্রবার ফেনীতে কোন কোন বিশেষজ্ঞ ডাক্তার বসেন | Friday Doctor Chamber in Feni 2026](https://www.healthclubfeni.com/blog/feni-friday-weekend-doctor-chamber-serial-guide)
-- [ফেনী জরুরি সেবা, ২৪ ঘণ্টা খোলা ফার্মেসি ও ইমার্জেন্সি ডায়াগনস্টিক ল্যাব গাইড ২০২৬: সদর হাসপাতাল, অক্সিজেন ও হটলাইন](https://www.healthclubfeni.com/blog/feni-emergency-services-guide)
 
-*...এবং আরও 52টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 71টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
