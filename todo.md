@@ -5132,13 +5132,25 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - Both files strictly satisfy the 500-line code limit (`next.config.ts`: 280 lines, `Breadcrumbs.tsx`: 93 lines).
        - Verified cleanly with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
-- [ ] **TODO-421**: **Audit Supabase Realtime Channels & Align Row Level Security (RLS)**
+- [x] **TODO-421**: **Audit Supabase Realtime Channels & Align Row Level Security (RLS)**
   - **Priority**: Medium (P2 - Prevents Unauthorized Eavesdropping on Realtime Transactions & Notifications)
   - **Target Files**: `supabase_schema.sql`, `src/lib/realtimeHub.ts`
   - **Details**:
-    1. Verify RLS policies on `transactions`, `members`, and `member_notifications` tables in Supabase.
-    2. Ensure public `anon` key WebSocket connections cannot subscribe to global `postgres_changes` across all tenants without valid tenant-scoped authorization.
-    3. Document Supabase publication security best practices.
+    1. **Audited & Strengthened PostgreSQL RLS Policies (`supabase_schema.sql`)**:
+       - Explicitly revoked all permissions from the unauthenticated public `anon` role on sensitive multi-tenant tables (`REVOKE ALL ON members, transactions, member_notifications FROM anon;`).
+       - Defined high-performance, indexed RLS policies targeted specifically `TO authenticated`, caching identity checks via `(SELECT auth.uid())::text` subqueries to avoid N+1 per-row evaluation overhead.
+       - Enforced tenant boundaries: members can only select/update their own profile and notifications; members can only view their own transactions; partners can only view transactions for their authorized facility; write operations on `transactions` are strictly revoked from client roles (server actions only).
+       - Configured `REPLICA IDENTITY FULL` on `members`, `transactions`, and `member_notifications` so WAL replication retains full previous/current column values for accurate column filter matching on Realtime UPDATE/DELETE events.
+    2. **Tenant Scoping & Anonymous WebSocket Eavesdropping Mitigation (`src/lib/realtimeHub.ts`)**:
+       - Completely eliminated unfiltered, global `postgres_changes` subscriptions over public `anon` key WebSocket connections.
+       - Strictly enforce tenant scoping for `member_notifications` (`filter: member_id=eq.${entry.memberId}`) and `transactions` (`partner_id=eq.${entry.partnerId}` for partner/partner_staff, or `member_id=eq.${entry.memberId}` for members).
+       - Fixed a security oversight where `partner_staff` was omitted from transaction filtering and previously created an unfiltered subscription.
+       - Suppressed global transaction subscription attempts on public `anon` WebSockets for administrative sessions (directing admin alerts securely through authenticated server-side SSE).
+    3. **Documented Supabase Realtime & Publication Security Directives (`supabase_schema.sql`)**:
+       - Embedded a comprehensive architectural security guide covering publication boundary isolation, mandatory RLS on published tables, `anon` role privilege revocation, subquery UID caching, and client-side defense-in-depth filter enforcement.
+    4. **Audit & Line Count Verification**:
+       - `src/lib/realtimeHub.ts` (479 lines) and `supabase_schema.sql` (298 lines) strictly adhere to the 500-line limit.
+       - Verified cleanly with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
 - [ ] **TODO-422**: **Verify Session Identity in Web Push Subscriptions & Add Rate Limiting to PWA Telemetry**
   - **Priority**: Medium (P2 - Stops Identity Spoofing in Push Alerts & Prevents DB Flooding)

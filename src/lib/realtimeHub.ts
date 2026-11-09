@@ -235,18 +235,10 @@ function connectSSE(entry: SubscriptionEntry) {
     entry.eventSource = eventSource;
 
     eventSource.onopen = () => setEntryConnectionStatus(entry, true);
-    eventSource.addEventListener("notification", (e) => {
-      try { dispatchNotification(entry, JSON.parse(e.data)); } catch {}
-    });
-    eventSource.addEventListener("transaction", (e) => {
-      try { dispatchTransaction(entry, JSON.parse(e.data)); } catch {}
-    });
-    eventSource.addEventListener("admin_alert", (e) => {
-      try { dispatchAdminAlert(entry, JSON.parse(e.data)); } catch {}
-    });
-    eventSource.addEventListener("account_status", (e) => {
-      try { dispatchAccountTerminated(entry, JSON.parse(e.data)); } catch {}
-    });
+    eventSource.addEventListener("notification", (e) => { try { dispatchNotification(entry, JSON.parse(e.data)); } catch {} });
+    eventSource.addEventListener("transaction", (e) => { try { dispatchTransaction(entry, JSON.parse(e.data)); } catch {} });
+    eventSource.addEventListener("admin_alert", (e) => { try { dispatchAdminAlert(entry, JSON.parse(e.data)); } catch {} });
+    eventSource.addEventListener("account_status", (e) => { try { dispatchAccountTerminated(entry, JSON.parse(e.data)); } catch {} });
 
     eventSource.onerror = () => {
       if (entry.eventSource) {
@@ -276,15 +268,15 @@ function initSubscription(entry: SubscriptionEntry) {
       const uniqueTopic = `hc_rt_${safeKey}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       const channel = supabase.channel(uniqueTopic);
 
-      // Listen on member_notifications table
-      if (entry.role === "admin" || entry.role === "user") {
+      // 1. Listen on member_notifications table - strictly tenant-scoped (never global anon)
+      if (entry.memberId && entry.memberId !== "all") {
         channel.on(
           "postgres_changes",
           {
             event: "INSERT",
             schema: "public",
             table: "member_notifications",
-            ...(entry.role === "user" && entry.memberId ? { filter: `member_id=eq.${entry.memberId}` } : {}),
+            filter: `member_id=eq.${entry.memberId}`,
           },
           (payload) => {
             const row = payload.new as Record<string, unknown>;
@@ -307,8 +299,8 @@ function initSubscription(entry: SubscriptionEntry) {
         );
       }
 
-      // Listen on members table for deletion or suspension of the active user
-      if (entry.role === "user" && entry.memberId) {
+      // 2. Listen on members table for deletion or suspension of the active user
+      if (entry.role === "user" && entry.memberId && entry.memberId !== "all") {
         channel.on(
           "postgres_changes",
           { event: "DELETE", schema: "public", table: "members", filter: `id=eq.${entry.memberId}` },
@@ -326,16 +318,23 @@ function initSubscription(entry: SubscriptionEntry) {
         );
       }
 
-      // Listen on transactions table
-      if (entry.role === "admin" || entry.role === "partner" || entry.role === "partner_staff" || entry.role === "user") {
+      // 3. Listen on transactions table - strictly tenant-scoped (never global anon across all tenants)
+      const isPartnerRole = entry.role === "partner" || entry.role === "partner_staff";
+      const txFilter =
+        isPartnerRole && entry.partnerId && entry.partnerId !== "all"
+          ? `partner_id=eq.${entry.partnerId}`
+          : entry.role === "user" && entry.memberId && entry.memberId !== "all"
+          ? `member_id=eq.${entry.memberId}`
+          : null;
+
+      if (txFilter) {
         channel.on(
           "postgres_changes",
           {
             event: "INSERT",
             schema: "public",
             table: "transactions",
-            ...(entry.role === "partner" && entry.partnerId ? { filter: `partner_id=eq.${entry.partnerId}` } : {}),
-            ...(entry.role === "user" && entry.memberId ? { filter: `member_id=eq.${entry.memberId}` } : {}),
+            filter: txFilter,
           },
           (payload) => {
             const row = payload.new as Record<string, unknown>;
@@ -355,6 +354,10 @@ function initSubscription(entry: SubscriptionEntry) {
             }
           }
         );
+      } else if (entry.role === "admin") {
+        // Multi-tenant security guard: Admin alerts are delivered via server session SSE or polling;
+        // Suppress unauthenticated public anon WebSocket from subscribing to global transactions.
+        logger.info("[Realtime] Public anon WebSocket: suppressed global transactions postgres_changes for admin (handled via server SSE).");
       }
 
       channel.subscribe((status, err) => {
@@ -385,16 +388,11 @@ function teardownEntryConnection(entry: SubscriptionEntry) {
     entry.reconnectTimeout = null;
   }
   if (entry.channel) {
-    try {
-      const supabase = getSupabaseClient();
-      supabase?.removeChannel(entry.channel);
-    } catch {}
+    try { getSupabaseClient()?.removeChannel(entry.channel); } catch {}
     entry.channel = null;
   }
   if (entry.eventSource) {
-    try {
-      entry.eventSource.close();
-    } catch {}
+    try { entry.eventSource.close(); } catch {}
     entry.eventSource = null;
   }
   setEntryConnectionStatus(entry, false);
@@ -411,9 +409,7 @@ function teardownEntry(entry: SubscriptionEntry) {
 function checkAndDisconnectIdleSocket() {
   const hasActive = Array.from(activeSubscriptions.values()).some((e) => e.channel || e.eventSource);
   if (!hasActive) {
-    try {
-      getSupabaseClient()?.realtime?.disconnect?.();
-    } catch {}
+    try { getSupabaseClient()?.realtime?.disconnect?.(); } catch {}
   }
 }
 
@@ -440,7 +436,7 @@ export function subscribeToRealtimeHub(
       role: options.role,
       memberId: options.memberId,
       partnerId: options.partnerId,
-      listeners: new Map(),
+      listeners: new Map([[listener.id, listener]]),
       channel: null,
       eventSource: null,
       teardownTimeout: null,
@@ -448,7 +444,6 @@ export function subscribeToRealtimeHub(
       isConnected: false,
     };
     activeSubscriptions.set(key, entry);
-    entry.listeners.set(listener.id, listener);
     if (!isTabDormant) initSubscription(entry);
   } else {
     if (entry.teardownTimeout) {
@@ -457,9 +452,7 @@ export function subscribeToRealtimeHub(
     }
     entry.listeners.set(listener.id, listener);
     if (entry.isConnected) {
-      try {
-        listener.onConnectionChange?.(true);
-      } catch {}
+      try { listener.onConnectionChange?.(true); } catch {}
     }
     if (!entry.channel && !entry.eventSource && !isTabDormant) {
       initSubscription(entry);

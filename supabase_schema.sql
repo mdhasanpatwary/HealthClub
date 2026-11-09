@@ -120,6 +120,71 @@ ON partner_requests FOR INSERT WITH CHECK (true);
 CREATE POLICY "Anyone can send contact messages" 
 ON contact_messages FOR INSERT WITH CHECK (true);
 
+-- ==============================================================================
+-- Row Level Security (RLS) Policies for Members Table
+-- ==============================================================================
+-- 1. Explicitly revoke all privileges from unauthenticated 'anon' role to prevent
+--    credential or personal data leakage over REST API or Realtime WebSockets.
+REVOKE ALL ON members FROM anon;
+GRANT SELECT, UPDATE ON members TO authenticated;
+
+-- 2. Authenticated members can only read their own profile.
+--    Wrap auth.uid() in (SELECT auth.uid()) to optimize query cache performance.
+CREATE POLICY "Members can view their own profile" 
+ON members FOR SELECT 
+TO authenticated 
+USING ((SELECT auth.uid())::text = id);
+
+-- 3. Authenticated members can only update their own profile.
+CREATE POLICY "Members can update their own profile" 
+ON members FOR UPDATE 
+TO authenticated 
+USING ((SELECT auth.uid())::text = id)
+WITH CHECK ((SELECT auth.uid())::text = id);
+
+-- 4. Admins can view all member profiles.
+CREATE POLICY "Admins can view all member profiles" 
+ON members FOR SELECT 
+TO authenticated 
+USING (
+    (SELECT auth.jwt()->'app_metadata'->>'role') = 'admin' 
+    OR (SELECT auth.jwt()->>'role') = 'admin'
+);
+
+-- ==============================================================================
+-- Row Level Security (RLS) Policies for Transactions Table
+-- ==============================================================================
+-- 1. Explicitly revoke all privileges from unauthenticated 'anon' role to prevent
+--    eavesdropping on medical & billing transactions over public WebSockets.
+REVOKE ALL ON transactions FROM anon;
+REVOKE INSERT, UPDATE, DELETE ON transactions FROM authenticated;
+GRANT SELECT ON transactions TO authenticated;
+
+-- 2. Authenticated members can only view their own transactions.
+CREATE POLICY "Members can view their own transactions" 
+ON transactions FOR SELECT 
+TO authenticated 
+USING ((SELECT auth.uid())::text = member_id);
+
+-- 3. Authenticated partners can only view their own partner facility transactions.
+CREATE POLICY "Partners can view their own transactions" 
+ON transactions FOR SELECT 
+TO authenticated 
+USING (
+    partner_id = (SELECT auth.jwt()->>'partner_id')
+    OR partner_id = (SELECT auth.jwt()->'app_metadata'->>'partner_id')
+    OR partner_id = (SELECT auth.uid())::text
+);
+
+-- 4. Admins can view all transactions across all partners.
+CREATE POLICY "Admins can view all transactions" 
+ON transactions FOR SELECT 
+TO authenticated 
+USING (
+    (SELECT auth.jwt()->'app_metadata'->>'role') = 'admin' 
+    OR (SELECT auth.jwt()->>'role') = 'admin'
+);
+
 -- Create member notifications table
 CREATE TABLE IF NOT EXISTS member_notifications (
     id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
@@ -140,21 +205,86 @@ CREATE INDEX IF NOT EXISTS idx_member_notifications_created_at ON member_notific
 
 ALTER TABLE member_notifications ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Users can manage their own notifications" 
-ON member_notifications FOR ALL
-USING (auth.uid()::text = member_id)
-WITH CHECK (auth.uid()::text = member_id);
+-- ==============================================================================
+-- Row Level Security (RLS) Policies for Member Notifications Table
+-- ==============================================================================
+-- 1. Explicitly revoke all privileges from 'anon' role to stop unauthorized eavesdropping.
+REVOKE ALL ON member_notifications FROM anon;
+GRANT SELECT, UPDATE, DELETE ON member_notifications TO authenticated;
+
+-- 2. Authenticated members can view their own notifications.
+CREATE POLICY "Members can view their own notifications" 
+ON member_notifications FOR SELECT 
+TO authenticated 
+USING ((SELECT auth.uid())::text = member_id);
+
+-- 3. Authenticated members can update (mark as read) their own notifications.
+CREATE POLICY "Members can update their own notifications" 
+ON member_notifications FOR UPDATE 
+TO authenticated 
+USING ((SELECT auth.uid())::text = member_id)
+WITH CHECK ((SELECT auth.uid())::text = member_id);
+
+-- 4. Authenticated members can delete their own notifications.
+CREATE POLICY "Members can delete their own notifications" 
+ON member_notifications FOR DELETE 
+TO authenticated 
+USING ((SELECT auth.uid())::text = member_id);
+
+-- 5. Admins can view notifications for auditing & support.
+CREATE POLICY "Admins can view member notifications" 
+ON member_notifications FOR SELECT 
+TO authenticated 
+USING (
+    (SELECT auth.jwt()->'app_metadata'->>'role') = 'admin' 
+    OR (SELECT auth.jwt()->>'role') = 'admin'
+);
 
 -- ==============================================================================
--- Supabase Realtime Publication Optimization
+-- Replica Identity Configuration for Realtime Filters
 -- ==============================================================================
--- Restrict publication to ONLY essential tables listened to via WebSockets/SSE:
--- 1. member_notifications (for real-time member bell alerts)
--- 2. transactions (for partner & member real-time transaction updates)
--- 3. members (for account status termination/suspension events)
+-- Setting REPLICA IDENTITY FULL ensures PostgreSQL includes full old/new column
+-- values in the write-ahead log (WAL). This is mandatory for Supabase Realtime to
+-- correctly evaluate client column filters (e.g. `member_id=eq...`, `id=eq...`)
+-- on UPDATE and DELETE events.
+ALTER TABLE members REPLICA IDENTITY FULL;
+ALTER TABLE transactions REPLICA IDENTITY FULL;
+ALTER TABLE member_notifications REPLICA IDENTITY FULL;
+
+-- ==============================================================================
+-- Supabase Realtime Publication Security & Best Practices Guide
+-- ==============================================================================
+-- ARCHITECTURAL SECURITY DIRECTIVES:
 --
--- This prevents unneeded WAL replication egress and eliminates idle WebSocket bandwidth
--- from tables not actively listened to by client WebSocket subscriptions.
+-- 1. Publication Boundary Isolation:
+--    Only publish tables that genuinely require live WebSocket/SSE streaming:
+--    - member_notifications: live bell count & notifications for active members
+--    - transactions: instant POS confirmation for partners & member receipts
+--    - members: account status updates (deletion, suspension, deactivation)
+--    NEVER publish tables containing raw unencrypted credentials, administrative
+--    logs, or private contact submissions without strict tenant isolation.
+--
+-- 2. Mandatory Row Level Security (RLS) on Published Tables:
+--    Supabase Realtime listens directly to PostgreSQL WAL replication. For each
+--    connected client, Realtime evaluates the table's SELECT RLS policy. If RLS
+--    is disabled or set to `USING (true)`, Realtime will broadcast EVERY row
+--    change across all tenants to ANY connected WebSocket client holding the
+--    public `anon` API key.
+--
+-- 3. Explicit Revocation of Public 'anon' Privileges:
+--    Multi-tenant data tables must execute `REVOKE ALL ON <table> FROM anon`.
+--    This prevents anonymous WebSocket connections from receiving any rows.
+--
+-- 4. Cached Identity Lookup Performance:
+--    Always wrap `(SELECT auth.uid())` inside a subquery. Calling bare `auth.uid()`
+--    causes PostgreSQL to re-execute the function on every evaluated row, leading
+--    to severe N+1 CPU overhead on high-throughput transaction tables.
+--
+-- 5. Client-Side Filter Enforcing (Defense-in-Depth):
+--    Client WebSocket subscriptions (`supabase.channel().on(...)`) must ALWAYS
+--    supply tenant-scoped column filters (`member_id=eq.<id>` or `partner_id=eq.<id>`).
+--    Client libraries must strictly refuse to create global, unfiltered
+--    `postgres_changes` subscriptions over public `anon` connections.
 -- ==============================================================================
 DO $$
 BEGIN
