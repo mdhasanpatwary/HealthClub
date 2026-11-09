@@ -66,6 +66,11 @@ async function cleanupOrphanPartner(email?: string | null, phone?: string | null
       partner._count.transactions === 0
     ) {
       await prisma.partner.delete({ where: { id: partner.id } });
+      try {
+        updateTag("partners");
+      } catch {
+        // ignore
+      }
     }
   } catch (err) {
     logger.warn("Failed to clean up orphan partner record:", err);
@@ -73,8 +78,8 @@ async function cleanupOrphanPartner(email?: string | null, phone?: string | null
 }
 
 /**
- * Delete a rejected partner request by ID.
- * Only rejected requests can be deleted to prevent accidental data loss.
+ * Delete a partner request by ID.
+ * Also cleans up any orphan partner record with zero activity.
  */
 export async function deletePartnerRequestAction(id: string): Promise<boolean> {
   if (!(await verifyPartnerRequestAdmin())) {
@@ -90,11 +95,6 @@ export async function deletePartnerRequestAction(id: string): Promise<boolean> {
 
     if (!req) {
       logger.warn(`Partner request ${id} not found for deletion`);
-      return false;
-    }
-
-    if (req.status !== "rejected") {
-      logger.warn(`Cannot delete partner request ${id}: status is '${req.status}', only 'rejected' requests can be deleted`);
       return false;
     }
 

@@ -86,7 +86,7 @@ export function PartnerPasswordCard() {
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="যেমন: 123456"
+                placeholder="আপনার বর্তমান পাসওয়ার্ড লিখুন"
                 className="h-10 rounded-xl border-border bg-background text-sm"
               />
             </div>

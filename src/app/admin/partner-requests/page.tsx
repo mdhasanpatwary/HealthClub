@@ -75,13 +75,20 @@ export default function AdminPartnerRequestsPage() {
     if (processingId) return;
     setProcessingId(id);
     try {
-      const success = await updatePartnerRequestStatusAction(id, "approved");
-      if (success) {
-        toast.success("অংশীদার আবেদন সফলভাবে অনুমোদিত হয়েছে এবং ডিরেক্টরিতে যুক্ত করা হয়েছে!");
+      const res = await updatePartnerRequestStatusAction(id, "approved");
+      if (res.success) {
+        if (res.initialPassword) {
+          toast.success(
+            `"${res.partnerName || "পার্টনার"}" অনুমোদিত হয়েছে! পাসওয়ার্ড: ${res.initialPassword} (ইমেইলেও পাঠানো হয়েছে)`,
+            { duration: 15000 }
+          );
+        } else {
+          toast.success("অংশীদার আবেদন সফলভাবে অনুমোদিত হয়েছে এবং ডিরেক্টরিতে যুক্ত করা হয়েছে!");
+        }
         await loadData();
         window.dispatchEvent(new Event("admin-data-change"));
       } else {
-        toast.error("আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা অনুমোদন করা সম্ভব হয়নি।");
+        toast.error(res.message || "আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা অনুমোদন করা সম্ভব হয়নি।");
       }
     } catch {
       toast.error("সার্ভার ত্রুটি।");
@@ -95,13 +102,13 @@ export default function AdminPartnerRequestsPage() {
     if (confirm("আপনি কি নিশ্চিতভাবে এই আবেদনটি বাতিল করতে চান?")) {
       setProcessingId(id);
       try {
-        const success = await updatePartnerRequestStatusAction(id, "rejected");
-        if (success) {
-          toast.success("আবেদনটি সফলভাবে বাতিল করা হয়েছে।");
+        const res = await updatePartnerRequestStatusAction(id, "rejected");
+        if (res.success) {
+          toast.success(res.message || "আবেদনটি সফলভাবে বাতিল করা হয়েছে।");
           await loadData();
           window.dispatchEvent(new Event("admin-data-change"));
         } else {
-          toast.error("আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা বাতিল করা সম্ভব হয়নি।");
+          toast.error(res.message || "আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা বাতিল করা সম্ভব হয়নি।");
         }
       } catch {
         toast.error("সার্ভার ত্রুটি।");
@@ -221,10 +228,10 @@ export default function AdminPartnerRequestsPage() {
               <span>আবেদন মুছে ফেলুন</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground pt-1">
-              আপনি কি নিশ্চিতভাবে এই আবেদনটি মুছে ফেলতে চান? এই পরিবর্তনটি পুনরুদ্ধার করা যাবে না।
+              আপনি কি নিশ্চিতভাবে এই আবেদনটি মুছে ফেলতে চান? এই পরিবর্তনটি পুনরুদ্ধার করা যাবে না। যদি প্রতিষ্ঠানটি ডিরেক্টরিতে যুক্ত থাকে এবং কোনো ট্রানজ্যাকশন না থাকে, তবে সেটিও স্বয়ংক্রিয়ভাবে মুছে ফেলা হবে।
               {deletingRequest && (
                 <span className="block mt-2 font-semibold text-foreground">
-                  প্রতিষ্ঠান: {deletingRequest.orgName}
+                  প্রতিষ্ঠান: {deletingRequest.orgName} ({deletingRequest.status === "approved" ? "অনুমোদিত" : deletingRequest.status === "pending" ? "পেন্ডিং" : "বাতিলকৃত"})
                 </span>
               )}
             </DialogDescription>

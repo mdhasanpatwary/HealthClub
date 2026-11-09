@@ -4,7 +4,7 @@ import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { Partner } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
-import { hashPassword } from "@/lib/crypto";
+import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { unstable_cache, updateTag, revalidateTag, revalidatePath } from "next/cache";
 import { PaginatedResult } from "@/types/pagination";
@@ -216,7 +216,7 @@ export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Pa
         discount: partner.discount,
         phone: partner.phone,
         email: partner.email || null,
-        password: hashPassword("123456"),
+        password: hashPassword(generateSecurePassword(10)),
         logoText: partner.logoText,
         mapLink: partner.mapLink || null,
         imageUrl: (await ensureStorageUrl(partner.imageUrl, "partners")) || null,
@@ -437,7 +437,7 @@ export async function resetPartnerPasswordByAdminAction(
     return { success: false, message: "অননুমোদিত অ্যাক্সেস।" };
   }
 
-  const pass = newPassword && newPassword.trim().length >= 6 ? newPassword.trim() : "123456";
+  const pass = newPassword && newPassword.trim().length >= 6 ? newPassword.trim() : generateSecurePassword(10);
 
   try {
     const existing = await prisma.partner.findUnique({

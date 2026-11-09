@@ -6,8 +6,17 @@ import { hashPassword, verifyPassword } from "@/lib/crypto";
 import { setSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
+import { timingSafeEqual } from "crypto";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
+
+function safeCompareSecret(input: string, expected?: string): boolean {
+  if (!input || !expected) return false;
+  const inputBuf = Buffer.from(input, "utf-8");
+  const expectedBuf = Buffer.from(expected, "utf-8");
+  if (inputBuf.length !== expectedBuf.length) return false;
+  return timingSafeEqual(inputBuf, expectedBuf);
+}
 
 function formatDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -63,26 +72,33 @@ export async function loginAdminAction(
       });
     }
 
-    // 2. Auto-seed initial root super_admin if admin_users table is empty and credentials match existing admin
+    // 2. Auto-seed initial root super_admin ONLY if admin_users table is empty and credentials match configured setup secret
     if (!adminUser) {
       const totalAdminUsers = await prisma.adminUser.count();
-      if (totalAdminUsers === 0 && (normalizedIdentifier === ADMIN_EMAIL.toLowerCase() || identifier.trim() === "01711112222")) {
-        const existingMember = await prisma.member.findFirst({
-          where: { email: ADMIN_EMAIL },
-          select: { id: true, name: true, email: true, phone: true, password: true },
-        });
-        const isValid = existingMember
-          ? verifyPassword(passwordInput, existingMember.password)
-          : passwordInput === "admin123" || passwordInput === "123456";
+      const rootAdminEmail = ADMIN_EMAIL.trim().toLowerCase();
+      if (
+        totalAdminUsers === 0 &&
+        (normalizedIdentifier === rootAdminEmail || identifier.trim() === "01711112222")
+      ) {
+        const initialAdminSecret =
+          process.env.INITIAL_ADMIN_PASSWORD ||
+          process.env.ADMIN_INITIAL_PASSWORD ||
+          process.env.ADMIN_SETUP_SECRET ||
+          (process.env.NODE_ENV !== "production" ? "dev-admin-setup-2026" : undefined);
 
-        if (isValid) {
+        if (!initialAdminSecret) {
+          logger.error(
+            "[SECURITY] admin_users table is empty. In production, configure INITIAL_ADMIN_PASSWORD or ADMIN_SETUP_SECRET in environment variables to bootstrap the root super_admin."
+          );
+        } else if (safeCompareSecret(passwordInput, initialAdminSecret)) {
+          logger.info(`[SECURITY] Bootstrapping initial root super_admin account for ${rootAdminEmail}`);
           adminUser = await prisma.adminUser.create({
             data: {
               id: "admin_root",
-              name: existingMember?.name || "Super Admin",
-              email: ADMIN_EMAIL,
-              phone: existingMember?.phone || "01711112222",
-              password: existingMember ? existingMember.password : hashPassword(passwordInput),
+              name: "Super Admin",
+              email: rootAdminEmail,
+              phone: identifier.trim().startsWith("01") ? identifier.trim() : "01711112222",
+              password: hashPassword(passwordInput),
               role: "super_admin",
               isActive: true,
               lastLoginAt: new Date(),

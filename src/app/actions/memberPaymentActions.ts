@@ -2,11 +2,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
-import { getSessionUser, setSessionUser } from "@/lib/session";
+import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { telemetry } from "@/lib/telemetry";
 import { updateTag } from "next/cache";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
+import { checkRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 
 export interface MemberPaymentInfo {
   id: string;
@@ -23,8 +24,15 @@ export interface MemberPaymentInfo {
 export async function getMemberForPaymentAction(memberId?: string): Promise<MemberPaymentInfo | null> {
   try {
     const session = await getSessionUser();
-    const cleanId = (memberId || "").trim() || (session?.role === "user" ? session.userId : "");
-    if (!cleanId) return null;
+    if (!session || !session.userId) {
+      return null;
+    }
+
+    const cleanId = (memberId || "").trim() || session.userId;
+    const isAuthorized = session.role === "admin" || session.userId === cleanId;
+    if (!isAuthorized) {
+      return null;
+    }
 
     const m = await prisma.member.findUnique({
       where: { id: cleanId },
@@ -41,17 +49,6 @@ export async function getMemberForPaymentAction(memberId?: string): Promise<Memb
       },
     });
     if (!m) return null;
-
-    // Verify session: only admin, the authenticated member themselves, or inactive/pending member loading payment info
-    const isAuthorized =
-      (session && (session.role === "admin" || session.userId === cleanId)) ||
-      m.status === "inactive" ||
-      m.status === "pending_payment" ||
-      m.status === "pending_approval";
-
-    if (!isAuthorized) {
-      return null;
-    }
 
     return {
       id: m.id,
@@ -77,9 +74,65 @@ export async function submitBkashPaymentAction(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const session = await getSessionUser();
-    const cleanId = (memberId || "").trim() || (session?.role === "user" ? session.userId : "");
+    if (!session || !session.userId) {
+      return {
+        success: false,
+        error: "অননুমোদিত অ্যাক্সেস। অনুগ্রহ করে লগইন করুন।",
+      };
+    }
+
+    const cleanId = (memberId || "").trim() || session.userId;
+    const isAuthorized = session.role === "admin" || session.userId === cleanId;
+
+    if (!isAuthorized) {
+      telemetry.captureEvent(
+        "payment_submission_unauthorized",
+        {
+          targetMemberId: cleanId,
+          callerSessionUserId: session.userId,
+          callerRole: session.role,
+        },
+        "warn",
+        { userId: cleanId, route: "submitBkashPaymentAction" }
+      );
+      return {
+        success: false,
+        error: "অননুমোদিত অ্যাক্সেস। আপনি অন্য অ্যাকাউন্টের জন্য পেমেন্ট জমা দিতে পারবেন না।",
+      };
+    }
+
+    const ip = await getClientIp();
+
+    // 1. IP-level rate limiting
+    const ipLimit = checkRateLimit(
+      `payment_sub_ip:${ip}`,
+      RATE_LIMIT_RULES.PAYMENT_SUBMISSION_PER_IP.limit,
+      RATE_LIMIT_RULES.PAYMENT_SUBMISSION_PER_IP.windowMs
+    );
+    if (!ipLimit.success) {
+      return { success: false, error: ipLimit.message };
+    }
+
+    // 2. Member-level rate limiting
+    const memberLimit = checkRateLimit(
+      `payment_sub_member:${cleanId}`,
+      RATE_LIMIT_RULES.PAYMENT_SUBMISSION_PER_MEMBER.limit,
+      RATE_LIMIT_RULES.PAYMENT_SUBMISSION_PER_MEMBER.windowMs
+    );
+    if (!memberLimit.success) {
+      return { success: false, error: memberLimit.message };
+    }
+
     const cleanSender = bkashSender.trim();
     const cleanTxnId = bkashTxnId.trim().toUpperCase();
+
+    const bdPhoneRegex = /^(01)[3-9]\d{8}$/;
+    if (!bdPhoneRegex.test(cleanSender)) {
+      return {
+        success: false,
+        error: "সঠিক ১১ ডিজিটের বিকাশ মোবাইল নম্বর দিন।",
+      };
+    }
 
     if (cleanTxnId.length < 6 || cleanTxnId.length > 20) {
       telemetry.captureEvent(
@@ -108,30 +161,6 @@ export async function submitBkashPaymentAction(
       return {
         success: false,
         error: "সদস্য অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।",
-      };
-    }
-
-    // Verify session: only admin, the authenticated member themselves, or inactive/pending member completing payment
-    const isAuthorized =
-      (session && (session.role === "admin" || session.userId === cleanId)) ||
-      member.status === "inactive" ||
-      member.status === "pending_payment" ||
-      member.status === "pending_approval";
-
-    if (!isAuthorized) {
-      telemetry.captureEvent(
-        "payment_submission_unauthorized",
-        {
-          targetMemberId: cleanId,
-          callerSessionUserId: session?.userId || "unauthenticated",
-          callerRole: session?.role || "none",
-        },
-        "warn",
-        { userId: cleanId, route: "submitBkashPaymentAction" }
-      );
-      return {
-        success: false,
-        error: "অননুমোদিত অ্যাক্সেস। অনুগ্রহ করে লগইন করুন।",
       };
     }
 
@@ -174,11 +203,12 @@ export async function submitBkashPaymentAction(
 
     updateTag("admin-stats");
 
-    // Maintain or establish member session for the paying member
-    // Never overwrite an admin session
-    if ((session?.userId === cleanId || !session) && session?.role !== "admin") {
-      await setSessionUser(cleanId, "user");
-    }
+    broadcastAdminAlert({
+      category: "member_new",
+      titleBn: "নতুন বিকাশ পেমেন্ট ট্রানজেকশন জমা পড়েছে",
+      titleEn: "New bKash Payment Submitted",
+      id: cleanId,
+    });
 
     return { success: true };
   } catch (error: unknown) {

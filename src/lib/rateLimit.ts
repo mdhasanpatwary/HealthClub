@@ -173,4 +173,8 @@ export const RATE_LIMIT_RULES = {
   EMERGENCY_SUBMISSION_PER_IP: { limit: 5, windowMs: 15 * 60 * 1000 },
   PARTNER_LOGIN_PER_IP: { limit: 10, windowMs: 10 * 60 * 1000 },
   PARTNER_LOGIN_PER_IDENTIFIER: { limit: 5, windowMs: 10 * 60 * 1000 },
+
+  // Payment Submissions
+  PAYMENT_SUBMISSION_PER_IP: { limit: 10, windowMs: 15 * 60 * 1000 },
+  PAYMENT_SUBMISSION_PER_MEMBER: { limit: 5, windowMs: 15 * 60 * 1000 },
 } as const;

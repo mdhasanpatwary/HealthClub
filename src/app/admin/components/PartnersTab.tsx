@@ -284,7 +284,7 @@ export function PartnersTab({
                               variant="ghost"
                               size="icon"
                               onClick={() => onResetPasswordClick(p)}
-                              title={`${p.name} এর পাসওয়ার্ড রিসেট করুন (123456)`}
+                              title={`${p.name}-এর জন্য নিরাপদ পাসওয়ার্ড রিসেট করুন`}
                               aria-label={`${p.name} এর পাসওয়ার্ড রিসেট করুন`}
                               className="h-8 w-8 text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer"
                             >

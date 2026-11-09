@@ -5000,3 +5000,144 @@ This roadmap outlines the strategic localized content cluster required to achiev
     5. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
        - প্রতিটি ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`MembershipPlanCards.tsx`: ১৫৮ লাইন, `MembershipRoiBreakdown.tsx`: ১৭৬ লাইন, `PremiumUpgradeCallout.tsx`: ১৭৬ লাইন, `membership/page.tsx`: ৩১৯ লাইন, `tests/[slug]/page.tsx`: ৩৮১ লাইন)।
        - `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১২৭ ফাইল অডিট), `npx tsc --noEmit` (০ ত্রুটি), এবং `npm run lint` (০ ত্রুটি, ০ ওয়ার্নিং) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
+
+
+---
+
+## 🛡️ Phase 43: Comprehensive Platform Security Hardening & Vulnerability Remediation (TODO-415 to TODO-424)
+
+- [x] **TODO-415**: **Eliminate Root Admin Auto-Seed Hardcoded Credentials & Normalize Registration Emails**
+  - **Priority**: Critical (P0 - Prevents Unauthorized Super Admin Creation & Account Claim)
+  - **Target Files**: `src/app/actions/adminAuthActions.ts`, `src/app/actions/memberActions.ts`, `.env.example`
+  - **Details**:
+    1. Remove hardcoded `"admin123"` and `"123456"` fallback passwords in `adminAuthActions.ts`.
+    2. Require a secure initialization token or disable automatic super admin creation in production when `admin_users` table is empty.
+    3. Strictly sanitize and trim registration emails (`member.email.trim().toLowerCase()`) in `addMemberAction` *before* comparing against `ADMIN_EMAIL` to prevent bypass via whitespace padding.
+  - **Completed Deliverables**:
+    1. **হার্ডকোডেড অ্যাডমিন ফলব্যাক পাসওয়ার্ড বাতিল (`adminAuthActions.ts`)**:
+       - `adminAuthActions.ts` থেকে ঝুঁকিপূর্ণ `"admin123"` ও `"123456"` হার্ডকোডেড পাসওয়ার্ড পুরোপুরি অপসারিত।
+       - ডাটাবেজের `admin_users` টেবিল খালি থাকলে বুটস্ট্র্যাপ করার জন্য এনভায়রনমেন্ট ভেরিয়েবল (`INITIAL_ADMIN_PASSWORD` / `ADMIN_SETUP_SECRET`) কনফিগারেশন বাধ্যতামূলক করা হয়েছে।
+       - প্রোডাকশনে এনভায়রনমেন্ট সিক্রেট ব্যতিরেকে কোনো রুট অ্যাডমিন তৈরি হওয়া ব্লক করা হয়েছে।
+       - সাইড-চ্যানেল টাইমিং অ্যাটাক প্রতিরোধে `timingSafeEqual`-ভিত্তিক কনস্ট্যান্ট-টাইম তুলনা (`safeCompareSecret`) যুক্ত করা হয়েছে।
+       - মেম্বার টেবিল থেকে ইনসিকিউর পাসওয়ার্ড রিড ট্র্যাপ সরানো হয়েছে যাতে সদস্য অ্যাকাউন্ট তৈরি করে সুপার অ্যাডমিন অ্যাকাউন্ট দখল না করা যায়।
+    2. **রেজিস্ট্রেশন ইমেইল ও ফোন ইনপুট নরম্যালাইজেশন (`memberActions.ts`)**:
+       - `addMemberAction`-এর শুরুতেই `normalizedEmail` (`.trim().toLowerCase()`) এবং `normalizedPhone` নির্ধারণ করা হয়েছে।
+       - `ADMIN_EMAIL`-এর সাথে তুলনা করার আগেই ট্রিম করা ভ্যালু চেক নিশ্চিত করা হয়েছে, ফলে স্পেস প্যাডিং দিয়ে অ্যাডমিন ইমেইল চেক বাইপাস করা অসম্ভব।
+       - সদস্য রেজিস্ট্রেশনের সময় যদি ফোন নম্বর বা ইমেইল ইতিমধ্যে `admin_users` টেবিলে উপস্থিত থাকে, তবে তাৎক্ষণিক এরর রিটার্ন করে অ্যাডমিন আইডেন্টিটি প্রটেক্ট করা হয়েছে।
+       - অ্যাডমিন কর্তৃক সদস্য তৈরি এবং পাবলিক সেলফ-রেজিস্ট্রেশন উভয় স্থানেই ডাটাবেজে স্যানিটাইজড `normalizedEmail` ও `normalizedPhone` সেভ হওয়া নিশ্চিত করা হয়েছে।
+    3. **এনভায়রনমেন্ট ভেরিয়েবল ডকুমেন্টেশন (`.env.example`)**:
+       - `.env.example`-এ `INITIAL_ADMIN_PASSWORD` স্পষ্টভাবে নথিভুক্ত করা হয়েছে।
+    4. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
+       - `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
+
+- [x] **TODO-416**: **Protect Member Payment Bootstrap Action & Add Payment Submission Rate Limiting**
+  - **Priority**: Critical (P0 - Stops PII Leakage & Unauthorized bKash Txn Tampering)
+  - **Target Files**: `src/app/actions/memberPaymentActions.ts`, `src/lib/rateLimit.ts`, `src/app/register/payment/page.tsx`
+  - **Details**:
+    1. In `getMemberForPaymentAction(memberId)`, eliminate unauthenticated access for `inactive` / `pending_payment` members. Require caller session to match the target `userId` or possess admin privileges.
+    2. Add IP-level and account-level rate limiting (`checkRateLimit`) to `submitBkashPaymentAction`.
+    3. Ensure callers of `submitBkashPaymentAction` are authenticated and authorized to submit payment for the given member account.
+  - **Completed Deliverables**:
+    1. **পেমেন্ট বুটস্ট্র্যাপ অ্যাকশনে সেশন ভ্যালিডেশন (`memberPaymentActions.ts`)**:
+       - `getMemberForPaymentAction(memberId)`-এ আনঅথেন্টিকেটেড অ্যাক্সেস পুরোপুরি বন্ধ করা হয়েছে। মেম্বার আইডি বা ইউজার ডেটা কেবল তখনই রিটার্ন করা হবে যখন অ্যাক্টিভ সেশনের `userId` টার্গেট মেম্বার আইডির সাথে মিলে যাবে অথবা সেশন রোল `"admin"` হবে।
+       - অননুমোদিত অ্যাক্সেসে `null` রিটার্ন করা হয়, যাতে বাইরের কেউ যথেচ্ছ আইডি পাস করে মেম্বারদের নাম, ফোন নম্বর বা সংবেদনশীল পিআইআই (PII) স্ক্র্যাপ করতে না পারে।
+    2. **রেট লিমিটার ইন্টিগ্রেশন ও ডিওএস প্রতিরোধ (`rateLimit.ts`, `memberPaymentActions.ts`)**:
+       - `src/lib/rateLimit.ts`-এ `PAYMENT_SUBMISSION_PER_IP` (প্রতি ১৫ মিনিটে ১০টি) এবং `PAYMENT_SUBMISSION_PER_MEMBER` (প্রতি ১৫ মিনিটে ৫টি) যুক্ত করা হয়েছে।
+       - `submitBkashPaymentAction`-এর শুরুতেই আইপি-ভিত্তিক এবং মেম্বার-ভিত্তিক রেট লিমিট যাচাই নিশ্চিত করা হয়েছে, যা ব্রুটফোর্স ও ট্রানজ্যাকশন আইডি স্প্যামিং প্রতিহত করে।
+    3. **পেমেন্ট সাবমিশনে কঠোর সেশন অথোরাইজেশন ও ভ্যালিডেশন**:
+       - `submitBkashPaymentAction`-এ কলারের সেশন ভেরিফাই করা হচ্ছে—কলার কেবল নিজের অ্যাকাউন্টের পেমেন্ট সাবমিট করতে পারবেন অথবা অ্যাডমিন রোল থাকতে হবে।
+       - bKash প্রেরক নম্বরের জন্য ১১ ডিজিটের বাংলাদেশী মোবাইল নম্বর রেজেক্স (`/^(01)[3-9]\d{8}$/`) ভ্যালিডেশন যোগ করা হয়েছে।
+       - অ্যাডমিন অ্যালার্ট ক্যাটাগরি ভ্যালিড টাইপ `"member_new"`-তে সামঞ্জস্য করা হয়েছে।
+    4. **পেমেন্ট পেজ সিকিউর রিডাইরেক্ট (`register/payment/page.tsx`)**:
+       - আনঅথেন্টিকেটেড রিকোয়েস্টে পেজটি মেম্বার অবজেক্ট না পেলে ক্লায়েন্ট ব্রাউজার স্বয়ংক্রিয়ভাবে নোটিফিকেশন সহ `/login` পেজে রিডাইরেক্ট করে।
+    5. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
+       - `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
+
+- [x] **TODO-417**: **Replace Reversible Staff Password Encryption with Secure One-Way Hashing & Eliminate Fallback Secret**
+  - **Priority**: High (P1 - Protects Partner Staff Credentials Against Key Exposure)
+  - **Target Files**: `src/lib/crypto.ts`, `src/app/actions/partnerStaffActions.ts`, `src/app/actions/partnerAuthActions.ts`
+  - **Details**:
+    1. Discontinue reversible AES-256-GCM encryption (`enc:...`) for staff passwords; transition to one-way scrypt hashing (`hashPassword`).
+    2. Remove the static fallback encryption key (`"0123456789abcdef0123456789abcdef"`) in `crypto.ts`. Throw a hard error in production if `SESSION_SECRET` is missing.
+    3. Update `toStaffModel` and partner staff interfaces to remove reversible plain password exposures.
+  - **Completed Deliverables**:
+    1. **স্টাফ পাসওয়ার্ড রিভার্সিবল এনক্রিপশন বাতিল ও ওয়ান-ওয়ে হ্যাশিং (`partnerStaffActions.ts`)**:
+       - `createPartnerStaffAction` এবং `resetPartnerStaffPasswordAction`-এ AES-256-GCM রিভার্সিবল এনক্রিপশন (`encryptSecret`) বন্ধ করে সিকিউর ওয়ান-ওয়ে ক্রিপ্টোগ্রাফিক scrypt হ্যাশিং (`hashPassword`) কার্যকর করা হয়েছে।
+       - ডাটাবেজে কোনো প্লেইন টেক্সট বা ডিক্রিপ্টযোগ্য পাসওয়ার্ড আর সংরক্ষিত হয় না।
+    2. **সার্ভার রেসপন্স থেকে পাসওয়ার্ড এক্সপোজার নির্মূল (`partnerStaffActions.ts`)**:
+       - `toStaffModel`-এ `decryptSecret` কল ও ক্লায়েন্টে প্লেইন পাসওয়ার্ড পাঠানো পুরোপুরি প্রত্যাহার করা হয়েছে। স্টাফ লিস্ট বা ডিটেইলস কোয়েরিতে সার্ভার থেকে পাসওয়ার্ড কখনো ক্লায়েন্টে উন্মুক্ত হবে না।
+    3. **প্রোডাকশন এনভায়রনমেন্টে হার্ডকোডেড ফলব্যাক সিক্রেট প্রতিরোধ (`crypto.ts`)**:
+       - `src/lib/crypto.ts`-এ অন-ডিমান্ড কি ডেরিভেশন ফাংশন `getEncryptionKey()` যোগ করা হয়েছে। প্রোডাকশন মোডে যদি `SESSION_SECRET` অনুপস্থিত বা অনিরাপদ থাকে তবে সিস্টেম হার্ড এক্সেপশন থ্রো করবে।
+    4. **স্বয়ংক্রিয় ব্যাকওয়ার্ড কম্প্যাটিবিলিটি ও লেগ্যাসি হ্যাশ আপগ্রেড (`partnerAuthActions.ts`)**:
+       - পার্টনার স্টাফ লগইন করার সময় যদি পুরনো `enc:...` ফরম্যাটের পাসওয়ার্ড শনাক্ত হয়, তবে সফল লগইনের পর স্বয়ংক্রিয়ভাবে ডাটাবেজের পাসওয়ার্ডটি আধুনিক scrypt হ্যাশে আপগ্রেড করে সেভ করা হয়।
+    5. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
+       - ফাইল সাইজ ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`partnerStaffActions.ts`: ৪৯৪ লাইন, `crypto.ts`: ৮২ লাইন)।
+       - `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
+
+- [x] **TODO-418**: **Eliminate Default `"123456"` Passwords for Approved Partners & Enforce Secure Initial Setup**
+  - **Priority**: High (P1 - Prevents Unauthorized Account Takeover of Newly Approved Partners)
+  - **Target Files**: `src/app/actions/partnerRequestActions.ts`, `src/app/actions/partnerAuthActions.ts`, `src/app/actions/memberActions.ts`, `src/app/actions/partnerActions.ts`, `src/lib/crypto.ts`, `src/lib/partnerMail.ts`, `src/app/admin/partners/page.tsx`
+  - **Details**:
+    1. Stop assigning `"123456"` as initial partner password in `updatePartnerRequestStatusAction`. Generate a cryptographically secure random password and deliver it strictly via official partner email, or generate a one-time activation/password-set link.
+    2. Remove the insecure `password === "123456"` fallback in `partnerAuthActions.ts`.
+    3. In `memberActions.ts`, require explicit passwords or generate secure random credentials when an admin adds members without specifying a password.
+  - **Completed Deliverables**:
+    1. **ক্রিপ্টোগ্রাফিক র্যান্ডম পাসওয়ার্ড জেনারেটর (`crypto.ts`)**:
+       - `src/lib/crypto.ts`-এ CSPRNG-ভিত্তিক `generateSecurePassword(10)` ফাংশন যুক্ত করা হয়েছে। এটি পাঠযোগ্য এবং অনাকাঙ্ক্ষিত অস্পষ্ট অক্ষর (যেমন: 0, O, 1, l, I) মুক্ত শক্তিশালী আলফানিউমেরিক পাসওয়ার্ড তৈরি করে।
+    2. **পার্টনার আবেদন ও অনুমোদনে ডিফল্ট `"123456"` পাসওয়ার্ড পুরোপুরি বন্ধ (`partnerRequestActions.ts`, `partnerMail.ts`)**:
+       - `updatePartnerRequestStatusAction`-এ পার্টনারশিপ অনুমোদনের মুহূর্তে ইউনিক র্যান্ডম পাসওয়ার্ড তৈরি করে তা `hashPassword`-এর মাধ্যমে ডাটাবেজে সংরক্ষণ করা হচ্ছে।
+       - অনুমোদিত পার্টনারকে পাঠানো অফিসিয়াল কনফার্মেশন ও অনুমোদন ইমেইলে (`sendPartnerApprovalEmail`) শুধুমাত্র সেই নির্দিষ্ট ক্রিপ্টোগ্রাফিক পাসওয়ার্ডটি প্রেরিত হয়।
+       - ইমেইল টেমপ্লেট থেকে `"123456"` ফলব্যাক অপসারণ করা হয়েছে।
+    3. **পার্টনার অথেনটিকেশনে ইনসিকিউর ফলব্যাক অপসারণ (`partnerAuthActions.ts`)**:
+       - `loginPartnerAction` এবং `changePartnerPasswordAction`-এ `password === "123456"` বা ডিফল্ট পাসওয়ার্ড চেক পুরোপুরি মুছে ফেলা হয়েছে। কোনো অ্যাকাউন্টের পাসওয়ার্ড অনুপস্থিত থাকলে তা সরাসরি ব্লকিং মেসেজ প্রদান করে এবং শুধুমাত্র বৈধ ক্রিপ্টোগ্রাফিক হ্যাশ যাচাইয়ের মাধ্যমেই লগইন অনুমোদিত হয়।
+    4. **অ্যাডমিন কর্তৃক পার্টনার ও সদস্য তৈরিতে নিরাপদ পাসওয়ার্ড পলিসি (`memberActions.ts`, `partnerActions.ts`, `admin/partners/page.tsx`)**:
+       - `memberActions.ts`-এর `addMemberAction`-এ অ্যাডমিন পাসওয়ার্ড নির্ধারণ না করলে স্বয়ংক্রিয়ভাবে শক্তিশালী ক্রিপ্টোগ্রাফিক পাসওয়ার্ড জেনারেট করে হ্যাশ করা হয়।
+       - `partnerActions.ts`-এর `resetPartnerPasswordByAdminAction` এবং `addPartnerAction`-এ `"123456"` ফলব্যাক বাতিল করে ডাইনামিক র্যান্ডম পাসওয়ার্ড বরাদ্দ ও রিসেট কার্যকর করা হয়েছে।
+       - অ্যাডমিন প্যানেল UI-তে (`PartnersTab.tsx` ও `admin/partners/page.tsx`) রিসেট ডায়ালগ ও নোটিফিকেশন আপডেট করা হয়েছে।
+    5. **কোড কোয়ালিটি ও পূর্ণাঙ্গ অডিট ভেরিফিকেশন**:
+       - প্রতিটি ফাইল ৫০০ লাইনের কঠোর সীমার মধ্যে সংরক্ষিত (`partnerRequestActions.ts`: ৪০৪ লাইন, `partnerAuthActions.ts`: ২৫৫ লাইন, `memberActions.ts`: ৪৩৫ লাইন, `partnerActions.ts`: ৪৭৯ লাইন)।
+       - `npx tsc --noEmit` (০ ত্রুটি), `npm run lint` (০ ত্রুটি), এবং `node scripts/audit-seo-aeo-geo.mjs` (১০০% পাস, ১,১৪৭ ফাইল অডিট) দিয়ে পূর্ণাঙ্গভাবে ভেরিফাই করা হয়েছে।
+
+- [ ] **TODO-419**: **Enforce Session Authentication & Strict Mime-Type Checks on Image Uploads**
+  - **Priority**: High (P1 - Prevents Storage Bucket Flooding, Abuse & High Cloud Egress Costs)
+  - **Target Files**: `src/app/actions/uploadActions.ts`, `src/services/storageService.ts`, `src/components/ui/ImageUpload.tsx`
+  - **Details**:
+    1. Require an authenticated user, partner, or admin session in `uploadImageAction` before processing file uploads.
+    2. Validate image magic bytes / MIME types strictly (JPEG, PNG, WebP) and reject SVG/executable payloads.
+    3. Use `import type { StorageFolder }` in `ImageUpload.tsx` to prevent accidental server-side storage imports in client bundles.
+
+- [ ] **TODO-420**: **Implement Content-Security-Policy (CSP) & Sanitize Breadcrumbs JSON-LD**
+  - **Priority**: Medium (P2 - Mitigates XSS Risks and Unauthorized Script Injections)
+  - **Target Files**: `next.config.ts`, `src/components/ui/Breadcrumbs.tsx`
+  - **Details**:
+    1. Configure a robust `Content-Security-Policy` header in `next.config.ts` headers array, whitelisting trusted sources (Google AdSense, Supabase, Cloudflare, Vercel, inline scripts with strict hashes/nonces).
+    2. In `Breadcrumbs.tsx`, sanitize JSON-LD by replacing `<` with `\u003c` or adopt the universal `JsonLd` component to prevent script breakout.
+
+- [ ] **TODO-421**: **Audit Supabase Realtime Channels & Align Row Level Security (RLS)**
+  - **Priority**: Medium (P2 - Prevents Unauthorized Eavesdropping on Realtime Transactions & Notifications)
+  - **Target Files**: `supabase_schema.sql`, `src/lib/realtimeHub.ts`
+  - **Details**:
+    1. Verify RLS policies on `transactions`, `members`, and `member_notifications` tables in Supabase.
+    2. Ensure public `anon` key WebSocket connections cannot subscribe to global `postgres_changes` across all tenants without valid tenant-scoped authorization.
+    3. Document Supabase publication security best practices.
+
+- [ ] **TODO-422**: **Verify Session Identity in Web Push Subscriptions & Add Rate Limiting to PWA Telemetry**
+  - **Priority**: Medium (P2 - Stops Identity Spoofing in Push Alerts & Prevents DB Flooding)
+  - **Target Files**: `src/app/actions/pushNotificationActions.ts`, `src/app/actions/pwaActions.ts`
+  - **Details**:
+    1. In `savePushSubscriptionAction`, verify caller session and ensure `userId` / `userRole` cannot be spoofed by client request payloads.
+    2. Add IP-level rate limiting to `recordPwaSessionAction` and `recordPwaInstallAction` to prevent malicious flooding of the `pwa_installations` database table.
+
+- [ ] **TODO-423**: **Secure Cache Revalidation API & Constant-Time Secret Verification**
+  - **Priority**: Low (P3 - Prevents Secret Leakage in CDN/Proxy Access Logs & Timing Attacks)
+  - **Target Files**: `src/app/api/revalidate/route.ts`, `src/app/api/indexnow/route.ts`
+  - **Details**:
+    1. Transition `/api/revalidate` secret passing from URL query parameters (`?secret=...`) to `Authorization: Bearer <token>` headers to keep secrets out of web server and CDN access logs.
+    2. Use `crypto.timingSafeEqual` for all secret token and key comparisons in `/api/revalidate` and `/api/indexnow`.
+
+- [ ] **TODO-424**: **Update or Replace Vulnerable SheetJS (`xlsx`) Dependency**
+  - **Priority**: Low (P3 - Fixes Known Dependency Security CVEs)
+  - **Target Files**: `package.json`, `src/lib/bulkImportUtils.ts`
+  - **Details**:
+    1. Address known high-severity CVEs (prototype pollution, ReDoS) in `xlsx: ^0.18.5`.
+    2. Upgrade to a patched release via SheetJS CDN or migrate to a secure alternative like `exceljs` or native CSV parser.

@@ -227,7 +227,7 @@ export function PartnerRequestsTab({
                           </Button>
                         </div>
                       )}
-                      {req.status === "rejected" && onDelete && (
+                      {(req.status === "rejected" || req.status === "approved") && onDelete && (
                         <div className="flex justify-end gap-2">
                           <Button
                             size="sm"

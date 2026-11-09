@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { getSessionUser } from "@/lib/session";
-import { hashPassword } from "@/lib/crypto";
+import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { updateTag } from "next/cache";
 import { PaginatedResult } from "@/types/pagination";
@@ -167,49 +167,39 @@ export async function addPartnerRequestAction(
     };
   }
 
+  // Check if a pending application already exists
+  const existingPending = await prisma.partnerRequest.findFirst({
+    where: {
+      status: "pending",
+      OR: [{ email: cleanEmail }, { phone: req.phone.trim() }],
+    },
+    select: { id: true },
+  });
+  if (existingPending) {
+    return {
+      success: false,
+      error: "এই ইমেইল অথবা মোবাইল নম্বর দিয়ে একটি পার্টনার আবেদন ইতিমধ্যে জমা রয়েছে এবং অ্যাডমিন পর্যালোচনায় আছে।",
+    };
+  }
+
   const id = `req_${crypto.randomUUID()}`;
-  const partnerId = `p_${crypto.randomUUID()}`;
-  const defaultPassword = hashPassword("123456");
 
   try {
-    const partnerSlug = await resolveUniquePartnerSlug(
-      prisma,
-      generatePartnerSlug(req.orgName)
-    );
-
-    const [data] = await prisma.$transaction([
-      prisma.partnerRequest.create({
-        data: {
-          id,
-          orgName: req.orgName,
-          category: req.category,
-          address: req.address,
-          discount: req.discount,
-          contactName: req.contactName || null,
-          phone: req.phone,
-          email: cleanEmail,
-          status: "pending",
-        },
-      }),
-      prisma.partner.create({
-        data: {
-          id: partnerId,
-          slug: partnerSlug,
-          name: req.orgName,
-          category: req.category,
-          address: req.address,
-          discount: req.discount,
-          phone: req.phone,
-          email: cleanEmail,
-          password: defaultPassword,
-          logoText: req.orgName.substring(0, 5),
-          isPartner: true,
-        },
-      }),
-    ]);
+    const data = await prisma.partnerRequest.create({
+      data: {
+        id,
+        orgName: req.orgName,
+        category: req.category,
+        address: req.address,
+        discount: req.discount,
+        contactName: req.contactName || null,
+        phone: req.phone,
+        email: cleanEmail,
+        status: "pending",
+      },
+    });
 
     updateTag("admin-stats");
-    updateTag(PARTNERS_TAG);
 
     broadcastAdminAlert({
       category: "partner_request",
@@ -228,7 +218,6 @@ export async function addPartnerRequestAction(
         address: req.address,
         discount: req.discount,
         requestId: id,
-        initialPassword: "123456",
       });
     } catch (mailError) {
       logger.error("[PARTNER APPLICATION] Failed to send confirmation email:", mailError);
@@ -259,22 +248,31 @@ export async function getPartnerRequestsAction(): Promise<PartnerRequest[]> {
   }
 }
 
+export interface PartnerRequestStatusResult {
+  success: boolean;
+  message?: string;
+  initialPassword?: string;
+  partnerEmail?: string;
+  partnerPhone?: string;
+  partnerName?: string;
+}
+
 export async function updatePartnerRequestStatusAction(
   id: string,
   status: "approved" | "rejected"
-): Promise<boolean> {
+): Promise<PartnerRequestStatusResult> {
   if (!(await verifyPartnerRequestAdmin())) {
     logger.warn("Unauthorized attempt to update partner request status");
-    return false;
+    return { success: false, message: "অননুমোদিত অ্যাক্সেস।" };
   }
 
   try {
     if (status === "approved") {
       const partnerId = `p_${crypto.randomUUID()}`;
-      const defaultPassword = hashPassword("123456");
-      let approvedPartnerInfo: { email: string; orgName: string; phone: string } | null = null;
+      const initialRawPassword = generateSecurePassword(10);
+      const defaultPassword = hashPassword(initialRawPassword);
 
-      const success = await prisma.$transaction(async (tx) => {
+      const txResult = await prisma.$transaction(async (tx) => {
         // 1. Atomically update only if status is currently "pending"
         const updated = await tx.partnerRequest.updateMany({
           where: { id, status: "pending" },
@@ -283,7 +281,7 @@ export async function updatePartnerRequestStatusAction(
 
         if (updated.count === 0) {
           logger.warn(`Partner request ${id} cannot be approved: record not found or status is not pending`);
-          return false;
+          return null;
         }
 
         const req = await tx.partnerRequest.findUnique({
@@ -300,7 +298,7 @@ export async function updatePartnerRequestStatusAction(
 
         if (!req) {
           logger.error(`Partner request ${id} unexpectedly missing after status update`);
-          return false;
+          return null;
         }
 
         const partnerEmail = req.email?.trim().toLowerCase() || null;
@@ -330,32 +328,61 @@ export async function updatePartnerRequestStatusAction(
               email: partnerEmail,
               password: defaultPassword,
               logoText: req.orgName.substring(0, 5),
+              isPartner: true,
+            },
+          });
+        } else {
+          await tx.partner.update({
+            where: { id: existingPartner.id },
+            data: {
+              password: defaultPassword,
+              isPartner: true,
             },
           });
         }
 
-        if (partnerEmail) {
-          approvedPartnerInfo = { email: partnerEmail, orgName: req.orgName, phone: req.phone };
-        }
-
-        return true;
+        return {
+          email: partnerEmail,
+          orgName: req.orgName,
+          phone: req.phone,
+        };
       });
 
-      if (!success) {
-        return false;
+      if (!txResult) {
+        return {
+          success: false,
+          message: "আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা অনুমোদন করা সম্ভব হয়নি।",
+        };
       }
 
-      if (approvedPartnerInfo) {
+      if (txResult.email) {
         try {
           await sendPartnerApprovalEmail({
-            to: (approvedPartnerInfo as { email: string; orgName: string; phone: string }).email,
-            orgName: (approvedPartnerInfo as { email: string; orgName: string; phone: string }).orgName,
-            phone: (approvedPartnerInfo as { email: string; orgName: string; phone: string }).phone,
+            to: txResult.email,
+            orgName: txResult.orgName,
+            phone: txResult.phone,
+            initialPassword: initialRawPassword,
           });
         } catch (emailError) {
           logger.error("[PARTNER APPROVAL] Failed to send approval email:", emailError);
         }
       }
+
+      try {
+        updateTag(PARTNERS_TAG);
+        updateTag("admin-stats");
+      } catch (err) {
+        logger.warn("Failed to revalidate partners cache tag:", err);
+      }
+
+      return {
+        success: true,
+        message: "অংশীদার আবেদন সফলভাবে অনুমোদিত হয়েছে!",
+        initialPassword: initialRawPassword,
+        partnerEmail: txResult.email || undefined,
+        partnerPhone: txResult.phone,
+        partnerName: txResult.orgName,
+      };
     } else {
       const updated = await prisma.partnerRequest.updateMany({
         where: { id, status: "pending" },
@@ -364,29 +391,31 @@ export async function updatePartnerRequestStatusAction(
 
       if (updated.count === 0) {
         logger.warn(`Partner request ${id} cannot be rejected: record not found or status is not pending`);
-        return false;
+        return {
+          success: false,
+          message: "আবেদনটি ইতিমধ্যে প্রক্রিয়া করা হয়েছে অথবা বাতিল করা সম্ভব হয়নি।",
+        };
       }
-    }
 
-    try {
-      updateTag(PARTNERS_TAG);
-      updateTag("admin-stats");
-    } catch (err) {
-      logger.warn("Failed to revalidate partners cache tag:", err);
-    }
+      try {
+        updateTag("admin-stats");
+      } catch (err) {
+        logger.warn("Failed to revalidate admin-stats cache tag:", err);
+      }
 
-    return true;
+      return { success: true, message: "আবেদনটি সফলভাবে বাতিল করা হয়েছে।" };
+    }
   } catch (error) {
     logger.error("Error in updatePartnerRequestStatusAction:", error);
-    return false;
+    return { success: false, message: "সার্ভার ত্রুটি।" };
   }
 }
 
-export async function approvePartnerRequestAction(id: string): Promise<boolean> {
+export async function approvePartnerRequestAction(id: string): Promise<PartnerRequestStatusResult> {
   return updatePartnerRequestStatusAction(id, "approved");
 }
 
-export async function rejectPartnerRequestAction(id: string): Promise<boolean> {
+export async function rejectPartnerRequestAction(id: string): Promise<PartnerRequestStatusResult> {
   return updatePartnerRequestStatusAction(id, "rejected");
 }
 

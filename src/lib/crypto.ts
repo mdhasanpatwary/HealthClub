@@ -1,8 +1,21 @@
 import { scryptSync, randomBytes, timingSafeEqual, createCipheriv, createDecipheriv } from "crypto";
 
-const ENCRYPTION_KEY = process.env.SESSION_SECRET
-  ? scryptSync(process.env.SESSION_SECRET, "healthclub_staff_salt", 32)
-  : Buffer.from("0123456789abcdef0123456789abcdef", "utf-8"); // 32-byte key
+/**
+ * Derives a 32-byte encryption key for legacy reversible credentials.
+ * Throws a critical error in production if SESSION_SECRET is not configured.
+ */
+function getEncryptionKey(): Buffer {
+  const secret = process.env.SESSION_SECRET;
+  if (secret && secret.trim().length >= 16) {
+    return scryptSync(secret, "healthclub_staff_salt", 32);
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "CRITICAL SECURITY CONFIGURATION ERROR: SESSION_SECRET is missing or insecure in production."
+    );
+  }
+  return Buffer.from("0123456789abcdef0123456789abcdef", "utf-8"); // 32-byte fallback key for dev only
+}
 
 /**
  * Encrypts a reversible credential text using AES-256-GCM.
@@ -10,7 +23,7 @@ const ENCRYPTION_KEY = process.env.SESSION_SECRET
  */
 export function encryptSecret(plainText: string): string {
   const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", ENCRYPTION_KEY, iv);
+  const cipher = createCipheriv("aes-256-gcm", getEncryptionKey(), iv);
   let encrypted = cipher.update(plainText, "utf8", "hex");
   encrypted += cipher.final("hex");
   const tag = cipher.getAuthTag().toString("hex");
@@ -29,7 +42,7 @@ export function decryptSecret(encryptedText: string): string | null {
     const parts = encryptedText.split(":");
     if (parts.length !== 4) return null;
     const [, ivHex, tagHex, cipherHex] = parts;
-    const decipher = createDecipheriv("aes-256-gcm", ENCRYPTION_KEY, Buffer.from(ivHex, "hex"));
+    const decipher = createDecipheriv("aes-256-gcm", getEncryptionKey(), Buffer.from(ivHex, "hex"));
     decipher.setAuthTag(Buffer.from(tagHex, "hex"));
     let decrypted = decipher.update(cipherHex, "hex", "utf8");
     decrypted += decipher.final("utf8");
@@ -37,6 +50,20 @@ export function decryptSecret(encryptedText: string): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Generates a cryptographically secure random password.
+ * Uses an unambiguous character set (excluding confusing characters like 0, O, 1, l, I).
+ */
+export function generateSecurePassword(length = 10): string {
+  const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz#$@!";
+  const bytes = randomBytes(length);
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password += chars[bytes[i] % chars.length];
+  }
+  return password;
 }
 
 /**

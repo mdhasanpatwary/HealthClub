@@ -227,11 +227,11 @@ function AdminPartnersContent() {
   };
 
   const handleResetPassword = async (p: Partner) => {
-    if (confirm(`আপনি কি "${p.name}" এর পাসওয়ার্ড ডিফল্ট "123456"-এ রিসেট করতে চান?`)) {
+    if (confirm(`আপনি কি "${p.name}" এর জন্য একটি নতুন নিরাপদ র্যান্ডম পাসওয়ার্ড তৈরি করতে চান?`)) {
       try {
-        const res = await resetPartnerPasswordByAdminAction(p.id, "123456");
+        const res = await resetPartnerPasswordByAdminAction(p.id);
         if (res.success) {
-          toast.success(res.message);
+          toast.success(res.message, { duration: 8000 });
         } else {
           toast.error(res.message || "পাসওয়ার্ড রিসেট করতে সমস্যা হয়েছে।");
         }

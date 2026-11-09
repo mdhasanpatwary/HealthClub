@@ -4,7 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { PartnerStaff, Transaction } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
-import { encryptSecret, decryptSecret } from "@/lib/crypto";
+import { hashPassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { TRANSACTION_SELECT_FIELDS, mapPrismaTransaction } from "@/lib/transactionFormat";
 
@@ -54,12 +54,8 @@ function toStaffModel(
     createdAt: Date;
     updatedAt: Date;
   },
-  stats?: { count?: number; bill?: number; saved?: number; plainPassword?: string }
+  stats?: { count?: number; bill?: number; saved?: number }
 ): PartnerStaff {
-  const plainPassword =
-    stats?.plainPassword ??
-    (staff.password?.startsWith("enc:") ? decryptSecret(staff.password) || undefined : undefined);
-
   return {
     id: staff.id,
     partnerId: staff.partnerId,
@@ -68,7 +64,6 @@ function toStaffModel(
     phone: staff.phone || undefined,
     deskName: staff.deskName,
     role: staff.role as "cashier" | "manager",
-    plainPassword,
     isActive: staff.isActive,
     createdAt: staff.createdAt.toISOString(),
     updatedAt: staff.updatedAt.toISOString(),
@@ -166,7 +161,7 @@ export async function createPartnerStaffAction(
       return { success: false, error: `"${normalizedUsername}" ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।` };
     }
 
-    const encryptedPassword = encryptSecret(password);
+    const hashedPassword = hashPassword(password);
     const staffId = `staff_${crypto.randomUUID().slice(0, 10)}`;
 
     const newStaff = await prisma.partnerStaff.create({
@@ -177,7 +172,7 @@ export async function createPartnerStaffAction(
         username: normalizedUsername,
         phone: phone || null,
         deskName,
-        password: encryptedPassword,
+        password: hashedPassword,
         role,
         isActive: true,
       },
@@ -185,7 +180,7 @@ export async function createPartnerStaffAction(
 
     return {
       success: true,
-      staff: toStaffModel(newStaff, { plainPassword: password, count: 0, bill: 0, saved: 0 }),
+      staff: toStaffModel(newStaff, { count: 0, bill: 0, saved: 0 }),
     };
   } catch (error) {
     logger.error("Error in createPartnerStaffAction:", error);
@@ -270,12 +265,12 @@ export async function resetPartnerStaffPasswordAction(
       return { success: false, message: "স্টাফ অ্যাকাউন্টটি খুঁজে পাওয়া যায়নি।" };
     }
 
-    const encryptedPassword = encryptSecret(newPassword);
+    const hashedPassword = hashPassword(newPassword);
 
     await prisma.partnerStaff.update({
       where: { id },
       data: {
-        password: encryptedPassword,
+        password: hashedPassword,
         updatedAt: new Date(),
       },
     });

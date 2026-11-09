@@ -101,23 +101,15 @@ export async function loginPartnerAction(
     });
 
     if (partnerData) {
-      const isValid = partnerData.password
-        ? verifyPassword(password, partnerData.password)
-        : password === "123456";
+      if (!partnerData.password) {
+        return {
+          success: false,
+          error: "এই পার্টনার অ্যাকাউন্টের কোনো পাসওয়ার্ড সেট করা নেই। পাসওয়ার্ড রিসেট করুন অথবা হেলথ ক্লাব অ্যাডমিনের সাথে যোগাযোগ করুন।",
+        };
+      }
 
+      const isValid = verifyPassword(password, partnerData.password);
       if (isValid) {
-        if (!partnerData.password) {
-          try {
-            await prisma.partner.update({
-              where: { id: partnerData.id },
-              data: { password: hashPassword("123456") },
-              select: { id: true },
-            });
-          } catch (e) {
-            logger.warn("Failed to auto-persist partner default password:", e);
-          }
-        }
-
         resetRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
         await setSessionUser(partnerData.id, "partner");
         return { success: true, partner: toPartner(partnerData) };
@@ -169,6 +161,18 @@ export async function loginPartnerAction(
 
       const isValid = verifyPassword(password, staffData.password);
       if (isValid && staffData.partner) {
+        // Upgrade legacy reversible AES encryption to secure one-way scrypt hash
+        if (staffData.password.startsWith("enc:")) {
+          try {
+            await prisma.partnerStaff.update({
+              where: { id: staffData.id },
+              data: { password: hashPassword(password) },
+            });
+          } catch (e) {
+            logger.error("Failed to rehash legacy staff password:", e);
+          }
+        }
+
         resetRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
         await setSessionUser(staffData.partnerId, "partner_staff", {
           staffId: staffData.id,
@@ -222,16 +226,18 @@ export async function changePartnerPasswordAction(
     });
     if (!partner) return { success: false, message: "পার্টনার খুঁজে পাওয়া যায়নি।" };
 
-    const isValid = partner.password
-      ? verifyPassword(currentPassword, partner.password)
-      : currentPassword === "123456";
+    if (!partner.password) {
+      return {
+        success: false,
+        message: "আপনার অ্যাকাউন্টে পূর্বে কোনো পাসওয়ার্ড সংরক্ষিত ছিল না। অনুগ্রহ করে 'পাসওয়ার্ড ভুলে গেছেন' বিকল্প ব্যবহার করে নতুন পাসওয়ার্ড সেট করুন।",
+      };
+    }
 
+    const isValid = verifyPassword(currentPassword, partner.password);
     if (!isValid) {
       return {
         success: false,
-        message: partner.password
-          ? "বর্তমান পাসওয়ার্ডটি সঠিক নয়।"
-          : "বর্তমান ডিফল্ট পাসওয়ার্ড (123456) সঠিক নয়।",
+        message: "বর্তমান পাসওয়ার্ডটি সঠিক নয়।",
       };
     }
 

@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { Member, PublicMemberVerification, Transaction } from "@/services/db";
-import { hashPassword } from "@/lib/crypto";
+import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { getSessionUser, setSessionUser } from "@/lib/session";
 import { sendWelcomeEmail } from "@/lib/mail";
 import { logger } from "@/lib/logger";
@@ -63,26 +63,44 @@ export async function addMemberAction(
     }
   }
 
-  if (member.email && member.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+  const normalizedEmail = member.email ? member.email.trim().toLowerCase() : null;
+  const normalizedPhone = member.phone ? member.phone.trim() : "";
+  const rootAdminEmail = ADMIN_EMAIL.trim().toLowerCase();
+
+  if (normalizedEmail && normalizedEmail === rootAdminEmail) {
     return { error: "এই ইমেইল অ্যাড্রেসটি দিয়ে সাধারণ অ্যাকাউন্ট তৈরি করা যাবে না।" };
   }
 
   try {
+    const existingAdmin = await prisma.adminUser.findFirst({
+      where: {
+        OR: [
+          { phone: normalizedPhone },
+          ...(normalizedEmail ? [{ email: normalizedEmail }] : []),
+        ],
+      },
+      select: { id: true },
+    });
+
+    if (existingAdmin) {
+      return { error: "এই ইমেইল বা মোবাইল নম্বরটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।" };
+    }
+
     const existingMember = await prisma.member.findFirst({
       where: {
         OR: [
-          { phone: member.phone },
-          ...(member.email ? [{ email: member.email }] : []),
+          { phone: normalizedPhone },
+          ...(normalizedEmail ? [{ email: { equals: normalizedEmail, mode: "insensitive" as const } }] : []),
         ],
       },
       select: { phone: true, email: true },
     });
 
     if (existingMember) {
-      if (existingMember.phone === member.phone) {
+      if (existingMember.phone === normalizedPhone) {
         return { error: "এই মোবাইল নম্বরটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।" };
       }
-      if (member.email && existingMember.email?.toLowerCase() === member.email.toLowerCase()) {
+      if (normalizedEmail && existingMember.email?.trim().toLowerCase() === normalizedEmail) {
         return { error: "এই ইমেইল অ্যাড্রেসটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।" };
       }
     }
@@ -92,7 +110,14 @@ export async function addMemberAction(
   }
 
 
-  const rawPassword = member.password || "123456";
+  let rawPassword = member.password?.trim();
+  if (!rawPassword || rawPassword.length < 6) {
+    if (isAdmin) {
+      rawPassword = generateSecurePassword(10);
+    } else {
+      return { error: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।" };
+    }
+  }
   const hashedPassword = hashPassword(rawPassword);
 
   // If Admin is adding a member directly, insert into database immediately as verified
@@ -109,8 +134,8 @@ export async function addMemberAction(
         data: {
           id: newId,
           name: member.name,
-          phone: member.phone,
-          email: member.email || null,
+          phone: normalizedPhone,
+          email: normalizedEmail,
           password: hashedPassword,
           tier: member.tier,
           status: "active",
@@ -169,8 +194,8 @@ export async function addMemberAction(
       data: {
         id: newId,
         name: member.name,
-        phone: member.phone,
-        email: member.email ? member.email.trim().toLowerCase() : null,
+        phone: normalizedPhone,
+        email: normalizedEmail,
         password: hashedPassword,
         tier: member.tier,
         status: initialStatus,

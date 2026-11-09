@@ -72,7 +72,8 @@ function PaymentForm() {
         } else if (cachedUser && (cachedUser.id === targetMemberId || !targetMemberId)) {
           setMember(cachedUser);
         } else {
-          toast.error("মেম্বার তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার নিবন্ধন করুন।");
+          toast.error("পেমেন্ট করতে অনুগ্রহ করে লগইন করুন অথবা পুনরায় নিবন্ধন করুন।");
+          router.replace("/login");
         }
       } catch {
         if (isMounted) {
@@ -92,7 +93,7 @@ function PaymentForm() {
     return () => {
       isMounted = false;
     };
-  }, [paramMemberId]);
+  }, [paramMemberId, router]);
 
   const handleCopyNumber = () => {
     navigator.clipboard.writeText(paymentSettings.bkashPersonal);

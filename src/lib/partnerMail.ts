@@ -1,5 +1,6 @@
 import { sendWithRetry, smtpUser, smtpPassword } from "@/lib/mail";
 import { logger } from "@/lib/logger";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export interface PartnerApplicationConfirmationEmailOptions {
   to: string;
@@ -10,8 +11,6 @@ export interface PartnerApplicationConfirmationEmailOptions {
   address: string;
   discount: string;
   requestId: string;
-  loginUrl?: string;
-  initialPassword?: string;
 }
 
 export async function sendPartnerApplicationConfirmationEmail(
@@ -31,14 +30,11 @@ export async function sendPartnerApplicationConfirmationEmail(
   };
   const categoryBn = categoryMap[category] || category;
   const trackingId = requestId.slice(-8).toUpperCase();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://healthclubfeni.com";
-  const loginUrl = options.loginUrl || `${siteUrl}/login/partner`;
-  const defaultPassword = options.initialPassword || "123456";
 
   const mailOptions = {
     from: `"হেলথ ক্লাব (Health Club)" <${smtpUser}>`,
     to,
-    subject: `হেলথ ক্লাব পার্টনারশিপ আবেদন প্রাপ্তি ও লগইন তথ্য — ${orgName}`,
+    subject: `হেলথ ক্লাব পার্টনারশিপ আবেদন প্রাপ্তি — ${orgName} (ট্র্যাকিং: #${trackingId})`,
     html: `
 <!DOCTYPE html>
 <html lang="bn">
@@ -79,50 +75,23 @@ export async function sendPartnerApplicationConfirmationEmail(
             হেলথ ক্লাবের পার্টনার নেটওয়ার্কে যুক্ত হওয়ার আগ্রহ প্রকাশের জন্য ধন্যবাদ। <strong>${orgName}</strong>-এর পার্টনারশিপ আবেদনটি সফলভাবে গৃহীত হয়েছে।
           </p>
 
-          <!-- Partner Panel Login Card (Full Width, Mobile First) -->
-          <div style="border: 2px solid #16a34a; border-radius: 10px; background-color: #f0fdf4; padding: 16px; margin: 0 0 20px 0;">
+          <!-- Next Steps & Review Status Box -->
+          <div style="border: 1px solid #bbf7d0; border-radius: 10px; background-color: #f0fdf4; padding: 16px; margin: 0 0 20px 0;">
             <div style="font-weight: 700; font-size: 15px; color: #15803d; margin-bottom: 8px;">
-              🔐 পার্টনার প্যানেল লগইন তথ্য
+              📋 আবেদন পরবর্তী কার্যক্রম ও অনুমোদন প্রক্রিয়া
             </div>
-            <div style="font-size: 13px; color: #334155; margin-bottom: 12px; line-height: 1.5;">
-              আপনার প্রতিষ্ঠানের জন্য পার্টনার অ্যাকাউন্ট প্রস্তুত করা হয়েছে। আপনি নিচের তথ্য ব্যবহার করে এখনই পার্টনার পোর্টালে লগইন করতে পারবেন:
+            <div style="font-size: 13px; color: #334155; line-height: 1.6; margin-bottom: 12px;">
+              আপনার আবেদনটি বর্তমানে আমাদের অ্যাডমিন টিমের বিবেচনাধীন রয়েছে। অনুমোদন প্রক্রিয়া সম্পন্ন করতে নিচের ধাপগুলো অনুসৃত হবে:
             </div>
-
-            <!-- Credentials Box -->
-            <div style="background-color: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
-              <div style="margin-bottom: 10px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">লগইন আইডি / ইউজারনেম:</span>
-                <div style="font-size: 14px; color: #0f172a; font-weight: 700; font-family: monospace; word-break: break-all; margin-top: 2px;">
-                  ${to}
-                </div>
-                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">(অথবা মোবাইল নম্বর: <strong>${phone}</strong>)</div>
+            <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 8px; font-size: 13px; color: #334155; line-height: 1.55;">
+              <div style="margin-bottom: 8px;">
+                <strong>১. লাইসেন্স ও চুক্তি যাচাই:</strong> হেলথ ক্লাবের প্রতিনিধি ২৪ ঘণ্টার মধ্যে যোগাযোগ করে তথ্য ও সমঝোতা চুক্তি (MoU) নিশ্চিত করবেন।
               </div>
-
+              <div style="margin-bottom: 8px;">
+                <strong>২. অফিশিয়াল পার্টনার অনুমোদন:</strong> অ্যাডমিন প্যানেল থেকে আবেদনটি অনুমোদিত হওয়ার সাথে সাথে আপনার প্রতিষ্ঠানটি হেলথ ক্লাব পার্টনার ডিরেক্টরিতে লাইভ প্রদর্শিত হবে।
+              </div>
               <div>
-                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">প্রাথমিক পাসওয়ার্ড:</span>
-                <div style="margin-top: 2px;">
-                  <code style="display: inline-block; font-size: 16px; font-weight: 700; color: #0f172a; background-color: #f1f5f9; padding: 3px 10px; border-radius: 6px; letter-spacing: 1px;">${defaultPassword}</code>
-                </div>
-              </div>
-            </div>
-
-            <!-- Password Reset Warning Banner -->
-            <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 12px; border-radius: 0 6px 6px 0; margin-bottom: 14px;">
-              <div style="font-size: 12px; font-weight: 700; color: #b91c1c;">
-                ⚠️ পাসওয়ার্ড পরিবর্তন / রিসেটের জরুরি নির্দেশনা:
-              </div>
-              <div style="font-size: 12px; color: #7f1d1d; line-height: 1.45; margin-top: 3px;">
-                নিরাপত্তার স্বার্থে পার্টনার পোর্টালে প্রথমবার লগইন করার পর অবিলম্বে ড্যাশবোর্ডের <strong>"প্রোফাইল ও পাসওয়ার্ড সেটিংস"</strong> থেকে অথবা লগইন পেজের <strong>"পাসওয়ার্ড ভুলে গেছেন?"</strong> লিংক ব্যবহার করে পাসওয়ার্ড পরিবর্তন করে নিন।
-              </div>
-            </div>
-
-            <!-- Login Action Button -->
-            <div style="text-align: center;">
-              <a href="${loginUrl}" style="display: block; width: 100%; box-sizing: border-box; background-color: #16a34a; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 12px 16px; border-radius: 8px; text-align: center;">
-                পার্টনার পোর্টালে লগইন করুন &rarr;
-              </a>
-              <div style="font-size: 11px; color: #64748b; margin-top: 6px; word-break: break-all;">
-                সরাসরি লিংক: <a href="${loginUrl}" style="color: #16a34a;">${loginUrl}</a>
+                <strong>৩. লগইন ক্রেডেনশিয়াল প্রদান:</strong> অনুমোদন সম্পন্ন হওয়ামাত্রই আপনার এই ইমেইলে অফিশিয়াল পার্টনার ড্যাশবোর্ডের সুরক্ষিত লগইন আইডি ও পাসওয়ার্ড স্বয়ংক্রিয়ভাবে পাঠিয়ে দেওয়া হবে।
               </div>
             </div>
           </div>
@@ -225,9 +194,9 @@ export async function sendPartnerApprovalEmail(
     return true;
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://healthclubfeni.com";
+  const siteUrl = SITE_URL;
   const loginUrl = options.loginUrl || `${siteUrl}/login/partner`;
-  const defaultPassword = options.initialPassword || "123456";
+  const defaultPassword = options.initialPassword || "(পাসওয়ার্ড রিসেটের মাধ্যমে নতুন পাসওয়ার্ড সেট করুন)";
 
   const mailOptions = {
     from: `"হেলথ ক্লাব (Health Club)" <${smtpUser}>`,
@@ -269,28 +238,28 @@ export async function sendPartnerApprovalEmail(
             অভিনন্দন <strong>${orgName}</strong>,
           </p>
           <p style="font-size: 14px; margin: 0 0 18px 0; color: #334155;">
-            আপনার প্রতিষ্ঠানের পার্টনারশিপ আবেদনটি হেলথ ক্লাব কর্তৃপক্ষ কর্তৃক অনুমোদিত হয়েছে। এখন থেকে আপনি আমাদের পার্টনার পোর্টালে লগইন করে সেবা প্রদান ও মেম্বার ভেরিফিকেশন পরিচালনা করতে পারবেন।
+            আপনার প্রতিষ্ঠানের পার্টনারশিপ আবেদনটি হেলথ ক্লাব কর্তৃপক্ষ কর্তৃক অনুমোদিত হয়েছে। এখন থেকে আপনার প্রতিষ্ঠানটি হেলথ ক্লাব পার্টনার ডিরেক্টরিতে সক্রিয় রয়েছে এবং আপনি ডেডিকেটেড পার্টনার ড্যাশবোর্ডে লগইন করে ডিজিটাল সেবা পরিচালনা করতে পারবেন।
           </p>
 
           <!-- Login Details Card -->
           <div style="border: 2px solid #16a34a; border-radius: 10px; background-color: #f0fdf4; padding: 16px; margin: 0 0 20px 0;">
             <div style="font-weight: 700; font-size: 15px; color: #15803d; margin-bottom: 8px;">
-              🔐 আপনার লগইন ক্রেডেনশিয়াল
+              🔐 আপনার অফিশিয়াল লগইন ক্রেডেনশিয়াল
             </div>
 
             <div style="background-color: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
               <div style="margin-bottom: 10px;">
-                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">লগইন আইডি:</span>
+                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">লগইন আইডি / ইউজারনেম:</span>
                 <div style="font-size: 14px; color: #0f172a; font-weight: 700; font-family: monospace; word-break: break-all; margin-top: 2px;">
                   ${to}
                 </div>
-                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">(অথবা মোবাইল নম্বর: <strong>${phone}</strong>)</div>
+                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">(অথবা নিবন্ধিত মোবাইল নম্বর: <strong>${phone}</strong>)</div>
               </div>
 
               <div>
-                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">পাসওয়ার্ড:</span>
+                <span style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">প্রাথমিক পাসওয়ার্ড:</span>
                 <div style="margin-top: 2px;">
-                  <code style="display: inline-block; font-size: 16px; font-weight: 700; color: #0f172a; background-color: #f1f5f9; padding: 3px 10px; border-radius: 6px; letter-spacing: 1px;">${defaultPassword}</code>
+                  <code style="display: inline-block; font-size: 16px; font-weight: 700; color: #0f172a; background-color: #f1f5f9; padding: 4px 10px; border-radius: 6px; letter-spacing: 1.5px; font-family: monospace;">${defaultPassword}</code>
                 </div>
               </div>
             </div>
@@ -298,10 +267,10 @@ export async function sendPartnerApprovalEmail(
             <!-- Password Reset Warning Banner -->
             <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 12px; border-radius: 0 6px 6px 0; margin-bottom: 14px;">
               <div style="font-size: 12px; font-weight: 700; color: #b91c1c;">
-                ⚠️ পাসওয়ার্ড পরিবর্তনের নির্দেশনা:
+                ⚠️ পাসওয়ার্ড পরিবর্তনের জরুরি নির্দেশনা:
               </div>
               <div style="font-size: 12px; color: #7f1d1d; line-height: 1.45; margin-top: 3px;">
-                নিরাপত্তার স্বার্থে পার্টনার পোর্টালে প্রথমবার লগইন করার পর অবিলম্বে ড্যাশবোর্ডের "প্রোফাইল ও পাসওয়ার্ড সেটিংস" থেকে পাসওয়ার্ড পরিবর্তন করে নিন।
+                নিরাপত্তার স্বার্থে পার্টনার পোর্টালে প্রথমবার লগইন করার পর অবিলম্বে ড্যাশবোর্ডের <strong>"প্রোফাইল ও পাসওয়ার্ড সেটিংস"</strong> থেকে পাসওয়ার্ড পরিবর্তন করে নিন।
               </div>
             </div>
 
@@ -310,10 +279,27 @@ export async function sendPartnerApprovalEmail(
                 পার্টনার পোর্টালে লগইন করুন &rarr;
               </a>
               <div style="font-size: 11px; color: #64748b; margin-top: 6px; word-break: break-all;">
-                সরাসরি লিংক: <a href="${loginUrl}" style="color: #16a34a;">${loginUrl}</a>
+                সরাসরি লগইন লিংক: <a href="${loginUrl}" style="color: #16a34a;">${loginUrl}</a>
               </div>
             </div>
           </div>
+
+          <!-- Quick Start Guide -->
+          <div style="border: 1px solid #e2e8f0; border-radius: 8px; background-color: #f8fafc; padding: 14px; margin-bottom: 18px;">
+            <div style="font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 8px;">
+              🚀 পার্টনার পোর্টালে আপনার প্রথম করণীয়:
+            </div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #475569; line-height: 1.6;">
+              <li style="margin-bottom: 4px;"><strong>পাসওয়ার্ড পরিবর্তন:</strong> ড্যাশবোর্ডের <em>"প্রোফাইল সেটিংস"</em> থেকে সুরক্ষিত নতুন পাসওয়ার্ড সেট করুন।</li>
+              <li style="margin-bottom: 4px;"><strong>কাউন্টার স্টাফ তৈরি:</strong> রিসেপশন ও বিলিং কাউন্টারের কর্মীদের জন্য <em>"কাউন্টার স্টাফ"</em> ট্যাব থেকে আলাদা সাব-অ্যাকাউন্ট তৈরি করুন।</li>
+              <li><strong>মেম্বার ভেরিফিকেশন:</strong> রোগীরা হেলথ ক্লাব মেম্বারশিপ কার্ড দেখালে পোর্টাল থেকে কিউআর কোড স্ক্যান করে চুক্তিবদ্ধ ১০-৩০% মেম্বার ছাড় নিশ্চিত করুন।</li>
+            </ul>
+          </div>
+
+          <!-- Support Contact -->
+          <p style="font-size: 12px; color: #64748b; line-height: 1.5; margin: 0 0 16px 0; text-align: center;">
+            যেকোনো সহায়তায় পার্টনার হেল্পলাইন: <strong style="color: #0f172a;">+৮৮০ ১৮৮৬৭৬৩৮৪৯</strong> (সকাল ৯:০০ - রাত ৯:০০)
+          </p>
         </td>
       </tr>
 
