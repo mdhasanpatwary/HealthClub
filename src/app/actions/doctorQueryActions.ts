@@ -146,22 +146,23 @@ export async function getDoctorImageAction(id: string): Promise<string | null> {
 /**
  * Cached single doctor query at the Vercel Edge / Next.js Data Cache.
  * Eliminates repeat PostgreSQL round-trips and egress leaks on profile routes.
+ * Uses granular tags so updating one doctor does not purge the whole doctor directory.
  */
-const fetchDbDoctorByIdOrSlug = unstable_cache(
-  async (
-    idOrSlug: string
-  ): Promise<(Doctor & { partner?: Partner | null }) | null> => {
-    try {
-      if (!prisma?.doctor || !idOrSlug) {
-        return null;
-      }
-
-      let decoded = idOrSlug;
+const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
+  const normalizedKey = (idOrSlug || "").trim().toLowerCase();
+  return unstable_cache(
+    async (): Promise<(Doctor & { partner?: Partner | null }) | null> => {
       try {
-        decoded = decodeURIComponent(idOrSlug);
-      } catch {
-        // Keep original
-      }
+        if (!prisma?.doctor || !idOrSlug) {
+          return null;
+        }
+
+        let decoded = idOrSlug;
+        try {
+          decoded = decodeURIComponent(idOrSlug);
+        } catch {
+          // Keep original
+        }
 
       const normalizedKey = decoded.toLowerCase().trim();
       const canonicalFromResolver = resolveCanonicalDoctorSlug(idOrSlug);
@@ -261,9 +262,10 @@ const fetchDbDoctorByIdOrSlug = unstable_cache(
       return null;
     }
   },
-  ["single-doctor-by-id-or-slug-v4"],
-  { revalidate: false, tags: [DOCTORS_TAG] }
-);
+  ["single-doctor-by-id-or-slug-v5", normalizedKey],
+  { revalidate: false, tags: [DOCTORS_TAG, `doctor-${normalizedKey}`] }
+  )();
+};
 
 /**
  * Fetch single doctor by ID or Slug with partner hospital details.
@@ -275,8 +277,7 @@ const fetchDoctorByIdCached = cache(
     idOrSlug: string
   ): Promise<(Doctor & { partner?: Partner | null }) | null> => {
     if (!idOrSlug) return null;
-    const normalizedKey = idOrSlug.trim().toLowerCase();
-    return fetchDbDoctorByIdOrSlug(normalizedKey);
+    return fetchDbDoctorByIdOrSlug(idOrSlug);
   }
 );
 

@@ -111,11 +111,13 @@ globalWithKey.prisma = prisma;
 
 /**
  * Executes a database operation with automatic retry on transient connection timeouts.
+ * In production serverless runtime, limits to 1 retry (2 total attempts) with a short 250ms backoff
+ * to prevent cascading connection delays and keep execution well under Vercel function limits.
  */
 export async function withDbRetry<T>(
   operation: () => Promise<T>,
-  retries = 2,
-  delayMs = 500
+  retries = isProduction ? 1 : 2,
+  delayMs = isProduction ? 250 : 500
 ): Promise<T> {
   let attempt = 0;
   while (true) {

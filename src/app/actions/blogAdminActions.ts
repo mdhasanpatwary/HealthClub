@@ -96,27 +96,28 @@ export const getAllBlogSlugsAction = unstable_cache(
   { revalidate: false, tags: [BLOG_POSTS_TAG] }
 );
 
-const fetchDbBlogPostBySlug = unstable_cache(
-  async (normalizedSlug: string): Promise<BlogPost | null> => {
-    try {
-      const dbPost = await withDbRetry(() =>
-        prisma.blogPost.findUnique({
-          where: { slug: normalizedSlug },
-        })
-      );
+const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
+  unstable_cache(
+    async (): Promise<BlogPost | null> => {
+      try {
+        const dbPost = await withDbRetry(() =>
+          prisma.blogPost.findUnique({
+            where: { slug: normalizedSlug },
+          })
+        );
 
-      if (dbPost) {
-        return mapDbRowToBlogPost(dbPost);
+        if (dbPost) {
+          return mapDbRowToBlogPost(dbPost);
+        }
+      } catch (err) {
+        logger.error(`Error fetching blog post by slug from DB: ${normalizedSlug}`, err);
       }
-    } catch (err) {
-      logger.error(`Error fetching blog post by slug from DB: ${normalizedSlug}`, err);
-    }
 
-    return null;
-  },
-  ["single-blog-post-by-slug-v2"],
-  { revalidate: false, tags: [BLOG_POSTS_TAG] }
-);
+      return null;
+    },
+    ["single-blog-post-by-slug-v3", normalizedSlug],
+    { revalidate: false, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
+  )();
 
 /**
  * Fetch full blog post by slug from database (with static fallback).
@@ -134,13 +135,6 @@ export const getBlogPostBySlugAction = cache(
     const dbPost = await fetchDbBlogPostBySlug(targetSlug);
     if (dbPost) {
       return dbPost;
-    }
-
-    if (raw !== normalized && targetSlug === normalized) {
-      const rawDbPost = await fetchDbBlogPostBySlug(raw);
-      if (rawDbPost) {
-        return rawDbPost;
-      }
     }
 
     return (
@@ -187,43 +181,50 @@ export async function getRelatedBlogPostCardsAction(
   limit = 3
 ): Promise<BlogPostCardItem[]> {
   try {
-    // 1. If curated relatedSlugs provided, query strictly those slugs
-    if (relatedSlugs && relatedSlugs.length > 0) {
-      const dbCurated = await withDbRetry(() =>
-        prisma.blogPost.findMany({
-          where: {
-            slug: { in: relatedSlugs },
-            NOT: { slug: currentSlug },
-          },
-          select: BLOG_CARD_SELECT_FIELDS,
-          take: limit,
-        })
-      );
-      if (dbCurated && dbCurated.length > 0) {
-        return dbCurated.map(mapDbCardRowToItem);
-      }
-    }
+    const allCards = await getAllBlogPostCardsAction();
+    if (allCards && allCards.length > 0) {
+      const candidates: BlogPostCardItem[] = [];
+      const seen = new Set<string>([currentSlug]);
 
-    // 2. Query same category posts
-    const sameCategory = await withDbRetry(() =>
-      prisma.blogPost.findMany({
-        where: {
-          category,
-          NOT: { slug: currentSlug },
-        },
-        select: BLOG_CARD_SELECT_FIELDS,
-        take: limit,
-        orderBy: { publishedDate: "desc" },
-      })
-    );
-    if (sameCategory && sameCategory.length > 0) {
-      return sameCategory.map(mapDbCardRowToItem);
+      // 1. Curated relatedSlugs (DB + static unified in cached cards)
+      if (relatedSlugs && relatedSlugs.length > 0) {
+        for (const slug of relatedSlugs) {
+          if (!seen.has(slug)) {
+            const match = allCards.find((c) => c.slug === slug);
+            if (match) {
+              candidates.push(match);
+              seen.add(slug);
+              if (candidates.length >= limit) return candidates;
+            }
+          }
+        }
+      }
+
+      // 2. Same category posts
+      for (const card of allCards) {
+        if (!seen.has(card.slug) && card.category === category) {
+          candidates.push(card);
+          seen.add(card.slug);
+          if (candidates.length >= limit) return candidates;
+        }
+      }
+
+      // 3. Fallback to other high-ranking cards if needed
+      for (const card of allCards) {
+        if (!seen.has(card.slug)) {
+          candidates.push(card);
+          seen.add(card.slug);
+          if (candidates.length >= limit) return candidates;
+        }
+      }
+
+      if (candidates.length > 0) return candidates;
     }
   } catch (err) {
-    logger.warn("Error fetching related blog post cards from DB, falling back to static:", err);
+    logger.warn("Error resolving related cards from cached cards action:", err);
   }
 
-  // 3. Static fallback: map static related posts to cards without reading DB or Data Cache
+  // 4. Static fallback
   const staticRelated = getRelatedBlogPosts(currentSlug, limit);
   return staticRelated.map(mapSingleStaticPostToCard);
 }
@@ -386,14 +387,12 @@ export async function saveBlogPostAction(data: unknown) {
       create: rowData,
     });
 
-    updateTag(BLOG_POSTS_TAG);
+    updateTag(`blog-post-${post.slug}`);
     updateTag(BLOG_CARDS_TAG);
     updateTag("admin-stats");
     revalidatePath("/blog");
     revalidatePath(`/blog/${post.slug}`);
     revalidatePath("/admin/blogs");
-    // Removed: revalidatePath("/") and revalidatePath("/sitemap.xml") — homepage is force-static
-    // and sitemap uses tag-based cache; these were causing unnecessary ISR reads.
 
     // Immediately ping search engines (Bing, Yandex, IndexNow network)
     notifyBlogUpdatedToIndexNow(post.slug).catch((indexNowErr) => {
@@ -427,13 +426,12 @@ export async function deleteBlogPostAction(slug: string) {
       logger.warn(`Could not delete from DB table blog_posts: ${normalizedSlug}`, dbErr);
     }
 
-    updateTag(BLOG_POSTS_TAG);
+    updateTag(`blog-post-${normalizedSlug}`);
     updateTag(BLOG_CARDS_TAG);
     updateTag("admin-stats");
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/admin/blogs");
-    // Removed: revalidatePath("/") and revalidatePath("/sitemap.xml") — unnecessary ISR reads.
 
     // Immediately notify search engines of removal and directory updates
     submitUrlsToIndexNow([

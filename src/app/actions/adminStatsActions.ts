@@ -100,43 +100,85 @@ const getCachedAdminStats = unstable_cache(
           products_count: bigint;
           staff_count: bigint;
         }>
-      >`SELECT
-          (SELECT COUNT(*) FROM members) AS total_members,
-          (SELECT COUNT(*) FROM members WHERE status = 'active') AS active_members,
-          (SELECT COUNT(*) FROM members WHERE status = 'inactive') AS inactive_members,
-          (SELECT COUNT(*) FROM members WHERE status NOT IN ('active', 'inactive') OR status IS NULL) AS pending_members,
-          (SELECT COUNT(*) FROM members WHERE tier != 'premium' OR tier IS NULL) AS founding_members,
-          (SELECT COUNT(*) FROM members WHERE tier = 'premium') AS premium_members,
-          (SELECT COUNT(*) FROM members WHERE status = 'active' AND expiry_date >= ${now} AND expiry_date <= ${in30Days}) AS expiring_members,
-          (SELECT COUNT(*) FROM members WHERE COALESCE(created_at, joined_date) >= ${startOfMonth}) AS new_members_this_month,
-          (SELECT COUNT(*) FROM partners) AS partner_count,
-          (SELECT COUNT(*) FROM partners WHERE LOWER(TRIM(category)) = 'hospital') AS partner_hospitals,
-          (SELECT COUNT(*) FROM partners WHERE LOWER(TRIM(category)) = 'diagnostic') AS partner_diagnostics,
-          (SELECT COUNT(*) FROM partners WHERE LOWER(TRIM(category)) = 'pharmacy') AS partner_pharmacies,
+      >`WITH
+          m_stats AS (
+            SELECT
+              COUNT(*) AS total_members,
+              COUNT(*) FILTER (WHERE status = 'active') AS active_members,
+              COUNT(*) FILTER (WHERE status = 'inactive') AS inactive_members,
+              COUNT(*) FILTER (WHERE status NOT IN ('active', 'inactive') OR status IS NULL) AS pending_members,
+              COUNT(*) FILTER (WHERE tier != 'premium' OR tier IS NULL) AS founding_members,
+              COUNT(*) FILTER (WHERE tier = 'premium') AS premium_members,
+              COUNT(*) FILTER (WHERE status = 'active' AND expiry_date >= ${now} AND expiry_date <= ${in30Days}) AS expiring_members,
+              COUNT(*) FILTER (WHERE COALESCE(created_at, joined_date) >= ${startOfMonth}) AS new_members_this_month,
+              COUNT(*) FILTER (WHERE renewal_status = 'pending') AS pending_renewals,
+              COUNT(*) FILTER (WHERE tier = 'premium' AND status = 'active' AND expiry_date >= ${now}) AS active_premium_count,
+              COUNT(*) FILTER (WHERE tier IN ('founding', 'free') AND status = 'active' AND expiry_date >= ${now}) AS active_founding_count,
+              COUNT(*) FILTER (WHERE expiry_date > (joined_date + INTERVAL '1 year') OR renewal_status = 'approved') AS total_renewed_count
+            FROM members
+          ),
+          p_stats AS (
+            SELECT
+              COUNT(*) AS partner_count,
+              COUNT(*) FILTER (WHERE LOWER(TRIM(category)) = 'hospital') AS partner_hospitals,
+              COUNT(*) FILTER (WHERE LOWER(TRIM(category)) = 'diagnostic') AS partner_diagnostics,
+              COUNT(*) FILTER (WHERE LOWER(TRIM(category)) = 'pharmacy') AS partner_pharmacies
+            FROM partners
+          ),
+          t_stats AS (
+            SELECT
+              COUNT(*) AS total_transactions,
+              COUNT(*) FILTER (WHERE COALESCE(date, created_at) >= ${startOfMonth}) AS this_month_transactions,
+              COALESCE(SUM(saved), 0) AS total_saved,
+              COALESCE(SUM(saved) FILTER (WHERE COALESCE(date, created_at) >= ${startOfMonth}), 0) AS this_month_saved
+            FROM transactions
+          ),
+          pwa_stats AS (
+            SELECT
+              COUNT(*) FILTER (WHERE is_standalone = TRUE) AS pwa_installs,
+              COUNT(*) FILTER (WHERE is_standalone = TRUE AND last_active_at >= ${past30Days}) AS pwa_active
+            FROM pwa_installations
+          ),
+          d_stats AS (
+            SELECT
+              COUNT(*) AS doctors_count,
+              COUNT(*) FILTER (WHERE is_active = TRUE) AS active_doctors_count,
+              COUNT(*) FILTER (WHERE is_active = FALSE) AS pending_doctors_count
+            FROM doctors
+          ),
+          bd_stats AS (
+            SELECT
+              COUNT(*) AS emergency_donors_count,
+              COUNT(*) FILTER (WHERE status = 'pending') AS pending_donors_count
+            FROM blood_donors
+          ),
+          amb_stats AS (
+            SELECT
+              COUNT(*) AS ambulances_count,
+              COUNT(*) FILTER (WHERE status = 'pending') AS pending_ambulances_count
+            FROM ambulance_services
+          ),
+          rev_stats AS (
+            SELECT
+              COUNT(*) AS reviews_count,
+              COUNT(*) FILTER (WHERE status = 'pending') AS pending_reviews_count
+            FROM reviews
+          )
+        SELECT
+          m.*,
+          p.*,
           (SELECT COUNT(*) FROM partner_requests WHERE status = 'pending') AS pending_partner_requests,
-          (SELECT COUNT(*) FROM members WHERE renewal_status = 'pending') AS pending_renewals,
           (SELECT COUNT(*) FROM contact_messages) AS contact_messages_count,
-          (SELECT COUNT(*) FROM transactions) AS total_transactions,
-          (SELECT COUNT(*) FROM transactions WHERE COALESCE(date, created_at) >= ${startOfMonth}) AS this_month_transactions,
-          (SELECT COALESCE(SUM(saved), 0) FROM transactions) AS total_saved,
-          (SELECT COALESCE(SUM(saved), 0) FROM transactions WHERE COALESCE(date, created_at) >= ${startOfMonth}) AS this_month_saved,
-          (SELECT COUNT(*) FROM members WHERE tier = 'premium' AND status = 'active' AND expiry_date >= ${now}) AS active_premium_count,
-          (SELECT COUNT(*) FROM members WHERE tier IN ('founding', 'free') AND status = 'active' AND expiry_date >= ${now}) AS active_founding_count,
-          (SELECT COUNT(*) FROM members m WHERE m.expiry_date > (m.joined_date + INTERVAL '1 year') OR EXISTS (SELECT 1 FROM member_notifications mn WHERE mn.member_id = m.id AND mn.type = 'renewal_approved')) AS total_renewed_count,
-          (SELECT COUNT(*) FROM pwa_installations WHERE is_standalone = TRUE) AS pwa_installs,
-          (SELECT COUNT(*) FROM pwa_installations WHERE is_standalone = TRUE AND last_active_at >= ${past30Days}) AS pwa_active,
-          (SELECT COUNT(*) FROM doctors) AS doctors_count,
-          (SELECT COUNT(*) FROM doctors WHERE is_active = TRUE) AS active_doctors_count,
-          (SELECT COUNT(*) FROM doctors WHERE is_active = FALSE) AS pending_doctors_count,
-          (SELECT COUNT(*) FROM blood_donors) AS emergency_donors_count,
-          (SELECT COUNT(*) FROM blood_donors WHERE status = 'pending') AS pending_donors_count,
-          (SELECT COUNT(*) FROM ambulance_services) AS ambulances_count,
-          (SELECT COUNT(*) FROM ambulance_services WHERE status = 'pending') AS pending_ambulances_count,
-          (SELECT COUNT(*) FROM reviews) AS reviews_count,
-          (SELECT COUNT(*) FROM reviews WHERE status = 'pending') AS pending_reviews_count,
+          t.*,
+          pwa.*,
+          d.*,
+          bd.*,
+          amb.*,
+          rev.*,
           (SELECT COUNT(*) FROM blog_posts) AS blog_posts_count,
           (SELECT COUNT(*) FROM products) AS products_count,
-          (SELECT COUNT(*) FROM admin_users) AS staff_count`,
+          (SELECT COUNT(*) FROM admin_users) AS staff_count
+        FROM m_stats m, p_stats p, t_stats t, pwa_stats pwa, d_stats d, bd_stats bd, amb_stats amb, rev_stats rev`,
       // 2. Top partners query
       prisma.transaction.groupBy({
         by: ["partnerId", "partnerName"],
@@ -239,8 +281,8 @@ const getCachedAdminStats = unstable_cache(
       topPartners,
     };
   },
-  ["admin-stats"],
-  { revalidate: false, tags: [ADMIN_STATS_TAG] }
+  ["admin-stats-v2"],
+  { revalidate: 60, tags: [ADMIN_STATS_TAG] }
 );
 
 export async function getStatsAction() {

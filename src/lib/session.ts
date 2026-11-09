@@ -1,6 +1,7 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { logger } from "@/lib/logger";
 import { AdminRole } from "@/services/db";
 
@@ -82,104 +83,112 @@ export async function decrypt(session: string | undefined = ""): Promise<Session
  * Validates that an active partner staff account is still enabled, exists, and
  * has not had their status deactivated or password reset after token issuance.
  */
-async function verifyActivePartnerStaff(
-  staffId: string,
-  tokenStaffUpdatedAt?: number
-): Promise<boolean> {
-  try {
-    const { prisma } = await import("@/lib/prisma");
-    const staff = await prisma.partnerStaff.findUnique({
-      where: { id: staffId },
-      select: { id: true, isActive: true, updatedAt: true },
-    });
+const verifyActivePartnerStaff = cache(
+  async (
+    staffId: string,
+    tokenStaffUpdatedAt?: number
+  ): Promise<boolean> => {
+    try {
+      const { prisma } = await import("@/lib/prisma");
+      const staff = await prisma.partnerStaff.findUnique({
+        where: { id: staffId },
+        select: { id: true, isActive: true, updatedAt: true },
+      });
 
-    if (!staff || !staff.isActive) {
-      return false;
-    }
-
-    if (tokenStaffUpdatedAt) {
-      const dbUpdatedAt = staff.updatedAt.getTime();
-      // Allow 1000ms clock skew / tolerance for token generation precision
-      if (dbUpdatedAt > tokenStaffUpdatedAt + 1000) {
+      if (!staff || !staff.isActive) {
         return false;
       }
-    }
 
-    return true;
-  } catch (error) {
-    logger.error("[AUTH] Error verifying active partner staff session:", error);
-    return false;
+      if (tokenStaffUpdatedAt) {
+        const dbUpdatedAt = staff.updatedAt.getTime();
+        // Allow 1000ms clock skew / tolerance for token generation precision
+        if (dbUpdatedAt > tokenStaffUpdatedAt + 1000) {
+          return false;
+        }
+      }
+
+      return true;
+    } catch (error) {
+      logger.error("[AUTH] Error verifying active partner staff session:", error);
+      return false;
+    }
   }
-}
+);
 
 /**
  * Validates that an active admin account is still enabled, exists, and
  * has not been deactivated, demoted, or deleted.
+ * Memoized with React cache() to prevent redundant DB roundtrips within the same render pass.
  */
-export async function verifyActiveAdminUser(
-  userId: string,
-  sessionAdminRole?: AdminRole
-): Promise<{ id: string; role: AdminRole; name: string; email: string } | null> {
-  try {
-    const { prisma } = await import("@/lib/prisma");
-    const admin = await prisma.adminUser.findUnique({
-      where: { id: userId },
-      select: { id: true, isActive: true, role: true, name: true, email: true },
-    });
+export const verifyActiveAdminUser = cache(
+  async (
+    userId: string,
+    sessionAdminRole?: AdminRole
+  ): Promise<{ id: string; role: AdminRole; name: string; email: string } | null> => {
+    try {
+      const { prisma } = await import("@/lib/prisma");
+      const admin = await prisma.adminUser.findUnique({
+        where: { id: userId },
+        select: { id: true, isActive: true, role: true, name: true, email: true },
+      });
 
-    if (!admin || !admin.isActive) {
+      if (!admin || !admin.isActive) {
+        return null;
+      }
+
+      const validRoles: AdminRole[] = ["super_admin", "content_moderator", "support_staff", "shop_owner"];
+      if (!validRoles.includes(admin.role as AdminRole)) {
+        return null;
+      }
+
+      // Role verification: If the admin was demoted or their role in DB no longer matches sessionAdminRole
+      if (sessionAdminRole && admin.role !== sessionAdminRole) {
+        return null;
+      }
+
+      return {
+        id: admin.id,
+        role: admin.role as AdminRole,
+        name: admin.name,
+        email: admin.email,
+      };
+    } catch (error) {
+      logger.error("[AUTH] Error verifying active admin user session:", error);
       return null;
     }
-
-    const validRoles: AdminRole[] = ["super_admin", "content_moderator", "support_staff", "shop_owner"];
-    if (!validRoles.includes(admin.role as AdminRole)) {
-      return null;
-    }
-
-    // Role verification: If the admin was demoted or their role in DB no longer matches sessionAdminRole
-    if (sessionAdminRole && admin.role !== sessionAdminRole) {
-      return null;
-    }
-
-    return {
-      id: admin.id,
-      role: admin.role as AdminRole,
-      name: admin.name,
-      email: admin.email,
-    };
-  } catch (error) {
-    logger.error("[AUTH] Error verifying active admin user session:", error);
-    return null;
   }
-}
+);
 
 /**
  * Validates that a member account exists in the database and has not been
  * suspended, banned, or deleted. Members in 'active', 'inactive' (awaiting payment),
  * 'pending_approval', or 'pending_payment' are valid account holders.
+ * Memoized with React cache() to eliminate repeat DB queries in a single request.
  */
-export async function verifyActiveMemberUser(userId: string): Promise<boolean> {
-  try {
-    const { prisma } = await import("@/lib/prisma");
-    const member = await prisma.member.findUnique({
-      where: { id: userId },
-      select: { id: true, status: true },
-    });
+export const verifyActiveMemberUser = cache(
+  async (userId: string): Promise<boolean> => {
+    try {
+      const { prisma } = await import("@/lib/prisma");
+      const member = await prisma.member.findUnique({
+        where: { id: userId },
+        select: { id: true, status: true },
+      });
 
-    if (!member) {
+      if (!member) {
+        return false;
+      }
+
+      if (member.status === "suspended" || member.status === "banned" || member.status === "deleted") {
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      logger.error("[AUTH] Error verifying active member user session:", error);
       return false;
     }
-
-    if (member.status === "suspended" || member.status === "banned" || member.status === "deleted") {
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    logger.error("[AUTH] Error verifying active member user session:", error);
-    return false;
   }
-}
+);
 
 /**
  * Creates a secure HttpOnly cookie session for the logged-in user.
@@ -223,8 +232,11 @@ export async function setSessionUser(
 /**
  * Retrieves and verifies the current session from cookies.
  * Returns the decrypted session payload, or null if invalid/missing/revoked.
+ * Wrapped in React cache() so multiple server actions, layout guards, and components
+ * within the same request lifecycle share the decrypted and verified session without
+ * repeat cookie parsing or database checks.
  */
-export async function getSessionUser(): Promise<SessionPayload | null> {
+export const getSessionUser = cache(async (): Promise<SessionPayload | null> => {
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session")?.value;
   const session = await decrypt(sessionCookie);
@@ -291,7 +303,7 @@ export async function getSessionUser(): Promise<SessionPayload | null> {
   }
 
   return session;
-}
+});
 
 /**
  * Clears the session cookie, effectively logging out the user.

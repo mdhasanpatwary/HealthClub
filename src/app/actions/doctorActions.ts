@@ -351,8 +351,12 @@ export async function updateDoctorAction(
       },
     });
 
+    updateTag(`doctor-${id.toLowerCase()}`);
+    if (finalSlug) updateTag(`doctor-${finalSlug.toLowerCase()}`);
     updateTag(DOCTORS_TAG);
     updateTag("admin-stats");
+    revalidatePath("/consultants");
+    if (finalSlug) revalidatePath(`/consultants/${finalSlug}`);
     return { success: true };
   } catch (error) {
     logger.error("Error in updateDoctorAction:", error);
@@ -409,18 +413,12 @@ export async function approveDoctorAction(
   }
 }
 
-/**
- * Admin action to reject a pending doctor application.
- */
-export async function rejectDoctorAction(
-  id: string
-): Promise<{ success: boolean; error?: string }> {
+/** Admin action to reject a pending doctor application (delegates to deleteDoctorAction). */
+export async function rejectDoctorAction(id: string): Promise<{ success: boolean; error?: string }> {
   return deleteDoctorAction(id);
 }
 
-/**
- * Admin action to delete a doctor.
- */
+/** Admin action to delete a doctor. */
 export async function deleteDoctorAction(id: string): Promise<{ success: boolean; error?: string }> {
   if (!await verifyDoctorAdmin()) {
     return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
