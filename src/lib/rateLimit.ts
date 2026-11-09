@@ -177,4 +177,9 @@ export const RATE_LIMIT_RULES = {
   // Payment Submissions
   PAYMENT_SUBMISSION_PER_IP: { limit: 10, windowMs: 15 * 60 * 1000 },
   PAYMENT_SUBMISSION_PER_MEMBER: { limit: 5, windowMs: 15 * 60 * 1000 },
+
+  // PWA Telemetry & Web Push
+  PWA_TELEMETRY_PER_IP: { limit: 30, windowMs: 10 * 60 * 1000 },
+  PWA_INSTALL_PER_IP: { limit: 15, windowMs: 10 * 60 * 1000 },
+  PUSH_SUBSCRIPTION_PER_IP: { limit: 15, windowMs: 10 * 60 * 1000 },
 } as const;

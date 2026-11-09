@@ -1,4 +1,4 @@
-import { scryptSync, randomBytes, timingSafeEqual, createCipheriv, createDecipheriv } from "crypto";
+import { scryptSync, randomBytes, timingSafeEqual, createCipheriv, createDecipheriv, createHash } from "crypto";
 
 /**
  * Derives a 32-byte encryption key for legacy reversible credentials.
@@ -93,4 +93,17 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   const [salt, hash] = storedHash.split(":");
   const verifyHash = scryptSync(password, salt, 64).toString("hex");
   return timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(verifyHash, "hex"));
+}
+
+/**
+ * Compares two secrets or tokens in constant time to prevent side-channel timing attacks.
+ * Uses SHA-256 digests to ensure strictly equal buffer lengths and eliminate length disclosure timing leaks.
+ */
+export function safeCompareSecret(a?: string | null, b?: string | null): boolean {
+  if (!a || !b) {
+    return false;
+  }
+  const hashA = createHash("sha256").update(a).digest();
+  const hashB = createHash("sha256").update(b).digest();
+  return timingSafeEqual(hashA, hashB);
 }

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
+import { getClientIp, checkRateLimit, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 import {
   getOrGenerateVapidKeys,
   sendWebPushNotification,
@@ -74,28 +75,58 @@ export async function getVapidPublicKeyAction(): Promise<{
 
 /**
  * Saves or updates a browser PushSubscription in PostgreSQL.
+ * Securely derives user identity and role from the verified caller session to prevent client-side spoofing.
  */
 export async function savePushSubscriptionAction(
   rawInput: z.infer<typeof saveSubscriptionSchema>
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `push_sub:${ip}`,
+      RATE_LIMIT_RULES.PUSH_SUBSCRIPTION_PER_IP.limit,
+      RATE_LIMIT_RULES.PUSH_SUBSCRIPTION_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
+      return {
+        success: false,
+        error: rateLimit.message || "খুব বেশি সাবস্ক্রিপশন অনুরোধ করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।",
+      };
+    }
+
     const parsed = saveSubscriptionSchema.safeParse(rawInput);
     if (!parsed.success) {
       return { success: false, error: "ভুল সাবস্ক্রিপশন তথ্য।" };
     }
 
-    const { endpoint, p256dh, auth, userId, userRole, platform, userAgent } = parsed.data;
+    const { endpoint, p256dh, auth, userId: clientUserId, userRole: clientUserRole, platform, userAgent } = parsed.data;
 
-    // Optional: match user role from session if not explicitly provided
-    let effectiveUserId = userId || null;
-    let effectiveUserRole = userRole || "guest";
+    // Verify caller session to strictly prevent client-side identity and role spoofing
+    const session = await getSessionUser();
+    let effectiveUserId: string | null = null;
+    let effectiveUserRole: "admin" | "partner" | "member" | "guest" = "guest";
 
-    if (!effectiveUserId) {
-      const session = await getSessionUser();
-      if (session?.userId) {
-        effectiveUserId = session.userId;
-        effectiveUserRole = session.role === "admin" ? "admin" : "member";
+    if (session?.userId) {
+      effectiveUserId = session.userId;
+      if (session.role === "admin") {
+        effectiveUserRole = "admin";
+      } else if (session.role === "partner" || session.role === "partner_staff") {
+        effectiveUserRole = "partner";
+      } else {
+        effectiveUserRole = "member";
       }
+    }
+
+    // Security Audit: Detect and log client payload spoofing attempts
+    if (clientUserId && clientUserId !== effectiveUserId) {
+      logger.warn(
+        `[pushActions] Potential userId spoofing detected: client provided "${clientUserId}", verified session is "${effectiveUserId}"`
+      );
+    }
+    if (clientUserRole && clientUserRole !== effectiveUserRole) {
+      logger.warn(
+        `[pushActions] Potential userRole spoofing detected: client provided "${clientUserRole}", verified session is "${effectiveUserRole}"`
+      );
     }
 
     await prisma.pushSubscription.upsert({
@@ -112,8 +143,8 @@ export async function savePushSubscriptionAction(
       update: {
         p256dh,
         auth,
-        userId: effectiveUserId ?? undefined,
-        userRole: effectiveUserRole ?? undefined,
+        userId: effectiveUserId,
+        userRole: effectiveUserRole,
         platform: platform || undefined,
         userAgent: userAgent ? userAgent.slice(0, 300) : undefined,
         updatedAt: new Date(),

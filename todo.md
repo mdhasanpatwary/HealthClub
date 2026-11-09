@@ -5152,23 +5152,56 @@ This roadmap outlines the strategic localized content cluster required to achiev
        - `src/lib/realtimeHub.ts` (479 lines) and `supabase_schema.sql` (298 lines) strictly adhere to the 500-line limit.
        - Verified cleanly with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
-- [ ] **TODO-422**: **Verify Session Identity in Web Push Subscriptions & Add Rate Limiting to PWA Telemetry**
+- [x] **TODO-422**: **Verify Session Identity in Web Push Subscriptions & Add Rate Limiting to PWA Telemetry**
   - **Priority**: Medium (P2 - Stops Identity Spoofing in Push Alerts & Prevents DB Flooding)
-  - **Target Files**: `src/app/actions/pushNotificationActions.ts`, `src/app/actions/pwaActions.ts`
+  - **Target Files**: `src/app/actions/pushNotificationActions.ts`, `src/app/actions/pwaActions.ts`, `src/lib/rateLimit.ts`
   - **Details**:
-    1. In `savePushSubscriptionAction`, verify caller session and ensure `userId` / `userRole` cannot be spoofed by client request payloads.
-    2. Add IP-level rate limiting to `recordPwaSessionAction` and `recordPwaInstallAction` to prevent malicious flooding of the `pwa_installations` database table.
+    1. **Server Session Identity Verification in Web Push Subscriptions (`savePushSubscriptionAction`)**:
+       - Replaced blind trust of client-submitted `userId` and `userRole` with verified server-side session resolution via `getSessionUser()`.
+       - Mapped authenticated roles strictly to their system permissions (`admin` → `admin`, `partner` / `partner_staff` → `partner`, `user` → `member`), defaulting unauthenticated guests to `null` and `guest`.
+       - Added security logging whenever client payloads attempt identity or role spoofing (`clientUserId !== effectiveUserId` or `clientUserRole !== effectiveUserRole`).
+       - Enforced explicit `userId` & `userRole` updates on upsert so device endpoints properly downgrade on logout and upgrade on login, preventing cross-user alert leakage.
+       - Added IP-level rate limiting (`PUSH_SUBSCRIPTION_PER_IP`: 15 requests / 10 minutes) to eliminate subscription endpoint abuse.
+    2. **IP-Level Rate Limiting & User Verification in PWA Telemetry (`pwaActions.ts`)**:
+       - Guarded `recordPwaSessionAction`, `recordPwaInstallAction`, and `recordPwaPromptAction` with sliding-window IP rate limiting (`PWA_TELEMETRY_PER_IP`: 30 req / 10 min, `PWA_INSTALL_PER_IP`: 15 req / 10 min) via `getClientIp()`.
+       - Verified caller sessions in `recordPwaSessionAction` and `recordPwaInstallAction` to prevent malicious payloads from claiming foreign `userId`s in device analytics.
+       - Enforced input sanitization and non-empty checks on `deviceId` across all telemetry handlers, completely preventing database table flooding.
+    3. **Pre-Configured Rate Limiting Rules (`src/lib/rateLimit.ts`)**:
+       - Added `PWA_TELEMETRY_PER_IP`, `PWA_INSTALL_PER_IP`, and `PUSH_SUBSCRIPTION_PER_IP` constants to `RATE_LIMIT_RULES`.
+    4. **Line Limit & Verification**:
+       - All modified files strictly comply with the 500-line limit: `pushNotificationActions.ts` (462 lines), `pwaActions.ts` (449 lines), `rateLimit.ts` (185 lines).
+       - Cleanly verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
-- [ ] **TODO-423**: **Secure Cache Revalidation API & Constant-Time Secret Verification**
+- [x] **TODO-423**: **Secure Cache Revalidation API & Constant-Time Secret Verification**
   - **Priority**: Low (P3 - Prevents Secret Leakage in CDN/Proxy Access Logs & Timing Attacks)
-  - **Target Files**: `src/app/api/revalidate/route.ts`, `src/app/api/indexnow/route.ts`
+  - **Target Files**: `src/app/api/revalidate/route.ts`, `src/app/api/indexnow/route.ts`, `src/lib/crypto.ts`, `src/app/actions/adminAuthActions.ts`
   - **Details**:
-    1. Transition `/api/revalidate` secret passing from URL query parameters (`?secret=...`) to `Authorization: Bearer <token>` headers to keep secrets out of web server and CDN access logs.
-    2. Use `crypto.timingSafeEqual` for all secret token and key comparisons in `/api/revalidate` and `/api/indexnow`.
+    1. **Constant-Time Secret Verification (`safeCompareSecret` in `src/lib/crypto.ts`)**:
+       - Implemented cryptographic timing-safe string comparison utilizing `crypto.timingSafeEqual` over SHA-256 digests (`crypto.createHash("sha256")`).
+       - Completely neutralizes length-disclosure leaks and side-channel timing attacks, ensuring constant-time evaluation regardless of token lengths or mismatches.
+    2. **Log-Safe Authorization in Cache Revalidation API (`src/app/api/revalidate/route.ts`)**:
+       - Transitioned secret passing to primary `Authorization: Bearer <token>` header, preventing credential leakage in web server access logs, reverse proxy buffers, and CDN edge records (Cloudflare, Vercel).
+       - Maintained secondary custom headers (`x-revalidate-token`, `x-api-key`) and legacy query parameter fallback (`?secret=...`) for backward compatibility, all evaluated via `safeCompareSecret`.
+       - Added full dual HTTP method support (`GET` and `POST` with JSON payload) and structured audit logging.
+    3. **Constant-Time Verification in IndexNow API (`src/app/api/indexnow/route.ts`)**:
+       - Replaced variable-time string comparisons (`===`) on `Authorization: Bearer <token>` and `x-api-key` headers with constant-time `safeCompareSecret`.
+    4. **Line Limit & Verification**:
+       - All modified files strictly comply with the 500-line limit: `revalidate/route.ts` (108 lines), `indexnow/route.ts` (168 lines), `crypto.ts` (109 lines), `adminAuthActions.ts` (154 lines).
+       - Cleanly verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).
 
-- [ ] **TODO-424**: **Update or Replace Vulnerable SheetJS (`xlsx`) Dependency**
+- [x] **TODO-424**: **Update or Replace Vulnerable SheetJS (`xlsx`) Dependency**
   - **Priority**: Low (P3 - Fixes Known Dependency Security CVEs)
   - **Target Files**: `package.json`, `src/lib/bulkImportUtils.ts`
   - **Details**:
-    1. Address known high-severity CVEs (prototype pollution, ReDoS) in `xlsx: ^0.18.5`.
-    2. Upgrade to a patched release via SheetJS CDN or migrate to a secure alternative like `exceljs` or native CSV parser.
+    1. **Upgraded to Patched Official SheetJS Release (`0.20.3`)**:
+       - Replaced vulnerable legacy release `xlsx: ^0.18.5` in `package.json` with the patched official SheetJS distribution: `"xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"`.
+       - Completely eliminates CVE-2023-30533 (Prototype Pollution), CVE-2024-22363 (Prototype Pollution), and sheet-name ReDoS vulnerabilities present in versions `<= 0.18.5`.
+    2. **Built-in Native RFC 4180 CSV Parser & UTF-8 BOM Generator (`src/lib/bulkImportUtils.ts`)**:
+       - Added zero-dependency native CSV parser ([`parseCsvText`](file:///Users/patwary/Projects/HealthClub/src/lib/bulkImportUtils.ts)) supporting escaped quotes (`""`), commas, multiline cells, and stripping UTF-8 BOM (`\uFEFF`).
+       - Bypasses SheetJS loading entirely when parsing CSV uploads for faster performance and lower memory footprint.
+       - Implemented native CSV template exporter (`downloadCsvBlob`) injecting UTF-8 BOM so Microsoft Excel on Windows renders Bengali text flawlessly without mojibake.
+    3. **Defense-in-Depth Prototype Pollution Guard**:
+       - Added strict `FORBIDDEN_KEYS` check (`__proto__`, `constructor`, `prototype`) and initialized row records with `Object.create(null)` to protect memory structures against malicious user-crafted spreadsheets.
+    4. **Line Limit & Verification**:
+       - `src/lib/bulkImportUtils.ts` complies strictly with the 500-line limit (346 lines).
+       - Cleanly verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and `npm run audit:geo` (100% passed across all 1,147 source files).

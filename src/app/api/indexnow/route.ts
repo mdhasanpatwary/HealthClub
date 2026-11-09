@@ -13,6 +13,7 @@ import {
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { logger } from "@/lib/logger";
+import { safeCompareSecret } from "@/lib/crypto";
 
 export const runtime = "nodejs";
 
@@ -29,14 +30,18 @@ async function verifyAuthorization(request: NextRequest): Promise<boolean> {
     }
   }
 
-  // 2. Check secret bearer token or API key header (for CI/CD, webhooks, or cron jobs)
+  // 2. Check secret bearer token or API key header (for CI/CD, webhooks, or cron jobs) in constant time
   const authHeader = request.headers.get("authorization");
   const apiKeyHeader = request.headers.get("x-api-key");
   const secretKey = process.env.INDEXNOW_SECRET || process.env.SESSION_SECRET;
 
   if (secretKey) {
-    const bearerMatch = authHeader === `Bearer ${secretKey}`;
-    const keyMatch = apiKeyHeader === secretKey;
+    let bearerToken: string | null = null;
+    if (authHeader) {
+      bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : authHeader.trim();
+    }
+    const bearerMatch = safeCompareSecret(bearerToken, secretKey);
+    const keyMatch = safeCompareSecret(apiKeyHeader?.trim(), secretKey);
     if (bearerMatch || keyMatch) {
       return true;
     }

@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
+import { getClientIp, checkRateLimit, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 import { unstable_cache, updateTag } from "next/cache";
 import { hasAdminPermission } from "@/lib/permissions";
 
@@ -74,11 +75,21 @@ const DEFAULT_PWA_STATS: PwaStatsData = {
 
 /**
  * Records or updates client PWA session telemetry.
- * Safe public action (uses anonymous deviceId).
+ * Safe public action protected by IP rate limiting and session identity verification.
  */
 export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Promise<{ success: boolean }> {
   try {
-    const { deviceId, platform, browser, deviceType, isStandalone, userId } = payload;
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `pwa_session:${ip}`,
+      RATE_LIMIT_RULES.PWA_TELEMETRY_PER_IP.limit,
+      RATE_LIMIT_RULES.PWA_TELEMETRY_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
+      return { success: false };
+    }
+
+    const { deviceId, platform, browser, deviceType, isStandalone, userId: clientUserId } = payload;
     if (!deviceId || typeof deviceId !== "string" || deviceId.trim().length === 0) {
       return { success: false };
     }
@@ -88,11 +99,19 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
       return { success: true };
     }
 
+    // Verify session user to prevent spoofing userId in telemetry
+    const session = await getSessionUser();
+    const effectiveUserId = session?.userId ? session.userId.slice(0, 100) : null;
+    if (clientUserId && clientUserId !== effectiveUserId) {
+      logger.warn(
+        `[pwaActions] Potential userId spoofing in PWA session: client provided "${clientUserId}", verified session is "${effectiveUserId}"`
+      );
+    }
+
     const cleanDeviceId = deviceId.trim().slice(0, 128);
     const cleanPlatform = (platform || "Other").slice(0, 50);
     const cleanBrowser = browser ? browser.slice(0, 50) : null;
     const cleanDeviceType = deviceType ? deviceType.slice(0, 30) : null;
-    const cleanUserId = userId ? userId.slice(0, 100) : null;
     const now = new Date();
 
     await prisma.pwaInstallation.upsert({
@@ -103,7 +122,7 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
         browser: cleanBrowser,
         deviceType: cleanDeviceType,
         isStandalone: Boolean(isStandalone),
-        userId: cleanUserId,
+        userId: effectiveUserId,
         installedAt: now,
         lastActiveAt: now,
         sessionCount: 1,
@@ -113,7 +132,7 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
         browser: cleanBrowser ?? undefined,
         deviceType: cleanDeviceType ?? undefined,
         isStandalone: isStandalone ? true : undefined,
-        userId: cleanUserId ?? undefined,
+        userId: effectiveUserId ?? undefined,
         lastActiveAt: now,
         sessionCount: { increment: 1 },
       },
@@ -129,21 +148,40 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
 
 /**
  * Records explicit PWA installation event (appinstalled or prompt accept).
+ * Protected by IP rate limiting and session identity verification.
  */
 export async function recordPwaInstallAction(
   payload: Omit<PwaTelemetryPayload, "isStandalone">
 ): Promise<{ success: boolean }> {
   try {
-    const { deviceId, platform, browser, deviceType, userId } = payload;
-    if (!deviceId || typeof deviceId !== "string") {
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `pwa_install:${ip}`,
+      RATE_LIMIT_RULES.PWA_INSTALL_PER_IP.limit,
+      RATE_LIMIT_RULES.PWA_INSTALL_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
       return { success: false };
+    }
+
+    const { deviceId, platform, browser, deviceType, userId: clientUserId } = payload;
+    if (!deviceId || typeof deviceId !== "string" || deviceId.trim().length === 0) {
+      return { success: false };
+    }
+
+    // Verify session user to prevent spoofing userId in telemetry
+    const session = await getSessionUser();
+    const effectiveUserId = session?.userId ? session.userId.slice(0, 100) : null;
+    if (clientUserId && clientUserId !== effectiveUserId) {
+      logger.warn(
+        `[pwaActions] Potential userId spoofing in PWA install: client provided "${clientUserId}", verified session is "${effectiveUserId}"`
+      );
     }
 
     const cleanDeviceId = deviceId.trim().slice(0, 128);
     const cleanPlatform = (platform || "Other").slice(0, 50);
     const cleanBrowser = browser ? browser.slice(0, 50) : null;
     const cleanDeviceType = deviceType ? deviceType.slice(0, 30) : null;
-    const cleanUserId = userId ? userId.slice(0, 100) : null;
     const now = new Date();
 
     await prisma.pwaInstallation.upsert({
@@ -154,7 +192,7 @@ export async function recordPwaInstallAction(
         browser: cleanBrowser,
         deviceType: cleanDeviceType,
         isStandalone: true,
-        userId: cleanUserId,
+        userId: effectiveUserId,
         installedAt: now,
         lastActiveAt: now,
         promptAccepted: 1,
@@ -165,7 +203,7 @@ export async function recordPwaInstallAction(
         browser: cleanBrowser ?? undefined,
         deviceType: cleanDeviceType ?? undefined,
         isStandalone: true,
-        userId: cleanUserId ?? undefined,
+        userId: effectiveUserId ?? undefined,
         installedAt: now,
         lastActiveAt: now,
         promptAccepted: { increment: 1 },
@@ -183,11 +221,24 @@ export async function recordPwaInstallAction(
 
 /**
  * Records prompt display, acceptance, or dismissal funnel events.
+ * Protected by IP rate limiting to prevent telemetry flood attacks.
  */
 export async function recordPwaPromptAction(payload: PwaPromptPayload): Promise<{ success: boolean }> {
   try {
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `pwa_prompt:${ip}`,
+      RATE_LIMIT_RULES.PWA_TELEMETRY_PER_IP.limit,
+      RATE_LIMIT_RULES.PWA_TELEMETRY_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
+      return { success: false };
+    }
+
     const { deviceId, outcome, platform, browser, deviceType } = payload;
-    if (!deviceId) return { success: false };
+    if (!deviceId || typeof deviceId !== "string" || deviceId.trim().length === 0) {
+      return { success: false };
+    }
 
     const cleanDeviceId = deviceId.trim().slice(0, 128);
     const cleanPlatform = (platform || "Other").slice(0, 50);

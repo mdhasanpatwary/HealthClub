@@ -2,21 +2,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { Member, AdminRole } from "@/services/db";
-import { hashPassword, verifyPassword } from "@/lib/crypto";
+import { hashPassword, verifyPassword, safeCompareSecret } from "@/lib/crypto";
 import { setSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
-import { timingSafeEqual } from "crypto";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
-
-function safeCompareSecret(input: string, expected?: string): boolean {
-  if (!input || !expected) return false;
-  const inputBuf = Buffer.from(input, "utf-8");
-  const expectedBuf = Buffer.from(expected, "utf-8");
-  if (inputBuf.length !== expectedBuf.length) return false;
-  return timingSafeEqual(inputBuf, expectedBuf);
-}
 
 function formatDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;

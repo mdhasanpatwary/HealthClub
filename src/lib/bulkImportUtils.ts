@@ -25,6 +25,106 @@ export {
 
 // --- Smart Auto-Mapping Helper ---
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+/**
+ * Native RFC 4180 compliant CSV parser that supports quotes, commas, escaped quotes (""),
+ * newlines inside quoted cells, and UTF-8 BOM.
+ */
+export function parseCsvText(text: string): { headers: string[]; rows: Record<string, string>[] } {
+  // Strip UTF-8 BOM if present
+  const cleanText = text.replace(/^\uFEFF/, "");
+  if (!cleanText.trim()) {
+    return { headers: [], rows: [] };
+  }
+
+  const records: string[][] = [];
+  let currentRow: string[] = [];
+  let currentCell = "";
+  let inQuotes = false;
+  let i = 0;
+
+  while (i < cleanText.length) {
+    const char = cleanText[i];
+    const nextChar = cleanText[i + 1];
+
+    if (inQuotes) {
+      if (char === '"') {
+        if (nextChar === '"') {
+          // Escaped quote: "" -> "
+          currentCell += '"';
+          i += 2;
+          continue;
+        } else {
+          // End of quoted cell
+          inQuotes = false;
+          i++;
+          continue;
+        }
+      } else {
+        currentCell += char;
+        i++;
+        continue;
+      }
+    } else {
+      if (char === '"') {
+        inQuotes = true;
+        i++;
+        continue;
+      } else if (char === ",") {
+        currentRow.push(currentCell.trim());
+        currentCell = "";
+        i++;
+        continue;
+      } else if (char === "\r" || char === "\n") {
+        if (char === "\r" && nextChar === "\n") {
+          i += 2;
+        } else {
+          i++;
+        }
+        currentRow.push(currentCell.trim());
+        currentCell = "";
+        if (currentRow.some((c) => c.length > 0)) {
+          records.push(currentRow);
+        }
+        currentRow = [];
+        continue;
+      } else {
+        currentCell += char;
+        i++;
+        continue;
+      }
+    }
+  }
+
+  // Push final cell and row
+  currentRow.push(currentCell.trim());
+  if (currentRow.some((c) => c.length > 0)) {
+    records.push(currentRow);
+  }
+
+  if (records.length === 0) {
+    return { headers: [], rows: [] };
+  }
+
+  const rawHeaders = records[0];
+  const headers = rawHeaders.filter((h) => h.length > 0 && !FORBIDDEN_KEYS.has(h.toLowerCase()));
+
+  const rows: Record<string, string>[] = [];
+  for (let r = 1; r < records.length; r++) {
+    const rowRecord = records[r];
+    const rowObj: Record<string, string> = Object.create(null);
+    for (let c = 0; c < headers.length; c++) {
+      const header = headers[c];
+      const val = rowRecord[c] !== undefined ? rowRecord[c].trim() : "";
+      rowObj[header] = val;
+    }
+    rows.push(rowObj);
+  }
+
+  return { headers, rows };
+}
+
 export function normalizeHeader(str: string): string {
   return str.toLowerCase().replace(/[\s_\-–—()[\]{}./\\]/g, "").trim();
 }
@@ -72,6 +172,13 @@ export function autoMapColumns(
 // --- Parsing Functions ---
 
 export async function parseFileToRawData(file: File): Promise<RawParsedData> {
+  // If CSV, parse natively without loading SheetJS
+  if (file.name.toLowerCase().endsWith(".csv") || file.type === "text/csv") {
+    const text = await file.text();
+    return parseCsvText(text);
+  }
+
+  // For .xlsx / .xls, dynamically load patched SheetJS (version >= 0.20.3)
   const XLSX = await import("xlsx");
   const buffer = await file.arrayBuffer();
   const workbook = XLSX.read(buffer, { type: "array" });
@@ -87,15 +194,20 @@ export async function parseFileToRawData(file: File): Promise<RawParsedData> {
     return { headers: [], rows: [] };
   }
 
-  // Extract all headers found across rows
+  // Extract all headers found across rows, filtering prototype pollution vectors
   const headersSet = new Set<string>();
   json.forEach((row) => {
-    Object.keys(row).forEach((k) => headersSet.add(k.trim()));
+    Object.keys(row).forEach((k) => {
+      const cleanKey = k.trim();
+      if (!FORBIDDEN_KEYS.has(cleanKey.toLowerCase())) {
+        headersSet.add(cleanKey);
+      }
+    });
   });
 
   const headers = Array.from(headersSet);
   const rows: Record<string, string>[] = json.map((row) => {
-    const stringRow: Record<string, string> = {};
+    const stringRow: Record<string, string> = Object.create(null);
     for (const h of headers) {
       const val = row[h];
       stringRow[h] = val !== undefined && val !== null ? String(val).trim() : "";
@@ -183,27 +295,52 @@ export function processAndValidateRows(
 
 // --- Sample Template Downloads ---
 
+function downloadCsvBlob(headers: string[], rows: string[][], filename: string): void {
+  const formatCell = (val: string) => {
+    if (val.includes(",") || val.includes('"') || val.includes("\n") || val.includes("\r")) {
+      return `"${val.replace(/"/g, '""')}"`;
+    }
+    return val;
+  };
+
+  const lines = [
+    headers.map(formatCell).join(","),
+    ...rows.map((row) => row.map(formatCell).join(",")),
+  ];
+
+  // Include UTF-8 BOM (\uFEFF) so Excel on Windows opens Bengali characters correctly without garbling
+  const csvContent = "\uFEFF" + lines.join("\r\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
 export async function downloadSampleTemplate(
   entityType: ImportEntityType,
   format: "xlsx" | "csv"
 ): Promise<void> {
-  const XLSX = await import("xlsx");
   const config = ENTITY_CONFIGS[entityType];
   const headers = config.columns.map((c) => c.labelEn);
   const sampleRow1 = config.columns.map((c) => c.exampleValue || "");
+  const filename = `healthclub_template_${entityType}.${format}`;
 
-  // Create sample dataset with headers and 2 demo rows
+  // Native CSV export with zero external dependency and UTF-8 BOM
+  if (format === "csv") {
+    downloadCsvBlob(headers, [sampleRow1], filename);
+    return;
+  }
+
+  // XLSX export via patched SheetJS (0.20.3)
+  const XLSX = await import("xlsx");
   const data = [headers, sampleRow1];
-
   const ws = XLSX.utils.aoa_to_sheet(data);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, config.titleEn.slice(0, 30));
-
-  const filename = `healthclub_template_${entityType}.${format}`;
-
-  if (format === "xlsx") {
-    XLSX.writeFile(wb, filename);
-  } else {
-    XLSX.writeFile(wb, filename, { bookType: "csv" });
-  }
+  XLSX.writeFile(wb, filename);
 }
