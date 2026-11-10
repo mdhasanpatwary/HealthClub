@@ -313,7 +313,36 @@ export async function collectBlogPosts(): Promise<LlmsBlogPostItem[]> {
     logger.warn("[LLMS] Error fetching blog posts from DB, using static catalog fallback:", error);
   }
 
-  // Fallback to static published blog guides
+  // Fallback to complete backup file if available, or static published blog guides
+  try {
+    const fs = await import("fs");
+    const path = await import("path");
+    const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
+    if (fs.existsSync(backupPath)) {
+      const raw = fs.readFileSync(backupPath, "utf-8");
+      const backupPosts = JSON.parse(raw) as Array<{
+        slug?: string;
+        titleBn?: string;
+        titleEn?: string;
+        category?: string;
+        publishedDate?: string;
+      }>;
+      if (backupPosts.length > 0) {
+        return backupPosts
+          .filter((p) => Boolean(p.slug))
+          .map((p) => ({
+            slug: p.slug!,
+            titleBn: p.titleBn || "",
+            titleEn: p.titleEn || "",
+            category: p.category || "",
+            publishedDate: p.publishedDate || "",
+          }));
+      }
+    }
+  } catch (backupError) {
+    logger.warn("[LLMS] Error reading backup posts file:", backupError);
+  }
+
   const { BLOG_POSTS } = await import("@/data/blog/blogPosts");
   return BLOG_POSTS.map((p) => ({
     slug: p.slug,

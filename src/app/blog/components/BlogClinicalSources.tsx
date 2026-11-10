@@ -10,8 +10,8 @@ interface BlogClinicalSourcesProps {
   className?: string;
 }
 
-function getOrgBadgeColor(org: string): string {
-  const lower = org.toLowerCase();
+function getOrgBadgeColor(org?: string): string {
+  const lower = (org || "").toLowerCase();
   if (lower.includes("dghs") || lower.includes("স্বাস্থ্য অধিদপ্তর")) {
     return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25";
   }
@@ -75,25 +75,35 @@ export function BlogClinicalSources({
 
       {/* Grid of Verified Sources */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-        {activeSources.map((source, idx) => (
-          <div
-            key={source.url + idx}
-            className="rounded-xl border border-border/70 bg-muted/30 p-3.5 sm:p-4 flex flex-col justify-between hover:border-primary/40 hover:bg-muted/50 transition-all duration-200"
-          >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <Badge
-                  variant="outline"
-                  className={`text-[11px] font-medium py-0 px-2 border ${getOrgBadgeColor(source.organization)}`}
-                >
-                  {source.organization}
-                </Badge>
-                {source.yearOrEdition && (
-                  <span className="text-[10px] text-muted-foreground font-mono bg-background/80 px-1.5 py-0.5 rounded border border-border/50">
-                    {source.yearOrEdition}
-                  </span>
-                )}
-              </div>
+        {activeSources.map((rawSource, idx) => {
+          const source: BlogClinicalSource = {
+            titleBn: rawSource.titleBn || (rawSource as unknown as { sourceNameBn?: string }).sourceNameBn || "ক্লিনিক্যাল গাইডলাইন",
+            titleEn: rawSource.titleEn || (rawSource as unknown as { sourceNameEn?: string }).sourceNameEn || "Clinical Guideline",
+            organization: rawSource.organization || (rawSource as unknown as { sourceNameBn?: string }).sourceNameBn || "ক্লিনিক্যাল নির্দেশিকা",
+            url: rawSource.url || "#",
+            yearOrEdition: rawSource.yearOrEdition,
+            type: rawSource.type,
+            descriptionBn: rawSource.descriptionBn,
+          };
+          return (
+            <div
+              key={source.url + idx}
+              className="rounded-xl border border-border/70 bg-muted/30 p-3.5 sm:p-4 flex flex-col justify-between hover:border-primary/40 hover:bg-muted/50 transition-all duration-200"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <Badge
+                    variant="outline"
+                    className={`text-[11px] font-medium py-0 px-2 border ${getOrgBadgeColor(source.organization)}`}
+                  >
+                    {source.organization}
+                  </Badge>
+                  {source.yearOrEdition && (
+                    <span className="text-[10px] text-muted-foreground font-mono bg-background/80 px-1.5 py-0.5 rounded border border-border/50">
+                      {source.yearOrEdition}
+                    </span>
+                  )}
+                </div>
 
               <div>
                 <h4 className="font-bold text-foreground text-xs sm:text-sm leading-snug">
@@ -125,7 +135,8 @@ export function BlogClinicalSources({
               </Link>
             </div>
           </div>
-        ))}
+        );
+      })}
       </div>
 
       {/* Footer Note */}

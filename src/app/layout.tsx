@@ -267,7 +267,9 @@ export default async function RootLayout({
           strategy="afterInteractive"
         />
         {process.env.NODE_ENV === "development" && (
-          <script
+          <Script
+            id="dev-sw-cache-clear"
+            strategy="beforeInteractive"
             dangerouslySetInnerHTML={{
               __html: `
                 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -285,7 +287,9 @@ export default async function RootLayout({
           />
         )}
         {/* Detect Facebook and other In-App Browsers to prevent duplicate safe-area spacing & register early PWA prompt listener */}
-        <script
+        <Script
+          id="in-app-browser-detect"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               try {

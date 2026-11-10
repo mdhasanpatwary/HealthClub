@@ -38,10 +38,13 @@ export function BlogDoctorToc({
             {secNum(1)}উপজেলা অনুযায়ী বিশেষজ্ঞ ডাক্তার তালিকা
           </a>
           <TocSubList
-            items={doctorGroups.map((g, idx) => ({
-              id: `dept-${g.department}`,
-              name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
-            }))}
+            items={doctorGroups.map((g, idx) => {
+              const hasMultiple = doctorGroups.filter((x) => x.department === g.department).length > 1;
+              return {
+                id: hasMultiple ? `dept-${g.department}-${idx + 1}` : `dept-${g.department}`,
+                name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
+              };
+            })}
             activeId={activeId}
           />
         </li>
@@ -134,10 +137,13 @@ export function BlogDoctorToc({
                       : "বিভাগভিত্তিক বিশেষজ্ঞ ডাক্তার তালিকা"}
         </a>
         <TocSubList
-          items={doctorGroups.map((g, idx) => ({
-            id: `dept-${g.department}`,
-            name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
-          }))}
+          items={doctorGroups.map((g, idx) => {
+            const hasMultiple = doctorGroups.filter((x) => x.department === g.department).length > 1;
+            return {
+              id: hasMultiple ? `dept-${g.department}-${idx + 1}` : `dept-${g.department}`,
+              name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
+            };
+          })}
           activeId={activeId}
         />
       </li>

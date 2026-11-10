@@ -308,6 +308,18 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "uric-acid-symptoms-diet-chart-guide": "orthopedics",
   "high-blood-pressure-dash-diet-chart-bangla-guide": "cardiology",
   "kidney-disease-renal-diet-bangla-guide": "kidney",
+  "insomnia-sleep-apnea-treatment-tips-guide": "psychiatry",
+  "thyroid-nodule-goiter-swelling-causes-treatment-guide": "diabetes",
+  "chronic-dry-cough-bronchitis-allergy-treatment-guide": "medicine",
+  "peripheral-neuropathy-burning-feet-diabetes-guide": "neurology",
+  "hand-tremor-shaking-parkinsons-early-signs-guide": "neurology",
+  "unexplained-weight-loss-fatigue-fever-causes-guide": "medicine",
+  "jaundice-causes-bilirubin-liver-care-guide": "medicine",
+  "gallbladder-sludge-vs-stone-treatment-guide": "surgery",
+  "frothy-urine-proteinuria-kidney-warning-guide": "kidney",
+  "chronic-constipation-relief-bowel-cleansing-guide": "medicine",
+  "prediabetes-reversal-lifestyle-diet-plan-guide": "diabetes",
+  "resistant-hypertension-sudden-bp-spike-management-guide": "cardiology",
 };
 
 /**

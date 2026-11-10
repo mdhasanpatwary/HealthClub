@@ -115,7 +115,7 @@ const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
 
       return null;
     },
-    ["single-blog-post-by-slug-v3", normalizedSlug],
+    ["single-blog-post-by-slug-v4", normalizedSlug],
     { revalidate: false, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
   )();
 

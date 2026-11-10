@@ -33,6 +33,9 @@ interface DoctorSpecialtySectionProps {
 
 const DEPARTMENT_ICONS: Record<string, React.ElementType> = {
   medicine: Stethoscope,
+  pulmonology: Activity,
+  respiratory: Activity,
+  "chest-medicine": Activity,
   cardiology: HeartPulse,
   surgery: Activity,
   gynecology: UserCheck,
@@ -94,7 +97,11 @@ export function DoctorSpecialtySection({
   const filteredGroups =
     selectedDept === "all"
       ? doctorGroups
-      : doctorGroups.filter((group) => group.department === selectedDept);
+      : doctorGroups.filter(
+          (group, idx) =>
+            selectedDept === group.department ||
+            selectedDept === `${group.department}-${idx}`
+        );
 
   return (
     <section id="specialist-doctors" className="scroll-mt-24 space-y-8">
@@ -128,14 +135,16 @@ export function DoctorSpecialtySection({
         >
           সকল বিশেষজ্ঞ
         </button>
-        {doctorGroups.map((group) => {
+        {doctorGroups.map((group, idx) => {
           const Icon = DEPARTMENT_ICONS[group.department] || Stethoscope;
-          const isSelected = selectedDept === group.department;
+          const hasMultiple = doctorGroups.filter((g) => g.department === group.department).length > 1;
+          const tabKey = hasMultiple ? `${group.department}-${idx}` : group.department;
+          const isSelected = selectedDept === tabKey || (selectedDept === group.department && !hasMultiple);
           return (
             <button
-              key={group.department}
+              key={tabKey}
               type="button"
-              onClick={() => setSelectedDept(group.department)}
+              onClick={() => setSelectedDept(tabKey)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isSelected
                   ? "bg-primary text-primary-foreground shadow-xs"
@@ -151,12 +160,15 @@ export function DoctorSpecialtySection({
 
       {/* Specialty Groups */}
       <div className="space-y-10 sm:space-y-12">
-        {filteredGroups.map((group) => {
+        {filteredGroups.map((group, idx) => {
           const Icon = DEPARTMENT_ICONS[group.department] || Stethoscope;
+          const hasMultiple = doctorGroups.filter((g) => g.department === group.department).length > 1;
+          const sectionId = hasMultiple ? `dept-${group.department}-${idx + 1}` : `dept-${group.department}`;
+          const groupKey = hasMultiple ? `${group.department}-${idx}` : group.department;
           return (
             <div
-              key={group.department}
-              id={`dept-${group.department}`}
+              key={groupKey}
+              id={sectionId}
               className="scroll-mt-24 space-y-5"
             >
               <div className="flex items-center gap-3 border-b border-border/70 pb-3">
