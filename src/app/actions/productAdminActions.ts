@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { hasAdminPermission } from "@/lib/permissions";
 import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import {
   productSchema,
   ProductFormValues,
@@ -21,6 +22,8 @@ async function verifyProductAdmin(): Promise<boolean> {
 
 function revalidateProductCaches(slug?: string) {
   try {
+    invalidateMemoryCacheByTag(PRODUCTS_CACHE_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(PRODUCTS_CACHE_TAG);
     updateTag("admin-stats");
     if (slug) {

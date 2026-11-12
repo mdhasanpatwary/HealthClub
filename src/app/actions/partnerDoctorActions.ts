@@ -7,6 +7,7 @@ import { initialDoctors } from "@/services/initialDoctors";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
@@ -29,6 +30,8 @@ async function getAuthenticatedPartnerId(): Promise<string | null> {
 
 function revalidateDoctorCaches(doctorSlug?: string) {
   try {
+    invalidateMemoryCacheByTag(DOCTORS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(DOCTORS_TAG);
     updateTag("admin-stats");
     revalidateTag(DOCTORS_TAG, "max");

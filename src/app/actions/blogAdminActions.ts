@@ -4,7 +4,8 @@ import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { cache } from "react";
 import { BlogPost, BlogPostCardItem } from "@/types/blog";
 import { BLOG_POSTS, BLOG_SLUG_ALIASES, getRelatedBlogPosts } from "@/data/blog/blogPosts";
@@ -28,76 +29,77 @@ import {
   mapSingleStaticPostToCard,
   mapDbRowToBlogPost,
   mapDbCardRowToItem,
+  getBackupBlogPostBySlug,
   BLOG_CARD_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
-import {
-  notifyBlogUpdatedToIndexNow,
-  submitUrlsToIndexNow,
-  notifyBatchUrlsToIndexNow,
-} from "@/lib/seo/indexNowHelper";
+import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
 import { SITE_URL } from "@/lib/siteConfig";
 
 /**
  * Lightweight Card Querying for `/blog` Listing & Home Page.
  * Loads ONLY essential card projection columns via Prisma select.
+ * Cached in-memory with TTL to eliminate Vercel Data Cache writes.
  */
-export const getAllBlogPostCardsAction = unstable_cache(
-  async (): Promise<BlogPostCardItem[]> => {
-    try {
-      const posts = await withDbRetry(() =>
-        prisma.blogPost.findMany({
-          select: BLOG_CARD_SELECT_FIELDS,
-          orderBy: { publishedDate: "desc" },
-        })
-      );
+export const getAllBlogPostCardsAction = async (): Promise<BlogPostCardItem[]> =>
+  withMemoryCache(
+    "all-blog-post-cards-v5",
+    async (): Promise<BlogPostCardItem[]> => {
+      try {
+        const posts = await withDbRetry(() =>
+          prisma.blogPost.findMany({
+            select: BLOG_CARD_SELECT_FIELDS,
+            orderBy: { publishedDate: "desc" },
+          })
+        );
 
-      if (posts && posts.length > 0) {
-        const dbSlugs = new Set(posts.map((p) => p.slug));
-        const staticMissing = mapStaticPostsToCards().filter((c) => !dbSlugs.has(c.slug));
-        const cards: BlogPostCardItem[] = [...posts.map(mapDbCardRowToItem), ...staticMissing];
-        return sortBlogPostsByFamousOrder(cards);
+        if (posts && posts.length > 0) {
+          const dbSlugs = new Set(posts.map((p) => p.slug));
+          const staticMissing = mapStaticPostsToCards().filter((c) => !dbSlugs.has(c.slug));
+          const cards: BlogPostCardItem[] = [...posts.map(mapDbCardRowToItem), ...staticMissing];
+          return sortBlogPostsByFamousOrder(cards);
+        }
+
+        return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
+      } catch (err) {
+        logger.error("Error in getAllBlogPostCardsAction:", err);
+        return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
       }
-
-      return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
-    } catch (err) {
-      logger.error("Error in getAllBlogPostCardsAction:", err);
-      return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
-    }
-  },
-  ["all-blog-post-cards-v5"],
-  { revalidate: false, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
+  );
 
 /**
  * Fetch all slugs for SSG generateStaticParams.
  */
-export const getAllBlogSlugsAction = unstable_cache(
-  async (): Promise<string[]> => {
-    try {
-      const posts = await withDbRetry(() =>
-        prisma.blogPost.findMany({
-          select: { slug: true },
-          orderBy: { publishedDate: "desc" },
-        })
-      );
-      if (posts && posts.length > 0) {
-        const dbSlugs = new Set(posts.map((p) => p.slug));
-        const staticMissingSlugs = BLOG_POSTS.map((p) => p.slug).filter((s) => !dbSlugs.has(s));
-        return [...posts.map((p) => p.slug), ...staticMissingSlugs];
+export const getAllBlogSlugsAction = async (): Promise<string[]> =>
+  withMemoryCache(
+    "all-blog-slugs-v3",
+    async (): Promise<string[]> => {
+      try {
+        const posts = await withDbRetry(() =>
+          prisma.blogPost.findMany({
+            select: { slug: true },
+            orderBy: { publishedDate: "desc" },
+          })
+        );
+        if (posts && posts.length > 0) {
+          const dbSlugs = new Set(posts.map((p) => p.slug));
+          const staticMissingSlugs = BLOG_POSTS.map((p) => p.slug).filter((s) => !dbSlugs.has(s));
+          return [...posts.map((p) => p.slug), ...staticMissingSlugs];
+        }
+        return BLOG_POSTS.map((p) => p.slug);
+      } catch (err) {
+        logger.error("Error in getAllBlogSlugsAction:", err);
+        return BLOG_POSTS.map((p) => p.slug);
       }
-      return BLOG_POSTS.map((p) => p.slug);
-    } catch (err) {
-      logger.error("Error in getAllBlogSlugsAction:", err);
-      return BLOG_POSTS.map((p) => p.slug);
-    }
-  },
-  ["all-blog-slugs-v3"],
-  { revalidate: false, tags: [BLOG_POSTS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG] }
+  );
 
 const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
-  unstable_cache(
+  withMemoryCache(
+    `single-blog-post-by-slug-v4-${normalizedSlug}`,
     async (): Promise<BlogPost | null> => {
       try {
         const dbPost = await withDbRetry(() =>
@@ -115,9 +117,8 @@ const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
 
       return null;
     },
-    ["single-blog-post-by-slug-v4", normalizedSlug],
-    { revalidate: false, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
-  )();
+    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
+  );
 
 /**
  * Fetch full blog post by slug from database (with static fallback).
@@ -133,9 +134,13 @@ export const getBlogPostBySlugAction = cache(
       BLOG_SLUG_ALIASES[normalized] || BLOG_SLUG_ALIASES[raw] || normalized;
 
     const dbPost = await fetchDbBlogPostBySlug(targetSlug);
-    if (dbPost) {
-      return dbPost;
-    }
+    if (dbPost) return dbPost;
+
+    const backupPost =
+      getBackupBlogPostBySlug(targetSlug) ||
+      getBackupBlogPostBySlug(normalized) ||
+      getBackupBlogPostBySlug(raw);
+    if (backupPost) return backupPost;
 
     return (
       BLOG_POSTS.find(
@@ -318,6 +323,18 @@ export async function getPaginatedBlogPostsAdminAction(
   };
 }
 
+function bustBlogCaches(slug: string) {
+  invalidateMemoryCacheByTag(BLOG_POSTS_TAG);
+  invalidateMemoryCacheByTag(BLOG_CARDS_TAG);
+  invalidateMemoryCacheByTag("admin-stats");
+  updateTag(`blog-post-${slug}`);
+  updateTag(BLOG_CARDS_TAG);
+  updateTag("admin-stats");
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${slug}`);
+  revalidatePath("/admin/blogs");
+}
+
 /**
  * Create or update a blog post directly in PostgreSQL database.
  */
@@ -387,12 +404,7 @@ export async function saveBlogPostAction(data: unknown) {
       create: rowData,
     });
 
-    updateTag(`blog-post-${post.slug}`);
-    updateTag(BLOG_CARDS_TAG);
-    updateTag("admin-stats");
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${post.slug}`);
-    revalidatePath("/admin/blogs");
+    bustBlogCaches(post.slug);
 
     // Immediately ping search engines (Bing, Yandex, IndexNow network)
     notifyBlogUpdatedToIndexNow(post.slug).catch((indexNowErr) => {
@@ -426,12 +438,7 @@ export async function deleteBlogPostAction(slug: string) {
       logger.warn(`Could not delete from DB table blog_posts: ${normalizedSlug}`, dbErr);
     }
 
-    updateTag(`blog-post-${normalizedSlug}`);
-    updateTag(BLOG_CARDS_TAG);
-    updateTag("admin-stats");
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${slug}`);
-    revalidatePath("/admin/blogs");
+    bustBlogCaches(normalizedSlug);
 
     // Immediately notify search engines of removal and directory updates
     submitUrlsToIndexNow([

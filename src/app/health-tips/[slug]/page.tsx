@@ -35,9 +35,9 @@ import {
   buildDiscoverTwitterImages,
 } from "@/lib/seo/openGraphHelper";
 
-// Pure static SSG: busted on-demand via updateTag("health-tips")
+// Pure static SSG: all health tips pre-rendered at build time
 export const revalidate = false;
-export const dynamicParams = true; // Allow newly added health tips from admin to render on demand without rebuild
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR writes
 
 
 // Pre-render all health tip article pages at build time

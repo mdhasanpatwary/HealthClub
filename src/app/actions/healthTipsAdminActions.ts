@@ -3,7 +3,8 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { HealthTipArticle, HEALTH_TIPS_ARTICLES } from "@/data/healthTipsData";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
@@ -141,8 +142,10 @@ export async function getPaginatedHealthTipsAdminAction(
  * Fetch all health tips articles from system_settings.
  * Cached via Next.js ISR tags.
  */
-export const getAllHealthTipsAction = unstable_cache(
-  async (): Promise<HealthTipArticle[]> => {
+export const getAllHealthTipsAction = async (): Promise<HealthTipArticle[]> =>
+  withMemoryCache(
+    "all-health-tips-articles-v4",
+    async (): Promise<HealthTipArticle[]> => {
     try {
       if (!prisma?.systemSetting) {
         return HEALTH_TIPS_ARTICLES;
@@ -208,8 +211,7 @@ export const getAllHealthTipsAction = unstable_cache(
       return HEALTH_TIPS_ARTICLES;
     }
   },
-  ["all-health-tips-articles-v4"],
-  { revalidate: false, tags: [HEALTH_TIPS_TAG] }
+  { ttlMs: 10 * 60 * 1000, tags: [HEALTH_TIPS_TAG] }
 );
 
 /**
@@ -258,6 +260,8 @@ export async function saveHealthTipAction(article: HealthTipArticle) {
     // If re-creating or editing an article that was previously recorded as deleted, unmark it
     await unmarkSlugAsDeleted(article.slug);
 
+    invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(HEALTH_TIPS_TAG);
     updateTag("admin-stats");
     revalidatePath("/health-tips");
@@ -290,6 +294,8 @@ export async function deleteHealthTipAction(slug: string) {
     // Permanently record deleted slug so it won't be resurrected
     await markSlugAsDeleted(slug);
 
+    invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(HEALTH_TIPS_TAG);
     updateTag("admin-stats");
     revalidatePath("/health-tips");
@@ -350,6 +356,8 @@ export async function syncHealthTipsWithDatabaseAction(options?: { resetDeleted?
       update: { value: JSON.stringify(updatedArticles) },
     });
 
+    invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(HEALTH_TIPS_TAG);
     updateTag("admin-stats");
     revalidatePath("/health-tips");

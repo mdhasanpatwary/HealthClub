@@ -27,28 +27,66 @@ async function main() {
     const backupPosts = JSON.parse(raw) as Array<Record<string, unknown>>;
     console.log(`Found ${backupPosts.length} posts in backup file.`);
 
+    const ALLOWED_FIELDS = new Set([
+      "slug",
+      "titleBn",
+      "titleEn",
+      "excerptBn",
+      "excerptEn",
+      "category",
+      "categoryNameBn",
+      "categoryNameEn",
+      "publishedDate",
+      "modifiedDate",
+      "readTimeBn",
+      "readTimeEn",
+      "coverImage",
+      "coverImageAlt",
+      "author",
+      "hospitalCount",
+      "facilityCount",
+      "facilityLabelBn",
+      "facilityLabelEn",
+      "keyHighlightsBn",
+      "introParagraphsBn",
+      "diagnosticComparisonTable",
+      "diagnosticCenters",
+      "diagnosticTestPricingBn",
+      "bookingGuideBn",
+      "selectionGuideBn",
+      "faqs",
+      "relatedSlugs",
+      "metaKeywords",
+      "tags",
+      "contentPayload",
+    ]);
+
     let count = 0;
     for (const post of backupPosts) {
       const slug = (post.slug as string)?.toLowerCase().trim();
       if (!slug) continue;
 
-      const postData: Record<string, unknown> = { ...post, slug };
-      delete postData.id;
-      delete postData.createdAt;
-      delete postData.updatedAt;
-      delete postData.content;
-      delete postData.geoAnswerCapsule;
+      const payloadObj =
+        typeof post.contentPayload === "object" && post.contentPayload !== null
+          ? (post.contentPayload as Record<string, unknown>)
+          : { ...post };
 
-      if (post.geoAnswerCapsule) {
-        const payloadObj =
-          typeof postData.contentPayload === "object" && postData.contentPayload !== null
-            ? (postData.contentPayload as Record<string, unknown>)
-            : {};
-        postData.contentPayload = {
-          ...payloadObj,
-          geoAnswerCapsule: post.geoAnswerCapsule,
-        };
+      const mergedPayload = {
+        ...payloadObj,
+        ...(post.geoAnswerCapsule ? { geoAnswerCapsule: post.geoAnswerCapsule } : {}),
+        ...(post.reviewedBy ? { reviewedBy: post.reviewedBy } : {}),
+        ...(post.clinicalSources ? { clinicalSources: post.clinicalSources } : {}),
+        ...(post.doctorGroups ? { doctorGroups: post.doctorGroups } : {}),
+      };
+
+      const postData: Record<string, unknown> = {};
+      for (const [key, val] of Object.entries(post)) {
+        if (ALLOWED_FIELDS.has(key)) {
+          postData[key] = val;
+        }
       }
+      postData.slug = slug;
+      postData.contentPayload = mergedPayload;
 
       await prisma.blogPost.upsert({
         where: { slug },

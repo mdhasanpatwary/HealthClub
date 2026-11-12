@@ -3,7 +3,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { ProductItem, PRODUCTS_CACHE_TAG } from "@/lib/validations/product";
 
 function mapProductRow(p: {
@@ -136,69 +136,65 @@ const PRODUCT_CARD_SELECT_FIELDS = {
   updatedAt: true,
 } as const;
 
-const fetchCachedProducts = unstable_cache(
-  async () => {
-    try {
-      const rows = await prisma.product.findMany({
-        where: { isActive: true },
-        select: PRODUCT_CARD_SELECT_FIELDS,
-        orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
-      });
-      if (rows && rows.length > 0) {
-        return rows.map((p) => ({
-          id: p.id,
-          slug: p.slug,
-          nameBn: p.nameBn,
-          nameEn: p.nameEn,
-          price: p.price,
-          regularPrice: p.regularPrice,
-          discountBadge: p.discountBadge,
-          category: p.category,
-          categoryBn: p.categoryBn,
-          descriptionBn: p.descriptionBn || "",
-          descriptionEn: "",
-          featuresBn: [],
-          imageUrl: p.imageUrl,
-          inStock: p.inStock,
-          featured: p.featured,
-          isActive: p.isActive ?? true,
-          order: p.order,
-          createdAt: p.createdAt.toISOString(),
-          updatedAt: p.updatedAt.toISOString(),
-        }));
+const fetchCachedProducts = async () =>
+  withMemoryCache(
+    "all-shop-products-v7",
+    async () => {
+      try {
+        const rows = await prisma.product.findMany({
+          where: { isActive: true },
+          select: PRODUCT_CARD_SELECT_FIELDS,
+          orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
+        });
+        if (rows && rows.length > 0) {
+          return rows.map((p) => ({
+            id: p.id,
+            slug: p.slug,
+            nameBn: p.nameBn,
+            nameEn: p.nameEn,
+            price: p.price,
+            regularPrice: p.regularPrice,
+            discountBadge: p.discountBadge,
+            category: p.category,
+            categoryBn: p.categoryBn,
+            descriptionBn: p.descriptionBn || "",
+            descriptionEn: "",
+            featuresBn: [],
+            imageUrl: p.imageUrl,
+            inStock: p.inStock,
+            featured: p.featured,
+            isActive: p.isActive ?? true,
+            order: p.order,
+            createdAt: p.createdAt.toISOString(),
+            updatedAt: p.updatedAt.toISOString(),
+          }));
+        }
+      } catch (error) {
+        logger.warn("[ProductActions] Failed to fetch products from DB, using backup JSON fallback:", error);
       }
-    } catch (error) {
-      logger.warn("[ProductActions] Failed to fetch products from DB, using backup JSON fallback:", error);
-    }
-    const fallback = await getFallbackProductData();
-    return fallback.filter((p) => p.isActive);
-  },
-  ["all-shop-products-v7"],
-  {
-    revalidate: false,
-    tags: [PRODUCTS_CACHE_TAG],
-  }
-);
+      const fallback = await getFallbackProductData();
+      return fallback.filter((p) => p.isActive);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [PRODUCTS_CACHE_TAG] }
+  );
 
-const fetchCachedProductBySlug = unstable_cache(
-  async (itemSlug: string) => {
-    try {
-      const row = await prisma.product.findFirst({
-        where: { slug: itemSlug, isActive: true },
-      });
-      if (row) return mapProductRow(row);
-    } catch (error) {
-      logger.warn(`[ProductActions] Failed to fetch product with slug ${itemSlug} from DB, checking backup:`, error);
-    }
-    const fallback = await getFallbackProductData();
-    return fallback.find((p) => p.slug === itemSlug && p.isActive) ?? null;
-  },
-  ["shop-product-by-slug-v7"],
-  {
-    revalidate: false,
-    tags: [PRODUCTS_CACHE_TAG],
-  }
-);
+const fetchCachedProductBySlug = async (itemSlug: string) =>
+  withMemoryCache(
+    `shop-product-by-slug-v7-${itemSlug}`,
+    async () => {
+      try {
+        const row = await prisma.product.findFirst({
+          where: { slug: itemSlug, isActive: true },
+        });
+        if (row) return mapProductRow(row);
+      } catch (error) {
+        logger.warn(`[ProductActions] Failed to fetch product with slug ${itemSlug} from DB, checking backup:`, error);
+      }
+      const fallback = await getFallbackProductData();
+      return fallback.find((p) => p.slug === itemSlug && p.isActive) ?? null;
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [PRODUCTS_CACHE_TAG] }
+  );
 
 /**
  * Fetch all active products with optional category and search filters

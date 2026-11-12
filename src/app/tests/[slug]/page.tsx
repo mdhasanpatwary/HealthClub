@@ -33,6 +33,7 @@ import { PremiumUpgradeCallout } from "@/components/membership/PremiumUpgradeCal
 
 export const dynamic = "force-static";
 export const revalidate = false;
+export const dynamicParams = false; // Pure static SSG (zero ISR writes)
 
 interface TestDetailPageProps {
   params: Promise<{

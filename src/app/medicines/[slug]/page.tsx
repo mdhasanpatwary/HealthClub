@@ -27,9 +27,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// Pure static SSG: all medicine guides pre-rendered at build time
+// Pure static SSG: all medicine guides pre-rendered at build time (0 ISR writes)
 export const revalidate = false;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const slugs = await getAllMedicineSlugsAction();
@@ -150,29 +150,28 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
     },
     {
       "@context": "https://schema.org",
-      "@type": "Drug",
-      name: medicine.genericNameEn,
-      alternateName: [medicine.genericNameBn, ...medicine.brandNamesEn],
-      activeIngredient: medicine.genericNameEn,
-      dosageForm: medicine.availableFormsBn.join(", "),
-      prescriptionStatus: medicine.prescriptionRequired
-        ? "https://schema.org/PrescriptionOnly"
-        : "https://schema.org/OTC",
-      warning: medicine.mandatoryMedicalWarningBn,
-      pregnancyCategory: `FDA Category ${medicine.pregnancyCategory}`,
-      indication: medicine.indicationsBn.map((ind) => ({
-        "@type": "MedicalIndication",
-        name: ind,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "MedicalWebPage",
       headline: `${medicine.genericNameBn} খাওয়ার নিয়ম, ডোজ ও পার্শ্বপ্রতিক্রিয়া`,
       description: medicine.blufAnswerBn,
       url: `${SITE_URL}/medicines/${medicine.slug}`,
       datePublished: medicine.publishedDate,
       dateModified: medicine.lastUpdatedDate,
+      about: {
+        "@type": "Drug",
+        name: medicine.genericNameEn,
+        alternateName: [medicine.genericNameBn, ...medicine.brandNamesEn],
+        activeIngredient: medicine.genericNameEn,
+        dosageForm: medicine.availableFormsBn.join(", "),
+        prescriptionStatus: medicine.prescriptionRequired
+          ? "https://schema.org/PrescriptionOnly"
+          : "https://schema.org/OTC",
+        warning: medicine.mandatoryMedicalWarningBn,
+        pregnancyCategory: `FDA Category ${medicine.pregnancyCategory}`,
+        indication: medicine.indicationsBn.map((ind) => ({
+          "@type": "MedicalIndication",
+          name: ind,
+        })),
+      },
       reviewedBy: {
         "@type": "Organization",
         name: medicine.reviewerBn,

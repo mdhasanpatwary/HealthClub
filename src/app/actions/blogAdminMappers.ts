@@ -288,3 +288,33 @@ export function mapDbRowToBlogPost(dbPost: {
     relatedSlugs: (dbPost.relatedSlugs as unknown as string[]) || payload.relatedSlugs,
   };
 }
+
+let _cachedBackupMap: Map<string, BlogPost> | null = null;
+
+export function getBackupBlogPostBySlug(slug: string): BlogPost | null {
+  if (!_cachedBackupMap) {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const fs = require("fs");
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const path = require("path");
+      const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
+      if (fs.existsSync(backupPath)) {
+        const raw = fs.readFileSync(backupPath, "utf-8");
+        const list = JSON.parse(raw) as BlogPost[];
+        _cachedBackupMap = new Map();
+        for (const item of list) {
+          if (item?.slug) {
+            _cachedBackupMap.set(item.slug.toLowerCase().trim(), item);
+          }
+        }
+      }
+    } catch {
+      _cachedBackupMap = new Map();
+    }
+  }
+
+  const normalized = slug.toLowerCase().trim();
+  return _cachedBackupMap?.get(normalized) || null;
+}
+

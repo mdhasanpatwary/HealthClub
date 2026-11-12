@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { toBanglaNums } from "@/lib/utils";
 import {
   MonthlyMemberGrowthItem,
@@ -64,8 +64,9 @@ interface MonthlyMemberQueryRow {
   free_count: bigint | number;
 }
 
-const getCachedMonthlyGrowthData = unstable_cache(
-  async (range: "6m" | "12m" | "all"): Promise<MonthlyMemberGrowthData> => {
+const fetchMonthlyGrowthDataInternal = async (
+  range: "6m" | "12m" | "all"
+): Promise<MonthlyMemberGrowthData> => {
     const [rows, totalMembersRow] = await Promise.all([
       prisma.$queryRaw<MonthlyMemberQueryRow[]>`
         SELECT
@@ -226,10 +227,13 @@ const getCachedMonthlyGrowthData = unstable_cache(
       totalAllTimeMembers,
       activeRange: range,
     };
-  },
-  ["admin-member-growth"],
-  { revalidate: 60, tags: ["admin-stats"] }
-);
+};
+
+const getCachedMonthlyGrowthData = (range: "6m" | "12m" | "all") =>
+  withMemoryCache(`admin-member-growth-${range}`, () => fetchMonthlyGrowthDataInternal(range), {
+    ttlMs: 2 * 60 * 1000,
+    tags: ["admin-stats"],
+  });
 
 export async function getMonthlyMemberGrowthAction(
   range: "6m" | "12m" | "all" = "6m"

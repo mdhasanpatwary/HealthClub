@@ -7,6 +7,7 @@ import { initialDoctors } from "@/services/initialDoctors";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { updateTag, revalidatePath } from "next/cache";
+import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { ensureStorageUrl } from "@/services/storageService";
@@ -53,6 +54,13 @@ export async function getRelatedDoctorsAction(
 }
 
 const DOCTORS_TAG = "doctors";
+
+function bustDoctorCaches() {
+  invalidateMemoryCacheByTag(DOCTORS_TAG);
+  invalidateMemoryCacheByTag("admin-stats");
+  updateTag(DOCTORS_TAG);
+  updateTag("admin-stats");
+}
 
 async function verifyDoctorAdmin(): Promise<boolean> {
   const session = await getSessionUser();
@@ -256,8 +264,7 @@ export async function addDoctorAction(
       select: DOCTOR_FULL_SELECT_FIELDS,
     });
 
-    updateTag(DOCTORS_TAG);
-    updateTag("admin-stats");
+    bustDoctorCaches();
     return {
       success: true,
       doctor: formatDoctor(d),
@@ -353,8 +360,7 @@ export async function updateDoctorAction(
 
     updateTag(`doctor-${id.toLowerCase()}`);
     if (finalSlug) updateTag(`doctor-${finalSlug.toLowerCase()}`);
-    updateTag(DOCTORS_TAG);
-    updateTag("admin-stats");
+    bustDoctorCaches();
     revalidatePath("/consultants");
     if (finalSlug) revalidatePath(`/consultants/${finalSlug}`);
     return { success: true };
@@ -395,8 +401,7 @@ export async function approveDoctorAction(
       },
     });
 
-    updateTag(DOCTORS_TAG);
-    updateTag("admin-stats");
+    bustDoctorCaches();
     revalidatePath("/consultants");
     revalidatePath("/admin/doctors");
     if (existing.slug) {
@@ -428,8 +433,7 @@ export async function deleteDoctorAction(id: string): Promise<{ success: boolean
     await prisma.doctor.delete({
       where: { id },
     });
-    updateTag(DOCTORS_TAG);
-    updateTag("admin-stats");
+    bustDoctorCaches();
     revalidatePath("/consultants");
     revalidatePath("/admin/doctors");
     return { success: true };
@@ -484,8 +488,7 @@ export async function seedDoctorsAction(): Promise<{ success: boolean; count?: n
       skipDuplicates: true,
     });
 
-    updateTag(DOCTORS_TAG);
-    updateTag("admin-stats");
+    bustDoctorCaches();
     return { success: true, count: res.count };
   } catch (error) {
     logger.error("Error in seedDoctorsAction:", error);

@@ -31,6 +31,7 @@ import { SymptomCompactCard } from "../components/SymptomCompactCard";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR writes
 
 interface PageProps {
   params: Promise<{ slug: string }>;

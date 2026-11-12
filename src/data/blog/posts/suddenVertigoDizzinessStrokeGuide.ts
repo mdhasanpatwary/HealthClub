@@ -111,7 +111,8 @@ export const SUDDEN_VERTIGO_DIZZINESS_STROKE_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "১০ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/stroke-and-heart-attack-emergency-protocol-feni.webp",
+  coverImage:
+    "/images/blog/sudden-vertigo-dizziness-stroke-warning-guide.webp",
   coverImageAlt:
     "Sudden Vertigo Dizziness Causes and Stroke Warning Signs Guide Bangladesh 2026",
   tags: [

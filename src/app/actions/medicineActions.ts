@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { MedicineGuideItem, MedicineCardItem } from "@/types/medicineGuide";
 import { resolveCanonicalMedicineSlug } from "@/data/medicineSlugAliases";
 
@@ -112,27 +112,29 @@ async function getFallbackSeedData(): Promise<MedicineGuideItem[]> {
 
 /**
  * Internal cached helper for all active medicine slugs.
+ * Uses in-memory cache to eliminate Vercel Data Cache writes (0 ISR writes).
  */
-const fetchCachedMedicineSlugs = unstable_cache(
-  async (): Promise<string[]> => {
-    try {
-      const records = await prisma.medicine.findMany({
-        where: { isActive: true },
-        select: { slug: true },
-        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-      });
-      if (records.length > 0) {
-        return records.map((r) => r.slug);
+const fetchCachedMedicineSlugs = async (): Promise<string[]> =>
+  withMemoryCache(
+    "all-medicine-slugs-v2",
+    async (): Promise<string[]> => {
+      try {
+        const records = await prisma.medicine.findMany({
+          where: { isActive: true },
+          select: { slug: true },
+          orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+        });
+        if (records.length > 0) {
+          return records.map((r) => r.slug);
+        }
+      } catch (error) {
+        logger.error("[MedicineActions] Failed to fetch medicine slugs from DB, using fallback:", error);
       }
-    } catch (error) {
-      logger.error("[MedicineActions] Failed to fetch medicine slugs from DB, using fallback:", error);
-    }
-    const fallback = await getFallbackSeedData();
-    return fallback.map((m) => m.slug);
-  },
-  ["all-medicine-slugs-v2"],
-  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
-);
+      const fallback = await getFallbackSeedData();
+      return fallback.map((m) => m.slug);
+    },
+    { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Returns all active medicine slugs for SSG generateStaticParams().
@@ -144,29 +146,30 @@ export async function getAllMedicineSlugsAction(): Promise<string[]> {
 /**
  * Internal cached helper for sitemap entries.
  */
-const fetchCachedMedicineSitemapEntries = unstable_cache(
-  async (): Promise<{ slug: string; lastUpdatedDate: string }[]> => {
-    try {
-      const records = await prisma.medicine.findMany({
-        where: { isActive: true },
-        select: { slug: true, lastUpdatedDate: true },
-        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-      });
-      if (records.length > 0) {
-        return records;
+const fetchCachedMedicineSitemapEntries = async (): Promise<{ slug: string; lastUpdatedDate: string }[]> =>
+  withMemoryCache(
+    "all-medicine-sitemap-entries-v2",
+    async (): Promise<{ slug: string; lastUpdatedDate: string }[]> => {
+      try {
+        const records = await prisma.medicine.findMany({
+          where: { isActive: true },
+          select: { slug: true, lastUpdatedDate: true },
+          orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+        });
+        if (records.length > 0) {
+          return records;
+        }
+      } catch (error) {
+        logger.error("[MedicineActions] Failed to fetch medicine sitemap entries from DB, using fallback:", error);
       }
-    } catch (error) {
-      logger.error("[MedicineActions] Failed to fetch medicine sitemap entries from DB, using fallback:", error);
-    }
-    const fallback = await getFallbackSeedData();
-    return fallback.map((m) => ({
-      slug: m.slug,
-      lastUpdatedDate: m.lastUpdatedDate,
-    }));
-  },
-  ["all-medicine-sitemap-entries-v2"],
-  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
-);
+      const fallback = await getFallbackSeedData();
+      return fallback.map((m) => ({
+        slug: m.slug,
+        lastUpdatedDate: m.lastUpdatedDate,
+      }));
+    },
+    { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Returns lean sitemap entries for sitemap.xml.
@@ -234,28 +237,29 @@ function formatMedicineCardFromDb(record: {
 
 /**
  * Internal cached helper for all medicine items (lean card projection).
- * Cuts Data Cache & RSC payload by ~96% (saving ~120 ISR units per operation).
+ * Uses in-memory cache to eliminate Vercel Data Cache writes.
  */
-const fetchCachedAllMedicines = unstable_cache(
-  async (): Promise<MedicineCardItem[]> => {
-    try {
-      const records = await prisma.medicine.findMany({
-        where: { isActive: true },
-        select: MEDICINE_CARD_SELECT_FIELDS,
-        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-      });
-      if (records.length > 0) {
-        return records.map(formatMedicineCardFromDb);
+const fetchCachedAllMedicines = async (): Promise<MedicineCardItem[]> =>
+  withMemoryCache(
+    "all-medicines-cards-v4",
+    async (): Promise<MedicineCardItem[]> => {
+      try {
+        const records = await prisma.medicine.findMany({
+          where: { isActive: true },
+          select: MEDICINE_CARD_SELECT_FIELDS,
+          orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+        });
+        if (records.length > 0) {
+          return records.map(formatMedicineCardFromDb);
+        }
+      } catch (error) {
+        logger.error("[MedicineActions] Failed to fetch all medicines from DB, using fallback:", error);
       }
-    } catch (error) {
-      logger.error("[MedicineActions] Failed to fetch all medicines from DB, using fallback:", error);
-    }
-    const fallback = await getFallbackSeedData();
-    return fallback.map(formatMedicineCardFromDb);
-  },
-  ["all-medicines-cards-v4"],
-  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
-);
+      const fallback = await getFallbackSeedData();
+      return fallback.map(formatMedicineCardFromDb);
+    },
+    { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Returns all active medicine items formatted as lightweight card DTOs for the /medicines directory.
@@ -267,22 +271,23 @@ export async function getAllMedicinesAction(): Promise<MedicineCardItem[]> {
 /**
  * Internal cached helper for a single medicine guide by slug.
  */
-const fetchCachedMedicineBySlug = unstable_cache(
-  async (targetSlug: string): Promise<MedicineGuideItem | null> => {
-    try {
-      const record = await prisma.medicine.findUnique({
-        where: { slug: targetSlug, isActive: true },
-      });
-      if (record) return formatMedicineFromDb(record);
-    } catch (error) {
-      logger.error(`[MedicineActions] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, error);
-    }
-    const fallback = await getFallbackSeedData();
-    return fallback.find((m) => m.slug === targetSlug) ?? null;
-  },
-  ["medicine-by-slug-v3"],
-  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
-);
+const fetchCachedMedicineBySlug = async (targetSlug: string): Promise<MedicineGuideItem | null> =>
+  withMemoryCache(
+    `medicine-by-slug-v3-${targetSlug}`,
+    async (): Promise<MedicineGuideItem | null> => {
+      try {
+        const record = await prisma.medicine.findUnique({
+          where: { slug: targetSlug, isActive: true },
+        });
+        if (record) return formatMedicineFromDb(record);
+      } catch (error) {
+        logger.error(`[MedicineActions] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, error);
+      }
+      const fallback = await getFallbackSeedData();
+      return fallback.find((m) => m.slug === targetSlug) ?? null;
+    },
+    { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Returns a single medicine guide by its unique slug, resolving aliases if needed.
@@ -304,55 +309,60 @@ export async function getMedicineBySlugAction(
 /**
  * Internal cached helper for related medicine items.
  */
-const fetchCachedRelatedMedicines = unstable_cache(
-  async (currentSlug: string, category?: string, count: number = 3): Promise<MedicineGuideItem[]> => {
-    try {
-      const records = await prisma.medicine.findMany({
-        where: {
-          isActive: true,
-          slug: { not: currentSlug },
-          ...(category ? { category } : {}),
-        },
-        take: count,
-        orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
-      });
-
-      if (records.length < count) {
-        const needed = count - records.length;
-        const existingSlugs = [currentSlug, ...records.map((r) => r.slug)];
-        const fallbackRecords = await prisma.medicine.findMany({
+const fetchCachedRelatedMedicines = async (
+  currentSlug: string,
+  category?: string,
+  count: number = 3
+): Promise<MedicineGuideItem[]> =>
+  withMemoryCache(
+    `related-medicines-v3-${currentSlug}-${category || "all"}-${count}`,
+    async (): Promise<MedicineGuideItem[]> => {
+      try {
+        const records = await prisma.medicine.findMany({
           where: {
             isActive: true,
-            slug: { notIn: existingSlugs },
+            slug: { not: currentSlug },
+            ...(category ? { category } : {}),
           },
-          take: needed,
+          take: count,
           orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
         });
-        records.push(...fallbackRecords);
+
+        if (records.length < count) {
+          const needed = count - records.length;
+          const existingSlugs = [currentSlug, ...records.map((r) => r.slug)];
+          const fallbackRecords = await prisma.medicine.findMany({
+            where: {
+              isActive: true,
+              slug: { notIn: existingSlugs },
+            },
+            take: needed,
+            orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
+          });
+          records.push(...fallbackRecords);
+        }
+
+        if (records.length > 0) {
+          return records.map(formatMedicineFromDb);
+        }
+      } catch (error) {
+        logger.error("[MedicineActions] Failed to fetch related medicines:", error);
       }
 
-      if (records.length > 0) {
-        return records.map(formatMedicineFromDb);
+      const fallback = await getFallbackSeedData();
+      const related = fallback
+        .filter((m) => m.slug !== currentSlug && (!category || m.category === category))
+        .slice(0, count);
+      if (related.length < count) {
+        const needed = count - related.length;
+        const existingSlugs = new Set([currentSlug, ...related.map((r) => r.slug)]);
+        const remaining = fallback.filter((m) => !existingSlugs.has(m.slug)).slice(0, needed);
+        related.push(...remaining);
       }
-    } catch (error) {
-      logger.error("[MedicineActions] Failed to fetch related medicines:", error);
-    }
-
-    const fallback = await getFallbackSeedData();
-    const related = fallback
-      .filter((m) => m.slug !== currentSlug && (!category || m.category === category))
-      .slice(0, count);
-    if (related.length < count) {
-      const needed = count - related.length;
-      const existingSlugs = new Set([currentSlug, ...related.map((r) => r.slug)]);
-      const remaining = fallback.filter((m) => !existingSlugs.has(m.slug)).slice(0, needed);
-      related.push(...remaining);
-    }
-    return related;
-  },
-  ["related-medicines-v3"],
-  { tags: [MEDICINES_CACHE_TAG], revalidate: false }
-);
+      return related;
+    },
+    { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Returns related medicine items, prioritizing the same category.

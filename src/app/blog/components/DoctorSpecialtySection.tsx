@@ -50,6 +50,7 @@ const DEPARTMENT_ICONS: Record<string, React.ElementType> = {
   "neonatology-nicu": ShieldCheck,
   "pediatric-subspecialties": Sparkles,
   orthopedics: Bone,
+  rheumatology: Bone,
   "trauma-fracture": Bone,
   "spine-arthroscopy": Activity,
   "arthritis-joint-care": Sparkles,
@@ -94,14 +95,17 @@ export function DoctorSpecialtySection({
 }: DoctorSpecialtySectionProps) {
   const [selectedDept, setSelectedDept] = useState<string>("all");
 
+  const getGroupKey = (group: DoctorSpecialtyGroup, idx: number) => {
+    return group.department || (group as unknown as { specialtyId?: string }).specialtyId || `dept-group-${idx}`;
+  };
+
   const filteredGroups =
     selectedDept === "all"
       ? doctorGroups
-      : doctorGroups.filter(
-          (group, idx) =>
-            selectedDept === group.department ||
-            selectedDept === `${group.department}-${idx}`
-        );
+      : doctorGroups.filter((group, idx) => {
+          const dept = getGroupKey(group, idx);
+          return selectedDept === dept || selectedDept === `${dept}-${idx}`;
+        });
 
   return (
     <section id="specialist-doctors" className="scroll-mt-24 space-y-8">
@@ -136,15 +140,22 @@ export function DoctorSpecialtySection({
           সকল বিশেষজ্ঞ
         </button>
         {doctorGroups.map((group, idx) => {
-          const Icon = DEPARTMENT_ICONS[group.department] || Stethoscope;
-          const hasMultiple = doctorGroups.filter((g) => g.department === group.department).length > 1;
-          const tabKey = hasMultiple ? `${group.department}-${idx}` : group.department;
-          const isSelected = selectedDept === tabKey || (selectedDept === group.department && !hasMultiple);
+          const dept = getGroupKey(group, idx);
+          const Icon = DEPARTMENT_ICONS[dept] || DEPARTMENT_ICONS[group.department] || Stethoscope;
+          const hasMultiple = doctorGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
+          const tabKey = hasMultiple ? `tab-${dept}-${idx}` : `tab-${dept}`;
+          const isSelected = selectedDept === tabKey || (selectedDept === dept && !hasMultiple);
+          const label =
+            group.departmentNameBn ||
+            (group as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+            group.departmentNameEn ||
+            (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
+            "বিশেষজ্ঞ তালিকা";
           return (
             <button
               key={tabKey}
               type="button"
-              onClick={() => setSelectedDept(tabKey)}
+              onClick={() => setSelectedDept(hasMultiple ? tabKey : dept)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isSelected
                   ? "bg-primary text-primary-foreground shadow-xs"
@@ -152,7 +163,7 @@ export function DoctorSpecialtySection({
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
-              <span>{group.departmentNameBn || group.departmentNameEn}</span>
+              <span>{label}</span>
             </button>
           );
         })}
@@ -161,10 +172,20 @@ export function DoctorSpecialtySection({
       {/* Specialty Groups */}
       <div className="space-y-10 sm:space-y-12">
         {filteredGroups.map((group, idx) => {
-          const Icon = DEPARTMENT_ICONS[group.department] || Stethoscope;
-          const hasMultiple = doctorGroups.filter((g) => g.department === group.department).length > 1;
-          const sectionId = hasMultiple ? `dept-${group.department}-${idx + 1}` : `dept-${group.department}`;
-          const groupKey = hasMultiple ? `${group.department}-${idx}` : group.department;
+          const dept = getGroupKey(group, idx);
+          const Icon = DEPARTMENT_ICONS[dept] || DEPARTMENT_ICONS[group.department] || Stethoscope;
+          const hasMultiple = doctorGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
+          const sectionId = hasMultiple ? `dept-${dept}-${idx + 1}` : `dept-${dept}`;
+          const groupKey = hasMultiple ? `group-${dept}-${idx}` : `group-${dept}`;
+          const title =
+            group.departmentNameBn ||
+            (group as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+            group.departmentNameEn ||
+            (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
+            "বিশেষজ্ঞ তালিকা";
+          const desc =
+            group.descriptionBn ||
+            `ফেনীর অভিজ্ঞ ${title} চিকিৎসকদের চেম্বার ও বিস্তারিত তালিকা।`;
           return (
             <div
               key={groupKey}
@@ -177,11 +198,10 @@ export function DoctorSpecialtySection({
                 </div>
                 <div>
                   <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
-                    {group.departmentNameBn || group.departmentNameEn}
+                    {title}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {group.descriptionBn ||
-                      `ফেনীর অভিজ্ঞ ${group.departmentNameBn || group.departmentNameEn} বিশেষজ্ঞ চিকিৎসকদের চেম্বার ও বিস্তারিত তালিকা।`}
+                    {desc}
                   </p>
                 </div>
               </div>
@@ -209,8 +229,8 @@ export function DoctorSpecialtySection({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {(group.doctors || []).map((doc) => (
-                      <tr key={`table-${doc.id}`} className="hover:bg-muted/30 transition-colors">
+                    {(group.doctors || []).map((doc, docIdx) => (
+                      <tr key={`table-${doc.id || docIdx}`} className="hover:bg-muted/30 transition-colors">
                         <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
                           <Link
                             href={doc.consultantProfileUrl || `/consultants/${doc.id}`}
@@ -262,7 +282,7 @@ export function DoctorSpecialtySection({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-6 items-stretch">
                 {(group.doctors || []).map((doctor, docIdx) => (
                   <DoctorCard
-                    key={doctor.id}
+                    key={doctor.id ? `card-${doctor.id}` : `doc-card-${docIdx}`}
                     doctor={doctor}
                     rank={doctor.rank ?? docIdx + 1}
                   />

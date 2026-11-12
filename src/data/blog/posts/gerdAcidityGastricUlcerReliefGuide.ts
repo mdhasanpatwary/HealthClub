@@ -82,7 +82,8 @@ export const GERD_ACIDITY_GASTRIC_ULCER_RELIEF_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৯ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-medicine-doctors-feni.webp",
+  coverImage:
+    "/images/blog/gerd-acidity-gastric-ulcer-permanent-relief-guide.webp",
   coverImageAlt:
     "GERD Acidity Heartburn and Gastric Ulcer Permanent Relief Guide Bangladesh 2026",
   tags: [

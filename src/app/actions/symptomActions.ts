@@ -2,12 +2,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { SymptomItem, SYMPTOMS_DATA, getSymptomBySlug } from "@/data/symptomsData";
 import { hasAdminPermission } from "@/lib/permissions";
 
 const SYMPTOMS_CACHE_TAG = "symptoms-data";
-const SYMPTOMS_CACHE_TIME = false as const; // Pure static cache; on-demand revalidation only via updateTag/revalidatePath
 
 /**
  * Format a raw database Symptom record into a strongly-typed SymptomItem.
@@ -135,42 +135,41 @@ function formatSymptomCardFromDb(record: {
 
 /**
  * Cached getter: loads all active symptoms from database with fallback to seed data.
+ * Uses in-memory cache to eliminate Vercel Data Cache writes (0 ISR writes).
  */
-const getCachedAllSymptoms = unstable_cache(
-  async (): Promise<SymptomItem[]> => {
-    try {
-      const records = await prisma.symptom.findMany({
-        where: { isActive: true },
-        select: SYMPTOM_CARD_SELECT_FIELDS,
-        orderBy: { order: "asc" },
-      });
+const getCachedAllSymptoms = async (): Promise<SymptomItem[]> =>
+  withMemoryCache(
+    "all-symptoms-data",
+    async (): Promise<SymptomItem[]> => {
+      try {
+        const records = await prisma.symptom.findMany({
+          where: { isActive: true },
+          select: SYMPTOM_CARD_SELECT_FIELDS,
+          orderBy: { order: "asc" },
+        });
 
-      if (records && records.length > 0) {
-        const dbMap = new Map(records.map((r) => [r.slug, formatSymptomCardFromDb(r)]));
-        // Keep canonical order from SYMPTOMS_DATA, overridden by DB if present
-        const merged = SYMPTOMS_DATA.map((staticItem) => dbMap.get(staticItem.slug) || staticItem);
-        // Include any additional DB items not in static
-        for (const [slug, item] of dbMap.entries()) {
-          if (!SYMPTOMS_DATA.some((s) => s.slug === slug)) {
-            merged.push(item);
+        if (records && records.length > 0) {
+          const dbMap = new Map(records.map((r) => [r.slug, formatSymptomCardFromDb(r)]));
+          // Keep canonical order from SYMPTOMS_DATA, overridden by DB if present
+          const merged = SYMPTOMS_DATA.map((staticItem) => dbMap.get(staticItem.slug) || staticItem);
+          // Include any additional DB items not in static
+          for (const [slug, item] of dbMap.entries()) {
+            if (!SYMPTOMS_DATA.some((s) => s.slug === slug)) {
+              merged.push(item);
+            }
           }
+          return merged;
         }
-        return merged;
-      }
 
-      logger.warn("[symptomActions] No symptoms found in database. Using seed fallback.");
-      return SYMPTOMS_DATA;
-    } catch (error) {
-      logger.error("[symptomActions] Database error fetching symptoms, using seed fallback:", error);
-      return SYMPTOMS_DATA;
-    }
-  },
-  ["all-symptoms-data"],
-  {
-    tags: [SYMPTOMS_CACHE_TAG],
-    revalidate: SYMPTOMS_CACHE_TIME, // Pure static cache; on-demand revalidation only
-  }
-);
+        logger.warn("[symptomActions] No symptoms found in database. Using seed fallback.");
+        return SYMPTOMS_DATA;
+      } catch (error) {
+        logger.error("[symptomActions] Database error fetching symptoms, using seed fallback:", error);
+        return SYMPTOMS_DATA;
+      }
+    },
+    { tags: [SYMPTOMS_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 /**
  * Public action: get all active symptoms.
@@ -185,31 +184,28 @@ export async function getAllSymptomsAction(): Promise<SymptomItem[]> {
 export async function getSymptomBySlugAction(slug: string): Promise<SymptomItem | null> {
   const normalizedSlug = slug.toLowerCase().trim();
 
-  return unstable_cache(
-    async (s: string): Promise<SymptomItem | null> => {
+  return withMemoryCache(
+    `symptom-slug-${normalizedSlug}`,
+    async (): Promise<SymptomItem | null> => {
       try {
         const record = await prisma.symptom.findUnique({
-          where: { slug: s },
+          where: { slug: normalizedSlug },
         });
 
         if (record) {
           return formatSymptomFromDb(record);
         }
 
-        const fallback = getSymptomBySlug(s);
+        const fallback = getSymptomBySlug(normalizedSlug);
         return fallback || null;
       } catch (error) {
-        logger.error(`[symptomActions] Error fetching symptom by slug: ${s}`, error);
-        const fallback = getSymptomBySlug(s);
+        logger.error(`[symptomActions] Error fetching symptom by slug: ${normalizedSlug}`, error);
+        const fallback = getSymptomBySlug(normalizedSlug);
         return fallback || null;
       }
     },
-    [`symptom-slug-${normalizedSlug}`],
-    {
-      tags: [SYMPTOMS_CACHE_TAG],
-      revalidate: SYMPTOMS_CACHE_TIME, // Pure static cache; on-demand revalidation only
-    }
-  )(normalizedSlug);
+    { tags: [SYMPTOMS_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 }
 
 /**
@@ -220,13 +216,14 @@ export async function getSymptomsByCategoryAction(category: string): Promise<Sym
     return getAllSymptomsAction();
   }
 
-  return unstable_cache(
-    async (cat: string): Promise<SymptomItem[]> => {
+  return withMemoryCache(
+    `symptoms-category-${category}`,
+    async (): Promise<SymptomItem[]> => {
       try {
         const records = await prisma.symptom.findMany({
           where: {
             isActive: true,
-            bodyPartCategory: cat,
+            bodyPartCategory: category,
           },
           select: SYMPTOM_CARD_SELECT_FIELDS,
           orderBy: { order: "asc" },
@@ -236,18 +233,14 @@ export async function getSymptomsByCategoryAction(category: string): Promise<Sym
           return records.map(formatSymptomCardFromDb);
         }
 
-        return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === cat);
+        return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === category);
       } catch (error) {
-        logger.error(`[symptomActions] Error fetching symptoms by category: ${cat}`, error);
-        return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === cat);
+        logger.error(`[symptomActions] Error fetching symptoms by category: ${category}`, error);
+        return SYMPTOMS_DATA.filter((item) => item.bodyPartCategory === category);
       }
     },
-    [`symptoms-category-${category}`],
-    {
-      tags: [SYMPTOMS_CACHE_TAG],
-      revalidate: SYMPTOMS_CACHE_TIME, // Pure static cache; on-demand revalidation only
-    }
-  )(category);
+    { tags: [SYMPTOMS_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 }
 
 /**
@@ -319,6 +312,7 @@ export async function upsertSymptomAction(symptom: SymptomItem): Promise<{
       },
     });
 
+    invalidateMemoryCacheByTag(SYMPTOMS_CACHE_TAG);
     updateTag(SYMPTOMS_CACHE_TAG);
     revalidatePath("/symptoms");
 

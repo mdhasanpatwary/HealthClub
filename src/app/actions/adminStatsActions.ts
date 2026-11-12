@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { HEALTH_TIPS_ARTICLES } from "@/data/healthTipsData";
 import { BLOG_POSTS } from "@/data/blog/blogPosts";
 
@@ -49,11 +49,11 @@ const DEFAULT_STATS = {
 };
 
 /**
- * Cached inner function that runs queries and parses settings.
- * Cached for 60s and invalidated via the "admin-stats" tag on mutations.
+ * Inner function that runs queries and parses settings.
+ * Cached in-memory with TTL and invalidated via the "admin-stats" tag on mutations.
+ * Completely eliminates Vercel ISR Write Units (0 units).
  */
-const getCachedAdminStats = unstable_cache(
-  async () => {
+const fetchAdminStatsInternal = async () => {
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
@@ -280,10 +280,13 @@ const getCachedAdminStats = unstable_cache(
       staffCount: Number(row?.staff_count ?? 0),
       topPartners,
     };
-  },
-  ["admin-stats-v2"],
-  { revalidate: 60, tags: [ADMIN_STATS_TAG] }
-);
+};
+
+const getCachedAdminStats = () =>
+  withMemoryCache("admin-stats-v2", fetchAdminStatsInternal, {
+    ttlMs: 2 * 60 * 1000,
+    tags: [ADMIN_STATS_TAG],
+  });
 
 export async function getStatsAction() {
   const session = await getSessionUser();

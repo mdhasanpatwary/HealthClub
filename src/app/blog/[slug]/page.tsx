@@ -32,8 +32,8 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
-export const dynamicParams = true; // Allow newly published blog posts from admin to render on demand
+export const revalidate = false; // Pure static SSG (zero ISR writes)
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR writes
 
 
 export async function generateStaticParams() {

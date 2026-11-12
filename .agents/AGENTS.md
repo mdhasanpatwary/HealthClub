@@ -154,7 +154,8 @@ Every meta title must combine **[Bengali Intent] + [English Query / Location] + 
 - **Hospital & Diagnostic Centers**:
   `[হাসপাতালের নাম] ফেনী | [Hospital Name in English] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]`
 - **Diagnostic & Medical Test Guides**:
-  `[বাংলা টেস্টের নাম] খরচ কত ২০২৬ | [Test Name in English in Feni] [নরমাল রেঞ্জ ও ল্যাব তালিকা]`
+  `[বাংলা টেস্টের নাম] খরচ কত ২০২৬ | [Test Name] Price in Bangladesh & Feni [ল্যাব তালিকা]`
+  *(Hybrid intent captures high-volume national search "[test] price in bangladesh" while maintaining local Feni conversion authority)*
 - **Specialty Doctor Directories & Hubs**:
   `ফেনী [স্পেশালিটি] ডাক্তার তালিকা ২০২৬ | [Specialty in English in Feni] | চেম্বার ও সিরিয়াল`
 

@@ -6,7 +6,8 @@ import { Partner } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { PaginatedResult } from "@/types/pagination";
 import {
   addPartnerRequestAction as _addPartnerRequestAction,
@@ -150,7 +151,9 @@ export async function getPaginatedPartnersAdminAction(
 
 function revalidatePartnerCaches(slugOrId?: string) {
   try {
-    // Tag-based invalidation handles unstable_cache consumers (listing pages, homepage, etc.)
+    invalidateMemoryCacheByTag(PARTNERS_TAG);
+    invalidateMemoryCacheByTag("homepage-partners");
+    invalidateMemoryCacheByTag("admin-stats");
     updateTag(PARTNERS_TAG);
     updateTag("homepage-partners");
     updateTag("admin-stats");
@@ -177,26 +180,27 @@ function revalidatePartnerCaches(slugOrId?: string) {
 
 // --- PARTNERS ACTIONS ---
 
-export const getPartnersAction = unstable_cache(
-  async (): Promise<Partner[]> => {
-    try {
-      const data = await withDbRetry(() =>
-        prisma.partner.findMany({
-          where: { isPartner: true },
-          orderBy: { createdAt: "desc" },
-          select: PARTNER_CARD_SELECT_FIELDS,
-        })
-      );
+export const getPartnersAction = async (): Promise<Partner[]> =>
+  withMemoryCache(
+    "partners-list",
+    async (): Promise<Partner[]> => {
+      try {
+        const data = await withDbRetry(() =>
+          prisma.partner.findMany({
+            where: { isPartner: true },
+            orderBy: { createdAt: "desc" },
+            select: PARTNER_CARD_SELECT_FIELDS,
+          })
+        );
 
-      return data.map(formatPartner);
-    } catch (error) {
-      logger.error("Error in getPartnersAction:", error);
-      return [];
-    }
-  },
-  ["partners-list"],
-  { revalidate: false, tags: [PARTNERS_TAG] }
-);
+        return data.map(formatPartner);
+      } catch (error) {
+        logger.error("Error in getPartnersAction:", error);
+        return [];
+      }
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
+  );
 
 export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Partner | { error: string }> {
   if (!await verifyPartnerAdmin()) return { error: "অননুমোদিত অ্যাক্সেস।" };

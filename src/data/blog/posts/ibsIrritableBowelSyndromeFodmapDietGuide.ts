@@ -111,7 +111,8 @@ export const IBS_IRRITABLE_BOWEL_SYNDROME_FODMAP_DIET_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "১০ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-medicine-doctors-feni.webp",
+  coverImage:
+    "/images/blog/ibs-irritable-bowel-syndrome-fodmap-diet-guide.webp",
   coverImageAlt:
     "IBS Symptoms and Low FODMAP Diet Chart Gut Health Guide Bangladesh 2026",
   tags: [

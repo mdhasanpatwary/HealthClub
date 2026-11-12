@@ -3,7 +3,8 @@
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { hasAdminPermission } from "@/lib/permissions";
 import { systemSettingsSchema } from "@/lib/validations/settings";
 
@@ -46,6 +47,7 @@ export async function updateSystemSettingAction(key: string, value: string): Pro
     });
     // Bust both in-memory cache and unstable_cache so the new value is visible immediately.
     invalidateLayoutSettingsMemoryCache();
+    invalidateMemoryCacheByTag(SYSTEM_SETTINGS_TAG);
     updateTag(SYSTEM_SETTINGS_TAG);
     return true;
   } catch (error) {
@@ -56,25 +58,26 @@ export async function updateSystemSettingAction(key: string, value: string): Pro
 
 /**
  * Cached reader for allow_member_tx.
- * Hits the DB at most once per 60 seconds; instantly invalidated on writes
- * via updateTag(SYSTEM_SETTINGS_TAG).
+ * Hits the DB at most once per 5 minutes; instantly invalidated on writes
+ * via updateTag(SYSTEM_SETTINGS_TAG) & invalidateMemoryCacheByTag(SYSTEM_SETTINGS_TAG).
  */
-const getCachedMemberTxSetting = unstable_cache(
-  async (): Promise<string> => {
-    try {
-      const setting = await prisma.systemSetting.findUnique({
-        where: { key: "allow_member_tx" },
-        select: { value: true },
-      });
-      return setting?.value ?? "false";
-    } catch (error) {
-      logger.error("Error fetching allow_member_tx setting:", error);
-      return "false";
-    }
-  },
-  ["allow_member_tx"],
-  { revalidate: false, tags: [SYSTEM_SETTINGS_TAG] }
-);
+const getCachedMemberTxSetting = async (): Promise<string> =>
+  withMemoryCache(
+    "allow_member_tx",
+    async (): Promise<string> => {
+      try {
+        const setting = await prisma.systemSetting.findUnique({
+          where: { key: "allow_member_tx" },
+          select: { value: true },
+        });
+        return setting?.value ?? "false";
+      } catch (error) {
+        logger.error("Error fetching allow_member_tx setting:", error);
+        return "false";
+      }
+    },
+    { ttlMs: 5 * 60 * 1000, tags: [SYSTEM_SETTINGS_TAG] }
+  );
 
 let inMemoryLayoutSettings: { data: PublicLayoutSettings; expiresAt: number } | null = null;
 const IN_MEMORY_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes container in-memory shield
@@ -87,8 +90,7 @@ function invalidateLayoutSettingsMemoryCache(): void {
  * Consolidated cached reader for both notice and contact settings.
  * Fused into a single DB query wrapped with retry to cut TTFB and connection contention.
  */
-const fetchCachedLayoutSettings = unstable_cache(
-  async (): Promise<PublicLayoutSettings> => {
+const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
     try {
       const settings = await withDbRetry(() =>
         prisma.systemSetting.findMany({
@@ -184,10 +186,7 @@ const fetchCachedLayoutSettings = unstable_cache(
         },
       };
     }
-  },
-  ["public_layout_settings"],
-  { revalidate: false, tags: [SYSTEM_SETTINGS_TAG] }
-);
+};
 
 /**
  * High-performance layout reader with memory shielding.
@@ -249,6 +248,7 @@ export async function updateMultipleSystemSettingsAction(
     await prisma.$transaction(operations);
     // Bust both in-memory cache and unstable_cache immediately
     invalidateLayoutSettingsMemoryCache();
+    invalidateMemoryCacheByTag(SYSTEM_SETTINGS_TAG);
     updateTag(SYSTEM_SETTINGS_TAG);
 
     return { success: true, message: "সকল সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে।" };
@@ -266,51 +266,52 @@ export interface PublicPaymentSettings {
   paymentInstructions: string;
 }
 
-export const getCachedPaymentSettings = unstable_cache(
-  async (): Promise<PublicPaymentSettings> => {
-    try {
-      const settings = await prisma.systemSetting.findMany({
-        where: {
-          key: {
-            in: [
-              "bkash_personal_number",
-              "bkash_merchant_number",
-              "premium_fee",
-              "founding_fee",
-              "payment_instructions",
-            ],
+export const getCachedPaymentSettings = async (): Promise<PublicPaymentSettings> =>
+  withMemoryCache(
+    "public_payment_settings",
+    async (): Promise<PublicPaymentSettings> => {
+      try {
+        const settings = await prisma.systemSetting.findMany({
+          where: {
+            key: {
+              in: [
+                "bkash_personal_number",
+                "bkash_merchant_number",
+                "premium_fee",
+                "founding_fee",
+                "payment_instructions",
+              ],
+            },
           },
-        },
-        select: { key: true, value: true },
-      });
-      const map: Record<string, string> = {};
-      for (const s of settings) {
-        map[s.key] = s.value;
+          select: { key: true, value: true },
+        });
+        const map: Record<string, string> = {};
+        for (const s of settings) {
+          map[s.key] = s.value;
+        }
+        return {
+          bkashPersonal: map["bkash_personal_number"] || "01886763849",
+          bkashMerchant: map["bkash_merchant_number"] || "01886763849",
+          premiumFee: map["premium_fee"] || "500",
+          foundingFee: map["founding_fee"] || "0",
+          paymentInstructions:
+            map["payment_instructions"] ||
+            "বিকাশ পার্সোনাল বা মার্চেন্ট নম্বরে সেন্ড মানি/পেমেন্ট সম্পন্ন করে TrxID ও প্রেরক নম্বর লিখুন।",
+        };
+      } catch (error) {
+        logger.error("Error fetching payment settings:", error);
+        return {
+          bkashPersonal: "01886763849",
+          bkashMerchant: "01886763849",
+          premiumFee: "500",
+          foundingFee: "0",
+          paymentInstructions:
+            "বিকাশ পার্সোনাল বা মার্চেন্ট নম্বরে সেন্ড মানি/পেমেন্ট সম্পন্ন করে TrxID ও প্রেরক নম্বর লিখুন।",
+        };
       }
-      return {
-        bkashPersonal: map["bkash_personal_number"] || "01886763849",
-        bkashMerchant: map["bkash_merchant_number"] || "01886763849",
-        premiumFee: map["premium_fee"] || "500",
-        foundingFee: map["founding_fee"] || "0",
-        paymentInstructions:
-          map["payment_instructions"] ||
-          "বিকাশ পার্সোনাল বা মার্চেন্ট নম্বরে সেন্ড মানি/পেমেন্ট সম্পন্ন করে TrxID ও প্রেরক নম্বর লিখুন।",
-      };
-    } catch (error) {
-      logger.error("Error fetching payment settings:", error);
-      return {
-        bkashPersonal: "01886763849",
-        bkashMerchant: "01886763849",
-        premiumFee: "500",
-        foundingFee: "0",
-        paymentInstructions:
-          "বিকাশ পার্সোনাল বা মার্চেন্ট নম্বরে সেন্ড মানি/পেমেন্ট সম্পন্ন করে TrxID ও প্রেরক নম্বর লিখুন।",
-      };
-    }
-  },
-  ["public_payment_settings"],
-  { revalidate: false, tags: [SYSTEM_SETTINGS_TAG] }
-);
+    },
+    { ttlMs: 5 * 60 * 1000, tags: [SYSTEM_SETTINGS_TAG] }
+  );
 
 export async function getPublicPaymentSettingsAction(): Promise<PublicPaymentSettings> {
   return getCachedPaymentSettings();

@@ -66,14 +66,20 @@ export function generateTestReportMetadata(slug: string): Metadata {
   const nameBn = report?.nameBn || catalogItem?.nameBn || "ডায়াগনস্টিক টেস্ট";
   const nameEn = report?.nameEn || catalogItem?.nameEn || "Diagnostic Test";
 
-  // Mandatory 3-Part Title Formula:
-  // [বাংলা টেস্টের নাম] নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম ২০২৬ | [Test Name in English in Feni] [ল্যাব খরচ ও ১০-৩০% মেম্বার ছাড়]
-  const title = `${nameBn} নরমাল রেঞ্জ ও রিপোর্ট বোঝার নিয়ম ২০২৬ | ${nameEn} in Feni [ল্যাব খরচ ও ১০-৩০% মেম্বার ছাড়]`;
+  // Derive concise English keyword for high-volume national search: [Test] Price in Bangladesh & Feni
+  const parenMatch = nameEn.match(/\(([^)]+)\)/);
+  const cleanEnName = parenMatch && parenMatch[1].length <= 10
+    ? parenMatch[1]
+    : nameEn.replace(/\s*\([^)]*\)/g, "").trim().split(" - ")[0].slice(0, 25).trim();
+
+  // Mandatory 3-Part Title Formula (Hybrid: Price in Bangladesh & Feni):
+  // [বাংলা টেস্টের নাম] রিপোর্ট ও খরচ ২০২৬ | [Test Name] Price in Bangladesh & Feni [১০-৩০% মেম্বার ছাড়]
+  const title = `${nameBn} রিপোর্ট ও খরচ ২০২৬ | ${cleanEnName} Price in Bangladesh & Feni [১০-৩০% মেম্বার ছাড়]`;
 
   // Raw description containing all high-intent power phrases
   const rawDesc = report
-    ? `${nameBn} (${nameEn}, Feni): স্বাভাবিক মান, ফলাফল কম বা বেশি হওয়ার কারণ ও রোগীর প্রস্তুতি। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`
-    : `${nameBn} (${nameEn}, Feni): ডায়াগনস্টিক পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও রিপোর্ট নির্দেশিকা। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`;
+    ? `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): স্বাভাবিক মান, ফলাফল বোঝার নিয়ম ও বাজারদর। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`
+    : `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): ডায়াগনস্টিক পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও রিপোর্ট নির্দেশিকা। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`;
 
   // Strict 140-155 character constraint via fitMetaDescription
   const description = fitMetaDescription(rawDesc, 140, 155);
@@ -101,10 +107,14 @@ export function generateTestReportMetadata(slug: string): Metadata {
       images: DEFAULT_TWITTER_IMAGES,
     },
     keywords: [
+      `${cleanEnName} price in bangladesh`,
+      `${cleanEnName} test price in bangladesh`,
+      `${cleanEnName} cost in bangladesh`,
+      `${nameBn} খরচ কত`,
       `${nameBn} নরমাল রেঞ্জ`,
       `${nameEn} normal range bangla`,
       `${nameBn} রিপোর্ট পড়ার নিয়ম`,
-      `${nameEn} cost in feni`,
+      `${cleanEnName} price in feni`,
       "diagnostic test in feni",
       "ল্যাব টেস্ট খরচ ফেনী সদর",
       "ফেনী প্যাথলজি মেম্বার ছাড়",

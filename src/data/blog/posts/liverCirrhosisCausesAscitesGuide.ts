@@ -82,7 +82,8 @@ export const LIVER_CIRRHOSIS_CAUSES_ASCITES_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "১০ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-medicine-doctors-feni.webp",
+  coverImage:
+    "/images/blog/liver-cirrhosis-causes-ascites-prevention-guide.webp",
   coverImageAlt:
     "Liver Cirrhosis Causes Early Symptoms and Ascites Prevention Guide Bangladesh 2026",
   tags: [

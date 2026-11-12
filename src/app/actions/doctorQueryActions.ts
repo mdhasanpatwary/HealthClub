@@ -7,7 +7,7 @@ import { initialDoctors } from "@/services/initialDoctors";
 import fallbackDoctors from "@/data/feniUniqueDoctors.json";
 import { generateDoctorSlug } from "@/lib/slugify";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { cache } from "react";
 import { distributeDoctorsFairly } from "@/lib/doctorDistribution";
 import {
@@ -36,29 +36,30 @@ for (const raw of fallbackDoctors as unknown as PrismaDoctorRecord[]) {
   registerFallbackDoctor(formatted);
 }
 
-const fetchDoctorsCached = unstable_cache(
-  async (): Promise<Doctor[]> => {
-    try {
-      if (!prisma?.doctor) {
+const fetchDoctorsCached = async (): Promise<Doctor[]> =>
+  withMemoryCache(
+    "doctors-list",
+    async (): Promise<Doctor[]> => {
+      try {
+        if (!prisma?.doctor) {
+          return [];
+        }
+
+        const data = await prisma.doctor.findMany({
+          where: { isActive: true },
+          orderBy: { createdAt: "desc" },
+          select: DOCTOR_CARD_SELECT_FIELDS,
+        });
+
+        const formatted = data.map(formatDoctor);
+        return distributeDoctorsFairly(formatted);
+      } catch (error) {
+        logger.error("Error in getDoctorsAction:", error);
         return [];
       }
-
-      const data = await prisma.doctor.findMany({
-        where: { isActive: true },
-        orderBy: { createdAt: "desc" },
-        select: DOCTOR_CARD_SELECT_FIELDS,
-      });
-
-      const formatted = data.map(formatDoctor);
-      return distributeDoctorsFairly(formatted);
-    } catch (error) {
-      logger.error("Error in getDoctorsAction:", error);
-      return [];
-    }
-  },
-  ["doctors-list"],
-  { revalidate: false, tags: [DOCTORS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
+  );
 
 export async function getDoctorsAction(): Promise<Doctor[]> {
   return fetchDoctorsCached();
@@ -69,8 +70,10 @@ export async function getDoctorsAction(): Promise<Doctor[]> {
  * Eliminates over-fetching all doctors across the database when requesting a single department.
  * Cached with ISR tags and revalidated on changes.
  */
-const fetchDoctorsByDepartmentCached = unstable_cache(
-  async (department: string): Promise<Doctor[]> => {
+const fetchDoctorsByDepartmentCached = async (department: string): Promise<Doctor[]> =>
+  withMemoryCache(
+    `doctors-by-department-${department}`,
+    async (): Promise<Doctor[]> => {
     try {
       if (!prisma?.doctor) {
         return [];
@@ -118,8 +121,7 @@ const fetchDoctorsByDepartmentCached = unstable_cache(
       return [];
     }
   },
-  ["doctors-by-department"],
-  { revalidate: false, tags: [DOCTORS_TAG] }
+  { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
 );
 
 export async function getDoctorsByDepartmentAction(department: string): Promise<Doctor[]> {
@@ -150,7 +152,8 @@ export async function getDoctorImageAction(id: string): Promise<string | null> {
  */
 const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
   const normalizedKey = (idOrSlug || "").trim().toLowerCase();
-  return unstable_cache(
+  return withMemoryCache(
+    `doctor-by-id-or-slug-${normalizedKey}`,
     async (): Promise<(Doctor & { partner?: Partner | null }) | null> => {
       try {
         if (!prisma?.doctor || !idOrSlug) {
@@ -262,14 +265,13 @@ const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
       return null;
     }
   },
-  ["single-doctor-by-id-or-slug-v5", normalizedKey],
-  { revalidate: false, tags: [DOCTORS_TAG, `doctor-${normalizedKey}`] }
-  )();
+  { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG, `doctor-${normalizedKey}`] }
+  );
 };
 
 /**
  * Fetch single doctor by ID or Slug with partner hospital details.
- * Combines Next.js unstable_cache (pure on-demand Edge Data Cache with DOCTORS_TAG) with React cache()
+ * Combines in-memory cache with React cache()
  * (per-request in-memory deduplication between generateMetadata & page body).
  */
 const fetchDoctorByIdCached = cache(
@@ -287,37 +289,38 @@ export async function getDoctorByIdAction(
   return fetchDoctorByIdCached(idOrSlug);
 }
 
-const fetchRelatedDoctorsCached = unstable_cache(
-  async (
-    department: string,
-    excludeDoctorId: string,
-    limit = 3
-  ): Promise<Doctor[]> => {
-    try {
-      if (!prisma?.doctor) {
+const fetchRelatedDoctorsCached = async (
+  department: string,
+  excludeDoctorId: string,
+  limit = 3
+): Promise<Doctor[]> =>
+  withMemoryCache(
+    `related-doctors-${department}-${excludeDoctorId}-${limit}`,
+    async (): Promise<Doctor[]> => {
+      try {
+        if (!prisma?.doctor) {
+          return [];
+        }
+
+        const data = await prisma.doctor.findMany({
+          where: {
+            department,
+            id: { not: excludeDoctorId },
+            isActive: true,
+          },
+          take: limit,
+          orderBy: { createdAt: "desc" },
+          select: DOCTOR_CARD_SELECT_FIELDS,
+        });
+
+        return data.map(formatDoctor);
+      } catch (error) {
+        logger.error("Error in getRelatedDoctorsAction:", error);
         return [];
       }
-
-      const data = await prisma.doctor.findMany({
-        where: {
-          department,
-          id: { not: excludeDoctorId },
-          isActive: true,
-        },
-        take: limit,
-        orderBy: { createdAt: "desc" },
-        select: DOCTOR_CARD_SELECT_FIELDS,
-      });
-
-      return data.map(formatDoctor);
-    } catch (error) {
-      logger.error("Error in getRelatedDoctorsAction:", error);
-      return [];
-    }
-  },
-  ["related-doctors"],
-  { revalidate: false, tags: [DOCTORS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
+  );
 
 export async function getRelatedDoctorsAction(
   department: string,

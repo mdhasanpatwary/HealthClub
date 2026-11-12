@@ -330,9 +330,14 @@ export interface GeoAnswerCapsuleData {
 }
 
 export interface BlogClinicalSource {
-  titleBn: string;
-  titleEn: string;
-  organization: string;
+  titleBn?: string;
+  titleEn?: string;
+  nameBn?: string;
+  nameEn?: string;
+  organization?: string;
+  authorityBn?: string;
+  authorityEn?: string;
+  keyRecommendationBn?: string;
   url: string;
   yearOrEdition?: string;
   type?: "guideline" | "regulatory" | "textbook" | "protocol" | "research";

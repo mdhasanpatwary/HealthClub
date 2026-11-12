@@ -4,7 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { getClientIp, checkRateLimit, RATE_LIMIT_RULES } from "@/lib/rateLimit";
-import { unstable_cache, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { hasAdminPermission } from "@/lib/permissions";
 
 const PWA_STATS_TAG = "admin-pwa-stats";
@@ -285,8 +286,7 @@ export async function recordPwaPromptAction(payload: PwaPromptPayload): Promise<
 /**
  * Cached SQL Aggregator for PWA Dashboard
  */
-const getCachedPwaStats = unstable_cache(
-  async (): Promise<PwaStatsData> => {
+const fetchPwaStatsInternal = async (): Promise<PwaStatsData> => {
     const now = new Date();
     const past24h = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const past7d = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
@@ -426,10 +426,13 @@ const getCachedPwaStats = unstable_cache(
       deviceTypeBreakdown,
       recentDevices,
     };
-  },
-  ["admin-pwa-stats-cache"],
-  { revalidate: false, tags: [PWA_STATS_TAG] }
-);
+};
+
+const getCachedPwaStats = () =>
+  withMemoryCache("admin-pwa-stats-cache", fetchPwaStatsInternal, {
+    ttlMs: 5 * 60 * 1000,
+    tags: [PWA_STATS_TAG],
+  });
 
 /**
  * Admin action to fetch PWA analytics.

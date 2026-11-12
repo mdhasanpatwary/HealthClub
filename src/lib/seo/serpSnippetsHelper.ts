@@ -276,61 +276,61 @@ export function extractDiagnosticTestName(post: BlogPost): { bn: string; en: str
   const titleBn = post.titleBn || "";
 
   if (slug.includes("ct-scan") || slug.includes("mri")) {
-    return { bn: "সিটি স্ক্যান ও এমআরআই টেস্ট", en: "CT Scan & MRI Price in Feni" };
+    return { bn: "সিটি স্ক্যান ও এমআরআই টেস্ট", en: "CT Scan & MRI Price in Bangladesh & Feni" };
   }
   if (slug.includes("ultrasonography") || slug.includes("anomaly-scan") || slug.includes("pregnancy-usg")) {
-    return { bn: "আল্ট্রাসনোগ্রাম ও ৪ডি স্ক্যান", en: "Pregnancy Ultrasound & 4D Scan in Feni" };
+    return { bn: "আল্ট্রাসনোগ্রাম ও ৪ডি স্ক্যান", en: "Pregnancy Ultrasound & 4D Scan Price in Bangladesh & Feni" };
   }
   if (slug.includes("blood-test-cbc") || slug.includes("cbc")) {
-    return { bn: "সিবিসি রক্ত পরীক্ষা", en: "CBC Blood Test Report & Cost in Feni" };
+    return { bn: "সিবিসি রক্ত পরীক্ষা", en: "CBC Blood Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("lipid-profile") || slug.includes("cholesterol")) {
-    return { bn: "লিপিড প্রোফাইল টেস্ট", en: "Lipid Profile & Cholesterol in Feni" };
+    return { bn: "লিপিড প্রোফাইল টেস্ট", en: "Lipid Profile Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("kidney") || slug.includes("creatinine")) {
-    return { bn: "কিডনি ও ক্রিয়েটিনিন টেস্ট", en: "Creatinine & Kidney Test in Feni" };
+    return { bn: "কিডনি ও ক্রিয়েটিনিন টেস্ট", en: "Creatinine & Kidney Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("liver") || slug.includes("sgpt") || slug.includes("lft")) {
-    return { bn: "লিভার ফাংশন ও SGPT টেস্ট", en: "SGPT & Liver Function Test in Feni" };
+    return { bn: "লিভার ফাংশন ও SGPT টেস্ট", en: "SGPT & Liver Function Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("thyroid") || slug.includes("tsh")) {
-    return { bn: "থাইরয়েড ও TSH টেস্ট", en: "Thyroid & TSH Test Price in Feni" };
+    return { bn: "থাইরয়েড ও TSH টেস্ট", en: "Thyroid & TSH Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("hba1c") || slug.includes("diabetes-test")) {
-    return { bn: "HbA1c ডায়াবেটিস টেস্ট", en: "HbA1c Diabetes Test in Feni" };
+    return { bn: "HbA1c ডায়াবেটিস টেস্ট", en: "HbA1c Diabetes Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("urine")) {
-    return { bn: "ইউরিন আর/ই টেস্ট", en: "Urine Test & Pus Cells in Feni" };
+    return { bn: "ইউরিন আর/ই টেস্ট", en: "Urine Test & Pus Cells Price in Bangladesh & Feni" };
   }
   if (slug.includes("x-ray") || slug.includes("xray")) {
-    return { bn: "ডিজিটাল এক্স-রে টেস্ট", en: "Digital X-Ray Price in Feni" };
+    return { bn: "ডিজিটাল এক্স-রে টেস্ট", en: "Digital X-Ray Price in Bangladesh & Feni" };
   }
   if (slug.includes("cardiac") || slug.includes("ecg-echo")) {
-    return { bn: "ইসিজি ও ইকো হার্ট টেস্ট", en: "ECG & Echo Test in Feni" };
+    return { bn: "ইসিজি ও ইকো হার্ট টেস্ট", en: "ECG & Echo Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("endoscopy") || slug.includes("colonoscopy")) {
-    return { bn: "এন্ডোস্কোপি ও কোলনোস্কোপি", en: "Endoscopy & Colonoscopy in Feni" };
+    return { bn: "এন্ডোস্কোপি ও কোলনোস্কোপি", en: "Endoscopy & Colonoscopy Price in Bangladesh & Feni" };
   }
   if (slug.includes("full-body-health-checkup") || slug.includes("full-body")) {
-    return { bn: "হোল বডি চেকআপ প্যাকেজ", en: "Full Body Health Checkup in Feni" };
+    return { bn: "হোল বডি চেকআপ প্যাকেজ", en: "Full Body Health Checkup Price in Bangladesh & Feni" };
   }
   if (slug.includes("hormone")) {
-    return { bn: "হরমোন ও ফার্টিলিটি টেস্ট", en: "Hormone Fertility Test in Feni" };
+    return { bn: "হরমোন ও ফার্টিলিটি টেস্ট", en: "Hormone Fertility Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("pap-smear")) {
-    return { bn: "প্যাপ স্মিয়ার টেস্ট", en: "Pap Smear Cervical Cancer Test in Feni" };
+    return { bn: "প্যাপ স্মিয়ার টেস্ট", en: "Pap Smear Cervical Cancer Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("biopsy") || slug.includes("fnac")) {
-    return { bn: "বায়োপসি ও এফএনএসি টেস্ট", en: "Biopsy & FNAC Test in Feni" };
+    return { bn: "বায়োপসি ও এফএনএসি টেস্ট", en: "Biopsy & FNAC Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("semen")) {
-    return { bn: "সিমেন অ্যানালাইসিস টেস্ট", en: "Semen Analysis Test in Feni" };
+    return { bn: "সিমেন অ্যানালাইসিস টেস্ট", en: "Semen Analysis Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("allergy") || slug.includes("asthma-test")) {
-    return { bn: "এলার্জি ও অ্যাজমা টেস্ট", en: "Allergy & Asthma Test in Feni" };
+    return { bn: "এলার্জি ও অ্যাজমা টেস্ট", en: "Allergy & Asthma Test Price in Bangladesh & Feni" };
   }
   if (slug.includes("medical-test-price")) {
-    return { bn: "মেডিকেল ও প্যাথলজি টেস্ট", en: "Medical Test Price List in Feni" };
+    return { bn: "মেডিকেল ও প্যাথলজি টেস্ট", en: "Medical Test Price List in Bangladesh & Feni" };
   }
 
   const cleanBn = titleBn
@@ -340,12 +340,12 @@ export function extractDiagnosticTestName(post: BlogPost): { bn: string; en: str
     .replace(/\s+খরচ\s+কত.*$/, "")
     .trim() || "ডায়াগনস্টিক টেস্ট";
 
-  return { bn: cleanBn, en: `${cleanBn} Price in Feni` };
+  return { bn: cleanBn, en: `${cleanBn} Price in Bangladesh & Feni` };
 }
 
 /**
  * 5. Systematic Blog Meta Title (Bilingual + High-CTR Bracket):
- * Pattern: [বাংলা বিষয়] খরচ কত ২০২৬ | [English Keywords in Feni] [নরমাল রেঞ্জ ও ল্যাব তালিকা]
+ * Pattern: [বাংলা বিষয়] খরচ কত ২০২৬ | [English Keywords Price in Bangladesh & Feni] [ল্যাব তালিকা]
  */
 export function formatBlogMetaTitle(post: BlogPost): string {
   const cleanTitleBn = (post.titleBn || "")
@@ -367,11 +367,13 @@ export function formatBlogMetaTitle(post: BlogPost): string {
     .split(":")[0]
     .trim();
 
-  // Diagnostic Guides: [বাংলা টেস্ট] খরচ কত ২০২৬ | [English Topic in Feni] [নরমাল রেঞ্জ ও ল্যাব তালিকা]
+  // Diagnostic Guides: [বাংলা টেস্ট] খরচ কত ২০২৬ | [English Topic] Price in Bangladesh & Feni [ল্যাব তালিকা]
   if (post.category === "diagnostic-guide" && !post.slug.includes("diagnostic-centers")) {
     const testNames = extractDiagnosticTestName(post);
-    const enTopic = cleanTitleEn ? cleanTitleEn.replace(/\s+in\s+.*$/i, "").trim() : testNames.en.replace(/\s+in\s+.*$/i, "");
-    return `${testNames.bn} খরচ কত ২০২৬ | ${enTopic} in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]`;
+    const rawEnTopic = cleanTitleEn
+      ? cleanTitleEn.replace(/\s+in\s+.*$/i, "").replace(/\s+Price.*$/i, "").trim()
+      : testNames.en.replace(/\s+Price\s+in\s+.*$/i, "").replace(/\s+in\s+.*$/i, "").trim();
+    return `${testNames.bn} খরচ কত ২০২৬ | ${rawEnTopic} Price in Bangladesh & Feni [ল্যাব তালিকা]`;
   }
 
   // Other Blog Guides: preserve bilingual pairing
@@ -395,8 +397,8 @@ export function formatBlogMetaDescription(post: BlogPost): string {
 
   if (category === "diagnostic-guide" && !post.slug.includes("diagnostic-centers")) {
     const testNames = extractDiagnosticTestName(post);
-    const enShort = testNames.en.replace(/\s+in\s+.*$/i, "").replace(/\s+Price.*$/i, "").trim();
-    const candidate = `${testNames.bn} (${enShort}, Feni): টেস্ট রিপোর্ট, খরচ ও নরমাল রেঞ্জ ২০২৬। মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ${hotline}।`;
+    const enShort = testNames.en.replace(/\s+Price\s+in\s+.*$/i, "").replace(/\s+in\s+.*$/i, "").trim();
+    const candidate = `${testNames.bn} (${enShort} Price in Bangladesh & Feni): টেস্ট রিপোর্ট, খরচ ও নরমাল রেঞ্জ ২০২৬। মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ${hotline}।`;
     return fitMetaDescription(candidate);
   }
 

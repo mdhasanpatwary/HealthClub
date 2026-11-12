@@ -3,7 +3,8 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { unstable_cache, updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import {
   BloodDonor,
   AmbulanceService,
@@ -24,15 +25,12 @@ async function verifyAdmin(): Promise<boolean> {
 }
 
 function revalidateEmergencyCaches() {
+  invalidateMemoryCacheByTag(EMERGENCY_TAG);
+  invalidateMemoryCacheByTag("admin-stats");
   updateTag(EMERGENCY_TAG);
   updateTag("admin-stats");
   revalidateTag(EMERGENCY_TAG, "max");
-  revalidatePath("/emergency");
-  revalidatePath("/emergency/hotlines");
-  revalidatePath("/emergency/ambulances");
-  revalidatePath("/emergency/blood-donors");
-  revalidatePath("/admin");
-  revalidatePath("/admin/emergency");
+  ["/emergency", "/emergency/hotlines", "/emergency/ambulances", "/emergency/blood-donors", "/admin", "/admin/emergency"].forEach((p) => revalidatePath(p));
 }
 
 const DONOR_SELECT_FIELDS = {
@@ -231,55 +229,60 @@ export async function getPaginatedAmbulancesAdminAction(
  * Fetch all emergency data (blood donors, ambulances, hotlines).
  * Cached via Next.js ISR tags.
  */
-export const getEmergencyDataAction = unstable_cache(
-  async (): Promise<{
-    bloodDonors: BloodDonor[];
-    ambulances: AmbulanceService[];
-    hotlines: EmergencyHotline[];
-  }> => {
-    try {
-      if (!prisma?.bloodDonor || !prisma?.ambulanceService) {
+export const getEmergencyDataAction = async (): Promise<{
+  bloodDonors: BloodDonor[];
+  ambulances: AmbulanceService[];
+  hotlines: EmergencyHotline[];
+}> =>
+  withMemoryCache(
+    "all-emergency-data-v6",
+    async (): Promise<{
+      bloodDonors: BloodDonor[];
+      ambulances: AmbulanceService[];
+      hotlines: EmergencyHotline[];
+    }> => {
+      try {
+        if (!prisma?.bloodDonor || !prisma?.ambulanceService) {
+          return {
+            bloodDonors: [],
+            ambulances: [],
+            hotlines: await getHotlinesList(),
+          };
+        }
+
+        const [donorRows, ambRows, hotlines] = await Promise.all([
+          prisma.bloodDonor.findMany({
+            where: { status: "approved" },
+            orderBy: { createdAt: "desc" },
+            select: DONOR_SELECT_FIELDS,
+          }),
+          prisma.ambulanceService.findMany({
+            where: { status: "approved" },
+            orderBy: { createdAt: "desc" },
+            select: AMBULANCE_SELECT_FIELDS,
+          }),
+          getHotlinesList(),
+        ]);
+
+        const bloodDonors = donorRows.map(mapDonorRow);
+        const ambulances = ambRows.map(mapAmbulanceRow);
+
+        return {
+          bloodDonors,
+          ambulances,
+          hotlines,
+        };
+      } catch (err) {
+        logger.error("Error in getEmergencyDataAction:", err);
         return {
           bloodDonors: [],
           ambulances: [],
-          hotlines: await getHotlinesList(),
+          hotlines: await getHotlinesList().catch(() => []),
         };
       }
-
-      const [donorRows, ambRows, hotlines] = await Promise.all([
-        prisma.bloodDonor.findMany({
-          where: { status: "approved" },
-          orderBy: { createdAt: "desc" },
-          select: DONOR_SELECT_FIELDS,
-        }),
-        prisma.ambulanceService.findMany({
-          where: { status: "approved" },
-          orderBy: { createdAt: "desc" },
-          select: AMBULANCE_SELECT_FIELDS,
-        }),
-        getHotlinesList(),
-      ]);
-
-      const bloodDonors = donorRows.map(mapDonorRow);
-      const ambulances = ambRows.map(mapAmbulanceRow);
-
-      return {
-        bloodDonors,
-        ambulances,
-        hotlines,
-      };
-    } catch (err) {
-      logger.error("Error in getEmergencyDataAction:", err);
-      return {
-        bloodDonors: [],
-        ambulances: [],
-        hotlines: await getHotlinesList().catch(() => []),
-      };
-    }
-  },
-  ["all-emergency-data-v6"],
-  { tags: [EMERGENCY_TAG], revalidate: false }
-);
+    },
+    { tags: [EMERGENCY_TAG], ttlMs: 10 * 60 * 1000 }
+  );
 
 export interface EmergencyCounts {
   donors: number;

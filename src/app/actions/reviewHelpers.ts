@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { Review, ReviewStatus, PartnerReviewStats, AdminRole } from "@/services/db";
 import { hasAdminPermission } from "@/lib/permissions";
-import { unstable_cache, updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 
@@ -105,8 +106,12 @@ export function canAdminManageReviews(role: AdminRole | undefined): boolean {
  * Cached initial partner reviews query at Edge / Next.js Data Cache.
  * Prevents 3 un-cached PostgreSQL queries on every single partner profile render.
  */
-export const fetchCachedInitialPartnerReviews = unstable_cache(
-  async (partnerId: string): Promise<GetPartnerReviewsResult> => {
+export const fetchCachedInitialPartnerReviews = async (
+  partnerId: string
+): Promise<GetPartnerReviewsResult> =>
+  withMemoryCache(
+    `initial-partner-reviews-v2-${partnerId}`,
+    async (): Promise<GetPartnerReviewsResult> => {
     try {
       if (!prisma?.review) {
         return {
@@ -179,6 +184,5 @@ export const fetchCachedInitialPartnerReviews = unstable_cache(
       };
     }
   },
-  ["initial-partner-reviews-v2"],
-  { revalidate: false, tags: ["partners"] }
+  { ttlMs: 10 * 60 * 1000, tags: ["partners"] }
 );

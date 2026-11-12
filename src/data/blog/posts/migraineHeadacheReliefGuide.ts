@@ -82,7 +82,8 @@ export const MIGRAINE_HEADACHE_RELIEF_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৯ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-neurologists-feni.webp",
+  coverImage:
+    "/images/blog/migraine-headache-symptoms-relief-bangladesh-guide.webp",
   coverImageAlt:
     "Migraine Headache Symptoms Relief and Treatment Guide Bangladesh 2026",
   tags: [

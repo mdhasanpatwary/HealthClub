@@ -320,6 +320,22 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "chronic-constipation-relief-bowel-cleansing-guide": "medicine",
   "prediabetes-reversal-lifestyle-diet-plan-guide": "diabetes",
   "resistant-hypertension-sudden-bp-spike-management-guide": "cardiology",
+  "lower-triglycerides-cholesterol-scientifically-guide": "cardiology",
+  "ckd-chronic-kidney-disease-prevention-stages-guide": "kidney",
+  "diabetic-foot-ulcer-prevention-wound-care-guide": "diabetes",
+  "asthma-copd-inhaler-proper-usage-emergency-guide": "medicine",
+  "knee-osteoarthritis-pain-relief-without-surgery-guide": "orthopedics",
+  "gout-uric-acid-flare-up-prevention-management-guide": "rheumatology",
+  "pcos-insulin-resistance-weight-loss-diet-guide": "gynecology",
+  "endometriosis-adenomyosis-pelvic-pain-treatment-guide": "gynecology",
+  "rheumatoid-arthritis-vs-osteoarthritis-symptoms-guide": "rheumatology",
+  "post-stroke-rehabilitation-paralysis-recovery-guide": "neurology",
+  "heart-failure-early-warning-signs-survival-guide": "cardiology",
+  "chronic-pancreatitis-digestive-enzyme-care-guide": "medicine",
+  "hypothyroidism-fatigue-weight-gain-solution-guide": "diabetes",
+  "complete-blood-count-cbc-report-parameters-guide": "medicine",
+  "urine-routine-culture-report-interpretation-guide": "nephrology",
+  "lipid-profile-hdl-ldl-triglyceride-report-guide": "cardiology",
 };
 
 /**

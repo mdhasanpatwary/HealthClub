@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { Doctor, initialPartners, Partner } from "@/services/db";
 import { logger } from "@/lib/logger";
-import { unstable_cache } from "next/cache";
+import { withMemoryCache } from "@/lib/memoryCache";
 import { cache } from "react";
 
 import {
@@ -23,8 +23,10 @@ import { generatePartnerSlug } from "@/lib/slugify";
  * Cached single partner query at the Edge / Next.js Data Cache.
  * Prevents repeat PostgreSQL queries on partner profile routes.
  */
-const fetchDbPartnerByIdOrSlug = unstable_cache(
-  async (idOrSlug: string): Promise<Partner | null> => {
+const fetchDbPartnerByIdOrSlug = (idOrSlug: string) =>
+  withMemoryCache(
+    `partner-by-id-or-slug-${idOrSlug}`,
+    async (): Promise<Partner | null> => {
     try {
       let decoded = idOrSlug;
       try {
@@ -124,8 +126,7 @@ const fetchDbPartnerByIdOrSlug = unstable_cache(
       return fallback || null;
     }
   },
-  ["single-partner-by-id-or-slug-v3"],
-  { revalidate: false, tags: [PARTNERS_TAG] }
+  { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
 );
 
 /**
@@ -144,87 +145,88 @@ export const getPartnerByIdAction = cache(
  * Fetch resident consultant doctors practicing at a partner hospital.
  * Cached with tags.
  */
-export const getDoctorsByPartnerIdAction = unstable_cache(
-  async (partnerId: string): Promise<Doctor[]> => {
-    try {
-      if (!prisma?.doctor) {
+export const getDoctorsByPartnerIdAction = async (partnerId: string): Promise<Doctor[]> =>
+  withMemoryCache(
+    `doctors-by-partner-${partnerId}`,
+    async (): Promise<Doctor[]> => {
+      try {
+        if (!prisma?.doctor) {
+          return [];
+        }
+
+        const data = await prisma.doctor.findMany({
+          where: {
+            partnerId,
+            isActive: true,
+          },
+          orderBy: { createdAt: "asc" },
+          select: DOCTOR_CARD_SELECT_FIELDS,
+        });
+
+        return data.map(formatDoctor);
+      } catch (error) {
+        logger.error("Error in getDoctorsByPartnerIdAction:", error);
         return [];
       }
-
-      const data = await prisma.doctor.findMany({
-        where: {
-          partnerId,
-          isActive: true,
-        },
-        orderBy: { createdAt: "asc" },
-        select: DOCTOR_CARD_SELECT_FIELDS,
-      });
-
-      return data.map(formatDoctor);
-    } catch (error) {
-      logger.error("Error in getDoctorsByPartnerIdAction:", error);
-      return [];
-    }
-  },
-  ["doctors-by-partner"],
-  { revalidate: false, tags: [DOCTORS_TAG, PARTNERS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG, PARTNERS_TAG] }
+  );
 
 /**
  * Fetch related / recommended partner facilities in Feni.
- * Cached with unstable_cache so the same category lookups hit the Next.js
- * data cache instead of making a live DB query on every partner profile render.
+ * Cached in-memory with TTL to eliminate Vercel Data Cache writes.
  */
-export const getRelatedPartnersAction = unstable_cache(
-  async (
-    category: string,
-    currentId: string,
-    limit: number = 3
-  ): Promise<Partner[]> => {
-    try {
-      if (!prisma?.partner) {
-        return initialPartners
-          .filter((p) => p.id !== currentId)
-          .slice(0, limit);
-      }
+export const getRelatedPartnersAction = async (
+  category: string,
+  currentId: string,
+  limit: number = 3
+): Promise<Partner[]> =>
+  withMemoryCache(
+    `related-partners-${category}-${currentId}-${limit}`,
+    async (): Promise<Partner[]> => {
+      try {
+        if (!prisma?.partner) {
+          return initialPartners
+            .filter((p) => p.id !== currentId)
+            .slice(0, limit);
+        }
 
-      const data = await prisma.partner.findMany({
-        where: {
-          id: { not: currentId },
-          category: category,
-        },
-        take: limit,
-        orderBy: { createdAt: "desc" },
-        select: PARTNER_CARD_SELECT_FIELDS,
-      });
-
-      // If not enough in same category, fetch other partners
-      if (data.length < limit) {
-        const extra = await prisma.partner.findMany({
+        const data = await prisma.partner.findMany({
           where: {
-            id: { notIn: [currentId, ...data.map((d) => d.id)] },
+            id: { not: currentId },
+            category: category,
           },
-          take: limit - data.length,
+          take: limit,
           orderBy: { createdAt: "desc" },
           select: PARTNER_CARD_SELECT_FIELDS,
         });
-        data.push(...extra);
-      }
 
-      if (data.length === 0) {
+        // If not enough in same category, fetch other partners
+        if (data.length < limit) {
+          const extra = await prisma.partner.findMany({
+            where: {
+              id: { notIn: [currentId, ...data.map((d) => d.id)] },
+            },
+            take: limit - data.length,
+            orderBy: { createdAt: "desc" },
+            select: PARTNER_CARD_SELECT_FIELDS,
+          });
+          data.push(...extra);
+        }
+
+        if (data.length === 0) {
+          return initialPartners
+            .filter((p) => p.id !== currentId)
+            .slice(0, limit);
+        }
+
+        return data.map(formatPartner);
+      } catch (error) {
+        logger.error("Error in getRelatedPartnersAction:", error);
         return initialPartners
           .filter((p) => p.id !== currentId)
           .slice(0, limit);
       }
-
-      return data.map(formatPartner);
-    } catch (error) {
-      logger.error("Error in getRelatedPartnersAction:", error);
-      return initialPartners
-        .filter((p) => p.id !== currentId)
-        .slice(0, limit);
-    }
-  },
-  ["related-partners"],
-  { revalidate: false, tags: [PARTNERS_TAG] }
-);
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
+  );
