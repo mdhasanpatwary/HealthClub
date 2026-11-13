@@ -177,7 +177,12 @@ export function BlogTableOfContents({
     currentSlug?.includes("healthcare-guide") ||
     currentSlug?.includes("patient-guide")
   );
-  const isDoctorArticle = !isUpazilaArticle && doctorGroups && doctorGroups.length > 0;
+  const isDoctorArticle =
+    !isUpazilaArticle &&
+    Boolean(
+      doctorGroups &&
+      doctorGroups.some((g) => Array.isArray(g.doctors) && g.doctors.length > 0)
+    );
   const isDiagnosticArticle = diagnosticCenters && diagnosticCenters.length > 0;
   const isDentalArticle = dentalClinics && dentalClinics.length > 0;
   const isPhysiotherapyArticle = physiotherapyCenters && physiotherapyCenters.length > 0;

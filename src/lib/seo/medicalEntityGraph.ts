@@ -201,7 +201,12 @@ export function buildMedicalTestSchema(
  */
 export function getSemanticKnowledgeGraphForBlog(post: BlogPost, pageUrl?: string) {
   const matchedConditions: MedicalConditionEntity[] = [];
-  const textToSearch = `${post.slug} ${post.category} ${(post.metaKeywords || []).join(" ")} ${post.titleBn} ${post.titleEn}`.toLowerCase();
+  const keywordsArr = Array.isArray(post.metaKeywords)
+    ? post.metaKeywords
+    : typeof post.metaKeywords === "string"
+    ? (post.metaKeywords as string).split(",").map((k) => k.trim())
+    : [];
+  const textToSearch = `${post.slug} ${post.category} ${keywordsArr.join(" ")} ${post.titleBn} ${post.titleEn}`.toLowerCase();
 
   for (const condition of Object.values(MEDICAL_CONDITIONS_REGISTRY)) {
     const idMatch = textToSearch.includes(condition.id.replace(/-/g, " ")) || textToSearch.includes(condition.id);

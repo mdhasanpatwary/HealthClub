@@ -30,6 +30,28 @@ export function BlogDoctorToc({
   activeId,
   currentSlug,
 }: BlogDoctorTocProps) {
+  const validDoctorGroups = doctorGroups.filter(
+    (g) => Array.isArray(g.doctors) && g.doctors.length > 0
+  );
+
+  const getGroupKey = (g: DoctorSpecialtyGroup, idx: number) => {
+    return (
+      g.department ||
+      (g as unknown as { specialtyId?: string }).specialtyId ||
+      `dept-group-${idx + 1}`
+    );
+  };
+
+  const getGroupName = (g: DoctorSpecialtyGroup, idx: number) => {
+    return (
+      g.departmentNameBn ||
+      (g as unknown as { categoryTitleBn?: string }).categoryTitleBn ||
+      (g as unknown as { titleBn?: string }).titleBn ||
+      (g as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+      `বিভাগ ${toBanglaNums(idx + 1)}`
+    );
+  };
+
   if (isUpazilaArticle) {
     return (
       <ol className="space-y-1.5 list-none pl-0">
@@ -37,16 +59,20 @@ export function BlogDoctorToc({
           <a href="#specialist-doctors" className={linkClass("specialist-doctors", true)}>
             {secNum(1)}উপজেলা অনুযায়ী বিশেষজ্ঞ ডাক্তার তালিকা
           </a>
-          <TocSubList
-            items={doctorGroups.map((g, idx) => {
-              const hasMultiple = doctorGroups.filter((x) => x.department === g.department).length > 1;
-              return {
-                id: hasMultiple ? `dept-${g.department}-${idx + 1}` : `dept-${g.department}`,
-                name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
-              };
-            })}
-            activeId={activeId}
-          />
+          {validDoctorGroups.length > 0 && (
+            <TocSubList
+              items={validDoctorGroups.map((g, idx) => {
+                const dept = getGroupKey(g, idx);
+                const hasMultiple =
+                  validDoctorGroups.filter((x, i) => getGroupKey(x, i) === dept).length > 1;
+                return {
+                  id: hasMultiple ? `dept-${dept}-${idx + 1}` : `dept-${dept}`,
+                  name: `${toBanglaNums(idx + 1)}. ${getGroupName(g, idx)}`,
+                };
+              })}
+              activeId={activeId}
+            />
+          )}
         </li>
         <li>
           <a href="#chamber-hubs" className={linkClass("chamber-hubs")}>
@@ -136,16 +162,20 @@ export function BlogDoctorToc({
                       ? "সান্ধ্যকালীন প্রধান বিশেষজ্ঞ ডাক্তার তালিকা (সন্ধ্যা ৫টার পর)"
                       : "বিভাগভিত্তিক বিশেষজ্ঞ ডাক্তার তালিকা"}
         </a>
-        <TocSubList
-          items={doctorGroups.map((g, idx) => {
-            const hasMultiple = doctorGroups.filter((x) => x.department === g.department).length > 1;
-            return {
-              id: hasMultiple ? `dept-${g.department}-${idx + 1}` : `dept-${g.department}`,
-              name: `${toBanglaNums(idx + 1)}. ${g.departmentNameBn}`,
-            };
-          })}
-          activeId={activeId}
-        />
+        {validDoctorGroups.length > 0 && (
+          <TocSubList
+            items={validDoctorGroups.map((g, idx) => {
+              const dept = getGroupKey(g, idx);
+              const hasMultiple =
+                validDoctorGroups.filter((x, i) => getGroupKey(x, i) === dept).length > 1;
+              return {
+                id: hasMultiple ? `dept-${dept}-${idx + 1}` : `dept-${dept}`,
+                name: `${toBanglaNums(idx + 1)}. ${getGroupName(g, idx)}`,
+              };
+            })}
+            activeId={activeId}
+          />
+        )}
       </li>
       <li>
         <a href="#chamber-hubs" className={linkClass("chamber-hubs")}>

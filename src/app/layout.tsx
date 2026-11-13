@@ -258,7 +258,7 @@ export default async function RootLayout({
 
   return (
     <html lang="bn" data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      <head>
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Google AdSense */}
         <Script
           async
@@ -313,8 +313,6 @@ export default async function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Skip to Main Content Link for Keyboard / Screen Reader users */}
         <a
           href="#main-content"

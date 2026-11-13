@@ -18,6 +18,7 @@ export default function JsonLd({ data, id }: JsonLdProps) {
       id={id}
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: sanitizedJson }}
+      suppressHydrationWarning
     />
   );
 }

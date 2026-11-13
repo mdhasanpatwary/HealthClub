@@ -95,14 +95,22 @@ export function DoctorSpecialtySection({
 }: DoctorSpecialtySectionProps) {
   const [selectedDept, setSelectedDept] = useState<string>("all");
 
+  const validGroups = (doctorGroups || []).filter(
+    (group) => Array.isArray(group.doctors) && group.doctors.length > 0
+  );
+
+  if (validGroups.length === 0) {
+    return null;
+  }
+
   const getGroupKey = (group: DoctorSpecialtyGroup, idx: number) => {
     return group.department || (group as unknown as { specialtyId?: string }).specialtyId || `dept-group-${idx}`;
   };
 
   const filteredGroups =
     selectedDept === "all"
-      ? doctorGroups
-      : doctorGroups.filter((group, idx) => {
+      ? validGroups
+      : validGroups.filter((group, idx) => {
           const dept = getGroupKey(group, idx);
           return selectedDept === dept || selectedDept === `${dept}-${idx}`;
         });
@@ -139,10 +147,10 @@ export function DoctorSpecialtySection({
         >
           সকল বিশেষজ্ঞ
         </button>
-        {doctorGroups.map((group, idx) => {
+        {validGroups.map((group, idx) => {
           const dept = getGroupKey(group, idx);
           const Icon = DEPARTMENT_ICONS[dept] || DEPARTMENT_ICONS[group.department] || Stethoscope;
-          const hasMultiple = doctorGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
+          const hasMultiple = validGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
           const tabKey = hasMultiple ? `tab-${dept}-${idx}` : `tab-${dept}`;
           const isSelected = selectedDept === tabKey || (selectedDept === dept && !hasMultiple);
           const label =

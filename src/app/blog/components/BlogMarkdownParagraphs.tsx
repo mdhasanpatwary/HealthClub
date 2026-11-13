@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { AlertTriangle, AlertCircle, Info, ShieldAlert } from "lucide-react";
 
 interface BlogMarkdownParagraphsProps {
   paragraphs: string[];
@@ -8,17 +9,23 @@ interface BlogMarkdownParagraphsProps {
 function renderFormattedText(text: string): React.ReactNode[] {
   if (!text) return [];
 
+  // Decode standard HTML entities if present
+  const unescaped = text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
   // Local regex instance to strictly prevent stateful /g lastIndex pollution
   const tokenRegex =
-    /(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`)/g;
+    /(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`|<br\s*\/?>)/gi;
 
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = tokenRegex.exec(text)) !== null) {
+  while ((match = tokenRegex.exec(unescaped)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index));
+      parts.push(unescaped.substring(lastIndex, match.index));
     }
 
     if (match[2] && match[3]) {
@@ -62,16 +69,51 @@ function renderFormattedText(text: string): React.ReactNode[] {
           {match[6]}
         </code>
       );
+    } else if (match[0].toLowerCase().startsWith("<br")) {
+      // Line break: <br> or <br/>
+      parts.push(<br key={`br-${match.index}`} />);
     }
 
     lastIndex = tokenRegex.lastIndex;
   }
 
-  if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
+  if (lastIndex < unescaped.length) {
+    parts.push(unescaped.substring(lastIndex));
   }
 
   return parts;
+}
+
+function cleanHtmlCell(html: string): string {
+  return html
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    .replace(/<strong>([\s\S]*?)<\/strong>/gi, "**$1**")
+    .replace(/<b>([\s\S]*?)<\/b>/gi, "**$1**")
+    .replace(/<em>([\s\S]*?)<\/em>/gi, "*$1*")
+    .replace(/<i>([\s\S]*?)<\/i>/gi, "*$1*")
+    .replace(/<br\s*\/?>/gi, "<br>")
+    .trim();
+}
+
+function parseHtmlTable(html: string): { header: string[]; rows: string[][] } | null {
+  const trRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  const thRegex = /<th[^>]*>([\s\S]*?)<\/th>/gi;
+  const tdRegex = /<td[^>]*>([\s\S]*?)<\/td>/gi;
+  const header: string[] = [];
+  const rows: string[][] = [];
+  let trMatch: RegExpExecArray | null;
+
+  while ((trMatch = trRegex.exec(html)) !== null) {
+    const rowHtml = trMatch[1];
+    const ths = [...rowHtml.matchAll(thRegex)];
+    if (ths.length > 0 && header.length === 0) {
+      for (const m of ths) header.push(cleanHtmlCell(m[1]));
+    } else {
+      const tds = [...rowHtml.matchAll(tdRegex)];
+      if (tds.length > 0) rows.push(tds.map((m) => cleanHtmlCell(m[1])));
+    }
+  }
+  return { header, rows };
 }
 
 function isTableRow(line: string): boolean {
@@ -84,20 +126,12 @@ function isTableDivider(line: string): boolean {
   return trimmed.startsWith("|") && /^\|[\s\-:|]+\|$/.test(trimmed);
 }
 
-function renderTable(tableLines: string[], key: string | number) {
-  if (tableLines.length < 2) return null;
-
-  const rows = tableLines.map((line) =>
-    line
-      .trim()
-      .split("|")
-      .slice(1, -1)
-      .map((cell) => cell.trim())
-  );
-
-  const header = rows[0];
-  const hasDivider = isTableDivider(tableLines[1]);
-  const body = rows.slice(hasDivider ? 2 : 1);
+function renderTableFromData(
+  header: string[],
+  body: string[][],
+  key: string | number
+) {
+  if (header.length === 0 && body.length === 0) return null;
 
   return (
     <div
@@ -141,6 +175,94 @@ function renderTable(tableLines: string[], key: string | number) {
   );
 }
 
+function renderTable(tableLines: string[], key: string | number) {
+  if (tableLines.length < 2) return null;
+  const rows = tableLines.map((line) =>
+    line.trim().split("|").slice(1, -1).map((cell) => cell.trim())
+  );
+  const header = rows[0];
+  const hasDivider = isTableDivider(tableLines[1]);
+  const body = rows.slice(hasDivider ? 2 : 1);
+  return renderTableFromData(header, body, key);
+}
+
+const ALERT_CONFIGS: Record<
+  string,
+  { icon: React.ComponentType<{ className?: string }>; container: string; iconClass: string; defaultTitle: string }
+> = {
+  WARNING: { icon: AlertTriangle, container: "border-amber-500/40 bg-amber-500/10 text-foreground dark:border-amber-500/50 dark:bg-amber-500/15", iconClass: "text-amber-600 dark:text-amber-400", defaultTitle: "বিশেষ সতর্কতা (Warning)" },
+  CAUTION: { icon: ShieldAlert, container: "border-destructive/40 bg-destructive/10 text-foreground dark:border-destructive/50 dark:bg-destructive/15", iconClass: "text-destructive", defaultTitle: "ঝুঁকি সতর্কতা (Caution)" },
+  IMPORTANT: { icon: AlertCircle, container: "border-primary/40 bg-primary/10 text-foreground dark:border-primary/50 dark:bg-primary/15", iconClass: "text-primary", defaultTitle: "জরুরি তথ্য (Important Note)" },
+  NOTE: { icon: Info, container: "border-blue-500/40 bg-blue-500/10 text-foreground dark:border-blue-500/50 dark:bg-blue-500/15", iconClass: "text-blue-600 dark:text-blue-400", defaultTitle: "জ্ঞাতব্য (Note)" },
+  TIP: { icon: Info, container: "border-blue-500/40 bg-blue-500/10 text-foreground dark:border-blue-500/50 dark:bg-blue-500/15", iconClass: "text-blue-600 dark:text-blue-400", defaultTitle: "টিপস (Health Tip)" },
+};
+
+function renderBlockquote(lines: string[], key: string | number) {
+  if (lines.length === 0) return null;
+
+  let fullText = lines.join("\n").trim();
+  fullText = fullText.replace(
+    /^\*\*\[!(WARNING|CAUTION|IMPORTANT|NOTE|TIP)\]\s*(.*?)\*\*/i,
+    "[!$1] **$2**"
+  );
+
+  const alertMatch = fullText.match(
+    /^\[!(WARNING|CAUTION|IMPORTANT|NOTE|TIP)\]:?\s*/i
+  );
+
+  if (alertMatch) {
+    const alertType = alertMatch[1].toUpperCase();
+    const remainingText = fullText.slice(alertMatch[0].length).trim();
+    const config = ALERT_CONFIGS[alertType] || ALERT_CONFIGS.IMPORTANT;
+    const Icon = config.icon;
+
+    const contentParagraphs = remainingText
+      ? remainingText
+          .split(/\n+/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+      : [];
+
+    return (
+      <div
+        key={key}
+        className={`my-4 flex items-start gap-3 rounded-xl border p-4 sm:p-4.5 leading-relaxed shadow-2xs ${config.container}`}
+        role="alert"
+      >
+        <Icon className={`size-5 shrink-0 mt-0.5 ${config.iconClass}`} />
+        <div className="flex-1 space-y-1.5 text-sm sm:text-base">
+          {contentParagraphs.length > 0 ? (
+            contentParagraphs.map((para, pIdx) => (
+              <p key={pIdx} className="leading-relaxed">
+                {renderFormattedText(para)}
+              </p>
+            ))
+          ) : (
+            <p className="leading-relaxed font-semibold">{config.defaultTitle}</p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Standard blockquote
+  const quoteParagraphs = fullText
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  return (
+    <blockquote
+      key={key}
+      className="my-4 border-l-4 border-primary/50 bg-muted/30 px-4 py-3 rounded-r-xl italic text-foreground/90 text-sm sm:text-base leading-relaxed space-y-1"
+    >
+      {quoteParagraphs.map((para, pIdx) => (
+        <p key={pIdx}>{renderFormattedText(para)}</p>
+      ))}
+    </blockquote>
+  );
+}
+
 function renderContentBlock(rawContent: string, blockKey: string | number): React.ReactNode {
   const rawLines = rawContent.split("\n");
   const nodes: React.ReactNode[] = [];
@@ -154,8 +276,31 @@ function renderContentBlock(rawContent: string, blockKey: string | number): Reac
       continue;
     }
 
-    // 1. Table Detection (lines starting and ending with |)
-    if (isTableRow(line)) {
+    // 1. Table Detection (lines starting and ending with | OR HTML <table>)
+    if (/^<table\b/i.test(line) || isTableRow(line)) {
+      if (/^<table\b/i.test(line)) {
+        const tableHtmlLines: string[] = [];
+        while (lineIdx < rawLines.length) {
+          tableHtmlLines.push(rawLines[lineIdx]);
+          if (/<\/table>/i.test(rawLines[lineIdx])) {
+            lineIdx++;
+            break;
+          }
+          lineIdx++;
+        }
+        const parsed = parseHtmlTable(tableHtmlLines.join("\n"));
+        if (parsed && (parsed.header.length > 0 || parsed.rows.length > 0)) {
+          nodes.push(
+            renderTableFromData(
+              parsed.header,
+              parsed.rows,
+              `${blockKey}-html-tbl-${lineIdx}`
+            )
+          );
+        }
+        continue;
+      }
+
       const tableLines: string[] = [];
       while (lineIdx < rawLines.length && isTableRow(rawLines[lineIdx])) {
         tableLines.push(rawLines[lineIdx]);
@@ -261,12 +406,46 @@ function renderContentBlock(rawContent: string, blockKey: string | number): Reac
       continue;
     }
 
-    // 6. Regular prose paragraph
+    // 6. Blockquote & Alert Callouts (> [!WARNING], > [!NOTE], etc.)
+    if (line.startsWith(">")) {
+      const quoteLines: string[] = [];
+      while (lineIdx < rawLines.length && rawLines[lineIdx].trim().startsWith(">")) {
+        quoteLines.push(rawLines[lineIdx].trim().replace(/^>\s?/, ""));
+        lineIdx++;
+      }
+      nodes.push(renderBlockquote(quoteLines, `${blockKey}-quote-${lineIdx}`));
+      continue;
+    }
+
+    // 7. Fenced Code Block (```)
+    if (line.startsWith("```")) {
+      const codeLines: string[] = [];
+      lineIdx++;
+      while (lineIdx < rawLines.length && !rawLines[lineIdx].trim().startsWith("```")) {
+        codeLines.push(rawLines[lineIdx]);
+        lineIdx++;
+      }
+      if (lineIdx < rawLines.length) lineIdx++;
+      nodes.push(
+        <pre
+          key={`${blockKey}-pre-${lineIdx}`}
+          className="my-3 overflow-x-auto rounded-xl border border-border/80 bg-muted/60 p-4 font-mono text-xs sm:text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed shadow-2xs"
+        >
+          <code>{codeLines.join("\n")}</code>
+        </pre>
+      );
+      continue;
+    }
+
+    // 8. Regular prose paragraph
     const paraLines: string[] = [];
     while (
       lineIdx < rawLines.length &&
       rawLines[lineIdx].trim() &&
       !isTableRow(rawLines[lineIdx]) &&
+      !/^<table\b/i.test(rawLines[lineIdx].trim()) &&
+      !rawLines[lineIdx].trim().startsWith(">") &&
+      !rawLines[lineIdx].trim().startsWith("```") &&
       !/^#{2,4}\s+/.test(rawLines[lineIdx].trim()) &&
       !/^[*•\-]\s+/.test(rawLines[lineIdx].trim()) &&
       !/^\d+\.\s+/.test(rawLines[lineIdx].trim()) &&

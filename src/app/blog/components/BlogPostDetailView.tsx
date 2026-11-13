@@ -69,7 +69,7 @@ export function BlogPostDetailView({
   const isPurePriceList = post.slug === "feni-medical-test-price-list";
   const isUpazilaArticle = post.slug.includes("healthcare-guide") || post.slug.includes("patient-guide");
   const isHospitalArticle = post.category === "hospital-guide" || (post.hospitals && post.hospitals.length > 0) || post.slug.includes("hospital");
-  const isDoctorArticle = post.category === "doctor-guide" || (post.doctorGroups && post.doctorGroups.length > 0) || post.slug.includes("doctor");
+  const isDoctorArticle = post.category === "doctor-guide" || (post.doctorGroups && post.doctorGroups.some((g) => g.doctors && g.doctors.length > 0)) || post.slug.includes("doctor");
   const isEmergencyOnlyArticle = post.slug === "feni-ambulance-and-oxygen-service-guide" || post.slug === "feni-blood-bank-and-donors-guide" || post.slug === "24-hour-pharmacy-in-feni";
 
   const sectionNumbers = getBlogSectionNumbers(post);
@@ -165,7 +165,7 @@ export function BlogPostDetailView({
               />
 
               {/* Doctor Specialty Sections */}
-              {post.doctorGroups && post.doctorGroups.length > 0 && (
+              {post.doctorGroups && post.doctorGroups.some((g) => g.doctors && g.doctors.length > 0) && (
                 <DoctorSpecialtySection
                   doctorGroups={post.doctorGroups}
                   titleBn={

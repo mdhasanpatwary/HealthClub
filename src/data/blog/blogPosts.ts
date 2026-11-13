@@ -1,28 +1,16 @@
 import { BlogPost } from "@/types/blog";
-import { BEST_ORTHOPEDIC_DOCTORS_IN_FENI } from "./posts/bestOrthopedicDoctorsInFeni";
-import { BEST_NEUROLOGISTS_IN_FENI } from "./posts/bestNeurologistsInFeni";
-import { BEST_DIABETES_DOCTORS_IN_FENI } from "./posts/bestDiabetesDoctorsInFeni";
-import { BEST_PSYCHIATRISTS_IN_FENI } from "./posts/bestPsychiatristsInFeni";
-import { BEST_SURGEONS_IN_FENI } from "./posts/bestSurgeonsInFeni";
-import { BEST_ENT_DOCTORS_IN_FENI } from "./posts/bestEntDoctorsInFeni";
-import { BEST_EYE_SPECIALISTS_IN_FENI } from "./posts/bestEyeSpecialistsInFeni";
-import { BEST_SKIN_SPECIALISTS_IN_FENI } from "./posts/bestSkinSpecialistsInFeni";
-import { BEST_CHILD_SPECIALISTS_IN_FENI } from "./posts/bestChildSpecialistsInFeni";
-import { BEST_KIDNEY_DOCTORS_IN_FENI } from "./posts/bestKidneyDoctorsInFeni";
-import { BEST_MEDICINE_DOCTORS_IN_FENI } from "./posts/bestMedicineDoctorsInFeni";
-import { BEST_CARDIOLOGISTS_IN_FENI } from "./posts/bestCardiologistsInFeni";
-import { BEST_GYNECOLOGISTS_IN_FENI } from "./posts/bestGynecologistsInFeni";
-import { BEST_PHYSIOTHERAPY_IN_FENI } from "./posts/bestPhysiotherapyInFeni";
-import { BEST_DENTAL_CLINICS_IN_FENI } from "./posts/bestDentalClinicsInFeni";
-import { BEST_DIAGNOSTIC_CENTERS_IN_FENI } from "./posts/bestDiagnosticCentersInFeni";
-import { BEST_DOCTORS_IN_FENI } from "./posts/bestDoctorsInFeni";
-import { BEST_10_HOSPITALS_IN_FENI } from "./posts/best10HospitalsInFeni";
-import { FENI_SADAR_HOSPITAL_GUIDE } from "./posts/feniSadarHospitalGuide";
-import { FENI_DIABETIC_HOSPITAL_GUIDE } from "./posts/feniDiabeticHospitalGuide";
-import { FENI_MEDICAL_TEST_PRICE_LIST } from "./posts/feniMedicalTestPriceList";
-import { BEST_PHARMACIES_IN_FENI } from "./posts/bestPharmaciesInFeni";
-import { FENI_BLOOD_BANK_AND_DONORS_GUIDE } from "./posts/feniBloodBankAndDonorsGuide";
-import { FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE } from "./posts/feniAmbulanceAndOxygenServiceGuide";
+import { BEST_ORTHOPEDIC_DOCTORS_IN_FENI } from "./posts/bestOrthopedicDoctorsInFeni"; import { BEST_NEUROLOGISTS_IN_FENI } from "./posts/bestNeurologistsInFeni";
+import { BEST_DIABETES_DOCTORS_IN_FENI } from "./posts/bestDiabetesDoctorsInFeni"; import { BEST_PSYCHIATRISTS_IN_FENI } from "./posts/bestPsychiatristsInFeni";
+import { BEST_SURGEONS_IN_FENI } from "./posts/bestSurgeonsInFeni"; import { BEST_ENT_DOCTORS_IN_FENI } from "./posts/bestEntDoctorsInFeni";
+import { BEST_EYE_SPECIALISTS_IN_FENI } from "./posts/bestEyeSpecialistsInFeni"; import { BEST_SKIN_SPECIALISTS_IN_FENI } from "./posts/bestSkinSpecialistsInFeni";
+import { BEST_CHILD_SPECIALISTS_IN_FENI } from "./posts/bestChildSpecialistsInFeni"; import { BEST_KIDNEY_DOCTORS_IN_FENI } from "./posts/bestKidneyDoctorsInFeni";
+import { BEST_MEDICINE_DOCTORS_IN_FENI } from "./posts/bestMedicineDoctorsInFeni"; import { BEST_CARDIOLOGISTS_IN_FENI } from "./posts/bestCardiologistsInFeni";
+import { BEST_GYNECOLOGISTS_IN_FENI } from "./posts/bestGynecologistsInFeni"; import { BEST_PHYSIOTHERAPY_IN_FENI } from "./posts/bestPhysiotherapyInFeni";
+import { BEST_DENTAL_CLINICS_IN_FENI } from "./posts/bestDentalClinicsInFeni"; import { BEST_DIAGNOSTIC_CENTERS_IN_FENI } from "./posts/bestDiagnosticCentersInFeni";
+import { BEST_DOCTORS_IN_FENI } from "./posts/bestDoctorsInFeni"; import { BEST_10_HOSPITALS_IN_FENI } from "./posts/best10HospitalsInFeni";
+import { FENI_SADAR_HOSPITAL_GUIDE } from "./posts/feniSadarHospitalGuide"; import { FENI_DIABETIC_HOSPITAL_GUIDE } from "./posts/feniDiabeticHospitalGuide";
+import { FENI_MEDICAL_TEST_PRICE_LIST } from "./posts/feniMedicalTestPriceList"; import { BEST_PHARMACIES_IN_FENI } from "./posts/bestPharmaciesInFeni";
+import { FENI_BLOOD_BANK_AND_DONORS_GUIDE } from "./posts/feniBloodBankAndDonorsGuide"; import { FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE } from "./posts/feniAmbulanceAndOxygenServiceGuide";
 import { DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE } from "./posts/daganbhuiyanChhagalnaiyaSonagaziHealthcareGuide";
 import { PARSHURAM_FULGAZI_HEALTHCARE_GUIDE } from "./posts/parshuramFulgaziHealthcareGuide";
 import { FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE } from "./posts/feniNormalDeliveryCesareanGuide";
@@ -98,107 +86,40 @@ export {
 } from "./blogCategories";
 
 export const BLOG_POSTS: BlogPost[] = [
-  IBS_IRRITABLE_BOWEL_SYNDROME_FODMAP_DIET_GUIDE,
-  SUDDEN_VERTIGO_DIZZINESS_STROKE_GUIDE,
-  LIVER_CIRRHOSIS_CAUSES_ASCITES_GUIDE,
-  GERD_ACIDITY_GASTRIC_ULCER_RELIEF_GUIDE,
-  MIGRAINE_HEADACHE_RELIEF_GUIDE,
-  FENI_NORMAL_DELIVERY_CENTERS_GUIDE,
-  FENI_SURGERY_GUIDE,
-  PREGNANCY_TRIMESTER_CARE_GUIDE,
-  PREGNANCY_WEEK_BY_WEEK_GUIDE,
-  CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE,
-  BACK_PAIN_ORTHOPEDIC_OR_NEUROSURGEON_GUIDE,
-  STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE,
-  PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE,
-  HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE,
-  CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE,
-  DIABETES_DIET_CHART_GUIDE,
-  FATTY_LIVER_DIET_GUIDE,
-  URIC_ACID_DIET_GUIDE,
-  HYPERTENSION_DASH_DIET_GUIDE,
-  KIDNEY_DISEASE_DIET_GUIDE,
-  FENI_PRIVATE_HOSPITALS_GUIDE,
-  FENI_APPENDIX_SURGERY_GUIDE,
-  FENI_TONSIL_ADENOID_SURGERY_GUIDE,
-  FENI_CATARACT_EYE_SURGERY_GUIDE,
-  FENI_BIOPSY_FNAC_TUMOR_TEST_GUIDE,
-  FENI_SEMEN_ANALYSIS_TEST_GUIDE,
-  FENI_ALLERGY_ASTHMA_TEST_GUIDE,
-  FENI_PAP_SMEAR_CERVICAL_CANCER_SCREENING_GUIDE,
-  FENI_HORMONE_TEST_FERTILITY_GUIDE,
-  FENI_X_RAY_DIGITAL_DR_COST_GUIDE,
-  FENI_URINE_RE_CULTURE_TEST_GUIDE,
-  FENI_KIDNEY_CREATININE_UREA_TEST_GUIDE,
-  FENI_LIVER_FUNCTION_SGPT_TEST_GUIDE,
-  FENI_HBA1C_DIABETES_TEST_GUIDE,
-  FENI_THYROID_TSH_TEST_COST_GUIDE,
-  FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE,
-  FENI_BLOOD_TEST_CBC_COST_GUIDE,
-  FENI_DOCTOR_SERIAL_APPOINTMENT_GUIDE,
-  FENI_CARDIAC_ECG_ECHO_ETT_TEST_GUIDE,
-  FENI_ENDOSCOPY_COLONOSCOPY_TEST_COST_GUIDE,
-  FENI_HEALTH_CLUB_MEMBERSHIP_DISCOUNT_GUIDE,
-  PARSHURAM_PATIENT_GUIDE,
-  FULGAZI_PATIENT_GUIDE,
-  DAGANBHUIYAN_PATIENT_GUIDE,
-  CHHAGALNAIYA_PATIENT_GUIDE,
-  SONAGAZI_PATIENT_GUIDE,
-  CHAUDDAGRAM_PATIENT_GUIDE,
-  SENBAG_PATIENT_GUIDE,
-  COMPANIGANJ_PATIENT_GUIDE,
-  MIRSHARAI_PATIENT_GUIDE,
-  FENI_DENGUE_TYPHOID_GUIDE,
-  FENI_OXYGEN_GUIDE,
-  FENI_HOME_CARE_GUIDE,
-  FENI_STROKE_CARDIAC_GUIDE,
-  FENI_ICU_CCU_NICU_GUIDE,
-  FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE,
-  FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE,
-  FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE,
-  FENI_KIDNEY_STONE_UROLOGY_GUIDE,
-  FENI_LAPAROSCOPIC_GALLSTONE_HERNIA_GUIDE,
-  FENI_LASER_PILES_FISTULA_GUIDE,
-  FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE,
-  PARSHURAM_FULGAZI_HEALTHCARE_GUIDE,
-  DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE,
-  FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE,
-  FENI_BLOOD_BANK_AND_DONORS_GUIDE,
-  FENI_FRIDAY_DOCTORS_GUIDE,
-  FENI_EMERGENCY_SERVICES_GUIDE,
-  FENI_EMERGENCY_FIRST_AID_GUIDE,
-  BEST_PHARMACIES_IN_FENI,
-  BEST_ORTHOPEDIC_DOCTORS_IN_FENI,
-  BEST_NEUROLOGISTS_IN_FENI,
-  BEST_DIABETES_DOCTORS_IN_FENI,
-  BEST_PSYCHIATRISTS_IN_FENI,
-  BEST_SURGEONS_IN_FENI,
-  BEST_ENT_DOCTORS_IN_FENI,
-  BEST_EYE_SPECIALISTS_IN_FENI,
-  BEST_SKIN_SPECIALISTS_IN_FENI,
-  BEST_CHILD_SPECIALISTS_IN_FENI,
-  BEST_KIDNEY_DOCTORS_IN_FENI,
-  BEST_MEDICINE_DOCTORS_IN_FENI,
-  BEST_CARDIOLOGISTS_IN_FENI,
-  BEST_GYNECOLOGISTS_IN_FENI,
-  BEST_PHYSIOTHERAPY_IN_FENI,
-  BEST_DENTAL_CLINICS_IN_FENI,
-  BEST_DIAGNOSTIC_CENTERS_IN_FENI,
-  BEST_DOCTORS_IN_FENI,
-  BEST_10_HOSPITALS_IN_FENI,
-  FENI_SADAR_HOSPITAL_GUIDE,
-  FENI_DIABETIC_HOSPITAL_GUIDE,
+  IBS_IRRITABLE_BOWEL_SYNDROME_FODMAP_DIET_GUIDE, SUDDEN_VERTIGO_DIZZINESS_STROKE_GUIDE,
+  LIVER_CIRRHOSIS_CAUSES_ASCITES_GUIDE, GERD_ACIDITY_GASTRIC_ULCER_RELIEF_GUIDE,
+  MIGRAINE_HEADACHE_RELIEF_GUIDE, FENI_NORMAL_DELIVERY_CENTERS_GUIDE,
+  FENI_SURGERY_GUIDE, PREGNANCY_TRIMESTER_CARE_GUIDE,
+  PREGNANCY_WEEK_BY_WEEK_GUIDE, CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE,
+  BACK_PAIN_ORTHOPEDIC_OR_NEUROSURGEON_GUIDE, STOMACH_PAIN_GASTRO_OR_SURGEON_GUIDE,
+  PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE, HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE,
+  CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE, DIABETES_DIET_CHART_GUIDE,
+  FATTY_LIVER_DIET_GUIDE, URIC_ACID_DIET_GUIDE,
+  HYPERTENSION_DASH_DIET_GUIDE, KIDNEY_DISEASE_DIET_GUIDE, FENI_PRIVATE_HOSPITALS_GUIDE, FENI_APPENDIX_SURGERY_GUIDE,
+  FENI_TONSIL_ADENOID_SURGERY_GUIDE, FENI_CATARACT_EYE_SURGERY_GUIDE, FENI_BIOPSY_FNAC_TUMOR_TEST_GUIDE, FENI_SEMEN_ANALYSIS_TEST_GUIDE,
+  FENI_ALLERGY_ASTHMA_TEST_GUIDE, FENI_PAP_SMEAR_CERVICAL_CANCER_SCREENING_GUIDE, FENI_HORMONE_TEST_FERTILITY_GUIDE, FENI_X_RAY_DIGITAL_DR_COST_GUIDE,
+  FENI_URINE_RE_CULTURE_TEST_GUIDE, FENI_KIDNEY_CREATININE_UREA_TEST_GUIDE, FENI_LIVER_FUNCTION_SGPT_TEST_GUIDE, FENI_HBA1C_DIABETES_TEST_GUIDE,
+  FENI_THYROID_TSH_TEST_COST_GUIDE, FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE, FENI_BLOOD_TEST_CBC_COST_GUIDE, FENI_DOCTOR_SERIAL_APPOINTMENT_GUIDE,
+  FENI_CARDIAC_ECG_ECHO_ETT_TEST_GUIDE, FENI_ENDOSCOPY_COLONOSCOPY_TEST_COST_GUIDE, FENI_HEALTH_CLUB_MEMBERSHIP_DISCOUNT_GUIDE, PARSHURAM_PATIENT_GUIDE,
+  FULGAZI_PATIENT_GUIDE, DAGANBHUIYAN_PATIENT_GUIDE, CHHAGALNAIYA_PATIENT_GUIDE, SONAGAZI_PATIENT_GUIDE,
+  CHAUDDAGRAM_PATIENT_GUIDE, SENBAG_PATIENT_GUIDE, COMPANIGANJ_PATIENT_GUIDE, MIRSHARAI_PATIENT_GUIDE,
+  FENI_DENGUE_TYPHOID_GUIDE, FENI_OXYGEN_GUIDE, FENI_HOME_CARE_GUIDE, FENI_STROKE_CARDIAC_GUIDE,
+  FENI_ICU_CCU_NICU_GUIDE, FENI_FULL_BODY_HEALTH_CHECKUP_GUIDE, FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE, FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE,
+  FENI_KIDNEY_STONE_UROLOGY_GUIDE, FENI_LAPAROSCOPIC_GALLSTONE_HERNIA_GUIDE, FENI_LASER_PILES_FISTULA_GUIDE, FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE,
+  PARSHURAM_FULGAZI_HEALTHCARE_GUIDE, DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE, FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE, FENI_BLOOD_BANK_AND_DONORS_GUIDE,
+  FENI_FRIDAY_DOCTORS_GUIDE, FENI_EMERGENCY_SERVICES_GUIDE, FENI_EMERGENCY_FIRST_AID_GUIDE, BEST_PHARMACIES_IN_FENI,
+  BEST_ORTHOPEDIC_DOCTORS_IN_FENI, BEST_NEUROLOGISTS_IN_FENI, BEST_DIABETES_DOCTORS_IN_FENI, BEST_PSYCHIATRISTS_IN_FENI,
+  BEST_SURGEONS_IN_FENI, BEST_ENT_DOCTORS_IN_FENI, BEST_EYE_SPECIALISTS_IN_FENI, BEST_SKIN_SPECIALISTS_IN_FENI,
+  BEST_CHILD_SPECIALISTS_IN_FENI, BEST_KIDNEY_DOCTORS_IN_FENI, BEST_MEDICINE_DOCTORS_IN_FENI, BEST_CARDIOLOGISTS_IN_FENI,
+  BEST_GYNECOLOGISTS_IN_FENI, BEST_PHYSIOTHERAPY_IN_FENI, BEST_DENTAL_CLINICS_IN_FENI, BEST_DIAGNOSTIC_CENTERS_IN_FENI,
+  BEST_DOCTORS_IN_FENI, BEST_10_HOSPITALS_IN_FENI, FENI_SADAR_HOSPITAL_GUIDE, FENI_DIABETIC_HOSPITAL_GUIDE,
   FENI_MEDICAL_TEST_PRICE_LIST,
 ];
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
-  "blood-donors-in-feni": "feni-blood-bank-and-donors-guide",
-  "blood-donors-in-feni-guide": "feni-blood-bank-and-donors-guide",
-  "feni-blood-donors": "feni-blood-bank-and-donors-guide",
-  "ambulance-in-feni": "feni-ambulance-and-oxygen-service-guide",
-  "feni-ambulance-service": "feni-ambulance-and-oxygen-service-guide",
-  "joruri-sheba-feni": "feni-emergency-services-guide",
-  "first-aid-in-feni": "feni-emergency-first-aid-guide",
+  "blood-donors-in-feni": "feni-blood-bank-and-donors-guide", "blood-donors-in-feni-guide": "feni-blood-bank-and-donors-guide", "feni-blood-donors": "feni-blood-bank-and-donors-guide",
+  "ambulance-in-feni": "feni-ambulance-and-oxygen-service-guide", "feni-ambulance-service": "feni-ambulance-and-oxygen-service-guide",
+  "joruri-sheba-feni": "feni-emergency-services-guide", "first-aid-in-feni": "feni-emergency-first-aid-guide",
   "diabetes-diet-chart": "diabetes-diet-chart-bangladesh-guide",
   "fatty-liver-diet-chart": "fatty-liver-grade-1-2-diet-guide",
   "uric-acid-diet-chart": "uric-acid-symptoms-diet-chart-guide",
@@ -439,14 +360,105 @@ export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "hdl-ldl-normal-range-bangladesh": "lipid-profile-hdl-ldl-triglyceride-report-guide",
   "triglyceride-high-symptoms-treatment-bangla": "lipid-profile-hdl-ldl-triglyceride-report-guide",
   "lipid-profile-test-cost-feni": "lipid-profile-hdl-ldl-triglyceride-report-guide",
+  "creatinine-normal-range-bangla": "kidney-function-test-creatinine-egfr-urea-report-guide",
+  "kft-test-report-bangla": "kidney-function-test-creatinine-egfr-urea-report-guide",
+  "kidney-test-report-bangladesh": "kidney-function-test-creatinine-egfr-urea-report-guide",
+  "egfr-normal-range-bangla": "kidney-function-test-creatinine-egfr-urea-report-guide",
+  "kidney-function-test-cost-feni": "kidney-function-test-creatinine-egfr-urea-report-guide",
+  "sgpt-normal-range-bangla": "liver-function-test-lft-sgpt-sgot-bilirubin-report-guide",
+  "lft-test-report-bangla": "liver-function-test-lft-sgpt-sgot-bilirubin-report-guide",
+  "liver-test-report-bangladesh": "liver-function-test-lft-sgpt-sgot-bilirubin-report-guide",
+  "liver-function-test-cost-feni": "liver-function-test-lft-sgpt-sgot-bilirubin-report-guide",
+  "hba1c-normal-range-bangla": "hba1c-three-month-diabetes-report-ranges-guide",
+  "hba1c-test-report-bangladesh": "hba1c-three-month-diabetes-report-ranges-guide",
+  "hba1c-chart-bangla": "hba1c-three-month-diabetes-report-ranges-guide",
+  "3-month-diabetes-test-feni": "hba1c-three-month-diabetes-report-ranges-guide",
+  "hba1c-test-cost-feni": "hba1c-three-month-diabetes-report-ranges-guide",
+  "tsh-normal-range-bangla": "thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide",
+  "thyroid-test-report-bangladesh": "thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide",
+  "ft4-high-symptoms-treatment-bangla": "thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide",
+  "thyroid-panel-test-feni": "thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide",
+  "thyroid-panel-report-cost-feni": "thyroid-panel-tsh-ft3-ft4-anti-tpo-report-guide",
+  "electrolytes-test-report-bangla": "serum-electrolytes-sodium-potassium-report-guide",
+  "sodium-potassium-normal-range-bangla": "serum-electrolytes-sodium-potassium-report-guide",
+  "hyponatremia-symptoms-treatment-bangla": "serum-electrolytes-sodium-potassium-report-guide",
+  "hyperkalemia-symptoms-treatment-bangla": "serum-electrolytes-sodium-potassium-report-guide",
+  "electrolytes-test-cost-feni": "serum-electrolytes-sodium-potassium-report-guide",
+  "vitamin-d-test-report-bangla": "vitamin-d3-vitamin-b12-deficiency-test-report-guide",
+  "vitamin-b12-normal-range-bangla": "vitamin-d3-vitamin-b12-deficiency-test-report-guide",
+  "vitamin-d3-deficiency-treatment-bangla": "vitamin-d3-vitamin-b12-deficiency-test-report-guide",
+  "vitamin-b12-deficiency-symptoms-bangla": "vitamin-d3-vitamin-b12-deficiency-test-report-guide",
+  "vitamin-d-b12-test-cost-feni": "vitamin-d3-vitamin-b12-deficiency-test-report-guide",
+  "uric-acid-test-report-bangla": "serum-uric-acid-test-report-danger-levels-guide",
+  "uric-acid-normal-range-bangla": "serum-uric-acid-test-report-danger-levels-guide",
+  "hyperuricemia-danger-levels-bangla": "serum-uric-acid-test-report-danger-levels-guide",
+  "uric-acid-kidney-stone-symptoms-bangla": "serum-uric-acid-test-report-danger-levels-guide",
+  "uric-acid-test-cost-feni": "serum-uric-acid-test-report-danger-levels-guide",
+  "semen-analysis-test-report-bangla": "semen-analysis-sperm-count-motility-report-guide",
+  "sperm-count-normal-range-bangla": "semen-analysis-sperm-count-motility-report-guide",
+  "sperm-motility-normal-range-bangla": "semen-analysis-sperm-count-motility-report-guide",
+  "azoospermia-treatment-bangla": "semen-analysis-sperm-count-motility-report-guide",
+  "semen-analysis-cost-feni": "semen-analysis-sperm-count-motility-report-guide",
+  "pap-smear-test-report-bangla": "pap-smear-hpv-cervical-screening-report-guide",
+  "cervical-cancer-test-bangladesh": "pap-smear-hpv-cervical-screening-report-guide",
+  "hpv-dna-test-cost-bangla": "pap-smear-hpv-cervical-screening-report-guide",
+  "pap-smear-cost-feni": "pap-smear-hpv-cervical-screening-report-guide",
+  "stool-test-report-bangla": "stool-routine-occult-blood-test-report-guide",
+  "stool-re-normal-range-bangla": "stool-routine-occult-blood-test-report-guide",
+  "fobt-test-report-bangladesh": "stool-routine-occult-blood-test-report-guide",
+  "occult-blood-positive-meaning-bangla": "stool-routine-occult-blood-test-report-guide",
+  "stool-test-cost-feni": "stool-routine-occult-blood-test-report-guide",
+  "pt-inr-test-report-bangla": "coagulation-profile-pt-inr-aptt-report-guide",
+  "coagulation-profile-test-feni": "coagulation-profile-pt-inr-aptt-report-guide",
+  "dengue-test-report-bangla": "dengue-ns1-igm-igg-platelet-curve-report-guide",
+  "dengue-ns1-test-cost-feni": "dengue-ns1-igm-igg-platelet-curve-report-guide",
+  "whole-abdomen-usg-preparation-bangla": "whole-abdomen-ultrasound-usg-fasting-preparation-guide",
+  "ultrasound-fasting-bladder-rules-feni": "whole-abdomen-ultrasound-usg-fasting-preparation-guide",
+  "ct-scan-vs-mri-differences-bangla": "ct-scan-vs-mri-scan-differences-safety-guide",
+  "ct-scan-mri-cost-safety-feni": "ct-scan-vs-mri-scan-differences-safety-guide",
+  "hrct-chest-scan-bangla": "chest-hrct-scan-lung-infection-guide",
+  "hrct-chest-cost-feni": "chest-hrct-scan-lung-infection-guide",
+  "brain-mri-mra-scan-bangla": "brain-mri-mra-scan-headache-stroke-guide",
+  "brain-mri-cost-in-feni": "brain-mri-mra-scan-headache-stroke-guide",
+  "brain-mra-test-bangla": "brain-mri-mra-scan-headache-stroke-guide",
+  "digital-xray-cost-feni": "digital-xray-vs-opg-dental-xray-guide",
+  "opg-dental-xray-bangla": "digital-xray-vs-opg-dental-xray-guide",
+  "opg-xray-cost-in-feni": "digital-xray-vs-opg-dental-xray-guide",
+  "color-doppler-ultrasound-bangla": "color-doppler-ultrasound-dvt-varicose-veins-guide",
+  "dvt-varicose-veins-doppler-feni": "color-doppler-ultrasound-dvt-varicose-veins-guide",
+  "lower-limb-doppler-test-cost": "color-doppler-ultrasound-dvt-varicose-veins-guide",
+  "dexa-scan-bone-density-bangla": "dexa-scan-bone-mineral-density-osteoporosis-guide",
+  "bone-mineral-density-test-feni": "dexa-scan-bone-mineral-density-osteoporosis-guide",
+  "osteoporosis-t-score-bangla": "dexa-scan-bone-mineral-density-osteoporosis-guide",
+  "endoscopy-colonoscopy-painless-bangla": "endoscopy-vs-colonoscopy-painless-sedation-guide",
+  "painless-endoscopy-cost-feni": "endoscopy-vs-colonoscopy-painless-sedation-guide",
+  "echo-vs-ett-test-bangla": "echocardiography-echo-vs-ett-heart-test-guide",
+  "heart-block-treadmill-test-feni": "echocardiography-echo-vs-ett-heart-test-guide",
+  "mammography-test-cost-bangla": "mammography-breast-ultrasound-lump-screening-guide",
+  "breast-ultrasound-feni-bangla": "mammography-breast-ultrasound-lump-screening-guide",
+  "first-month-pregnancy-symptoms": "first-month-pregnancy-symptoms-precautions-guide",
+  "gorvodharon-prothom-mash-lokkhon": "first-month-pregnancy-symptoms-precautions-guide",
+  "first-month-pregnancy-precautions": "first-month-pregnancy-symptoms-precautions-guide",
+  "gestational-diabetes-meal-plan-bangla": "gestational-diabetes-gdm-meal-plan-control-guide",
+  "gorvokalin-diabetes-khabar-talika": "gestational-diabetes-gdm-meal-plan-control-guide",
+  "ogtt-test-normal-range-bangla": "gestational-diabetes-gdm-meal-plan-control-guide",
+  "gdm-blood-sugar-target-feni": "gestational-diabetes-gdm-meal-plan-control-guide",
+  "preeclampsia-symptoms-bangla": "pregnancy-high-blood-pressure-preeclampsia-warning-guide",
+  "gorvokalin-high-pressure-lokkhon": "pregnancy-high-blood-pressure-preeclampsia-warning-guide",
+  "preeclampsia-danger-signs-feni": "pregnancy-high-blood-pressure-preeclampsia-warning-guide",
+  "morning-sickness-remedies-bangla": "severe-morning-sickness-hyperemesis-remedies-guide",
+  "hyperemesis-gravidarum-treatment-feni": "severe-morning-sickness-hyperemesis-remedies-guide",
+  "low-amniotic-fluid-treatment-bangla": "low-amniotic-fluid-oligohydramnios-treatment-guide",
+  "oligohydramnios-afi-treatment-feni": "low-amniotic-fluid-oligohydramnios-treatment-guide",
+  "normal-delivery-exercises-bangla": "normal-delivery-exercises-perineal-massage-guide",
+  "perineal-massage-technique-feni": "normal-delivery-exercises-perineal-massage-guide",
+  "postpartum-depression-bangla": "postpartum-depression-baby-blues-recovery-guide",
+  "baby-blues-recovery-feni": "postpartum-depression-baby-blues-recovery-guide",
   "feni-emergency-diagnostic": "feni-emergency-services-guide",
-  "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni",
-  "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",
-  "pregnancy-trimester-care": "pregnancy-trimester-care-guide",
-  "gorvokalin-trimester-care": "pregnancy-trimester-care-guide",
+  "feni-24-hour-pharmacy": "24-hour-pharmacy-in-feni", "24-hours-pharmacy-in-feni": "24-hour-pharmacy-in-feni",
+  "pregnancy-trimester-care": "pregnancy-trimester-care-guide", "gorvokalin-trimester-care": "pregnancy-trimester-care-guide",
   "trimester-care-in-feni": "pregnancy-trimester-care-guide",
-  "pregnancy-week-by-week": "pregnancy-week-by-week-development-guide",
-  "gorvokalin-shoptaho-britto": "pregnancy-week-by-week-development-guide",
+  "pregnancy-week-by-week": "pregnancy-week-by-week-development-guide", "gorvokalin-shoptaho-britto": "pregnancy-week-by-week-development-guide",
   "fetal-development-week-by-week": "pregnancy-week-by-week-development-guide",
 };
 
@@ -457,9 +469,7 @@ export function getAllBlogPosts(): BlogPost[] {
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   const normalized = decodeURIComponent(slug).toLowerCase().trim();
   const canonical = BLOG_SLUG_ALIASES[normalized] || normalized;
-  return BLOG_POSTS.find(
-    (post) => post.slug.toLowerCase() === canonical
-  );
+  return BLOG_POSTS.find((post) => post.slug.toLowerCase() === canonical);
 }
 
 export function getRelatedBlogPosts(currentSlug: string, limit = 3): BlogPost[] {

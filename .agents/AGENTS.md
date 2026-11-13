@@ -164,6 +164,10 @@ Every meta title must combine **[Bengali Intent] + [English Query / Location] + 
 - **High-Intent Power Phrases**: Must inject `"সরাসরি সিরিয়াল হটলাইন: [ফোন]"`, `"চেম্বার শিডিউল"`, `"মেম্বার হলে ১০-৩০% ডিসকাউন্ট"`.
 - **Character Budget**: Strictly keep description length between 140 and 155 characters (`fitMetaDescription`) to prevent mobile SERP truncation.
 
+### Task Tracking & TODO Lifecycle
+- **Active Tasks in `todo.md`**: `todo.md` tracks only active and pending tasks (`- [ ]`).
+- **Transfer Completed Tasks to `todo-completed.md`**: When any task is completed, mark it `[x]` and immediately transfer it from `todo.md` into `todo-completed.md` under its corresponding phase/cluster. Never accumulate completed tasks in `todo.md` to keep it concise and fast to parse.
+
 ### No Hallucinations
 - Do not guess or invent APIs, project structures, schemas, or routing configurations.
 - If any requirement, schema, or route is ambiguous, **stop and ask the user for clarification**.

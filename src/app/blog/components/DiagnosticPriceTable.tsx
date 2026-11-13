@@ -3,13 +3,15 @@ import { BlogPriceTable } from "./BlogPriceTable";
 import { toBanglaNums } from "@/lib/utils";
 
 interface DiagnosticPriceTableProps {
-  pricingData: {
-    titleBn: string;
-    subtitleBn: string;
-    titleEn?: string;
-    subtitleEn?: string;
-    tests: DiagnosticTestPriceItem[];
-  };
+  pricingData:
+    | {
+        titleBn?: string;
+        subtitleBn?: string;
+        titleEn?: string;
+        subtitleEn?: string;
+        tests?: DiagnosticTestPriceItem[];
+      }
+    | DiagnosticTestPriceItem[];
   pricingNum?: number;
 }
 
@@ -17,8 +19,13 @@ export function DiagnosticPriceTable({
   pricingData,
   pricingNum,
 }: DiagnosticPriceTableProps) {
+  const isArray = Array.isArray(pricingData);
+  const rawTests = isArray
+    ? pricingData
+    : pricingData?.tests ||
+      (pricingData as unknown as { items?: DiagnosticTestPriceItem[] })?.items ||
+      [];
 
-  const rawTests = pricingData.tests || (pricingData as unknown as { items?: DiagnosticTestPriceItem[] }).items || [];
   const items = rawTests.map((test) => ({
     name: test.testNameBn || (test as unknown as { nameBn?: string }).nameBn || "",
     category: test.categoryBn || (test as unknown as { category?: string }).category || "",
@@ -27,35 +34,41 @@ export function DiagnosticPriceTable({
     discountText: test.discountPercentageBn || (test as unknown as { benefitBn?: string }).benefitBn || "১০-৩০% বিশেষ ছাড়",
   }));
 
-  const isProcedure =
-    pricingData.titleBn.includes("সার্জারি") ||
-    pricingData.titleBn.includes("অপারেশন") ||
-    pricingData.titleBn.includes("ডায়ালাইসিস") ||
-    pricingData.titleBn.includes("প্রসিডিউর") ||
-    pricingData.titleBn.includes("রুট ক্যানেল") ||
-    pricingData.titleBn.includes("হাড়ভাঙা") ||
-    pricingData.titleBn.includes("লেজার") ||
-    pricingData.titleBn.includes("খাতনা") ||
-    pricingData.titleBn.includes("মুসলমানি") ||
-    pricingData.titleBn.includes("ট্রিটমেন্ট") ||
-    pricingData.titleBn.includes("চিকিৎসা") ||
-    pricingData.titleBn.includes("পিআরপি") ||
-    pricingData.titleBn.includes("থেরাপি") ||
-    pricingData.titleBn.includes("জরুরি") ||
-    pricingData.titleBn.includes("ট্রমা") ||
-    pricingData.titleBn.includes("ভ্যাকসিন") ||
-    pricingData.titleBn.includes("টিকা") ||
-    pricingData.titleBn.includes("এন্টিভেনম") ||
-    pricingData.titleBn.includes("ভর্তি");
+  const titleBn = (!isArray && pricingData?.titleBn) ? pricingData.titleBn : "ডায়াগনস্টিক টেস্ট ও ফি তালিকা";
+  const subtitleBn =
+    !isArray && pricingData?.subtitleBn
+      ? pricingData.subtitleBn
+      : "নিয়মিত বাজার মূল্য ও হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% নির্ধারিত ছাড়ের তুলনামূলক বিবরণ।";
 
-  const cleanTitle = pricingData.titleBn.replace(/^[০-৯১-৯\d]+[\.\:\-—\s]+/, "").trim();
+  const isProcedure =
+    titleBn.includes("সার্জারি") ||
+    titleBn.includes("অপারেশন") ||
+    titleBn.includes("ডায়ালাইসিস") ||
+    titleBn.includes("প্রসিডিউর") ||
+    titleBn.includes("রুট ক্যানেল") ||
+    titleBn.includes("হাড়ভাঙা") ||
+    titleBn.includes("লেজার") ||
+    titleBn.includes("খাতনা") ||
+    titleBn.includes("মুসলমানি") ||
+    titleBn.includes("ট্রিটমেন্ট") ||
+    titleBn.includes("চিকিৎসা") ||
+    titleBn.includes("পিআরপি") ||
+    titleBn.includes("থেরাপি") ||
+    titleBn.includes("জরুরি") ||
+    titleBn.includes("ট্রমা") ||
+    titleBn.includes("ভ্যাকসিন") ||
+    titleBn.includes("টিকা") ||
+    titleBn.includes("এন্টিভেনম") ||
+    titleBn.includes("ভর্তি");
+
+  const cleanTitle = titleBn.replace(/^[০-৯১-৯\d]+[\.\:\-—\s]+/, "").trim();
   const numStr = pricingNum ? `${toBanglaNums(pricingNum)}. ` : "";
 
   return (
     <BlogPriceTable
       id="price-guide"
       title={`${numStr}${cleanTitle}`}
-      subtitle={pricingData.subtitleBn}
+      subtitle={subtitleBn}
       items={items}
       columnHeaders={{
         item: isProcedure ? "অপারেশন / পরীক্ষার নাম ও বিবরণ (Procedure / Test Name)" : "পরীক্ষার নাম ও বিভাগ (Test Name & Category)",

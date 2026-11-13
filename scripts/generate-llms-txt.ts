@@ -3,7 +3,6 @@ dotenv.config();
 dotenv.config({ path: ".env.local", override: true });
 import fs from "fs";
 import path from "path";
-import { generateLlmsTxt, generateLlmsFullTxt } from "../src/lib/seo/llmsGenerator";
 
 /**
  * Health Club — Automated LLM Knowledge Base Synchronizer
@@ -14,6 +13,7 @@ import { generateLlmsTxt, generateLlmsFullTxt } from "../src/lib/seo/llmsGenerat
  *   npx tsx scripts/generate-llms-txt.ts
  */
 async function main() {
+  const { generateLlmsTxt, generateLlmsFullTxt } = await import("../src/lib/seo/llmsGenerator");
   const { prisma } = await import("../src/lib/prisma");
   const { collectLlmsKnowledgeData } = await import("../src/lib/seo/llmsDataCollector");
 

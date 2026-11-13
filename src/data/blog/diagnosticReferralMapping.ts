@@ -345,11 +345,13 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
 
   // 4. Endoscopy/Colonoscopy -> Medicine & Gastro Specialists
   "feni-endoscopy-colonoscopy-test-cost-guide": DEPARTMENT_REFERRAL_MAP.medicine,
+  "endoscopy-vs-colonoscopy-painless-sedation-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-gamca-wafid-medical-center-abroad-test-guide": DEPARTMENT_REFERRAL_MAP.medicine,
 
   // 5. ECG/Echo/ETT -> Cardiologists
   "feni-cardiac-ecg-echo-ett-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-echocardiogram-color-doppler-heart-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
+  "echocardiography-echo-vs-ett-heart-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-heart-foundation-hospital-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-lipid-profile-cholesterol-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-hypertension-high-blood-pressure-control-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
@@ -363,8 +365,12 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   "feni-uric-acid-gout-joint-pain-treatment-guide": DEPARTMENT_REFERRAL_MAP.orthopedics,
   "feni-plid-sciatica-cervical-disc-physiotherapy-guide": DEPARTMENT_REFERRAL_MAP.orthopedics,
   "feni-orthopedic-fracture-bone-surgery-cost-guide": DEPARTMENT_REFERRAL_MAP.orthopedics,
+  "digital-xray-vs-opg-dental-xray-guide": DEPARTMENT_REFERRAL_MAP.orthopedics,
+  "dexa-scan-bone-mineral-density-osteoporosis-guide": DEPARTMENT_REFERRAL_MAP.orthopedics,
 
   "feni-ct-scan-and-mri-test-price-guide": DEPARTMENT_REFERRAL_MAP.neurology,
+  "ct-scan-vs-mri-scan-differences-safety-guide": DEPARTMENT_REFERRAL_MAP.neurology,
+  "brain-mri-mra-scan-headache-stroke-guide": DEPARTMENT_REFERRAL_MAP.neurology,
   "feni-eeg-brain-test-cost-guide": DEPARTMENT_REFERRAL_MAP.neurology,
   "feni-headache-migraine-treatment-guide": DEPARTMENT_REFERRAL_MAP.neurology,
 
@@ -377,6 +383,13 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   "feni-hormone-test-fertility-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
   "feni-hysterectomy-uterus-removal-surgery-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
   "feni-infertility-treatment-ivf-iui-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "first-month-pregnancy-symptoms-precautions-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "gestational-diabetes-gdm-meal-plan-control-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "pregnancy-high-blood-pressure-preeclampsia-warning-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "severe-morning-sickness-hyperemesis-remedies-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "low-amniotic-fluid-oligohydramnios-treatment-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "normal-delivery-exercises-perineal-massage-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
+  "postpartum-depression-baby-blues-recovery-guide": DEPARTMENT_REFERRAL_MAP.psychiatry,
 
   "feni-tonsil-adenoid-surgery-cost-guide": DEPARTMENT_REFERRAL_MAP.ent,
   "feni-hearing-aid-audiometry-hearing-test-guide": DEPARTMENT_REFERRAL_MAP.ent,
@@ -395,6 +408,7 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   "feni-dengue-typhoid-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-gastric-ulcer-acidity-treatment-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-allergy-asthma-test-guide": DEPARTMENT_REFERRAL_MAP.medicine,
+  "chest-hrct-scan-lung-infection-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-medical-test-price-list": DEPARTMENT_REFERRAL_MAP.medicine,
 
   "feni-laser-piles-fistula-guide": DEPARTMENT_REFERRAL_MAP.surgery,
@@ -403,6 +417,9 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   "feni-biopsy-fnac-tumor-test-guide": DEPARTMENT_REFERRAL_MAP.surgery,
   "feni-burn-injury-emergency-first-aid-hospital-guide": DEPARTMENT_REFERRAL_MAP.surgery,
   "feni-hydrocele-varicocele-surgery-cost-guide": DEPARTMENT_REFERRAL_MAP.surgery,
+  "whole-abdomen-ultrasound-usg-fasting-preparation-guide": DEPARTMENT_REFERRAL_MAP.surgery,
+  "color-doppler-ultrasound-dvt-varicose-veins-guide": DEPARTMENT_REFERRAL_MAP.surgery,
+  "mammography-breast-ultrasound-lump-screening-guide": DEPARTMENT_REFERRAL_MAP.surgery,
 
   "feni-pediatric-child-fever-convulsion-emergency-guide": DEPARTMENT_REFERRAL_MAP.pediatrics,
   "feni-circumcision-khatna-cost-guide": DEPARTMENT_REFERRAL_MAP.pediatrics,

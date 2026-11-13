@@ -114,12 +114,18 @@ export function mapStaticPostsToCards(): BlogPostCardItem[] {
 }
 
 export function normalizeDiagnosticPricing(pricing: unknown): BlogPost["diagnosticTestPricingBn"] {
-  if (!pricing || typeof pricing !== "object") return undefined;
-  const p = pricing as Record<string, unknown>;
-  const rawTests = (p.tests || p.items || []) as unknown[];
+  if (!pricing) return undefined;
+  const isArr = Array.isArray(pricing);
+  if (!isArr && typeof pricing !== "object") return undefined;
+
+  const p = (isArr ? {} : pricing) as Record<string, unknown>;
+  const rawTests = isArr ? (pricing as unknown[]) : ((p.tests || p.items || []) as unknown[]);
+
   return {
-    titleBn: (p.titleBn as string) || "",
-    subtitleBn: (p.subtitleBn as string) || "",
+    titleBn: (p.titleBn as string) || "ডায়াগনস্টিক টেস্ট ও ফি তালিকা",
+    subtitleBn:
+      (p.subtitleBn as string) ||
+      "নিয়মিত বাজার মূল্য ও হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% নির্ধারিত ছাড়ের তুলনামূলক বিবরণ।",
     tests: Array.isArray(rawTests)
       ? rawTests.map((t) => {
           const item = (t || {}) as Record<string, unknown>;
@@ -291,30 +297,48 @@ export function mapDbRowToBlogPost(dbPost: {
 
 let _cachedBackupMap: Map<string, BlogPost> | null = null;
 
-export function getBackupBlogPostBySlug(slug: string): BlogPost | null {
-  if (!_cachedBackupMap) {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const fs = require("fs");
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const path = require("path");
-      const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
-      if (fs.existsSync(backupPath)) {
-        const raw = fs.readFileSync(backupPath, "utf-8");
-        const list = JSON.parse(raw) as BlogPost[];
-        _cachedBackupMap = new Map();
-        for (const item of list) {
-          if (item?.slug) {
-            _cachedBackupMap.set(item.slug.toLowerCase().trim(), item);
-          }
+function loadBackupPostsMap(): Map<string, BlogPost> {
+  const map = new Map<string, BlogPost>();
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require("fs");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const path = require("path");
+    const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
+    if (fs.existsSync(backupPath)) {
+      const raw = fs.readFileSync(backupPath, "utf-8");
+      const list = JSON.parse(raw) as BlogPost[];
+      for (const item of list) {
+        if (item?.slug) {
+          map.set(item.slug.toLowerCase().trim(), item);
         }
       }
-    } catch {
-      _cachedBackupMap = new Map();
     }
+  } catch {
+    // ignore
+  }
+  return map;
+}
+
+export function getAllBackupBlogSlugs(): string[] {
+  if (!_cachedBackupMap) {
+    _cachedBackupMap = loadBackupPostsMap();
+  }
+  return Array.from(_cachedBackupMap.keys());
+}
+
+export function getBackupBlogPostBySlug(slug: string): BlogPost | null {
+  const normalized = slug.toLowerCase().trim();
+  if (!_cachedBackupMap) {
+    _cachedBackupMap = loadBackupPostsMap();
   }
 
-  const normalized = slug.toLowerCase().trim();
-  return _cachedBackupMap?.get(normalized) || null;
+  let post = _cachedBackupMap.get(normalized);
+  if (!post) {
+    _cachedBackupMap = loadBackupPostsMap();
+    post = _cachedBackupMap.get(normalized);
+  }
+
+  return post || null;
 }
 

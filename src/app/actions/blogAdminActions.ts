@@ -25,12 +25,8 @@ async function verifyAdmin(): Promise<boolean> {
 }
 
 import {
-  mapStaticPostsToCards,
-  mapSingleStaticPostToCard,
-  mapDbRowToBlogPost,
-  mapDbCardRowToItem,
-  getBackupBlogPostBySlug,
-  BLOG_CARD_SELECT_FIELDS,
+  mapStaticPostsToCards, mapSingleStaticPostToCard, mapDbRowToBlogPost,
+  mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs, BLOG_CARD_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
@@ -86,12 +82,13 @@ export const getAllBlogSlugsAction = async (): Promise<string[]> =>
         if (posts && posts.length > 0) {
           const dbSlugs = new Set(posts.map((p) => p.slug));
           const staticMissingSlugs = BLOG_POSTS.map((p) => p.slug).filter((s) => !dbSlugs.has(s));
-          return [...posts.map((p) => p.slug), ...staticMissingSlugs];
+          const backupMissingSlugs = getAllBackupBlogSlugs().filter((s) => !dbSlugs.has(s));
+          return [...posts.map((p) => p.slug), ...staticMissingSlugs, ...backupMissingSlugs];
         }
-        return BLOG_POSTS.map((p) => p.slug);
+        return Array.from(new Set([...BLOG_POSTS.map((p) => p.slug), ...getAllBackupBlogSlugs()]));
       } catch (err) {
         logger.error("Error in getAllBlogSlugsAction:", err);
-        return BLOG_POSTS.map((p) => p.slug);
+        return Array.from(new Set([...BLOG_POSTS.map((p) => p.slug), ...getAllBackupBlogSlugs()]));
       }
     },
     { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG] }

@@ -92,10 +92,21 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   });
   const twitterImages = buildDiscoverTwitterImages(post.coverImage);
 
+  const safeKeywords = Array.isArray(post.metaKeywords)
+    ? post.metaKeywords
+    : typeof post.metaKeywords === "string"
+    ? (post.metaKeywords as string).split(",").map((s) => s.trim())
+    : [];
+  const safeTags = Array.isArray(post.tags)
+    ? post.tags
+    : typeof post.tags === "string"
+    ? (post.tags as string).split(",").map((s) => s.trim())
+    : [];
+
   const allKeywords = Array.from(
     new Set([
-      ...(post.metaKeywords || []),
-      ...(post.tags || []),
+      ...safeKeywords,
+      ...safeTags,
       post.titleEn,
       post.categoryNameEn,
       ...(cleanTitleEn

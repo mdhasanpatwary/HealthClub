@@ -151,7 +151,14 @@ export function generateBlogJsonLd(
         },
       },
       articleSection: post.categoryNameBn,
-      keywords: Array.from(new Set([...(post.metaKeywords || []), ...(post.tags || []), post.titleEn, post.categoryNameEn])).join(", "),
+      keywords: Array.from(
+        new Set([
+          ...(Array.isArray(post.metaKeywords) ? post.metaKeywords : typeof post.metaKeywords === "string" ? [post.metaKeywords] : []),
+          ...(Array.isArray(post.tags) ? post.tags : typeof post.tags === "string" ? [post.tags] : []),
+          post.titleEn,
+          post.categoryNameEn,
+        ])
+      ).filter(Boolean).join(", "),
       medicalAudience: {
         "@type": "MedicalAudience",
         medicalAudienceType: "Patient",
