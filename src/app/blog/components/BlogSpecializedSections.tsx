@@ -12,6 +12,8 @@ import { PhysiotherapyComparisonTable } from "./PhysiotherapyComparisonTable";
 import { PhysiotherapyReviewCard } from "./PhysiotherapyReviewCard";
 import { BlogEmergencyCareSections } from "./BlogEmergencyCareSections";
 import { BlogSpecialtyPriceTables } from "./BlogSpecialtyPriceTables";
+import { BlogDiagnosticReferralSection } from "@/components/blog/BlogDiagnosticReferralSection";
+import { getBlogDoctorDepartment } from "@/data/blog/departmentBlogMapping";
 import {
   getDiagnosticTocTitles,
   getDiagnosticReviewsSubtitle,
@@ -42,6 +44,18 @@ export function BlogSpecializedSections({
   const isHomeCare = post.slug === "home-sample-collection-and-nursing-service-in-feni";
   const isOxygen = post.slug === "feni-oxygen-cylinder-refill-and-home-rent-guide";
   const isDengueTyphoid = post.slug === "dengue-and-typhoid-test-cost-management-guide-feni";
+
+  const isHospitalArticle =
+    post.category === "hospital-guide" ||
+    (post.hospitals && post.hospitals.length > 0) ||
+    post.slug.includes("hospital");
+
+  const isDoctorArticle =
+    post.category === "doctor-guide" ||
+    (post.doctorGroups && post.doctorGroups.some((g) => g.doctors && g.doctors.length > 0)) ||
+    post.slug.includes("doctor");
+
+  const targetDept = getBlogDoctorDepartment(post.slug, post.doctorGroups?.[0]?.department);
 
   const matrixNumStr = `${toBanglaNums(matrixNum || 1)}. `;
   const reviewsNumStr = `${toBanglaNums(reviewsNum || 2)}. `;
@@ -248,6 +262,15 @@ export function BlogSpecializedSections({
 
       {/* Specialized Care Pricing Tables (Modularized for performance & strict 500-line limit) */}
       <BlogSpecialtyPriceTables post={post} pricingNum={pricingNum} />
+
+      {/* Contextual Diagnostic Referral Section for Doctor & Hospital Hubs (TODO-533) */}
+      {(isDoctorArticle || isHospitalArticle) && (
+        <BlogDiagnosticReferralSection
+          post={post}
+          departmentId={targetDept}
+          isHospitalArticle={isHospitalArticle}
+        />
+      )}
 
       {/* Emergency Care Specialized Sections: Pharmacies, Blood Banks & Ambulances */}
       <BlogEmergencyCareSections

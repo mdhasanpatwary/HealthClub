@@ -8,18 +8,18 @@ import {
 export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
   slug: "feni-lipid-profile-cholesterol-test-guide",
   titleBn:
-    "লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile & Cholesterol Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
+    "লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile Test Price in BD [কোলেস্টেরল চার্ট ও নিয়ম]",
   titleEn:
-    "Lipid Profile & Cholesterol Report Interpretation 2026: Normal Ranges, Triglycerides & LDL Diet in Bangladesh",
+    "Lipid Profile & Cholesterol Test Price in Bangladesh (2026): Fasting Rules, Normal Ranges & Lab List",
   excerptBn:
-    "লিপিড প্রোফাইল টেস্ট রিপোর্ট পড়ার নিয়ম, টোটাল কোলেস্টেরল, ভালো চর্বি (HDL), খারাপ চর্বি (LDL) ও ট্রাইগ্লিসারাইডের স্বাভাবিক মান এবং চর্বি কমানোর খাদ্যতালিকা। ১০-১২ ঘণ্টা ফাস্টিং নিয়ম। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "লিপিড প্রোফাইল টেস্ট (Lipid Test): সরকারি ফি ৳২০০-৩০০, বেসরকারিতে ৳৬০০-১০০০। ১০-১২ ঘণ্টা ফাস্টিং বা খালি পেটের নিয়ম। হেলথ ক্লাবে ১০-৩০% ছাড়: 01886-763849।",
   excerptEn:
-    "Complete guide to Lipid Profile report interpretation in Bangladesh: normal ranges for Total Cholesterol, LDL, HDL, Triglycerides, fasting instructions (10-12 hours), heart health diet, prices (৳600-৳1,000), and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to Lipid Profile test cost in Bangladesh: government fees (৳200-৳300), private labs (৳600-৳1,000), 10-12 hr fasting rules, and 10-30% Health Club discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-28",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -273,6 +273,14 @@ export const FENI_LIPID_PROFILE_CHOLESTEROL_TEST_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "লিপিড প্রোফাইল টেস্ট করতে কত টাকা লাগে ও কোলেস্টেরল পরীক্ষার খরচ কত?",
+      questionEn: "How much does a lipid profile and cholesterol test cost?",
+      answerBn:
+        "বাংলাদেশে বেসরকারি ডায়াগনস্টিকে পূর্ণাঙ্গ লিপিড প্রোফাইল (টোটাল কোলেস্টেরল, ট্রাইগ্লিসারাইড, HDL, LDL) টেস্ট করতে ৬০০ থেকে ১,০০০ টাকা লাগে এবং সরকারি হাসপাতালে খরচ ২০০ থেকে ৩০০ টাকা। শুধু টোটাল কোলেস্টেরল টেস্টের ফি ২০০ থেকে ৩৫০ টাকা। টেস্টের পূর্বে ১০-১২ ঘণ্টা না খেয়ে থাকা জরুরি। হেলথ ক্লাবের মেম্বার কার্ডে অনুমোদিত ল্যাবে ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায় (হটলাইন: 01886-763849)।",
+      answerEn:
+        "A complete lipid profile (Total Cholesterol, Triglycerides, HDL, LDL) costs ৳600 to ৳1,000 in private laboratories and ৳200 to ৳300 in government hospitals. Standalone cholesterol tests cost ৳200 to ৳350. Health Club members receive 10-30% discounts at partner centers.",
+    },
     {
       questionBn: "লিপিড প্রোফাইল টেস্টের জন্য ঠিক কত ঘণ্টা না খেয়ে বা ফাস্টিং থাকতে হয়?",
       questionEn: "How many hours of fasting are required for a lipid profile blood test?",

@@ -7,13 +7,22 @@ export const FENI_CATARACT_SURGERY_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | ফ্যাকো প্যাকেজ মূল্যতালিকা",
+  titleBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম | Cataract Surgery Cost [প্যাকেজ রেট]",
   subtitleBn:
-    "বাংলাদেশ ও ফেনী সদর উপজেলার চক্ষু হাসপাতালে আধুনিক ফ্যাকো ছানি অপারেশন, ইন্ডিয়ান বনাম আমেরিকান ফোল্ডেবল আইওএল লেন্সের দাম এবং হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% সাশ্রয়ের নির্ভরযোগ্য তালিকা।",
+    "বাংলাদেশে চোখের ছানি অপারেশনে আধুনিক সেলাইবিহীন ফ্যাকো প্যাকেজ খরচ বেসরকারি হাসপাতালে ১৫,০০০ থেকে ৩৫,০০০ টাকা এবং সরকারি হাসপাতালে নামমাত্র মূল্যে সম্পন্ন হয়। ইন্ডিয়ান ফোল্ডেবল লেন্স ১৫,০০০-২২,০০০ টাকা ও আমেরিকান লেন্স ২২,০০০-৩৫,০০০ টাকা। হেলথ ক্লাব মেম্বাররা প্রি-অপারেটিভ প্যাথলজি ও কার্ডিয়াক টেস্টে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।",
   titleEn: "Cataract Surgery Cost in Bangladesh & IOL Lens Price Guide (2026)",
   subtitleEn:
     "Comprehensive guide to phaco cataract surgery packages, foldable IOL lenses, government hospital rates, and 10-30% Health Club member discounts.",
   tests: [
+    {
+      testNameBn: "ছানি অপারেশন ও লেন্স (সরকারি হাসপাতাল - ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল)",
+      testNameEn: "Cataract Surgery & IOL Lens - Government Subsidized Nominal Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "নামমাত্র সরকারি ফি",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "ডে-কেয়ার ও ফলোআপ",
+    },
     {
       testNameBn: "কনভেনশনাল এসআইসিএস ছানি অপারেশন (SICS with Rigid PMMA Non-Foldable IOL)",
       testNameEn: "Small Incision Cataract Surgery (SICS) with Rigid Non-Foldable Intraocular Lens",

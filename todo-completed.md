@@ -6851,6 +6851,195 @@ This roadmap outlines the strategic localized content cluster required to achiev
     6. **Routing, AI Knowledge Base & Validation**: Registered route aliases in `blogPosts.ts`, department mapping (`"cardiology"`) in `departmentBlogMapping.ts`, diagnostic referral in `diagnosticReferralMapping.ts`, created polished WebP visual (`coronary-angiogram-angioplasty-heart-stent-guide.webp`), and regenerated `public/llms.txt` and `public/llms-full.txt` (213 published guides cataloged).
     7. **Strict Line Limit & Build Verification**: Zero new TypeScript data files created under `src/data/blog/posts/` (file count strictly unchanged at 1,152), `departmentBlogMapping.ts` is 420 lines, `diagnosticReferralMapping.ts` is 482 lines, `blogPosts.ts` is 496 lines (all $<500$ lines). Cleanly verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 213 guides & 1,153 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
 
+---
+
+## 📈 Phase 45: High-Impression GSC Query CTR Optimization & Diagnostic Test Guides (TODO-526 to TODO-533)
+
+- [x] **TODO-526**: **Dual-Intent Title & Meta Snippet Optimization for Top Existing Diagnostic Posts**
+  - **Target Guides**:
+    1. `feni-blood-test-cbc-cost-guide` (923 imp, 0 clicks) -> Revised title to: `সিবিসি টেস্ট খরচ কত ২০২৬ | CBC Test Price in Bangladesh [সরকারি ও বেসরকারি ল্যাব রেট ও রিপোর্ট পড়ার নিয়ম]`
+    2. `feni-thyroid-tsh-test-cost-guide` (1,068 combined imp across Thyroid & TSH, 0 clicks) -> Revised title to: `থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid Test Price in Bangladesh [টেস্টের নিয়ম ও ল্যাব ফি]`
+    3. `feni-kidney-creatinine-urea-test-guide` (690 combined imp across Kidney & Creatinine, 2 clicks) -> Revised title to: `কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Kidney Function Test Price in BD [স্বাভাবিক মান ও ল্যাব তালিকা]`
+    4. `feni-lipid-profile-cholesterol-test-guide` (308 imp, 0 clicks) -> Revised title to: `লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile Test Price in BD [কোলেস্টেরল চার্ট ও নিয়ম]`
+    5. `feni-cataract-phaco-eye-surgery-cost-guide` (557 imp, 7 clicks - 1.2% CTR) -> Revised title to: `চোখের ছানি অপারেশন খরচ কত ২০২৬ | Cataract Surgery Cost in Bangladesh [ফ্যাকো ও লেন্সের দাম]`
+    6. `feni-endoscopy-colonoscopy-test-cost-guide` (270+ combined imp) -> Revised title to: `এন্ডোস্কোপি ও কোলনোস্কোপি খরচ কত ২০২৬ | Endoscopy & Colonoscopy Cost in Bangladesh [ব্যথাহীন টেস্ট ও প্রস্তুতি]`
+  - **Meta Description & SERP Snippet Optimization**:
+    - Configured high-converting, strictly 140–155 character bilingual descriptions with explicit national and local government/private fee ranges (e.g. সরকারি ৳১৫০-২০০, বেসরকারি ৳৩৫০-৬০০), test preparation hooks (খালি পেটের নিয়ম, ফাস্টিং নির্দেশিকা), and Health Club 10-30% member discount badges with hotline (`01886-763849`).
+    - Enhanced `formatBlogMetaDescription` in `src/lib/seo/serpSnippetsHelper.ts` to preserve author-crafted, compliant 135–160 character excerpts.
+  - **Routing & Aliases**:
+    - Added alias `"feni-cataract-eye-surgery-cost-guide": "feni-cataract-phaco-eye-surgery-cost-guide"` to `src/lib/blogRedirectRules.ts` and `src/data/blog/blogPosts.ts`.
+  - **Database & Disaster Recovery Sync**:
+    - Synchronized all 6 posts into `backups/blog_posts_backup_2026-10-18.json` and upserted directly into PostgreSQL database (`BlogPost` table).
+    - Regenerated `public/llms.txt` and `public/llms-full.txt` knowledge bases.
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 213 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors), and `npm run build` (successful production build).
+
+- [x] **TODO-527**: **AEO / BLUF Answer Capsules & Structured Comparison Tables for Diagnostic Posts**
+  - **Target Posts**: CBC, Thyroid, Kidney, Lipid, Endoscopy, Cataract.
+  - **Pricing H2 Direct Answer Capsules (BLUF)**:
+    - Formulated 40–50 word concise, factual direct answer capsules placed immediately under the main pricing H2 question in `DiagnosticPriceTable`:
+      1. **CBC** (48 words): `বাংলাদেশে স্বয়ংক্রিয় ৫-পার্ট সিবিসি রক্ত পরীক্ষার নিয়মিত ফি বেসরকারি ডায়াগনস্টিকে ৩৫০ থেকে ৬০০ টাকা এবং সরকারি হাসপাতালে ১৫০ থেকে ২০০ টাকা। প্লাটিলেট কাউন্ট টেস্ট খরচ ১৫০ থেকে ২৫০ টাকা। সিবিসি টেস্টে খালি পেটে থাকার বাধ্যবাধকতা নেই। হেলথ ক্লাবের মেম্বাররা অনুমোদিত ল্যাবে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।`
+      2. **Thyroid** (49 words): `বাংলাদেশে থাইরয়েড স্ক্রিনিংয়ে একক টিএসএইচ (TSH) টেস্ট ফি বেসরকারি ডায়াগনস্টিকে ৪০০ থেকে ৬৫০ টাকা এবং সরকারি হাসপাতালে ১৫০ থেকে ২০০ টাকা। কমপ্লিট থাইরয়েড প্রোফাইল (TSH, FT3, FT4) খরচ ১,২০০ থেকে ২,০০০ টাকা। সকালে খালি পেটে নমুনা দেওয়া উত্তম। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায় (হটলাইন: 01886-763849)।`
+      3. **Kidney** (49 words): `বাংলাদেশে সিরাম ক্রিয়েটিনিন টেস্ট ফি বেসরকারি ল্যাবে ২০০ থেকে ৩৫০ টাকা এবং সরকারি হাসপাতালে মাত্র ৮০ থেকে ১০০ টাকা। পূর্ণাঙ্গ কিডনি ফাংশন প্যানেল (ক্রিয়েটিনিন, ইউরিয়া, ইলেক্ট্রোলাইট ও ইউরিক এসিড) খরচ ১,০০০ থেকে ১,৮০০ টাকা। খালি পেটে থাকার প্রয়োজন নেই। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় প্রযোজ্য (হটলাইন: 01886-763849)।`
+      4. **Lipid** (46 words): `বাংলাদেশে কমপ্লিট লিপিড প্রোফাইল (টোটাল কোলেস্টেরল, ট্রাইগ্লিসারাইড, HDL, LDL) টেস্ট ফি বেসরকারি ডায়াগনস্টিকে ৬০০ থেকে ১,০০০ টাকা এবং সরকারি হাসপাতালে ২০০ থেকে ৩০০ টাকা। এই পরীক্ষার জন্য ১০-১২ ঘণ্টা ফাস্টিং বাধ্যতামূলক। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে রক্তে চর্বি টেস্টে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।`
+      5. **Endoscopy** (47 words): `বাংলাদেশে ভিডিও আপার জিআই এন্ডোস্কোপি পরীক্ষার নিয়মিত ফি বেসরকারি সেন্টারে ২,৫০০ থেকে ৩,৮০০ টাকা (সেডেশন সহ ৪,০০০-৫,৫০০ টাকা) ও কোলনোস্কোপি ৫,৫০০ থেকে ৯,০০০ টাকা। সরকারি হাসপাতালে খরচ ৫০০ থেকে ১,৫০০ টাকা। এন্ডোস্কোপিতে ৮ ঘণ্টা উপোস জরুরি। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায় (হটলাইন: 01886-763849)।`
+      6. **Cataract** (47 words): `বাংলাদেশে চোখের ছানি অপারেশনে আধুনিক সেলাইবিহীন ফ্যাকো প্যাকেজ খরচ বেসরকারি হাসপাতালে ১৫,০০০ থেকে ৩৫,০০০ টাকা এবং সরকারি হাসপাতালে নামমাত্র মূল্যে সম্পন্ন হয়। ইন্ডিয়ান ফোল্ডেবল লেন্স ১৫,০০০-২২,০০০ টাকা ও আমেরিকান লেন্স ২২,০০০-৩৫,০০০ টাকা। হেলথ ক্লাব মেম্বাররা প্রি-অপারেটিভ প্যাথলজি ও কার্ডিয়াক টেস্টে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।`
+  - **4-Column Structured Comparison Table**:
+    - Updated `DiagnosticPriceTable.tsx` column headers to: `হাসপাতাল / ল্যাবের ধরন ও পরীক্ষার নাম | আনুমানিক সাধারণ ফি (টাকা) | হেলথ ক্লাব মেম্বার সুবিধা (১০-৩০% মেম্বার ছাড়) | ডেলিভারি সময়`.
+    - Added benchmark baseline rows in each pricing data file comparing: সরকারি হাসপাতাল রেট, সাধারণ বেসরকারি ডায়াগনস্টিক ল্যাব, এবং বিশেষায়িত / আধুনিক প্রযুক্তি সুবিধা.
+  - **GSC Conversational FAQ Alignment & Schema.org FAQPage**:
+    - Aligned and added exact high-impression conversational question queries matching Google Search Console:
+      1. `সিবিসি টেস্ট করতে কত টাকা লাগে ও সরকারি ল্যাবে খরচ কত?`
+      2. `থাইরয়েড পরীক্ষা করতে কত টাকা লাগে ও TSH টেস্টের খরচ কত?`
+      3. `কিডনি টেস্ট নাম এন্ড প্রাইস: কিডনি ও ক্রিয়েটিনিন পরীক্ষা করতে কত টাকা লাগে?`
+      4. `লিপিড প্রোফাইল টেস্ট করতে কত টাকা লাগে ও কোলেস্টেরল পরীক্ষার খরচ কত?`
+      5. `এন্ডোস্কোপি ও কোলনোস্কোপি করতে কত টাকা লাগে?`
+      6. `চোখের ছানি অপারেশন করতে কত টাকা লাগে ও লেন্সের দাম কত?`
+    - Verifiably indexed in Schema.org `FAQPage` JSON-LD graphs for Position-Zero snippet extraction.
+  - **Database & Knowledge Base Sync**:
+    - Synchronized all 6 pricing data structures and FAQs into `backups/blog_posts_backup_2026-10-18.json` and persisted directly to PostgreSQL via Prisma `blogPost.upsert`.
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `npm run typecheck` (0 errors), `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 213 guides, all 1,153 source files $<500$ lines), and strict pricing / geographic compliance.
+
+- [x] **TODO-528**: **Publish Semen Analysis & Male Fertility Test Guide (Database-Driven)**
+  - **Target Queries**: `বীর্য পরীক্ষার খরচ কত`, `সিমেন এনালাইসিস টেস্ট খরচ বাংলাদেশ`, `শুক্রাণু টেস্ট করতে কত টাকা লাগে` (550+ impressions).
+  - **Slug**: `semen-analysis-test-cost-bangladesh-guide`
+  - **Bangla Title**: `বীর্য পরীক্ষার খরচ ও সিমেন এনালাইসিস রিপোর্ট বোঝার উপায় ২০২৬ | Semen Analysis Test Price in Bangladesh [স্বাভাবিক মান ও প্রস্তুতি]`
+  - **English Title**: `Semen Analysis Test Cost, Normal Sperm Count & Report Interpretation Guide in Bangladesh 2026`
+  - **Meta Description & SERP Snippet**:
+    - Configured high-converting, strictly 152-character bilingual description: `বীর্য পরীক্ষা (Semen Analysis): সরকারি ল্যাবে ৳১৫০-২০০, বেসরকারিতে ৳৪০০-৮০০। ৩-৫ দিন সংযম, শুক্রাণুর মান ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।`
+  - **Key Clinical & Fertility Content**:
+    - Detailed WHO 6th Edition (2021) normal reference criteria: volume $\ge 1.5$ mL, sperm concentration $\ge 15$ million/mL, total sperm count $\ge 39$ million, total motility $\ge 40\%$ (progressive $\ge 32\%$), and Kruger strict morphology $\ge 4\%$.
+    - Step-by-step patient preparation guide: 3-5 days abstinence requirement, non-lubricated collection, sample temperature management (20-37°C), and 30-60 minute delivery rule.
+    - Clinical evaluation of Oligospermia, Azoospermia, Asthenozoospermia, Teratozoospermia, and Varicocele screening.
+  - **Structured 4-Column Pricing & Benchmarks**:
+    - 12 comprehensive pricing items covering Routine Semen Analysis (Govt: ৳150-200, Private: ৳400-600), CASA (৳800-1,500), Semen C/S (৳500-800), Semen Fructose (৳300-500), DFI (৳3,000-5,000), Post-Vasectomy (৳300-500), Testosterone, FSH/LH, Prolactin, and Scrotal Doppler USG for Varicocele.
+    - Strict discount compliance: all member discounts strictly display `"১০-৩০% মেম্বার ছাড়"`.
+  - **High-Converting AEO / Conversational FAQs**:
+    - 7 conversational Q&A pairs matching high-volume GSC queries (`বীর্য পরীক্ষার খরচ কত ও বীর্য পরীক্ষা করতে কত টাকা লাগে?`, `সিমেন এনালাইসিস টেস্টের আগে কত দিন বীর্যপাত বন্ধ রাখতে হয়?`, `বীর্যে শুক্রাণুর স্বাভাবিক সংখ্যা বা স্পার্ম কাউন্ট কত থাকা উচিত?`, etc.).
+  - **Architecture & Routing (Zero New Files Mandate)**:
+    - 100% database-driven: upserted into PostgreSQL `BlogPost` model and synchronized with `backups/blog_posts_backup_2026-10-18.json` (now 214 total guides).
+    - Mapped to `nephrology` department in `src/data/blog/departmentBlogMapping.ts` and `src/data/blog/diagnosticReferralMapping.ts`.
+    - Added routing alias in `src/data/blog/blogPosts.ts` (`"semen-analysis-cost-guide": "semen-analysis-test-cost-bangladesh-guide"`).
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 214 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors), and `npm run build` (successful production build).
+
+- [x] **TODO-529**: **Publish Urine Routine Examination (R/E) & Culture Test Guide (Database-Driven)**
+  - **Target Queries**: `ইউরিন টেস্ট খরচ`, `urine rme test খরচ কত`, `ইউরিন কালচার টেস্ট কেন করা হয়`, `প্রস্রাব পরীক্ষা কত টাকা লাগে` (700+ impressions).
+  - **Slug**: `urine-rme-culture-sensitivity-test-cost-guide`
+  - **Bangla Title**: `প্রস্রাব পরীক্ষা (Urine R/E ও কালচার) খরচ ও রিপোর্ট গাইড ২০২৬ | Urine Test Price in Bangladesh [ইউটিআই ও পুঁজ কোষের লক্ষণ]`
+  - **English Title**: `Urine R/E & Urine Culture Sensitivity Test Cost, UTI Signs & Normal Range in Bangladesh 2026`
+  - **Meta Description & SERP Snippet**:
+    - Configured high-converting, strictly 149-character bilingual description: `ইউরিন টেস্ট (Urine R/E ও কালচার): সরকারি ফি ৳৮০-১৫০, বেসরকারিতে ৳২০০-৮০০। প্রস্রাবে ইনফেকশন, পুঁজ কোষ ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।`
+  - **Key Clinical & Diagnostic Content**:
+    - Detailed normal reference parameters: Pus cells (0-5 /HPF), RBCs (0-2 /HPF), Epithelial cells, Casts, Crystals, Specific Gravity, and pH.
+    - Clinical distinction between Routine Examination (R/E / RME) and Culture & Sensitivity (C/S).
+    - Explanation of Urinary Tract Infection (UTI) warning signs, recurrent UTI management, clean-catch midstream collection rules, and early kidney proteinuria warnings.
+  - **Structured 4-Column Pricing & Benchmarks**:
+    - 12 comprehensive pricing items covering Routine Urine R/E (Govt: ৳80-150, Private: ৳200-350), Urine C/S (Govt: ৳150-250, Private: ৳500-800), Spot UPCR (৳800-1,200), 24-Hour Urine Protein (৳600-900), Microalbuminuria (৳700-1,000), UPT (৳100-200), Ketone bodies, Bile salts/pigments, Serum Creatinine, and USG of KUB.
+    - Strict discount compliance: all member discounts strictly display `"১০-৩০% মেম্বার ছাড়"`.
+  - **High-Converting AEO / Conversational FAQs**:
+    - 7 conversational Q&A pairs matching high-volume GSC queries (`ইউরিন টেস্ট (Urine R/E) করতে কত টাকা লাগে ও সরকারি ল্যাবে খরচ কত?`, `ইউরিন কালচার টেস্ট কেন করা হয় এবং এর খরচ কত টাকা?`, `ইউরিন আর/ই রিপোর্টে পুঁজ কোষ (Pus Cells) কত থাকা স্বাভাবিক এবং বাড়লে কী হয়?`, etc.).
+  - **Architecture & Routing (Zero New Files Mandate)**:
+    - 100% database-driven: upserted into PostgreSQL `BlogPost` model and synchronized with `backups/blog_posts_backup_2026-10-18.json` (now 215 total guides).
+    - Mapped to `nephrology` department in `src/data/blog/departmentBlogMapping.ts` and `src/data/blog/diagnosticReferralMapping.ts`.
+    - Added routing alias in `src/data/blog/blogPosts.ts` (`"urine-test-cost-guide": "urine-rme-culture-sensitivity-test-cost-guide"`).
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 215 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors).
+
+- [x] **TODO-530**: **Publish Liver Function Test (LFT), Jaundice & SGPT Guide (Database-Driven)**
+  - **Target Queries**: `লিভার ফাংশন টেস্ট খরচ`, `জন্ডিস টেস্ট কত টাকা`, `sgpt পরীক্ষা খরচ`, `বাংলাদেশে লিভার টেস্ট খরচ কত` (650+ impressions).
+  - **Slug**: `liver-function-lft-sgpt-jaundice-test-cost-guide`
+  - **Bangla Title**: `লিভার ফাংশন টেস্ট (LFT) ও জন্ডিস পরীক্ষার খরচ ২০২৬ | Liver Function & SGPT Test Price in BD [বিলিরুবিন ও নরমাল রেঞ্জ]`
+  - **English Title**: `Liver Function Test (LFT), SGPT & Jaundice Test Cost Guide in Bangladesh 2026`
+  - **Meta Description & SERP Snippet**:
+    - Configured high-converting, strictly 146-character bilingual description: `লিভার ফাংশন টেস্ট (LFT ও SGPT): সরকারি হাসপাতালে ৳৮০-২০০, বেসরকারিতে ৳২০০-১,৫০০। জন্ডিস, বিলিরুবিন ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।`
+  - **Key Clinical & Diagnostic Content**:
+    - Detailed normal reference parameters: SGPT/ALT (10-40 U/L men, 7-35 U/L women), SGOT/AST (10-40 U/L), Serum Bilirubin Total (0.2-1.2 mg/dL), Alkaline Phosphatase (ALP), Total Protein, Albumin, and A/G ratio.
+    - Clinical evaluation of Jaundice (Bilirubin >2.0 mg/dL), Fatty Liver disease (Grade 1/2/3 steatosis and NASH), drug-induced liver injury, and viral hepatitis screening.
+    - Patient preparation guidelines: 8-10 hours overnight fasting recommendation, avoidance of alcohol and hepatotoxic drugs, and morning sample collection in SST tubes.
+  - **Structured 4-Column Pricing & Benchmarks**:
+    - 12 comprehensive pricing items covering Routine SGPT & Bilirubin (Govt: ৳80-150, Private: ৳200-350), SGOT (৳200-350), Serum Bilirubin profile (৳200-350), ALP (৳250-400), Complete LFT Panel (Govt: ৳250-400, Private: ৳800-1,500), Total Protein/Albumin (৳300-500), GGT (৳350-550), PT/INR (৳400-650), HBsAg, Anti-HCV, and Whole Abdomen USG for Fatty Liver.
+    - Strict discount compliance: all member discounts strictly display `"১০-৩০% মেম্বার ছাড়"`.
+  - **High-Converting AEO / Conversational FAQs**:
+    - 7 conversational Q&A pairs matching high-volume GSC queries (`লিভার ফাংশন টেস্ট (LFT) করতে কত টাকা লাগে ও সরকারি ল্যাবে খরচ কত?`, `এসজিপিটি (SGPT) পরীক্ষা করতে কত টাকা লাগে এবং এর স্বাভাবিক মাত্রা কত?`, `জন্ডিস টেস্ট কত টাকা এবং রক্তে বিলিরুবিনের স্বাভাবিক মান কত থাকা উচিত?`, etc.).
+  - **Architecture & Routing (Zero New Files Mandate)**:
+    - 100% database-driven: upserted into PostgreSQL `BlogPost` model and synchronized with `backups/blog_posts_backup_2026-10-18.json` (now 216 total guides).
+    - Mapped to `medicine` department in `src/data/blog/departmentBlogMapping.ts` and `src/data/blog/diagnosticReferralMapping.ts`.
+    - Added routing alias in `src/data/blog/blogPosts.ts` (`"lft-test-cost-guide": "liver-function-lft-sgpt-jaundice-test-cost-guide"`).
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 216 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors).
+
+- [x] **TODO-531**: **Publish Non-Invasive Cardiology (Echocardiogram & ECG) Guide (Database-Driven)**
+  - **Target Queries**: `ইকো টেস্ট খরচ কত`, `ইকো পরীক্ষা কত টাকা`, `বাচ্চাদের ইকো টেস্ট খরচ কত`, `ইকোকার্ডিওগ্রাম খরচ` (400+ impressions).
+  - **Slug**: `echocardiogram-echo-ecg-heart-test-cost-guide`
+  - **Bangla Title**: `ইকোকার্ডিওগ্রাম (ইকো) ও ইসিজি টেস্ট খরচ কত ২০২৬ | Echocardiogram (Echo) & ECG Test Price in Bangladesh [ল্যাব ও হার্ট গাইড]`
+  - **English Title**: `2D Color Doppler Echocardiogram (Echo) & ECG Test Cost in Bangladesh 2026`
+  - **Meta Description & SERP Snippet**:
+    - Configured high-converting, strictly 150-character bilingual description: `ইকো টেস্ট (Echo ও ECG) খরচ: সরকারি হাসপাতালে ৳৮০-৬০০, বেসরকারিতে ৳৩০০-২,৫০০। বাচ্চাদের ইকো, হার্ট গাইড ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।`
+  - **Key Clinical & Diagnostic Content**:
+    - Comprehensive clinical comparison between 12-lead ECG (electrical rhythm and acute myocardial infarction detection) vs 2D Color Doppler Echocardiogram (anatomical chambers, valve motion, and pumping fraction).
+    - Detailed evaluation of Ejection Fraction (normal EF 55-70%, mild/moderate dysfunction 40-49%, severe heart failure <40%).
+    - Dedicated pediatric echocardiography coverage for congenital heart diseases (ASD, VSD, PDA, Tetralogy of Fallot) in infants and children.
+    - Clinical indications for Exercise Tolerance Testing (ETT/TMT), 24-hour Holter ECG monitoring, and ambulatory blood pressure monitoring (ABPM).
+  - **Structured 4-Column Pricing & Benchmarks**:
+    - 12 comprehensive pricing items covering Routine ECG & Echo (Govt: ৳80-600), 12-Lead ECG (Private: ৳250-400), 2D Color Doppler Echo Adult (Private: ৳1,500-2,500), Pediatric Echo (৳2,000-3,000), ETT/TMT (৳2,500-4,000), 24-Hour Holter (৳3,500-5,500), 24-Hour ABPM (৳2,500-3,500), Serum Troponin-I, Lipid Profile, hs-CRP, Electrolytes, and Digital Chest X-Ray.
+    - Strict discount compliance: all member discounts strictly display `"১০-৩০% মেম্বার ছাড়"`.
+  - **High-Converting AEO / Conversational FAQs**:
+    - 7 conversational Q&A pairs matching high-volume GSC queries (`ইকো টেস্ট (Echocardiogram) করতে কত টাকা লাগে ও সরকারি হাসপাতালে খরচ কত?`, `ইসিজি (ECG) ও ইকো (Echo) টেস্টের মধ্যে মূল পার্থক্য কী?`, `বাচ্চাদের ইকো টেস্ট কেন করা হয় এবং এর খরচ কত টাকা?`, `ইকোকার্ডিওগ্রাম রিপোর্টে ইজেকশন ফ্র্যাকশন (EF) কত থাকা স্বাভাবিক?`, etc.).
+  - **Architecture & Routing (Zero New Files Mandate)**:
+    - 100% database-driven: upserted into PostgreSQL `BlogPost` model and synchronized with `backups/blog_posts_backup_2026-10-18.json` (now 217 total guides).
+    - Mapped to `cardiology` department in `src/data/blog/departmentBlogMapping.ts` and `src/data/blog/diagnosticReferralMapping.ts`.
+    - Added routing alias in `src/data/blog/blogPosts.ts` (`"echo-test-cost-guide": "echocardiogram-echo-ecg-heart-test-cost-guide"`).
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 217 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors).
+
+- [x] **TODO-532**: **Publish EEG (Electroencephalogram) & Neurodiagnostic Test Guide (Database-Driven)**
+  - **Target Queries**: `ইইজি টেস্ট খরচ কত`, `eeg টেস্ট করতে কত টাকা লাগে`, `বাংলাদেশে ইইজি টেস্টের দাম` (400+ impressions).
+  - **Slug**: `eeg-electroencephalogram-test-cost-bangladesh-guide`
+  - **Bangla Title**: `ইইজি (EEG) টেস্ট খরচ কত ২০২৬ | EEG Test Price in Bangladesh [মৃগীরোগ, খিঁচুনি ও ঘুমের নিয়ম]`
+  - **English Title**: `Electroencephalogram (EEG) Test Cost, Epilepsy Diagnosis & Preparation in Bangladesh 2026`
+  - **Meta Description & SERP Snippet**:
+    - Configured high-converting, strictly 151-character bilingual description: `ইইজি টেস্ট খরচ (EEG ও ভিডিও ইইজি): সরকারি ল্যাবে ৳২০০-৫০০, বেসরকারিতে ৳১,৫০০-৪,০০০। মৃগীরোগ, ঘুমের নিয়ম ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।`
+  - **Key Clinical & Diagnostic Content**:
+    - Comprehensive clinical differentiation of electroencephalogram modalities: Routine Digital EEG (30-45 mins), Video EEG Monitoring (VEM, 2-24 hours), and Sleep-Deprived EEG (SDEEG) for occult epileptiform focus detection.
+    - Diagnostic guidelines for epilepsy syndromes (absence seizures, focal vs generalized tonic-clonic convulsions), syncope differential diagnosis, psychogenic non-epileptic seizures (PNES), and pediatric febrile seizures.
+    - Essential patient preparation protocols: hair washing with shampoo, strict prohibition of scalp hair oil/gel/pomade, sleep schedule modification (sleep-deprived preparation protocol), continuing antiseizure medications unless neurologist explicitly advises tapering.
+  - **Structured 4-Column Pricing & Benchmarks**:
+    - 12 comprehensive pricing items covering Routine Digital EEG (Govt: ৳200-500, Private: ৳1,500-2,500), Video EEG (Govt: ৳500-1,000, Private: ৳2,500-4,500), Sleep-Deprived EEG (৳2,000-3,500), Long-term 24-hr Video EEG (৳6,000-10,000), Brain MRI with Epilepsy Protocol (৳5,000-8,500), Brain CT Scan, Nerve Conduction Study (NCS/NCV), Electromyography (EMG), Visual Evoked Potential (VEP), Serum Antiepileptic Drug Levels (Phenytoin, Carbamazepine, Valproate), Serum Calcium & Electrolytes, and Blood Glucose.
+    - Strict discount compliance: all member discounts strictly display `"১০-৩০% মেম্বার ছাড়"`.
+  - **High-Converting AEO / Conversational FAQs**:
+    - 7 conversational Q&A pairs matching high-volume GSC queries (`ইইজি (EEG) টেস্ট করতে কত টাকা খরচ হয় এবং সরকারি হাসপাতালে ফি কত?`, `ইইজি (Electroencephalogram) টেস্ট আসলে কী এবং এটি কেন করা হয়?`, `ইইজি পরীক্ষার আগের রাতে ও সকালে কী কী প্রস্তুতি নিতে হয়?`, `ভিডিও ইইজি (Video EEG) এবং সাধারণ রুটিন ইইজির মধ্যে পার্থক্য কী?`, `ইইজি টেস্ট করতে কি মাথায় কোনো ব্যথা বা বৈদ্যুতিক শক অনুভূত হয়?`, etc.).
+  - **Architecture & Routing (Zero New Files Mandate)**:
+    - 100% database-driven: upserted into PostgreSQL `BlogPost` model and synchronized with `backups/blog_posts_backup_2026-10-18.json` (now 218 total guides).
+    - Mapped to `neurology` department in `src/data/blog/departmentBlogMapping.ts` and `src/data/blog/diagnosticReferralMapping.ts`.
+    - Added routing alias in `src/data/blog/blogPosts.ts` (`"eeg-test-cost-guide": "eeg-electroencephalogram-test-cost-bangladesh-guide"`).
+    - Regenerated knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 218 guides, 0 violations, all 1,153 source files $<500$ lines), `npm run typecheck` (0 errors).
+
+- [x] **TODO-533**: **Inject Contextual Diagnostic Referral Links into High-Traffic Directory Hubs**
+  - **Target Hubs & Directory Layouts**:
+    - **Hospital Directory Hubs** (`ফেনী সদর হাসপাতাল ডাক্তারের তালিকা` / `feni-sadar-hospital-guide` — 464 imp, 34 clicks): Linked to General Diagnostic & Blood Test Guides (`feni-medical-test-price-list`, `feni-blood-test-cbc-cost-guide`, `urine-rme-culture-sensitivity-test-cost-guide`, `feni-x-ray-digital-dr-cost-guide`, `pregnancy-ultrasonography-4d-anomaly-scan-in-feni`, `liver-function-lft-sgpt-jaundice-test-cost-guide`).
+    - **Gynecologist Directory Hub** (`ফেনীতে ভালো গাইনী ডাক্তার` / `best-gynecologists-in-feni` — 271 imp, 24 clicks): Linked to `pregnancy-ultrasonography-4d-anomaly-scan-in-feni`, `urine-rme-culture-sensitivity-test-cost-guide`, `feni-blood-test-cbc-cost-guide`, `semen-analysis-test-cost-bangladesh-guide`, `feni-pap-smear-cervical-cancer-screening-guide`, `feni-hormone-test-fertility-guide`.
+    - **Medicine Specialist Directory Hub** (`ফেনীতে মেডিসিন বিশেষজ্ঞ ডাক্তার` / `best-medicine-doctor-in-feni` — 133 imp, 13 clicks): Linked to `feni-blood-test-cbc-cost-guide`, `feni-thyroid-tsh-test-cost-guide`, `feni-kidney-creatinine-urea-test-guide`, `liver-function-lft-sgpt-jaundice-test-cost-guide`, `feni-lipid-profile-cholesterol-test-guide`, `feni-endoscopy-colonoscopy-test-cost-guide`.
+    - **Eye Specialist Directory Hub** (`ফেনী চক্ষু হাসপাতাল` / `চক্ষু বিশেষজ্ঞ` / `best-eye-specialists-in-feni`): Linked to `feni-cataract-phaco-eye-surgery-cost-guide`, `feni-andho-kalyan-samity-eye-hospital-guide`, `feni-blood-test-cbc-cost-guide`, `feni-hba1c-diabetes-test-guide`.
+  - **Architecture & Layout Enhancements**:
+    - Created `BlogDiagnosticReferralSection` component (`src/components/blog/BlogDiagnosticReferralSection.tsx`) rendering a semantic `<section id="recommended-diagnostic-tests">` with GEO/AEO Direct Answer Capsule (BLUF), responsive 2-column test cards, contextual anchor links, market price ranges, and strict `"১০-৩০% মেম্বার ছাড়"` badge compliance.
+    - Integrated `BlogDiagnosticReferralSection` into `src/app/blog/components/BlogSpecializedSections.tsx` to automatically render in doctor and hospital directory guides.
+    - Integrated contextual diagnostic guides into `src/components/partner-hospitals/HospitalSpecialtyCrossLinks.tsx` for partner hospital profile pages (`/partner-hospitals/[slug]`).
+    - Enriched `src/data/departmentDiagnosticDataSpecialties.ts` and `src/data/departmentDiagnosticData.ts` with complete coverage for `eye`, `medicine`, `gynecology`, and `general` hospital diagnostics while maintaining strict $\le 500$-line limits on all files.
+  - **Database & Backup Synchronization**:
+    - Updated `relatedSlugs` in `src/data/blog/posts/` and synchronized both `backups/blog_posts_backup_2026-10-18.json` and PostgreSQL Prisma `BlogPost` table for all 4 target directory hubs (`feni-sadar-hospital-guide`, `best-gynecologists-in-feni`, `best-medicine-doctor-in-feni`, `best-eye-specialists-in-feni`).
+    - Regenerated LLM knowledge bases (`public/llms.txt` and `public/llms-full.txt`).
+  - **Verification**:
+    - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 218 guides, 0 violations, all 1,154 source files $\le 500$ lines), `npm run typecheck` (0 errors).
+
 
 
 

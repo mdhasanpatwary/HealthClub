@@ -7,14 +7,23 @@ export const FENI_ENDOSCOPY_COLONOSCOPY_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে এন্ডোস্কোপি, কোলনোস্কোপি ও গ্যাস্ট্রোএন্টারোলজি টেস্টের খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "এন্ডোস্কোপি ও কোলনোস্কোপি খরচ কত ২০২৬ | Endoscopy Price in Bangladesh [ল্যাব ও ফি]",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও গ্যাস্ট্রো সেন্টারে নিয়মিত বাজারদর বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের পূর্ণাঙ্গ তালিকা।",
+    "বাংলাদেশে ভিডিও আপার জিআই এন্ডোস্কোপি পরীক্ষার নিয়মিত ফি বেসরকারি সেন্টারে ২,৫০০ থেকে ৩,৮০০ টাকা (সেডেশন সহ ৪,০০০-৫,৫০০ টাকা) ও কোলনোস্কোপি ৫,৫০০ থেকে ৯,০০০ টাকা। সরকারি হাসপাতালে খরচ ৫০০ থেকে ১,৫০০ টাকা। এন্ডোস্কোপিতে ৮ ঘণ্টা উপোস জরুরি। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায় (হটলাইন: 01886-763849)।",
   titleEn: "Feni Endoscopy, Colonoscopy & Gastroenterology Diagnostic Test Price Guide (2026)",
   subtitleEn:
     "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar diagnostic centers.",
   tests: [
     // ১. আপার জিআই এন্ডোস্কোপি ও খাদ্যনালী পরীক্ষা
+    {
+      testNameBn: "ভিডিও এন্ডোস্কোপি ও কোলনোস্কোপি (সরকারি হাসপাতাল রেট)",
+      testNameEn: "Upper GI Endoscopy & Colonoscopy - Government Hospital Subsidized Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "৳৫০০ - ৳১,৫০০",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "২ - ৩ ঘণ্টা",
+    },
     {
       testNameBn: "ভিডিও আপার জিআই এন্ডোস্কোপি - সাধারণ (Upper GI Endoscopy with Throat Spray)",
       testNameEn: "Upper Gastrointestinal Video Endoscopy (Local Anesthetic Spray)",

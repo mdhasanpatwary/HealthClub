@@ -293,9 +293,13 @@ export const BEST_MEDICINE_DOCTORS_IN_FENI: BlogPost = {
     },
   ],
   relatedSlugs: [
+    "feni-blood-test-cbc-cost-guide",
+    "feni-thyroid-tsh-test-cost-guide",
+    "feni-kidney-creatinine-urea-test-guide",
+    "liver-function-lft-sgpt-jaundice-test-cost-guide",
+    "feni-lipid-profile-cholesterol-test-guide",
+    "feni-endoscopy-colonoscopy-test-cost-guide",
     "best-cardiologists-in-feni",
-    "best-kidney-doctors-in-feni",
     "best-diagnostic-centers-in-feni",
-    "best-10-hospitals-in-feni",
   ],
 };

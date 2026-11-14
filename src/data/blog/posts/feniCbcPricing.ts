@@ -7,14 +7,23 @@ export const FENI_CBC_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "সিবিসি রক্তের পরীক্ষা (CBC & ESR) ও প্লাটিলেট টেস্ট খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
+  titleBn: "সিবিসি টেস্ট খরচ কত ২০২৬ | CBC Blood Test Price in Bangladesh [সরকারি ও বেসরকারি ল্যাব ফি]",
   subtitleBn:
-    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে সিবিসি, প্লাটিলেট ও আনুষঙ্গিক রক্ত পরীক্ষার সাধারণ বাজারদর বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+    "বাংলাদেশে স্বয়ংক্রিয় ৫-পার্ট সিবিসি রক্ত পরীক্ষার নিয়মিত ফি বেসরকারি ডায়াগনস্টিকে ৩৫০ থেকে ৬০০ টাকা এবং সরকারি হাসপাতালে ১৫০ থেকে ২০০ টাকা। প্লাটিলেট কাউন্ট টেস্ট খরচ ১৫০ থেকে ২৫০ টাকা। সিবিসি টেস্টে খালি পেটে থাকার বাধ্যবাধকতা নেই। হেলথ ক্লাবের মেম্বাররা অনুমোদিত ল্যাবে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।",
   titleEn: "Complete Blood Count (CBC) & Hematology Test Price Guide in Bangladesh (2026)",
   subtitleEn:
     "Comprehensive comparison of regular market fees, national laboratory benchmarks, and 10-30% Health Club member discounts across Feni Sadar pathology laboratories.",
   tests: [
     // ১. কমপ্লিট ব্লাড কাউন্ট ও রুটিন হেমাটোলজি
+    {
+      testNameBn: "সিবিসি ও ইএসআর (সরকারি হাসপাতাল - ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল)",
+      testNameEn: "Complete Blood Count (CBC with ESR) - Government Hospital Subsidized Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "৳১৫০ - ৳২০০",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "২ - ৩ ঘণ্টা",
+    },
     {
       testNameBn: "সিবিসি ও ইএসআর (CBC with ESR - 5-Part Automated Analyzer)",
       testNameEn: "Complete Blood Count with ESR by 5-Part Differential Analyzer",

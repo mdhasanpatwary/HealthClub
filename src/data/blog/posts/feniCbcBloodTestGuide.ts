@@ -8,18 +8,18 @@ import {
 export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
   slug: "feni-blood-test-cbc-cost-guide",
   titleBn:
-    "সিবিসি রক্ত পরীক্ষা খরচ কত ২০২৬ | CBC Blood Test Report & Cost in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
+    "সিবিসি টেস্ট খরচ কত ২০২৬ | CBC Test Price in Bangladesh [সরকারি ও বেসরকারি ল্যাব রেট ও রিপোর্ট পড়ার নিয়ম]",
   titleEn:
-    "CBC Blood Test Report Interpretation & Cost in Bangladesh 2026: Normal Ranges, Low Hemoglobin & Platelet Guide",
+    "CBC Blood Test Price in Bangladesh (2026): Normal Ranges, Platelet & Hemoglobin Report Guide",
   excerptBn:
-    "সিবিসি রক্ত পরীক্ষার রিপোর্ট পড়ার নিয়ম, হিমোগ্লোবিন, ডব্লিউবিসি ও প্লাটিলেটের স্বাভাবিক মান (পুরুষ, মহিলা, শিশু), রক্তস্বল্পতা ও ডেঙ্গু হলে করণীয়। বাংলাদেশে CBC খরচ ৳৩৫০-৳৬০০। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "সিবিসি টেস্ট (CBC Test): সরকারি ল্যাবে ৳১৫০-২০০, বেসরকারিতে ৳৩৫০-৬০০। খালি পেটের নিয়ম, হিমোগ্লোবিন রিপোর্ট। হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to CBC blood test report interpretation in Bangladesh: normal reference ranges for Hemoglobin, WBC, Platelets (male, female, child), anemia diet, dengue management, cost (৳350-৳600), and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to CBC blood test cost in Bangladesh: government rates (৳150-৳200), private labs (৳350-৳600), report interpretation, and 10-30% Health Club discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-28",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -285,6 +285,14 @@ export const FENI_BLOOD_TEST_CBC_COST_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "সিবিসি টেস্ট করতে কত টাকা লাগে ও সরকারি ল্যাবে খরচ কত?",
+      questionEn: "How much does a CBC blood test cost in Bangladesh?",
+      answerBn:
+        "বাংলাদেশে সাধারণ বেসরকারি ডায়াগনস্টিক সেন্টারে স্বয়ংক্রিয় ৫-পার্ট সিবিসি রক্ত পরীক্ষার নিয়মিত ফি ৩৫০ থেকে ৬০০ টাকা। ফেনী ২৫০ শয্যা জেনারেল হাসপাতালসহ সরকারি হাসপাতালে এই টেস্ট মাত্র ১৫০ থেকে ২০০ টাকায় করানো সম্ভব। শুধুমাত্র ডেঙ্গু প্লাটিলেট কাউন্ট টেস্ট খরচ ১৫০ থেকে ২৫০ টাকা। হেলথ ক্লাব মেম্বাররা ফেনী সদরের অনুমোদিত পার্টনার ল্যাবে সরাসরি ১০% থেকে ৩০% মেম্বার ছাড় সুবিধা পান (হটলাইন: 01886-763849)।",
+      answerEn:
+        "A 5-part automated CBC blood test typically costs ৳350 to ৳600 across private diagnostic centers in Bangladesh, while government hospitals (such as Feni Sadar Hospital) charge only ৳150 to ৳200. Platelet count tests cost ৳150 to ৳250. Health Club members receive 10-30% discounts at contracted partner labs.",
+    },
     {
       questionBn: "সিবিসি (CBC) টেস্ট রিপোর্ট দেখে রক্তস্বল্পতা বা এনিমিয়া কীভাবে বুঝবেন?",
       questionEn: "How to identify anemia from a CBC blood test report?",

@@ -8,18 +8,18 @@ import {
 export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
   slug: "feni-cataract-phaco-eye-surgery-cost-guide",
   titleBn:
-    "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম: ফ্যাকো সার্জারি প্যাকেজ ও চক্ষু হাসপাতাল তালিকা | হেলথ ক্লাব",
+    "চোখের ছানি অপারেশন খরচ কত ২০২৬ | Cataract Surgery Cost in Bangladesh [ফ্যাকো ও লেন্সের দাম]",
   titleEn:
     "Cataract Surgery Cost in Bangladesh (2026): Phaco Packages, Foldable IOL Lens Prices & Eye Hospitals",
   excerptBn:
-    "২০২৬ সালে বাংলাদেশে চোখের ছানি অপারেশন (ফ্যাকো সার্জারি) খরচ ৳১৫,০০০-৳৩৫,০০০ এবং লেন্সের দাম ৳৮,০০০-৳৭৫,০০০। সরকারি হাসপাতালে ছানি অপারেশন নামমাত্র খরচে। ইন্ডিয়ান ও আমেরিকান ফোল্ডেবল লেন্সের তালিকা। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "চোখের ছানি অপারেশন (Cataract Surgery): সরকারি ফি নামমাত্র, বেসরকারিতে ৳১৫০০০-৩৫০০০। আধুনিক ফ্যাকো, লেন্স খরচ ও হেলথ ক্লাবে ১০-৩০% ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to cataract surgery cost in Bangladesh: Phaco packages (৳15,000-৳35,000), foldable IOL lens prices (৳8,000-৳75,000), government hospital rates, top eye surgeons, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to cataract surgery cost in Bangladesh: Phaco packages (৳15,000-৳35,000), foldable IOL lens prices, government rates, and 10-30% Health Club discounts: 01886-763849.",
   category: "procedure-guide",
   categoryNameBn: "সার্জারি ও চক্ষু চিকিৎসা",
   categoryNameEn: "Eye Surgery & Procedures",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-22",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১৩ মিনিট পাঠ",
   readTimeEn: "13 min read",
   author: {
@@ -186,8 +186,8 @@ export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
   },
   faqs: [
     {
-      questionBn: "চোখের ছানি অপারেশন খরচ কত ২০২৬ ও লেন্সের দাম কত?",
-      questionEn: "What is the cataract surgery cost and lens price in 2026?",
+      questionBn: "চোখের ছানি অপারেশন করতে কত টাকা লাগে ও লেন্সের দাম কত?",
+      questionEn: "How much does cataract surgery cost and what is the lens price?",
       answerBn:
         "২০২৬ সালে ফেনী সদর উপজেলায় আধুনিক সেলাইবিহীন ফ্যাকো ছানি অপারেশনের প্যাকেজ খরচ সাধারণত ফোল্ডেবল লেন্সের ব্র্যান্ডের ওপর ভিত্তি করে ১৫,০০০ থেকে ৩৫,০০০ টাকার মধ্যে হয়ে থাকে। প্রথাগত এসআইসিএস পদ্ধতিতে খরচ হয় ৮,০০০ থেকে ১২,০০০ টাকা। এছাড়া উচ্চমানের টোরিক বা মাল্টিফোকাল প্রিমিয়াম লেন্সের ক্ষেত্রে মোট প্যাকেজ খরচ ৪০,০০০ থেকে ৭৫,০০০ টাকা পর্যন্ত হতে পারে। হেলথ ক্লাব মেম্বাররা প্রি-অপারেটিভ রক্ত ও কার্ডিয়াক টেস্টে ১০% থেকে ৩০% নিশ্চিত ছাড় পান।",
       answerEn:

@@ -7,14 +7,23 @@ export const FENI_LIPID_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "ফেনীতে লিপিড প্রোফাইল ও রক্তে চর্বি পরীক্ষার খরচ ও মেম্বার ছাড় ২০২৬",
+  titleBn: "লিপিড প্রোফাইল টেস্ট খরচ কত ২০২৬ | Lipid Profile Test Price in BD [কোলেস্টেরল চার্ট]",
   subtitleBn:
-    "ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাবে লিপিড প্রোফাইল, কোলেস্টেরল, ট্রাইগ্লিসারাইড ও কার্ডিয়াক ল্যাব টেস্টের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+    "বাংলাদেশে কমপ্লিট লিপিড প্রোফাইল (টোটাল কোলেস্টেরল, ট্রাইগ্লিসারাইড, HDL, LDL) টেস্ট ফি বেসরকারি ডায়াগনস্টিকে ৬০০ থেকে ১,০০০ টাকা এবং সরকারি হাসপাতালে ২০০ থেকে ৩০০ টাকা। এই পরীক্ষার জন্য ১০-১২ ঘণ্টা ফাস্টিং বাধ্যতামূলক। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে রক্তে চর্বি টেস্টে ১০% থেকে ৩০% ছাড় পান (হটলাইন: 01886-763849)।",
   titleEn: "Lipid Profile & Cholesterol Test Price Guide in Feni (2026)",
   subtitleEn:
     "Comprehensive comparison of regular market fees and 10-30% Health Club member discounts across Feni Sadar clinical chemistry laboratories.",
   tests: [
     // ১. পূর্ণাঙ্গ লিপিড প্রোফাইল ও উপাদানসমূহ
+    {
+      testNameBn: "লিপিড প্রোফাইল কমপ্লিট (সরকারি হাসপাতাল - ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল)",
+      testNameEn: "Complete Lipid Profile (Fasting) - Government Hospital Subsidized Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "৳২০০ - ৳৩০০",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "৩ - ৪ ঘণ্টা",
+    },
     {
       testNameBn: "লিপিড প্রোফাইল কমপ্লিট প্যানেল (Lipid Profile Complete - Fasting)",
       testNameEn: "Complete Lipid Panel (Total Chol, HDL, LDL, VLDL, Triglycerides, Ratio)",

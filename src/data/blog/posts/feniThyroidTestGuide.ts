@@ -8,18 +8,18 @@ import {
 export const FENI_THYROID_TSH_TEST_COST_GUIDE: BlogPost = {
   slug: "feni-thyroid-tsh-test-cost-guide",
   titleBn:
-    "থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid & TSH Test Price in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
+    "থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid Test Price in Bangladesh [টেস্টের নিয়ম ও ল্যাব ফি]",
   titleEn:
-    "Thyroid Test Cost in Bangladesh 2026: TSH, Free T4, FT3 Price, Government Rates & Symptoms",
+    "Thyroid & TSH Test Price in Bangladesh (2026): Fasting Rules, T3, T4, FT4 & Lab Fees",
   excerptBn:
-    "বাংলাদেশে থাইরয়েড টেস্ট (TSH) খরচ ৳৪০০-৳৭০০ এবং পূর্ণাঙ্গ প্রোফাইল (T3, T4, TSH, FT4) ৳১,২০০-৳২,২০০। সরকারি হাসপাতালে TSH মাত্র ৳১৫০-৳২০০। পপুলার ও ইবনে সিনা রেট, ফাস্টিং নিয়ম ও হাইপোথাইরয়েড লক্ষণ। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "থাইরয়েড ও TSH টেস্ট (Thyroid Test): সরকারি ফি ৳১৫০-২০০, বেসরকারিতে ৳৪০০-৭০০। খালি পেটের নিয়ম, হরমোন রিপোর্ট ও হেলথ ক্লাবে ১০-৩০% ছাড়: 01886-763849।",
   excerptEn:
-    "Complete 2026 guide to thyroid test costs in Bangladesh: TSH (৳400-৳700), FT3, FT4, full panel (৳1,200-৳2,200), Popular & Ibn Sina benchmarks, government rates, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to thyroid test costs in Bangladesh: TSH (৳400-৳700), government hospital fees (৳150-৳200), fasting rules, and 10-30% Health Club discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-22",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -191,12 +191,12 @@ export const FENI_THYROID_TSH_TEST_COST_GUIDE: BlogPost = {
         "A thyroid blood panel measures thyroid-stimulating hormone (TSH), free triiodothyronine (FT3), and free thyroxine (FT4). It evaluates metabolic rate, unexplained weight changes, fatigue, cardiac palpitations, menstrual disorders, goiter, and autoimmune thyroid diseases.",
     },
     {
-      questionBn: "ফেনীতে থাইরয়েড ও টিএসএইচ টেস্টের খরচ কত?",
-      questionEn: "What is the cost of thyroid and TSH hormone tests in Feni?",
+      questionBn: "থাইরয়েড পরীক্ষা করতে কত টাকা লাগে ও TSH টেস্টের খরচ কত?",
+      questionEn: "How much does a thyroid test cost in Bangladesh?",
       answerBn:
-        "ফেনী সদর শহরের আধুনিক অনুমোদিত ডায়াগনস্টিক সেন্টারগুলোতে একক টিএসএইচ (TSH) টেস্টের নিয়মিত ফি ৪০০ থেকে ৬৫০ টাকা এবং কমপ্লিট থাইরয়েড প্রোফাইল (TSH + FT3 + FT4) ১,২০০ থেকে ২,০০০ টাকা হয়ে থাকে। তবে হেলথ ক্লাব ডিজিটাল মেম্বার কার্ডে অনুমোদিত পার্টনার সেন্টারে সরাসরি ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায়।",
+        "বাংলাদেশে বেসরকারি ডায়াগনস্টিক ল্যাবে একক টিএসএইচ (TSH) টেস্ট করতে ৪০০ থেকে ৬৫০ টাকা লাগে এবং পূর্ণাঙ্গ থাইরয়েড হরমোন প্রোফাইল (TSH, FT3, FT4) টেস্টের খরচ ১,২০০ থেকে ২,০০০ টাকা। সরকারি হাসপাতালে টিএসএইচ পরীক্ষা মাত্র ১৫০ থেকে ২০০ টাকায় করানো যায়। হেলথ ক্লাবের নিবন্ধিত কার্ডধারীরা ফেনী সদরের অনুমোদিত পার্টনার হরমোন ল্যাবে ১০% থেকে ৩০% নিশ্চিত মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
       answerEn:
-        "In Feni Sadar modern diagnostic labs, a standalone TSH test typically costs BDT 400 - 650, while a complete 3-panel profile (TSH + FT3 + FT4) ranges between BDT 1,200 - 2,000. Registered Health Club members receive guaranteed 10-30% discounts at partner centers.",
+        "A standalone TSH test costs ৳400 to ৳650 in private labs, while a full panel (TSH, FT3, FT4) costs ৳1,200 to ৳2,000. Government hospitals charge ৳150 to ৳200. Health Club members receive 10-30% discounts across partner labs in Feni Sadar.",
     },
     {
       questionBn: "থাইরয়েড পরীক্ষার আগে কি নাস্তা না করে (খালি পেটে) যেতে হয়?",

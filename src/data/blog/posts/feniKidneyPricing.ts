@@ -7,14 +7,23 @@ export const FENI_KIDNEY_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "কিডনি টেস্ট ও সিরাম ক্রিয়েটিনিন (KFT/RFT) পরীক্ষার খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
+  titleBn: "কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Kidney Function Test Price in BD [ল্যাব তালিকা]",
   subtitleBn:
-    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক সেন্টারে সিরাম ক্রিয়েটিনিন, ইউরিয়া, ইউরিক এসিড, ইলেক্ট্রোলাইট ও ইউরিন মাইক্রোঅ্যালবুমিনের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+    "বাংলাদেশে সিরাম ক্রিয়েটিনিন টেস্ট ফি বেসরকারি ল্যাবে ২০০ থেকে ৩৫০ টাকা এবং সরকারি হাসপাতালে মাত্র ৮০ থেকে ১০০ টাকা। পূর্ণাঙ্গ কিডনি ফাংশন প্যানেল (ক্রিয়েটিনিন, ইউরিয়া, ইলেক্ট্রোলাইট ও ইউরিক এসিড) খরচ ১,০০০ থেকে ১,৮০০ টাকা। খালি পেটে থাকার প্রয়োজন নেই। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় প্রযোজ্য (হটলাইন: 01886-763849)।",
   titleEn: "Kidney Function & Creatinine Test Price Guide in Bangladesh (2026)",
   subtitleEn:
     "Comprehensive comparison of regular market fees, national hospital benchmarks, and 10-30% Health Club member discounts across Feni Sadar nephrology laboratories.",
   tests: [
     // ১. প্রাথমিক কিডনি ফাংশন ও মেটাবলিক মার্কার
+    {
+      testNameBn: "সিরাম ক্রিয়েটিনিন (সরকারি হাসপাতাল - ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল)",
+      testNameEn: "Serum Creatinine Test - Government Hospital Subsidized Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "৳৮০ - ৳১০০",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "২ - ৩ ঘণ্টা",
+    },
     {
       testNameBn: "সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine - Kinetic Jaffe / Enzymatic Method)",
       testNameEn: "Serum Creatinine by Fully Automated UV-Kinetic Jaffe or Enzymatic Method",

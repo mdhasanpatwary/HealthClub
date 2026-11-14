@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Stethoscope, ArrowRight, Activity, ShieldCheck } from "lucide-react";
+import { Stethoscope, ArrowRight, Activity, ShieldCheck, Microscope, Sparkles } from "lucide-react";
 import { Doctor, Partner } from "@/services/db";
 import { DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 
@@ -99,6 +99,66 @@ export default function HospitalSpecialtyCrossLinks({
             className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-primary/90 transition-colors shadow-2xs"
           >
             <span>সকল চেম্বার →</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Contextual Diagnostic Test Guides (TODO-533) */}
+      <div className="space-y-2.5 pt-2 border-t border-border/60">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+            <Microscope className="h-3.5 w-3.5 text-primary" />
+            <span>প্রয়োজনীয় ডায়াগনস্টিক টেস্ট ও ল্যাব গাইড</span>
+          </h3>
+          <Link
+            href="/blog/feni-medical-test-price-list"
+            prefetch={false}
+            className="text-[11px] font-semibold text-primary hover:underline inline-flex items-center gap-1"
+          >
+            <span>৮০+ টেস্ট মূল্যতালিকা</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <Link
+            href="/blog/feni-blood-test-cbc-cost-guide"
+            prefetch={false}
+            className="p-2.5 rounded-xl bg-muted/40 hover:bg-primary/10 border border-border/70 hover:border-primary/40 transition-colors group flex items-center justify-between text-xs"
+          >
+            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
+              সিবিসি টেস্টের খরচ ও রিপোর্ট গাইড
+            </span>
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">১০-৩০% ছাড়</span>
+          </Link>
+          <Link
+            href="/blog/pregnancy-ultrasonography-4d-anomaly-scan-in-feni"
+            prefetch={false}
+            className="p-2.5 rounded-xl bg-muted/40 hover:bg-primary/10 border border-border/70 hover:border-primary/40 transition-colors group flex items-center justify-between text-xs"
+          >
+            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
+              আল্ট্রাসনোগ্রাফি ও ৪ডি অ্যানোমালি স্ক্যান
+            </span>
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">১০-৩০% ছাড়</span>
+          </Link>
+          <Link
+            href="/blog/urine-rme-culture-sensitivity-test-cost-guide"
+            prefetch={false}
+            className="p-2.5 rounded-xl bg-muted/40 hover:bg-primary/10 border border-border/70 hover:border-primary/40 transition-colors group flex items-center justify-between text-xs"
+          >
+            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
+              ইউরিন আর/ই ও কালচার টেস্ট খরচ
+            </span>
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">১০-৩০% ছাড়</span>
+          </Link>
+          <Link
+            href="/blog/feni-x-ray-digital-dr-cost-guide"
+            prefetch={false}
+            className="p-2.5 rounded-xl bg-muted/40 hover:bg-primary/10 border border-border/70 hover:border-primary/40 transition-colors group flex items-center justify-between text-xs"
+          >
+            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
+              ডিজিটাল এক্স-রে টেস্টের খরচ গাইড
+            </span>
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">১০-৩০% ছাড়</span>
           </Link>
         </div>
       </div>

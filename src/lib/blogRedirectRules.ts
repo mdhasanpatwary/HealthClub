@@ -14,6 +14,7 @@ export const BLOG_ALIASES_MAP: Record<string, string> = {
   "dengue-care-guide": "dengue-and-typhoid-test-cost-management-guide-feni",
   "dengue-platelet-guide": "dengue-and-typhoid-test-cost-management-guide-feni",
   "cbc-report-guide": "feni-blood-test-cbc-cost-guide",
+  "feni-cataract-eye-surgery-cost-guide": "feni-cataract-phaco-eye-surgery-cost-guide",
   "creatinine-kidney-report-guide": "feni-kidney-creatinine-urea-test-guide",
   "lipid-profile-cholesterol-guide": "feni-lipid-profile-cholesterol-test-guide",
   "sgpt-liver-report-guide": "feni-liver-function-sgpt-test-guide",

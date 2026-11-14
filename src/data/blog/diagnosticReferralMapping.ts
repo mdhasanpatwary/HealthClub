@@ -328,10 +328,12 @@ export const DEPARTMENT_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral> =
 export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral> = {
   // 1. Urine R/E & Creatinine guides -> Kidney & Urology
   "feni-urine-re-culture-test-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
+  "urine-rme-culture-sensitivity-test-cost-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
   "feni-kidney-creatinine-urea-test-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
   "feni-kidney-stone-urology-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
   "feni-dialysis-kidney-hemodialysis-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
   "feni-semen-analysis-infertility-test-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
+  "semen-analysis-test-cost-bangladesh-guide": DEPARTMENT_REFERRAL_MAP.nephrology,
 
   // 2. Thyroid TSH & HbA1c guides -> Diabetes & Hormone
   "feni-thyroid-tsh-test-cost-guide": DEPARTMENT_REFERRAL_MAP.diabetes,
@@ -351,6 +353,7 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   // 5. ECG/Echo/ETT -> Cardiologists
   "feni-cardiac-ecg-echo-ett-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-echocardiogram-color-doppler-heart-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
+  "echocardiogram-echo-ecg-heart-test-cost-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "echocardiography-echo-vs-ett-heart-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-heart-foundation-hospital-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
   "feni-lipid-profile-cholesterol-test-guide": DEPARTMENT_REFERRAL_MAP.cardiology,
@@ -372,6 +375,7 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
   "ct-scan-vs-mri-scan-differences-safety-guide": DEPARTMENT_REFERRAL_MAP.neurology,
   "brain-mri-mra-scan-headache-stroke-guide": DEPARTMENT_REFERRAL_MAP.neurology,
   "feni-eeg-brain-test-cost-guide": DEPARTMENT_REFERRAL_MAP.neurology,
+  "eeg-electroencephalogram-test-cost-bangladesh-guide": DEPARTMENT_REFERRAL_MAP.neurology,
   "feni-headache-migraine-treatment-guide": DEPARTMENT_REFERRAL_MAP.neurology,
 
   "feni-pregnancy-ultrasonography-guide": DEPARTMENT_REFERRAL_MAP.gynecology,
@@ -409,6 +413,7 @@ export const SPECIFIC_TEST_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral
 
   "feni-blood-test-cbc-cost-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-liver-function-sgpt-test-guide": DEPARTMENT_REFERRAL_MAP.medicine,
+  "liver-function-lft-sgpt-jaundice-test-cost-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-hepatitis-b-c-virus-jaundice-liver-test-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-dengue-typhoid-guide": DEPARTMENT_REFERRAL_MAP.medicine,
   "feni-gastric-ulcer-acidity-treatment-guide": DEPARTMENT_REFERRAL_MAP.medicine,

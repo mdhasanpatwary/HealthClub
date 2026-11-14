@@ -381,9 +381,13 @@ export const BEST_GYNECOLOGISTS_IN_FENI: BlogPost = {
     },
   ],
   relatedSlugs: [
+    "pregnancy-ultrasonography-4d-anomaly-scan-in-feni",
+    "urine-rme-culture-sensitivity-test-cost-guide",
+    "feni-blood-test-cbc-cost-guide",
+    "semen-analysis-test-cost-bangladesh-guide",
+    "feni-pap-smear-cervical-cancer-screening-guide",
+    "feni-hormone-test-fertility-guide",
     "best-10-hospitals-in-feni",
     "best-diagnostic-centers-in-feni",
-    "best-medicine-doctors-in-feni",
-    "best-kidney-doctors-in-feni",
   ],
 };

@@ -7,14 +7,23 @@ export const FENI_THYROID_TEST_PRICING: {
   subtitleEn: string;
   tests: DiagnosticTestPriceItem[];
 } = {
-  titleBn: "থাইরয়েড টেস্ট (TSH, FT3, FT4) ও হরমোন পরীক্ষার খরচ তালিকা ২০২৬ | ১০-৩০% মেম্বার ছাড়",
+  titleBn: "থাইরয়েড ও TSH টেস্ট খরচ কত ২০২৬ | Thyroid Test Price in Bangladesh [ল্যাব ফি ও প্যাকেজ]",
   subtitleBn:
-    "বাংলাদেশ ও ফেনী সদর উপজেলার শীর্ষ অনুমোদিত ডায়াগনস্টিক ল্যাবে টিএসএইচ, ফ্রি টি৪, ফ্রি টি৩ ও অ্যান্টিবডি টেস্টের নিয়মিত ফি বনাম হেলথ ক্লাব মেম্বার কার্ডে ১০-৩০% নিশ্চিত ছাড়ের তালিকা।",
+    "বাংলাদেশে থাইরয়েড স্ক্রিনিংয়ে একক টিএসএইচ (TSH) টেস্ট ফি বেসরকারি ডায়াগনস্টিকে ৪০০ থেকে ৬৫০ টাকা এবং সরকারি হাসপাতালে ১৫০ থেকে ২০০ টাকা। কমপ্লিট থাইরয়েড প্রোফাইল (TSH, FT3, FT4) খরচ ১,২০০ থেকে ২,০০০ টাকা। সকালে খালি পেটে নমুনা দেওয়া উত্তম। হেলথ ক্লাবে ১০% থেকে ৩০% মেম্বার ছাড় পাওয়া যায় (হটলাইন: 01886-763849)।",
   titleEn: "Thyroid Hormone Test (TSH, FT3, FT4) Price Guide in Bangladesh (2026)",
   subtitleEn:
     "Comprehensive comparison of regular market fees, national hospital benchmarks, and 10-30% Health Club member discounts across Feni Sadar hormone laboratories.",
   tests: [
     // ১. থাইরয়েড বেসিক ও ফুল হরমোন প্রোফাইল
+    {
+      testNameBn: "সিরাম টিএসএইচ (সরকারি হাসপাতাল - ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল)",
+      testNameEn: "Serum TSH (Thyroid Stimulating Hormone) - Government Hospital Subsidized Rate",
+      categoryBn: "সরকারি হাসপাতাল রেট",
+      regularPriceRangeBn: "৳১৫০ - ৳২০০",
+      memberPriceRangeBn: "১০-৩০% মেম্বার ছাড়",
+      discountPercentageBn: "১০-৩০% মেম্বার ছাড়",
+      turnaroundTimeBn: "৩ - ৪ ঘণ্টা",
+    },
     {
       testNameBn: "সিরাম টিএসএইচ (Serum TSH - Thyroid Stimulating Hormone)",
       testNameEn: "Serum TSH by 3rd Generation Chemiluminescence Immunoassay (CLIA)",

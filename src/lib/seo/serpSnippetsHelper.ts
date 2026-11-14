@@ -392,6 +392,16 @@ export function formatBlogMetaTitle(post: BlogPost): string {
  * Strict character length: 140–155 chars.
  */
 export function formatBlogMetaDescription(post: BlogPost): string {
+  // If author provided an intentional, compliant excerpt, preserve it
+  const explicitExcerpt = (post.excerptBn || "").replace(/\s+/g, " ").trim();
+  if (
+    explicitExcerpt.length >= 135 &&
+    explicitExcerpt.length <= 160 &&
+    (explicitExcerpt.includes("১০-৩০%") || explicitExcerpt.includes("মেম্বার"))
+  ) {
+    return fitMetaDescription(explicitExcerpt);
+  }
+
   const hotline = "০১৮৮৬৭৬৩৮৪৯";
   const category = post.category;
 

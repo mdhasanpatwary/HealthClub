@@ -12,18 +12,18 @@ import {
 export const FENI_ENDOSCOPY_COLONOSCOPY_TEST_COST_GUIDE: BlogPost = {
   slug: "feni-endoscopy-colonoscopy-test-cost-guide",
   titleBn:
-    "এন্ডোস্কোপি ও কোলনোস্কোপি টেস্ট খরচ ২০২৬ | Endoscopy & Colonoscopy in Feni [সেরা ল্যাব ও ফি]",
+    "এন্ডোস্কোপি ও কোলনোস্কোপি খরচ কত ২০২৬ | Endoscopy & Colonoscopy Cost in Bangladesh [ব্যথাহীন টেস্ট ও প্রস্তুতি]",
   titleEn:
-    "Endoscopy & Colonoscopy Test Cost in Feni: Best Gastroenterology Centers & Fees 2026",
+    "Endoscopy & Colonoscopy Test Cost in Bangladesh (2026): Painless Sedation, Preparation & Best Centers",
   excerptBn:
-    "ফেনী সদরে ভিডিও এন্ডোস্কোপি খরচ ৳২,৫০০-৳৫,৫০০ ও কোলনোস্কোপি ৳৫,৫০০-৳১০,৫০০। ব্যথাহীন পদ্ধতি, পেগলেক প্রস্তুতি ও সেরা ল্যাব। হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড় ও সিরিয়াল: 01886-763849।",
+    "এন্ডোস্কোপি ও কোলনোস্কোপি (Endoscopy Cost): সরকারি ফি ৳৫০০-১৫০০, বেসরকারিতে ৳২৫০০-৯০০০। ব্যথাহীন প্রস্তুতি ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete guide to Endoscopy (৳2,500-৳5,500) and Colonoscopy (৳5,500-৳10,500) test costs in Feni Sadar: painless sedation, bowel prep, best centers, and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to Endoscopy & Colonoscopy costs in Bangladesh: government fees (৳500-৳1,500), private centers (৳2,500-৳9,000), painless prep, and 10-30% Health Club discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-27",
-  modifiedDate: "2026-10-21",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -184,6 +184,14 @@ export const FENI_ENDOSCOPY_COLONOSCOPY_TEST_COST_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "এন্ডোস্কোপি ও কোলনোস্কোপি করতে কত টাকা লাগে?",
+      questionEn: "How much do endoscopy and colonoscopy tests cost in Bangladesh?",
+      answerBn:
+        "বাংলাদেশে বেসরকারি সেন্টারে ভিডিও আপার জিআই এন্ডোস্কোপি করতে ২,৫০০ থেকে ৩,৮০০ টাকা (আইভি সেডেশন সহ ৪,০০০-৫,৫০০ টাকা) এবং কোলনোস্কোপি করতে ৫,৫০০ থেকে ৯,০০০ টাকা লাগে। সরকারি মেডিকেল কলেজ ও হাসপাতালে এন্ডোস্কোপি ৫০০ থেকে ১,০০০ টাকা এবং কোলনোস্কোপি ১,০০০ থেকে ১,৫০০ টাকায় সম্পন্ন হয়। হেলথ ক্লাবের মেম্বাররা পার্টনার সেন্টারে ১০% থেকে ৩০% বিশেষ ছাড় পান (হটলাইন: 01886-763849)।",
+      answerEn:
+        "Upper GI video endoscopy costs ৳2,500 to ৳3,800 (৳4,000-৳5,500 with IV sedation) and colonoscopy costs ৳5,500 to ৳9,000 in private centers. Government hospitals charge ৳500 to ৳1,500. Health Club members receive 10-30% discounts across partner diagnostic centers.",
+    },
     {
       questionBn: "এন্ডোস্কোপি ও কোলনোস্কোপি পরীক্ষার মধ্যে মূল পার্থক্য কী?",
       questionEn: "What is the primary difference between endoscopy and colonoscopy?",

@@ -338,9 +338,11 @@ export const BEST_EYE_SPECIALISTS_IN_FENI: BlogPost = {
     },
   ],
   relatedSlugs: [
+    "feni-cataract-phaco-eye-surgery-cost-guide",
+    "feni-andho-kalyan-samity-eye-hospital-guide",
+    "feni-blood-test-cbc-cost-guide",
+    "feni-hba1c-diabetes-test-guide",
     "best-doctors-in-feni",
     "best-10-hospitals-in-feni",
-    "best-diagnostic-centers-in-feni",
-    "best-child-specialists-in-feni",
   ],
 };

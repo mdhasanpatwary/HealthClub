@@ -11,6 +11,7 @@ const TARGET_SLUGS = [
   "feni-blood-test-cbc-cost-guide",
   "feni-kidney-creatinine-urea-test-guide",
   "feni-thyroid-tsh-test-cost-guide",
+  "feni-lipid-profile-cholesterol-test-guide",
   "feni-cataract-phaco-eye-surgery-cost-guide",
   "feni-endoscopy-colonoscopy-test-cost-guide",
   "feni-tonsil-adenoid-surgery-cost-guide",
@@ -114,6 +115,12 @@ async function sync() {
     if (staticPost.geoAnswerCapsule) {
       post.geoAnswerCapsule = staticPost.geoAnswerCapsule;
     }
+    if (staticPost.diagnosticTestPricingBn) {
+      post.diagnosticTestPricingBn = staticPost.diagnosticTestPricingBn;
+    }
+    if (staticPost.faqs) {
+      post.faqs = staticPost.faqs;
+    }
     if (staticPost.introParagraphsBn && staticPost.introParagraphsBn.length > 0) {
       if (Array.isArray(post.introParagraphsBn) && post.introParagraphsBn.length > 0) {
         post.introParagraphsBn[0] = staticPost.introParagraphsBn[0];
@@ -145,6 +152,8 @@ async function sync() {
       modifiedDate: post.modifiedDate,
       introParagraphsBn: post.introParagraphsBn,
       geoAnswerCapsule: post.geoAnswerCapsule,
+      diagnosticTestPricingBn: post.diagnosticTestPricingBn,
+      faqs: post.faqs,
     };
   }
 

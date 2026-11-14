@@ -8,18 +8,18 @@ import {
 export const FENI_KIDNEY_CREATININE_UREA_TEST_GUIDE: BlogPost = {
   slug: "feni-kidney-creatinine-urea-test-guide",
   titleBn:
-    "কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Creatinine & Kidney Test in Feni [নরমাল রেঞ্জ ও ল্যাব তালিকা]",
+    "কিডনি ও ক্রিয়েটিনিন টেস্ট খরচ কত ২০২৬ | Kidney Function Test Price in BD [স্বাভাবিক মান ও ল্যাব তালিকা]",
   titleEn:
-    "Serum Creatinine & Kidney Function Report Interpretation 2026: Normal Range, eGFR Stages & Diet in Bangladesh",
+    "Kidney Function Test & Serum Creatinine Price in Bangladesh (2026): Normal Ranges, eGFR & Lab List",
   excerptBn:
-    "রক্তে ক্রিয়েটিনিন বাড়ার কারণ ও কমানোর উপায়, eGFR স্টেজ হিসাব, স্বাভাবিক মান (পুরুষ, মহিলা, শিশু) এবং কিডনি সুরক্ষা খাদ্যতালিকা। ক্রিয়েটিনিন টেস্ট খরচ ৳২০০-৳৪০০। ফেনী সদরে হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
+    "কিডনি ও ক্রিয়েটিনিন টেস্ট (Kidney Test): সরকারি ফি ৳৮০-১০০, বেসরকারিতে ৳২৫০-৪৫০। স্যাম্পল দেওয়ার প্রস্তুতি ও হেলথ ক্লাবে ১০-৩০% মেম্বার ছাড়: 01886-763849।",
   excerptEn:
-    "Complete guide to Serum Creatinine & Kidney Function Test (KFT/RFT) interpretation in Bangladesh: normal ranges, eGFR stages, lowering creatinine safely, renal diet, test prices (৳200-৳400), and 10-30% Health Club member discounts: 01886-763849.",
+    "Complete 2026 guide to Kidney Function & Creatinine test cost in Bangladesh: government fees (৳80-৳100), private labs (৳250-৳450), and 10-30% Health Club discounts: 01886-763849.",
   category: "diagnostic-guide",
   categoryNameBn: "ডায়াগনস্টিক ও ল্যাব গাইড",
   categoryNameEn: "Diagnostic & Lab Guide",
   publishedDate: "2026-03-28",
-  modifiedDate: "2026-10-28",
+  modifiedDate: "2026-11-15",
   readTimeBn: "১২ মিনিট পাঠ",
   readTimeEn: "12 min read",
   author: {
@@ -292,6 +292,14 @@ export const FENI_KIDNEY_CREATININE_UREA_TEST_GUIDE: BlogPost = {
     ],
   },
   faqs: [
+    {
+      questionBn: "কিডনি টেস্ট নাম এন্ড প্রাইস: কিডনি ও ক্রিয়েটিনিন পরীক্ষা করতে কত টাকা লাগে?",
+      questionEn: "What are kidney test names and prices in Bangladesh?",
+      answerBn:
+        "প্রধান কিডনি টেস্টের নাম ও প্রাইস হলো: ১. সিরাম ক্রিয়েটিনিন (বেসরকারি ২০০-৩৫০ টাকা, সরকারি ৮০-১০০ টাকা); ২. সিরাম ইউরিয়া ও বিইউএন (২০০-৩৫০ টাকা); ৩. ইলেক্ট্রোলাইট প্যানেল (৬০০-১,০০০ টাকা); ৪. প্রস্রাবে মাইক্রোঅ্যালবুমিন (৫০০-৮০০ টাকা); এবং ৫. পূর্ণাঙ্গ কিডনি ফাংশন প্যানেল (KFT/RFT) খরচ ১,০০০ থেকে ১,৮০০ টাকা। হেলথ ক্লাব মেম্বাররা পার্টনার ল্যাবে ১০% থেকে ৩০% মেম্বার ছাড় পান (হটলাইন: 01886-763849)।",
+      answerEn:
+        "Key kidney function test names and prices: 1. Serum Creatinine (private ৳200-৳350, government ৳80-৳100); 2. Serum Urea & BUN (৳200-৳350); 3. Serum Electrolytes (৳600-৳1,000); 4. Urine Microalbumin (৳500-৳800); 5. Full Renal Panel (৳1,000-৳1,800). Health Club members get 10-30% discounts.",
+    },
     {
       questionBn: "রক্তে ক্রিয়েটিনিন বাড়ার কারণ কী এবং প্রাকৃতিকভাবে কীভাবে কমানো যায়?",
       questionEn: "What causes elevated serum creatinine and how to reduce it naturally?",
