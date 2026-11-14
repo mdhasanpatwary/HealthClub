@@ -67,9 +67,8 @@ export function BlogRelatedDoctorsCard({
   const remainingCount = uniqueDoctors.length - displayDoctors.length;
 
   // Pre-configured WhatsApp referral message
-  const whatsappMsg = `আসসালামু আলাইকুম, আমি হেলথ ক্লাব ওয়েবসাইট থেকে '${
-    postTitleBn || "টেস্ট গাইড"
-  }' পড়ে ${referral.departmentNameBn} বিশেষজ্ঞ ডাক্তারের সিরিয়াল ও পরামর্শের বিষয়ে জানতে চাই।`;
+  const whatsappMsg = `আসসালামু আলাইকুম, আমি হেলথ ক্লাব ওয়েবসাইট থেকে '${postTitleBn || "টেস্ট গাইড"
+    }' পড়ে ${referral.departmentNameBn} বিশেষজ্ঞ ডাক্তারের সিরিয়াল ও পরামর্শের বিষয়ে জানতে চাই।`;
   const whatsappUrl = getWhatsAppUniversalUrl("01886763849", whatsappMsg);
 
   return (
@@ -142,7 +141,7 @@ export function BlogRelatedDoctorsCard({
       )}
 
       {/* High-Intent Reverse Funnel Action Buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative z-10">
+      <div className="grid grid-cols-1 gap-3 relative z-10">
         <Link
           href={referral.departmentUrl}
           prefetch={false}

@@ -261,9 +261,9 @@ export function DoctorSpecialtySection({
                         </td>
                         <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
                           <span className="font-medium text-foreground block">
-                            {doc.chamberNameBn || doc.chamberAddressBn.split(",")[0]}
+                            {doc.chamberNameBn || (doc.chamberAddressBn ? doc.chamberAddressBn.split(",")[0] : "")}
                           </span>
-                          {doc.chamberNameBn && (
+                          {doc.chamberNameBn && doc.chamberAddressBn && (
                             <span className="text-[11px] text-muted-foreground block">
                               {doc.chamberAddressBn.split(",")[0]}
                             </span>

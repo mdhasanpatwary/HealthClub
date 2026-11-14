@@ -64,8 +64,7 @@ export function MobileNavAdminLinks({
           শপ ওনার প্যানেল
         </div>
         <Link
-          prefetch={false}
-          href="/admin/products"
+        href="/admin/products" prefetch={false}
           onClick={onClose}
           className={`flex items-center gap-3 p-2.5 rounded-xl text-sm font-semibold transition-colors ${
             isActive("/admin/products")
@@ -77,8 +76,7 @@ export function MobileNavAdminLinks({
           <span>প্রোডাক্ট শপ</span>
         </Link>
         <Link
-          prefetch={false}
-          href="/shop"
+        href="/shop" prefetch={false}
           onClick={onClose}
           className="flex items-center justify-between p-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
         >
@@ -96,8 +94,7 @@ export function MobileNavAdminLinks({
     <div className="space-y-4">
       {/* Dashboard */}
       <Link
-        prefetch={false}
-        href="/admin"
+        href="/admin" prefetch={false}
         onClick={onClose}
         className={`flex items-center gap-3 p-2.5 rounded-xl text-sm font-semibold transition-colors ${
           isActive("/admin")
@@ -116,8 +113,7 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-            prefetch={false}
-            href="/admin/members"
+        href="/admin/members" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/members")
@@ -132,8 +128,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/renewals"
+        href="/admin/renewals" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/renewals")
@@ -153,8 +148,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/reviews"
+        href="/admin/reviews" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/reviews")
@@ -174,8 +168,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/transactions"
+        href="/admin/transactions" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/transactions")
@@ -190,8 +183,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/analytics"
+        href="/admin/analytics" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/analytics")
@@ -214,8 +206,7 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-            prefetch={false}
-            href="/admin/doctors"
+        href="/admin/doctors" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/doctors")
@@ -239,8 +230,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/partners?category=hospital"
+        href="/admin/partners?category=hospital" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               pathname === "/admin/partners" || pathname.startsWith("/admin/partners")
@@ -255,8 +245,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/partners?category=diagnostic"
+        href="/admin/partners?category=diagnostic" prefetch={false}
             onClick={onClose}
             className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors text-foreground hover:bg-muted"
           >
@@ -267,8 +256,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/partners?category=pharmacy"
+        href="/admin/partners?category=pharmacy" prefetch={false}
             onClick={onClose}
             className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors text-foreground hover:bg-muted"
           >
@@ -279,8 +267,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/partner-requests"
+        href="/admin/partner-requests" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/partner-requests")
@@ -308,8 +295,7 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-            prefetch={false}
-            href="/admin/emergency"
+        href="/admin/emergency" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/emergency")
@@ -324,8 +310,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/health-tips"
+        href="/admin/health-tips" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/health-tips")
@@ -340,8 +325,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/blogs"
+        href="/admin/blogs" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/blogs") || isActive("/admin/blog")
@@ -356,8 +340,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/products"
+        href="/admin/products" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/products")
@@ -380,8 +363,7 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-            prefetch={false}
-            href="/admin/broadcast"
+        href="/admin/broadcast" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/broadcast")
@@ -396,8 +378,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/notifications"
+        href="/admin/notifications" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/notifications")
@@ -412,8 +393,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/messages"
+        href="/admin/messages" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/messages")
@@ -433,8 +413,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/pwa"
+        href="/admin/pwa" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/pwa")
@@ -449,8 +428,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/staff"
+        href="/admin/staff" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/staff")
@@ -465,8 +443,7 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            prefetch={false}
-            href="/admin/settings"
+        href="/admin/settings" prefetch={false}
             onClick={onClose}
             className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
               isActive("/admin/settings")
@@ -485,8 +462,7 @@ export function MobileNavAdminLinks({
       {/* Exit to Public Website */}
       <div className="pt-2 border-t border-border/60">
         <Link
-          prefetch={false}
-          href="/"
+        href="/" prefetch={false}
           onClick={onClose}
           className="flex items-center justify-between p-2.5 rounded-xl bg-muted/60 hover:bg-muted text-foreground text-xs font-semibold transition-colors border border-border"
         >

@@ -43,34 +43,12 @@ function renderFormattedText(text: string): React.ReactNode[] {
         </Link>
       );
     } else if (match[4]) {
-      // Bold text: **bold**
-      parts.push(
-        <strong
-          key={`bold-${match.index}`}
-          className="font-semibold text-foreground"
-        >
-          {match[4]}
-        </strong>
-      );
+      parts.push(<strong key={`bold-${match.index}`} className="font-semibold text-foreground">{match[4]}</strong>);
     } else if (match[5]) {
-      // Italic text: *italic*
-      parts.push(
-        <em key={`italic-${match.index}`} className="italic">
-          {match[5]}
-        </em>
-      );
+      parts.push(<em key={`italic-${match.index}`} className="italic">{match[5]}</em>);
     } else if (match[6]) {
-      // Inline code: `code`
-      parts.push(
-        <code
-          key={`code-${match.index}`}
-          className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-primary"
-        >
-          {match[6]}
-        </code>
-      );
+      parts.push(<code key={`code-${match.index}`} className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-primary">{match[6]}</code>);
     } else if (match[0].toLowerCase().startsWith("<br")) {
-      // Line break: <br> or <br/>
       parts.push(<br key={`br-${match.index}`} />);
     }
 
@@ -264,7 +242,8 @@ function renderBlockquote(lines: string[], key: string | number) {
 }
 
 function renderContentBlock(rawContent: string, blockKey: string | number): React.ReactNode {
-  const rawLines = rawContent.split("\n");
+  const normalized = (rawContent || "").replace(/\\n/g, "\n");
+  const rawLines = normalized.split("\n");
   const nodes: React.ReactNode[] = [];
   let lineIdx = 0;
 
@@ -310,28 +289,39 @@ function renderContentBlock(rawContent: string, blockKey: string | number): Reac
       continue;
     }
 
-    // 2. Headings (## and ###)
+    // 2. Headings (##, ###, and ####)
     if (/^##\s+/.test(line)) {
       nodes.push(
-        <h3
-          key={`${blockKey}-h3-${lineIdx}`}
-          className="font-heading text-lg sm:text-xl font-bold text-foreground mt-6 mb-2"
-        >
+        <h3 key={`${blockKey}-h3-${lineIdx}`} className="font-heading text-lg sm:text-xl font-bold text-foreground mt-6 mb-2">
           {renderFormattedText(line.replace(/^##\s+/, ""))}
         </h3>
       );
       lineIdx++;
       continue;
     }
-
     if (/^###\s+/.test(line)) {
       nodes.push(
-        <h4
-          key={`${blockKey}-h4-${lineIdx}`}
-          className="font-heading text-base sm:text-lg font-semibold text-foreground mt-4 mb-1.5"
-        >
+        <h4 key={`${blockKey}-h4-${lineIdx}`} className="font-heading text-base sm:text-lg font-semibold text-foreground mt-4 mb-1.5">
           {renderFormattedText(line.replace(/^###\s+/, ""))}
         </h4>
+      );
+      lineIdx++;
+      continue;
+    }
+    if (/^####\s+/.test(line)) {
+      nodes.push(
+        <h5 key={`${blockKey}-h5-${lineIdx}`} className="font-heading text-sm sm:text-base font-semibold text-foreground mt-3 mb-1">
+          {renderFormattedText(line.replace(/^####\s+/, ""))}
+        </h5>
+      );
+      lineIdx++;
+      continue;
+    }
+    if (/^#{5,6}\s+/.test(line)) {
+      nodes.push(
+        <h6 key={`${blockKey}-h6-${lineIdx}`} className="font-heading text-xs sm:text-sm font-semibold text-foreground mt-2 mb-1">
+          {renderFormattedText(line.replace(/^#{5,6}\s+/, ""))}
+        </h6>
       );
       lineIdx++;
       continue;
@@ -446,7 +436,7 @@ function renderContentBlock(rawContent: string, blockKey: string | number): Reac
       !/^<table\b/i.test(rawLines[lineIdx].trim()) &&
       !rawLines[lineIdx].trim().startsWith(">") &&
       !rawLines[lineIdx].trim().startsWith("```") &&
-      !/^#{2,4}\s+/.test(rawLines[lineIdx].trim()) &&
+      !/^#{2,6}\s+/.test(rawLines[lineIdx].trim()) &&
       !/^[*•\-]\s+/.test(rawLines[lineIdx].trim()) &&
       !/^\d+\.\s+/.test(rawLines[lineIdx].trim()) &&
       !rawLines[lineIdx].trim().startsWith("**সরাসরি উত্তর")
@@ -461,6 +451,13 @@ function renderContentBlock(rawContent: string, blockKey: string | number): Reac
           {renderFormattedText(paraLines.join(" "))}
         </p>
       );
+    } else if (lineIdx < rawLines.length) {
+      nodes.push(
+        <p key={`${blockKey}-fallback-${lineIdx}`} className="leading-relaxed">
+          {renderFormattedText(rawLines[lineIdx].trim())}
+        </p>
+      );
+      lineIdx++;
     }
   }
 
