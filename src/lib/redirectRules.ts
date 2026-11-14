@@ -22,7 +22,7 @@ export const staticRedirects: NextRedirectList = [
   // Edge-level permanent redirects for legacy doctor IDs (0 Active CPU)
   {
     source: "/consultants/doc_a6446d15",
-    destination: "/consultants/asst-prof-dr-abdul-mtin",
+    destination: "/consultants/asst-prof-dr-mohammad-abdul-mtin",
     permanent: true,
   },
   // Edge-level permanent redirects for legacy reviewer slugs (0 Active CPU)

@@ -24,3 +24,16 @@
 
 > ✅ **Phase 45 Complete**: All 8 high-impression CTR optimization, diagnostic pillar guides (Semen Analysis, Urine R/E, LFT/SGPT, Echo/ECG, EEG), and contextual diagnostic referral linking tasks (TODO-526 to TODO-533) successfully published, verified, and transferred to [todo-completed.md](todo-completed.md).
 
+---
+
+## 🛠️ Phase 46: Ahrefs Site Audit Remediation & Systematic SERP Optimization (TODO-534 to TODO-540)
+
+> ✅ **Phase 46 Complete**: All 7 core Ahrefs audit issues (301 404/4XX pages, 210 orphan doctor pages, 165 pages with broken links, 1 broken redirect & 19 missing blog aliases, 3 broken images, broken JS crawlers unblocked in robots.txt, and 813 titles optimized to $\le 60$ characters) successfully resolved, verified, and archived in [todo-completed.md](todo-completed.md).
+
+---
+
+## 🎨 Phase 47: Consultants Directory UX Streamlining & Filter Hub Consolidation (TODO-541 to TODO-543)
+
+> ✅ **Phase 47 Complete**: All 3 UX streamlining tasks (collapsible A-Z directory drawer, duplicate content cleanup, and Option 1 unified tabbed filter hub) successfully completed, tested, and archived in [todo-completed.md](todo-completed.md).
+
+

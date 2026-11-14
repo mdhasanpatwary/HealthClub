@@ -41,7 +41,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "ফেনী সদর",
     nameEn: "Feni Sadar",
     heroHeadlineBn: "ফেনী সদর ডাক্তার তালিকা (Feni Sadar Doctor List)",
-    metaTitleBn: "ফেনী সদর ডাক্তার তালিকা ২০২৬ | Feni Sadar Doctor List [চেম্বার ও সিরিয়াল]",
+    metaTitleBn: "ফেনী সদর ডাক্তার তালিকা ২০২৬ | Feni Sadar Doctor List",
     metaDescriptionBn: "ফেনী সদর ডাক্তার তালিকা (Feni Sadar Doctor List): ট্রাঙ্ক রোড ও এসএসকে রোডের বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন নম্বর।",
     keywords: [
       "ফেনী সদর ডাক্তার তালিকা",
@@ -60,7 +60,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "ছাগলনাইয়া",
     nameEn: "Chhagalnaiya",
     heroHeadlineBn: "ছাগলনাইয়ার রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Chhagalnaiya Doctor List)",
-    metaTitleBn: "ছাগলনাইয়া ডাক্তার তালিকা ও চেম্বার ২০২৬ | Chhagalnaiya Doctor List in Feni",
+    metaTitleBn: "ছাগলনাইয়া ডাক্তার তালিকা ২০২৬ | Chhagalnaiya Doctor List",
     metaDescriptionBn: "ছাগলনাইয়া ডাক্তার তালিকা (Chhagalnaiya Doctor List, Feni): বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, সরাসরি সিরিয়াল হটলাইন ও ফেনী সদর রেফারেল সেবা গাইড।",
     keywords: [
       "ছাগলনাইয়ার রোগীদের জন্য ফেনীর ডাক্তার",
@@ -78,7 +78,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "দাগনভূঞা",
     nameEn: "Daganbhuiyan",
     heroHeadlineBn: "দাগনভূঞার রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Daganbhuiyan Doctor List)",
-    metaTitleBn: "দাগনভূঞা ডাক্তার তালিকা ও চেম্বার ২০২৬ | Daganbhuiyan Doctor List in Feni",
+    metaTitleBn: "দাগনভূঞা ডাক্তার তালিকা ২০২৬ | Daganbhuiyan Doctor List",
     metaDescriptionBn: "দাগনভূঞা ডাক্তার তালিকা (Daganbhuiyan Doctor List, Feni): শহরের বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, সরাসরি সিরিয়াল ও ফেনী সদর ডায়াগনস্টিক রেফারেল।",
     keywords: [
       "দাগনভূঞার রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা",
@@ -96,7 +96,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "সোনাগাজী",
     nameEn: "Sonagazi",
     heroHeadlineBn: "সোনাগাজীর রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Sonagazi Doctor List)",
-    metaTitleBn: "সোনাগাজী ডাক্তার তালিকা ও চেম্বার ২০২৬ | Sonagazi Doctor List in Feni",
+    metaTitleBn: "সোনাগাজী ডাক্তার তালিকা ২০২৬ | Sonagazi Doctor List Feni",
     metaDescriptionBn: "সোনাগাজী ডাক্তার তালিকা (Sonagazi Doctor List, Feni): বিশেষজ্ঞ চিকিৎসকদের চেম্বার শিডিউল, সরাসরি সিরিয়াল হটলাইন ও ফেনী সদর টেস্ট রেফারেল গাইড।",
     keywords: [
       "সোনাগাজীর রোগীদের জন্য ফেনীর ডাক্তার",
@@ -114,7 +114,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "পরশুরাম",
     nameEn: "Parshuram",
     heroHeadlineBn: "পরশুরামের রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Parshuram Doctor List)",
-    metaTitleBn: "পরশুরাম ডাক্তার তালিকা ও চেম্বার ২০২৬ | Parshuram Doctor List in Feni",
+    metaTitleBn: "পরশুরাম ডাক্তার তালিকা ২০২৬ | Parshuram Doctor List Feni",
     metaDescriptionBn: "পরশুরাম ডাক্তার তালিকা (Parshuram Doctor List, Feni): বিশেষজ্ঞ ডাক্তারদের চেম্বার শিডিউল, রোগী দেখার সময়, সরাসরি সিরিয়াল ও ফেনী সদর রেফারেল গাইড।",
     keywords: [
       "পরশুরামের রোগীদের জন্য ফেনীর ডাক্তার",
@@ -132,7 +132,7 @@ export const UPAZILA_SEO_CONFIG: Record<string, UpazilaSeoConfig> = {
     nameBn: "ফুলগাজী",
     nameEn: "Fulgazi",
     heroHeadlineBn: "ফুলগাজীর রোগীদের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার তালিকা (Fulgazi Doctor List)",
-    metaTitleBn: "ফুলগাজী ডাক্তার তালিকা ও চেম্বার ২০২৬ | Fulgazi Doctor List in Feni",
+    metaTitleBn: "ফুলগাজী ডাক্তার তালিকা ২০২৬ | Fulgazi Doctor List Feni",
     metaDescriptionBn: "ফুলগাজী ডাক্তার তালিকা (Fulgazi Doctor List, Feni): বিশেষজ্ঞ ডাক্তারদের চেম্বার সময়সূচী, সরাসরি সিরিয়াল হটলাইন ও ফেনী সদর হাসপাতাল রেফারেল গাইড।",
     keywords: [
       "ফুলগাজীর রোগীদের জন্য ফেনীর ডাক্তার",

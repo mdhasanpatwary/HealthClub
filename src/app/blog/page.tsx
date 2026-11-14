@@ -16,7 +16,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
 
 export async function generateMetadata() {
-  const ogTitle = "স্বাস্থ্যসেবা ব্লগ ও ফেনী গাইড ২০২৬ | Health Guide & Hospital Reviews in Feni [হাসপাতাল ও টেস্ট ফি]";
+  const ogTitle = "স্বাস্থ্য ব্লগ ও ফেনী গাইড ২০২৬ | Health Guide Feni";
   const ogDesc = "স্বাস্থ্যসেবা ব্লগ (Health Guide & Hospital Reviews in Feni): ফেনীর সেরা হাসপাতাল, টেস্ট ফি, ডাক্তার চেম্বার ও সাশ্রয়ী চিকিৎসার নির্ভরযোগ্য গাইড।";
   const canonicalUrl = `${SITE_URL}/blog`;
 

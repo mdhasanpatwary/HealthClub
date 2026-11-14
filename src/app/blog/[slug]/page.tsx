@@ -17,7 +17,6 @@ import { resolveBlogReviewer } from "../utils/blogReviewerUtils";
 import { computeBlogDateModified } from "../utils/blogDateFreshnessUtils";
 import { BlogStickyActionBar } from "../components/BlogStickyActionBar";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
-import { BLOG_SLUG_ALIASES } from "@/data/blog/blogPosts";
 import {
   formatBlogMetaTitle,
   formatBlogMetaDescription,
@@ -39,15 +38,6 @@ export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR 
 export async function generateStaticParams() {
   const slugs = await getAllBlogSlugsAction();
   const slugSet = new Set<string>(slugs);
-
-  for (const [alias, target] of Object.entries(BLOG_SLUG_ALIASES)) {
-    if (alias && alias.trim().length > 2) {
-      slugSet.add(alias);
-    }
-    if (target && target.trim().length > 2) {
-      slugSet.add(target);
-    }
-  }
 
   return Array.from(slugSet).map((slug) => ({
     slug,

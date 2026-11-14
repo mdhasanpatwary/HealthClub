@@ -68,7 +68,7 @@ export const FENI_BLOOD_BANK_AND_DONORS_GUIDE: BlogPost = {
     verifiedNoteBn:
       "বাংলাদেশে রক্ত কেনাবেচা আইনত দণ্ডনীয় অপরাধ। রক্তদাতার সাথে সরাসরি যোগাযোগ করে নিরাপদ ও বিনামূল্যে রক্ত সংগ্রহ করুন।",
   },
-  coverImage: "/images/blog/feni-blood-bank-donors.webp",
+  coverImage: "/images/blog/feni-blood-bank-and-donors-guide.webp",
   coverImageAlt:
     "Blood Donors in Feni - Emergency Blood Bank and Voluntary Donors Guide 2026 - Health Club",
   tags: [

@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata() {
-  const ogTitle = "ওষুধের নাম, সঠিক ডোজ ও ব্যবহার গাইড ২০২৬ | Medicine Guide Bangladesh [পার্শ্বপ্রতিক্রিয়া ও সতর্কতা]";
+  const ogTitle = "ওষুধের নাম, ডোজ ও নিয়ম ২০২৬ | Medicine Guide BD";
   const ogDesc = "ওষুধ গাইড (Medicine Guide Bangladesh): নাপা এক্সট্রা, সারজেল ২০, মোনাস ১০, ফিলওয়েল গোল্ড ও প্রয়োজনীয় ওষুধের সঠিক ডোজ, খাবার নিয়ম ও সতর্কতা। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {

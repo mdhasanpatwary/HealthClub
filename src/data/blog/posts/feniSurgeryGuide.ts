@@ -84,7 +84,7 @@ export const FENI_SURGERY_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "১ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-surgeons-feni.webp",
+  coverImage: "/images/blog/best-surgeons-in-feni.webp",
   coverImageAlt: "Feni Surgery and Operational Procedures Guide 2026 - Health Club",
   tags: [
     "ফেনীতে সার্জারি খরচ",

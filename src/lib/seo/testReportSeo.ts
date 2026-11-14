@@ -6,7 +6,7 @@ import {
 } from "@/lib/siteConfig";
 import { getTestReportBySlug } from "@/data/diagnosticTestReportsData";
 import { getDiagnosticTestBySlug } from "@/data/diagnosticTestsCatalog";
-import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
+import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 
 /**
  * Verified Feni Sadar Partner Diagnostic Labs for JSON-LD structured data.
@@ -70,11 +70,20 @@ export function generateTestReportMetadata(slug: string): Metadata {
   const parenMatch = nameEn.match(/\(([^)]+)\)/);
   const cleanEnName = parenMatch && parenMatch[1].length <= 10
     ? parenMatch[1]
-    : nameEn.replace(/\s*\([^)]*\)/g, "").trim().split(" - ")[0].slice(0, 25).trim();
+    : nameEn.replace(/\s*\([^)]*\)/g, "").trim().split(" - ")[0].slice(0, 20).trim();
 
-  // Mandatory 3-Part Title Formula (Hybrid: Price in Bangladesh & Feni):
-  // [বাংলা টেস্টের নাম] রিপোর্ট ও খরচ ২০২৬ | [Test Name] Price in Bangladesh & Feni [১০-৩০% মেম্বার ছাড়]
-  const title = `${nameBn} রিপোর্ট ও খরচ ২০২৬ | ${cleanEnName} Price in Bangladesh & Feni [১০-৩০% মেম্বার ছাড়]`;
+  // Concise 3-Part Title Formula strictly <= 60 characters:
+  const candidate1 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price in Feni`;
+  const candidate2 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price`;
+  const candidate3 = `${nameBn} রিপোর্ট ও খরচ | ${cleanEnName}`;
+
+  const title = candidate1.length <= 60
+    ? candidate1
+    : candidate2.length <= 60
+    ? candidate2
+    : candidate3.length <= 60
+    ? candidate3
+    : fitMetaTitle(`${nameBn} খরচ | ${cleanEnName}`, 60);
 
   // Raw description containing all high-intent power phrases
   const rawDesc = report

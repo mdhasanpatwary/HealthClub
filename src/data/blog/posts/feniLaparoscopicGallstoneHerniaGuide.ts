@@ -29,7 +29,7 @@ export const FENI_LAPAROSCOPIC_GALLSTONE_HERNIA_GUIDE: BlogPost = {
     roleEn: "Health Club Surgical & Clinical Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-laparoscopic-gallstone-hernia.webp",
+  coverImage: "/images/blog/laparoscopic-gallstone-and-hernia-surgery-guide-feni.webp",
   coverImageAlt: "Feni Laparoscopic Gallbladder Stone and Hernia Surgery Guide 2026 - Health Club",
   tags: [
     "পিত্তথলির পাথর অপারেশন খরচ ফেনী",

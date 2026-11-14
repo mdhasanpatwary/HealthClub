@@ -39,6 +39,11 @@ const ALLOWED_PATHS = [
   "/health-tools",
   "/llms.txt",
   "/llms-full.txt",
+  "/_next/*",
+  "/images/*",
+  "/favicon.ico",
+  "/manifest.webmanifest",
+  "/sw.js",
 ];
 
 const AI_AND_SEARCH_BOTS = [
@@ -59,14 +64,15 @@ const AI_AND_SEARCH_BOTS = [
   "cohere-ai",
   "facebookexternalhit",
   "Meta-ExternalAgent",
+  "AhrefsBot",
+  "AhrefsSiteAudit",
+  "SemrushBot",
 ];
 
 const AGGRESSIVE_SCRAPERS = [
   "Bytespider",
   "CCBot",
   "Amazonbot",
-  "SemrushBot",
-  "AhrefsBot",
   "MJ12bot",
   "DotBot",
   "PetalBot",

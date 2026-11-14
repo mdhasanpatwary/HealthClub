@@ -30,7 +30,7 @@ export const FENI_PREGNANCY_ULTRASONOGRAPHY_GUIDE: BlogPost = {
     roleEn: "Health Club Maternal Imaging & Clinical Sonology Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-pregnancy-ultrasound-4d-anomaly-scan.webp",
+  coverImage: "/images/blog/pregnancy-ultrasonography-4d-anomaly-scan-in-feni.webp",
   coverImageAlt:
     "Feni Pregnancy Ultrasonography 4D Anomaly Scan and Color Doppler Guide 2026 - Health Club",
   tags: [

@@ -101,7 +101,7 @@ export const HAIR_FALL_SKIN_DERMATOLOGIST_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৩১ অক্টোবর, ২০২৬",
   },
-  coverImage: "/images/blog/best-skin-specialists-feni.webp",
+  coverImage: "/images/blog/best-skin-specialists-in-feni.webp",
   coverImageAlt:
     "Hair Fall Dandruff and Skin Itching Dermatologist Guide Feni 2026",
   tags: [

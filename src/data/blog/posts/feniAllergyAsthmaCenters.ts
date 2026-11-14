@@ -170,7 +170,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "pacific-health-care-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Pacific Health Care Centre SSK Road Feni",
   },
   {
@@ -215,7 +215,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "life-care-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Life Care Diagnostic Center Trunk Road Feni",
   },
   {
@@ -260,7 +260,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "imperial-neurocare-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Imperial Neurocare Trunk Road Feni",
   },
   {
@@ -304,7 +304,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "feni-max-diagnostic-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Feni Max Diagnostic Centre SSK Road Feni",
   },
   {
@@ -349,7 +349,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "al-aqsa-hospital-feni",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Al-Aqsa Hospital SSK Road Feni",
   },
   {
@@ -392,7 +392,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "নিয়মিত ফি প্রযোজ্য",
     partnerDiscountEn: "Regular Market Fees",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Popular Diagnostic Centre SSK Road Feni",
   },
   {
@@ -434,7 +434,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "নিয়মিত ফি প্রযোজ্য",
     partnerDiscountEn: "Regular Market Fees",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "LabAid Diagnostic SSK Road Feni",
   },
   {
@@ -477,7 +477,7 @@ export const FENI_ALLERGY_ASTHMA_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "সরকারি নির্ধারিত ফি",
     partnerDiscountEn: "Government Subsidized Rates",
     partnerProfileSlug: "/blog/feni-sadar-hospital-guide",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Feni 250 Bed General Hospital Feni Sadar",
   },
 ];

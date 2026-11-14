@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "হেলথ ক্লাব ফেনী - স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী | Health Club Feni",
-    template: "%s | Health Club Feni",
+    template: "%s",
   },
   description: "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।",
   keywords: [

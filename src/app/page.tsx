@@ -24,7 +24,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export async function generateMetadata() {
-  const titleText = "হেলথ ক্লাব ফেনী - ডাক্তার সিরিয়াল, হাসপাতাল ও মেডিকেল টেস্টে ১০-৩০% ছাড় | Health Club Feni";
+  const titleText = "হেলথ ক্লাব ফেনী | Health Club Feni [ডাক্তার ও টেস্টে ছাড়]";
   const descText = "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {

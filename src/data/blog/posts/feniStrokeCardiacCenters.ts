@@ -369,7 +369,7 @@ export const FENI_STROKE_CARDIAC_HOSPITALS: HospitalReviewItem[] = [
     icuAvailable: true,
     emergency24x7: true,
     partnerStatus: false,
-    partnerProfileSlug: "/blog/feni-icu-ccu-nicu-bed-charges-and-facilities-guide",
+    partnerProfileSlug: "/blog/feni-icu-ccu-nicu-bed-charges-and-facilities-guide-and-facilities-guide",
     mapQuery: "Al-Kamy Hospital SSK Road Feni",
   },
   {

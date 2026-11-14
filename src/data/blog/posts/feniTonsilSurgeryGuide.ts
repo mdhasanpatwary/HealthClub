@@ -27,7 +27,7 @@ export const FENI_TONSIL_ADENOID_SURGERY_GUIDE: BlogPost = {
     roleEn: "Health Club Otolaryngology & Pediatric Surgery Desk",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/best-ent-doctors-feni.webp",
+  coverImage: "/images/blog/best-ent-doctors-in-feni.webp",
   coverImageAlt:
     "Tonsillectomy and Adenoid Surgery in Feni Sadar 2026",
   tags: [

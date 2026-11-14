@@ -7040,6 +7040,75 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Verification**:
     - Verified with `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 218 guides, 0 violations, all 1,154 source files $\le 500$ lines), `npm run typecheck` (0 errors).
 
+---
+
+## 🛠️ Phase 46: Ahrefs Site Audit Remediation & Systematic SERP Optimization (TODO-534 to TODO-540)
+
+- [x] **TODO-534**: **Resolve 404 & 4XX Broken Crawl Routes (301 Pages)**
+  - **Issue**: Ahrefs Site Audit flagged 301 pages with 404 / 4XX errors.
+  - **Root Cause**: `generateStaticParams()` in `src/app/blog/[slug]/page.tsx` was iterating over 343 historical alias slugs from `BLOG_SLUG_ALIASES` alongside valid database posts. Because non-canonical alias URLs are routed dynamically to edge 301 redirects, pre-rendering them as static HTML pages generated 301 static 404 errors during builds.
+  - **Fix**: Updated `generateStaticParams()` to exclusively query canonical active slugs via `getAllBlogSlugsAction()`. Aliases are handled via Next.js dynamic routing and middleware 301 redirects.
+
+- [x] **TODO-535**: **Eliminate Orphan Pages via Crawlable Doctor Index (210 Pages)**
+  - **Issue**: Ahrefs Site Audit flagged 210 doctor profiles as orphan pages with 0 incoming internal links, despite being declared in `sitemap.xml`.
+  - **Root Cause**: `/consultants` page rendered doctors via a client-side directory component (`DoctorDirectory.tsx`) displaying only 9 doctors on initial load; remaining doctors required client interaction (pagination/filters), rendering them invisible to search bots inspecting pure server-rendered HTML.
+  - **Fix**: Created `AllDoctorsCrawlableIndex.tsx` (RSC, 75 lines) rendering semantic HTML links for all active doctors sorted alphabetically with name, specialty, and chamber location. Integrated directly into `src/app/consultants/page.tsx` for 100% crawlability.
+
+- [x] **TODO-536**: **Remediate Broken Internal Links Across Blog Posts (165 Pages & 474 Link Occurrences)**
+  - **Issue**: Ahrefs flagged 165 pages with links pointing to 404 / broken targets (474 total broken link occurrences).
+  - **Root Cause**: 53 URL slug variations (e.g. `best-diagnostic-centers-feni` vs `-in-feni`, `best-medicine-doctors-in-feni` vs singular `-doctor-in-feni`, typos like `feni-icu-ccu-nicu-bed-charges-guide`) were hyperlinked across blog post bodies and related articles without redirects.
+  - **Fix**: Cleaned all 53 URL variations (474 instances) across `backups/blog_posts_backup_2026-10-18.json` and 85 legacy files in `src/data/blog/posts/`. Synchronized all 218 blog post rows in PostgreSQL via `scripts/seedBlogPostsToDb.ts`.
+
+- [x] **TODO-537**: **Fix Broken Redirects & Missing Blog Target Slugs (19 Missing Aliases + 1 Doctor Redirect)**
+  - **Issue**: Ahrefs flagged 1 broken redirect and multiple redirect chains.
+  - **Root Cause**: `/consultants/doc_a6446d15` redirected to `/consultants/asst-prof-dr-abdul-mtin` instead of canonical `/consultants/asst-prof-dr-mohammad-abdul-mtin`. Additionally, 19 blog redirect targets in `BLOG_ALIASES_MAP` pointed to non-existent URLs.
+  - **Fix**: Corrected doctor redirect rule in `src/lib/redirectRules.ts`. Overhauled `BLOG_ALIASES_MAP` in `src/lib/blogRedirectRules.ts` with 134 verified edge 301 redirects and 0 missing targets.
+
+- [x] **TODO-538**: **Fix Broken Partner & Blog Images (3 Missing Images & Missing Logo)**
+  - **Issue**: Ahrefs flagged 3 broken image links and 1 broken image file.
+  - **Root Cause**: Blog posts and partner cards referenced legacy/missing image paths (`/images/partners/al-aqsa.webp`, `/images/logo.png`, Phase 45 covers).
+  - **Fix**: Added missing asset aliases in `public/images/partners/` (`al-aqsa.webp`, `pacific.webp`, `pacific-health.webp`, `lifecare.webp`, `life-care.webp`, `fenimax.webp`, `feni-max.webp`, `central-hospital.webp`), `public/images/blog/` (`semen-analysis-guide.webp`, `urine-re-culture-test-guide.webp`, `liver-function-test-guide.webp`, `echocardiogram-ecg-heart-test-guide.webp`, `eeg-brain-test-guide.webp`), and created `public/images/logo.png`.
+
+- [x] **TODO-539**: **Unblock Search & Audit Bot Script Crawling in robots.txt (Broken JS Resolution)**
+  - **Issue**: Ahrefs flagged "Page has broken JavaScript: 8" and "JavaScript broken: 1".
+  - **Root Cause**: `AhrefsBot` was previously listed under `AGGRESSIVE_SCRAPERS` with `disallow: ["/"]`, blocking script fetching. Additionally, robots.txt lacked explicit `allow` entries for Next.js static script assets (`/_next/*`).
+  - **Fix**: Moved `AhrefsBot` and `SemrushBot` to `AI_AND_SEARCH_BOTS` in `src/app/robots.ts`, and added `"/_next/*"`, `"/images/*"`, `"/favicon.ico"`, `"/manifest.webmanifest"`, and `"/sw.js"` to `ALLOWED_PATHS`.
+
+- [x] **TODO-540**: **Optimize Meta Title Length to <= 60 Characters Globally (813 Long Titles)**
+  - **Issue**: Ahrefs Site Audit flagged 813 pages for "Title too long" (> 60 characters).
+  - **Root Cause**: `src/app/layout.tsx` appended ` | Health Club Feni` (+19 characters) to all page titles via Next.js metadata `template`. Additionally, title generators across doctors, hospitals, diagnostic tests, medicines, departments, and blogs created verbose 80-115 character titles.
+  - **Fix**:
+    - Changed `title.template` in `src/app/layout.tsx` from `"%s | Health Club Feni"` to `"%s"`.
+    - Added `fitMetaTitle` helper in `src/lib/seo/serpSnippetsHelper.ts`.
+    - Updated `formatDoctorMetaTitle`, `formatPartnerMetaTitle`, and `formatBlogMetaTitle` to adhere to concise bilingual formulas strictly $\le 60$ characters.
+    - Updated diagnostic test metadata generator (`src/lib/seo/testReportSeo.ts`), medicine page metadata (`src/app/medicines/[slug]/page.tsx`), department page metadata (`src/app/consultants/department/[slug]/page.tsx`), and upazila landing pages (`src/data/feniLocations.ts`).
+    - Verified 100% of tested titles (229 doctors, 218 blogs, 112 medicines, 62 tests, 21 partners) are strictly $\le 60$ characters while preserving both Bengali and English keywords.
+
+---
+
+## 🎨 Phase 47: Consultants Directory UX Streamlining & Filter Hub Consolidation (TODO-541 to TODO-544)
+
+- [x] **TODO-541**: **Convert AllDoctorsCrawlableIndex into Collapsible A-Z Semantic Directory Drawer**
+  - **Issue**: Rendering all 229 doctors inline for bot crawlability created an enormous ~3,500px vertical list on `/consultants`, forcing mobile and desktop users to scroll through huge amounts of text to reach reviews, FAQs, and footer elements.
+  - **Fix**: Re-architected `src/components/consultants/AllDoctorsCrawlableIndex.tsx` into a native HTML `<details><summary>` interactive directory drawer. Googlebot, Ahrefs, and AI scrapers crawl all internal links in the DOM immediately upon SSR response, while the user view remains clean, collapsed by default, and expandable with one tap.
+
+- [x] **TODO-542**: **Streamline Redundant Content & Heavy Component Duplication on `/consultants`**
+  - **Issue**: `/consultants` had duplicate content (`ConsultantsGuide.tsx` repeating doctor appointment guidance already covered in dedicated blog guides) and an exhaustive 21-hospital link grid in `HospitalDoctorQuickLinks.tsx` spanning ~1,500px.
+  - **Fix**: Removed redundant `ConsultantsGuide.tsx` from `src/app/consultants/page.tsx` and safely deleted the file. Streamlined `HospitalDoctorQuickLinks.tsx` with a `limit={6}` prop showing the 6 primary hospitals with doctor chambers, accompanied by a clean "সকল ২১টি হাসপাতাল ও ডায়াগনস্টিক সেন্টার দেখুন" button linking to `/partner-hospitals`.
+
+- [x] **TODO-543**: **Implement Sleek Tabbed Filter Hub (Option 1)**
+  - **Issue**: Filter controls on `/consultants` were stacked vertically across 4 separate cards/bars (Department chips, Upazila pills, Chamber schedule days, and today filter), pushing doctor search cards far down below the fold.
+  - **Fix**: Created `UnifiedFilterTabs.tsx` (336 lines) uniting Department, Upazila, and Day Schedule filters into a single compact card with segmented tabs: `[🩺 বিভাগ]`, `[📍 উপজেলা / এলাকা]`, `[📅 চেম্বার দিন]`. Streamlined `DirectoryFilterBar.tsx` (reduced from 586 to 311 lines, strictly $<500$ lines), deleted obsolete `DayScheduleFilter.tsx`, and pruned all unused imports.
+
+- [x] **TODO-544**: **Fix Mobile Responsiveness for Tabbed Filter Hub Header**
+  - **Issue**: On mobile screens (< 640px), the 3 tab buttons (`বিভাগ`, `উপজেলা / এলাকা`, `চেম্বার দিন`) and the contextual modal button (`সকল বিভাগ (১৭)`) shared a single unconstrained flex row without `shrink-0`, causing words to wrap vertically and stack onto separate lines.
+  - **Fix**: Re-architected the tab header into a responsive 2-tier structure:
+    1. On mobile, tab controls render as a full-width segmented control bar (`grid grid-cols-3` or `grid-cols-2`), with responsive labels (`উপজেলা` on mobile, `উপজেলা / এলাকা` on sm+), `justify-center`, and `whitespace-nowrap`.
+    2. Contextual actions (`সকল বিভাগ (১৭)` / `সকল এলাকা` / `সকল দিন`) render on their own row on mobile with a clear section hint (`বিভাগ অনুযায়ী ফিল্টার:` / `উপজেলা অনুযায়ী এলাকা:` / `চেম্বার শিডিউল দিন:`).
+    3. On desktop (sm+), seamlessly aligns as a single flex row with tabs on the left and action on the right.
+  - **Verification**: Verified with `npm run lint` (0 problems, 0 errors, 0 warnings), `npm run typecheck` (0 errors), and `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 1,154 files).
+
+
 
 
 

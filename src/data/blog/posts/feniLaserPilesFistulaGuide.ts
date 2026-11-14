@@ -36,7 +36,7 @@ export const FENI_LASER_PILES_FISTULA_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "০৫ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/laser-piles-fissure-fistula-feni.webp",
+  coverImage: "/images/blog/laser-piles-fissure-fistula-treatment-cost-in-feni.webp",
   coverImageAlt: "Feni Laser Piles Arsh Fissure and Fistula Treatment Cost Guide 2026 - Health Club",
   tags: [
     "ফেনীতে পাইলস লেজার অপারেশন খরচ",

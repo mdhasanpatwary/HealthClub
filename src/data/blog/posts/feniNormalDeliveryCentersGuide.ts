@@ -80,7 +80,7 @@ export const FENI_NORMAL_DELIVERY_CENTERS_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "১ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/feni-normal-delivery-cesarean-cost.webp",
+  coverImage: "/images/blog/feni-normal-delivery-and-cesarean-cost-guide.webp",
   coverImageAlt:
     "Where to Do Normal Delivery in Feni Hospitals and Maternity Centers 2026 - Health Club",
   tags: [

@@ -73,7 +73,7 @@ export const FENI_AMBULANCE_AND_OXYGEN_SERVICE_GUIDE: BlogPost = {
     verifiedNoteBn:
       "হাসপাতালের গেটের দালালদের এড়িয়ে সরাসরি ডিরেক্টরি থেকে চালকের সাথে চুক্তি করুন। কোনো প্রকার অতিরিক্ত বখশিশ দেওয়া বাধ্যতামূলক নয়।",
   },
-  coverImage: "/images/blog/feni-ambulance-oxygen-service.webp",
+  coverImage: "/images/blog/feni-ambulance-and-oxygen-service-guide.webp",
   coverImageAlt:
     "Ambulance Service in Feni - 24/7 Emergency Transport and ICU Rates Guide 2026 - Health Club",
   tags: [

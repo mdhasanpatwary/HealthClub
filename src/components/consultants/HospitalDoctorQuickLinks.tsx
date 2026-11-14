@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Building2, ArrowRight, ShieldCheck, Tag, Stethoscope, MapPin } from "lucide-react";
 import { FENI_HOSPITALS_DIRECTORY, FeniHospitalDirectoryItem } from "@/data/feniHospitalsData";
-import { cn } from "@/lib/utils";
+import { cn, toBanglaNums } from "@/lib/utils";
 
 interface HospitalDoctorQuickLinksProps {
   variant?: "grid" | "landing" | "compact";
@@ -230,6 +230,20 @@ export default function HospitalDoctorQuickLinks({
           );
         })}
       </div>
+
+      {limit && FENI_HOSPITALS_DIRECTORY.length > limit && (
+        <div className="pt-2 text-center">
+          <Link
+            href="/partner-hospitals"
+            prefetch={false}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-card hover:bg-primary/10 text-primary border border-primary/30 text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
+          >
+            <Building2 className="h-4 w-4 text-primary" />
+            <span>ফেনীর সকল হাসপাতাল ও ক্লিনিক তালিকা দেখুন ({toBanglaNums(FENI_HOSPITALS_DIRECTORY.length)}টি)</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import DoctorDirectory from "@/components/ui/DoctorDirectory";
 import DepartmentSpecialtyGrid from "@/components/consultants/DepartmentSpecialtyGrid";
-import ConsultantsGuide from "@/components/consultants/ConsultantsGuide";
 import ConsultantsFAQ from "@/components/consultants/ConsultantsFAQ";
 import HospitalDoctorQuickLinks from "@/components/consultants/HospitalDoctorQuickLinks";
+import AllDoctorsCrawlableIndex from "@/components/consultants/AllDoctorsCrawlableIndex";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
@@ -20,11 +20,11 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on doctor updates)
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogTitle = "ফেনী ডাক্তার তালিকা ২০২৬ | Feni Doctor List & Chamber Schedule [সিরিয়াল ও ভিজিট ফি]";
+  const ogTitle = "ফেনী ডাক্তার তালিকা ২০২৬ | Feni Doctor List [চেম্বার ও ফি]";
   const ogDesc = "ফেনী ডাক্তার তালিকা (Feni Doctor List): মেডিসিন, গাইনী, শিশু ও হৃদরোগ বিশেষজ্ঞ ডাক্তারের চেম্বার শিডিউল ও সরাসরি সিরিয়াল হটলাইন। টেস্টে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {
-    title: "ফেনী ডাক্তার তালিকা ২০২৬ | Feni Doctor List & Chamber Schedule [সিরিয়াল ও ভিজিট ফি]",
+    title: ogTitle,
     description: ogDesc,
     alternates: {
       canonical: `${SITE_URL}/consultants`,
@@ -105,43 +105,43 @@ export default async function ConsultantsPage() {
   });
 
   return (
-    <div className="bg-background min-h-screen py-6 sm:py-12">
+    <div className="bg-background min-h-screen py-4 sm:py-12">
       <JsonLd data={jsonLdData} />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8">
         
         {/* Page Header */}
-        <div className="text-center space-y-2 sm:space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-            <Stethoscope className="h-3.5 w-3.5" />
+        <div className="text-center space-y-2 sm:space-y-3.5 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+            <Stethoscope className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span>ফেনী ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি</span>
           </div>
-          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white tracking-tight">
+          <h1 className="font-heading text-xl sm:text-4xl md:text-5xl font-bold text-secondary dark:text-white tracking-tight">
             ফেনী ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি{" "}
-            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+            <span className="block text-base sm:text-2xl md:text-3xl text-primary font-bold mt-0.5 sm:mt-1">
               (Feni Doctor List & Chamber Schedule)
             </span>
           </h1>
-          <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[11px] sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             ফেনীর সকল হাসপাতালের বিশেষজ্ঞ ডাক্তারদের তালিকা, চেম্বার শিডিউল, রোগী দেখার সময়সূচী এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।
           </p>
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-0.5 sm:pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <Link
               prefetch={false}
               href="/doctor-registration"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
             >
-              <UserPlus className="h-4 w-4 text-primary transition-transform group-hover:scale-110" />
+              <UserPlus className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary transition-transform group-hover:scale-110" />
               <span>নতুন ডাক্তার বা চেম্বার যুক্ত করুন (ফ্রি)</span>
-              <ArrowRight className="h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
 
         {/* Sleek Trust & Feature Highlights Ribbon */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
-            <div className="h-7 w-7 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-4 w-4" />
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full sm:rounded-2xl bg-card border border-border/80 shadow-2xs text-[11px] sm:text-xs">
+            <div className="h-4 w-4 sm:h-7 sm:w-7 rounded-full sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-2.5 w-2.5 sm:h-4 sm:w-4" />
             </div>
             <div>
               <span className="font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</span>
@@ -149,19 +149,19 @@ export default async function ConsultantsPage() {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
-            <div className="h-7 w-7 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <PhoneCall className="h-4 w-4" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full sm:rounded-2xl bg-card border border-border/80 shadow-2xs text-[11px] sm:text-xs">
+            <div className="h-4 w-4 sm:h-7 sm:w-7 rounded-full sm:rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <PhoneCall className="h-2.5 w-2.5 sm:h-4 sm:w-4" />
             </div>
             <div>
-              <span className="font-bold text-foreground">সরাসরি সিরিয়াল সুবিধা</span>
+              <span className="font-bold text-foreground">সরাসরি সিরিয়াল<span className="hidden sm:inline"> সুবিধা</span></span>
               <span className="text-muted-foreground text-[11px] hidden sm:inline ml-1.5">• তাৎক্ষণিক হটলাইন কল</span>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-border/80 shadow-2xs text-xs">
-            <div className="h-7 w-7 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <HeartHandshake className="h-4 w-4" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full sm:rounded-2xl bg-card border border-border/80 shadow-2xs text-[11px] sm:text-xs">
+            <div className="h-4 w-4 sm:h-7 sm:w-7 rounded-full sm:rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <HeartHandshake className="h-2.5 w-2.5 sm:h-4 sm:w-4" />
             </div>
             <div>
               <span className="font-bold text-foreground">১০-৩০% মেম্বার ছাড়</span>
@@ -181,17 +181,17 @@ export default async function ConsultantsPage() {
           </Suspense>
         </section>
 
+        {/* Complete Crawlable A-Z Accordion Index for All Doctors (Prevents Orphan Pages & Preserves Sleek UX) */}
+        <AllDoctorsCrawlableIndex doctors={doctors} />
+
         {/* Server-Rendered (RSC) Medical Departments & Upazila Directory Links for 100% SEO Crawlability */}
         <DepartmentSpecialtyGrid
           departmentCounts={departmentCounts}
           upazilaCounts={upazilaCounts}
         />
 
-        {/* Dedicated "হাসপাতাল অনুযায়ী ডাক্তার" Navigation Grid */}
-        <HospitalDoctorQuickLinks variant="grid" />
-
-        {/* Generative Engine Optimization (GEO) Healthcare Guide & Authority Block */}
-        <ConsultantsGuide />
+        {/* Dedicated "হাসপাতাল অনুযায়ী ডাক্তার" Navigation Grid (Streamlined to 6 Featured Facilities) */}
+        <HospitalDoctorQuickLinks variant="grid" limit={6} />
 
         {/* Answer Engine Optimization (AEO) FAQ Section */}
         <ConsultantsFAQ />

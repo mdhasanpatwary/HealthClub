@@ -23,7 +23,7 @@ export const CHHAGALNAIYA_PATIENT_GUIDE: BlogPost = {
     roleEn: "Health Club Clinical & Health Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/daganbhuiyan-chagalnaiya-sonagazi-healthcare.webp",
+  coverImage: "/images/blog/daganbhuiyan-chagalnaiya-sonagazi-healthcare-guide.webp",
   coverImageAlt: "Chhagalnaiya Patient Healthcare & Referral Guide - Health Club Feni",
   tags: [
     "ছাগলনাইয়া স্বাস্থ্যসেবা",

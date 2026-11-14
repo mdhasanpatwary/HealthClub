@@ -29,7 +29,7 @@ export const FENI_CT_SCAN_AND_MRI_TEST_PRICE_GUIDE: BlogPost = {
     roleEn: "Health Club Radiology & Clinical Diagnostic Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-ct-scan-mri-price-guide.webp",
+  coverImage: "/images/blog/feni-ct-scan-and-mri-test-price-guide.webp",
   coverImageAlt:
     "Feni 128-Slice CT Scan and 1.5T MRI Diagnostic Center Guide 2026 - Health Club",
   tags: [

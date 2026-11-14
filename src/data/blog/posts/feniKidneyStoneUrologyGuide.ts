@@ -29,7 +29,7 @@ export const FENI_KIDNEY_STONE_UROLOGY_GUIDE: BlogPost = {
     roleEn: "Health Club Urology & Clinical Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-kidney-stone-laser-urology.webp",
+  coverImage: "/images/blog/kidney-stone-laser-treatment-and-urology-guide-feni.webp",
   coverImageAlt:
     "Feni Kidney Stone Laser Treatment and Urology Guide 2026 - Health Club",
   tags: [

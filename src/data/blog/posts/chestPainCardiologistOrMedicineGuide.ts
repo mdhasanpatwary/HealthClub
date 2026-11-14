@@ -129,7 +129,7 @@ export const CHEST_PAIN_CARDIOLOGIST_OR_MEDICINE_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৩১ অক্টোবর, ২০২৬",
   },
-  coverImage: "/images/blog/best-cardiologists-feni.webp",
+  coverImage: "/images/blog/best-cardiologists-in-feni.webp",
   coverImageAlt:
     "Chest Pain and Palpitation Cardiologist or Medicine Specialist Guide Feni 2026",
   tags: [

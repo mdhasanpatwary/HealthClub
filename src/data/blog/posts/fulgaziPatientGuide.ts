@@ -27,7 +27,7 @@ export const FULGAZI_PATIENT_GUIDE: BlogPost = {
     roleEn: "Health Club Clinical & Health Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/parshuram-fulgazi-healthcare.webp",
+  coverImage: "/images/blog/parshuram-fulgazi-healthcare-guide.webp",
   coverImageAlt: "Fulgazi Patient Healthcare & Hospital Referral Guide - Health Club Feni",
   tags: [
     "ফুলগাজী স্বাস্থ্যসেবা",

@@ -115,34 +115,34 @@ export default async function UpazilaDoctorLandingPage({ params }: PageProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5" />
+        <div className="grid grid-cols-3 sm:grid-cols-3 gap-1.5 sm:gap-4 max-w-4xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">বিএমডিসি নিবন্ধিত ডাক্তার তালিকা</p>
+              <h2 className="text-[10px] sm:text-sm font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</h2>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">বিএমডিসি নিবন্ধিত ডাক্তার তালিকা</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <PhoneCall className="h-5 w-5" />
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <PhoneCall className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">সরাসরি সিরিয়াল</h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">চেম্বার ও হাসপাতাল হটলাইন</p>
+              <h2 className="text-[10px] sm:text-sm font-bold text-foreground">সরাসরি সিরিয়াল</h2>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">চেম্বার ও হাসপাতাল হটলাইন</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <HeartHandshake className="h-5 w-5" />
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <HeartHandshake className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold text-foreground">স্থানীয় রেফারেল সুবিধা</h2>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">ফেনী সদর পার্টনার সেন্টারে ১০-৩০% ছাড়</p>
+              <h2 className="text-[10px] sm:text-sm font-bold text-foreground">রেফারেল সুবিধা</h2>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">ফেনী সদর সেন্টারে ১০-৩০% ছাড়</p>
             </div>
           </div>
         </div>

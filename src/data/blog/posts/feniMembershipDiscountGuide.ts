@@ -29,7 +29,7 @@ export const FENI_HEALTH_CLUB_MEMBERSHIP_DISCOUNT_GUIDE: BlogPost = {
     roleEn: "Health Club Patient Advocacy & Healthcare Policy Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/best-10-hospitals-feni.webp",
+  coverImage: "/images/blog/best-10-hospitals-in-feni.webp",
   coverImageAlt:
     "Feni Health Club Membership Card and Hospital Discount Guide 2026",
   tags: [

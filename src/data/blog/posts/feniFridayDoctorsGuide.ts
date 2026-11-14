@@ -30,7 +30,7 @@ export const FENI_FRIDAY_DOCTORS_GUIDE: BlogPost = {
     specialtyBn: "ক্লিনিক্যাল গাইডলাইন ও উইকেন্ড স্বাস্থ্য তথ্য",
     reviewDateBn: "৩১ অক্টোবর ২০২৬",
   },
-  coverImage: "/images/blog/best-doctors-feni.webp",
+  coverImage: "/images/blog/best-doctors-in-feni.webp",
   coverImageAlt: "Friday Doctor Chambers in Feni - Visiting Specialist Directory 2026",
   tags: [
     "শুক্রবার ফেনীতে ডাক্তার তালিকা",

@@ -18,6 +18,7 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 import { getDepartmentSeoConfig, getAllDepartmentSlugs, DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 import { generateConsultantDepartmentJsonLd, getHighDensityDepartmentFaqs } from "../../utils/consultantJsonLd";
 import { resolveCanonicalDepartmentSlug, DEPARTMENT_SLUG_ALIASES } from "@/data/doctorSlugAliases";
+import { fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 import { DepartmentIntroCapsule } from "./components/DepartmentIntroCapsule";
 import { DepartmentChamberBookingGuide } from "./components/DepartmentChamberBookingGuide";
 
@@ -63,14 +64,14 @@ export async function generateMetadata({ params }: PageProps) {
 
   const canonicalUrl = `${SITE_URL}/consultants/department/${deptSeo.slug}`;
 
-  // Hybrid Bilingual Title: Combines primary Bengali search query with high-volume English specialty & location intent
-  // e.g. "ফেনী মেডিসিন বিশেষজ্ঞ ডাক্তার তালিকা | Best Medicine Specialist Doctors in Feni | সিরিয়াল ২০২৬"
-  const cleanBnPrefix = deptSeo.metaTitleBn.split(" | ")[0].replace(/\s*-\s*হেলথ ক্লাব\s*$/i, "").trim();
-  const cleanEnPart = deptSeo.metaTitleEn
-    ? deptSeo.metaTitleEn.replace(/\s*-\s*Health Club\s*$/i, "").split(" | ")[0].trim()
-    : `Best ${deptSeo.nameEn} in Feni`;
+  // Hybrid Bilingual Title strictly <= 60 characters:
+  // e.g. "ফেনী মেডিসিন ডাক্তার তালিকা ২০২৬ | Medicine Doctors Feni"
+  const deptBnName = deptSeo.nameBn.split(" ও ")[0].trim();
+  const deptEnName = deptSeo.nameEn.split(" & ")[0].trim();
 
-  const pageTitle = `${cleanBnPrefix} | ${cleanEnPart} | সিরিয়াল ২০২৬`;
+  const c1 = `ফেনী ${deptBnName} ডাক্তার তালিকা ২০২৬ | ${deptEnName} Doctors Feni`;
+  const c2 = `ফেনী ${deptBnName} ডাক্তার তালিকা | ${deptEnName} Doctors in Feni`;
+  const pageTitle = c1.length <= 60 ? c1 : c2.length <= 60 ? c2 : fitMetaTitle(c1, 60);
 
   // Hybrid Description: Bengali core + English search intent snippet
   const pageDesc = deptSeo.metaDescriptionEn
@@ -195,34 +196,34 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
         </div>
 
         {/* Highlight Feature Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5" />
+        <div className="grid grid-cols-3 sm:grid-cols-3 gap-1.5 sm:gap-4 max-w-4xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <div className="text-xs sm:text-sm font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</div>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">বিএমডিসি নিবন্ধিত অভিজ্ঞ চিকিৎসক</p>
+              <div className="text-[10px] sm:text-sm font-bold text-foreground">যাচাইকৃত বিশেষজ্ঞ</div>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">বিএমডিসি নিবন্ধিত অভিজ্ঞ চিকিৎসক</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <PhoneCall className="h-5 w-5" />
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <PhoneCall className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <div className="text-xs sm:text-sm font-bold text-foreground">সরাসরি সিরিয়াল</div>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">চেম্বারে সরাসরি সিরিয়াল কল সুবিধা</p>
+              <div className="text-[10px] sm:text-sm font-bold text-foreground">সরাসরি সিরিয়াল</div>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">চেম্বারে সরাসরি সিরিয়াল কল সুবিধা</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
-            <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <HeartHandshake className="h-5 w-5" />
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1 sm:gap-3 p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-card border border-border/80 shadow-xs">
+            <div className="h-6 w-6 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <HeartHandshake className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <div className="text-xs sm:text-sm font-bold text-foreground">মেম্বার বিশেষ ছাড়</div>
-              <p className="text-[11px] sm:text-xs text-muted-foreground">১০-৩০% মেম্বার ছাড় টেস্ট ও ল্যাবে</p>
+              <div className="text-[10px] sm:text-sm font-bold text-foreground">মেম্বার বিশেষ ছাড়</div>
+              <p className="text-[11px] sm:text-xs text-muted-foreground hidden sm:block">১০-৩০% মেম্বার ছাড় টেস্ট ও ল্যাবে</p>
             </div>
           </div>
         </div>

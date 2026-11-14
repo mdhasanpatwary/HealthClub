@@ -29,7 +29,7 @@ export const FENI_ICU_CCU_NICU_GUIDE: BlogPost = {
     roleEn: "Health Club Critical Care & Clinical Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-icu-ccu-nicu-bed-charges.webp",
+  coverImage: "/images/blog/feni-icu-ccu-nicu-bed-charges-and-facilities-guide.webp",
   coverImageAlt:
     "Feni ICU, CCU and NICU Bed Charges and Facilities Guide 2026 - Health Club",
   tags: [

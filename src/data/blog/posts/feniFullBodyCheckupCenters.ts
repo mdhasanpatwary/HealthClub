@@ -171,7 +171,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% বিশেষ ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "pacific-health-care-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 2,
@@ -217,7 +217,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% বিশেষ ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "life-care-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 3,
@@ -263,7 +263,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% বিশেষ ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "imperial-neurocare-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 4,
@@ -309,7 +309,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% বিশেষ ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "feni-max-diagnostic-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 5,
@@ -346,7 +346,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "রেগুলার রেট",
     partnerDiscountEn: "Regular Market Rate",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 6,
@@ -383,7 +383,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "রেগুলার রেট",
     partnerDiscountEn: "Regular Market Rate",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 7,
@@ -417,7 +417,7 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "রেগুলার রেট",
     partnerDiscountEn: "Regular Market Rate",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
   {
     rank: 8,
@@ -453,6 +453,6 @@ export const FENI_FULL_BODY_CHECKUP_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "সরকারি টিকিট",
     partnerDiscountEn: "Govt Subsidized",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
   },
 ];

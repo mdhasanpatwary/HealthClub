@@ -189,7 +189,7 @@ export const PILES_BLEEDING_COLORECTAL_SURGEON_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "০৫ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/laser-piles-fissure-fistula-feni.webp",
+  coverImage: "/images/blog/laser-piles-fissure-fistula-treatment-cost-in-feni.webp",
   coverImageAlt:
     "Best Piles Arsh Orish Colorectal Surgeons in Feni 2026 - Chamber Schedule & Serial Hotline",
   tags: [

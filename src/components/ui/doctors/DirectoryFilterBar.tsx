@@ -2,22 +2,19 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import {
-  Search, X, MapPin, Stethoscope,
-  Sparkles, RotateCcw, LayoutGrid
-} from "lucide-react";
+import { Search, X, Sparkles, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
   DEPARTMENTS,
   POPULAR_SYMPTOM_CHIPS,
   PopularSymptomChip,
 } from "@/components/consultants/consultantData";
-import { FENI_UPAZILAS, getUpazilaLabel } from "@/data/feniLocations";
+import { getUpazilaLabel } from "@/data/feniLocations";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { toBanglaNums } from "@/lib/utils";
 import { DoctorDayFilter, getDoctorDayFilterLabel } from "@/lib/dateUtils";
 import { AllDepartmentsModal } from "./AllDepartmentsModal";
-import { DayScheduleFilter } from "./DayScheduleFilter";
+import { UnifiedFilterTabs } from "./UnifiedFilterTabs";
 
 interface DirectoryFilterBarProps {
   searchQuery: string;
@@ -46,16 +43,6 @@ interface DirectoryFilterBarProps {
   isLocationPage?: boolean;
 }
 
-const PRIMARY_DEPT_IDS = [
-  "all",
-  "medicine",
-  "gynecology",
-  "pediatrics",
-  "cardiology",
-  "orthopedics",
-  "diabetes",
-];
-
 export function DirectoryFilterBar({
   searchQuery,
   onSearchChange,
@@ -80,6 +67,9 @@ export function DirectoryFilterBar({
   isDepartmentPage = false,
 }: DirectoryFilterBarProps) {
   const [isDeptModalOpen, setIsDeptModalOpen] = useState(false);
+  const [activeFilterTab, setActiveFilterTab] = useState<"dept" | "upazila" | "day">(
+    isDepartmentPage ? "upazila" : "dept"
+  );
 
   // Check if any filter is active
   const hasActiveFilters =
@@ -100,9 +90,9 @@ export function DirectoryFilterBar({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* Search Input & Today Toggle Card */}
-      <div className="bg-card border border-border/80 rounded-3xl p-3 sm:p-4 shadow-xs space-y-3">
+      <div className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 shadow-xs space-y-2.5 sm:space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           {/* Main Search Input */}
           <div className="relative flex-1">
@@ -187,154 +177,28 @@ export function DirectoryFilterBar({
         </div>
       </div>
 
-      {/* Chamber Schedule Day-of-Week Quick Filter Bar */}
-      {selectedDay !== undefined && onSelectDay && dayCounts && (
-        <DayScheduleFilter
-          selectedDay={selectedDay}
-          onSelectDay={onSelectDay}
-          dayCounts={dayCounts}
-          todayDayIndex={todayDayIndex ?? 0}
-          todayNameBn={todayNameBn}
-        />
-      )}
-
-      {/* Specialty Department Crawlable Links Bar */}
-      {!isDepartmentPage && (
-        <div className="bg-card/70 border border-border/70 rounded-2xl p-3 sm:p-3.5 space-y-2">
-          <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-              <Stethoscope className="h-3.5 w-3.5 text-primary" />
-              <span>বিভাগ অনুযায়ী ডাক্তার তালিকা</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsDeptModalOpen(true)}
-              className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span>সকল বিভাগ ({DEPARTMENTS.length - 1})</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 sm:pb-0 scrollbar-none sm:flex-wrap">
-            {PRIMARY_DEPT_IDS.map((deptId) => {
-              const dept = DEPARTMENTS.find((d) => d.id === deptId);
-              if (!dept) return null;
-              const isSelected = selectedDept === deptId;
-              const count = departmentCounts[deptId] || 0;
-              const href =
-                deptId === "all" || deptId === "other"
-                  ? "/consultants"
-                  : `/consultants/department/${deptId}`;
-
-              return (
-                <Link
-                  key={deptId}
-                  href={href}
-                  prefetch={false}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                    isSelected
-                      ? "bg-secondary text-white shadow-xs ring-2 ring-secondary/20"
-                      : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60"
-                  }`}
-                >
-                  <span>{dept.labelBn}</span>
-                  {count > 0 && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        isSelected
-                          ? "bg-white/20 text-white"
-                          : "bg-background text-muted-foreground"
-                      }`}
-                    >
-                      {toBanglaNums(count)}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-
-            <button
-              type="button"
-              onClick={() => setIsDeptModalOpen(true)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-primary/10 text-primary hover:bg-primary/20 border border-primary/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <LayoutGrid className="h-3 w-3" />
-              <span>আরও বিভাগ...</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Upazila / Location Crawlable Links Bar */}
-      <div className="bg-card/70 border border-border/70 rounded-2xl p-3 sm:p-3.5 space-y-2">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-primary" />
-            <span>উপজেলা / এলাকা অনুযায়ী খুঁজুন</span>
-          </span>
-          {selectedUpazila !== "all" && (
-            <Link
-              href="/consultants"
-              prefetch={false}
-              className="text-xs text-primary hover:underline font-semibold"
-            >
-              সকল এলাকা
-            </Link>
-          )}
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 sm:pb-0 scrollbar-none sm:flex-wrap">
-          {FENI_UPAZILAS.map((upz) => {
-            const isSelected = selectedUpazila === upz.id;
-            const count = upazilaCounts[upz.id] || 0;
-            const href =
-              upz.id === "all" ? "/consultants" : `/consultants/location/${upz.id}`;
-            const pillClass = `flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              isSelected
-                ? "bg-primary text-white shadow-xs ring-2 ring-primary/20"
-                : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60"
-            }`;
-
-            if (isDepartmentPage) {
-              return (
-                <button
-                  key={upz.id}
-                  type="button"
-                  onClick={() => onUpazilaChange(upz.id)}
-                  className={pillClass}
-                >
-                  <MapPin className={`h-3 w-3 ${isSelected ? "text-white" : "text-primary"}`} />
-                  <span>{upz.nameBn}</span>
-                  {count > 0 && (
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${isSelected ? "bg-white/30 text-white" : "bg-background text-muted-foreground"}`}>
-                      {toBanglaNums(count)}
-                    </span>
-                  )}
-                </button>
-              );
-            }
-
-            return (
-              <Link key={upz.id} href={href} prefetch={false} className={pillClass}>
-                <MapPin className={`h-3 w-3 ${isSelected ? "text-white" : "text-primary"}`} />
-                <span>{upz.nameBn}</span>
-                {count > 0 && (
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${isSelected ? "bg-white/30 text-white" : "bg-background text-muted-foreground"}`}>
-                    {toBanglaNums(count)}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+      {/* Unified Tabbed Filter Hub (বিভাগ, এলাকা ও চেম্বার দিন - Single Sleek Compact Bar) */}
+      <UnifiedFilterTabs
+        activeFilterTab={activeFilterTab}
+        setActiveFilterTab={setActiveFilterTab}
+        isDepartmentPage={isDepartmentPage}
+        selectedDept={selectedDept}
+        departmentCounts={departmentCounts}
+        selectedUpazila={selectedUpazila}
+        onUpazilaChange={onUpazilaChange}
+        upazilaCounts={upazilaCounts}
+        selectedDay={selectedDay}
+        onSelectDay={onSelectDay}
+        dayCounts={dayCounts}
+        todayDayIndex={todayDayIndex}
+        onOpenDeptModal={() => setIsDeptModalOpen(true)}
+      />
 
       {/* Active Filters Summary & Results Counter */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-1 text-xs">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="font-bold text-foreground">
-            মোট <span className="text-primary font-extrabold text-sm">{toBanglaNums(totalFilteredCount)}</span> জন ডাক্তার
+          <span className="font-bold text-foreground text-[11px] sm:text-xs">
+            মোট <span className="text-primary font-extrabold text-xs sm:text-sm">{toBanglaNums(totalFilteredCount)}</span> জন ডাক্তার
           </span>
 
           {/* Active Filter Dismiss Chips */}

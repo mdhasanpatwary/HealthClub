@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Stethoscope, ArrowRight, Activity, ShieldCheck, Microscope, Sparkles } from "lucide-react";
+import { Stethoscope, ArrowRight, Activity, ShieldCheck, Microscope } from "lucide-react";
 import { Doctor, Partner } from "@/services/db";
 import { DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 

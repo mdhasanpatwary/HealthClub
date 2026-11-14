@@ -287,7 +287,7 @@ export default function DoctorDirectory({
   const deptSeo = getDepartmentSeoConfig(selectedDept);
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-4 sm:space-y-8">
       {/* Screen Reader Live Announcement */}
       <div aria-live="polite" role="status" aria-atomic="true" className="sr-only">
         {`${toBanglaNums(filteredDoctors.length)} জন ডাক্তার পাওয়া গেছে`}

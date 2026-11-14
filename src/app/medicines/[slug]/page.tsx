@@ -7,7 +7,7 @@ import {
   getRelatedMedicinesAction,
 } from "@/app/actions/medicineActions";
 import { resolveCanonicalMedicineSlug, MEDICINE_SLUG_ALIASES } from "@/data/medicineSlugAliases";
-import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
+import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
 import { MedicineDosageTable } from "../components/MedicineDosageTable";
 import { MedicineSideEffectsSection } from "../components/MedicineSideEffectsSection";
@@ -66,9 +66,18 @@ export async function generateMetadata({ params }: MedicinePageProps) {
     ? cleanGenericEn
     : `${primaryBrandEn} (${cleanGenericEn})`;
 
-  // Mandatory 3-Part Bilingual Title Formula:
-  // [ওষুধের নাম] কিসের ওষুধ ও খাবার নিয়ম | [Medicine Name in English] [পার্শ্বপ্রতিক্রিয়া ও সঠিক ডোজ]
-  const metaTitle = `${primaryBrandBn} কিসের ওষুধ ও খাবার নিয়ম | ${titleEnPart} [পার্শ্বপ্রতিক্রিয়া ও সঠিক ডোজ]`;
+  // Concise 3-Part Bilingual Title Formula strictly <= 60 characters:
+  const candidate1 = `${primaryBrandBn} খাওয়ার নিয়ম ও ডোজ | ${primaryBrandEn}`;
+  const candidate2 = `${primaryBrandBn} কিসের ওষুধ ও নিয়ম | ${primaryBrandEn}`;
+  const candidate3 = `${primaryBrandBn} খাওয়ার সঠিক নিয়ম | ${primaryBrandEn}`;
+
+  const metaTitle = candidate1.length <= 60
+    ? candidate1
+    : candidate2.length <= 60
+    ? candidate2
+    : candidate3.length <= 60
+    ? candidate3
+    : fitMetaTitle(`${primaryBrandBn} খাওয়ার নিয়ম | ${primaryBrandEn}`, 60);
 
   const rawDesc = `${primaryBrandBn} (${titleEnPart}) কিসের ওষুধ, খাওয়ার নিয়ম, বয়স ভিত্তিক সঠিক ডোজ, পার্শ্বপ্রতিক্রিয়া ও গর্ভকালীন সতর্কতা গাইড। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।`;
   const metaDesc = fitMetaDescription(rawDesc, 140, 155);

@@ -26,7 +26,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
 
 export async function generateMetadata() {
-  const title = "ফেনী জরুরি স্বাস্থ্য সেবা ও মেডিকেল সহায়তা | 24/7 Emergency Services in Feni";
+  const title = "ফেনী জরুরি স্বাস্থ্য সেবা | 24/7 Emergency Services Feni";
   const description = "ফেনী জরুরি স্বাস্থ্য সেবা (Emergency Services in Feni): রক্তদাতা, ২৪/৭ অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার ও সদর হাসপাতাল জরুরি বিভাগের সরাসরি হটলাইন।";
   const canonicalUrl = `${SITE_URL}/emergency`;
 

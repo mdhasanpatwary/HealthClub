@@ -168,7 +168,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "pacific-health-care-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Pacific Health Care Centre Feni SSK Road",
   },
   {
@@ -212,7 +212,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "life-care-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Life Care Diagnostic Center Feni Grand Trunk Road",
   },
   {
@@ -255,7 +255,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "imperial-neurocare-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Imperial Neurocare and Diagnostic Trunk Road Feni",
   },
   {
@@ -298,7 +298,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "feni-max-diagnostic-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Feni Max Diagnostic Centre SSK Road Feni",
   },
   {
@@ -341,7 +341,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "al-aqsa-hospital-feni",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Al-Aqsa Hospital SSK Road Feni",
   },
   {
@@ -383,7 +383,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "প্রযোজ্য নয়",
     partnerDiscountEn: "Not Applicable",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Popular Diagnostic Center Feni SSK Road",
   },
   {
@@ -425,7 +425,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "প্রযোজ্য নয়",
     partnerDiscountEn: "Not Applicable",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "LabAid Diagnostic Grand Trunk Road Feni",
   },
   {
@@ -467,7 +467,7 @@ export const FENI_BIOPSY_FNAC_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerStatus: false,
     partnerDiscountBn: "সরকারি সেবা",
     partnerDiscountEn: "Govt Subsidized",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Feni 250 Bed District Sadar Hospital",
   },
 ];

@@ -31,7 +31,7 @@ export const KIDNEY_DISEASE_DIET_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৫ নভেম্বর, ২০২৬",
   },
-  coverImage: "/images/blog/best-kidney-doctors-feni.webp",
+  coverImage: "/images/blog/best-kidney-doctors-in-feni.webp",
   coverImageAlt:
     "Kidney Disease Renal Diet Chart Creatinine Control Meal Schedule Bangladesh 2026",
   tags: [

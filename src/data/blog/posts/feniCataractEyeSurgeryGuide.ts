@@ -29,7 +29,7 @@ export const FENI_CATARACT_EYE_SURGERY_GUIDE: BlogPost = {
     roleEn: "Health Club Ophthalmology & Surgery Desk",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/best-eye-specialists-feni.webp",
+  coverImage: "/images/blog/best-eye-specialists-in-feni.webp",
   coverImageAlt:
     "Cataract Surgery Cost and Foldable IOL Lens Prices in Bangladesh and Feni Sadar 2026",
   tags: [

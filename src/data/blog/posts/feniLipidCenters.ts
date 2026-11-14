@@ -168,7 +168,7 @@ export const FENI_LIPID_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "pacific-health-care-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Pacific Health Care SSK Road Feni",
   },
   {
@@ -211,7 +211,7 @@ export const FENI_LIPID_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "life-care-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Life Care Diagnostic Grand Trunk Road Feni",
   },
   {
@@ -254,7 +254,7 @@ export const FENI_LIPID_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "imperial-neurocare-diagnostic-center",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Imperial Neurocare Trunk Road Feni",
   },
   {
@@ -295,7 +295,7 @@ export const FENI_LIPID_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "feni-max-diagnostic-centre",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Feni Max Diagnostic Trunk Road Feni",
   },
   {
@@ -336,7 +336,7 @@ export const FENI_LIPID_CENTERS: DiagnosticCenterReviewItem[] = [
     partnerDiscountBn: "১০-৩০% মেম্বার ছাড়",
     partnerDiscountEn: "10-30% Member Discount",
     partnerProfileSlug: "al-aqsa-hospital-feni",
-    imageUrl: "/images/blog/best-diagnostic-centers-feni.webp",
+    imageUrl: "/images/blog/best-diagnostic-centers-in-feni.webp",
     mapQuery: "Al-Aqsa Hospital Trunk Road Feni",
   },
 ];

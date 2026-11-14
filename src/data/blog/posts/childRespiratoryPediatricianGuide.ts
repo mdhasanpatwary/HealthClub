@@ -100,7 +100,7 @@ export const CHILD_RESPIRATORY_PEDIATRICIAN_GUIDE: BlogPost = {
     specialtyBn: "স্বাস্থ্যসেবা তথ্য সংকলন ও এডিটোরিয়াল রিভিউ",
     reviewDateBn: "৩১ অক্টোবর, ২০২৬",
   },
-  coverImage: "/images/blog/best-child-specialists-feni.webp",
+  coverImage: "/images/blog/best-child-specialists-in-feni.webp",
   coverImageAlt:
     "Child Cough Breathing Difficulty and Pneumonia Pediatrician Guide Feni 2026",
   tags: [

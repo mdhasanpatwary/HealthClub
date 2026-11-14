@@ -12,8 +12,8 @@ import { generatePartnerHospitalsHubJsonLd } from "./utils/hospitalJsonLd";
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on partner updates)
 
-const PAGE_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List [১০-৩০% মেম্বার ছাড়]";
-const OG_TITLE = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা ২০২৬ | Feni Hospital & Diagnostic Center List [১০-৩০% মেম্বার ছাড়]";
+const PAGE_TITLE = "ফেনী হাসপাতাল তালিকা ২০২৬ | Feni Hospital List [১০-৩০% ছাড়]";
+const OG_TITLE = "ফেনী হাসপাতাল তালিকা ২০২৬ | Feni Hospital List [১০-৩০% ছাড়]";
 const PAGE_DESC = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (Feni Hospital & Diagnostic Center List): ফেনী সদরের পার্টনার হাসপাতাল, ল্যাব ও ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।";
 
 export async function generateMetadata() {

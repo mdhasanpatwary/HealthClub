@@ -28,7 +28,7 @@ export const PARSHURAM_FULGAZI_HEALTHCARE_GUIDE: BlogPost = {
     roleEn: "Health Club Clinical & Health Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/parshuram-fulgazi-healthcare.webp",
+  coverImage: "/images/blog/parshuram-fulgazi-healthcare-guide.webp",
   coverImageAlt: "Parshuram & Fulgazi Healthcare Guide - Health Club Feni",
   tags: [
     "পরশুরাম স্বাস্থ্য কমপ্লেক্স",

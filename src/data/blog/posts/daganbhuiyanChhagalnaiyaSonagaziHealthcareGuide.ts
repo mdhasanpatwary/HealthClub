@@ -28,7 +28,7 @@ export const DAGANBHUIYAN_CHHAGALNAIYA_SONAGAZI_HEALTHCARE_GUIDE: BlogPost = {
     roleEn: "Health Club Clinical & Health Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/daganbhuiyan-chagalnaiya-sonagazi-healthcare.webp",
+  coverImage: "/images/blog/daganbhuiyan-chagalnaiya-sonagazi-healthcare-guide.webp",
   coverImageAlt: "Daganbhuiyan, Chhagalnaiya & Sonagazi Healthcare Guide - Health Club Feni",
   tags: [
     "দাগনভূঞা ডাক্তার তালিকা",

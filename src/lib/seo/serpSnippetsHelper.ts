@@ -65,24 +65,14 @@ export function fitMetaDescription(text: string, min = 140, max = 155): string {
     }
   }
 
-  if (cleaned.length >= min && cleaned.length <= max) {
-    return cleaned;
-  }
-
-  // If too long, trim cleanly
-  if (cleaned.length > max) {
-    cleaned = trimToMax(cleaned, min, max);
-  }
+  if (cleaned.length >= min && cleaned.length <= max) return cleaned;
+  if (cleaned.length > max) cleaned = trimToMax(cleaned, min, max);
 
   // Fine-tuning pads if still slightly below min
   const finePads = [
-    " বিস্তারিত তথ্য জেনে সরাসরি সিরিয়াল নিন।",
-    " বিস্তারিত জানতে হটলাইনে কল করুন।",
-    " সরাসরি সিরিয়াল পেতে কল করুন।",
-    " সরাসরি হটলাইনে কল করুন।",
-    " হটলাইনে কল করুন।",
-    " বিস্তারিত জানুন।",
-    " কল করুন।",
+    " বিস্তারিত তথ্য জেনে সরাসরি সিরিয়াল নিন।", " বিস্তারিত জানতে হটলাইনে কল করুন।",
+    " সরাসরি সিরিয়াল পেতে কল করুন।", " সরাসরি হটলাইনে কল করুন।",
+    " হটলাইনে কল করুন।", " বিস্তারিত জানুন।", " কল করুন।",
   ];
 
   if (cleaned.length < min) {
@@ -103,8 +93,35 @@ export function fitMetaDescription(text: string, min = 140, max = 155): string {
 }
 
 /**
- * 1. Systematic Doctor Profile Meta Title (Bilingual + High-CTR Hook):
- * Pattern: [ডাক্তারের নাম] ([Dr. English Name]) - [স্পেশালিটি] ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬
+ * Constrains a meta title to <= max characters (default 60) for optimal Google & Ahrefs display,
+ * trimming cleanly at delimiter or word boundaries.
+ */
+export function fitMetaTitle(title: string, max = 60): string {
+  const cleaned = title.replace(/\s+/g, " ").trim();
+  if (cleaned.length <= max) return cleaned;
+
+  const slice = cleaned.slice(0, max);
+  const lastDelimiter = Math.max(
+    slice.lastIndexOf("|"),
+    slice.lastIndexOf("["),
+    slice.lastIndexOf("-"),
+    slice.lastIndexOf("(")
+  );
+  if (lastDelimiter >= 35) {
+    return slice.slice(0, lastDelimiter).trim();
+  }
+
+  const lastSpace = slice.lastIndexOf(" ");
+  if (lastSpace >= 30) {
+    return slice.slice(0, lastSpace).replace(/[,:; \-|]+$/, "").trim();
+  }
+
+  return slice.replace(/[,:; \-|]+$/, "").trim();
+}
+
+/**
+ * 1. Systematic Doctor Profile Meta Title (Bilingual + High-CTR Hook <= 60 chars):
+ * Pattern: [ডাক্তারের নাম] ([English]) - [স্পেশালিটি] | সিরিয়াল
  */
 export function formatDoctorMetaTitle(
   name: string,
@@ -114,9 +131,13 @@ export function formatDoctorMetaTitle(
 ): string {
   void consultationFee;
   const cleanName = (name || "").trim();
-  const cleanSpecialty = (specialty || "").trim();
-  let cleanNameEn = (nameEn || "").trim();
+  let cleanSpecialty = (specialty || "").split(",")[0].trim();
+  cleanSpecialty = cleanSpecialty
+    .replace(/\s+ও\s+.*$/, "")
+    .replace(/\s+স্পেশালিস্ট.*$/, " বিশেষজ্ঞ")
+    .trim();
 
+  let cleanNameEn = (nameEn || "").trim();
   if (!cleanNameEn) {
     const strippedBn = stripDoctorPrefixBn(cleanName);
     const transliterated = transliterateBnToEn(strippedBn);
@@ -125,12 +146,24 @@ export function formatDoctorMetaTitle(
     }
   }
 
-  // Bilingual pairing: preserves English transliteration for English search queries
   const enTag = cleanNameEn && !cleanName.toLowerCase().includes(cleanNameEn.toLowerCase())
     ? ` (${cleanNameEn})`
     : " (Doctor in Feni)";
 
-  return `${cleanName}${enTag} - ${cleanSpecialty} ফেনী | চেম্বার, ভিজিট ফি ও সিরিয়াল নম্বর ২০২৬`;
+  const c1 = `${cleanName}${enTag} - ${cleanSpecialty} | সিরিয়াল`;
+  if (c1.length <= 60) return c1;
+
+  const c2 = `${cleanName}${enTag} | ${cleanSpecialty}, ফেনী`;
+  if (c2.length <= 60) return c2;
+
+  const shortEn = cleanNameEn ? cleanNameEn.split(" ").slice(0, 2).join(" ") : "Feni";
+  const c3 = `${cleanName} (${shortEn}) | ${cleanSpecialty}, ফেনী`;
+  if (c3.length <= 60) return c3;
+
+  const c4 = `${cleanName} | ${shortEn} - ${cleanSpecialty}`;
+  if (c4.length <= 60) return c4;
+
+  return fitMetaTitle(`${cleanName} (${shortEn}) | ফেনী চেম্বার ও সিরিয়াল`, 60);
 }
 
 /**
@@ -191,8 +224,8 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
 }
 
 /**
- * 3. Systematic Hospital Directory Meta Title (Bilingual + High-CTR Bracket):
- * Pattern: [হাসপাতালের নাম] ফেনী | [English Name] - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]
+ * 3. Systematic Hospital Directory Meta Title (Bilingual + High-CTR Bracket <= 60 chars):
+ * Pattern: [হাসপাতালের নাম] | [English Name] [১০-৩০% ছাড়]
  */
 export function formatPartnerMetaTitle(partner: {
   name: string;
@@ -211,10 +244,22 @@ export function formatPartnerMetaTitle(partner: {
     cleanNameEn = matchedDir?.nameEn || "";
   }
 
-  const enPart = cleanNameEn || `${cleanName} Feni`;
+  const shortEn = cleanNameEn
+    ? cleanNameEn.replace(/\s+Feni.*$/i, "").replace(/\s+(Hospital|Diagnostic Center|Clinic|Pharmacy).*$/i, "").trim()
+    : "Feni";
+
   const partnerDisplayName = cleanName.startsWith("ফেনী") ? cleanName : `${cleanName} ফেনী`;
 
-  return `${partnerDisplayName} | ${enPart} - ডাক্তার তালিকা ও টেস্ট ফি [১০-৩০% মেম্বার ছাড়]`;
+  const c1 = `${cleanName} | ${cleanNameEn || shortEn} [১০-৩০% ছাড়]`;
+  if (c1.length <= 60) return c1;
+
+  const c2 = `${cleanName} | ${shortEn} [১০-৩০% ছাড়]`;
+  if (c2.length <= 60) return c2;
+
+  const c3 = `${cleanName} | ${shortEn} - ডাক্তার ও টেস্ট ফি`;
+  if (c3.length <= 60) return c3;
+
+  return fitMetaTitle(`${partnerDisplayName} | ${shortEn} [১০-৩০% ছাড়]`, 60);
 }
 
 /**
@@ -344,21 +389,14 @@ export function extractDiagnosticTestName(post: BlogPost): { bn: string; en: str
 }
 
 /**
- * 5. Systematic Blog Meta Title (Bilingual + High-CTR Bracket):
- * Pattern: [বাংলা বিষয়] খরচ কত ২০২৬ | [English Keywords Price in Bangladesh & Feni] [ল্যাব তালিকা]
+ * 5. Systematic Blog Meta Title (Bilingual + High-CTR Hook <= 60 chars):
+ * Pattern: [বাংলা বিষয়] খরচ ২০২৬ | [English Topic] Price [ল্যাব তালিকা]
  */
 export function formatBlogMetaTitle(post: BlogPost): string {
   const cleanTitleBn = (post.titleBn || "")
     .replace(/\s*[|\-–]\s*হেলথ ক্লাব.*$/i, "")
     .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
     .trim();
-
-  // If titleBn already contains both Bengali and English alongside bracket hook, return directly
-  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(cleanTitleBn);
-  const hasBracketInTitle = /\[.+\]/.test(cleanTitleBn);
-  if (hasEnglishInTitle && hasBracketInTitle) {
-    return cleanTitleBn;
-  }
 
   const cleanTitleEn = (post.titleEn || "")
     .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
@@ -367,22 +405,34 @@ export function formatBlogMetaTitle(post: BlogPost): string {
     .split(":")[0]
     .trim();
 
-  // Diagnostic Guides: [বাংলা টেস্ট] খরচ কত ২০২৬ | [English Topic] Price in Bangladesh & Feni [ল্যাব তালিকা]
+  // Diagnostic Guides
   if (post.category === "diagnostic-guide" && !post.slug.includes("diagnostic-centers")) {
     const testNames = extractDiagnosticTestName(post);
     const rawEnTopic = cleanTitleEn
       ? cleanTitleEn.replace(/\s+in\s+.*$/i, "").replace(/\s+Price.*$/i, "").trim()
       : testNames.en.replace(/\s+Price\s+in\s+.*$/i, "").replace(/\s+in\s+.*$/i, "").trim();
-    return `${testNames.bn} খরচ কত ২০২৬ | ${rawEnTopic} Price in Bangladesh & Feni [ল্যাব তালিকা]`;
+
+    const c1 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price [ল্যাব তালিকা]`;
+    if (c1.length <= 60) return c1;
+
+    const c2 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price in Feni`;
+    if (c2.length <= 60) return c2;
+
+    const c3 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price`;
+    if (c3.length <= 60) return c3;
+
+    return fitMetaTitle(`${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price`, 60);
   }
 
   // Other Blog Guides: preserve bilingual pairing
+  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(cleanTitleBn);
   if (!hasEnglishInTitle && cleanTitleEn) {
-    const primaryBnPart = cleanTitleBn.split(/[:|।]/)[0].trim();
-    return `${primaryBnPart} | ${cleanTitleEn}`;
+    const shortEn = cleanTitleEn.split(" ").slice(0, 3).join(" ");
+    const c1 = `${cleanTitleBn} | ${shortEn}`;
+    if (c1.length <= 60) return c1;
   }
 
-  return cleanTitleBn;
+  return fitMetaTitle(cleanTitleBn, 60);
 }
 
 /**

@@ -27,7 +27,7 @@ export const FENI_NORMAL_DELIVERY_AND_CESAREAN_COST_GUIDE: BlogPost = {
     roleEn: "Health Club Maternal & Clinical Research",
     avatarUrl: "/images/member-card-logo.webp",
   },
-  coverImage: "/images/blog/feni-normal-delivery-cesarean-cost.webp",
+  coverImage: "/images/blog/feni-normal-delivery-and-cesarean-cost-guide.webp",
   coverImageAlt: "Feni Normal Delivery and Cesarean Cost Guide 2026 - Health Club",
   tags: [
     "ফেনীতে নরমাল ডেলিভারি ক্লিনিক",
