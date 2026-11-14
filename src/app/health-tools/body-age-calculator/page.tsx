@@ -17,6 +17,8 @@ import {
   BODY_AGE_FAQS,
 } from "./bodyAgeSeo";
 
+export const revalidate = false; // Pure static SSG (zero ISR writes)
+
 export const metadata: Metadata = {
   title: "লাইফস্টাইল বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni [মজার কুইজ ও ফটো কার্ড ২০২৬]",
   description:
@@ -200,6 +202,7 @@ export default function BodyAgeCalculatorPage() {
             </p>
             <div className="pt-1">
               <Link
+                prefetch={false}
                 href="/pricing"
                 className={buttonVariants({ variant: "default", size: "sm" })}
               >
@@ -241,6 +244,7 @@ export default function BodyAgeCalculatorPage() {
           <p>
             মেডিকেল তথ্য পর্যালোচনা করেছেন:{" "}
             <Link
+              prefetch={false}
               href="/about-us"
               className="font-bold text-foreground hover:text-primary transition-colors"
             >

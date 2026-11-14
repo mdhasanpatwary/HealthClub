@@ -184,6 +184,7 @@ export default function BmiCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/medicine"
             className={buttonVariants({
               size: "lg",

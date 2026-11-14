@@ -33,6 +33,7 @@ export function FirstAidDoctorReviewerCard() {
 
         {/* Editorial Policy Badge */}
         <Link
+          prefetch={false}
           href="/editorial-policy"
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-card border border-border/70 hover:bg-muted text-foreground transition-colors shrink-0"
         >

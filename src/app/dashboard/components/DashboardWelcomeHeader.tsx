@@ -140,6 +140,7 @@ export function DashboardWelcomeHeader({
               </div>
             </div>
             <Link
+              prefetch={false}
               href={`/register/payment?memberId=${user.id}`}
               className={cn(
                 buttonVariants({ size: "sm" }),
@@ -179,6 +180,7 @@ export function DashboardWelcomeHeader({
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/dashboard/renew"
             className={cn(buttonVariants({ variant: "destructive", size: "sm" }), "shrink-0")}
           >
@@ -194,6 +196,7 @@ export function DashboardWelcomeHeader({
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/dashboard/renew"
             className={cn(
               buttonVariants({ size: "sm" }),

@@ -205,6 +205,7 @@ export default function TestCalculatorPage() {
                 </p>
               </div>
               <Link
+                prefetch={false}
                 href="/partner-hospitals"
                 className={buttonVariants({
                   variant: "outline",
@@ -259,6 +260,7 @@ export default function TestCalculatorPage() {
               </div>
 
               <Link
+                prefetch={false}
                 href="/membership"
                 className={buttonVariants({
                   size: "lg",

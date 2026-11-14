@@ -91,6 +91,7 @@ export default function OfflinePage() {
               className="rounded-xl border-border text-xs"
             />
             <Link
+              prefetch={false}
               href="/dashboard"
               className={cn(
                 buttonVariants({ variant: "outline", size: "sm" }),

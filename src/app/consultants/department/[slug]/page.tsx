@@ -264,6 +264,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
               </p>
             </div>
             <Link
+              prefetch={false}
               href="/partner-hospitals"
               className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
             >
@@ -350,6 +351,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
               </Link>
             ))}
             <Link
+              prefetch={false}
               href="/consultants"
               className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition-colors shadow-xs"
             >

@@ -176,6 +176,7 @@ export function LandingComparison() {
         {/* Action CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto pt-2">
           <Link
+            prefetch={false}
             href="/register?plan=free"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold text-sm shadow-md transition-all"
           >
@@ -183,6 +184,7 @@ export function LandingComparison() {
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
+            prefetch={false}
             href="/register?plan=premium"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-500/30 font-semibold text-sm transition-all"
           >

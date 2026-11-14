@@ -126,6 +126,7 @@ export default async function ConsultantsPage() {
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
             <Link
+              prefetch={false}
               href="/doctor-registration"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-xs group cursor-pointer"
             >

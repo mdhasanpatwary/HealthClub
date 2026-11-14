@@ -78,7 +78,7 @@ export default function LoginPage() {
           <div className="p-8 sm:p-10">
             {/* Logo */}
             <div className="text-center mb-8">
-              <Link href="/" className="inline-flex items-center justify-center space-x-2 group mb-5">
+              <Link prefetch={false} href="/" className="inline-flex items-center justify-center space-x-2 group mb-5">
                 <div className="relative">
                   <Heart className="h-8 w-8 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
                   <span className="absolute inset-0 h-8 w-8 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -128,6 +128,7 @@ export default function LoginPage() {
                 />
                 <div className="flex justify-end mt-1">
                   <Link
+                    prefetch={false}
                     href="/forgot-password"
                     className="text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
                   >
@@ -155,7 +156,7 @@ export default function LoginPage() {
 
             <div className="text-center text-sm text-muted-foreground border-t border-border/60 pt-5 mt-6">
               নতুন সদস্য হতে চান?{" "}
-              <Link href="/register" className="text-primary hover:text-primary-dark font-semibold transition-colors">
+              <Link prefetch={false} href="/register" className="text-primary hover:text-primary-dark font-semibold transition-colors">
                 ফ্রি রেজিস্ট্রেশন করুন →
               </Link>
             </div>

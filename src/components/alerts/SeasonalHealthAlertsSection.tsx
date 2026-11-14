@@ -120,7 +120,7 @@ export function SeasonalHealthAlertsSection({
               {/* Card Body */}
               <CardContent className="flex flex-1 flex-col justify-between p-5 space-y-4">
                 <div className="space-y-3">
-                  <Link href={alert.targetUrl} className="group">
+                  <Link prefetch={false} href={alert.targetUrl} className="group">
                     <h3 className="font-heading font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors leading-snug">
                       {alert.titleBn}
                     </h3>
@@ -166,6 +166,7 @@ export function SeasonalHealthAlertsSection({
                   </div>
 
                   <Link
+                    prefetch={false}
                     href={alert.targetUrl}
                     className={buttonVariants({
                       variant: isCritical ? "destructive" : "default",

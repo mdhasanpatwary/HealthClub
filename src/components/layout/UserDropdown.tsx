@@ -79,7 +79,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
           <>
             {user.adminRole === "shop_owner" ? (
               <DropdownMenuItem
-                render={<Link href="/admin/products" />}
+                render={<Link prefetch={false} href="/admin/products" />}
                 className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
               >
                 <ShoppingBag className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -87,7 +87,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem
-                render={<Link href="/admin" />}
+                render={<Link prefetch={false} href="/admin" />}
                 className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
               >
                 <LayoutDashboard className="h-4 w-4 text-primary" />
@@ -96,7 +96,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
             )}
             {canAccessAdminRoute(user.adminRole || "super_admin", "/admin/settings") && (
               <DropdownMenuItem
-                render={<Link href="/admin/settings" />}
+                render={<Link prefetch={false} href="/admin/settings" />}
                 className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
               >
                 <Settings className="h-4 w-4 text-primary" />
@@ -107,7 +107,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
         ) : (
           <>
             <DropdownMenuItem
-              render={<Link href="/dashboard" />}
+              render={<Link prefetch={false} href="/dashboard" />}
               onClick={handleDashboardClick}
               className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
             >
@@ -115,7 +115,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
               <span>ড্যাশবোর্ড</span>
             </DropdownMenuItem>
             <DropdownMenuItem
-              render={<Link href="/dashboard?tab=profile" />}
+              render={<Link prefetch={false} href="/dashboard?tab=profile" />}
               onClick={handleProfileClick}
               className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
             >

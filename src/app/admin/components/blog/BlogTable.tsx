@@ -121,6 +121,7 @@ export function BlogTable({ posts, onEdit, onDelete, onPreviewSeo }: BlogTablePr
                     )}
                   </Button>
                   <Link
+                    prefetch={false}
                     href={`/blog/${post.slug}`}
                     target="_blank"
                     className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-primary hover:bg-muted transition-colors"

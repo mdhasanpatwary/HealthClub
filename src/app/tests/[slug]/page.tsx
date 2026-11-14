@@ -163,6 +163,7 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
             {guideSlug && (
               <div className="pt-2">
                 <Link
+                  prefetch={false}
                   href={`/blog/${guideSlug}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                 >
@@ -306,6 +307,7 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
                 </p>
               </div>
               <Link
+                prefetch={false}
                 href={`/consultants?department=${deptSlug}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-colors shrink-0"
               >
@@ -364,6 +366,7 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
               <span>
                 মেডিকেল তথ্য পর্যালোচনা করেছেন:{" "}
                 <Link
+                  prefetch={false}
                   href="/about-us"
                   className="font-bold text-foreground hover:text-primary transition-colors underline"
                 >

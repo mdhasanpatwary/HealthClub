@@ -211,6 +211,7 @@ export function BlogManagementCard({
 
         <div className="flex items-center gap-1">
           <Link
+            prefetch={false}
             href={`/blog/${post.slug}`}
             target="_blank"
             className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"

@@ -322,6 +322,7 @@ export default function AdminDashboardPage() {
 
         <div className="flex flex-wrap gap-2 mt-1 sm:mt-0">
           <Link
+            prefetch={false}
             href="/admin/notifications"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
@@ -369,7 +370,7 @@ export default function AdminDashboardPage() {
           {quickLinks.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.href} href={item.href} className="block group">
+              <Link prefetch={false} key={item.href} href={item.href} className="block group">
                 <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-primary/40 transition-all h-full bg-card">
                   <CardContent className="p-4 flex flex-col justify-between h-full space-y-3">
                     <div className="flex items-start justify-between gap-2">

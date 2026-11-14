@@ -91,6 +91,7 @@ export default function PartnerDoctorsPage() {
       {/* Navigation Breadcrumb / Back Button */}
       <div className="flex items-center justify-between">
         <Link
+          prefetch={false}
           href="/partner/dashboard"
           className={buttonVariants({
             variant: "ghost",

@@ -149,11 +149,11 @@ export default async function DoctorRegistrationPage() {
         <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
           <ol className="flex items-center gap-1.5 flex-wrap">
             <li>
-              <Link href="/" className="hover:text-primary transition-colors">হোম</Link>
+              <Link prefetch={false} href="/" className="hover:text-primary transition-colors">হোম</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/consultants" className="hover:text-primary transition-colors">ডাক্তার তালিকা</Link>
+              <Link prefetch={false} href="/consultants" className="hover:text-primary transition-colors">ডাক্তার তালিকা</Link>
             </li>
             <li>/</li>
             <li className="text-foreground font-semibold">ডাক্তার রেজিস্ট্রেশন</li>

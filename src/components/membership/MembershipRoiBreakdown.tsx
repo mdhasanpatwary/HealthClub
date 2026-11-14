@@ -153,6 +153,7 @@ export function MembershipRoiBreakdown() {
 
         <div className="flex items-center gap-3 shrink-0">
           <Link
+            prefetch={false}
             href="/register?plan=premium"
             className={cn(
               buttonVariants({

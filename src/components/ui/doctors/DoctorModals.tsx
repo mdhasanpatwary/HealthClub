@@ -140,6 +140,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
           </div>
 
           <Link
+            prefetch={false}
             href="/membership"
             onClick={() => {
               trackEvent("membership_funnel", {

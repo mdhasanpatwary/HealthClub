@@ -430,6 +430,7 @@ export function DoctorSerialCtaCard({
           </p>
 
           <Link
+            prefetch={false}
             href="/membership"
             onClick={() => {
               trackEvent("membership_funnel", {

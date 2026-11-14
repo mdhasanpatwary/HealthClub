@@ -159,6 +159,7 @@ export function AmbulanceDirectory({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link
+            prefetch={false}
             href="/emergency/ambulances/register"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-xs transition-colors cursor-pointer"
           >

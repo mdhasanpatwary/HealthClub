@@ -294,6 +294,7 @@ export function HealthTipsTab() {
                         <TableCell className="w-[110px] text-right">
                           <div className="flex items-center justify-end gap-1">
                             <Link
+                              prefetch={false}
                               href={`/health-tips/${art.slug}`}
                               target="_blank"
                               className="p-1 rounded-md text-muted-foreground hover:text-primary hover:bg-muted/50"

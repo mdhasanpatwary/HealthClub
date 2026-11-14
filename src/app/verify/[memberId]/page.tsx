@@ -144,6 +144,7 @@ export default function VerificationPage() {
 
               <div className="pt-2">
                 <Link
+                  prefetch={false}
                   href="/"
                   className={buttonVariants({
                     variant: "outline",
@@ -206,6 +207,7 @@ export default function VerificationPage() {
               </div>
               <div className="pt-2">
                 <Link
+                  prefetch={false}
                   href="/"
                   className={buttonVariants({
                     variant: "outline",
@@ -248,6 +250,7 @@ export default function VerificationPage() {
 
             <div className="flex flex-col gap-2">
               <Link
+                prefetch={false}
                 href="/"
                 className={buttonVariants({
                   className: "w-full bg-primary hover:bg-primary-dark text-white font-semibold",
@@ -256,6 +259,7 @@ export default function VerificationPage() {
                 <span>হোম পেজে যান</span>
               </Link>
               <Link
+                prefetch={false}
                 href="/contact"
                 className={buttonVariants({
                   variant: "ghost",

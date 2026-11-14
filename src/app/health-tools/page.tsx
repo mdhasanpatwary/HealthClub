@@ -268,6 +268,7 @@ export default function HealthToolsPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/tools/test-calculator"
             className={buttonVariants({
               size: "lg",
@@ -295,6 +296,7 @@ export default function HealthToolsPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants"
             className={buttonVariants({
               size: "lg",

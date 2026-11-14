@@ -322,6 +322,7 @@ export function PregnancyDueDateTool() {
                 সাপ্তাহিক ডায়েট ও বিস্তারিত আল্ট্রাসনো ক্যালেন্ডার চান?
               </span>
               <Link
+                prefetch={false}
                 href="/health-tools/pregnancy-calculator"
                 className="text-pink-600 dark:text-pink-400 font-bold hover:underline inline-flex items-center gap-1 ml-auto"
               >

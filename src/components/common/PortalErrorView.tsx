@@ -84,6 +84,7 @@ export function PortalErrorView({
             </Button>
 
             <Link
+              prefetch={false}
               href={portalHomeHref}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
@@ -98,6 +99,7 @@ export function PortalErrorView({
           {/* Secondary Exit Link */}
           <div className="pt-3 border-t border-border/40">
             <Link
+              prefetch={false}
               href="/"
               className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
             >

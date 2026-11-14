@@ -108,6 +108,7 @@ export function BlogMobileCard({
           <span>ইনডেক্স</span>
         </Button>
         <Link
+          prefetch={false}
           href={`/blog/${post.slug}`}
           target="_blank"
           className="h-8 px-2.5 inline-flex items-center justify-center rounded-lg text-xs font-semibold text-primary hover:bg-primary/10 gap-1 transition-colors"

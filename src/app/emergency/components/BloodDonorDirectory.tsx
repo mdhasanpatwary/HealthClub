@@ -176,6 +176,7 @@ export function BloodDonorDirectory({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link
+            prefetch={false}
             href="/emergency/blood-donors/register"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
           >

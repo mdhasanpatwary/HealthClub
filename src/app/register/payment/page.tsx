@@ -176,6 +176,7 @@ function PaymentForm() {
         <CardDescription className="mt-2">মেম্বার তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার নিবন্ধন করুন।</CardDescription>
         <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
+            prefetch={false}
             href="/register"
             className={buttonVariants({
               variant: "outline",
@@ -185,6 +186,7 @@ function PaymentForm() {
             আবার নিবন্ধন করুন
           </Link>
           <Link
+            prefetch={false}
             href="/login"
             className={buttonVariants({
               className: "w-full sm:w-auto",
@@ -208,6 +210,7 @@ function PaymentForm() {
       {/* Back button */}
       <div className="flex items-center justify-between px-1">
         <Link
+          prefetch={false}
           href="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
         >
@@ -385,6 +388,7 @@ function PaymentForm() {
                     </Button>
 
                     <Link
+                      prefetch={false}
                       href="/dashboard"
                       className={buttonVariants({
                         variant: "outline",

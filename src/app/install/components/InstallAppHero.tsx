@@ -155,6 +155,7 @@ export function InstallAppHero() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 mt-2">
                   <Link
+                    prefetch={false}
                     href="/"
                     className={buttonVariants({
                       className: "w-full sm:w-auto h-11 sm:h-12 rounded-xl sm:rounded-2xl font-bold bg-primary hover:bg-primary/90 text-white gap-2 justify-center",

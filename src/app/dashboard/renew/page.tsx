@@ -188,7 +188,7 @@ export default function RenewalPage() {
   return (
     <div className="bg-muted/30 min-h-[85vh] py-10 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-xl">
-        <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary mb-5 transition-colors">
+        <Link prefetch={false} href="/dashboard" className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary mb-5 transition-colors">
           <ArrowLeft className="h-3.5 w-3.5" />
           ড্যাশবোর্ডে ফিরে যান
         </Link>

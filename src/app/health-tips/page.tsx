@@ -181,6 +181,7 @@ export default async function HealthTipsPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants"
             className={buttonVariants({
               className: "shrink-0 w-full sm:w-auto font-bold h-11 px-6 rounded-xl cursor-pointer",

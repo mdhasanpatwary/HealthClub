@@ -181,6 +181,7 @@ export default function OvulationCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/gynecology"
             className={buttonVariants({
               size: "lg",

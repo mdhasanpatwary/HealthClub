@@ -21,6 +21,7 @@ export default async function AdminDbBackupPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Link
+            prefetch={false}
             href="/admin"
             className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
           >
@@ -29,6 +30,7 @@ export default async function AdminDbBackupPage() {
           </Link>
           <span>/</span>
           <Link
+            prefetch={false}
             href="/admin/settings"
             className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
           >
@@ -42,6 +44,7 @@ export default async function AdminDbBackupPage() {
         </div>
 
         <Link
+          prefetch={false}
           href="/admin/settings"
           className={buttonVariants({
             variant: "outline",

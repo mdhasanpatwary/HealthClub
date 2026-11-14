@@ -23,6 +23,7 @@ export function LandingPricing() {
 
         <div className="text-center pt-2">
           <Link
+            prefetch={false}
             href="/membership"
             className={cn(
               buttonVariants({ variant: "outline" }),

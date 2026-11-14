@@ -105,7 +105,7 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
         )}
 
         <DropdownMenuItem
-          render={<Link href="/partner/dashboard" />}
+          render={<Link prefetch={false} href="/partner/dashboard" />}
           className="flex w-full items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded-md hover:bg-muted text-foreground transition-colors"
         >
           <LayoutDashboard className="h-4 w-4 text-primary" />

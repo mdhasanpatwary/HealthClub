@@ -306,6 +306,7 @@ export function MemberNotificationBell() {
                     <div className="pt-1 flex items-center gap-2">
                       {item.link && (
                         <Link
+                          prefetch={false}
                           href={item.link}
                           onClick={(e) => {
                             e.stopPropagation();

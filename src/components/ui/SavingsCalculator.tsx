@@ -147,6 +147,7 @@ export default function SavingsCalculator() {
         </div>
 
         <Link
+          prefetch={false}
           href="/register?plan=free"
           className={buttonVariants({
             size: "xl",
@@ -290,6 +291,7 @@ export default function SavingsCalculator() {
 
           <div className="p-6 pt-0">
             <Link
+              prefetch={false}
               href="/register?plan=free"
               className={buttonVariants({
                 size: "xl",

@@ -92,6 +92,7 @@ export function TestRedFlagsCard({
           </div>
 
           <Link
+            prefetch={false}
             href={`/consultants?department=${departmentSlug}`}
             className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-colors group"
           >
@@ -122,6 +123,7 @@ export function TestRedFlagsCard({
 
           <div className="grid grid-cols-2 gap-2 pt-1">
             <Link
+              prefetch={false}
               href="/partner-hospitals"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-border/80 bg-background text-foreground font-semibold text-xs hover:bg-muted transition-colors text-center"
             >
@@ -130,6 +132,7 @@ export function TestRedFlagsCard({
             </Link>
 
             <Link
+              prefetch={false}
               href="/membership"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-colors text-center shadow-2xs"
             >

@@ -195,6 +195,7 @@ export default async function BecomePartnerPage() {
                   <span>+৮৮০ {hotlineDisplay}</span>
                 </a>
                 <Link
+                  prefetch={false}
                   href="/partner-hospitals"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
                 >

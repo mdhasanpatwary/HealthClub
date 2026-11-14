@@ -67,7 +67,7 @@ function ResetPasswordForm() {
   return (
     <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur">
       <CardHeader className="text-center space-y-2">
-        <Link href="/" className="flex items-center justify-center space-x-2 text-primary mx-auto">
+        <Link prefetch={false} href="/" className="flex items-center justify-center space-x-2 text-primary mx-auto">
           <Heart className="h-7 w-7 fill-primary" />
           <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
             হেলথ <span className="text-primary">ক্লাব</span>
@@ -148,6 +148,7 @@ function ResetPasswordForm() {
 
         <div className="text-center border-t border-border pt-4">
           <Link
+            prefetch={false}
             href={isPartner ? "/login/partner" : "/login"}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
           >

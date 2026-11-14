@@ -212,7 +212,7 @@ export function HealthTipsDirectory({
                     </div>
 
                     {/* Title */}
-                    <Link href={`/health-tips/${article.slug}`}>
+                    <Link prefetch={false} href={`/health-tips/${article.slug}`}>
                       <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white group-hover:text-primary transition-colors leading-snug line-clamp-2">
                         {article.titleBn}
                       </h3>
@@ -236,6 +236,7 @@ export function HealthTipsDirectory({
                     </div>
 
                     <Link
+                      prefetch={false}
                       href={`/health-tips/${article.slug}`}
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "sm" }),

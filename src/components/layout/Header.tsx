@@ -177,6 +177,7 @@ export default function Header() {
               {/* View Public Website (Shown when in Admin Mode) */}
               {isAdminMode && (
                 <Link
+                  prefetch={false}
                   href="/"
                   className="inline-flex items-center justify-center size-8 rounded-lg text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-background/80 transition-all"
                   title="পাবলিক ওয়েবসাইট দেখুন"
@@ -216,6 +217,7 @@ export default function Header() {
             ) : (
               <>
                 <Link
+                  prefetch={false}
                   href="/login"
                   className={buttonVariants({
                     variant: "ghost",
@@ -226,6 +228,7 @@ export default function Header() {
                   লগইন
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/register?plan=free"
                   className={buttonVariants({
                     size: "sm",

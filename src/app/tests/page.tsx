@@ -141,6 +141,7 @@ export default function TestsHubPage() {
                 </div>
               </div>
               <Link
+                prefetch={false}
                 href="/tools/test-calculator"
                 className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-primary/90 transition-colors w-full sm:w-auto justify-center"
               >
@@ -413,6 +414,7 @@ export default function TestsHubPage() {
 
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
               <Link
+                prefetch={false}
                 href="/membership"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 transition-all shadow-xs group"
               >
@@ -420,6 +422,7 @@ export default function TestsHubPage() {
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
+                prefetch={false}
                 href="/consultants"
                 className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-border bg-background hover:bg-muted text-foreground font-bold text-sm transition-colors"
               >
@@ -440,6 +443,7 @@ export default function TestsHubPage() {
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <Link
+                prefetch={false}
                 href="/partner-hospitals"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
               >
@@ -468,6 +472,7 @@ export default function TestsHubPage() {
 
             <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
               <Link
+                prefetch={false}
                 href="/editorial-policy"
                 className="font-bold text-primary hover:underline flex items-center gap-1"
               >

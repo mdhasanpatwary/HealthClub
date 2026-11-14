@@ -55,6 +55,7 @@ export function EmergencyHotlineQuickBar() {
 
           {/* Ambulance Hub Link */}
           <Link
+            prefetch={false}
             href="/emergency/ambulances"
             className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-card border border-border/80 hover:bg-muted text-foreground text-xs font-bold transition-all shadow-2xs active:scale-95"
           >

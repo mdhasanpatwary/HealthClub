@@ -175,6 +175,7 @@ export default function BloodSugarConverterPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/medicine"
             className={buttonVariants({
               size: "lg",

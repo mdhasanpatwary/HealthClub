@@ -84,6 +84,7 @@ export function BlogSeoPreviewModal({
             <div className="flex items-center gap-2 shrink-0">
               {post.slug && (
                 <Link
+                  prefetch={false}
                   href={`/blog/${post.slug}`}
                   target="_blank"
                   className="h-8 px-3 inline-flex items-center justify-center rounded-lg text-xs font-semibold border border-input bg-background hover:bg-muted gap-1.5 transition-colors"

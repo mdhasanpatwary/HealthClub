@@ -88,6 +88,7 @@ export function HealthTipsQuickMatrix() {
         </div>
 
         <Link
+          prefetch={false}
           href="/emergency"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 dark:bg-rose-950/30 px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900/40 shrink-0 transition-colors"
         >
@@ -138,6 +139,7 @@ export function HealthTipsQuickMatrix() {
                 </Badge>
 
                 <Link
+                  prefetch={false}
                   href={`/health-tips/${item.guideSlug}`}
                   className="text-xs font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 group"
                 >

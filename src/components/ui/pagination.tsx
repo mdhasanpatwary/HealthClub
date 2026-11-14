@@ -143,6 +143,7 @@ export function Pagination({
           </Button>
         ) : getPageUrl ? (
           <Link
+            prefetch={false}
             href={getPageUrl(1)}
             onClick={() => onPageChange?.(1)}
             aria-label="প্রথম পেজ"
@@ -181,6 +182,7 @@ export function Pagination({
           </Button>
         ) : getPageUrl ? (
           <Link
+            prefetch={false}
             href={getPageUrl(safeCurrentPage - 1)}
             onClick={() => onPageChange?.(safeCurrentPage - 1)}
             aria-label="পূর্ববর্তী পেজ"
@@ -234,6 +236,7 @@ export function Pagination({
             if (getPageUrl && !disabled) {
               return (
                 <Link
+                  prefetch={false}
                   key={page}
                   href={getPageUrl(page)}
                   onClick={() => onPageChange?.(page)}
@@ -290,6 +293,7 @@ export function Pagination({
           </Button>
         ) : getPageUrl ? (
           <Link
+            prefetch={false}
             href={getPageUrl(safeCurrentPage + 1)}
             onClick={() => onPageChange?.(safeCurrentPage + 1)}
             aria-label="পরবর্তী পেজ"
@@ -328,6 +332,7 @@ export function Pagination({
           </Button>
         ) : getPageUrl ? (
           <Link
+            prefetch={false}
             href={getPageUrl(safeTotalPages)}
             onClick={() => onPageChange?.(safeTotalPages)}
             aria-label="শেষ পেজ"

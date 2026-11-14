@@ -112,6 +112,7 @@ export function CalculatorSummaryCard({ savings }: CalculatorSummaryCardProps) {
       {/* 1-Click CTA & Action Links */}
       <div className="space-y-2.5 pt-1">
         <Link
+          prefetch={false}
           href="/membership"
           className={buttonVariants({
             size: "lg",

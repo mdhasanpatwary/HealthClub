@@ -93,7 +93,7 @@ function RegisterForm() {
       <div className="p-6 sm:p-10 space-y-5">
         {/* Logo & Title */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center justify-center space-x-2 group">
+          <Link prefetch={false} href="/" className="inline-flex items-center justify-center space-x-2 group">
             <div className="relative">
               <Heart className="h-7 w-7 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
             </div>
@@ -136,6 +136,7 @@ function RegisterForm() {
             <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span>✓ কোনো ফি বা পেমেন্ট ছাড়াই সাথে সাথে কার্ড চালু</span>
               <Link
+                prefetch={false}
                 href="/register?plan=premium"
                 className="text-amber-600 dark:text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
               >
@@ -166,6 +167,7 @@ function RegisterForm() {
             <div className="pt-2 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span>✓ পরবর্তী ধাপে বিকাশ পেমেন্ট সম্পন্ন করতে হবে</span>
               <Link
+                prefetch={false}
                 href="/register?plan=free"
                 className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
               >
@@ -331,7 +333,7 @@ function RegisterForm() {
 
         <div className="text-center text-xs text-muted-foreground border-t border-border/60 pt-4">
           ইতিমধ্যে অ্যাকাউন্ট আছে?{" "}
-          <Link href="/login" className="text-primary hover:text-primary-dark font-semibold transition-colors">
+          <Link prefetch={false} href="/login" className="text-primary hover:text-primary-dark font-semibold transition-colors">
             লগইন করুন
           </Link>
         </div>

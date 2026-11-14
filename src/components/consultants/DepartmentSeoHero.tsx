@@ -36,6 +36,7 @@ export default function DepartmentSeoHero({
         {/* Top bar: Back link + Department Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <Link
+            prefetch={false}
             href="/consultants"
             onClick={(e) => {
               if (onReset) {
@@ -108,6 +109,7 @@ export default function DepartmentSeoHero({
           </div>
 
           <Link
+            prefetch={false}
             href="/consultants"
             className="text-xs text-primary font-bold hover:underline cursor-pointer"
           >

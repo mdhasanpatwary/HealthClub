@@ -68,15 +68,16 @@ export default async function ProtocolDetailPage({ params }: ProtocolPageProps) 
             aria-label="ব্রেডক্রাম্ব নেভিগেশন"
             className="flex items-center gap-1.5 text-xs text-muted-foreground flex-wrap"
           >
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link prefetch={false} href="/" className="hover:text-foreground transition-colors">
               হোম
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
-            <Link href="/emergency" className="hover:text-foreground transition-colors">
+            <Link prefetch={false} href="/emergency" className="hover:text-foreground transition-colors">
               জরুরি সেবা
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
             <Link
+              prefetch={false}
               href="/emergency/first-aid"
               className="hover:text-foreground transition-colors"
             >
@@ -94,6 +95,7 @@ export default async function ProtocolDetailPage({ params }: ProtocolPageProps) 
         {/* Back Button */}
         <div>
           <Link
+            prefetch={false}
             href="/emergency/first-aid"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors bg-muted/60 hover:bg-muted px-3 py-1.5 rounded-xl border border-border/60"
           >

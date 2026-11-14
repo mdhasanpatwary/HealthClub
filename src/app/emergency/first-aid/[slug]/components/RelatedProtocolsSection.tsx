@@ -22,6 +22,7 @@ export function RelatedProtocolsSection({ protocols }: RelatedProtocolsSectionPr
           </h3>
         </div>
         <Link
+          prefetch={false}
           href="/emergency/first-aid"
           className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1"
         >

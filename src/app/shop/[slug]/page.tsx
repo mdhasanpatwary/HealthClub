@@ -125,9 +125,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto whitespace-nowrap">
-            <Link href="/" className="hover:text-foreground">হোম</Link>
+            <Link prefetch={false} href="/" className="hover:text-foreground">হোম</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/shop" className="hover:text-foreground">শপ</Link>
+            <Link prefetch={false} href="/shop" className="hover:text-foreground">শপ</Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <span className="text-foreground font-semibold truncate max-w-[200px] sm:max-w-none">
               {product.nameBn}
@@ -316,7 +316,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <h2 className="text-xl font-bold text-foreground">সম্পর্কিত অন্যান্য প্রোডাক্ট</h2>
                   <p className="text-xs text-muted-foreground">এই ক্যাটাগরির আরও কিছু প্রয়োজনীয় স্বাস্থ্য সামগ্রী</p>
                 </div>
-                <Link href="/shop" className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                <Link prefetch={false} href="/shop" className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
                   <span>সব দেখুন</span>
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Link>

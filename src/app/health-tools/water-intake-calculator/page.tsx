@@ -183,6 +183,7 @@ export default function WaterIntakeCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/nephrology"
             className={buttonVariants({
               size: "lg",

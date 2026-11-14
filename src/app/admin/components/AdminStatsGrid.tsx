@@ -202,7 +202,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
       {/* 2. Main High-Level Overview Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Total Registered Members */}
-        <Link href="/admin/members" className="block group">
+        <Link prefetch={false} href="/admin/members" className="block group">
           <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-indigo-300 dark:group-hover:border-indigo-800 transition-all h-full">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
@@ -239,7 +239,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
         </Link>
 
         {/* Total Partner Facilities */}
-        <Link href="/admin/partners" className="block group">
+        <Link prefetch={false} href="/admin/partners" className="block group">
           <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all h-full">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
@@ -269,7 +269,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
         </Link>
 
         {/* Total Medical Savings */}
-        <Link href="/admin/transactions" className="block group">
+        <Link prefetch={false} href="/admin/transactions" className="block group">
           <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all h-full">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
@@ -292,7 +292,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
         </Link>
 
         {/* Estimated Revenue */}
-        <Link href="/admin/analytics" className="block group">
+        <Link prefetch={false} href="/admin/analytics" className="block group">
           <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-amber-300 dark:group-hover:border-amber-800 transition-all h-full">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
@@ -401,7 +401,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
         </Card>
 
         {/* PWA App Install Analytics Card */}
-        <Link href="/admin/pwa" className="block group">
+        <Link prefetch={false} href="/admin/pwa" className="block group">
           <Card className="border-border shadow-sm bg-card group-hover:border-emerald-400 dark:group-hover:border-emerald-700 transition-all h-full">
             <CardContent className="p-5 space-y-3.5">
               <div className="flex items-center justify-between border-b border-border pb-3">

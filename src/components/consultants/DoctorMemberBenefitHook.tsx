@@ -74,6 +74,7 @@ export function DoctorMemberBenefitHook({
         {/* Action Buttons */}
         <div className="pt-1 flex flex-col sm:flex-row gap-2">
           <Link
+            prefetch={false}
             href="/membership"
             onClick={() => {
               trackEvent("membership_funnel", {
@@ -90,6 +91,7 @@ export function DoctorMemberBenefitHook({
           </Link>
 
           <Link
+            prefetch={false}
             href="/partner-hospitals"
             className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-border bg-background/80 hover:bg-muted text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors text-center"
           >

@@ -86,15 +86,15 @@ export default async function AmbulanceRegistrationPage() {
         <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
           <ol className="flex items-center gap-1.5 flex-wrap">
             <li>
-              <Link href="/" className="hover:text-primary transition-colors">হোম</Link>
+              <Link prefetch={false} href="/" className="hover:text-primary transition-colors">হোম</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
+              <Link prefetch={false} href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/emergency/ambulances" className="hover:text-primary transition-colors">জরুরি অ্যাম্বুলেন্স</Link>
+              <Link prefetch={false} href="/emergency/ambulances" className="hover:text-primary transition-colors">জরুরি অ্যাম্বুলেন্স</Link>
             </li>
             <li>/</li>
             <li className="text-foreground font-semibold">অ্যাম্বুলেন্স নিবন্ধন</li>

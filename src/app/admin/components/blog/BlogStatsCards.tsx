@@ -53,6 +53,7 @@ export function BlogStatsCards({ totalItems }: BlogStatsCardsProps) {
               পাবলিক সাইট
             </p>
             <Link
+              prefetch={false}
               href="/blog"
               target="_blank"
               className="text-xs font-bold text-primary hover:underline flex items-center gap-1"

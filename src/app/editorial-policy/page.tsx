@@ -445,6 +445,7 @@ export default async function EditorialPolicyPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
+              prefetch={false}
               href="/contact"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity"
             >
@@ -452,6 +453,7 @@ export default async function EditorialPolicyPage() {
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
             <Link
+              prefetch={false}
               href="/blog"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-border/80 bg-background text-foreground font-semibold text-xs sm:text-sm hover:bg-muted transition-colors"
             >

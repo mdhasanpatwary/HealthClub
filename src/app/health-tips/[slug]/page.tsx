@@ -209,6 +209,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Back button */}
           <Link
+            prefetch={false}
             href="/health-tips"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
@@ -335,7 +336,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                     <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-[10px]">
                       {rel.categoryNameBn}
                     </Badge>
-                    <Link href={`/health-tips/${rel.slug}`}>
+                    <Link prefetch={false} href={`/health-tips/${rel.slug}`}>
                       <h4 className="font-heading font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2">
                         {rel.titleBn}
                       </h4>
@@ -366,6 +367,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants"
             className={buttonVariants({
               className: "shrink-0 w-full sm:w-auto font-bold cursor-pointer",

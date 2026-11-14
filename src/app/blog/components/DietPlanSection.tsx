@@ -436,6 +436,7 @@ export function DietPlanSection({ data, currentSlug }: DietPlanSectionProps) {
                 <span>অন্যান্য প্রধান ক্রনিক ডিজিজ ডায়েট গাইড ও চার্ট</span>
               </h3>
               <Link
+                prefetch={false}
                 href="/blog?category=lifestyle-guide"
                 className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
               >

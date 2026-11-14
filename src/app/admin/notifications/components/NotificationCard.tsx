@@ -186,6 +186,7 @@ export function NotificationCard({
         {/* Actions */}
         <div className="flex items-center gap-2 self-end sm:self-center shrink-0 pt-2 sm:pt-0 w-full sm:w-auto justify-end border-t sm:border-t-0 border-border/40">
           <Link
+            prefetch={false}
             href={item.actionUrl}
             onClick={() => onMarkRead(item.id)}
             className={buttonVariants({

@@ -89,15 +89,15 @@ export default async function BloodDonorRegistrationPage() {
         <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
           <ol className="flex items-center gap-1.5 flex-wrap">
             <li>
-              <Link href="/" className="hover:text-primary transition-colors">হোম</Link>
+              <Link prefetch={false} href="/" className="hover:text-primary transition-colors">হোম</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
+              <Link prefetch={false} href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
             </li>
             <li>/</li>
             <li>
-              <Link href="/emergency/blood-donors" className="hover:text-rose-600 transition-colors">রক্তদাতা ডিরেক্টরি</Link>
+              <Link prefetch={false} href="/emergency/blood-donors" className="hover:text-rose-600 transition-colors">রক্তদাতা ডিরেক্টরি</Link>
             </li>
             <li>/</li>
             <li className="text-foreground font-semibold">রক্তদাতা নিবন্ধন</li>

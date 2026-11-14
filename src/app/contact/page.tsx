@@ -98,6 +98,7 @@ export default async function ContactPage() {
           </p>
           <div>
             <Link
+              prefetch={false}
               href="/#faq"
               className={cn(
                 buttonVariants({ variant: "outline" }),

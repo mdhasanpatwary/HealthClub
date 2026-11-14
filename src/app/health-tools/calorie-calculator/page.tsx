@@ -184,6 +184,7 @@ export default function CalorieCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants"
             className={buttonVariants({
               size: "lg",

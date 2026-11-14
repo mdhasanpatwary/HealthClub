@@ -353,6 +353,7 @@ export default function ResultView({ result, onReset }: ResultViewProps) {
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
+              prefetch={false}
               href="/pricing"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
             >
@@ -361,6 +362,7 @@ export default function ResultView({ result, onReset }: ResultViewProps) {
             </Link>
             <span className="text-muted-foreground text-xs">•</span>
             <Link
+              prefetch={false}
               href="/doctors"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-muted-foreground hover:text-foreground"
             >

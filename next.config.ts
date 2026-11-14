@@ -85,19 +85,18 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // RFC 9213 targeted Edge CDN headers:
-    // - Browser (Cache-Control): max-age=0, must-revalidate so client browsers never cache stale HTML
-    //   across deployments, avoiding broken styles / missing script chunks.
-    // - Vercel Edge Network (Vercel-CDN-Cache-Control & CDN-Cache-Control): 24h edge cache with 7-day stale-while-revalidate.
-    //   This completely shields Vercel Free Plan limits (absorbs 99%+ of origin requests and Fast Origin Transfer).
+    // - Browser (Cache-Control): max-age=60 with 10-minute stale-while-revalidate.
+    //   Allows client browsers to reuse cached responses during active browsing,
+    //   preventing duplicate network calls on back/forward navigation while fetching fresh content within 60s of new deploy.
+    // - Vercel Edge Network (Vercel-CDN-Cache-Control & CDN-Cache-Control): 7-day edge cache with 30-day stale-while-revalidate.
+    //   Dramatically shields Vercel Free Plan limits (absorbs 99%+ of origin requests, eliminates repeated ISR Reads & Fast Origin Transfer).
     //   Vercel natively splits cache by 'RSC' and 'Accept' headers, ensuring 100% safe App Router caching.
-    // - Cloudflare (Cloudflare-CDN-Cache-Control): Bypass edge caching for dynamic page routes. Cloudflare by default
-    //   ignores 'Vary: RSC' and caches strictly by URL, which poisons the edge cache by serving raw RSC Flight payloads
-    //   to document navigations (PWA/hard refresh). Cloudflare passes page requests to Vercel Edge, which serves them
-    //   instantly from Vercel Edge Cache with 0 origin serverless compute.
+    // - Cloudflare (Cloudflare-CDN-Cache-Control): By default bypasses dynamic route caching unless Cloudflare Cache Rules
+    //   differentiate 'RSC' requests, passing page requests to Vercel Edge.
     const publicEdgeCacheHeaders = [
-      { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
-      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
-      { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
+      { key: "Cache-Control", value: "public, max-age=60, stale-while-revalidate=600" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
       { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" },
     ];
 
@@ -163,6 +162,8 @@ const nextConfig: NextConfig = {
       "/privacy-policy",
       "/terms-conditions",
       "/offline",
+      "/install",
+      "/install/:path*",
     ];
 
     // Static XML, text, and manifest feeds (NO RSC flight payloads — completely safe to cache at Cloudflare edge)

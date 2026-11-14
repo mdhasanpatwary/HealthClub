@@ -3,6 +3,8 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 import JsonLd from "@/components/seo/JsonLd";
 import { InstallAppClient } from "./components/InstallAppClient";
 
+export const revalidate = false; // Pure static SSG (zero ISR writes)
+
 export const metadata: Metadata = {
   title: "হেলথ ক্লাব অ্যাপ ইনস্টল ও ডাউনলোড | Install Health Club App Feni [১০-৩০% মেম্বার ছাড়]",
   description:

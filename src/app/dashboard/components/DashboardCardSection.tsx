@@ -50,6 +50,7 @@ export function DashboardCardSection({
                   ডাউনলোড (PNG)
                 </Button>
                 <Link
+                  prefetch={false}
                   href="/dashboard/print"
                   target="_blank"
                   className={cn(
@@ -75,6 +76,7 @@ export function DashboardCardSection({
                 কার্ডটি সক্রিয় করতে এবং সুবিধা পেতে অনুগ্রহ করে ফি পরিশোধ করুন।
               </p>
               <Link
+                prefetch={false}
                 href={`/register/payment?memberId=${user.id}`}
                 className={cn(
                   buttonVariants({ size: "xs" }),

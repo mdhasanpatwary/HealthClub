@@ -11,6 +11,7 @@ export default function AdminBulkImportPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Link
+            prefetch={false}
             href="/admin"
             className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
           >
@@ -24,6 +25,7 @@ export default function AdminBulkImportPage() {
         </div>
 
         <Link
+          prefetch={false}
           href="/admin"
           className={buttonVariants({
             variant: "outline",

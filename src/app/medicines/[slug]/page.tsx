@@ -208,11 +208,11 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
         {/* Navigation Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
-          <Link href="/" className="hover:text-primary transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-primary transition-colors">
             হোম
           </Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/medicines" className="hover:text-primary transition-colors">
+          <Link prefetch={false} href="/medicines" className="hover:text-primary transition-colors">
             ওষুধ গাইড
           </Link>
           <ChevronRight className="h-3 w-3" />
@@ -328,7 +328,7 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
                   নিজে নিজে ওষুধ খেয়ে রোগ পুষে রাখবেন না। হেলথ ক্লাব মেম্বারশিপে পার্টনার হাসপাতালে পাচ্ছেন <strong>১০-৩০% মেম্বার ছাড়</strong>।
                 </p>
               </div>
-              <Link href="/consultants" className="shrink-0">
+              <Link prefetch={false} href="/consultants" className="shrink-0">
                 <Button className="rounded-xl font-semibold gap-1.5 shadow-xs">
                   <span>ডাক্তার তালিকা দেখুন</span>
                   <ArrowRight className="h-4 w-4" />
@@ -399,6 +399,7 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
               </div>
               <div className="pt-2 text-center">
                 <Link
+                  prefetch={false}
                   href="/medicines"
                   className="text-xs text-primary font-semibold hover:underline inline-flex items-center gap-1"
                 >
@@ -413,6 +414,7 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
         {/* Back Link */}
         <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
           <Link
+            prefetch={false}
             href="/medicines"
             className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors font-medium"
           >

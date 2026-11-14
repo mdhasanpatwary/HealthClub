@@ -45,11 +45,11 @@ export default async function AdminMarketingPostersPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <nav className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1.5 font-medium">
-              <Link href="/admin" className="hover:text-foreground">
+              <Link prefetch={false} href="/admin" className="hover:text-foreground">
                 এডমিন ড্যাশবোর্ড
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
-              <Link href="/admin/partners" className="hover:text-foreground">
+              <Link prefetch={false} href="/admin/partners" className="hover:text-foreground">
                 পার্টনার নেটওয়ার্ক
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -72,6 +72,7 @@ export default async function AdminMarketingPostersPage({
 
           <div className="flex items-center gap-2">
             <Link
+              prefetch={false}
               href="/admin/partners"
               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
             >

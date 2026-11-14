@@ -12,7 +12,7 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {/* Doctors */}
-      <Link href="/admin/doctors" className="block group">
+      <Link prefetch={false} href="/admin/doctors" className="block group">
         <Card className="border-border shadow-xs group-hover:border-blue-300 dark:group-hover:border-blue-800 transition-all bg-card h-full">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
@@ -36,7 +36,7 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
       </Link>
 
       {/* Blood Donors */}
-      <Link href="/admin/emergency" className="block group">
+      <Link prefetch={false} href="/admin/emergency" className="block group">
         <Card className="border-border shadow-xs group-hover:border-rose-300 dark:group-hover:border-rose-800 transition-all bg-card h-full">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
@@ -60,7 +60,7 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
       </Link>
 
       {/* Ambulances */}
-      <Link href="/admin/emergency" className="block group">
+      <Link prefetch={false} href="/admin/emergency" className="block group">
         <Card className="border-border shadow-xs group-hover:border-amber-300 dark:group-hover:border-amber-800 transition-all bg-card h-full">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
@@ -84,7 +84,7 @@ export function AdminEcosystemGrid({ stats }: AdminEcosystemGridProps) {
       </Link>
 
       {/* Health Tips */}
-      <Link href="/admin/health-tips" className="block group">
+      <Link prefetch={false} href="/admin/health-tips" className="block group">
         <Card className="border-border shadow-xs group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all bg-card h-full">
           <CardContent className="p-4 flex items-center justify-between">
             <div>

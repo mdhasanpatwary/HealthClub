@@ -73,6 +73,7 @@ export function PosterControlPanel({
         <div className="flex items-center gap-2 w-full sm:w-auto">
           {selectedPartner && (
             <Link
+              prefetch={false}
               href={`/partner-hospitals/${selectedPartner.slug || selectedPartner.id}`}
               target="_blank"
               className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground font-semibold px-2.5 py-1.5 rounded-lg border border-border bg-background"

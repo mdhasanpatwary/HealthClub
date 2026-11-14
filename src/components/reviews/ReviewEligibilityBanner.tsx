@@ -57,6 +57,7 @@ export function ReviewEligibilityBanner({
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <Link
+              prefetch={false}
               href="/admin/reviews"
               className={cn(
                 buttonVariants({ size: "sm" }),
@@ -97,6 +98,7 @@ export function ReviewEligibilityBanner({
             </div>
           </div>
           <Link
+            prefetch={false}
             href={`/login?redirect=/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`}
             className={cn(
               buttonVariants({ size: "sm" }),

@@ -298,6 +298,7 @@ export function AdminNotificationBell() {
                     {/* Quick CTA */}
                     <div className="pt-1 flex items-center gap-2">
                       <Link
+                        prefetch={false}
                         href={item.actionUrl}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -338,6 +339,7 @@ export function AdminNotificationBell() {
         {/* Footer */}
         <div className="p-2.5 border-t border-border/70 bg-muted/30 text-center">
           <Link
+            prefetch={false}
             href="/admin/notifications"
             onClick={() => setOpen(false)}
             className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-xl text-xs font-bold text-primary hover:bg-primary/10 transition-colors"

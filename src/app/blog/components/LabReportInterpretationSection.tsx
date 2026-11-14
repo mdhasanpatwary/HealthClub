@@ -197,6 +197,7 @@ export function LabReportInterpretationSection({
             </span>
             <div className="flex items-center gap-2">
               <Link
+                prefetch={false}
                 href="/consultants"
                 className={cn(buttonVariants({ size: "sm", variant: "default" }), "text-xs")}
               >

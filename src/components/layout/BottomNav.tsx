@@ -237,6 +237,7 @@ export default function BottomNav() {
             {/* Actions */}
             <div className="mt-4 flex items-center gap-3">
               <Link
+                prefetch={false}
                 href="/dashboard"
                 onClick={() => setIsCardModalOpen(false)}
                 className={buttonVariants({

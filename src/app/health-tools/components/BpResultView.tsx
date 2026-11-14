@@ -253,6 +253,7 @@ export function BpResultView({ result }: BpResultViewProps) {
                 </div>
               </div>
               <Link
+                prefetch={false}
                 href="/consultants"
                 className={buttonVariants({
                   size: "sm",

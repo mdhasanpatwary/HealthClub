@@ -257,6 +257,7 @@ export default async function EmergencyAmbulancesPage() {
           {/* Dedicated Ambulance Registration CTA */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <Link
+              prefetch={false}
               href="/emergency/ambulances/register"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
             >

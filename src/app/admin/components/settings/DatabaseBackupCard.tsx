@@ -20,6 +20,7 @@ export function DatabaseBackupCard() {
         </p>
         <div className="pt-1">
           <Link
+            prefetch={false}
             href="/admin/settings/backup"
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors"
           >

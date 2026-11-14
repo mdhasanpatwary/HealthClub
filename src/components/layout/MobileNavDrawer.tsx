@@ -108,6 +108,7 @@ export default function MobileNavDrawer({
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-4 h-14 border-b border-border/60 shrink-0">
           <Link
+            prefetch={false}
             href={isAdminMode ? "/admin" : "/"}
             className="flex items-center space-x-2.5"
             onClick={onClose}
@@ -191,6 +192,7 @@ export default function MobileNavDrawer({
                 </div>
                 {isAdminUser(user) ? (
                   <Link
+                    prefetch={false}
                     href="/admin"
                     onClick={onClose}
                     className={buttonVariants({
@@ -204,6 +206,7 @@ export default function MobileNavDrawer({
                 ) : (
                   <>
                     <Link
+                      prefetch={false}
                       href="/dashboard"
                       onClick={() => {
                         onClose();
@@ -221,6 +224,7 @@ export default function MobileNavDrawer({
                       <span>ড্যাশবোর্ড</span>
                     </Link>
                     <Link
+                      prefetch={false}
                       href="/dashboard?tab=profile"
                       onClick={() => {
                         onClose();
@@ -250,6 +254,7 @@ export default function MobileNavDrawer({
             ) : partner ? (
               <div className="pt-2 border-t border-border/60 space-y-2">
                 <Link
+                  prefetch={false}
                   href="/partner/dashboard"
                   onClick={onClose}
                   className={buttonVariants({
@@ -272,6 +277,7 @@ export default function MobileNavDrawer({
             ) : (
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/60">
                 <Link
+                  prefetch={false}
                   href="/login"
                   onClick={onClose}
                   className={buttonVariants({
@@ -282,6 +288,7 @@ export default function MobileNavDrawer({
                   লগইন
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/register?plan=free"
                   onClick={onClose}
                   className={buttonVariants({

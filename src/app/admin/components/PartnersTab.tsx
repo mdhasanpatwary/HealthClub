@@ -146,7 +146,7 @@ export function PartnersTab({
               <Download className="h-3.5 w-3.5" />
               <span>এক্সপোর্ট</span>
             </Button>
-            <Link href="/admin/marketing/posters">
+            <Link prefetch={false} href="/admin/marketing/posters">
               <Button
                 variant="outline"
                 size="sm"
@@ -292,6 +292,7 @@ export function PartnersTab({
                             </Button>
                           )}
                           <Link
+                            prefetch={false}
                             href={`/admin/marketing/posters?partnerId=${p.id}`}
                             title={`${p.name} এর পোস্টার ও QR কোড জেনারেট করুন`}
                             aria-label={`${p.name} এর পোস্টার জেনারেট করুন`}

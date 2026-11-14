@@ -72,7 +72,7 @@ function ForgotPasswordForm() {
           <div className="p-8 sm:p-10">
             {/* Header / Brand */}
             <div className="text-center mb-8">
-              <Link href="/" className="inline-flex items-center justify-center space-x-2 group mb-5">
+              <Link prefetch={false} href="/" className="inline-flex items-center justify-center space-x-2 group mb-5">
                 <div className="relative">
                   <Heart className="h-8 w-8 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
                   <span className="absolute inset-0 h-8 w-8 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -125,6 +125,7 @@ function ForgotPasswordForm() {
 
             <div className="mt-6 text-center">
               <Link
+                prefetch={false}
                 href={isPartner ? "/login/partner" : "/login"}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
               >

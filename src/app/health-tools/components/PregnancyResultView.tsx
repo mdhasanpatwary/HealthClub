@@ -269,6 +269,7 @@ export function PregnancyResultView({ result }: PregnancyResultViewProps) {
                 </div>
               </div>
               <Link
+                prefetch={false}
                 href="/consultants"
                 className={buttonVariants({
                   size: "sm",

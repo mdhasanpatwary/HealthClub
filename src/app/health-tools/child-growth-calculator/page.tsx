@@ -187,6 +187,7 @@ export default function ChildGrowthCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/pediatrics"
             className={buttonVariants({
               size: "lg",

@@ -24,6 +24,7 @@ export default function AdminPwaAnalyticsPage() {
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Link
+              prefetch={false}
               href="/admin"
               className="hover:text-primary transition-colors flex items-center gap-1 font-medium"
             >
@@ -50,6 +51,7 @@ export default function AdminPwaAnalyticsPage() {
 
         <div className="flex items-center gap-2.5">
           <Link
+            prefetch={false}
             href="/admin"
             className={buttonVariants({
               variant: "outline",

@@ -143,6 +143,7 @@ export default async function SymptomsHubPage() {
                   <span>জাতীয় ৯৯৯</span>
                 </a>
                 <Link
+                  prefetch={false}
                   href="/emergency/ambulances"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-background text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
                 >
@@ -168,6 +169,7 @@ export default async function SymptomsHubPage() {
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <Link
+                prefetch={false}
                 href="/partner-hospitals"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
               >
@@ -196,6 +198,7 @@ export default async function SymptomsHubPage() {
 
             <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
               <Link
+                prefetch={false}
                 href="/editorial-policy"
                 className="font-bold text-primary hover:underline flex items-center gap-1"
               >

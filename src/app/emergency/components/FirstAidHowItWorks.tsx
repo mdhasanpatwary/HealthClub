@@ -161,6 +161,7 @@ export function FirstAidHowItWorks() {
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
+            prefetch={false}
             href="/emergency/hotlines"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-card hover:bg-muted text-foreground border border-border font-bold text-xs transition-colors shadow-2xs"
           >

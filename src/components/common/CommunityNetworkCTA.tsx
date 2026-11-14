@@ -92,6 +92,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             </div>
 
             <Link
+              prefetch={false}
               href="/emergency/ambulances/register"
               className={cn(
                 buttonVariants({ variant: "default" }),
@@ -139,6 +140,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             </div>
 
             <Link
+              prefetch={false}
               href="/emergency/blood-donors/register"
               className={cn(
                 buttonVariants({ variant: "default" }),
@@ -186,6 +188,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             </div>
 
             <Link
+              prefetch={false}
               href="/become-partner"
               className={cn(
                 buttonVariants({ variant: "secondary" }),
@@ -212,6 +215,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
 
         <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
           <Link
+            prefetch={false}
             href="/emergency/ambulances/register"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs font-bold transition-colors cursor-pointer"
           >
@@ -219,6 +223,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             <span>অ্যাম্বুলেন্স নিবন্ধন (ফ্রি)</span>
           </Link>
           <Link
+            prefetch={false}
             href="/emergency/blood-donors/register"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30 text-xs font-bold transition-colors cursor-pointer"
           >
@@ -226,6 +231,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             <span>রক্তদাতা নিবন্ধন (ফ্রি)</span>
           </Link>
           <Link
+            prefetch={false}
             href="/doctor-registration"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs font-bold transition-colors cursor-pointer"
           >
@@ -240,6 +246,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             <span>{hotlineDisplay}</span>
           </a>
           <Link
+            prefetch={false}
             href="/contact"
             className={buttonVariants({
               variant: "ghost",

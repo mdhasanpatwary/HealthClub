@@ -165,7 +165,7 @@ export default async function MedicinesDirectoryPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
-          <Link href="/" className="hover:text-primary transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-primary transition-colors">
             হোম
           </Link>
           <ChevronRight className="h-3 w-3" />
@@ -213,7 +213,7 @@ export default async function MedicinesDirectoryPage() {
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 বিশেষজ্ঞ চিকিৎসকের পরামর্শ ও চেম্বার শিডিউল জানতে আমাদের{" "}
-                <Link href="/consultants" className="text-primary font-bold underline">
+                <Link prefetch={false} href="/consultants" className="text-primary font-bold underline">
                   কনসালট্যান্ট ডিরেক্টরি
                 </Link>{" "}
                 দেখুন। হেলথ ক্লাব মেম্বারশিপে নির্ধারিত পার্টনার ল্যাবে পাচ্ছেন <strong>১০-৩০% মেম্বার ছাড়</strong>।

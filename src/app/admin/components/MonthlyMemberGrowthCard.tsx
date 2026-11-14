@@ -471,6 +471,7 @@ export function MonthlyMemberGrowthCard() {
 
           <div className="flex items-center gap-3">
             <Link
+              prefetch={false}
               href="/admin/members"
               className="text-primary hover:underline font-semibold flex items-center gap-1 group"
             >

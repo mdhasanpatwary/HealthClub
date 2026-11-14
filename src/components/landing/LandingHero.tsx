@@ -54,6 +54,7 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
             {/* CTA Group */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
+                prefetch={false}
                 href="/register?plan=free"
                 className={buttonVariants({
                   size: "xl",
@@ -65,6 +66,7 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
               </Link>
 
               <Link
+                prefetch={false}
                 href="/partner-hospitals"
                 className={cn(
                   buttonVariants({

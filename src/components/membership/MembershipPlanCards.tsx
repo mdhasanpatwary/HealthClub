@@ -63,6 +63,7 @@ export function MembershipPlanCards() {
 
         <div className="pt-8">
           <Link
+            prefetch={false}
             href="/register?plan=free"
             className={cn(
               buttonVariants({
@@ -147,6 +148,7 @@ export function MembershipPlanCards() {
 
         <div className="relative pt-8 space-y-2">
           <Link
+            prefetch={false}
             href="/register?plan=premium"
             className={cn(
               buttonVariants({

@@ -188,6 +188,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
+                  prefetch={false}
                   href={`/consultants/department/${symptom.specialtySlug}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-xs"
                 >
@@ -208,6 +209,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
               <div className="text-xs text-muted-foreground flex items-center gap-1.5 pt-1">
                 <span>বিকল্প বা সহযোগী বিশেষজ্ঞ:</span>
                 <Link
+                  prefetch={false}
                   href={`/consultants/department/${symptom.alternativeSpecialtySlug}`}
                   className="font-bold text-primary hover:underline"
                 >
@@ -265,6 +267,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
                 </h3>
               </div>
               <Link
+                prefetch={false}
                 href={`/blog/${symptom.guideSlug}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm hover:bg-emerald-700 transition-colors shrink-0 shadow-xs"
               >
@@ -307,6 +310,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
                   <span>জরুরি ৯৯৯</span>
                 </a>
                 <Link
+                  prefetch={false}
                   href="/emergency/ambulances"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-background text-rose-700 dark:text-rose-300 font-bold text-xs hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
                 >
@@ -404,6 +408,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
               হেলথ ক্লাব বর্তমানে শুধুমাত্র <strong>ফেনী সদর</strong> এলাকায় অনুমোদিত বেসরকারি হাসপাতাল ও ডায়াগনস্টিক সেন্টারের সাথে সরাসরি চুক্তি পরিচালনা করছে। দাগনভূঞা, ছাগলনাইয়া বা অন্যান্য উপজেলায় চুক্তিভুক্ত পার্টনার নেই; তবে ফেনী সদরের পার্টনার সেন্টারে আসলে সকল সদস্য নিশ্চিত <strong>১০-৩০% ছাড়</strong> সুবিধা পাবেন।
             </p>
             <Link
+              prefetch={false}
               href="/partner-hospitals"
               className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
             >
@@ -420,6 +425,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
                   সম্পর্কিত অন্যান্য শারীরিক লক্ষণ
                 </h3>
                 <Link
+                  prefetch={false}
                   href="/symptoms"
                   className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
                 >
@@ -452,7 +458,7 @@ export default async function SingleSymptomPage({ params }: PageProps) {
               এই ক্লিনিক্যাল নির্দেশিকাটি বাংলাদেশ মেডিকেল অ্যান্ড ডেন্টাল কাউন্সিল (BMDC) এবং বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর প্রমাণভিত্তিক প্রোটোকলের আলোকে প্রস্তুত করা হয়েছে। এটি সরাসরি চিকিৎসা বা জরুরি সেবার বিকল্প নয়; গুরুতর উপসর্গ দেখা দিলে নিকটস্থ হাসপাতালে যান।
             </p>
             <div className="pt-1">
-              <Link href="/editorial-policy" className="font-bold text-primary hover:underline">
+              <Link prefetch={false} href="/editorial-policy" className="font-bold text-primary hover:underline">
                 আমাদের সম্পাদকীয় ও তথ্য যাচাই নীতি জানুন →
               </Link>
             </div>

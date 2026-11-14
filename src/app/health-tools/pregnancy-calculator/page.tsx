@@ -182,6 +182,7 @@ export default function PregnancyCalculatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/gynecology"
             className={buttonVariants({
               size: "lg",

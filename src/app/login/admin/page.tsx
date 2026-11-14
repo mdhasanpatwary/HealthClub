@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
     <div className="bg-muted/30 min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur">
         <CardHeader className="text-center space-y-2">
-          <Link href="/" className="flex items-center justify-center space-x-2 text-primary mx-auto">
+          <Link prefetch={false} href="/" className="flex items-center justify-center space-x-2 text-primary mx-auto">
             <Heart className="h-7 w-7 fill-primary" />
             <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
               হেলথ <span className="text-primary">ক্লাব</span>
@@ -106,7 +106,7 @@ export default function AdminLoginPage() {
           </form>
 
           <div className="text-center text-sm text-muted-foreground border-t border-border pt-4">
-            <Link href="/login" className="text-primary hover:underline font-semibold">
+            <Link prefetch={false} href="/login" className="text-primary hover:underline font-semibold">
               ← পাবলিক ওয়েবসাইটে ফিরে যান
             </Link>
           </div>

@@ -264,6 +264,7 @@ export default function HospitalContactSidebar({
         </div>
 
         <Link
+          prefetch={false}
           href="/membership"
           className={buttonVariants({
             variant: "outline",

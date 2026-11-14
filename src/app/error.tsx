@@ -48,6 +48,7 @@ export default function GlobalError({
             পুনরায় চেষ্টা করুন (Try Again)
           </button>
           <Link
+            prefetch={false}
             href="/"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium shadow-sm transition-all active:scale-[0.98]"
           >

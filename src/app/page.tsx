@@ -185,6 +185,7 @@ export default async function Home() {
               </p>
             </div>
             <Link
+              prefetch={false}
               href="/partner-hospitals"
               className={cn(
                 buttonVariants({ variant: "outline" }),
@@ -231,6 +232,7 @@ export default async function Home() {
             বিনামূল্যে সদস্যতা নিন এবং নির্ধারিত হাসপাতাল ও ডায়াগনস্টিক সেন্টারে ১০-৩০% ছাড় উপভোগ করুন।
           </p>
           <Link
+            prefetch={false}
             href="/register?plan=free"
             className={cn(
               buttonVariants({ size: "lg" }),

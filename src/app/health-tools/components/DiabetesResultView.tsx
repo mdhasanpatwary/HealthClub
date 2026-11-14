@@ -253,6 +253,7 @@ export function DiabetesResultView({
                 </div>
               </div>
               <Link
+                prefetch={false}
                 href="/consultants"
                 className={buttonVariants({
                   size: "sm",

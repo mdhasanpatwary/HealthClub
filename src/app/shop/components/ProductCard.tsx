@@ -49,6 +49,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Clickable Overlay Link to Detail Page */}
         <Link
+          prefetch={false}
           href={`/shop/${product.slug}`}
           className="absolute inset-0 z-10"
           aria-label={`${product.nameBn} বিস্তারিত দেখুন`}
@@ -82,7 +83,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <CardContent className="flex flex-1 flex-col justify-between p-4 sm:p-5 space-y-3">
         <div className="space-y-1.5">
           {/* Product Title (Max 2 lines) */}
-          <Link href={`/shop/${product.slug}`} className="block group-hover:text-primary transition-colors">
+          <Link prefetch={false} href={`/shop/${product.slug}`} className="block group-hover:text-primary transition-colors">
             <h3 className="line-clamp-2 text-base font-bold text-foreground leading-snug">
               {product.nameBn}
             </h3>
@@ -118,6 +119,7 @@ export function ProductCard({ product }: ProductCardProps) {
             />
           </div>
           <Link
+            prefetch={false}
             href={`/shop/${product.slug}`}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted/30 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground shrink-0"
             title="বিস্তারিত দেখুন"

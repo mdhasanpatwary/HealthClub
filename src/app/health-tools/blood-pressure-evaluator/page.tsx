@@ -191,6 +191,7 @@ export default function BloodPressureEvaluatorPage() {
             </div>
           </div>
           <Link
+            prefetch={false}
             href="/consultants/department/cardiology"
             className={buttonVariants({
               size: "lg",

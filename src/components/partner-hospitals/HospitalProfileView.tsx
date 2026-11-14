@@ -103,6 +103,7 @@ export default function HospitalProfileView({
         {/* Back Link */}
         <div>
           <Link
+            prefetch={false}
             href="/partner-hospitals"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-dark transition-colors cursor-pointer"
           >

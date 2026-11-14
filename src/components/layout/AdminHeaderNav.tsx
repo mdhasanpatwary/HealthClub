@@ -63,6 +63,7 @@ function AdminNavDropdownItem({
   return (
     <DropdownMenuItem className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden">
       <Link
+        prefetch={false}
         href={href}
         className={`flex items-center gap-3 w-full p-2.5 rounded-xl transition-colors duration-150 group ${
           active
@@ -121,6 +122,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     return (
       <nav aria-label="Shop Navigation" className="hidden min-[992px]:flex items-center space-x-2">
         <Link
+          prefetch={false}
           href="/admin/products"
           aria-current={pathname.startsWith("/admin/products") ? "page" : undefined}
           className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 ${
@@ -136,6 +138,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
           )}
         </Link>
         <Link
+          prefetch={false}
           href="/shop"
           target="_blank"
           className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
@@ -178,6 +181,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     <nav aria-label="Admin Navigation" className="hidden min-[992px]:flex items-center space-x-1">
       {/* 1. Dashboard Link */}
       <Link
+        prefetch={false}
         href="/admin"
         aria-current={pathname === "/admin" ? "page" : undefined}
         className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 ${
