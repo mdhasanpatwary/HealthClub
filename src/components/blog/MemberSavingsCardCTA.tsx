@@ -34,8 +34,8 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 হেলথ ক্লাব মেম্বারশিপ কার্ড
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <Crown className="h-2.5 w-2.5" /> ফ্রি ও প্রিমিয়াম প্ল্যান
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                <Crown className="h-2.5 w-2.5" /> ফ্রি ও প্রিমিয়াম (সীমিত অফারে মাত্র ৳৫০০)
               </span>
             </div>
             <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
@@ -89,6 +89,16 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
         </div>
       </div>
 
+      {/* Limited-Slot Urgency Notice */}
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+        <p className="text-[11px] text-amber-900 dark:text-amber-200">
+          ⚡ <strong>আর্লি-বার্ড অফার:</strong> শীঘ্রই প্রিমিয়াম ফি বেড়ে <strong>৳৫,০০০</strong> (ও ফ্রি কার্ড <strong>৳১,০০০</strong>) হবে। বর্তমান অফারে মাত্র <strong>৳৫০০</strong>-তে প্রিমিয়াম নিশ্চিত করুন।
+        </p>
+        <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[10px] font-bold shrink-0">
+          ৯০% বিশেষ ছাড়
+        </span>
+      </div>
+
       {/* Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <div className="flex flex-wrap items-center gap-3">
@@ -98,7 +108,7 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-all"
           >
             <Crown className="h-4 w-4" />
-            <span>প্রিমিয়াম কার্ড নিন (৳৫০০/বছর)</span>
+            <span>প্রিমিয়াম কার্ড নিন (মাত্র ৳৫০০)</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
 

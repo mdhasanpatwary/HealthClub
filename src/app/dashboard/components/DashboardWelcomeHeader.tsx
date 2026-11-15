@@ -163,14 +163,18 @@ export function DashboardWelcomeHeader({
                 <Crown className="h-5 w-5 fill-white text-white" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="text-sm font-bold text-secondary dark:text-white flex items-center gap-2">
-                  <span>প্রিমিয়াম মেম্বারশিপে আপগ্রেড করুন</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-extrabold uppercase tracking-wide border border-amber-500/30">
-                    ৳৫০০ / বছর
+                <h3 className="text-sm font-bold text-secondary dark:text-white flex flex-wrap items-center gap-2">
+                  <span>প্রিমিয়ামে আপগ্রেড করুন</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-extrabold tracking-wide border border-amber-500/30">
+                    <span className="line-through opacity-70 mr-1">৳৫,০০০</span>
+                    <span>মাত্র ৳৫০০ / বছর</span>
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold border border-rose-500/20">
+                    সীমিত কোটা অফার
                   </span>
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  হাসপাতাল, ল্যাব টেস্ট ও অপারেশনে সর্বোচ্চ ১৫-৩০% ছাড় ও বিশেষজ্ঞ ডাক্তার সিরিয়ালে শীর্ষ প্রায়োরিটি পান।
+                  শীঘ্রই প্রিমিয়াম ফি বৃদ্ধি পেয়ে ৳৫,০০০ হবে। বর্তমান আর্লি-বার্ড অফারে মাত্র ৳৫০০-তে সর্বোচ্চ ১৫-৩০% ছাড় ও সিরিয়াল প্রায়োরিটি নিশ্চিত করুন।
                 </p>
               </div>
             </div>

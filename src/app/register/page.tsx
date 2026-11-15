@@ -134,8 +134,9 @@ function RegisterForm() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-secondary dark:text-white">ফ্রি ডিজিটাল কার্ড</p>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">১০০% ফ্রি</span>
+                    <span className="line-through text-xs font-bold text-muted-foreground">৳১,০০০</span>
                   </div>
-                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% নিশ্চিত মেম্বার ছাড় (৳০ ফি)</p>
+                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% মেম্বার ছাড় (পরবর্তীতে রেগুলার ফি ৳১,০০০)</p>
                 </div>
               </div>
               <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-xs">
@@ -149,7 +150,7 @@ function RegisterForm() {
                 href="/register?plan=premium"
                 className="text-amber-600 dark:text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
               >
-                <span>১৫-৩০% সর্বোচ্চ ছাড় ও সিরিয়াল প্রায়োরিটি চান? প্রিমিয়াম নিন</span>
+                <span>১৫-৩০% সর্বোচ্চ ছাড় চান? মাত্র ৳৫০০-তে প্রিমিয়াম নিন</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -165,6 +166,7 @@ function RegisterForm() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বারশিপ</p>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">বাৎসরিক ৳৫০০</span>
+                    <span className="line-through text-xs font-bold text-muted-foreground">৳৫,০০০</span>
                   </div>
                   <p className="text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">১৫-৩০% সর্বোচ্চ ছাড় ও প্রায়োরিটি সুবিধা</p>
                 </div>
@@ -172,6 +174,11 @@ function RegisterForm() {
               <div className="h-6 w-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-xs">
                 <Check className="h-3.5 w-3.5 text-white" />
               </div>
+            </div>
+
+            {/* Urgency Disclaimer Box */}
+            <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-950 dark:text-amber-200 text-[11px] leading-relaxed">
+              ⚡ <strong>সীমিত কোটা আর্লি-বার্ড অফার:</strong> শীঘ্রই প্রিমিয়াম মেম্বারশিপ ফি বাড়িয়ে <strong>৳৫,০০০</strong> নির্ধারণ করা হবে। সীমিত কোটা চলাকালীন মাত্র <strong>৳৫০০</strong>-তে ১ বছরের প্রিমিয়াম সুবিধা নিশ্চিত করুন!
             </div>
             <div className="pt-2 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span>✓ পরবর্তী ধাপে বিকাশ পেমেন্ট সম্পন্ন করতে হবে</span>

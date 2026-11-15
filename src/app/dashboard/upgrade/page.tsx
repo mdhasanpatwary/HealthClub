@@ -288,8 +288,9 @@ export default function UpgradePage() {
             <CardTitle className="font-heading text-xl font-bold text-secondary dark:text-white">
               প্রিমিয়াম মেম্বারশিপে আপগ্রেড করুন
             </CardTitle>
-            <CardDescription>
-              মাত্র ৳{upgradeFeeBn}/বছরে উপভোগ করুন ফেনী সদরের সর্বোচ্চ স্বাস্থ্য সেবা সুবিধা
+            <CardDescription className="flex items-center justify-center gap-1.5 flex-wrap">
+              <span>সীমিত আর্লি-বার্ড অফারে মাত্র ৳{upgradeFeeBn}/বছর</span>
+              <span className="line-through text-slate-400">৳৫,০০০</span>
             </CardDescription>
           </CardHeader>
 
@@ -309,6 +310,22 @@ export default function UpgradePage() {
               </div>
             ) : (
               <>
+                {/* Early-Bird Urgency Disclaimer Notice */}
+                <div className="rounded-2xl border-2 border-amber-500/40 bg-amber-500/10 p-3.5 text-xs space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+                      <span className="h-2 w-2 rounded-full bg-amber-500 animate-ping" />
+                      সীমিত সময়ের আর্লি-বার্ড অফার!
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold">
+                      রেগুলার ৳৫,০০০
+                    </span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-amber-950/90 dark:text-amber-200/90">
+                    খুব শীঘ্রই প্রিমিয়াম মেম্বারশিপ ফি বৃদ্ধি পেয়ে <strong>৳৫,০০০</strong> নির্ধারণ করা হবে। প্রাথমিক কোটার সুবিধা থাকতে এখনই মাত্র <strong>৳{upgradeFeeBn}</strong>-তে আপনার আপগ্রেড আবেদন সম্পন্ন করুন।
+                  </p>
+                </div>
+
                 {/* Premium Benefits Highlights */}
                 <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5 space-y-3">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">

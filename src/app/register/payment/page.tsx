@@ -267,6 +267,22 @@ function PaymentForm() {
                 </div>
               )}
 
+              {/* Limited-Slot Early-Bird Urgency Banner */}
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-1 shadow-xs">
+                <div className="flex items-center justify-between font-bold text-amber-900 dark:text-amber-300 text-[11px]">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
+                    আর্লি-বার্ড অফার: মাত্র {displayFee}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground line-through font-mono">
+                    রেগুলার ৳৫,০০০
+                  </span>
+                </div>
+                <p className="text-[10px] text-amber-950/80 dark:text-amber-200/80 leading-relaxed">
+                  পরবর্তী ব্যাচে প্রিমিয়াম মেম্বারশিপ ফি বাড়িয়ে ৳৫,০০০ নির্ধারণ করা হবে। এখনই পেমেন্ট সম্পন্ন করে কম খরচে ১ বছরের প্রিমিয়াম সুবিধা নিশ্চিত করুন।
+                </p>
+              </div>
+
               {/* Discount Breakdown Card */}
               {discountAmount > 0 && (
                 <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs space-y-1.5 shadow-xs">

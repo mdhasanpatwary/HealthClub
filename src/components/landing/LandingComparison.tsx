@@ -27,14 +27,20 @@ export function LandingComparison() {
                     <Sparkles className="h-4 w-4 text-emerald-400 shrink-0" />
                     <span>ফ্রি মেম্বারশিপ</span>
                   </div>
-                  <span className="text-[11px] font-normal text-emerald-300/80 block mt-0.5">৳০ (আজীবন ফ্রি)</span>
+                  <span className="text-[11px] font-normal text-emerald-300/80 block mt-0.5">
+                    <span className="line-through opacity-70 mr-1">৳১,০০০</span>
+                    <span>৳০ (বর্তমান অফারে ফ্রি)</span>
+                  </span>
                 </th>
                 <th className="p-4 md:p-5 font-semibold text-amber-300 bg-amber-950/30 rounded-tr-2xl w-[24%]">
                   <div className="flex items-center gap-1.5">
                     <Crown className="h-4 w-4 text-amber-400 shrink-0" />
                     <span>প্রিমিয়াম মেম্বারশিপ</span>
                   </div>
-                  <span className="text-[11px] font-normal text-amber-300/80 block mt-0.5">৳৫০০ / বছর</span>
+                  <span className="text-[11px] font-normal text-amber-300/80 block mt-0.5">
+                    <span className="line-through opacity-70 mr-1">৳৫,০০০</span>
+                    <span>৳৫০০ / বছর (সীমিত অফার)</span>
+                  </span>
                 </th>
               </tr>
             </thead>
@@ -173,6 +179,11 @@ export function LandingComparison() {
           </table>
         </div>
 
+        {/* Urgency Disclaimer Note */}
+        <div className="max-w-2xl mx-auto rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-center text-xs text-amber-900 dark:text-amber-200">
+          ⚠️ <strong>আর্লি-বার্ড নোটিশ:</strong> পরবর্তীতে প্রিমিয়াম মেম্বারশিপ ফি <strong>৳৫,০০০</strong> এবং ফ্রি মেম্বারশিপ ফি <strong>৳১,০০০</strong> নির্ধারণ করা হবে। সীমিত কোটার সুযোগ থাকতে এখনই মাত্র <strong>৳৫০০</strong>-তে প্রিমিয়াম নিশ্চিত করুন!
+        </div>
+
         {/* Action CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto pt-2">
           <Link
@@ -189,7 +200,7 @@ export function LandingComparison() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-500/30 font-semibold text-sm transition-all"
           >
             <Crown className="h-4 w-4 text-amber-500" />
-            <span>প্রিমিয়াম মেম্বারশিপ নিন (৳৫০০)</span>
+            <span>প্রিমিয়াম মেম্বারশিপ নিন (মাত্র ৳৫০০)</span>
           </Link>
         </div>
       </div>

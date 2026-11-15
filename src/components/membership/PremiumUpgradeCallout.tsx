@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   PhoneCall,
   Clock,
+  AlertCircle,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ interface PremiumUpgradeCalloutProps {
 }
 
 export function PremiumUpgradeCallout({
+  context,
   title,
   description,
   sourceSlug,
@@ -94,6 +96,37 @@ export function PremiumUpgradeCallout({
         {subText}
       </p>
 
+      {/* Limited-Slot Urgency Notice */}
+      <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3 sm:p-3.5 flex items-start gap-2.5">
+        <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        <div className="text-xs space-y-0.5">
+          <p className="font-bold text-amber-900 dark:text-amber-300 flex flex-wrap items-center gap-1.5">
+            <span>সীমিত কোটা অফার: রেগুলার ফি ৳৫,০০০ এর পরিবর্তে এখন মাত্র ৳৫০০!</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold border border-rose-500/25">
+              ৯০% ছাড় (৳৪,৫০০ সাশ্রয়)
+            </span>
+          </p>
+          <p className="text-[11px] text-foreground/80 dark:text-slate-300 leading-snug">
+            শীঘ্রই প্রিমিয়াম মেম্বারশিপ ফি ৫,০০০ টাকা (এবং ফ্রি কার্ড ১,০০০ টাকা) করা হবে। প্রাথমিক কোটা শেষ হওয়ার আগেই মাত্র ৫০০ টাকায় ১ বছরের সম্পূর্ণ প্রিমিয়াম সুবিধা নিশ্চিত করুন।
+          </p>
+        </div>
+      </div>
+
+      {/* Test-Context Loss Aversion & Instant ROI Box */}
+      {context === "test" && regularPriceRange && (
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 dark:bg-rose-950/20 p-3 sm:p-3.5 flex items-start gap-2.5">
+          <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+          <div className="text-xs space-y-0.5">
+            <p className="font-bold text-rose-900 dark:text-rose-200">
+              কার্ড ছাড়া এই টেস্টে আপনার অতিরিক্ত টাকা খরচ হচ্ছে!
+            </p>
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              {itemName ? `${itemName}-এ` : "এই টেস্টে"} মেম্বার কার্ড দেখালে সরাসরি ১৫-৩০% ছাড় পাওয়া যায়। অর্থাৎ মাত্র ৫০০ টাকার কার্ড ফি এই একটি টেস্টের ছাড়েই সম্পূর্ণ উসুল হয়ে যাবে!
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* 3 Value Pillars */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="p-3 rounded-2xl bg-card/90 border border-border/60 flex items-start gap-2.5">
@@ -140,7 +173,7 @@ export function PremiumUpgradeCallout({
               })
             )}
           >
-            <span>প্রিমিয়াম মেম্বারশিপ নিন (৳৫০০/বছর)</span>
+            <span>প্রিমিয়াম মেম্বারশিপ নিন (মাত্র ৳৫০০)</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
 

@@ -7164,6 +7164,56 @@ This roadmap outlines the strategic localized content cluster required to achiev
 - [x] **TODO-555**: **Logged-in User Routing & End-to-End Verification**
   - **Details**: Updated `src/app/register/page.tsx` to detect logged-in users visiting `/register?plan=premium` and automatically route them to `/dashboard/upgrade`, eliminating phone duplicate registration errors. Registered `"upgrade_submit"` event in `src/lib/analytics.ts`. Verified with `npx tsc --noEmit` (0 errors) and ESLint (0 errors).
 
+---
+
+## ⚡ Phase 50: Premium (5k) & Free (1k) Future Pricing Architecture & Compact Plan Cards (TODO-556 to TODO-560)
+
+- [x] **TODO-556**: **Compact & Balanced `MembershipPlanCards.tsx` (Free: ৳০ vs ৳১,০০০ | Premium: ৳৫০০ vs ৳৫,০০০)**
+  - **Files**: `src/components/membership/MembershipPlanCards.tsx` (178 lines)
+  - **Details**: Redesigned both Free and Premium cards into a compact, perfectly symmetrical layout (4 bullet points each). Removed bulky disclaimer textboxes. Added clean strikethrough pricing (`৳১,০০০` crossed out for Free, `৳৫,০০০` crossed out with `৯০% ছাড়` for Premium) and punchy 1-line urgency tags.
+
+- [x] **TODO-557**: **Update `PremiumUpgradeCallout.tsx`, `MemberSavingsCardCTA.tsx`, and `LandingComparison.tsx`**
+  - **Files**: `src/components/membership/PremiumUpgradeCallout.tsx` (179 lines), `src/components/blog/MemberSavingsCardCTA.tsx` (139 lines), `src/components/landing/LandingComparison.tsx` (209 lines)
+  - **Details**: Updated future regular fees to ৳৫,০০০ for Premium (৳৪,৫০০ savings) and ৳১,০০০ for Free across blog callouts, test guides, and comparison matrix headers.
+
+- [x] **TODO-558**: **Update `MembershipRoiBreakdown.tsx`, `FAQSection.tsx`, and `MembershipPage`**
+  - **Files**: `src/components/membership/MembershipRoiBreakdown.tsx` (177 lines), `src/components/landing/FAQSection.tsx` (72 lines), `src/app/membership/page.tsx` (319 lines)
+  - **Details**: Updated FAQ questions 4, 5, 6 and ROI breakdowns explaining that Premium will later be ৳৫,০০০ and Free will later be ৳১,০০০, maximizing early conversion urgency.
+
+- [x] **TODO-559**: **Update Registration, Payment & Upgrade Funnels**
+  - **Files**: `src/app/register/page.tsx` (409 lines), `src/app/register/payment/page.tsx` (470 lines), `src/app/dashboard/upgrade/page.tsx` (464 lines), `src/app/dashboard/components/DashboardWelcomeHeader.tsx` (260 lines), `src/app/dashboard/components/DashboardCardSection.tsx` (128 lines)
+  - **Details**: Injected strikethrough <del>৳৫,০০০</del> for Premium and <del>৳১,০০০</del> for Free into the registration selector, offline bKash payment review, self-service upgrade page, and dashboard welcome banner.
+
+- [x] **TODO-560**: **GEO & LLMs Knowledge Base Synchronization & Strict Verification**
+  - **Files**: `src/lib/seo/llmsFormatters.ts`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**: Synchronized AI engine knowledge base with updated pricing (Free ৳০ -> ৳১,০০০; Premium ৳৫০০ -> ৳৫,০০০) for AI bots. Verified strict <500-line limits on all files. Compiled via `npx tsc --noEmit` with 0 errors.
+
+---
+
+## 🧠 Phase 51: Behavioral Psychology Conversion Stack & Micro-Costing Integration (TODO-561 to TODO-565)
+
+- [x] **TODO-561**: **Micro-Costing & Scarcity Integration in Plan Cards**
+  - **Files**: `src/components/membership/MembershipPlanCards.tsx` (180 lines)
+  - **Details**: Integrated Micro-Costing pill (`"দিনে মাত্র ৳১.৩৭"`) directly beneath the ৳৫০০ price tag to eliminate the pain of paying. Emphasized `"🔥 প্রথম ৫০০ জনের অফার (পরে ৳৫,০০০)"` without increasing card height.
+
+- [x] **TODO-562**: **Diagnostic Test Loss Aversion & Instant ROI Box**
+  - **Files**: `src/components/membership/PremiumUpgradeCallout.tsx` (196 lines)
+  - **Details**: Added conditional Loss Aversion alert for diagnostic test detail views (`context === "test"`): *"কার্ড ছাড়া এই টেস্টে আপনার অতিরিক্ত টাকা খরচ হচ্ছে! ১৫-৩০% ছাড়ে মাত্র ৫০০ টাকার কার্ড ফি এই একটি টেস্টের ছাড়েই সম্পূর্ণ উসুল হয়ে যাবে!"*
+
+- [x] **TODO-563**: **Landing Pricing Hero Scarcity Pill**
+  - **Files**: `src/components/landing/LandingPricing.tsx` (45 lines)
+  - **Details**: Added `"🔥 প্রথম ৫০০ জনের আর্লি-বার্ড অফার"` badge above heading and updated value proposition text: *"বর্তমান বিশেষ সুযোগে ফ্রি কার্ড ৳০ (পরে ৳১,০০০) এবং প্রিমিয়াম কার্ড মাত্র ৳৫০০ (পরে ৳৫,০০০)"*.
+
+- [x] **TODO-564**: **Strict 500-Line Limit & TypeScript Compile Validation**
+  - **Files**: All modified files
+  - **Details**: Validated with `npx tsc --noEmit` (0 errors). Confirmed line counts: `MembershipPlanCards.tsx` (180 lines), `PremiumUpgradeCallout.tsx` (196 lines), `LandingPricing.tsx` (45 lines).
+
+- [x] **TODO-565**: **Task Lifecycle Synchronization & Archival**
+  - **Files**: `todo.md`, `todo-completed.md`
+  - **Details**: Transferred Phase 51 tasks to archive and maintained zero active pending debt.
+
+
+
 
 
 

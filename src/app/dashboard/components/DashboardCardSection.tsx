@@ -79,7 +79,7 @@ export function DashboardCardSection({
                     )}
                   >
                     <Crown className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                    প্রিমিয়াম ভিআইপিতে আপগ্রেড করুন (৳৫০০/বছর)
+                    প্রিমিয়াম ভিআইপিতে আপগ্রেড করুন (সীমিত অফারে মাত্র ৳৫০০)
                   </Link>
                 )
               )}
