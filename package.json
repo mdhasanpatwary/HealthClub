@@ -11,6 +11,7 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:push-remote-medicines": "npx tsx scripts/sync-medicines-to-remote.ts",
+    "db:push-remote-blogs": "npx tsx scripts/sync-blogs-to-remote.ts",
     "db:pull-remote": "npx tsx scripts/pull-db-from-supabase.ts",
     "db:pull-products": "npx tsx scripts/sync-products-from-supabase.ts",
     "llms:generate": "DOTENV_CONFIG_PATH=.env.local npx tsx -r dotenv/config scripts/generate-llms-txt.ts",

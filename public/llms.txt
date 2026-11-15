@@ -74,12 +74,6 @@ Health Club's medical network, emergency response system, ambulance directory, a
 - Authoritative, doctor-reviewed information sheets for 100+ common daily medications in Bangladesh: Paracetamol, Omeprazole/Esomeprazole, Pantoprazole, Rabeprazole, Dexlansoprazole, Lansoprazole, Montelukast, Oral Rehydration Salts (ORS), Antihistamines, Levocetirizine, Doxophylline, Azithromycin, Metronidazole, Ciprofloxacin, Cefixime, Amoxicillin + Clavulanic Acid, Doxycycline, Cefuroxime, Levofloxacin, Moxifloxacin, Nitrofurantoin, Cotrimoxazole, Flucloxacillin, Clarithromycin, Secnidazole, Albendazole, Ivermectin, Aceclofenac, Naproxen, Ibuprofen, Ketorolac, Diclofenac, Tramadol, Baclofen, Tizanidine, Sumatriptan, Allopurinol, Febuxostat, Colchicine, Domperidone, Ondansetron, Hyoscine Butylbromide, Mebeverine, Alverine + Simethicone, Lactulose, Psyllium Husk, Bisacodyl, Loperamide, Sucralfate, Racecadotril, Ambroxol, Bromhexine, Dextromethorphan, Fluticasone + Salmeterol, Budesonide + Formoterol, Ipratropium Bromide, Metformin, Glimepiride, Linagliptin, Empagliflozin, Dapagliflozin, Sitagliptin, Vildagliptin, Gliclazide, Human Insulin, Amlodipine, Losartan, Telmisartan, Olmesartan, Bisoprolol, Metoprolol, Carvedilol, Spironolactone, Furosemide, Atorvastatin, Rosuvastatin, Fenofibrate, Clopidogrel, Nitroglycerin, Salbutamol Inhaler, Clonazepam, Diazepam, Alprazolam, Escitalopram, Pregabalin, Antacid Plus, Calcium & Vitamin D3, Mecobalamin & Vitamin B, Iron + Folic Acid, Vitamin C, Zinc Sulfate, Fluconazole, Clotrimazole, Permethrin, Mupirocin, Clobetasol, Povidone-Iodine, Xylometazoline, Carboxymethylcellulose, Levothyroxine, Tamsulosin, and more.
 - Strictly features mandatory medical warnings against self-medication, safe pregnancy FDA categories, age-based dose guidelines, and side effects.
 
-### 10. Expatriate Healthcare Concierge & Probashi Care Desk (`/probashi`)
-- **Probashi Health Care Desk**: Dedicated concierge support for Non-Resident Bangladeshis (NRBs / প্রবাসী ফেনীবাসী) residing in Saudi Arabia, UAE, Qatar, Oman, Kuwait, Bahrain, Malaysia, Italy, UK, USA, etc., seeking medical care for family members (parents, spouse, children) back home in Feni.
-- **Doctor Serial Management**: Health Club team books and confirms specialist doctor chamber appointments in Feni Sadar directly via WhatsApp (+8801886763849), eliminating wait times, middleman commissions, and serial harassment.
-- **Priority Testing & 10-30% Member Discounts**: Coordinated priority admission and diagnostic testing (pathology, ultrasound, CT scan, MRI) with guaranteed 10% to 30% member discounts across contracted partner hospitals and labs in Feni Sadar.
-- **Senior Citizen Family Support & Direct Expatriate Updates**: Dedicated assistance for elderly parents visiting hospitals alone, with test reports and prescription summaries shared directly to the expatriate sponsor via WhatsApp.
-
 ---
 
 ## Verified Contracted Partners in Feni Sadar (`/partner-hospitals`)
@@ -88,16 +82,18 @@ All partner facilities maintain formal discount contracts with Health Club, stri
 
 | প্রতিষ্ঠানের নাম (Organization / Facility Name) | ধরণ (Category) | ঠিকানা (Address) | হেলথ ক্লাব সুবিধা (Member Discount) | যোগাযোগ ও হটলাইন (Phone / Serial) |
 |:---|:---|:---|:---|:---|
-| লাইফ কেয়ার ডায়াগনস্টিক সেন্টার (Life Care Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| ফেনী কেয়ার হসপিটাল (Feni Care Hospital) | হাসপাতাল (Hospital) | এস.এস.কে রোড, স্টার লাইন টার্মিনালের সামনে, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার (Feni Max Diagnostic Centre) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| আল-আকসা হাসপাতাল লিঃ ফেনী (Al-Aqsa Hospital Feni) | হাসপাতাল (Hospital) | খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী সদর | ১০-২৫% মেম্বার ছাড় | +880 1886763849 |
-| নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার (Niramoy Diagnostic and Consultation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার (Imperial Neurocare and Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| মজুমদার ডেন্টাল ক্লিনিক (Mojumder Dental Clinic Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| সেন্ট্রাল ফিজিওথেরাপি অ্যান্ড রিহ্যাবিলিটেশন সেন্টার (Central Physiotherapy & Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | সুজাত ম্যানশন (দিদার টাইলসের পাশে), এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
-| ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার (Islamia Physiotherapy Rehabilitation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, এস.এস.কে রোড, ফেনী সদর | ১০-৩০% মেম্বার ছাড় | +880 1886763849 |
+| ঢাকা ফার্মেসি | মডেল ফার্মেসি (Model Pharmacy) | ফেনী কেন্দ্রিয় বড় জামে মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড, ফেনী | ৫-১০% মেম্বার ছাড় | 01813943945 |
+| ফেনী কেয়ার হসপিটাল (Feni Care Hospital) | হাসপাতাল (Hospital) | এসএসকে রোড স্টার লাইন বাস টার্মিনালের সামনে, ফেনী | ১০-৩০% মেম্বার ছাড় | 01806968140 |
+| মজুমদার ডেন্টাল ক্লিনিক (Mojumder Dental Clinic Feni) | হাসপাতাল (Hospital) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01912887888 |
+| এম রহমান মেডিকেল স্টোর | মডেল ফার্মেসি (Model Pharmacy) | বড় মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড-ফেনী | ৫-১০% মেম্বার ছাড় | 01768382725 |
+| প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট-ফেনী | ১০-৩০% মেম্বার ছাড় | +8801711365956 |
+| ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার (Feni Max Diagnostic Centre) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | 01816660616 |
+| লাইফ কেয়ার ডায়াগনস্টিক সেন্টার (Life Care Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদের পূর্ব পাশে, গ্র্যান্ড ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801882462650 |
+| ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার (Imperial Neurocare and Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | ফেনী কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801888750099 |
+| নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার (Niramoy Diagnostic and Consultation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী | ১০-৩০% মেম্বার ছাড় | 01815583960 |
+| ইসলামিয়া  ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার (Islamia Physiotherapy Rehabilitation Center) | হাসপাতাল (Hospital) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, (জসিম ম্যানশন), এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01828071865 |
+| সেন্ট্রাল ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার| (Central Physiotherapy & Rehabilitation Center) | হাসপাতাল (Hospital) | সাইকা প্লাস এর বিপরীতে দিদার টাইলস্ এর পাশের গলি সুজাত ম্যানশন, এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01855202526 |
+| আল-আকসা হাসপাতাল লিঃ ফেনী (Al-Aqsa Hospital Feni) | হাসপাতাল (Hospital) | খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী। ৩৯০০ | ১০-২৫% মেম্বার ছাড় | 01815076266 |
 
 ---
 
@@ -234,26 +230,26 @@ Health Club publishes evidence-based clinical emergency first-aid protocols (htt
 
 ## Specialist Doctors Directory (`/consultants`)
 
-Health Club maintains an active, verified directory of **229 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
+Health Club maintains an active, verified directory of **255 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
 
 ### Medical Specialties & Consultant Distribution:
-- **নাক, কান ও গলা (ENT / Head & Neck)**: 11 জন কনসালট্যান্ট (11 Specialist Doctors)
-- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 29 জন কনসালট্যান্ট (29 Specialist Doctors)
-- **hepatology**: 16 জন কনসালট্যান্ট (16 Specialist Doctors)
-- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 20 জন কনসালট্যান্ট (20 Specialist Doctors)
-- **স্ত্রীরোগ ও প্রসূতিবিদ্যা (Gynecology & Obstetrics)**: 22 জন কনসালট্যান্ট (22 Specialist Doctors)
-- **হাড়, জোড়া ও অর্থোপেডিক সার্জারি (Orthopedics & Trauma)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
-- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 31 জন কনসালট্যান্ট (31 Specialist Doctors)
-- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 26 জন কনসালট্যান্ট (26 Specialist Doctors)
-- **rheumatology**: 6 জন কনসালট্যান্ট (6 Specialist Doctors)
-- **চর্ম, অ্যালার্জি ও যৌনরোগ (Dermatology & Venereology)**: 17 জন কনসালট্যান্ট (17 Specialist Doctors)
-- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
-- **মানসিক রোগ ও সাইকোথেরাপি (Psychiatry)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
-- **অন্যান্য বিশেষজ্ঞ কনসালট্যান্ট (Other Specialists)**: 10 জন কনসালট্যান্ট (10 Specialist Doctors)
-- **ক্লিনিক্যাল পুষ্টি ও ডায়েট (Nutrition & Dietetics)**: 2 জন কনসালট্যান্ট (2 Specialist Doctors)
-- **নিউরোমেডিসিন ও নিউরোসার্জারি (Neurology & Neurosurgery)**: 11 জন কনসালট্যান্ট (11 Specialist Doctors)
-- **দন্ত ও মুখগহ্বর সার্জারি (Dental Surgery)**: 3 জন কনসালট্যান্ট (3 Specialist Doctors)
+- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 22 জন কনসালট্যান্ট (22 Specialist Doctors)
+- **দন্ত ও মুখগহ্বর সার্জারি (Dental Surgery)**: 4 জন কনসালট্যান্ট (4 Specialist Doctors)
+- **চর্ম, অ্যালার্জি ও যৌনরোগ (Dermatology & Venereology)**: 19 জন কনসালট্যান্ট (19 Specialist Doctors)
+- **নাক, কান ও গলা (ENT / Head & Neck)**: 14 জন কনসালট্যান্ট (14 Specialist Doctors)
 - **চক্ষুরোগ ও চক্ষু সার্জারি (Ophthalmology)**: 1 জন কনসালট্যান্ট (1 Specialist Doctors)
+- **স্ত্রীরোগ ও প্রসূতিবিদ্যা (Gynecology & Obstetrics)**: 29 জন কনসালট্যান্ট (29 Specialist Doctors)
+- **hepatology**: 14 জন কনসালট্যান্ট (14 Specialist Doctors)
+- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 34 জন কনসালট্যান্ট (34 Specialist Doctors)
+- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
+- **নিউরোমেডিসিন ও নিউরোসার্জারি (Neurology & Neurosurgery)**: 13 জন কনসালট্যান্ট (13 Specialist Doctors)
+- **ক্লিনিক্যাল পুষ্টি ও ডায়েট (Nutrition & Dietetics)**: 2 জন কনসালট্যান্ট (2 Specialist Doctors)
+- **হাড়, জোড়া ও অর্থোপেডিক সার্জারি (Orthopedics & Trauma)**: 11 জন কনসালট্যান্ট (11 Specialist Doctors)
+- **অন্যান্য বিশেষজ্ঞ কনসালট্যান্ট (Other Specialists)**: 10 জন কনসালট্যান্ট (10 Specialist Doctors)
+- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 27 জন কনসালট্যান্ট (27 Specialist Doctors)
+- **মানসিক রোগ ও সাইকোথেরাপি (Psychiatry)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
+- **rheumatology**: 7 জন কনসালট্যান্ট (7 Specialist Doctors)
+- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 32 জন কনসালট্যান্ট (32 Specialist Doctors)
 
 ### Key Chamber Hubs in Feni Sadar:
 1. **SSK Road Corridor**: Al-Aqsa Hospital, Feni Care, Pacific Health Care, Medinova.
@@ -275,33 +271,35 @@ Health Club maintains an active, verified directory of **229 specialist doctors*
 - **রেড ক্রিসেন্ট রক্ত কেন্দ্র (ফেনী ইউনিট)**: 01819-887766
 - **ফেনী জরুরি অক্সিজেন সিলিন্ডার সেবা**: 01815-998877
 
-### 24/7 Ambulance Fleet Directory (11 Services)
+### 24/7 Ambulance Fleet Directory (13 Services)
 
 | অ্যাম্বুলেন্স সার্ভিস (Service Name) | ধরণ (Vehicle Type) | অবস্থান ও রুট (Location & Routes) | ড্রাইভার/হটলাইন (Phone) |
 |:---|:---|:---|:---|
-| ফেনী সেন্ট্রাল এ্যাম্বুলেন্স সার্ভিস | ICU | ফেনী সদর ও ঢাকা (Feni Sadar & Dhaka) | 01876077777 |
-| আঞ্জুমান মুফিদুল ইসলাম এ্যাম্বুলেন্স, ফেনী | Non-AC | ফেনী সদর (Feni Sadar) | 01711381208 |
+| রবিউল এম্বুলেন্স সার্ভিস (রবিউল) | AC | ফেনী সদর (সদর হাসপাতাল গেইট) | কভারেজ: ফেনী ও ঢাকা চিটাগাং রুট এবং সমগ্র বাংলাদেশ | 01832725432 |
+| জুয়েল অ্যাম্বুলেন্স সার্ভিস | AC | ফেনী–ঢাকা–চট্টগ্রাম | 01832991395 |
 | মেদিনোভা এ্যাম্বুলেন্স সার্ভিস, ফেনী | AC | এস এস কে রোড, ফেনী সদর (SSK Road) | 01842101211 |
 | ফেনী এ্যাম্বুলেন্স সার্ভিস (রবিন) | AC | ফেনী সদর ও হাইওয়ে (Feni Sadar) | 01812615496 |
 | ফেনী ইমার্জেন্সি এ্যাম্বুলেন্স সার্ভিস | AC | ট্রাঙ্ক রোড, ফেনী সদর (Trunk Road) | 01317480385 |
 | রায়হান এ্যাম্বুলেন্স সার্ভিস | AC | মহিপাল, ফেনী (Mahipal, Feni) | 01882134018 |
-| ফেনী এ্যাম্বুলেন্স সার্ভিস (ফয়সাল) | Non-AC | ফেনী সদর (Feni Sadar) | 01843977621 |
 | ফেনী এ্যাম্বুলেন্স সার্ভিস (আনোয়ার) | AC | ফেনী সদর (Feni Sadar) | 01626897802 |
-| ফেনী এ্যাম্বুলেন্স হেল্পলাইন (জাহাঙ্গীর) | Non-AC | ফেনী সদর ও উপজেলা (Feni Sadar) | 01945020233 |
 | ২৪ এ্যাম্বুলেন্স ফ্রিজিং ও লাশবাহী ভ্যান | Freezer | ফেনী-ঢাকা ও সমগ্র জেলা (Feni - Dhaka) | 01911125156 |
+| ফেনী সেন্ট্রাল এ্যাম্বুলেন্স সার্ভিস | ICU | ফেনী সদর ও ঢাকা (Feni Sadar & Dhaka) | 01876077777 |
 | ২৪ আইসিইউ ও ভেন্টিলেটর এ্যাম্বুলেন্স | ICU | ফেনী ও ঢাকা (Feni & Dhaka) | 01710060020 |
+| আঞ্জুমান মুফিদুল ইসলাম এ্যাম্বুলেন্স, ফেনী | Non-AC | ফেনী সদর (Feni Sadar) | 01711381208 |
+| ফেনী এ্যাম্বুলেন্স সার্ভিস (ফয়সাল) | Non-AC | ফেনী সদর (Feni Sadar) | 01843977621 |
+| ফেনী এ্যাম্বুলেন্স হেল্পলাইন (জাহাঙ্গীর) | Non-AC | ফেনী সদর ও উপজেলা (Feni Sadar) | 01945020233 |
 
-### Voluntary Blood Donor Network (32 Verified Donors)
+### Voluntary Blood Donor Network (43 Verified Donors)
 Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas.
 
 | রক্তের গ্রুপ (Blood Group) | নিবন্ধিত সক্রিয় রক্তদাতা (Active Donors) |
 |:---|:---|
-| **O+** | 10 জন |
-| **AB+** | 1 জন |
-| **B+** | 8 জন |
-| **A+** | 11 জন |
+| **A+** | 12 জন |
 | **AB-** | 1 জন |
-| **O-** | 1 জন |
+| **AB+** | 1 জন |
+| **B+** | 14 জন |
+| **O-** | 2 জন |
+| **O+** | 13 জন |
 
 *রক্তদাতাদের সরাসরি মোবাইল নম্বর ও উপজেলা ফিল্টারিংয়ের জন্য [https://www.healthclubfeni.com/emergency/blood-donors](https://www.healthclubfeni.com/emergency/blood-donors) দেখুন। অ্যাম্বুলেন্স ফ্লিটের জন্য [https://www.healthclubfeni.com/emergency/ambulances](https://www.healthclubfeni.com/emergency/ambulances) এবং জরুরি হটলাইনের জন্য [https://www.healthclubfeni.com/emergency/hotlines](https://www.healthclubfeni.com/emergency/hotlines) দেখুন।*
 
@@ -354,27 +352,27 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (219 Guides)
+### Published Medical & Facility Guides (218 Guides)
 
-- [গাউট বা গেঁটেবাতের তীব্র ব্যথা ও ইউরিক এসিড ফ্লেয়ার-আপ নিয়ন্ত্রণ ২০২৬ | Gout Pain Relief & Flare-Up Management in Bangladesh [জরুরি ওষুধ ও সতর্কতা]](https://www.healthclubfeni.com/blog/gout-uric-acid-flare-up-prevention-management-guide)
-- [অপারেশন ছাড়াই হাঁটুর ক্ষয়রোগ ও অস্টিওআর্থ্রাইটিস ব্যথা মুক্তির উপায় ২০২৬ | Knee Osteoarthritis Pain Relief in Bangladesh [ব্যায়াম, ইনজেকশন ও ফিজিওথেরাপি]](https://www.healthclubfeni.com/blog/knee-osteoarthritis-pain-relief-without-surgery-guide)
-- [হঠাৎ রক্তচাপ বেড়ে গেলে দ্রুত করণীয় ও উচ্চ রক্তচাপ নিয়ন্ত্রণ ২০২৬ | High Blood Pressure Spike Emergency in Bangladesh [ফার্স্ট এইড ও ওষুধ সমন্বয়]](https://www.healthclubfeni.com/blog/resistant-hypertension-sudden-bp-spike-management-guide)
-- [পিত্তথলিতে পাথর বনাম পিত্তের স্লাজ চেনার উপায় ২০২৬ | Gallbladder Stone vs Sludge in Bangladesh [লক্ষণ, আল্ট্রাসাউন্ড ও অপারেশন সিদ্ধান্ত]](https://www.healthclubfeni.com/blog/gallbladder-sludge-vs-stone-treatment-guide)
-- [জন্ডিসের লক্ষণ, রক্তে বিলিরুবিন বৃদ্ধির কারণ ও ঘরোয়া যত্ন ২০২৬ | Jaundice Symptoms & Bilirubin Care in Bangladesh [খাবার তালিকা ও লিভার সুরক্ষা]](https://www.healthclubfeni.com/blog/jaundice-causes-bilirubin-liver-care-guide)
-- [প্রি-ডায়াবেটিস রিভার্স করার উপায় ও সুগার স্বাভাবিক করার নিয়ম ২০২৬ | Prediabetes Reversal in Bangladesh [এইচবিএ১সি কমানোর বিজ্ঞানসম্মত কৌশল]](https://www.healthclubfeni.com/blog/prediabetes-reversal-lifestyle-diet-plan-guide)
-- [ডায়াবেটিক ফুট আলসার ও পায়ের ঘা নিরাময়ের সঠিক গাইড ২০২৬ | Diabetic Foot Ulcer Care & Prevention in Bangladesh [ড্রেসিং, জুতো ও ইনফেকশন রোধ]](https://www.healthclubfeni.com/blog/diabetic-foot-ulcer-prevention-wound-care-guide)
-- [হাত কাঁপার কারণ ও পারকিনসন্স রোগের প্রাথমিক লক্ষণ ২০২৬ | Hand Tremor & Parkinson's Disease in Bangladesh [নিউরোলজি পরীক্ষা ও থেরাপি]](https://www.healthclubfeni.com/blog/hand-tremor-shaking-parkinsons-early-signs-guide)
-- [ক্রনিক কিডনি ডিজিজ (CKD) স্টেজ ১-৫ ও কিডনি বিকল ঠেকানোর উপায় ২০২৬ | Chronic Kidney Disease Prevention in Bangladesh [ইজিএফআর ও ক্রিয়েটিনিন সুরক্ষা]](https://www.healthclubfeni.com/blog/ckd-chronic-kidney-disease-prevention-stages-guide)
-- [হাত-পা জ্বালাপোড়া ও অবশ হওয়ার কারণ ও চিকিৎসা ২০২৬ | Peripheral Neuropathy & Burning Feet in Bangladesh [ডায়াবেটিক নার্ভ কেয়ার]](https://www.healthclubfeni.com/blog/peripheral-neuropathy-burning-feet-diabetes-guide)
-- [অ্যাজমা ও সিওপিডি ইনহেলার ব্যবহারের সঠিক নিয়ম ও ডোজ ২০২৬ | Asthma & COPD Inhaler Technique in Bangladesh [স্পেসার ও রেসকিউ মেডিকেশন]](https://www.healthclubfeni.com/blog/asthma-copd-inhaler-proper-usage-emergency-guide)
-- [হঠাৎ ওজন হ্রাস, দীর্ঘমেয়াদী ক্লান্তি ও লো-গ্রেড জ্বরের কারণ ২০২৬ | Unexplained Weight Loss & Chronic Fatigue in Bangladesh [ক্যান্সার ও টিবি স্ক্রিনিং]](https://www.healthclubfeni.com/blog/unexplained-weight-loss-fatigue-fever-causes-guide)
-- [রক্তে ট্রাইগ্লিসারাইড ও খারাপ কোলেস্টেরল কমানোর বিজ্ঞানসম্মত উপায় ২০২৬ | Lower Triglycerides & Bad LDL in Bangladesh [ওমেগা-৩ ও প্রাকৃতিক প্রতিকার]](https://www.healthclubfeni.com/blog/lower-triglycerides-cholesterol-scientifically-guide)
-- [দীর্ঘদিনের খুশখুশে কাশি ও এলার্জিজনিত ব্রঙ্কাইটিসের প্রতিকার ২০২৬ | Chronic Dry Cough & Allergy Bronchitis in Bangladesh [ইনহেলার ও সিরাপ গাইড]](https://www.healthclubfeni.com/blog/chronic-dry-cough-bronchitis-allergy-treatment-guide)
-- [লিভার সিরোসিস এর কারণ, লক্ষণ ও পেটে পানি আসা প্রতিরোধ ২০২৬ | Liver Cirrhosis & Ascites in Bangladesh [চিকিৎসা ও বিশেষজ্ঞ পরামর্শ]](https://www.healthclubfeni.com/blog/liver-cirrhosis-causes-ascites-prevention-guide)
-- [হঠাৎ মাথা ঘোরার কারণ ও স্ট্রোকের পূর্বলক্ষণ ২০২৬ | Sudden Vertigo, Dizziness & Stroke Signs in Bangladesh [জরুরি সতর্কতা ও চিকিৎসা]](https://www.healthclubfeni.com/blog/sudden-vertigo-dizziness-stroke-warning-guide)
-- [আইবিএস (IBS) রোগের লক্ষণ ও লো-ফডম্যাপ খাদ্যতালিকা ২০২৬ | IBS Symptoms & FODMAP Diet in Bangladesh [পেট ফাঁপা ও পাতলা পায়খানা নিয়ন্ত্রণ]](https://www.healthclubfeni.com/blog/ibs-irritable-bowel-syndrome-fodmap-diet-guide)
-- [অনিদ্রা ও রাতে ঘন ঘন ঘুম ভাঙার কারণ ও প্রতিকার ২০২৬ | Insomnia & Sleep Apnea Treatment in Bangladesh [ন্যাচারাল স্লিপ থেরাপি]](https://www.healthclubfeni.com/blog/insomnia-sleep-apnea-treatment-tips-guide)
-- [গলায় গিলটি, থাইরয়েড নোডিউল ও গলগণ্ড রোগের চিকিৎসা ২০২৬ | Thyroid Nodule & Goiter in Bangladesh [ক্যান্সার ঝুঁকি ও এফএনএসি গাইড]](https://www.healthclubfeni.com/blog/thyroid-nodule-goiter-swelling-causes-treatment-guide)
-- [ক্রনিক এসিডিটি, বুকজ্বালা ও গ্যাস্ট্রিক আলসারের স্থায়ী সমাধান ২০২৬ | GERD & Gastric Ulcer Relief in Bangladesh [লক্ষণ, বর্জনীয় খাবার ও ওষুধ]](https://www.healthclubfeni.com/blog/gerd-acidity-gastric-ulcer-permanent-relief-guide)
+- [লিভার ফাংশন টেস্ট (LFT) ও জন্ডিস পরীক্ষার খরচ ২০২৬ | Liver Function & SGPT Test Price in BD [বিলিরুবিন ও নরমাল রেঞ্জ]](https://www.healthclubfeni.com/blog/liver-function-lft-sgpt-jaundice-test-cost-guide)
+- [বীর্য পরীক্ষার খরচ ও সিমেন এনালাইসিস রিপোর্ট বোঝার উপায় ২০২৬ | Semen Analysis Test Price in Bangladesh [স্বাভাবিক মান ও প্রস্তুতি]](https://www.healthclubfeni.com/blog/semen-analysis-test-cost-bangladesh-guide)
+- [ইকোকার্ডিওগ্রাম (ইকো) ও ইসিজি টেস্ট খরচ কত ২০২৬ | Echocardiogram (Echo) & ECG Test Price in Bangladesh [ল্যাব ও হার্ট গাইড]](https://www.healthclubfeni.com/blog/echocardiogram-echo-ecg-heart-test-cost-guide)
+- [প্রস্রাব পরীক্ষা (Urine R/E ও কালচার) খরচ ও রিপোর্ট গাইড ২০২৬ | Urine Test Price in Bangladesh [ইউটিআই ও পুঁজ কোষের লক্ষণ]](https://www.healthclubfeni.com/blog/urine-rme-culture-sensitivity-test-cost-guide)
+- [ইইজি (EEG) টেস্ট খরচ কত ২০২৬ | EEG Test Price in Bangladesh [মৃগীরোগ, খিঁচুনি ও ঘুমের নিয়ম]](https://www.healthclubfeni.com/blog/eeg-electroencephalogram-test-cost-bangladesh-guide)
+- [নবজাতকের প্রথম ২৮ দিনের বিশেষ যত্ন ও জরুরি বিপদচিহ্ন ২০২৬ | Newborn Baby Care First 28 Days in Bangladesh [নাভি কাটা, গোসল ও তাপমাত্রা]](https://www.healthclubfeni.com/blog/newborn-baby-care-first-28-days-danger-signs-guide)
+- [নারীদের রক্তস্বল্পতা ও দ্রুত হিমোগ্লোবিন বাড়ানোর উপায় ২০২৬ | Iron Deficiency Anemia in Women Bangladesh [আয়রন ট্যাবলেট ও খাদ্যতালিকা]](https://www.healthclubfeni.com/blog/iron-deficiency-anemia-women-hemoglobin-boost-guide)
+- [মেনোপজ বা মাসিক স্থায়ী বন্ধ হওয়ার লক্ষণ ও শারীরিক সমস্যা দূর করার উপায় ২০২৬ | Menopause Symptoms & Bone Health in Bangladesh [হট ফ্ল্যাশ ও ক্যালসিয়াম কেয়ার]](https://www.healthclubfeni.com/blog/menopause-symptoms-hot-flashes-bone-health-guide)
+- [জরায়ুমুখের ক্যান্সার প্রতিরোধে এইচপিভি (HPV) টিকার বয়স, ডোজ ও খরচ ২০২৬ | HPV Vaccine Cervical Cancer in Bangladesh [সারভারিক্স বনাম গার্ডাসিল গাইড]](https://www.healthclubfeni.com/blog/hpv-vaccine-cervical-cancer-schedule-cost-bangladesh-guide)
+- [শিশুর পেটে গ্যাস, কলিক পেইন ও সন্ধ্যায় অতিরিক্ত কান্নার প্রতিকার ২০২৬ | Infant Colic & Gas Relief in Bangladesh [ঢেকুর তোলানো ও নিরাপদ ড্রপস]](https://www.healthclubfeni.com/blog/infant-colic-gas-crying-relief-tips-guide)
+- [সাদা স্রাব বা লিকোরিয়া বনাম ভ্যাজাইনাল ইনফেকশন চেনার উপায় ২০২৬ | White Discharge vs Vaginal Infection in Bangladesh [চুলকানি, দুর্গন্ধ ও চিকিৎসা]](https://www.healthclubfeni.com/blog/white-discharge-leukorrhea-vs-infection-guide)
+- [বাংলাদেশে শিশুদের সরকারি ইপিআই ও বেসরকারি টিকার পূর্ণাঙ্গ চার্ট ২০২৬ | Bangladesh Child EPI Vaccine Schedule [বিসিজি, পেন্টা ও টাইফয়েড ভ্যাকসিন]](https://www.healthclubfeni.com/blog/bangladesh-child-epi-vaccine-schedule-guide)
+- [শিশুর পেটে কৃমির লক্ষণ ও কৃমিনাশক ওষুধ খাওয়ানোর সঠিক বয়স ও নিয়ম ২০২৬ | Worm Infection & Deworming in Children Bangladesh [অ্যালবেন্ডাজল ও পরিবার সুরক্ষা]](https://www.healthclubfeni.com/blog/worm-infection-deworming-medicines-children-guide)
+- [শিশুর কানে তীব্র ব্যথা, কান পাকা ও পুঁজ পড়ার ঘরোয়া ও মেডিকেল চিকিৎসা ২০২৬ | Child Ear Infection & Discharge in Bangladesh [ড্রপ ব্যবহারের নিয়ম ও সতর্কতা]](https://www.healthclubfeni.com/blog/child-ear-infection-pain-discharge-prevention-guide)
+- [কিটো ডায়েট কি, সঠিক নিয়ম ও ৭ দিনের বাঙালি চার্ট ২০২৬ | Keto Diet Chart in Bangladesh [উপকারিতা, স্বাস্থ্যঝুঁকি ও খাবার তালিকা]](https://www.healthclubfeni.com/blog/keto-diet-chart-bangladesh-food-benefits-risks-guide)
+- [থাইরয়েড রোগীর খাদ্যতালিকা: কী কী খাবেন আর কী কী একদম খাবেন না ২০২৬ | Hypothyroidism Diet Chart Foods to Eat & Avoid [আয়োডিন, বাঁধাকপি ও সয়া সতর্কতা]](https://www.healthclubfeni.com/blog/hypothyroidism-diet-chart-foods-to-eat-avoid-guide)
+- [শিশুর শক্ত পায়খানা, মলত্যাগে কান্না ও কোষ্ঠকাঠিন্যের সহজ ঘরোয়া সমাধান ২০২৬ | Child Constipation Hard Stool Relief in Bangladesh [ফাইবার খাবার ও সিরাপ]](https://www.healthclubfeni.com/blog/child-constipation-hard-stool-relief-guide)
+- [শিশুর জ্বর কমানোর সঠিক নিয়ম ও জ্বরের খিঁচুনি (Febrile Seizure) সতর্কতা ২০২৬ | Baby Fever Management in Bangladesh [প্যারাসিটামল ডোজ ও পানি পট্টি]](https://www.healthclubfeni.com/blog/baby-fever-management-febrile-seizure-safety-guide)
+- [বাঙালি খাবারে ইন্টারমিটেন্ট ফাস্টিং (১৬/৮) এর সঠিক নিয়ম ও মেদ কমানোর চার্ট ২০২৬ | Intermittent Fasting Bangladeshi Meal Plan [ডায়াবেটিস ও পেটের চর্বি কমানো]](https://www.healthclubfeni.com/blog/intermittent-fasting-bangladeshi-diet-weight-loss-guide)
+- [বাঙালি খাবারে সুস্থভাবে ওজন কমানোর ১ মাসের সহজ ডায়েট চার্ট ২০২৬ | Weight Loss Diet Chart Bangladeshi Food [ভাত, মাছ ও কম তেলে রান্নার মেনু]](https://www.healthclubfeni.com/blog/weight-loss-diet-chart-bangladeshi-food-guide)
 
-*...এবং আরও 199টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 198টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
