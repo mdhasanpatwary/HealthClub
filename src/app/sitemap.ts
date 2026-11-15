@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/symptoms",
     "/tests",
     "/tools/test-calculator",
+    "/probashi",
     "/partner-hospitals",
     "/shop",
     "/blog",
@@ -81,6 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       route === "/emergency/blood-donors" ||
       route === "/emergency/blood-donors/register" ||
       route === "/consultants" ||
+      route === "/probashi" ||
       route === "/symptoms" ||
       route === "/tests" ||
       route === "/tools/test-calculator" ||

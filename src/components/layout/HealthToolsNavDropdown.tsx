@@ -10,6 +10,7 @@ import {
   HeartPulse,
   Sparkles,
   Handshake,
+  PhoneCall,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -91,7 +92,9 @@ export default function HealthToolsNavDropdown({ pathname }: HealthToolsNavDropd
     return pathname.startsWith(path);
   };
 
-  const isTriggerActive = TOOLS_ITEMS.some((item) => isItemActive(item.href));
+  const isTriggerActive =
+    TOOLS_ITEMS.some((item) => isItemActive(item.href)) ||
+    pathname.startsWith("/contact");
 
   return (
     <DropdownMenu>
@@ -156,16 +159,28 @@ export default function HealthToolsNavDropdown({ pathname }: HealthToolsNavDropd
           })}
         </div>
 
-        {/* B2B Onboarding Link */}
-        <div className="mt-1 pt-1.5 border-t border-border/60 px-2.5 py-1 flex items-center justify-between text-xs text-muted-foreground">
-          <span className="text-[11px]">হাসপাতাল বা ল্যাব কর্তৃপক্ষ?</span>
+        {/* Help & B2B Links */}
+        <div className="mt-1 pt-2 border-t border-border/60 px-2.5 py-1 flex items-center justify-between text-xs text-muted-foreground">
+          <Link
+            href="/contact"
+            prefetch={false}
+            className={`inline-flex items-center gap-1.5 font-semibold text-xs transition-colors ${
+              pathname.startsWith("/contact")
+                ? "text-primary font-bold"
+                : "text-muted-foreground hover:text-primary"
+            }`}
+          >
+            <PhoneCall className="h-3.5 w-3.5 text-primary" />
+            <span>যোগাযোগ ও সহায়তা</span>
+          </Link>
+
           <Link
             href="/become-partner"
             prefetch={false}
             className="inline-flex items-center gap-1 font-semibold text-primary hover:underline hover:text-primary-dark transition-colors text-xs"
           >
             <Handshake className="h-3.5 w-3.5" />
-            <span>পার্টনার হিসেবে যুক্ত হোন</span>
+            <span>পার্টনার আবেদন</span>
           </Link>
         </div>
       </DropdownMenuContent>

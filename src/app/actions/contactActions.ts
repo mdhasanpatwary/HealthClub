@@ -163,6 +163,82 @@ export async function addContactMessageAction(data: {
   }
 }
 
+export interface ProbashiRequestInput {
+  probashiName: string;
+  probashiCountry: string;
+  probashiWhatsApp: string;
+  patientName: string;
+  patientRelation: string;
+  patientArea: string;
+  serviceType: string;
+  preferredDoctor?: string;
+  medicalDetails?: string;
+}
+
+/**
+ * Saves an expatriate concierge / doctor serial request to the database and alerts admins. Publicly accessible.
+ */
+export async function addProbashiRequestAction(
+  data: ProbashiRequestInput
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `contact:${ip}`,
+      RATE_LIMIT_RULES.CONTACT_MESSAGE_PER_IP.limit,
+      RATE_LIMIT_RULES.CONTACT_MESSAGE_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
+      return {
+        success: false,
+        error: rateLimit.message || "আপনি খুব দ্রুত বার্তা পাঠাচ্ছেন। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।",
+      };
+    }
+
+    if (!data.probashiName?.trim() || !data.probashiWhatsApp?.trim() || !data.patientName?.trim()) {
+      return { success: false, error: "সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।" };
+    }
+
+    const messageBody = [
+      `[প্রবাসী হেলথ কেয়ার রিকোয়েস্ট]`,
+      `• প্রবাসী: ${data.probashiName.trim()} (${data.probashiCountry.trim()})`,
+      `• হোয়াটসঅ্যাপ: ${data.probashiWhatsApp.trim()}`,
+      `• রোগী: ${data.patientName.trim()} (সম্পর্ক: ${data.patientRelation.trim()})`,
+      `• এলাকা: ${data.patientArea.trim()}`,
+      `• প্রয়োজনীয় সেবা: ${data.serviceType.trim()}`,
+      `• পছন্দের ডাক্তার: ${data.preferredDoctor?.trim() || "নির্দিষ্ট নেই (সেরা বিশেষজ্ঞের সিরিয়াল চাই)"}`,
+      data.medicalDetails?.trim() ? `• শারীরিক সমস্যা/নোট: ${data.medicalDetails.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await prisma.contactMessage.create({
+      data: {
+        name: `${data.probashiName.trim()} (${data.probashiCountry.trim()})`,
+        phone: data.probashiWhatsApp.trim(),
+        email: null,
+        message: messageBody,
+      },
+    });
+
+    updateTag("admin-stats");
+
+    broadcastAdminAlert({
+      category: "message",
+      titleBn: `নতুন প্রবাসী সিরিয়াল অনুরোধ: ${data.probashiName.trim()} (${data.probashiCountry.trim()})`,
+      titleEn: `New Probashi Request: ${data.probashiName.trim()} (${data.probashiCountry.trim()})`,
+    });
+
+    return { success: true };
+  } catch (error) {
+    logger.error("Error in addProbashiRequestAction:", error);
+    return {
+      success: false,
+      error: "অনুরোধ জমা দিতে সমস্যা হয়েছে। অনুগ্রহ করে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।",
+    };
+  }
+}
+
 /**
  * Retrieves all contact messages. Admin only.
  */

@@ -15,6 +15,7 @@ import { LandingStats } from "@/components/landing/LandingStats";
 import { LandingQuickServices } from "@/components/landing/LandingQuickServices";
 import { LandingHowItWorks } from "@/components/landing/LandingHowItWorks";
 import { LandingBenefits } from "@/components/landing/LandingBenefits";
+import { LandingProbashiSpotlight } from "@/components/landing/LandingProbashiSpotlight";
 import { LandingPricing } from "@/components/landing/LandingPricing";
 import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
 import { getHomepageStats, getHomepagePartners, getHomepageBlogPosts } from "@/lib/homepageData";
@@ -167,6 +168,11 @@ export default async function Home() {
 
       {/* 4. MEMBERSHIP BENEFITS SECTION */}
       <LandingBenefits />
+
+      {/* 4.5 PROBASHI HEALTH CONCIERGE SPOTLIGHT */}
+      <LandingProbashiSpotlight
+        hotline={contactSettings?.whatsapp || contactSettings?.hotline || "01886763849"}
+      />
 
       {/* 5. PRICING PLANS SECTION */}
       <LandingPricing />

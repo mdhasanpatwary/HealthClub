@@ -66,6 +66,14 @@
 
 > ✅ **Phase 52 Complete**: Comprehensive Maternal Clinical Guidance & Pregnancy Trimester Care Guide (`pregnancy-trimester-care-guide`) successfully authored, verified with offline SEO/AEO/GEO audit (219 guides passing), TypeScript (`npx tsc --noEmit` - 0 errors), ESLint (0 errors), LLM knowledge base sync, and archived in [todo-completed.md](todo-completed.md).
 
+---
+
+## 🌍 Phase 53: Expatriate Health Concierge & Probashi Care Desk Architecture (TODO-567 to TODO-571)
+
+> ✅ **Phase 53 Complete**: All 5 expatriate health concierge tasks (dedicated `/probashi` hub, interactive booking & WhatsApp concierge form, homepage spotlight section, navigation/mobile drawer/footer links, doctor profile callout, sitemap, LLM knowledge base sync, and production build verification) successfully implemented and archived in [todo-completed.md](todo-completed.md).
+
+
+
 
 
 

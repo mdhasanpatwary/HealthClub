@@ -6,7 +6,8 @@ import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
-import { Trash2, Droplet, Truck, Loader2, PlusCircle } from "lucide-react";
+import { Trash2, Droplet, Truck, Loader2, PlusCircle, Globe2, MessageCircle } from "lucide-react";
+import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import {
   convertContactMessageToEmergencyAction,
 } from "@/app/actions/contactActions";
@@ -79,6 +80,7 @@ export function ContactMessagesTab({
   };
 
   const getMessageType = (msg: string) => {
+    if (msg.includes("প্রবাসী") || msg.includes("Probashi")) return "probashi";
     if (msg.includes("রক্তদাতা") || msg.includes("রক্তের গ্রুপ")) return "donor";
     if (msg.includes("অ্যাম্বুলেন্স") || msg.includes("এম্বুলেন্স")) return "ambulance";
     return null;
@@ -179,6 +181,15 @@ export function ContactMessagesTab({
                             <span>অ্যাম্বুলেন্স নিবন্ধন</span>
                           </Badge>
                         )}
+                        {emergencyType === "probashi" && (
+                          <Badge
+                            variant="secondary"
+                            className="mt-1 gap-1 text-[10px] bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300 border-sky-200 dark:border-sky-800"
+                          >
+                            <Globe2 className="h-3 w-3 text-sky-600 dark:text-sky-400" />
+                            <span>প্রবাসী কেয়ার অনুরোধ</span>
+                          </Badge>
+                        )}
                       </TableCell>
                       <TableCell className="font-mono text-xs text-secondary align-top py-3">
                         <a
@@ -246,6 +257,22 @@ export function ContactMessagesTab({
                                 </>
                               )}
                             </Button>
+                          )}
+
+                          {emergencyType === "probashi" && (
+                            <a
+                              href={getWhatsAppUniversalUrl(
+                                msg.phone,
+                                `আসসালামু আলাইকুম ${msg.name}, হেলথ ক্লাব প্রবাসী কেয়ার ডেস্ক থেকে আপনার অনুরোধের প্রেক্ষিতে যোগাযোগ করছি।`
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="h-8 px-2.5 inline-flex items-center text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 rounded-lg cursor-pointer transition-colors"
+                              title="প্রবাসীকে হোয়াটসঅ্যাপে সরাসরি রিপ্লাই দিন"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5 mr-1 fill-current" />
+                              <span>হোয়াটসঅ্যাপ রিপ্লাই</span>
+                            </a>
                           )}
 
                           <Button

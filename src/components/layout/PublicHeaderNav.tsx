@@ -29,8 +29,8 @@ export default function PublicHeaderNav() {
     (pathname.startsWith("/emergency") && !pathname.startsWith("/emergency/first-aid"));
   const isBlogActive = pathname.startsWith("/blog");
   const isShopActive = pathname.startsWith("/shop");
+  const isProbashiActive = pathname.startsWith("/probashi");
   const isMembershipActive = pathname.startsWith("/membership");
-  const isContactActive = pathname.startsWith("/contact");
 
   return (
     <nav aria-label="Main Navigation" className="hidden min-[992px]:flex items-center space-x-0.5 lg:space-x-1">
@@ -143,7 +143,25 @@ export default function PublicHeaderNav() {
         )}
       </Link>
 
-      {/* 8. Membership Plan */}
+      {/* 8. Probashi Care Desk */}
+      <Link
+        href="/probashi"
+        prefetch={false}
+        aria-current={isProbashiActive ? "page" : undefined}
+        className={`relative inline-flex items-center gap-1 rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
+          isProbashiActive
+            ? "text-sky-600 dark:text-sky-400 font-bold bg-sky-500/10"
+            : "text-muted-foreground hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10"
+        }`}
+      >
+        <span className="text-xs">🌍</span>
+        <span>প্রবাসী সেবা</span>
+        {isProbashiActive && (
+          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-sky-600 dark:bg-sky-400 animate-scale-in" />
+        )}
+      </Link>
+
+      {/* 9. Membership Plan */}
       <Link
         href="/membership"
         prefetch={false}
@@ -156,23 +174,6 @@ export default function PublicHeaderNav() {
       >
         মেম্বারশিপ
         {isMembershipActive && (
-          <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
-        )}
-      </Link>
-
-      {/* 9. Contact Link */}
-      <Link
-        href="/contact"
-        prefetch={false}
-        aria-current={isContactActive ? "page" : undefined}
-        className={`relative rounded-lg px-2 lg:px-2.5 py-2 text-sm font-medium transition-all duration-200 select-none ${
-          isContactActive
-            ? "text-primary font-bold"
-            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-        }`}
-      >
-        যোগাযোগ
-        {isContactActive && (
           <span className="absolute bottom-1 left-2 lg:left-2.5 right-2 lg:right-2.5 h-0.5 rounded-full bg-primary animate-scale-in" />
         )}
       </Link>

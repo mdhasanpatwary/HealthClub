@@ -444,6 +444,26 @@ export function DoctorSerialCtaCard({
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
+
+        {/* Probashi Special Care Callout */}
+        <div className="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-between gap-2.5 relative z-10">
+          <div className="space-y-0.5">
+            <span className="text-xs font-bold text-sky-800 dark:text-sky-300 flex items-center gap-1.5">
+              <span>🌍</span>
+              <span>প্রবাস থেকে পরিবারের জন্য সিরিয়াল চাইছেন?</span>
+            </span>
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              সৌদি, আমিরাত বা যেকোনো দেশ থেকে যোগাযোগ করলে আমরা সিরিয়াল ও ছাড় সমন্বয় করব।
+            </p>
+          </div>
+          <Link
+            href="/probashi"
+            prefetch={false}
+            className="shrink-0 px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition-colors"
+          >
+            প্রবাসী ডেস্ক
+          </Link>
+        </div>
       </div>
   );
 }

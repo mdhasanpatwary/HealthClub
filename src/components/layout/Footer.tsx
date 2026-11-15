@@ -37,6 +37,7 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
     title: "চিকিৎসা ও ডাক্তার সেবা",
     links: [
       { href: "/consultants", label: "ডাক্তার ও কনসালট্যান্টস" },
+      { href: "/probashi", label: "প্রবাসী হেলথ কেয়ার ডেস্ক" },
       { href: "/symptoms", label: "লক্ষণ দেখে ডাক্তার" },
       { href: "/tests", label: "ডায়াগনস্টিক টেস্ট ও প্রস্তুতি" },
       { href: "/consultants/department/dental", label: "ডেন্টাল ও দাঁতের সেবা" },

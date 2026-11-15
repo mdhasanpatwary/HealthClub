@@ -7230,6 +7230,27 @@ This roadmap outlines the strategic localized content cluster required to achiev
     4. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified clinical citations from World Health Organization (WHO), Directorate General of Health Services (DGHS Bangladesh), American College of Obstetricians and Gynecologists (ACOG), and NICE UK.
     5. **Verification**: Verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 219 guides & 1,150 source files), and regenerated `public/llms.txt` and `public/llms-full.txt`.
 
+---
+
+## 🌍 Phase 53: Expatriate Health Concierge & Probashi Care Desk Architecture (TODO-567 to TODO-571)
+
+- [x] **TODO-567**: **Dedicated `/probashi` Expatriate Health Care Concierge Page**
+  - **Files**: `src/app/probashi/page.tsx` (203 lines), `src/app/probashi/components/ProbashiHero.tsx` (115 lines), `src/app/probashi/components/ProbashiWorkflow.tsx` (99 lines), `src/app/probashi/components/ProbashiBenefits.tsx` (88 lines), `src/app/probashi/components/ProbashiFaqSection.tsx` (73 lines)
+  - **Details**: Built the complete static SSG page for expatriates (Non-Resident Bangladeshis / প্রবাসী ফেনীবাসী) with bilingual SEO/AEO/GEO metadata conforming to the 3-part title formula (`প্রবাসী হেলথ কেয়ার ডেস্ক ফেনী | Probashi Health Care Desk Feni [ডাক্তার সিরিয়াল ও টেস্টে ছাড়]`), JSON-LD Schemas (`BreadcrumbList`, `MedicalWebPage`, `FAQPage`), 4-step concierge journey, value pillars, and local partner discount assurances (10-30% member discount at Feni Sadar partner facilities).
+- [x] **TODO-568**: **Interactive Expatriate Care Booking & WhatsApp Concierge Form**
+  - **Files**: `src/app/probashi/components/ProbashiConciergeForm.tsx` (363 lines)
+  - **Details**: Created interactive booking form using `react-hook-form` and `zod` supporting expatriate countries (Saudi Arabia, UAE, Qatar, Oman, Kuwait, Bahrain, Malaysia, Italy, UK, USA, Singapore, etc.), patient relationship, Feni area/upazila, department/service selection, and automated pre-formatted WhatsApp message dispatch directly to official hotline (`01886763849`) with instant toast feedback.
+- [x] **TODO-569**: **Homepage "প্রবাসী পরিবার সেবা কর্নার" (Probashi Family Care Spotlight)**
+  - **Files**: `src/components/landing/LandingProbashiSpotlight.tsx` (107 lines), `src/app/page.tsx` (275 lines)
+  - **Details**: Integrated modern spotlight section between Benefits and Pricing on the homepage with high-converting direct WhatsApp trigger and link to `/probashi`.
+- [x] **TODO-570**: **Cross-Platform Navigation & Doctor Profile Integration**
+  - **Files**: `src/components/layout/PublicHeaderNav.tsx` (200 lines), `src/components/layout/MobileNavPublicLinks.tsx` (353 lines), `src/components/layout/Footer.tsx` (261 lines), `src/components/consultants/DoctorSerialCtaCard.tsx` (469 lines)
+  - **Details**: Added "প্রবাসী সেবা" to desktop navigation, mobile drawer with badge "স্পেশাল কেয়ার", footer link index, and contextual callout banner inside doctor profile serial cards to guide expatriates booking for families back home.
+- [x] **TODO-571**: **Sitemap, LLM Knowledge Base Sync & Production Build Validation**
+  - **Files**: `src/app/sitemap.ts` (332 lines), `public/llms.txt`, `public/llms-full.txt`, `todo.md`, `todo-completed.md`
+  - **Details**: Added `/probashi` to static sitemap with 0.95 priority, synchronized LLM knowledge bases with Expatriate Healthcare Concierge service details, passed TypeScript (`npx tsc --noEmit` - 0 errors), ESLint (0 errors, 0 warnings), and verified successful production build (`next build` - code 0).
+
+
 
 
 

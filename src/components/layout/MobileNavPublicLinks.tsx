@@ -19,6 +19,7 @@ import {
   PhoneCall,
   Siren,
   Smartphone,
+  Globe2,
 } from "lucide-react";
 
 interface MobileNavPublicLinksProps {
@@ -142,6 +143,26 @@ export function MobileNavPublicLinks({
         >
           <ShoppingBag className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>প্রোডাক্ট শপ</span>
+        </Link>
+
+        {/* Probashi Special Care Desk */}
+        <Link
+          href="/probashi"
+          prefetch={false}
+          onClick={onClose}
+          className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+            isActive("/probashi")
+              ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30"
+              : "text-muted-foreground hover:bg-sky-500/10 hover:text-sky-600"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <Globe2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+            <span>প্রবাসী হেলথ কেয়ার ডেস্ক</span>
+          </div>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">
+            স্পেশাল কেয়ার
+          </span>
         </Link>
 
         <Link
