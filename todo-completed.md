@@ -7108,6 +7108,64 @@ This roadmap outlines the strategic localized content cluster required to achiev
     3. On desktop (sm+), seamlessly aligns as a single flex row with tabs on the left and action on the right.
   - **Verification**: Verified with `npm run lint` (0 problems, 0 errors, 0 warnings), `npm run typecheck` (0 errors), and `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 1,154 files).
 
+---
+
+## 🧹 Phase 48: Orphan Pages Elimination & Navigation Alignment (TODO-545 to TODO-550)
+
+- [x] **TODO-545**: **Remove Dead Duplicate/Ghost Admin Routes & Configure Edge Redirects**
+  - **Issue**: `/admin/marketing/partner-posters` and `/admin/blog` were orphan files with no incoming links. `/admin/marketing/partner-posters` was an unreferenced duplicate of `/admin/marketing/posters`, and `/admin/blog` was a redundant redirect wrapper for `/admin/blogs`.
+  - **Fix**: Safely deleted `src/app/admin/marketing/partner-posters/` and `src/app/admin/blog/`. Added permanent edge redirects in `src/lib/redirectRules.ts` (`/admin/blog` -> `/admin/blogs`, `/admin/marketing/partner-posters` -> `/admin/marketing/posters`). Removed redundant `/admin/blog` entries from `src/lib/permissions.ts`.
+
+- [x] **TODO-546**: **Harmonize Partner Dashboard Routes to Tab Architecture**
+  - **Issue**: Standalone routes `/partner/dashboard/analytics` and `/partner/dashboard/doctors` were true orphans with 0 incoming navigation links, duplicating the tabs already provided inside `/partner/dashboard`.
+  - **Fix**: Removed redundant directories `src/app/partner/dashboard/analytics/` and `src/app/partner/dashboard/doctors/`. Configured permanent edge redirects in `src/lib/redirectRules.ts` (`/partner/dashboard/analytics` -> `/partner/dashboard?tab=analytics`, `/partner/dashboard/doctors` -> `/partner/dashboard?tab=doctors`). Updated `partnerActions.ts` and `partnerDoctorActions.ts` to revalidate the canonical `/partner/dashboard` path.
+
+- [x] **TODO-547**: **Add Navigation Access for Admin Bulk Data Import (`/admin/import`)**
+  - **Issue**: `/admin/import` was an orphan tool with 0 links in the admin UI, requiring manual address-bar entry.
+  - **Fix**: Added "বাল্ক ডেটা ইম্পোর্ট" to `AdminHeaderNav.tsx` under the System dropdown, added it to `MobileNavAdminLinks.tsx`, and added a dashboard tool card in `src/app/admin/page.tsx` with `UploadCloud` icon. Maintained all files strictly below the 500-line limit (`AdminHeaderNav.tsx`: 482 lines, `MobileNavAdminLinks.tsx`: 474 lines, `admin/page.tsx`: 445 lines).
+
+- [x] **TODO-548**: **Add Missing Indexable Routes to `sitemap.ts`**
+  - **Issue**: `/health-tools/body-age-calculator` and `/install` were missing from `staticRoutes` in `src/app/sitemap.ts`, preventing search engines from discovering them via XML sitemap.
+  - **Fix**: Added `/health-tools/body-age-calculator` (priority: 0.95, daily) and `/install` (priority: 0.8, weekly) to `staticRoutes` in `src/app/sitemap.ts`.
+
+- [x] **TODO-549**: **Surface Partner Login (`/login/partner`) across Public Entry Points**
+  - **Issue**: Hospital and clinic partners had zero visible links to reach their partner login portal from the public website.
+  - **Fix**:
+    1. Added "পার্টনার লগইন" link to [Footer.tsx](file:///Users/patwary/Projects/HealthClub/src/components/layout/Footer.tsx) under "প্ল্যাটফর্ম ও মেম্বারশিপ".
+    2. Added "পার্টনার লগইন" quick link on the partner onboarding page [become-partner/page.tsx](file:///Users/patwary/Projects/HealthClub/src/app/become-partner/page.tsx).
+    3. Added "পার্টনার পোর্টাল লগইন →" switcher on the member login page [login/page.tsx](file:///Users/patwary/Projects/HealthClub/src/app/login/page.tsx).
+
+- [x] **TODO-550**: **Fix Broken Internal Cross-Link in Doctor Profiles Blog Post**
+  - **Issue**: `src/data/blog/posts/feniDoctorProfiles.ts` line 471 had a typo `consultantProfileUrl: "/consultants/department-orthopedics"` with a hyphen instead of a slash, resulting in a 404 broken link.
+  - **Fix**: Corrected to `"/consultants/department/orthopedics"`.
+
+---
+
+## 💎 Phase 49: Member Self-Service Premium Upgrade Flow (TODO-551 to TODO-555)
+
+- [x] **TODO-551**: **Server-Side Tier Upgrade Action & Admin Approval Logic**
+  - **Issue**: Existing free members had no dedicated server action to submit a premium upgrade payment transaction. When admins approved renewal requests via `approveMemberRenewalAction`, the member's `tier` was not updated to `"premium"`.
+  - **Fix**:
+    1. Implemented `requestTierUpgradeAction(bkashSender, bkashTxnId, profession?)` in `src/app/actions/memberPaymentActions.ts` with phone format validation, txn ID deduplication, and admin notification broadcast.
+    2. Updated `approveMemberRenewalAction` in `src/app/actions/memberRenewalActions.ts` to automatically upgrade `tier: "premium"` upon approval, calculate 1-year expiry, and dispatch contextual notification (`"প্রিমিয়াম মেম্বারশিপ সক্রিয় হয়েছে!"`).
+    3. Updated `rejectMemberRenewalAction` to direct users back to `/dashboard/upgrade` if their tier was free.
+
+- [x] **TODO-552**: **Self-Service Premium Upgrade Page (`/dashboard/upgrade`)**
+  - **Details**: Created `src/app/dashboard/upgrade/page.tsx` (447 lines) and `loading.tsx` (49 lines). Displays premium benefits breakdown, dynamic bKash personal number with 1-click copy, ৳500 fee, bKash Send Money instructions, transaction ID form, and automatic redirect to dashboard upon submission. Guards against duplicate submissions if an upgrade is already pending or if user is already premium.
+
+- [x] **TODO-553**: **Dashboard Surfacing & Status Awareness**
+  - **Details**:
+    1. Updated `DashboardWelcomeHeader.tsx` to display an eye-catching Premium Upgrade callout banner for active free members (`tier !== "premium"`), leading directly to `/dashboard/upgrade`. Added contextual pending approval banner (`"আপনার প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদন ও পেমেন্ট যাচাইকরণের জন্য অপেক্ষমান"`).
+    2. Updated `DashboardCardSection.tsx` with a stylish "প্রিমিয়াম ভিআইপিতে আপগ্রেড করুন (৳৫০০/বছর)" button and pending approval status badge directly beneath the digital member card.
+
+- [x] **TODO-554**: **Admin Renewals & Upgrades Table Clarity**
+  - **Details**: Updated `RenewalsTab.tsx` and `src/app/admin/renewals/page.tsx` to clearly distinguish between `"প্রিমিয়াম আপগ্রেড"` (amber badge with crown) and `"নবায়ন"` (blue badge with refresh icon). Added dynamic success toasts distinguishing renewals from upgrades.
+
+- [x] **TODO-555**: **Logged-in User Routing & End-to-End Verification**
+  - **Details**: Updated `src/app/register/page.tsx` to detect logged-in users visiting `/register?plan=premium` and automatically route them to `/dashboard/upgrade`, eliminating phone duplicate registration errors. Registered `"upgrade_submit"` event in `src/lib/analytics.ts`. Verified with `npx tsc --noEmit` (0 errors) and ESLint (0 errors).
+
+
+
 
 
 

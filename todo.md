@@ -32,8 +32,22 @@
 
 ---
 
-## 🎨 Phase 47: Consultants Directory UX Streamlining & Filter Hub Consolidation (TODO-541 to TODO-543)
+## 🎨 Phase 47: Consultants Directory UX Streamlining & Filter Hub Consolidation (TODO-541 to TODO-544)
 
-> ✅ **Phase 47 Complete**: All 3 UX streamlining tasks (collapsible A-Z directory drawer, duplicate content cleanup, and Option 1 unified tabbed filter hub) successfully completed, tested, and archived in [todo-completed.md](todo-completed.md).
+> ✅ **Phase 47 Complete**: All 4 UX streamlining tasks (collapsible A-Z directory drawer, duplicate content cleanup, Option 1 unified tabbed filter hub, and mobile header responsiveness) successfully completed, tested, and archived in [todo-completed.md](todo-completed.md).
+
+---
+
+## 🧹 Phase 48: Orphan Pages Elimination & Navigation Alignment (TODO-545 to TODO-550)
+
+> ✅ **Phase 48 Complete**: All 6 orphan page elimination, sitemap completion, partner login surfacing, and navigation alignment tasks (TODO-545 to TODO-550) successfully implemented, verified with ESLint (0 errors) & TypeScript (0 errors), and archived in [todo-completed.md](todo-completed.md).
+
+---
+
+## 💎 Phase 49: Member Self-Service Premium Upgrade Flow (TODO-551 to TODO-555)
+
+> ✅ **Phase 49 Complete**: All 5 member self-service premium upgrade tasks (TODO-551 to TODO-555) successfully implemented, verified with TypeScript (0 errors) & ESLint (0 errors), and archived in [todo-completed.md](todo-completed.md).
+
+
 
 

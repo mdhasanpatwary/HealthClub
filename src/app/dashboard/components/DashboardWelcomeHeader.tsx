@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Clock, AlertTriangle, CreditCard } from "lucide-react";
+import { Heart, Clock, AlertTriangle, CreditCard, Crown } from "lucide-react";
 import { Member } from "@/services/db";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, toBanglaNums } from "@/lib/utils";
@@ -153,6 +153,41 @@ export function DashboardWelcomeHeader({
           </div>
         )}
 
+      {/* Active Free Member Premium Upgrade Callout */}
+      {user.status === "active" &&
+        user.tier?.toLowerCase() !== "premium" &&
+        user.renewalStatus !== "pending" && (
+          <div className="bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-primary/15 border-2 border-amber-500/30 dark:border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-in fade-in duration-200">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                <Crown className="h-5 w-5 fill-white text-white" />
+              </div>
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-bold text-secondary dark:text-white flex items-center gap-2">
+                  <span>প্রিমিয়াম মেম্বারশিপে আপগ্রেড করুন</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-extrabold uppercase tracking-wide border border-amber-500/30">
+                    ৳৫০০ / বছর
+                  </span>
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  হাসপাতাল, ল্যাব টেস্ট ও অপারেশনে সর্বোচ্চ ১৫-৩০% ছাড় ও বিশেষজ্ঞ ডাক্তার সিরিয়ালে শীর্ষ প্রায়োরিটি পান।
+                </p>
+              </div>
+            </div>
+            <Link
+              prefetch={false}
+              href="/dashboard/upgrade"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "bg-primary hover:bg-primary/95 text-white font-bold shadow-md w-full sm:w-auto cursor-pointer shrink-0"
+              )}
+            >
+              <Crown className="h-4 w-4 mr-1.5" />
+              এখনই আপগ্রেড করুন
+            </Link>
+          </div>
+        )}
+
       {/* Pending Approval Banner */}
       {user.status === "pending_approval" && (
         <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center gap-3.5 text-amber-800 dark:text-amber-300 animate-in fade-in duration-200">
@@ -163,14 +198,23 @@ export function DashboardWelcomeHeader({
         </div>
       )}
 
-      {/* Expiry / Renewal Banners */}
+      {/* Expiry / Renewal / Upgrade Pending Banners */}
       {user.renewalStatus === "pending" ? (
-        <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3.5 text-blue-700 dark:text-blue-400 animate-in fade-in duration-200">
-          <Clock className="h-5 w-5 shrink-0 animate-pulse text-blue-500" />
-          <div className="text-sm font-semibold flex-1">
-            আপনার নবায়ন পেমেন্ট যাচাইকরণের জন্য অপেক্ষমান।
+        user.tier?.toLowerCase() !== "premium" ? (
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center gap-3.5 text-amber-800 dark:text-amber-300 animate-in fade-in duration-200">
+            <Clock className="h-5 w-5 shrink-0 animate-pulse text-amber-600 dark:text-amber-400" />
+            <div className="text-sm font-semibold flex-1">
+              আপনার প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদন ও পেমেন্ট যাচাইকরণের জন্য অপেক্ষমান। এডমিন অনুমোদনের পর কার্ডটি প্রিমিয়ামে রূপান্তর হবে।
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3.5 text-blue-700 dark:text-blue-400 animate-in fade-in duration-200">
+            <Clock className="h-5 w-5 shrink-0 animate-pulse text-blue-500" />
+            <div className="text-sm font-semibold flex-1">
+              আপনার নবায়ন পেমেন্ট যাচাইকরণের জন্য অপেক্ষমান।
+            </div>
+          </div>
+        )
       ) : isExpired ? (
         <div className="bg-destructive/10 border border-destructive/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-destructive animate-in fade-in duration-200">
           <div className="flex items-center gap-3.5">

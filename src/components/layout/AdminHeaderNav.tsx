@@ -3,29 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Users,
-  RotateCcw,
-  Receipt,
-  TrendingUp,
-  Stethoscope,
-  Building2,
-  FileCheck,
-  Siren,
-  BookOpen,
-  Mail,
-  Bell,
-  Settings,
-  Smartphone,
-  ChevronDown,
-  Activity,
-  Pill,
-  Radio,
-  ShieldCheck,
-  Newspaper,
-  ShoppingBag,
-  ExternalLink,
-  Star,
+  LayoutDashboard, Users, RotateCcw, Receipt, TrendingUp, Stethoscope,
+  Building2, FileCheck, Siren, BookOpen, Mail, Bell, Settings,
+  Smartphone, ChevronDown, Activity, Pill, Radio, ShieldCheck,
+  Newspaper, ShoppingBag, ExternalLink, Star, UploadCloud,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -166,7 +147,6 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     pathname.startsWith("/admin/emergency") ||
     pathname.startsWith("/admin/health-tips") ||
     pathname.startsWith("/admin/blogs") ||
-    pathname.startsWith("/admin/blog") ||
     pathname.startsWith("/admin/products");
 
   const isSystemActive =
@@ -175,6 +155,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     pathname.startsWith("/admin/notifications") ||
     pathname.startsWith("/admin/messages") ||
     pathname.startsWith("/admin/settings") ||
+    pathname.startsWith("/admin/import") ||
     pathname.startsWith("/admin/pwa");
 
   return (
@@ -466,6 +447,15 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
             title="PWA অ্যানালিটিক্স"
             description="অ্যাপ ইনস্টল ও সক্রিয় পরিসংখ্যান"
             active={pathname.startsWith("/admin/pwa")}
+          />
+          <AdminNavDropdownItem
+            href="/admin/import"
+            icon={UploadCloud}
+            iconBg="bg-blue-500/15"
+            iconColor="text-blue-600 dark:text-blue-400"
+            title="বাল্ক ডেটা ইম্পোর্ট"
+            description="ডাক্তার ও প্রতিষ্ঠান এক্সেল ইম্পোর্ট"
+            active={pathname.startsWith("/admin/import")}
           />
           <AdminNavDropdownItem
             href="/admin/staff"

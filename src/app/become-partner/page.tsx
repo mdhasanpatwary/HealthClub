@@ -202,6 +202,14 @@ export default async function BecomePartnerPage() {
                   <span>বর্তমান পার্টনার তালিকা</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
+                <Link
+                  prefetch={false}
+                  href="/login/partner"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                >
+                  <span>পার্টনার লগইন</span>
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
               </div>
             </div>
           </div>

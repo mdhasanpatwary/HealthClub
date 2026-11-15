@@ -154,11 +154,19 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="text-center text-sm text-muted-foreground border-t border-border/60 pt-5 mt-6">
-              নতুন সদস্য হতে চান?{" "}
-              <Link prefetch={false} href="/register" className="text-primary hover:text-primary-dark font-semibold transition-colors">
-                ফ্রি রেজিস্ট্রেশন করুন →
-              </Link>
+            <div className="text-center text-sm text-muted-foreground border-t border-border/60 pt-5 mt-6 space-y-2">
+              <div>
+                নতুন সদস্য হতে চান?{" "}
+                <Link prefetch={false} href="/register" className="text-primary hover:text-primary-dark font-semibold transition-colors">
+                  ফ্রি রেজিস্ট্রেশন করুন →
+                </Link>
+              </div>
+              <div className="text-xs pt-1 text-muted-foreground">
+                হাসপাতাল বা ডায়াগনস্টিক পার্টনার?{" "}
+                <Link prefetch={false} href="/login/partner" className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold">
+                  পার্টনার পোর্টাল লগইন →
+                </Link>
+              </div>
             </div>
           </div>
         </div>

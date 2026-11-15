@@ -8,6 +8,7 @@ import { telemetry } from "@/lib/telemetry";
 import { updateTag } from "next/cache";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 import { checkRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
+import { createMemberNotification } from "./memberNotificationActions";
 
 export interface MemberPaymentInfo {
   id: string;
@@ -298,5 +299,125 @@ export async function requestRenewalAction(
   } catch (error) {
     logger.error("Error in requestRenewalAction:", error);
     return { success: false, message: "রিনিউয়াল অনুরোধ পাঠাতে সমস্যা হয়েছে।" };
+  }
+}
+
+export async function requestTierUpgradeAction(
+  bkashSender: string,
+  bkashTxnId: string,
+  profession?: string
+): Promise<{ success: boolean; message: string }> {
+  const session = await getSessionUser();
+  if (!session || session.role !== "user") {
+    return { success: false, message: "অননুমোদিত অ্যাক্সেস। অনুগ্রহ করে লগইন করুন।" };
+  }
+
+  try {
+    const cleanSender = bkashSender?.trim() || "";
+    const cleanTxnId = bkashTxnId?.trim().toUpperCase() || "";
+
+    if (!cleanSender || !cleanTxnId) {
+      telemetry.captureEvent(
+        "payment_upgrade_invalid",
+        { memberId: session.userId, reason: "missing_fields" },
+        "warn",
+        { userId: session.userId, route: "requestTierUpgradeAction" }
+      );
+      return { success: false, message: "বিকাশ নম্বর এবং ট্রানজেকশন আইডি দিন।" };
+    }
+
+    const bdPhoneRegex = /^(01)[3-9]\d{8}$/;
+    if (!bdPhoneRegex.test(cleanSender)) {
+      return { success: false, message: "সঠিক ১১ সংখ্যার বিকাশ নম্বর দিন (যেমন: 018XXXXXXXX)।" };
+    }
+
+    if (cleanTxnId.length < 6 || cleanTxnId.length > 20) {
+      return { success: false, message: "সঠিক বিকাশ ট্রানজেকশন আইডি দিন (সাধারণত ৮ থেকে ১২ অক্ষরের হয়)।" };
+    }
+
+    const member = await prisma.member.findUnique({
+      where: { id: session.userId },
+      select: { id: true, tier: true, renewalStatus: true },
+    });
+
+    if (!member) {
+      return { success: false, message: "মেম্বার অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।" };
+    }
+
+    if (member.tier === "premium") {
+      return {
+        success: false,
+        message: "আপনার অ্যাকাউন্ট ইতিমধ্যে প্রিমিয়াম মেম্বারশিপে সক্রিয় রয়েছে। মেম্বারশিপের মেয়াদ বাড়াতে নবায়ন অপশন ব্যবহার করুন।",
+      };
+    }
+
+    const duplicateTxn = await prisma.member.findFirst({
+      where: {
+        OR: [{ bkashTxnId: cleanTxnId }, { renewalBkashTxnId: cleanTxnId }],
+        NOT: { id: session.userId },
+      },
+      select: { id: true },
+    });
+
+    if (duplicateTxn) {
+      telemetry.captureEvent(
+        "payment_dispute",
+        {
+          disputeType: "duplicate_upgrade_txn",
+          submittedBy: session.userId,
+          bkashSender: cleanSender,
+          bkashTxnId: cleanTxnId,
+          conflictsWithMemberId: duplicateTxn.id,
+        },
+        "warn",
+        { userId: session.userId, route: "requestTierUpgradeAction" }
+      );
+      return {
+        success: false,
+        message: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।",
+      };
+    }
+
+    const updateData: Prisma.MemberUpdateInput = {
+      renewalStatus: "pending",
+      renewalBkashSender: cleanSender,
+      renewalBkashTxnId: cleanTxnId,
+    };
+
+    if (profession?.trim()) {
+      updateData.profession = profession.trim();
+    }
+
+    await prisma.member.update({
+      where: { id: session.userId },
+      data: updateData,
+    });
+
+    updateTag("admin-stats");
+
+    broadcastAdminAlert({
+      category: "renewal",
+      titleBn: "নতুন প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদন জমা পড়েছে",
+      titleEn: "New Premium Tier Upgrade Request Submitted",
+      id: session.userId,
+    });
+
+    await createMemberNotification({
+      memberId: session.userId,
+      type: "system",
+      titleBn: "প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে",
+      titleEn: "Premium Upgrade Request Submitted",
+      messageBn: `আপনার বিকাশ ট্রানজেকশন (${cleanTxnId}) সহ প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে। এডমিন যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে প্রিমিয়াম কার্ড সক্রিয় হবে।`,
+      messageEn: `Your premium upgrade request with bKash TrxID ${cleanTxnId} has been submitted. It will be activated after admin review.`,
+      link: "/dashboard",
+    }).catch(() => {});
+
+    return {
+      success: true,
+      message: "প্রিমিয়াম আপগ্রেড অনুরোধ সফলভাবে জমা হয়েছে! এডমিন যাচাইয়ের পর কার্ডটি প্রিমিয়ামে রূপান্তর করা হবে।",
+    };
+  } catch (error) {
+    logger.error("Error in requestTierUpgradeAction:", error);
+    return { success: false, message: "সার্ভার ত্রুটি। আপগ্রেড অনুরোধ পাঠাতে সমস্যা হয়েছে।" };
   }
 }

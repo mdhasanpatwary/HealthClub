@@ -55,8 +55,17 @@ function RegisterForm() {
   const [showMoreDetails, setShowMoreDetails] = useState(false);
 
   useEffect(() => {
+    const currentUser = authStore.getCurrentUser();
+    if (currentUser) {
+      if (isPremiumParam && currentUser.tier?.toLowerCase() !== "premium") {
+        router.replace("/dashboard/upgrade");
+        return;
+      }
+      router.replace("/dashboard");
+      return;
+    }
     setValue("tier", isPremiumParam ? "premium" : "free", { shouldValidate: true });
-  }, [isPremiumParam, setValue]);
+  }, [isPremiumParam, router, setValue]);
 
   const onSubmit = async (data: MemberRegistrationInput) => {
     try {

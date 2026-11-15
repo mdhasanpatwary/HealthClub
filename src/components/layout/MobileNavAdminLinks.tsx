@@ -2,29 +2,10 @@
 
 import Link from "next/link";
 import {
-  LayoutDashboard,
-  Users,
-  RotateCcw,
-  Receipt,
-  TrendingUp,
-  Stethoscope,
-  Building2,
-  Activity,
-  Pill,
-  FileCheck,
-  Siren,
-  BookOpen,
-  Radio,
-  Bell,
-  Mail,
-  Smartphone,
-  ShieldCheck,
-  Settings,
-  Globe,
-  ExternalLink,
-  Newspaper,
-  ShoppingBag,
-  Star,
+  LayoutDashboard, Users, RotateCcw, Receipt, TrendingUp, Stethoscope,
+  Building2, Activity, Pill, FileCheck, Siren, BookOpen, Radio,
+  Bell, Mail, Smartphone, ShieldCheck, Settings, Globe, ExternalLink,
+  Newspaper, ShoppingBag, Star, UploadCloud,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -424,6 +405,21 @@ export function MobileNavAdminLinks({
             <div className="flex items-center gap-2.5">
               <Smartphone className="h-4 w-4 text-emerald-500 shrink-0" />
               <span>PWA অ্যানালিটিক্স</span>
+            </div>
+          </Link>
+
+          <Link
+            href="/admin/import" prefetch={false}
+            onClick={onClose}
+            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
+              isActive("/admin/import")
+                ? "bg-primary/10 text-primary font-bold"
+                : "text-foreground hover:bg-muted"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <UploadCloud className="h-4 w-4 text-blue-500 shrink-0" />
+              <span>বাল্ক ডেটা ইম্পোর্ট</span>
             </div>
           </Link>
 

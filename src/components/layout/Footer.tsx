@@ -70,6 +70,7 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
       { href: "/membership", label: "মেম্বারশিপ প্ল্যান" },
       { href: "/install", label: "মোবাইল অ্যাপ ইনস্টল" },
       { href: "/become-partner", label: "পার্টনার হোন" },
+      { href: "/login/partner", label: "পার্টনার লগইন" },
       { href: "/doctor-registration", label: "ডাক্তার রেজিস্ট্রেশন" },
       { href: "/about-us", label: "আমাদের সম্পর্কে" },
       { href: "/contact", label: "যোগাযোগ" },

@@ -26,6 +26,7 @@ import {
   Star,
   Newspaper,
   ShoppingBag,
+  UploadCloud,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -275,6 +276,15 @@ export default function AdminDashboardPage() {
       count: stats.staffCount ?? 0,
       countLabel: "জন এডমিন ও স্টাফ",
       color: "purple",
+    },
+    {
+      title: "বাল্ক ডেটা ইম্পোর্ট",
+      description: "ডাক্তার, জরুরি সেবা ও প্রতিষ্ঠান তথ্য এক্সেল ফাইল দিয়ে এক ক্লিকে ইম্পোর্ট",
+      href: "/admin/import",
+      icon: UploadCloud,
+      count: "CSV/XLSX",
+      countLabel: "সরাসরি আপলোড",
+      color: "blue",
     },
   ];
 

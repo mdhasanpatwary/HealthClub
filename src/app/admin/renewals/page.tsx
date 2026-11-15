@@ -50,10 +50,17 @@ export default function AdminRenewalsPage() {
   }, [loadData]);
 
   const handleApproveRenewal = async (memberId: string) => {
+    const targetMember = members.find((m) => m.id === memberId);
+    const isUpgrade = targetMember && targetMember.tier?.toLowerCase() !== "premium";
+
     try {
       const success = await approveMemberRenewalAction(memberId);
       if (success) {
-        toast.success("মেম্বারশিপ নবায়ন আবেদন সফলভাবে অনুমোদিত হয়েছে!");
+        toast.success(
+          isUpgrade
+            ? "মেম্বারশিপ প্রিমিয়াম আপগ্রেড সফলভাবে অনুমোদিত হয়েছে!"
+            : "মেম্বারশিপ নবায়ন আবেদন সফলভাবে অনুমোদিত হয়েছে!"
+        );
         await loadData();
         window.dispatchEvent(new Event("admin-data-change"));
       } else {
@@ -65,10 +72,13 @@ export default function AdminRenewalsPage() {
   };
 
   const handleRejectRenewal = async (memberId: string) => {
+    const targetMember = members.find((m) => m.id === memberId);
+    const isUpgrade = targetMember && targetMember.tier?.toLowerCase() !== "premium";
+
     try {
       const success = await rejectMemberRenewalAction(memberId);
       if (success) {
-        toast.success("নবায়ন আবেদন বাতিল করা হয়েছে।");
+        toast.success(isUpgrade ? "আপগ্রেড আবেদন বাতিল করা হয়েছে।" : "নবায়ন আবেদন বাতিল করা হয়েছে।");
         await loadData();
         window.dispatchEvent(new Event("admin-data-change"));
       } else {

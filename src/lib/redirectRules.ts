@@ -394,6 +394,27 @@ export const staticRedirects: NextRedirectList = [
     destination: "/consultants/dr-md-munir-hossain",
     permanent: true,
   },
+  // Consolidated admin & partner dashboard routes
+  {
+    source: "/admin/blog",
+    destination: "/admin/blogs",
+    permanent: true,
+  },
+  {
+    source: "/admin/marketing/partner-posters",
+    destination: "/admin/marketing/posters",
+    permanent: true,
+  },
+  {
+    source: "/partner/dashboard/analytics",
+    destination: "/partner/dashboard?tab=analytics",
+    permanent: true,
+  },
+  {
+    source: "/partner/dashboard/doctors",
+    destination: "/partner/dashboard?tab=doctors",
+    permanent: true,
+  },
   // Static Edge-level Blog Aliases (0 Node.js / Serverless CPU)
   ...blogStaticRedirects,
 ];

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { CreditCard, Download, Printer } from "lucide-react";
+import { CreditCard, Download, Printer, Crown } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -62,6 +62,27 @@ export function DashboardCardSection({
                   প্রিন্ট করুন
                 </Link>
               </div>
+
+              {/* Free Member Premium Upgrade Action */}
+              {user.tier?.toLowerCase() !== "premium" && (
+                user.renewalStatus === "pending" ? (
+                  <div className="w-full text-center text-xs font-semibold py-2 px-3 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                    প্রিমিয়াম আপগ্রেড আবেদন পর্যালোচনায় রয়েছে
+                  </div>
+                ) : (
+                  <Link
+                    prefetch={false}
+                    href="/dashboard/upgrade"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "w-full text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border-amber-500/30 gap-1.5 cursor-pointer py-2"
+                    )}
+                  >
+                    <Crown className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                    প্রিমিয়াম ভিআইপিতে আপগ্রেড করুন (৳৫০০/বছর)
+                  </Link>
+                )
+              )}
             </div>
           ) : (user.status === "pending_payment" || user.status === "inactive") &&
             user.tier?.toLowerCase() === "premium" &&

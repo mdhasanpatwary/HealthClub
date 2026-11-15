@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
-import { Check, X } from "lucide-react";
+import { Check, X, Crown, RefreshCw } from "lucide-react";
 import { Member } from "@/services/db";
 
 import { Skeleton } from "@/components/ui/skeleton";
@@ -51,10 +51,10 @@ export function RenewalsTab({
     <Card className="border-border shadow-md">
       <CardHeader>
         <CardTitle className="font-heading text-lg font-bold text-secondary">
-          মেম্বারশিপ নবায়ন আবেদনসমূহ
+          মেম্বারশিপ নবায়ন ও আপগ্রেড আবেদনসমূহ
         </CardTitle>
         <CardDescription>
-          পেন্ডিং থাকা মেম্বারশিপ নবায়ন আবেদনসমূহ যাচাই ও অনুমোদন করুন
+          পেন্ডিং থাকা মেম্বারশিপ নবায়ন ও প্রিমিয়াম আপগ্রেড আবেদনসমূহ যাচাই ও অনুমোদন করুন
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -62,19 +62,22 @@ export function RenewalsTab({
           <Table>
             <TableHeader className="bg-muted/40">
               <TableRow className="hover:bg-transparent border-b border-border">
-                <TableHead className="font-semibold text-secondary w-[180px]">
+                <TableHead className="font-semibold text-secondary w-[160px]">
                   মেম্বারের নাম
                 </TableHead>
-                <TableHead className="font-semibold text-secondary w-[140px]">
+                <TableHead className="font-semibold text-secondary w-[130px]">
                   মেম্বার আইডি
                 </TableHead>
                 <TableHead className="font-semibold text-secondary w-[140px]">
-                  পেমেন্ট বিবরণ
+                  আবেদনের ধরণ
                 </TableHead>
-                <TableHead className="font-semibold text-secondary w-[160px]">
-                  ট্রানজেকশন আইডি
+                <TableHead className="font-semibold text-secondary w-[130px]">
+                  বিকাশ নম্বর
                 </TableHead>
                 <TableHead className="font-semibold text-secondary w-[150px]">
+                  ট্রানজেকশন আইডি
+                </TableHead>
+                <TableHead className="font-semibold text-secondary w-[140px]">
                   বর্তমান মেয়াদ
                 </TableHead>
                 <TableHead className="font-semibold text-secondary text-right w-[150px]">
@@ -91,6 +94,9 @@ export function RenewalsTab({
                     </TableCell>
                     <TableCell>
                       <Skeleton className="h-4 w-20 font-mono" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-4 w-20 rounded-full" />
                     </TableCell>
                     <TableCell>
                       <Skeleton className="h-4 w-24 font-mono" />
@@ -111,8 +117,8 @@ export function RenewalsTab({
                 ))
               ) : members.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-10 text-muted-foreground text-sm">
-                    কোনো পেন্ডিং নবায়ন আবেদন নেই
+                  <TableCell colSpan={7} className="text-center py-10 text-muted-foreground text-sm">
+                    কোনো পেন্ডিং নবায়ন বা আপগ্রেড আবেদন নেই
                   </TableCell>
                 </TableRow>
               ) : (
@@ -120,6 +126,19 @@ export function RenewalsTab({
                   <TableRow key={m.id} className="hover:bg-muted/20 border-b border-border/60">
                     <TableCell className="font-bold text-secondary">{m.name}</TableCell>
                     <TableCell className="font-mono text-xs text-primary font-semibold">{m.id}</TableCell>
+                    <TableCell>
+                      {m.tier?.toLowerCase() === "premium" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                          <RefreshCw className="h-3 w-3" />
+                          নবায়ন
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                          <Crown className="h-3 w-3 fill-amber-500 text-amber-500" />
+                          প্রিমিয়াম আপগ্রেড
+                        </span>
+                      )}
+                    </TableCell>
                     <TableCell className="font-mono text-xs text-secondary">{m.renewalBkashSender || "-"}</TableCell>
                     <TableCell className="font-mono text-xs text-secondary uppercase font-bold">{m.renewalBkashTxnId || "-"}</TableCell>
                     <TableCell className="text-xs text-muted-foreground">{formatDate(m.expiryDate)}</TableCell>
@@ -128,7 +147,7 @@ export function RenewalsTab({
                         <Button
                           size="sm"
                           onClick={() => onApprove(m.id)}
-                          className="bg-primary hover:bg-primary-dark text-white font-bold h-8 text-[11px] gap-1 rounded-lg shadow-sm"
+                          className="bg-primary hover:bg-primary-dark text-white font-bold h-8 text-[11px] gap-1 rounded-lg shadow-sm cursor-pointer"
                         >
                           <Check className="h-3.5 w-3.5" />
                           অনুমোদন
@@ -137,7 +156,7 @@ export function RenewalsTab({
                           size="sm"
                           variant="destructive"
                           onClick={() => onReject(m.id)}
-                          className="h-8 text-[11px] gap-1 rounded-lg shadow-sm"
+                          className="h-8 text-[11px] gap-1 rounded-lg shadow-sm cursor-pointer"
                         >
                           <X className="h-3.5 w-3.5" />
                           বাতিল

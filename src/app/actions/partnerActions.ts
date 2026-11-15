@@ -169,7 +169,7 @@ function revalidatePartnerCaches(slugOrId?: string) {
     revalidatePath("/partner-hospitals");
     revalidatePath("/admin/partners");
     revalidatePath("/dashboard");
-    revalidatePath("/partner/dashboard/doctors");
+    revalidatePath("/partner/dashboard");
     if (slugOrId) {
       revalidatePath(`/partner-hospitals/${slugOrId}`);
     }

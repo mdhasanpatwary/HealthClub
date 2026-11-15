@@ -53,6 +53,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/health-tools/calorie-calculator",
     "/health-tools/water-intake-calculator",
     "/health-tools/blood-pressure-evaluator",
+    "/health-tools/body-age-calculator",
+    "/install",
     "/membership",
     "/about-us",
     "/become-partner",
@@ -90,6 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       route === "/health-tools/calorie-calculator" ||
       route === "/health-tools/water-intake-calculator" ||
       route === "/health-tools/blood-pressure-evaluator" ||
+      route === "/health-tools/body-age-calculator" ||
       route === "/doctor-registration"
     ) {
       priority = 0.95;
@@ -106,7 +109,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     } else if (route === "/health-tips" || route === "/health-tools") {
       priority = 0.85;
       changeFrequency = "daily";
-    } else if (route === "/about-us" || route === "/contact" || route === "/become-partner") {
+    } else if (
+      route === "/about-us" ||
+      route === "/contact" ||
+      route === "/become-partner" ||
+      route === "/install"
+    ) {
       priority = 0.8;
       changeFrequency = "weekly";
     } else if (route === "/editorial-policy") {
