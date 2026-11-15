@@ -348,7 +348,7 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 
-### Published Medical & Facility Guides (218 Guides)
+### Published Medical & Facility Guides (219 Guides)
 
 - [গাউট বা গেঁটেবাতের তীব্র ব্যথা ও ইউরিক এসিড ফ্লেয়ার-আপ নিয়ন্ত্রণ ২০২৬ | Gout Pain Relief & Flare-Up Management in Bangladesh [জরুরি ওষুধ ও সতর্কতা]](https://www.healthclubfeni.com/blog/gout-uric-acid-flare-up-prevention-management-guide)
 - [অপারেশন ছাড়াই হাঁটুর ক্ষয়রোগ ও অস্টিওআর্থ্রাইটিস ব্যথা মুক্তির উপায় ২০২৬ | Knee Osteoarthritis Pain Relief in Bangladesh [ব্যায়াম, ইনজেকশন ও ফিজিওথেরাপি]](https://www.healthclubfeni.com/blog/knee-osteoarthritis-pain-relief-without-surgery-guide)
@@ -371,4 +371,4 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - [গলায় গিলটি, থাইরয়েড নোডিউল ও গলগণ্ড রোগের চিকিৎসা ২০২৬ | Thyroid Nodule & Goiter in Bangladesh [ক্যান্সার ঝুঁকি ও এফএনএসি গাইড]](https://www.healthclubfeni.com/blog/thyroid-nodule-goiter-swelling-causes-treatment-guide)
 - [ক্রনিক এসিডিটি, বুকজ্বালা ও গ্যাস্ট্রিক আলসারের স্থায়ী সমাধান ২০২৬ | GERD & Gastric Ulcer Relief in Bangladesh [লক্ষণ, বর্জনীয় খাবার ও ওষুধ]](https://www.healthclubfeni.com/blog/gerd-acidity-gastric-ulcer-permanent-relief-guide)
 
-*...এবং আরও 198টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+*...এবং আরও 199টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*

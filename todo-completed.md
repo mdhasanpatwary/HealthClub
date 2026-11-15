@@ -7212,6 +7212,25 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `todo.md`, `todo-completed.md`
   - **Details**: Transferred Phase 51 tasks to archive and maintained zero active pending debt.
 
+---
+
+## 🤰 Phase 52: Maternal Clinical Guidance & Pregnancy Trimester Care Guide (TODO-566)
+
+- [x] **TODO-566**: **Article #219** — `pregnancy-trimester-care-guide`
+  - **Bangla Title**: গর্ভকালীন তিন ট্রাইমেস্টারের যত্ন, শারীরিক সমস্যা ও করণীয় গাইড ২০২৬ | Pregnancy Trimester Care in Bangladesh [পরীক্ষা, পুষ্টি ও বিপদচিহ্ন]
+  - **English Title**: Pregnancy Trimester Care & Maternal Health Guide in Bangladesh 2026: Trimester Symptoms, Danger Signs, ANC & Diet
+  - **Primary Keywords**: গর্ভকালীন ট্রাইমেস্টার যত্ন, গর্ভাবস্থায় শারীরিক সমস্যা ও সমাধান, প্রেগন্যান্সি বিপদচিহ্ন, pregnancy trimester care Bangladesh, antenatal care ANC schedule Feni
+  - **Target Intent & BLUF Strategy**: গর্ভকালীন ১ম, ২য় ও ৩য় ট্রাইমেস্টারের শারীরিক পরিবর্তন, মর্নিং সিকনেস, রাউন্ড লিগামেন্ট পেইন, ব্রেক্সটন হিকস বনাম আসল প্রসব বেদনা, ৫টি প্রধান বিপদচিহ্ন এবং ল্যাব ও আল্ট্রাসাউন্ড টেস্ট শিডিউল।
+  - **Member Conversion & CRO Funnel**: ফ্রি প্রেগন্যান্সি ডিউ ডেট ক্যালকুলেটর (/health-tools/pregnancy-calculator), ফেনী সদরের পার্টনার ল্যাবে মেটারনাল টেস্ট ও আল্ট্রাসাউন্ডে ১০-৩০% মেম্বার ছাড় ও গাইনি বিশেষজ্ঞ সিরিয়াল হেল্পলাইন `01886-763849`।
+  - **Files Modified**: `backups/blog_posts_backup_2026-10-18.json`, `src/data/blog/posts/pregnancyTrimesterCareGuide.ts` (287 lines, strictly $\le 500$), `public/llms.txt`, `public/llms-full.txt`, `todo.md`, `todo-completed.md` (Strict Zero New Files Mandate Complied).
+  - **Details**:
+    1. **100% Database-Driven & Synchronized**: Synchronized with `backups/blog_posts_backup_2026-10-18.json` (219 total guides cataloged), verified through offline audit suite (`node scripts/audit-seo-aeo-geo.mjs --offline`), and kept `pregnancyTrimesterCareGuide.ts` at 287 lines (< 500 lines).
+    2. **Clinical Content & Master Tables**: Authored 7 comprehensive clinical markdown sections containing: (1) 3 Trimester physiological timeline; (2) 1st Trimester morning sickness, fatigue, breast changes, and early dating USG; (3) 2nd Trimester golden period, quickening, round ligament pain, 4D anomaly scan, and OGTT 75g; (4) 3rd Trimester fetal kick counting (Cardiff protocol), false vs true labor comparison table, and delivery preparation; (5) 5 Major maternal danger signs (red flags) and immediate protocols; (6) Comprehensive trimester-by-trimester routine diagnostic & ultrasound timetable; (7) Balanced pregnancy diet, strictly prohibited foods (raw papaya latex, pineapple bromelain, unpasteurized dairy), iron/calcium separation rules, and Feni Sadar local healthcare navigation.
+    3. **Zero Fixed-Taka & Feni Sadar Partner Integrity**: Formatted reference test panel with strict `১০-৩০% মেম্বার ছাড়` badges for Early Pregnancy Dating USG, 4D Anomaly Scan, OGTT 75g, and Pre-Eclampsia Screening; strictly restricted partner facility scope to Feni Sadar with central helpline `01886-763849`.
+    4. **E-E-A-T Medical Review Attribution**: Attributed strictly to `"হেলথ ক্লাব এডিটোরিয়াল টিম"` / `"Health Club Editorial Team"` (Organization schema) with verified clinical citations from World Health Organization (WHO), Directorate General of Health Services (DGHS Bangladesh), American College of Obstetricians and Gynecologists (ACOG), and NICE UK.
+    5. **Verification**: Verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), `node scripts/audit-seo-aeo-geo.mjs --offline` (100% passed across all 219 guides & 1,150 source files), and regenerated `public/llms.txt` and `public/llms-full.txt`.
+
+
 
 
 
