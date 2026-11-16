@@ -348,7 +348,6 @@ Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB
 - **Health Assessment Tools**: https://www.healthclubfeni.com/health-tools
 - **Common Medicine & Generic Information Library**: https://www.healthclubfeni.com/medicines
 - **Membership Registration**: https://www.healthclubfeni.com/membership
-- **Card Verification Portal**: https://www.healthclubfeni.com/verify
 - **LLM Summary**: https://www.healthclubfeni.com/llms.txt
 - **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
 

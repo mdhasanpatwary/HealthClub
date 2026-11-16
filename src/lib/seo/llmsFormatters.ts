@@ -296,7 +296,6 @@ export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFu
   md += `- **Health Assessment Tools**: https://www.healthclubfeni.com/health-tools\n`;
   md += `- **Common Medicine & Generic Information Library**: https://www.healthclubfeni.com/medicines\n`;
   md += `- **Membership Registration**: https://www.healthclubfeni.com/membership\n`;
-  md += `- **Card Verification Portal**: https://www.healthclubfeni.com/verify\n`;
   md += `- **LLM Summary**: https://www.healthclubfeni.com/llms.txt\n`;
   md += `- **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt\n\n`;
 
