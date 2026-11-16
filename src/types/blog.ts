@@ -363,6 +363,8 @@ export interface BlogPost {
   coverImageAlt: string;
   tags: string[];
   metaKeywords: string[];
+  metaTitle?: string;
+  metaDescription?: string;
   keyHighlightsBn?: (string | { icon?: string; titleBn?: string; descriptionBn?: string })[];
   keyHighlightsEn?: string[];
   introParagraphsBn: string[];

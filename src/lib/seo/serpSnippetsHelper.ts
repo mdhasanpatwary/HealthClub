@@ -26,9 +26,7 @@ function trimToMax(str: string, min: number, max: number): string {
   if (str.length <= max) return str;
   const slice = str.slice(0, max);
   const lastDanda = slice.lastIndexOf("।");
-  if (lastDanda >= min - 8) {
-    return slice.slice(0, lastDanda + 1).trim();
-  }
+  if (lastDanda >= min - 8) return slice.slice(0, lastDanda + 1).trim();
   const lastSpace = slice.lastIndexOf(" ");
   if (lastSpace >= min - 15) {
     const trimmed = slice.slice(0, lastSpace).replace(/[,:; \-]+$/, "").trim();
@@ -43,13 +41,8 @@ function trimToMax(str: string, min: number, max: number): string {
  */
 export function fitMetaDescription(text: string, min = 140, max = 155): string {
   let cleaned = text.replace(/\s+/g, " ").trim();
+  if (cleaned.length >= min && cleaned.length <= max) return cleaned;
 
-  // If already within optimal length, return directly
-  if (cleaned.length >= min && cleaned.length <= max) {
-    return cleaned;
-  }
-
-  // If too short, augment with meaningful health intent phrases
   const defaultAugments = [
     " ফেনী সদরে বিশেষজ্ঞ ডাক্তার ও ডায়াগনস্টিক টেস্টে হেলথ ক্লাব মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ০১৮৮৬৭৬৩৮৪৯।",
     " চেম্বার শিডিউল ও বিশেষজ্ঞ পরামর্শ পেতে হেলথ ক্লাব। টেস্টে মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ০১৮৮৬৭৬৩৮৪৯।",
@@ -68,7 +61,6 @@ export function fitMetaDescription(text: string, min = 140, max = 155): string {
   if (cleaned.length >= min && cleaned.length <= max) return cleaned;
   if (cleaned.length > max) cleaned = trimToMax(cleaned, min, max);
 
-  // Fine-tuning pads if still slightly below min
   const finePads = [
     " বিস্তারিত তথ্য জেনে সরাসরি সিরিয়াল নিন।", " বিস্তারিত জানতে হটলাইনে কল করুন।",
     " সরাসরি সিরিয়াল পেতে কল করুন।", " সরাসরি হটলাইনে কল করুন।",
@@ -196,12 +188,7 @@ export function formatDoctorMetaDescription(doc: DoctorMetadataSource): string {
 
   let base = `${cleanName}${enTag}, ${cleanSpec}, ফেনী। `;
 
-  const options = [
-    "চেম্বার শিডিউল ও ",
-    "ভিজিট ফি ও ",
-    "শিডিউল ও ",
-    "",
-  ];
+  const options = ["চেম্বার শিডিউল ও ", "ভিজিট ফি ও ", "শিডিউল ও ", ""];
 
   for (const opt of options) {
     if ((base + opt).length >= minPrefix && (base + opt).length <= maxPrefix) {
@@ -320,72 +307,43 @@ export function extractDiagnosticTestName(post: BlogPost): { bn: string; en: str
   const slug = post.slug || "";
   const titleBn = post.titleBn || "";
 
-  if (slug.includes("ct-scan") || slug.includes("mri")) {
-    return { bn: "সিটি স্ক্যান ও এমআরআই টেস্ট", en: "CT Scan & MRI Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("ultrasonography") || slug.includes("anomaly-scan") || slug.includes("pregnancy-usg")) {
-    return { bn: "আল্ট্রাসনোগ্রাম ও ৪ডি স্ক্যান", en: "Pregnancy Ultrasound & 4D Scan Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("blood-test-cbc") || slug.includes("cbc")) {
-    return { bn: "সিবিসি রক্ত পরীক্ষা", en: "CBC Blood Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("lipid-profile") || slug.includes("cholesterol")) {
-    return { bn: "লিপিড প্রোফাইল টেস্ট", en: "Lipid Profile Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("kidney") || slug.includes("creatinine")) {
-    return { bn: "কিডনি ও ক্রিয়েটিনিন টেস্ট", en: "Creatinine & Kidney Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("liver") || slug.includes("sgpt") || slug.includes("lft")) {
-    return { bn: "লিভার ফাংশন ও SGPT টেস্ট", en: "SGPT & Liver Function Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("thyroid") || slug.includes("tsh")) {
-    return { bn: "থাইরয়েড ও TSH টেস্ট", en: "Thyroid & TSH Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("hba1c") || slug.includes("diabetes-test")) {
-    return { bn: "HbA1c ডায়াবেটিস টেস্ট", en: "HbA1c Diabetes Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("urine")) {
-    return { bn: "ইউরিন আর/ই টেস্ট", en: "Urine Test & Pus Cells Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("x-ray") || slug.includes("xray")) {
-    return { bn: "ডিজিটাল এক্স-রে টেস্ট", en: "Digital X-Ray Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("cardiac") || slug.includes("ecg-echo")) {
-    return { bn: "ইসিজি ও ইকো হার্ট টেস্ট", en: "ECG & Echo Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("endoscopy") || slug.includes("colonoscopy")) {
-    return { bn: "এন্ডোস্কোপি ও কোলনোস্কোপি", en: "Endoscopy & Colonoscopy Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("full-body-health-checkup") || slug.includes("full-body")) {
-    return { bn: "হোল বডি চেকআপ প্যাকেজ", en: "Full Body Health Checkup Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("hormone")) {
-    return { bn: "হরমোন ও ফার্টিলিটি টেস্ট", en: "Hormone Fertility Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("pap-smear")) {
-    return { bn: "প্যাপ স্মিয়ার টেস্ট", en: "Pap Smear Cervical Cancer Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("biopsy") || slug.includes("fnac")) {
-    return { bn: "বায়োপসি ও এফএনএসি টেস্ট", en: "Biopsy & FNAC Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("semen")) {
-    return { bn: "সিমেন অ্যানালাইসিস টেস্ট", en: "Semen Analysis Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("allergy") || slug.includes("asthma-test")) {
-    return { bn: "এলার্জি ও অ্যাজমা টেস্ট", en: "Allergy & Asthma Test Price in Bangladesh & Feni" };
-  }
-  if (slug.includes("medical-test-price")) {
-    return { bn: "মেডিকেল ও প্যাথলজি টেস্ট", en: "Medical Test Price List in Bangladesh & Feni" };
-  }
+  if (slug === "feni-liver-function-sgpt-test-guide" || slug.includes("sgpt")) return { bn: "SGPT টেস্ট", en: "SGPT Test Bangla" };
+  if (slug.includes("ct-scan") || slug.includes("mri")) return { bn: "সিটি স্ক্যান ও MRI", en: "CT Scan & MRI Price" };
+  if (slug.includes("ultrasonography") || slug.includes("anomaly-scan") || slug.includes("pregnancy-usg")) return { bn: "আল্ট্রাসনোগ্রাম", en: "Ultrasound 4D Scan Price" };
+  if (slug.includes("blood-test-cbc") || slug.includes("cbc")) return { bn: "সিবিসি টেস্ট", en: "CBC Blood Test Price" };
+  if (slug.includes("lipid-profile") || slug.includes("cholesterol")) return { bn: "লিপিড প্রোফাইল", en: "Lipid Profile Test Price" };
+  if (slug.includes("kidney") || slug.includes("creatinine")) return { bn: "কিডনি ও ক্রিয়েটিনিন", en: "Creatinine Test Price" };
+  if (slug.includes("liver") || slug.includes("lft")) return { bn: "লিভার ফাংশন LFT", en: "Liver Function Test Price" };
+  if (slug.includes("thyroid") || slug.includes("tsh")) return { bn: "থাইরয়েড ও TSH", en: "Thyroid TSH Test Price" };
+  if (slug.includes("hba1c") || slug.includes("diabetes-test")) return { bn: "HbA1c ডায়াবেটিস", en: "HbA1c Test Bangla Price" };
+  if (slug.includes("urine")) return { bn: "ইউরিন আর/ই টেস্ট", en: "Urine Routine Test Price" };
+  if (slug.includes("x-ray") || slug.includes("xray")) return { bn: "ডিজিটাল এক্স-রে", en: "Digital X-Ray Price" };
+  if (slug.includes("cardiac") || slug.includes("ecg-echo")) return { bn: "ইসিজি ও ইকো হার্ট", en: "ECG & Echo Test Price" };
+  if (slug.includes("endoscopy") || slug.includes("colonoscopy")) return { bn: "এন্ডোস্কোপি টেস্ট", en: "Endoscopy Test Price" };
+  if (slug.includes("full-body-health-checkup") || slug.includes("full-body")) return { bn: "হোল বডি চেকআপ", en: "Full Body Checkup Price" };
+  if (slug.includes("hormone")) return { bn: "হরমোন টেস্ট", en: "Hormone Test Price" };
+  if (slug.includes("pap-smear")) return { bn: "প্যাপ স্মিয়ার", en: "Pap Smear Test Price" };
+  if (slug.includes("biopsy") || slug.includes("fnac")) return { bn: "বায়োপসি ও FNAC", en: "Biopsy FNAC Price" };
+  if (slug.includes("semen")) return { bn: "সিমেন টেস্ট", en: "Semen Analysis Price" };
+  if (slug.includes("allergy") || slug.includes("asthma-test")) return { bn: "এলার্জি টেস্ট", en: "Allergy Test Price" };
+  if (slug.includes("medical-test-price")) return { bn: "মেডিকেল টেস্ট", en: "Medical Test Price List" };
 
-  const cleanBn = titleBn
-    .split(/[:|\[|–|-]/)[0]
-    .trim()
-    .replace(/^ফেনীতে\s+/, "")
-    .replace(/\s+খরচ\s+কত.*$/, "")
-    .trim() || "ডায়াগনস্টিক টেস্ট";
+  const cleanBn = titleBn.split(/[:|\[|–|-]/)[0].trim().replace(/^ফেনীতে\s+/, "").replace(/\s+খরচ\s+কত.*$/, "").trim() || "ডায়াগনস্টিক টেস্ট";
+  return { bn: cleanBn, en: `${cleanBn} Price in Feni` };
+}
 
-  return { bn: cleanBn, en: `${cleanBn} Price in Bangladesh & Feni` };
+/**
+ * Trims a string at word boundary to max characters without leaving dangling connectors.
+ */
+function trimWords(str: string, max: number): string {
+  if (str.length <= max) return str;
+  let res = "";
+  for (const w of str.split(" ")) {
+    const next = res ? `${res} ${w}` : w;
+    if (next.length <= max) res = next;
+    else break;
+  }
+  return res.replace(/[,:; \-|&\/]+$/, "").replace(/\s+(এবং|ও|বা|in|for|of|and|the|to|with)$/i, "").trim();
 }
 
 /**
@@ -393,9 +351,15 @@ export function extractDiagnosticTestName(post: BlogPost): { bn: string; en: str
  * Pattern: [বাংলা বিষয়] খরচ ২০২৬ | [English Topic] Price [ল্যাব তালিকা]
  */
 export function formatBlogMetaTitle(post: BlogPost): string {
+  if (post.metaTitle?.trim()) {
+    const custom = post.metaTitle.trim();
+    return custom.length <= 60 ? custom : fitMetaTitle(custom, 60);
+  }
+
   const cleanTitleBn = (post.titleBn || "")
     .replace(/\s*[|\-–]\s*হেলথ ক্লাব.*$/i, "")
     .replace(/\s*[|\-–]\s*Health Club.*$/i, "")
+    .replace(/\(202\d\)/g, "")
     .trim();
 
   const cleanTitleEn = (post.titleEn || "")
@@ -412,27 +376,49 @@ export function formatBlogMetaTitle(post: BlogPost): string {
       ? cleanTitleEn.replace(/\s+in\s+.*$/i, "").replace(/\s+Price.*$/i, "").trim()
       : testNames.en.replace(/\s+Price\s+in\s+.*$/i, "").replace(/\s+in\s+.*$/i, "").trim();
 
-    const c1 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price [ল্যাব তালিকা]`;
+    const enTopicPart = rawEnTopic.toLowerCase().includes("bangla") || rawEnTopic.toLowerCase().includes("price")
+      ? rawEnTopic
+      : `${rawEnTopic} Price`;
+
+    const c1 = `${testNames.bn} খরচ ২০২৬ | ${enTopicPart} [ল্যাব তালিকা]`;
     if (c1.length <= 60) return c1;
 
-    const c2 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price in Feni`;
+    const c2 = `${testNames.bn} খরচ ২০২৬ | ${enTopicPart}`;
     if (c2.length <= 60) return c2;
 
-    const c3 = `${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price`;
+    const c3 = `${testNames.bn} খরচ | ${enTopicPart}`;
     if (c3.length <= 60) return c3;
 
-    return fitMetaTitle(`${testNames.bn} খরচ ২০২৬ | ${rawEnTopic} Price`, 60);
+    const shortBn = trimWords(testNames.bn, 30);
+    const shortEn = trimWords(enTopicPart, 57 - shortBn.length);
+    return `${shortBn} | ${shortEn}`;
   }
 
-  // Other Blog Guides: preserve bilingual pairing
-  const hasEnglishInTitle = /[a-zA-Z]{3,}/.test(cleanTitleBn);
-  if (!hasEnglishInTitle && cleanTitleEn) {
-    const shortEn = cleanTitleEn.split(" ").slice(0, 3).join(" ");
-    const c1 = `${cleanTitleBn} | ${shortEn}`;
-    if (c1.length <= 60) return c1;
+  // If cleanTitleBn already has a pipe with English keywords
+  if (cleanTitleBn.includes("|")) {
+    const parts = cleanTitleBn.split("|").map((s) => s.trim());
+    if (parts[1] && /[a-zA-Z]{2,}/.test(parts[1])) {
+      const candidate = `${parts[0]} | ${parts[1]}`;
+      if (candidate.length <= 60) return candidate;
+      const sBn = trimWords(parts[0], 32);
+      const sEn = trimWords(parts[1], 57 - sBn.length);
+      return `${sBn} | ${sEn}`;
+    }
   }
 
-  return fitMetaTitle(cleanTitleBn, 60);
+  // If cleanTitleBn already has English keywords and fits <= 60 chars
+  if (/[a-zA-Z]{2,}/.test(cleanTitleBn) && cleanTitleBn.length <= 60) {
+    return cleanTitleBn;
+  }
+
+  // General Blog Guides: combine cleanTitleBn and cleanTitleEn cleanly
+  const shortBn = trimWords(cleanTitleBn.split("|")[0].trim(), 32);
+  const maxEn = 57 - shortBn.length;
+  const shortEn = trimWords(cleanTitleEn, maxEn);
+  const candidate = `${shortBn} | ${shortEn}`;
+  if (candidate.length <= 60) return candidate;
+
+  return `${trimWords(shortBn, 28)} | ${trimWords(shortEn, 26)}`.slice(0, 60);
 }
 
 /**
@@ -442,6 +428,11 @@ export function formatBlogMetaTitle(post: BlogPost): string {
  * Strict character length: 140–155 chars.
  */
 export function formatBlogMetaDescription(post: BlogPost): string {
+  if (post.metaDescription?.trim()) {
+    const custom = post.metaDescription.trim();
+    if (custom.length >= 135 && custom.length <= 160) return fitMetaDescription(custom);
+  }
+
   // If author provided an intentional, compliant excerpt, preserve it
   const explicitExcerpt = (post.excerptBn || "").replace(/\s+/g, " ").trim();
   if (
@@ -458,7 +449,10 @@ export function formatBlogMetaDescription(post: BlogPost): string {
   if (category === "diagnostic-guide" && !post.slug.includes("diagnostic-centers")) {
     const testNames = extractDiagnosticTestName(post);
     const enShort = testNames.en.replace(/\s+Price\s+in\s+.*$/i, "").replace(/\s+in\s+.*$/i, "").trim();
-    const candidate = `${testNames.bn} (${enShort} Price in Bangladesh & Feni): টেস্ট রিপোর্ট, খরচ ও নরমাল রেঞ্জ ২০২৬। মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ${hotline}।`;
+    const enTopic = testNames.en.toLowerCase().includes("bangla")
+      ? `${testNames.en}, Feni`
+      : `${enShort} Price in Bangladesh & Feni`;
+    const candidate = `${testNames.bn} (${enTopic}): টেস্ট রিপোর্ট, খরচ ও নরমাল রেঞ্জ ২০২৬। মেম্বার হলে ১০-৩০% ডিসকাউন্ট। সরাসরি সিরিয়াল হটলাইন: ${hotline}।`;
     return fitMetaDescription(candidate);
   }
 
