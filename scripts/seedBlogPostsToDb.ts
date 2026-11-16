@@ -9,16 +9,13 @@ import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma");
-  // Check for the most recent complete backup file first (contains all 106 posts)
+  // Check for the most recent complete backup file first
   const defaultBackup = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
-  const fallbackBackup1 = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-29.json");
-  const fallbackBackup2 = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-09-28.json");
+  const fallbackDbBackup = path.resolve(process.cwd(), "backups/database/blog_posts.json");
   const backupPath = fs.existsSync(defaultBackup)
     ? defaultBackup
-    : fs.existsSync(fallbackBackup1)
-    ? fallbackBackup1
-    : fs.existsSync(fallbackBackup2)
-    ? fallbackBackup2
+    : fs.existsSync(fallbackDbBackup)
+    ? fallbackDbBackup
     : null;
 
   if (backupPath) {

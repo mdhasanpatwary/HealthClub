@@ -15,12 +15,7 @@ import {
 import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
 import { SYMPTOMS_DATA } from "@/data/symptomsData";
 import { FIRST_AID_PROTOCOLS } from "@/data/firstAidData";
-import { FENI_LAB_TEST_PRICING } from "@/data/blog/posts/feniLabTestPricing";
-import { FENI_RADIOLOGY_TEST_PRICING } from "@/data/blog/posts/feniRadiologyPricing";
-import { FENI_ENDOSCOPY_COLONOSCOPY_PRICING } from "@/data/blog/posts/feniEndoscopyColonoscopyPricing";
-import { FENI_CARDIAC_TEST_PRICING } from "@/data/blog/posts/feniCardiacTestPricing";
-import { FENI_BIOPSY_FNAC_TEST_PRICING } from "@/data/blog/posts/feniBiopsyFnacPricing";
-import { FENI_SEMEN_ANALYSIS_TEST_PRICING } from "@/data/blog/posts/feniSemenAnalysisPricing";
+import SUPPLEMENTARY_DIAGNOSTIC_PRICING from "@/data/diagnosticTests/supplementaryPricingData.json";
 import { INITIAL_AMBULANCES, INITIAL_BLOOD_DONORS } from "@/data/emergencyData";
 import fallbackDoctors from "@/data/feniUniqueDoctors.json";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
@@ -59,14 +54,7 @@ export function collectDiagnosticTests(): LlmsTestItem[] {
   }
 
   // 2. Complement with any legacy lab and radiology pricing items
-  const rawList = [
-    ...FENI_LAB_TEST_PRICING,
-    ...FENI_RADIOLOGY_TEST_PRICING,
-    ...(FENI_ENDOSCOPY_COLONOSCOPY_PRICING?.tests || []),
-    ...(FENI_CARDIAC_TEST_PRICING?.tests || []),
-    ...(FENI_BIOPSY_FNAC_TEST_PRICING?.tests || []),
-    ...(FENI_SEMEN_ANALYSIS_TEST_PRICING?.tests || []),
-  ];
+  const rawList = SUPPLEMENTARY_DIAGNOSTIC_PRICING;
 
   for (const item of rawList) {
     const key = (item.testNameEn || item.testNameBn || "").trim().toLowerCase();

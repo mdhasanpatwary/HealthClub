@@ -1,0 +1,1362 @@
+[
+  {
+    "testNameBn": "সিবিসি উইথ ইএসআর (CBC with ESR - সম্পূর্ণ রক্ত পরীক্ষা)",
+    "testNameEn": "Complete Blood Count with ESR (CBC)",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳৪০০ - ৳৫৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "রক্তের গ্রুপ ও আরএইচ ফ্যাক্টর (Blood Grouping & Rh Factor)",
+    "testNameEn": "Blood Grouping & Rh Factor",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳১৫০ - ৳২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২০ - ৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "পেরিফেরাল ব্লাড ফিল্ম (PBF - রক্তকণিকা আকার ও ক্যান্সার স্ক্রিনিং)",
+    "testNameEn": "Peripheral Blood Film (PBF)",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ব্লিডিং টাইম ও ক্লটিং টাইম (BT & CT - রক্ত জমাট বাঁধার সময়)",
+    "testNameEn": "Bleeding Time & Clotting Time (BT/CT)",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳২০০ - ৳৩০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হিমোগ্লোবিন ইলেকট্রোফোরেসিস (Hb Electrophoresis - থ্যালাসেমিয়া নির্ণয়)",
+    "testNameEn": "Hemoglobin Electrophoresis (HPLC Method)",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "রেটিকুলোসাইট কাউন্ট (Reticulocyte Count - রক্তকণিকা উৎপাদন ক্ষমতা)",
+    "testNameEn": "Reticulocyte Count with Index",
+    "categoryBn": "হেমাটোলজি ও ব্লাড কাউন্ট",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফাস্টিং ব্লাড সুগার (FBS - খালি পেটে রক্তের গ্লুকোজ)",
+    "testNameEn": "Fasting Blood Sugar (FBS)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳১০০ - ৳১৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "নাস্তার ২ ঘণ্টা পর গ্লুকোজ (2HABF - 2 Hours After Breakfast)",
+    "testNameEn": "2 Hours After Breakfast Glucose (2HABF)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳১০০ - ৳১৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "র‍্যান্ডম ব্লাড সুগার (RBS - যেকোনো সময়ের রক্তের গ্লুকোজ)",
+    "testNameEn": "Random Blood Sugar (RBS)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳৮০ - ৳১২০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২০ - ৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এইচবিএ১সি (HbA1c - ৩ মাসের গড় ডায়াবেটিস HPLC মেথড)",
+    "testNameEn": "Glycated Hemoglobin (HbA1c HPLC Standardized)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ওজিটিটি (OGTT - ৭৫ গ্রাম গ্লুকোজ গর্ভকালীন ডায়াবেটিস স্ক্রিনিং)",
+    "testNameEn": "Oral Glucose Tolerance Test (75g OGTT)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳৩০০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফাস্টিং সিরাম ইনসুলিন (Fasting Serum Insulin)",
+    "testNameEn": "Fasting Serum Insulin",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳১,০০০ - ৳১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হোমা-আইআর (HOMA-IR - ইনসুলিন রেজিস্ট্যান্স ইনডেক্স)",
+    "testNameEn": "HOMA-IR (Insulin Resistance Index)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও ডায়াবেটিস",
+    "regularPriceRangeBn": "৳১,৪০০ - ৳২,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম ক্রিয়েটিনিন উইথ ইজিএফআর (Serum Creatinine with eGFR)",
+    "testNameEn": "Serum Creatinine with eGFR",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৩০০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ব্লাড ইউরিয়া ও বিইউএন (Blood Urea & Blood Urea Nitrogen)",
+    "testNameEn": "Blood Urea / Blood Urea Nitrogen (BUN)",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৩০০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম ইউরিক অ্যাসিড (Serum Uric Acid - গেঁটেবাত ও জয়েন্ট ব্যথা)",
+    "testNameEn": "Serum Uric Acid",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম ইলেক্ট্রোলাইটস (Serum Electrolytes - Na+, K+, Cl-, HCO3)",
+    "testNameEn": "Serum Electrolytes (Sodium, Potassium, Chloride)",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/M/E)",
+    "testNameEn": "Urine Routine & Microscopic Examination (R/M/E)",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳২০০ - ৳৩০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইউরিন স্পট মাইক্রোঅ্যালবুমিন (Spot Urine ACR - প্রারম্ভিক কিডনি ড্যামেজ)",
+    "testNameEn": "Spot Urine Albumin-to-Creatinine Ratio (ACR)",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২৪ ঘণ্টার ইউরিন টোটাল প্রোটিন (24-Hour Urinary Total Protein)",
+    "testNameEn": "24-Hour Urine Total Protein",
+    "categoryBn": "কিডনি ও রেনাল ফাংশন",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এসজিপিটি / এএলটি (SGPT / ALT - লিভার এনজাইম পরীক্ষা)",
+    "testNameEn": "SGPT / Alanine Aminotransferase (ALT)",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এসজিওটি / এএসটি (SGOT / AST - লিভার ও হার্ট সেল এনজাইম)",
+    "testNameEn": "SGOT / Aspartate Aminotransferase (AST)",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম বিলিরুবিন (Serum Bilirubin Total & Direct - জন্ডিস নির্ণয়)",
+    "testNameEn": "Serum Bilirubin (Total, Direct & Indirect)",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "অ্যালকালাইন ফসফেটেজ (Serum Alkaline Phosphatase - ALP)",
+    "testNameEn": "Serum Alkaline Phosphatase (ALP)",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৪০০ - ৳৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "টোটাল প্রোটিন ও এ/জি রেশিও (Total Protein, Albumin & A/G Ratio)",
+    "testNameEn": "Serum Total Protein, Albumin & A/G Ratio",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "প্রোথ্রোমবিন টাইম উইথ আইএনআর (Prothrombin Time with INR)",
+    "testNameEn": "Prothrombin Time with INR (PT/INR)",
+    "categoryBn": "লিভার ফাংশন টেস্ট (LFT)",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সম্পূর্ণ লিপিড প্রোফাইল (Lipid Profile - কোলেস্টেরল, টিজি, এইচডিএল, এলডিএল)",
+    "testNameEn": "Fasting Lipid Profile (Cholesterol, TG, HDL, LDL)",
+    "categoryBn": "লিপিড ও কার্ডিয়াক মার্কার",
+    "regularPriceRangeBn": "৳৯০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হাই-সেন্সিটিভিটি ট্রপোনিন-আই (hs-Troponin-I - হার্ট অ্যাটাক নির্ণয়)",
+    "testNameEn": "High-Sensitivity Troponin-I (hs-cTnI)",
+    "categoryBn": "লিপিড ও কার্ডিয়াক মার্কার",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিকে-এমবি (Serum CK-MB - মায়োকার্ডিয়াল ইনজুরি মার্কার)",
+    "testNameEn": "Creatine Kinase-MB (CK-MB)",
+    "categoryBn": "লিপিড ও কার্ডিয়াক মার্কার",
+    "regularPriceRangeBn": "৳৭০০ - ৳১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এনটি-প্রোবিএনপি (NT-proBNP - হার্ট ফেইলিউর তীব্রতা নির্ণয়)",
+    "testNameEn": "NT-proBNP (Cardiac Failure Biomarker)",
+    "categoryBn": "লিপিড ও কার্ডিয়াক মার্কার",
+    "regularPriceRangeBn": "৳৩,০০০ - ৳৪,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম এলডিএইচ (Serum LDH - টিস্যু ড্যামেজ ও কার্ডিয়াক মার্কার)",
+    "testNameEn": "Serum Lactate Dehydrogenase (LDH)",
+    "categoryBn": "লিপিড ও কার্ডিয়াক মার্কার",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম টিএসএইচ (Serum TSH - থাইরয়েড স্টিমুলেটিং হরমোন)",
+    "testNameEn": "Serum Thyroid Stimulating Hormone (TSH)",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "একই দিনে",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফ্রি টি৪ (Free T4 / FT4 - সক্রিয় থাইরক্সিন হরমোন)",
+    "testNameEn": "Free Thyroxine (FT4)",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳৭০০ - ৳৯৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "একই দিনে",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফ্রি টি৩ (Free T3 / FT3 - সক্রিয় ট্রাই-আয়োডোথাইরোনিন)",
+    "testNameEn": "Free Triiodothyronine (FT3)",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳৭০০ - ৳৯৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "একই দিনে",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম প্রোল্যাকটিন (Serum Prolactin - পিটুইটারি হরমোন)",
+    "testNameEn": "Serum Prolactin",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "টোটাল টেস্টোস্টেরন (Total Testosterone - পুরুষ প্রজনন হরমোন)",
+    "testNameEn": "Total Testosterone",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳১,০০০ - ৳১,৪০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিটামিন ডি (Vitamin D 25-Hydroxy - হাড় ও রোগ প্রতিরোধ ক্ষমতা)",
+    "testNameEn": "Vitamin D 25-Hydroxy (25-OH Vitamin D)",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳২,২০০ - ৳৩,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিটামিন বি১২ (Serum Vitamin B12 - স্নায়ু ও রক্ত উৎপাদন)",
+    "testNameEn": "Serum Vitamin B12",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম ফেরিটিন (Serum Ferritin - শরীরে সংরক্ষিত আয়রন পরীক্ষা)",
+    "testNameEn": "Serum Ferritin",
+    "categoryBn": "থাইরয়েড ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳১,০০০ - ৳১,৪০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডেঙ্গু এনএস১ অ্যান্টিজেন (Dengue NS1 Antigen - প্রাথমিক ডেঙ্গু জ্বর)",
+    "testNameEn": "Dengue NS1 Antigen Test",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডেঙ্গু অ্যান্টিবডি আইজিজি ও আইজিএম (Dengue IgG & IgM Antibodies)",
+    "testNameEn": "Dengue Antibody (IgG & IgM)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৭০০ - ৳১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "উইডাল টেস্ট (Widal Test - টাইফয়েড ও এন্টারিক জ্বর)",
+    "testNameEn": "Widal Test (Typhoid Serology)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৩০০ - ৳৪৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ব্লাড কালচার ও সেনসিটিভিটি (Blood C/S - রক্তে ব্যাকটেরিয়া কালচার)",
+    "testNameEn": "Blood Culture & Antimicrobial Sensitivity (C/S)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৫ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইউরিন কালচার ও সেনসিটিভিটি (Urine C/S - প্রস্রাবে ইনফেকশন কালচার)",
+    "testNameEn": "Urine Culture & Antimicrobial Sensitivity (C/S)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এইচবিএসএজি স্ক্রিনিং / এলাইজা (HBsAg Screening - হেপাটাইটিস বি)",
+    "testNameEn": "HBsAg (Hepatitis B Surface Antigen)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "অ্যান্টি-এইচসিভি স্ক্রিনিং (Anti-HCV - হেপাটাইটিস সি ভাইরাস)",
+    "testNameEn": "Anti-HCV Antibody Screening",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৬০০ - ৳৯০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এইচআইভি ১ ও ২ স্ক্রিনিং (HIV 1 & 2 Rapid Screening / ELISA)",
+    "testNameEn": "HIV 1 & 2 Screening Test",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম টোটাল আইজিই (Serum Total IgE - অ্যালার্জি ও অ্যাজমা তীব্রতা)",
+    "testNameEn": "Serum Total IgE (Allergy Screening)",
+    "categoryBn": "সেরোলজি ও ইনফেকশন",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল চেস্ট এক্স-রে (Digital Chest X-Ray P/A View - বুক ও ফুসফুস)",
+    "testNameEn": "Digital Chest X-Ray (P/A View)",
+    "categoryBn": "ডিজিটাল এক্স-রে ও রেডিওলজি",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২০ - ৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল এক্স-রে কেইউবি (Digital X-Ray KUB - কিডনি, মূত্রনালী ও ব্লাডার পাথর)",
+    "testNameEn": "Digital X-Ray KUB (Kidney, Ureter, Bladder)",
+    "categoryBn": "ডিজিটাল এক্স-রে ও রেডিওলজি",
+    "regularPriceRangeBn": "৳৬০০ - ৳৮৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল এক্স-রে লাম্বার স্পাইন (Digital X-Ray Lumbar Spine AP & Lateral)",
+    "testNameEn": "Digital X-Ray Lumbar Spine (AP & Lateral Views)",
+    "categoryBn": "ডিজিটাল এক্স-রে ও রেডিওলজি",
+    "regularPriceRangeBn": "৳৯০০ - ৳১,৩০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল এক্স-রে হাঁটু জয়েন্ট (Digital X-Ray Knee Joint Bilateral AP/Lat)",
+    "testNameEn": "Digital X-Ray Knee Joint (Bilateral AP & Lateral)",
+    "categoryBn": "ডিজিটাল এক্স-রে ও রেডিওলজি",
+    "regularPriceRangeBn": "৳৯০০ - ৳১,৩০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল এক্স-রে পিএনএস (Digital X-Ray PNS Water's View - সাইনাস)",
+    "testNameEn": "Digital X-Ray PNS (Paranasal Sinuses Water's View)",
+    "categoryBn": "ডিজিটাল এক্স-রে ও রেডিওলজি",
+    "regularPriceRangeBn": "৳৫০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "আল্ট্রাসনোগ্রাফি - হোল অ্যাবডোমেন (USG of Whole Abdomen)",
+    "testNameEn": "USG of Whole Abdomen",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "তাৎক্ষণিক রিপোর্ট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "আল্ট্রাসনোগ্রাফি - প্রেগন্যান্সি প্রোফাইল (USG of Pregnancy Profile)",
+    "testNameEn": "USG of Pregnancy Profile (Obstetric Sonogram)",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "তাৎক্ষণিক রিপোর্ট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "৪ডি অ্যানোমালি স্ক্যান উইথ ডপলার (4D Pregnancy Anomaly Scan with Color Doppler)",
+    "testNameEn": "4D Pregnancy Anomaly Scan with Color Doppler",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "আল্ট্রাসনোগ্রাফি - ব্রেস্ট বা স্তন (USG of Both Breasts / Mammosonography)",
+    "testNameEn": "USG of Both Breasts (Mammosonography)",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "টিভিএস - ট্রান্সভ্যাজাইনাল সোনোগ্রাফি (Transvaginal Sonography - TVS)",
+    "testNameEn": "Transvaginal Sonography (TVS)",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ - ৪৫ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "আল্ট্রাসনোগ্রাফি - থাইরয়েড গ্ল্যান্ড (USG of Thyroid Gland with Doppler)",
+    "testNameEn": "USG of Thyroid Gland with Color Doppler",
+    "categoryBn": "আল্ট্রাসনোগ্রাফি ও সোনোলজি",
+    "regularPriceRangeBn": "৳১,০০০ - ৳১,৪০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিটি স্ক্যান - ব্রেইন / হেড প্লেইন (128-Slice CT Scan of Brain Plain)",
+    "testNameEn": "128-Slice CT Scan of Brain (Plain)",
+    "categoryBn": "১২৮-স্লাইস সিটি স্ক্যান",
+    "regularPriceRangeBn": "৳৪,০০০ - ৳৫,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিটি স্ক্যান - ব্রেইন উইথ কনট্রাস্ট (CT Scan of Brain with IV Contrast)",
+    "testNameEn": "CT Scan of Brain (Contrast Enhanced)",
+    "categoryBn": "১২৮-স্লাইস সিটি স্ক্যান",
+    "regularPriceRangeBn": "৳৫,৫০০ - ৳৭,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এইচআরসিটি চেস্ট / ফুসফুস (HRCT of Chest / Lungs High Resolution)",
+    "testNameEn": "High-Resolution CT of Chest / Lungs (HRCT)",
+    "categoryBn": "১২৮-স্লাইস সিটি স্ক্যান",
+    "regularPriceRangeBn": "৳৫,৫০০ - ৳৭,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিটি স্ক্যান - হোল অ্যাবডোমেন ট্রিপল ফেজ (CT Whole Abdomen Triple Phase)",
+    "testNameEn": "CT Scan of Whole Abdomen (Triple Phase Dynamic)",
+    "categoryBn": "১২৮-স্লাইস সিটি স্ক্যান",
+    "regularPriceRangeBn": "৳৮,০০০ - ৳১১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিটি ইউরোগ্রাম (CT Urogram / CT KUB for Stones & Urinary Tract)",
+    "testNameEn": "CT Urogram / CT KUB Non-Contrast",
+    "categoryBn": "১২৮-স্লাইস সিটি স্ক্যান",
+    "regularPriceRangeBn": "৳৭,০০০ - ৳৯,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১.৫ টেসলা এমআরআই - ব্রেইন প্লেইন (1.5T MRI of Brain Plain)",
+    "testNameEn": "1.5 Tesla MRI of Brain (Plain)",
+    "categoryBn": "১.৫ টেসলা এমআরআই",
+    "regularPriceRangeBn": "৳৭,৫০০ - ৳৯,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১.৫ টেসলা এমআরআই - লাম্বার স্পাইন (1.5T MRI of Lumbar Spine - L/S PLID)",
+    "testNameEn": "1.5 Tesla MRI of Lumbar-Sacral Spine (L/S Spine)",
+    "categoryBn": "১.৫ টেসলা এমআরআই",
+    "regularPriceRangeBn": "৳৭,৫০০ - ৳৯,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১.৫ টেসলা এমআরআই - সার্ভাইকাল স্পাইন (1.5T MRI of Cervical Spine - ঘাড় ব্যথা)",
+    "testNameEn": "1.5 Tesla MRI of Cervical Spine",
+    "categoryBn": "১.৫ টেসলা এমআরআই",
+    "regularPriceRangeBn": "৳৭,৫০০ - ৳৯,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১.৫ টেসলা এমআরআই - হাঁটু বা জয়েন্ট (1.5T MRI of Knee Joint / Ligament)",
+    "testNameEn": "1.5 Tesla MRI of Knee Joint / Ligaments",
+    "categoryBn": "১.৫ টেসলা এমআরআই",
+    "regularPriceRangeBn": "৳৮,০০০ - ৳১০,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১.৫ টেসলা এমআরসিপি (1.5T MRCP - পিত্তনালী ও অগ্ন্যাশয় এমআরআই)",
+    "testNameEn": "1.5 Tesla MRCP (Magnetic Resonance Cholangiopancreatography)",
+    "categoryBn": "১.৫ টেসলা এমআরআই",
+    "regularPriceRangeBn": "৳৯,০০০ - ৳১১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১২-লিড ডিজিটাল ইসিজি (12-Lead Digital ECG with Interpretation)",
+    "testNameEn": "12-Lead Digital ECG",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳৩০০ - ৳৪০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১৫ - ২০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২ডি ইকোকার্ডিওগ্রাফি উইথ কালার ডপলার (2D Echo with Color Doppler)",
+    "testNameEn": "2D Echocardiography with Color Doppler",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳১,৮০০ - ৳২,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইটিটি - এক্সারসাইজ টলারেন্স টেস্ট (ETT / Treadmill Cardiac Stress Test)",
+    "testNameEn": "Exercise Tolerance Test (ETT / TMT)",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳২,২০০ - ৳৩,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২৪ ঘণ্টার হোল্টার ইসিজি মনিটরিং (24-Hour Holter ECG Monitoring)",
+    "testNameEn": "24-Hour Ambulatory Holter ECG Monitoring",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳৩,০০০ - ৳৪,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ - ৪৮ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ক্যারোটিড আর্টারি ডপলার (Carotid Artery Duplex Color Doppler - স্ট্রোক ঝুঁকি)",
+    "testNameEn": "Carotid Artery Duplex Color Doppler Ultrasound",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "পেরিফেরাল আর্টারিয়াল/ভেনাস ডপলার (Peripheral Vascular Color Doppler)",
+    "testNameEn": "Peripheral Arterial / Venous Color Doppler",
+    "categoryBn": "কার্ডিয়াক ও ভাস্কুলার",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিডিও আপার জিআই এন্ডোস্কোপি (Video Upper GI Endoscopy - গ্যাস্ট্রিক আলসার)",
+    "testNameEn": "High-Definition Video Upper GI Endoscopy",
+    "categoryBn": "এন্ডোস্কোপি ও হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিডিও কোলনোস্কোপি সম্পূর্ণ (Full Video Colonoscopy - বৃহদন্ত্র পরীক্ষা)",
+    "testNameEn": "High-Definition Video Colonoscopy (Full)",
+    "categoryBn": "এন্ডোস্কোপি ও হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳৪,০০০ - ৳৬,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এফএনএসি উইথ প্যাথলজিস্ট রিপোর্ট (FNAC - Fine Needle Aspiration Cytology)",
+    "testNameEn": "Fine Needle Aspiration Cytology (FNAC)",
+    "categoryBn": "এন্ডোস্কোপি ও হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হিস্টোপ্যাথলজি বায়োপসি পরীক্ষা (Histopathology Biopsy - Small/Medium Tissue)",
+    "testNameEn": "Histopathology Biopsy (Small/Medium Specimen)",
+    "categoryBn": "এন্ডোস্কোপি ও হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "প্যাপ স্মিয়ার টেস্ট (Cervical Pap Smear Screening - জরায়ুমুখ ক্যান্সার পরীক্ষা)",
+    "testNameEn": "Cervical Cytology Pap Smear Screening",
+    "categoryBn": "এন্ডোস্কোপি ও হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৫ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিডিও এন্ডোস্কোপি ও কোলনোস্কোপি (সরকারি হাসপাতাল রেট)",
+    "testNameEn": "Upper GI Endoscopy & Colonoscopy - Government Hospital Subsidized Rate",
+    "categoryBn": "সরকারি হাসপাতাল রেট",
+    "regularPriceRangeBn": "৳৫০০ - ৳১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ভিডিও আপার জিআই এন্ডোস্কোপি - সাধারণ (Upper GI Endoscopy with Throat Spray)",
+    "testNameEn": "Upper Gastrointestinal Video Endoscopy (Local Anesthetic Spray)",
+    "categoryBn": "আপার জিআই এন্ডোস্কোপি",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা (তাৎক্ষণিক ছবি ও রিপোর্ট)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ব্যথাহীন এন্ডোস্কোপি - আইভি সেডেশন সহ (Painless Endoscopy with Conscious Sedation)",
+    "testNameEn": "Painless Upper GI Endoscopy with Short IV Sedation",
+    "categoryBn": "আপার জিআই এন্ডোস্কোপি",
+    "regularPriceRangeBn": "৳৪,০০০ - ৳৫,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা (রিকভারি সহ)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এন্ডোস্কোপিক বায়োপ্সি ও হিস্টোপ্যাথলজি (Endoscopic Tissue Biopsy & Histopathology)",
+    "testNameEn": "Endoscopic Mucosal Biopsy with Histopathology Examination",
+    "categoryBn": "আপার জিআই এন্ডোস্কোপি",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এইচ. পাইলোরি ব্যাকটেরিয়া র‍্যাপিড ইউরিয়েজ টেস্ট (Endoscopic Rapid Urease Test - RUT)",
+    "testNameEn": "Helicobacter Pylori Rapid Urease Test (RUT / CLO Test)",
+    "categoryBn": "আপার জিআই এন্ডোস্কোপি",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ মিনিট - ১ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এন্ডোস্কোপিক ভ্যারিসিয়াল ব্যান্ড লাইগেশন (EVL - Esophageal Variceal Banding)",
+    "testNameEn": "Endoscopic Variceal Ligation (EVL for Liver Cirrhosis)",
+    "categoryBn": "থেরাপিউটিক এন্ডোস্কোপি",
+    "regularPriceRangeBn": "৳৮,০০০ - ৳১৪,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "ডে-কেয়ার / ইনডোর ভর্তি",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফুল ভিডিও কোলনোস্কোপি - সাধারণ (Full Colonoscopy with Cecal Intubation)",
+    "testNameEn": "Complete Lower Gastrointestinal Video Colonoscopy",
+    "categoryBn": "লোয়ার জিআই কোলনোস্কোপি",
+    "regularPriceRangeBn": "৳৫,৫০০ - ৳৭,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ব্যথাহীন কোলনোস্কোপি - অ্যানেস্থেসিয়া সহ (Painless Colonoscopy under Monitored Anesthesia)",
+    "testNameEn": "Painless Video Colonoscopy under MAC / General Anesthesia",
+    "categoryBn": "লোয়ার জিআই কোলনোস্কোপি",
+    "regularPriceRangeBn": "৳৭,৫০০ - ৳১০,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা (রিকভারি সহ)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "শর্ট কোলনোস্কোপি / সিগময়েডোস্কোপি (Flexible Sigmoidoscopy)",
+    "testNameEn": "Flexible Sigmoidoscopy (Lower Bowel & Rectum Screening)",
+    "categoryBn": "লোয়ার জিআই কোলনোস্কোপি",
+    "regularPriceRangeBn": "৳৩,০০০ - ৳৪,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এন্ডোস্কোপিক পলিপেক্টমি ও বায়োপ্সি (Endoscopic Polypectomy with Snare Cautery)",
+    "testNameEn": "Endoscopic Colon Polypectomy with Histopathology",
+    "categoryBn": "থেরাপিউটিক কোলনোস্কোপি",
+    "regularPriceRangeBn": "৳৬,০০০ - ৳১১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "ডে-কেয়ার / ৫ - ৭ দিন হিস্টোপ্যাথলজি",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হোল অ্যাবডোমেন কালার আল্ট্রাসনোগ্রাম (Whole Abdomen Ultrasound - Liver, Gallbladder & Pancreas)",
+    "testNameEn": "Whole Abdomen USG with Hepatobiliary & Pancreatic Evaluation",
+    "categoryBn": "রেডিওলজি ও সোনোলজি",
+    "regularPriceRangeBn": "৳১,১০০ - ৳১,৬০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "তাৎক্ষণিক (৩০ - ৪৫ মিনিট)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "লিভার ফাংশন টেস্ট প্যানেল (LFT: SGPT, SGOT, Total Bilirubin, Alkaline Phosphatase)",
+    "testNameEn": "Comprehensive Liver Function Test (LFT Panel)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও লিভার প্যানেল",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,৩০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম অ্যামাইলেজ ও সিরাম লাইপেজ (Serum Amylase & Lipase - Pancreatitis Markers)",
+    "testNameEn": "Pancreatic Enzyme Markers (Serum Amylase & Serum Lipase)",
+    "categoryBn": "বায়োকেমিস্ট্রি ও অগ্ন্যাশয় প্যানেল",
+    "regularPriceRangeBn": "৳১,২০০ - ৳১,৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "মল পরীক্ষা - স্টুল আর/এম/ই ও ওকাল্ট ব্লাড (Stool R/M/E with Fecal Occult Blood Test - FOBT)",
+    "testNameEn": "Stool Routine Examination with Fecal Occult Blood Screening",
+    "categoryBn": "প্যাথলজি ও মল পরীক্ষা",
+    "regularPriceRangeBn": "৳৩৫০ - ৳৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হেপাটাইটিস বি ও সি ভাইরাস স্ক্রিনিং (HBsAg & Anti-HCV Screening)",
+    "testNameEn": "Viral Hepatitis Panel (HBsAg Confirmatory & Anti-HCV)",
+    "categoryBn": "সেরোলজি ও লিভার ইনফেকশন",
+    "regularPriceRangeBn": "৳৬০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "১২-লিড ডিজিটাল রেস্টিং ইসিজি (12-Lead Digital Resting ECG)",
+    "testNameEn": "12-Lead Digital Resting ECG with Computerized Interpretation",
+    "categoryBn": "কার্ডিয়াক ইলেকট্রোফিজিওলজি ও রিদম",
+    "regularPriceRangeBn": "৳৩০০ - ৳৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১৫ - ৩০ মিনিট (তাৎক্ষণিক রিপোর্ট)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২ডি কালার ডপলার ইকোকার্ডিওগ্রাম (2D Color Doppler Echocardiogram - TTE)",
+    "testNameEn": "Transthoracic 2D Color Doppler Echocardiography",
+    "categoryBn": "নন-ইনভেসিভ কার্ডিয়াক ইমেজিং",
+    "regularPriceRangeBn": "৳২,২০০ - ৳৩,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ - ৪৫ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "পেডিয়াট্রিক ও জন্মগত হৃদরোগ ইকো (Pediatric & Congenital Echocardiogram)",
+    "testNameEn": "Pediatric & Congenital Heart Defect Echocardiography",
+    "categoryBn": "শিশু হৃদরোগ ইমেজিং",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৪,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪৫ - ৬০ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "৪ডি অ্যাডভান্সড ইকো ও মায়োকার্ডিয়াল স্ট্রেন (4D Advanced Echo & Strain Imaging)",
+    "testNameEn": "4D Echocardiography with Global Longitudinal Strain (GLS)",
+    "categoryBn": "উন্নত কার্ডিয়াক ইমেজিং",
+    "regularPriceRangeBn": "৳৩,৫০০ - ৳৫,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "কম্পিউটারাইজড ট্রেডমিল টেস্ট - ইটিটি (Computerized Exercise Tolerance Test - ETT / TMT)",
+    "testNameEn": "Computerized Treadmill Exercise Tolerance Test under Bruce Protocol",
+    "categoryBn": "কার্ডিয়াক স্ট্রেস টেস্ট",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৪,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা (রিকভারি সহ)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২৪ ঘণ্টা ডিজিটাল হোল্টার ইসিজি মনিটরিং (24-Hour Ambulatory Holter ECG Monitoring)",
+    "testNameEn": "24-Hour Ambulatory Digital Holter ECG Rhythm Monitoring",
+    "categoryBn": "অ্যাম্বুলেটরি রিদম মনিটরিং",
+    "regularPriceRangeBn": "৳৩,০০০ - ৳৪,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা রেকর্ড + ১ দিন রিপোর্ট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "২৪ ঘণ্টা অ্যাম্বুলেটরি ব্লাড প্রেশার মনিটরিং (24-Hour Ambulatory BP Monitoring - ABPM)",
+    "testNameEn": "24-Hour Continuous Ambulatory Blood Pressure Monitoring (ABPM)",
+    "categoryBn": "অ্যাম্বুলেটরি প্রেশার মনিটরিং",
+    "regularPriceRangeBn": "৳২,০০০ - ৳৩,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা রেকর্ড + ১ দিন রিপোর্ট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হাই-সেনসিটিভ ট্রোপোনিন-আই কোয়ান্টিটেটিভ (High-Sensitivity Troponin-I Quantitative)",
+    "testNameEn": "hs-cTnI Cardiac Biomarker for Acute Myocardial Infarction",
+    "categoryBn": "জরুরি কার্ডিয়াক বায়োমার্কার",
+    "regularPriceRangeBn": "৳১,০০০ - ৳১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ - ৬০ মিনিট (জরুরি স্ট্যাট রিপোর্ট)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিকে-এমবি ও হার্ট এনজাইম প্যানেল (CK-MB & Cardiac Enzyme Panel)",
+    "testNameEn": "Creatine Kinase-MB Isoenzyme Quantitative Assay",
+    "categoryBn": "জরুরি কার্ডিয়াক বায়োমার্কার",
+    "regularPriceRangeBn": "৳৭০০ - ৳১,১০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম এনটি-প্রোবিএনপি হার্ট ফেইলিউর মার্কার (Serum NT-proBNP Biomarker)",
+    "testNameEn": "N-Terminal pro-B-type Natriuretic Peptide for Heart Failure",
+    "categoryBn": "কার্ডিয়াক ফাংশন বায়োমার্কার",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৩,৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সম্পূর্ণ লিপিড প্রোফাইল প্যানেল (Comprehensive Lipid Profile: TC, TG, HDL, LDL)",
+    "testNameEn": "Full Lipid Panel with Atherogenic Ratios",
+    "categoryBn": "কার্ডিওভাসকুলার রিস্ক প্যানেল",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ডিজিটাল চেস্ট এক্স-রে পি/এ ভিউ (Digital Chest X-Ray P/A View - Cardiomegaly Screen)",
+    "testNameEn": "Chest X-Ray P/A View for Cardiothoracic Ratio & Pulmonary Congestion",
+    "categoryBn": "রেডিওলজি ও কার্ডিওমেগালি",
+    "regularPriceRangeBn": "৳৪০০ - ৳৬৫০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩০ - ৪৫ মিনিট",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিরাম ইলেক্ট্রোলাইটস ও সিরাম ক্রিয়েটিনিন (Serum Electrolytes & Creatinine)",
+    "testNameEn": "Serum Electrolytes (Na+, K+, Cl-) & Serum Creatinine for Cardiac Care",
+    "categoryBn": "বায়োকেমিস্ট্রি ও রেনাল সেফটি",
+    "regularPriceRangeBn": "৳৭৫০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হাই-সেনসিটিভ সি-রিঅ্যাক্টিভ প্রোটিন - এইচএস-সিআরপি (High-Sensitivity CRP)",
+    "testNameEn": "hs-CRP High-Sensitivity Marker for Vascular Inflammation",
+    "categoryBn": "কার্ডিওভাসকুলার ইনফ্ল্যামেশন",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফাইন নিডল অ্যাসপিরেশন সাইটোলজি (FNAC - Fine Needle Aspiration Cytology)",
+    "testNameEn": "FNAC - Superficial Lump (Thyroid, Lymph Node, Breast, Salivary Gland, Subcutaneous Mass)",
+    "categoryBn": "সাইটোপ্যাথলজি ও টিউমার স্ক্রিনিং",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ - ৪৮ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "আল্ট্রাসনোগ্রাফি-গাইডেড এফএনএসি (USG-Guided FNAC - Deep Mass / Thyroid Nodule)",
+    "testNameEn": "USG-Guided FNAC (Deep-Seated Mass, Impalpable Thyroid Nodule, Abdominal / Retroperitoneal Lump)",
+    "categoryBn": "ইমেজিং-গাইডেড সাইটোলজি",
+    "regularPriceRangeBn": "৳১,৮০০ - ৳৩,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ - ৪৮ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ট্রু-কাট কোর নিডল বায়োপসি (Tru-Cut Core Needle Biopsy - Breast / Soft Tissue)",
+    "testNameEn": "Tru-Cut Core Biopsy (Breast Mass, Soft Tissue Tumor, Prostate, Peripheral Lesion)",
+    "categoryBn": "হিস্টোপ্যাথলজি স্যাম্পলিং",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৪,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৫ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইউএসজি-গাইডেড ট্রু-কাট বায়োপসি (USG-Guided Core Needle Biopsy)",
+    "testNameEn": "Ultrasound-Guided Tru-Cut Core Needle Biopsy with Histopathology Examination",
+    "categoryBn": "ইন্টারভেনশনাল রেডিওলজি ও বায়োপসি",
+    "regularPriceRangeBn": "৳৩,৫০০ - ৳৫,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৫ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এক্সিসনাল বায়োপসি ও হিস্টোপ্যাথলজি (Excisional Biopsy & Histopathology - Complete Lump)",
+    "testNameEn": "Excisional Biopsy with Complete Histopathology (Whole Tumor / Lymph Node Excision)",
+    "categoryBn": "সার্জিক্যাল হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৪,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইনসিসনাল বায়োপসি ও হিস্টোপ্যাথলজি (Incisional Biopsy & Histopathology - Tissue Wedge)",
+    "testNameEn": "Incisional Biopsy (Partial Tissue Wedge Resection with Histopathology Evaluation)",
+    "categoryBn": "সার্জিক্যাল হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳২,০০০ - ৳৩,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "স্কিন পাঞ্চ বায়োপসি (Skin Punch Biopsy with Histopathology Examination)",
+    "testNameEn": "Dermatological Punch Biopsy (Skin Lesion, Chronic Ulcer, Cutaneous Tumor)",
+    "categoryBn": "ডার্মাটোপ্যাথলজি",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৫ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "এন্ডোস্কোপিক / কোলোনোস্কোপিক মিউকোসাল বায়োপসি (Endoscopic / Colonoscopic Biopsy)",
+    "testNameEn": "Endoscopic / Colonoscopic Mucosal Biopsy Specimen Histopathology (Stomach / Colon)",
+    "categoryBn": "গ্যাস্ট্রোএন্টারোলজি হিস্টোপ্যাথলজি",
+    "regularPriceRangeBn": "৳১,২০০ - ৳২,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হিস্টোপ্যাথলজি স্মল বায়োপসি স্পেসিমেন (Histopathology - Small Biopsy Specimen)",
+    "testNameEn": "Histopathology Processing & Reporting - Small Tissue Specimen (Single Container)",
+    "categoryBn": "ল্যাব হিস্টোপ্যাথলজি প্রসেসিং",
+    "regularPriceRangeBn": "৳১,২০০ - ৳২,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "হিস্টোপ্যাথলজি লার্জ / র‌্যাডিকাল সার্জিক্যাল স্পেসিমেন (Histopathology - Large Radical Specimen)",
+    "testNameEn": "Histopathology Processing - Medium / Large Resection Specimen (Mastectomy, Colectomy, Organ Resection)",
+    "categoryBn": "অঙ্কো-প্যাথলজি পরীক্ষা",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৫,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৭ - ১০ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ফ্লুইড সাইটোলজি ম্যালিগন্যান্ট সেল স্ক্রিনিং (Pleural / Ascitic Fluid Cytology)",
+    "testNameEn": "Pleural / Ascitic / Peritoneal Fluid Cytology for Malignant & Atypical Cells",
+    "categoryBn": "ক্লিনিক্যাল সাইটোলজি",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ - ৪৮ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "ইমিউনোহিস্টোকেমিস্ট্রি প্যানেল (Immunohistochemistry - IHC Markers ER/PR/HER2/Ki-67)",
+    "testNameEn": "Immunohistochemistry (IHC) Diagnostic Panel for Tumor Classification & Targeted Therapy",
+    "categoryBn": "মলিকিউলার ও অঙ্কো-প্যাথলজি",
+    "regularPriceRangeBn": "৳৫,০০০ - ৳৯,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৭ - ১২ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "বোন ম্যারো অ্যাসপিরেশন ও ট্রেফাইন বায়োপসি (Bone Marrow Aspiration & Trephine Biopsy)",
+    "testNameEn": "Bone Marrow Aspiration & Trephine Biopsy with Morphological Evaluation",
+    "categoryBn": "হেমাটো-অনকোলজি প্যাথলজি",
+    "regularPriceRangeBn": "৳৩,৫০০ - ৳৬,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৫ - ৭ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "কমপ্রিহেনসিভ টিউমার ও লাম্প স্ক্রিনিং প্যাকেজ (USG + FNAC + Cytopathology Consultation)",
+    "testNameEn": "Comprehensive Tumor / Lump Evaluation Bundle (Targeted USG + FNAC + Specialist Review)",
+    "categoryBn": "কমপ্রিহেনসিভ অঙ্কোলজি প্যাকেজ",
+    "regularPriceRangeBn": "৳৩,২০০ - ৳৫,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ দিন",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "রুটিন সিমেন অ্যানালাইসিস / স্পার্ম রুটিন এক্সামিনেশন (Routine Semen Analysis / Semen R/E)",
+    "testNameEn": "Routine Semen Analysis (Volume, pH, Liquefaction, Count, Motility, Morphology by WHO Standards)",
+    "categoryBn": "ক্লিনিক্যাল প্যাথলজি ও বীর্য পরীক্ষা",
+    "regularPriceRangeBn": "৳৬০০ - ৳১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "কম্পিউটার-অ্যাসিস্টেড সিমেন অ্যানালাইসিস (CASA - Automated Sperm Analysis)",
+    "testNameEn": "Computer-Assisted Semen Analysis (CASA - Kinematics, VCL, VSL, VAP & Automated Track)",
+    "categoryBn": "অ্যাডভান্সড ডিজিটাল স্পার্ম টেস্ট",
+    "regularPriceRangeBn": "৳১,২০০ - ৳২,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "শুক্রাণুর ঘনত্ব ও মোট সংখ্যা নিরূপণ (Sperm Concentration & Total Sperm Count)",
+    "testNameEn": "Sperm Concentration per mL & Total Ejaculate Sperm Count (Improved Neubauer Chamber / Counting Grid)",
+    "categoryBn": "স্পার্মাটোলজি ও কোয়ান্টিটেটিভ টেস্ট",
+    "regularPriceRangeBn": "৳৫০০ - ৳৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "শুক্রাণুর গতিশীলতা ও প্রগ্রেসিভ মটিলিটি গ্রেডিং (Sperm Motility Assessment - PR/NP/IM)",
+    "testNameEn": "Sperm Motility Grading (Progressive Motility PR %, Non-Progressive NP %, Immotile IM %)",
+    "categoryBn": "স্পার্ম কাইনেটিক্স মূল্যায়ন",
+    "regularPriceRangeBn": "৳৫০০ - ৳৮০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২ - ৩ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "শুক্রাণুর গঠন ও মরফোলজি পরীক্ষা (Sperm Morphology - Kruger Strict Criteria)",
+    "testNameEn": "Sperm Strict Morphology Evaluation (Kruger Strict Criteria by Papanicolaou / Giemsa Staining)",
+    "categoryBn": "সাইটোলজিক্যাল স্ট্রাকচার অ্যানালাইসিস",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,৪০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "স্পার্ম ভাইটালিটি / লাইভ-ডেড ভায়াবিলিটি টেস্ট (Sperm Vitality Test - Eosin-Nigrosin Stain)",
+    "testNameEn": "Sperm Vitality & Membrane Integrity Test (Eosin-Nigrosin Dye Exclusion Viability Assay)",
+    "categoryBn": "ভাইটালিটি ও সেল ইনটিগ্রিটি",
+    "regularPriceRangeBn": "৳৬০০ - ৳১,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "বীর্যে ফ্রুকটোজ পরীক্ষা (Semen Fructose Qualitative / Quantitative Test)",
+    "testNameEn": "Seminal Fructose Biochemical Test (Seminal Vesicle Function & Obstructive Azoospermia Marker)",
+    "categoryBn": "বায়োকেমিক্যাল অ্যানালাইসিস",
+    "regularPriceRangeBn": "৳৫০০ - ৳৯০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪ - ৬ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "সিমেন কালচার অ্যান্ড সেনসিটিভিটি (Semen Culture & Antimicrobial Sensitivity - C&S)",
+    "testNameEn": "Semen Aerobic Culture & Sensitivity Test (Pathogen Isolation & Antibiotic Susceptibility)",
+    "categoryBn": "মাইক্রোবায়োলজি ও ইনফেকশন স্ক্রিনিং",
+    "regularPriceRangeBn": "৳৮০০ - ৳১,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৪৮ - ৭২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "বীর্যে শ্বেতকণিকা ও পারঅক্সিডেজ স্টেইন (Peroxidase Test for Leukocytospermia)",
+    "testNameEn": "Peroxidase Staining for Seminal Leukocytes (Endogenous Peroxidase Activity / Pyospermia Assessment)",
+    "categoryBn": "প্রজনন নালী প্রদাহ চিহ্নিতকরণ",
+    "regularPriceRangeBn": "৳৪০০ - ৳৭০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "৩ - ৪ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "স্ক্রোটাল কালার ডপলার আল্ট্রাসাউন্ড (Scrotal / Testicular Color Doppler USG)",
+    "testNameEn": "High-Resolution Scrotal & Testicular Color Doppler Ultrasonography (Varicocele & Blood Flow Evaluation)",
+    "categoryBn": "রেডিওলজি ও অণ্ডকোষ ইমেজিং",
+    "regularPriceRangeBn": "৳১,৫০০ - ৳২,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "১ - ২ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "মেল ফার্টিলিটি হরমোন প্রোফাইল (Serum Testosterone, FSH, LH, Prolactin Panel)",
+    "testNameEn": "Male Reproductive Hormone Profile (Serum Total Testosterone, FSH, LH & Prolactin by Automated CLIA)",
+    "categoryBn": "এন্ডোক্রিনোলজি ও হরমোন প্যানেল",
+    "regularPriceRangeBn": "৳২,৫০০ - ৳৪,২০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "একই দিনে (৪-৬ ঘণ্টা)",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "বীর্যের অ্যান্টি-স্পার্ম অ্যান্টিবডি টেস্ট (Anti-Sperm Antibodies - MAR Test)",
+    "testNameEn": "Direct Mixed Antiglobulin Reaction (MAR Test for Seminal Anti-Sperm Antibodies IgG/IgA)",
+    "categoryBn": "ইমিউনোলজিক্যাল ফার্টিলিটি টেস্ট",
+    "regularPriceRangeBn": "৳১,৮০০ - ৳৩,০০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "২৪ - ৪৮ ঘণ্টা",
+    "preparationBn": ""
+  },
+  {
+    "testNameBn": "কমপ্রিহেনসিভ মেল ফার্টিলিটি স্ক্রিনিং প্যাকেজ (Comprehensive Male Fertility Bundle)",
+    "testNameEn": "Comprehensive Male Fertility Bundle (Semen R/E + Semen C&S + Scrotal USG + Serum Testosterone & FSH)",
+    "categoryBn": "সমন্বিত পুরুষ প্রজনন স্ক্রিনিং",
+    "regularPriceRangeBn": "৳৩,৫০০ - ৳৫,৫০০",
+    "memberPriceRangeBn": "১০-৩০% মেম্বার ছাড়",
+    "discountPercentageBn": "১০-৩০% মেম্বার ছাড়",
+    "turnaroundTimeBn": "একই দিনে সম্পূর্ণ",
+    "preparationBn": ""
+  }
+]

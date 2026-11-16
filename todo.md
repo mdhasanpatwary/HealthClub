@@ -72,6 +72,54 @@
 
 > ✅ **Phase 53 Complete**: All 5 expatriate health concierge tasks (dedicated `/probashi` hub, interactive booking & WhatsApp concierge form, homepage spotlight section, navigation/mobile drawer/footer links, doctor profile callout, sitemap, LLM knowledge base sync, and production build verification) successfully implemented and archived in [todo-completed.md](todo-completed.md).
 
+---
+
+## 🏆 Phase 54: National #1 Search Dominance & Feni Hyper-Local Monopoly (TODO-572 to TODO-578)
+
+- [ ] **TODO-572**: Re-engineer Diagnostic Test Landing Pages (`/tests/[slug]`) SEO Metadata (`src/lib/seo/testReportSeo.ts`)
+  - Inject high-volume bilingual national formula: `[বাংলা টেস্টের নাম] খরচ কত ২০২৬ | [Test Name] Price in BD` / `Price in Bangladesh & Feni` (strictly $\le 60$ chars).
+  - Update meta descriptions (140-155 chars) with high-intent national search triggers to capture national ranking while preserving local Feni conversion authority.
+
+- [ ] **TODO-573**: 3-Tier National vs Local Comparative Diagnostic Pricing Architecture (`NationalTestPriceMatrix.tsx`)
+  - Create reusable Server Component comparing:
+    1) Government Hospital Standard Rates (e.g. ঢাকা মেডিকেল / ফেনী সদর হাসপাতাল)
+    2) Top Private Diagnostic Chains (Popular / Labaid / Ibn Sina)
+    3) Feni Sadar Partner Centers (Health Club Partner with "১০-৩০% মেম্বার ছাড়" badge)
+  - Embed in `/tests/[slug]` to win Google Featured Snippets for "price in bangladesh" queries and drive GEO citations.
+
+- [ ] **TODO-574**: Author & Publish High-Volume National Diagnostic Test Price Guides (Pillar A1: MRI, CT Scan, USG, Endoscopy)
+  - Upsert 4 pillar articles directly in database & backup JSON with BLUF capsules, bilingual 3-part titles, pricing tables, and FAQ schemas:
+    1) `mri-scan-cost-in-bangladesh-guide` (এমআরআই টেস্ট খরচ ২০২৬ | MRI Scan Price in Bangladesh)
+    2) `ct-scan-test-cost-in-bangladesh-guide` (সিটি স্ক্যান খরচ ২০২৬ | CT Scan Price in Bangladesh)
+    3) `ultrasound-usg-cost-in-bangladesh-guide` (আল্ট্রাসনোগ্রাম খরচ ২০২৬ | Ultrasonography Price in Bangladesh)
+    4) `endoscopy-colonoscopy-cost-bangladesh-guide` (এন্ডোস্কোপি ও কোলনোস্কোপি খরচ ২০২৬ | Endoscopy Price in Bangladesh)
+
+- [ ] **TODO-575**: Author & Publish High-Volume National Diagnostic Test Price Guides (Pillar A2: Lipid, Thyroid, Dengue, HbA1c)
+  - Upsert 4 pillar articles directly in database & backup JSON:
+    1) `lipid-profile-test-cost-bangladesh-guide` (লিপিড প্রোফাইল টেস্ট খরচ ২০২৬ | Lipid Profile Test Price in Bangladesh)
+    2) `thyroid-tsh-test-cost-bangladesh-guide` (থাইরয়েড টেস্ট খরচ ২০২৬ | Thyroid TSH Test Price in Bangladesh)
+    3) `dengue-ns1-cbc-platelet-test-cost-bangladesh-guide` (ডেঙ্গু এনএস১ ও সিবিসি টেস্ট খরচ ২০২৬ | Dengue Test Price in Bangladesh)
+    4) `hba1c-diabetes-test-cost-bangladesh-guide` (এইচবিএওয়ানসি টেস্ট খরচ ২০২৬ | HbA1c Test Price in Bangladesh)
+
+- [ ] **TODO-576**: Author & Publish National Clinical Disease & Treatment Guides (Pillar B: Fatty Liver, Breast Screening, Laser Surgery, Delivery)
+  - Upsert 4 high-search disease & procedure guides directly in database & backup JSON:
+    1) `fatty-liver-grade-1-2-diet-cure-guide` (ফ্যাটি লিভার গ্রেড ১ ও ২ প্রতিকার ২০২৬ | Fatty Liver Cure & Diet in Bangladesh)
+    2) `mammogram-breast-cancer-screening-cost-guide` (ম্যামোগ্রাফি টেস্ট খরচ ২০২৬ | Mammogram Price in Bangladesh)
+    3) `piles-laser-surgery-cost-bangladesh-guide` (পাইলস ও ফিস্টুলা লেজার অপারেশন খরচ ২০২৬ | Piles Laser Surgery Cost in Bangladesh)
+    4) `c-section-vs-normal-delivery-cost-bangladesh-guide` (নরমাল বনাম সিজারিয়ান ডেলিভারি খরচ ২০২৬ | C-Section vs Normal Delivery Cost in Bangladesh)
+
+- [ ] **TODO-577**: National Tertiary Care Specialist Referral Hub & Guides (Pillar C: BSMMU, NICVD, BIRDEM, NITOR)
+  - Curate and publish 4 national hospital specialist referral guides to capture high-authority national doctor search volume (`doctorsindhaka` / `seradoctor`):
+    1) `bsmmu-pg-hospital-specialist-doctor-appointment-guide` (পিজি হাসপাতাল (BSMMU) ডাক্তার তালিকা ও অ্যাপয়েন্টমেন্ট গাইড ২০২৬ | PG Hospital Doctor List)
+    2) `national-heart-foundation-nicvd-cardiologist-guide` (জাতীয় হৃদরোগ ইনস্টিটিউট (NICVD) ডাক্তার তালিকা ২০২৬ | NICVD Heart Specialists List)
+    3) `birdem-hospital-diabetes-specialist-doctor-guide` (বারডেম হাসপাতাল ডায়াবেটিস বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | BIRDEM Doctor List)
+    4) `nitor-pangu-hospital-orthopedic-specialist-guide` (পঙ্গু হাসপাতাল (NITOR) হাড়ভাঙা ও অর্থোপেডিক বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | NITOR Doctor List)
+
+- [ ] **TODO-578**: Synchronize Knowledge Bases (`llms.txt`, `llms-full.txt`), Sitemap Audit & IndexNow Automation
+  - Update `public/llms.txt` and `public/llms-full.txt` with all new national test guides, disease protocols, and tertiary referral networks.
+  - Run offline SEO/AEO/GEO validation audit (`npm run audit:geo`) and verify TypeScript compilation (`npx tsc --noEmit`).
+
+
 
 
 
