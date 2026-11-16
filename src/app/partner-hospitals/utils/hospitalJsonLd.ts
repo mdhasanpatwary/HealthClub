@@ -105,12 +105,15 @@ export function generatePartnerHospitalsHubJsonLd(options: {
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": ["MedicalWebPage", "CollectionPage"],
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: pageTitle,
       description: pageDesc,
       inLanguage: ["bn-BD", "en-US"],
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: [
@@ -132,28 +135,6 @@ export function generatePartnerHospitalsHubJsonLd(options: {
     },
     {
       "@context": "https://schema.org",
-      "@type": ["MedicalBusiness", "MedicalOrganization"],
-      name: "হেলথ ক্লাব পার্টনার হাসপাতাল ও ডায়াগনস্টিক নেটওয়ার্ক (ফেনী)",
-      url: pageUrl,
-      description: pageDesc,
-      areaServed: [
-        "Feni Sadar",
-        "Daganbhuiyan",
-        "Sonagazi",
-        "Chhagalnaiya",
-        "Parshuram",
-        "Fulgazi",
-        "Mohipal",
-      ],
-      medicalSpecialty: [
-        "General Medical Services",
-        "Diagnostic Pathology & Laboratory",
-        "Radiology & Imaging",
-        "Pharmacy & Prescription Medicine Discount",
-      ],
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: DEFAULT_PARTNER_HOSPITALS_HUB_FAQS.map((faq) => ({
         "@type": "Question",
@@ -171,19 +152,8 @@ export function generatePartnerHospitalsHubJsonLd(options: {
       itemListElement: partners.slice(0, 15).map((partner, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "Hospital",
-          name: partner.name,
-          telephone: partner.phone,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: partner.address,
-            addressLocality: "Feni",
-            addressRegion: "Chittagong",
-            addressCountry: "BD",
-          },
-          url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`,
-        },
+        name: partner.name,
+        url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`,
       })),
     },
   ];
@@ -203,12 +173,15 @@ export function generatePartnerCategoryJsonLd(options: {
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": ["MedicalWebPage", "CollectionPage"],
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: seo.metaTitleBn,
       description: seo.metaDescriptionBn,
       inLanguage: ["bn-BD", "en-US"],
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: [
@@ -230,14 +203,6 @@ export function generatePartnerCategoryJsonLd(options: {
     },
     {
       "@context": "https://schema.org",
-      "@type": ["MedicalBusiness", "MedicalOrganization"],
-      name: `হেলথ ক্লাব ${seo.h1TitleBn}`,
-      url: pageUrl,
-      description: seo.metaDescriptionBn,
-      areaServed: "Feni Sadar, Feni, Bangladesh",
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: highDensityFaqs.map((item) => ({
         "@type": "Question",
@@ -255,19 +220,8 @@ export function generatePartnerCategoryJsonLd(options: {
       itemListElement: categoryPartners.slice(0, 15).map((partner, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "MedicalOrganization",
-          name: partner.name,
-          telephone: partner.phone,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: partner.address,
-            addressLocality: "Feni",
-            addressRegion: "Chittagong",
-            addressCountry: "BD",
-          },
-          url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`,
-        },
+        name: partner.name,
+        url: `${SITE_URL}/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`,
       })),
     },
   ];

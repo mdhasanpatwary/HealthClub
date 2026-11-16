@@ -111,8 +111,6 @@ export function LandingQuickServices({
   return (
     <section
       aria-labelledby="services-hub-heading"
-      itemScope
-      itemType="https://schema.org/MedicalWebPage"
       className="py-10 sm:py-16 bg-muted/20 dark:bg-slate-950/40 border-b border-border/60"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
@@ -124,13 +122,11 @@ export function LandingQuickServices({
           </div>
           <h2
             id="services-hub-heading"
-            itemProp="headline"
             className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-secondary dark:text-white tracking-tight"
           >
             ফেনীর জরুরি স্বাস্থ্য সেবা ও ডিরেক্টরি
           </h2>
           <p
-            itemProp="description"
             className="text-xs sm:text-base text-muted-foreground leading-relaxed"
           >
             জরুরি প্রয়োজনে যেকোনো সময় বিশেষজ্ঞ ডাক্তার, রক্তদাতা, অ্যাম্বুলেন্স ও হাসপাতালের হেল্পলাইনে সরাসরি যোগাযোগ করুন।
@@ -139,28 +135,18 @@ export function LandingQuickServices({
 
         {/* 4 Cards Grid - Mobile First */}
         <div
-          itemScope
-          itemType="https://schema.org/ItemList"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
-          {services.map((item, idx) => {
+          {services.map((item) => {
             const Icon = item.icon;
             return (
               <article
                 key={item.id}
-                itemScope
-                itemProp="itemListElement"
-                itemType="https://schema.org/MedicalBusiness"
                 className={cn(
                   "relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl bg-card border transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 overflow-hidden group",
                   item.color.border
                 )}
               >
-                <meta itemProp="position" content={String(idx + 1)} />
-                <meta itemProp="name" content={item.title} />
-                <meta itemProp="serviceType" content={item.badge} />
-                <meta itemProp="areaServed" content="Feni, Bangladesh" />
-                <meta itemProp="isAccessibleForFree" content="true" />
 
                 {/* Subtle top indicator line */}
                 <div

@@ -134,26 +134,31 @@ export default async function EmergencyBloodDonorsPage() {
       ],
     },
 
-    // 2. EmergencyService & MedicalWebPage Schema
+    // 2. MedicalWebPage Schema
     {
       "@context": "https://schema.org",
-      "@type": ["EmergencyService", "MedicalBusiness"],
+      "@type": ["MedicalWebPage", "CollectionPage"],
+      "@id": `${pageCanonicalUrl}#webpage`,
       name: "ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni)",
       alternateName: "Blood Donors in Feni - Voluntary Emergency Blood Donor Directory",
       url: pageCanonicalUrl,
-      logo: `${SITE_URL}/images/member-card-logo.webp`,
       description: "ফেনীর সকল উপজেলার রক্তের গ্রুপ অনুযায়ী যাচাইকৃত রক্তদাতাদের সরাসরি মোবাইল ও হোয়াটসঅ্যাপ নম্বর ডিরেক্টরি। Verified voluntary blood donors in Feni for A+, B+, O+, AB+ groups with direct phone and WhatsApp contact.",
-      areaServed: [
-        "Feni Sadar",
-        "Daganbhuiyan",
-        "Chhagalnaiya",
-        "Sonagazi",
-        "Parshuram",
-        "Fulgazi",
-      ],
-      telephone: formattedTel,
-      priceRange: "Free / Voluntary Public Service",
-      openingHours: "Mo-Su 00:00-23:59",
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      about: {
+        "@type": "Service",
+        name: "Voluntary Blood Donor Matching Network in Feni",
+        serviceType: "Blood Donation Service",
+        areaServed: [
+          "Feni Sadar",
+          "Daganbhuiyan",
+          "Chhagalnaiya",
+          "Sonagazi",
+          "Parshuram",
+          "Fulgazi",
+        ],
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["#donor-summary", "#donor-bluf", "#emergency-faq-heading"],

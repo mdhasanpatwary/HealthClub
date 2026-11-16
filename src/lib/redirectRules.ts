@@ -5,6 +5,7 @@
 
 import type { NextConfig } from "next";
 import { blogStaticRedirects } from "./blogRedirectRules";
+import { KNOWN_PARTNER_ALIASES } from "../data/partnerSlugAliases";
 
 export type NextRedirectList = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>;
 
@@ -102,13 +103,24 @@ const legacyPartnerPairs: [string, string][] = [
   ["/partner-hospitals/al-aqsa-hospital-ltd", "/partner-hospitals/al-aqsa-hospital-ltd-feni"],
   ["/partner-hospitals/imperial-hospital-feni", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
   ["/partner-hospitals/imperial-diagnostic-feni", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
+  ["/partner-hospitals/imperial-neurocare-diagnostic-center", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
+  ["/partner-hospitals/imperial-neurocare-feni", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
+  ["/partner-hospitals/imperial-neurocare", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
   ["/partner-hospitals/niramoy-diagnostic-feni", "/partner-hospitals/niramoy-diagnostic-and-consultation-center"],
   ["/partner-hospitals/pacific-healthcare-feni", "/partner-hospitals/pacific-health-care-centre"],
   ["/partner-hospitals/feni-sadar-hospital", "/blog/feni-sadar-hospital-guide"],
   ["/partner-hospitals/feni-sadar-hospital-guide", "/blog/feni-sadar-hospital-guide"],
 ];
 
-export const staticRedirects: NextRedirectList = [
+const partnerAliasRedirects: NextRedirectList = Object.entries(KNOWN_PARTNER_ALIASES)
+  .filter(([alias, target]) => alias !== target && !/[\u0980-\u09FF]/.test(alias))
+  .map(([alias, target]) => ({
+    source: `/partner-hospitals/${alias}`,
+    destination: `/partner-hospitals/${target}`,
+    permanent: true,
+  }));
+
+const rawStaticRedirects: NextRedirectList = [
   {
     source: "/doctors",
     destination: "/consultants",
@@ -143,6 +155,8 @@ export const staticRedirects: NextRedirectList = [
     destination,
     permanent: true,
   })),
+  // Known partner alias routes (e.g. non-canonical spelling, hyphen variations)
+  ...partnerAliasRedirects,
   // Edge-level redirect for malformed partner blog URLs
   {
     source: "/partner-hospitals/blog/:path*",
@@ -261,3 +275,11 @@ export const staticRedirects: NextRedirectList = [
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
 ];
+
+// Deduplicate by source route to guarantee zero Next.js redirect collision warnings
+const seenSources = new Set<string>();
+export const staticRedirects: NextRedirectList = rawStaticRedirects.filter((r) => {
+  if (seenSources.has(r.source)) return false;
+  seenSources.add(r.source);
+  return true;
+});

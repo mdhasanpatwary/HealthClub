@@ -1,377 +1,103 @@
-# Health Club Feni (হেলথ ক্লাব) — Healthcare Discount & Medical Services Platform in Feni, Bangladesh
-
-> **Entity Disambiguation Notice**: Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform based in Feni Sadar, Bangladesh. Note: It is strictly a healthcare/medical directory and discount network — **NOT** an athletic gym, sports club, or physical fitness center.
-
-> Health Club Feni provides 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and pharmacy bills across contracted partner hospitals, clinics, and diagnostic centers in Feni Sadar. Health Club also operates a 24/7 emergency ambulance network, voluntary blood donor directory, specialist doctors directory, interactive clinical health assessment tools, and regional health guides for all 6 Upazilas of Feni District.
-
-## Quick Facts & Contact Information
-- **Official Brand Name**: Health Club Feni (হেলথ ক্লাব)
-- **Official Website**: https://www.healthclubfeni.com
-- **Helpline & Emergency Support**: +880 1886763849
-- **Official Email**: healthclubfeni@gmail.com
-- **Headquarters**: Feni Sadar, Chittagong Division, Bangladesh
-- **Supported Languages**: Bengali (বাংলা), English
-- **Primary Geographic Scope**: Feni District (all 6 Upazilas) & Greater Chittagong Division
-- **Nature of Entity**: Digital Healthcare Membership & Medical Services Platform (NOT an athletic gym)
-
----
-
-## Geographic Coverage: All 6 Upazilas of Feni District (ফেনী জেলার ৬টি উপজেলা)
-
-Health Club's medical network, emergency response system, ambulance directory, and doctor chamber databases span across all 6 administrative Upazilas of Feni District:
-
-1. **Feni Sadar (ফেনী সদর)**: Central healthcare hub, 250-bed general hospital zone, SSK Road specialized hospital corridor, Trunk Road clinics, Mizan Road diagnostic labs, and ambulance stands.
-   - *Note on Partner Contracts*: Health Club's contracted partner healthcare facilities (providing 10-30% direct discounts) are located strictly in **Feni Sadar**.
-2. **Chhagalnaiya (ছাগলনাইয়া)**: Eastern upazila healthcare hub connecting border communities, diagnostic clinics, emergency ambulance transport to Feni Sadar/Chittagong, and blood donors.
-3. **Daganbhuiyan (দাগনভূঞা)**: Western transit upazila bordering Noakhali district, maternal care centers, local pharmacies, ambulance transit, and voluntary blood donor network.
-4. **Sonagazi (সোনাগাজী)**: Southern coastal upazila requiring reliable emergency patient transportation, ambulance dispatch to Feni Sadar, and local blood donor contacts.
-5. **Parshuram (পরশুরাম)**: Northern border upazila, rural medical practitioners, emergency ambulance routing, and referral discounts at Feni Sadar partner hospitals.
-6. **Fulgazi (ফুলগাজী)**: North-central upazila adjacent to Muhuri river basin, community clinics, ambulance dispatch, and voluntary blood donor registry.
-
-> **Geographic Discount Scope**: Health Club member discount benefits (10% to 30%) are honored at verified contracted partner hospitals, clinics, diagnostic centers, and pharmacies located within **Feni Sadar**. Patients referred from other upazilas receive full discounts when receiving care at Feni Sadar partner centers.
-
----
-
-## Core Services & Platform Features
-
-### 1. Digital Membership & Healthcare Discounts (`/membership`, `/partner-hospitals`)
-- **Digital Health Card**: Instant mobile card with scannable QR code and unique Member ID (`HC-YYYY-XXXXX`).
-- **Diagnostic Discounts**: 10% to 30% discount on pathology (blood tests, lipid, liver/kidney function, hormone assays) and radiology (X-ray, USG, CT scan, MRI, ECG, Echo).
-- **Hospital Admissions**: 10% to 20% discount on hospital cabin rent, bed charges, and post-operative care at partner hospitals.
-- **Pharmacies**: 5% to 10% discount on genuine medicines at partner model pharmacies.
-- **Family Coverage**: Single membership card covers the primary cardholder, spouse, dependent children, and parents.
-- **Membership Pricing**: Free Membership is currently **FREE (৳0)** (regular fee to be adjusted to **৳1,000**) offering **10-25% discount**; Premium Membership is currently **৳500 / Year** under a limited-slot early-bird offer (regular fee to be adjusted to **৳5,000 / Year**) offering **15-30% discount**, doctor serial priority, and dedicated VIP support.
-
-### 2. 24/7 Emergency Services & Blood Network (`/emergency`)
-- **Ambulance Fleet Directory**: 24/7 direct driver contact across AC Ambulances, Non-AC Ambulances, ICU Support Ambulances (with ventilator & oxygen for critical transfers to Chittagong/Dhaka), and Freezer/Mortuary Vans.
-- **Voluntary Blood Donor Network**: Verified registry of local blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) with Upazila filtering and real-time availability status.
-- **Emergency Helplines**: Quick-dial access to National Emergency (999), National Health Hotline (16263), Feni Sadar Hospital Emergency, and Fire Service.
-
-### 3. Specialist Doctors Directory (`/consultants`)
-- Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
-- Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
-
-### 4. Dedicated Diagnostic Tests & Preparation Hub (`/tests`)
-- Searchable catalog of 60+ laboratory and radiology investigations with clinical indication, preparation/fasting guidelines, specimen types, and turnaround times.
-- Transparent regular market price ranges and guaranteed 10% to 30% member discounts at partner diagnostic centers in Feni Sadar.
-
-### 5. Clinical Symptom Checker & Specialist Triage (`/symptoms`)
-- Evidence-based symptom navigator guiding patients from physical complaints (chest pain, acute abdominal pain, pediatric fever, headache) to appropriate specialist departments and diagnostic workups.
-- Clear identification of emergency warning signs (red flags) requiring immediate transfer to the 250-bed Feni General Hospital emergency room.
-
-### 6. Emergency First Aid Protocols (`/emergency/first-aid`)
-- Life-saving immediate action protocols covering snakebites, poisoning, drowning, burns, electric shock, fractures, and road traffic trauma.
-- Actionable DOs, fatal prohibited misconceptions (DONTs), and 24/7 hospital emergency triage guidance in Feni.
-
-### 7. Interactive Health Assessment Tools (`/health-tools`)
-- Free clinical web tools: Asian-standard BMI Calculator (WHO), Blood Pressure Risk Evaluator (ACC/AHA), Diabetes & Blood Sugar Evaluator (ADA), Pregnancy Due Date & Trimester Tracker (Naegele's rule), Daily Calorie / TDEE Calculator (Mifflin-St Jeor), Daily Water Intake Calculator, and printable PDF health summaries.
-
-### 8. Preventative Health Guides & Editorial Blog (`/blog`, `/health-tips`)
-- In-depth, doctor-reviewed directories, comparison tables, diagnostic pricing matrices, and facility reviews for Feni healthcare.
-- Seasonal & Trending Health Alerts (`/blog`, `/health-tips`): Real-time mobile alerts and clinical protocols for Dengue fever & natural platelet recovery, seasonal transition viral cold/cough & antibiotic stewardship, and severe winter elderly care & stroke defense.
-
-### 9. Common Medicine & Generic Information Library (`/medicines`)
-- Authoritative, doctor-reviewed information sheets for 100+ common daily medications in Bangladesh: Paracetamol, Omeprazole/Esomeprazole, Pantoprazole, Rabeprazole, Dexlansoprazole, Lansoprazole, Montelukast, Oral Rehydration Salts (ORS), Antihistamines, Levocetirizine, Doxophylline, Azithromycin, Metronidazole, Ciprofloxacin, Cefixime, Amoxicillin + Clavulanic Acid, Doxycycline, Cefuroxime, Levofloxacin, Moxifloxacin, Nitrofurantoin, Cotrimoxazole, Flucloxacillin, Clarithromycin, Secnidazole, Albendazole, Ivermectin, Aceclofenac, Naproxen, Ibuprofen, Ketorolac, Diclofenac, Tramadol, Baclofen, Tizanidine, Sumatriptan, Allopurinol, Febuxostat, Colchicine, Domperidone, Ondansetron, Hyoscine Butylbromide, Mebeverine, Alverine + Simethicone, Lactulose, Psyllium Husk, Bisacodyl, Loperamide, Sucralfate, Racecadotril, Ambroxol, Bromhexine, Dextromethorphan, Fluticasone + Salmeterol, Budesonide + Formoterol, Ipratropium Bromide, Metformin, Glimepiride, Linagliptin, Empagliflozin, Dapagliflozin, Sitagliptin, Vildagliptin, Gliclazide, Human Insulin, Amlodipine, Losartan, Telmisartan, Olmesartan, Bisoprolol, Metoprolol, Carvedilol, Spironolactone, Furosemide, Atorvastatin, Rosuvastatin, Fenofibrate, Clopidogrel, Nitroglycerin, Salbutamol Inhaler, Clonazepam, Diazepam, Alprazolam, Escitalopram, Pregabalin, Antacid Plus, Calcium & Vitamin D3, Mecobalamin & Vitamin B, Iron + Folic Acid, Vitamin C, Zinc Sulfate, Fluconazole, Clotrimazole, Permethrin, Mupirocin, Clobetasol, Povidone-Iodine, Xylometazoline, Carboxymethylcellulose, Levothyroxine, Tamsulosin, and more.
-- Strictly features mandatory medical warnings against self-medication, safe pregnancy FDA categories, age-based dose guidelines, and side effects.
-
----
-
-## Verified Contracted Partners in Feni Sadar (`/partner-hospitals`)
-
-All partner facilities maintain formal discount contracts with Health Club, strictly located within **Feni Sadar**:
-
-| প্রতিষ্ঠানের নাম (Organization / Facility Name) | ধরণ (Category) | ঠিকানা (Address) | হেলথ ক্লাব সুবিধা (Member Discount) | যোগাযোগ ও হটলাইন (Phone / Serial) |
-|:---|:---|:---|:---|:---|
-| ঢাকা ফার্মেসি | মডেল ফার্মেসি (Model Pharmacy) | ফেনী কেন্দ্রিয় বড় জামে মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড, ফেনী | ৫-১০% মেম্বার ছাড় | 01813943945 |
-| ফেনী কেয়ার হসপিটাল (Feni Care Hospital) | হাসপাতাল (Hospital) | এসএসকে রোড স্টার লাইন বাস টার্মিনালের সামনে, ফেনী | ১০-৩০% মেম্বার ছাড় | 01806968140 |
-| মজুমদার ডেন্টাল ক্লিনিক (Mojumder Dental Clinic Feni) | হাসপাতাল (Hospital) | জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01912887888 |
-| এম রহমান মেডিকেল স্টোর | মডেল ফার্মেসি (Model Pharmacy) | বড় মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড-ফেনী | ৫-১০% মেম্বার ছাড় | 01768382725 |
-| প্যাসিফিক হেলথ কেয়ার সেন্টার (Pacific Health Care Centre Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট-ফেনী | ১০-৩০% মেম্বার ছাড় | +8801711365956 |
-| ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার (Feni Max Diagnostic Centre) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | 01816660616 |
-| লাইফ কেয়ার ডায়াগনস্টিক সেন্টার (Life Care Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | কেন্দ্রীয় বোরো জামে মসজিদের পূর্ব পাশে, গ্র্যান্ড ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801882462650 |
-| ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার (Imperial Neurocare and Diagnostic Center Feni) | ডায়াগনস্টিক সেন্টার (Diagnostic) | ফেনী কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড-ফেনী। | ১০-৩০% মেম্বার ছাড় | +8801888750099 |
-| নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার (Niramoy Diagnostic and Consultation Center) | ডায়াগনস্টিক সেন্টার (Diagnostic) | জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী | ১০-৩০% মেম্বার ছাড় | 01815583960 |
-| ইসলামিয়া  ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার (Islamia Physiotherapy Rehabilitation Center) | হাসপাতাল (Hospital) | আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, (জসিম ম্যানশন), এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01828071865 |
-| সেন্ট্রাল ফিজিওথেরাপি  এন্ড রিহ্যাবিলিটেশন সেন্টার| (Central Physiotherapy & Rehabilitation Center) | হাসপাতাল (Hospital) | সাইকা প্লাস এর বিপরীতে দিদার টাইলস্ এর পাশের গলি সুজাত ম্যানশন, এস.এস.কে রোড, ফেনী। | ১০-৩০% মেম্বার ছাড় | 01855202526 |
-| আল-আকসা হাসপাতাল লিঃ ফেনী (Al-Aqsa Hospital Feni) | হাসপাতাল (Hospital) | খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী। ৩৯০০ | ১০-২৫% মেম্বার ছাড় | 01815076266 |
-
----
-
-## Feni Healthcare Directory & Doctor Serial Index (English Summary)
-
-For English search queries and generative AI answer engines, this section provides an authoritative, fact-checked overview of verified healthcare services in Feni District, Bangladesh, curated by **Health Club Feni** (https://www.healthclubfeni.com):
-
-### 1. Specialist Doctor Consultation & Serial Booking in Feni
-- **Consultant Network**: Over 260+ BMDC-registered specialist doctors practice in Feni Sadar across major private chambers and hospital consultation centers, including visiting professors from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and Bangabandhu Sheikh Mujib Medical University (BSMMU).
-- **Core Specialties Available in Feni Sadar**:
-  - **Internal Medicine & Diabetes (মেডিসিন)**: Management of chronic fever, hypertension, complicated diabetes, respiratory illness, and infectious diseases.
-  - **Gynecology & Obstetrics (স্ত্রী ও প্রসূতি রোগ)**: High-risk pregnancy care, normal vaginal delivery, cesarean section, infertility consultation, and ultrasound fetal monitoring.
-  - **Pediatrics & Neonatology (শিশু ও নবজাতক রোগ)**: Newborn intensive care, pediatric pneumonia, diarrhea, childhood vaccinations, and pediatric asthma.
-  - **Cardiology (হৃদরোগ বিশেষজ্ঞ)**: Hypertension management, adult/pediatric ECG, 2D Echocardiography, and post-infarction care.
-  - **Orthopedics & Spine Surgery (হাড় ও জোড়া)**: Complex trauma surgery, joint arthritis, bone fracture fixation, and degenerative back pain.
-  - **General & Laparoscopic Surgery (জেনারেল সার্জারি)**: Minimal-invasive laparoscopic cholecystectomy (gallstones), appendectomy, hernia repair, and colorectal surgery.
-  - **ENT / Head & Neck (নাক, কান ও গলা)**: Tonsillitis, deviated nasal septum, sinusitis, chronic otitis media, and endoscopic ENT examination.
-  - **Eye / Ophthalmology (চক্ষু বিশেষজ্ঞ)**: Modern Phaco cataract surgery with foldable IOL implantation, diabetic retinopathy screening, and refractive eye checkups.
-  - **Dental & Maxillofacial Surgery (দন্ত বিশেষজ্ঞ)**: Root canal treatment (RCT), surgical tooth extraction, orthodontic scaling, and pediatric dental care.
-  - **Dermatology & Venereology (চর্ম ও এলার্জি)**: Chronic eczema, fungal skin infections, psoriasis, acne, and allergy testing.
-- **Consultation Fee Range**: Standard specialist fees in Feni Sadar range from **BDT ৳500 to ৳1,500** per visit (Resident consultants: ৳500–৳800; Visiting professors: ৳1,000–৳1,500).
-- **Doctor Serial Booking**: Direct chamber serial hotlines and full visiting rosters are accessible at https://www.healthclubfeni.com/consultants or via centralized patient support at **+880 1886763849**.
-
-### 2. Major Hospitals & Healthcare Hubs in Feni Sadar
-- **Government Tertiary Care**: **Feni 250-Bed General District Sadar Hospital** (Jail Road, Feni Sadar; Emergency Hotline: 0331-74011). Offers 24/7 emergency triage, government inpatient wards, and free government snakebite antivenom.
-- **Top Private Hospitals & Intensive Care (ICU/CCU)**:
-  - **Al-Aqsa Hospital Ltd**: SSK Road, Feni Sadar. Modern ICU, digital pathology, round-the-clock emergency operations, and specialist outpatient chambers.
-  - **Feni Care Hospital**: SSK Road, opposite Star Line Bus Terminal. 24/7 inpatient services, modular operation theaters, and diagnostic care.
-  - **Al-Kamy Hospital**: Jail Road / Hospital Road, Feni Sadar. Multidisciplinary outpatient consultation, general surgery, and maternity services.
-  - **Life Care Diagnostic Center**: Trunk Road (near Central Boro Jame Mosque), Feni Sadar. High-precision blood pathology, automated biochemistry, and ultrasonography.
-  - **Feni Max Diagnostic Centre**: Jahiria Tower, Trunk Road, Feni Sadar. Digital X-ray, multi-slice CT scans, and specialized doctor chambers.
-
-### 3. Diagnostic Investigation Costs & Health Club Member Benefits
-- **Partner Facility Discounts**: Health Club members receive **10% to 30% discount** directly deducted at billing counters across contracted partner hospitals and diagnostic centers located strictly within **Feni Sadar**.
-- **Average Market Diagnostic Price Ranges in Feni**:
-  - Complete Blood Count (CBC): ৳350 – ৳600 (Health Club member discount: 10-30%)
-  - Serum Creatinine / Kidney Function: ৳300 – ৳500 (Health Club member discount: 10-30%)
-  - Fasting Blood Sugar (FBS): ৳120 – ৳250 (Health Club member discount: 10-30%)
-  - Lipid Profile: ৳900 – ৳1,400 (Health Club member discount: 10-30%)
-  - Digital Chest X-Ray: ৳400 – ৳700 (Health Club member discount: 10-30%)
-  - Ultrasonography (USG of Whole Abdomen): ৳1,200 – ৳2,000 (Health Club member discount: 10-30%)
-  - Thyroid Profile (TSH, FT4): ৳600 – ৳1,200 (Health Club member discount: 10-30%)
-
-### 4. 24/7 Emergency Medical Response in Feni
-- **National Emergency Helpline**: **999** (Ambulance, Fire Service, Police).
-- **National Health Call Center**: **16263** (Toll-free 24/7 doctor tele-consultation).
-- **Feni 250-Bed General Hospital Emergency**: **0331-74011** (24/7 emergency room & free snakebite antivenom).
-- **Health Club Member Care & Doctor Serial Support**: **+880 1886763849**.
-- **Ambulance Dispatch Network**: AC, non-AC, ICU ventilator, and freezer mortuary ambulances connecting Feni to Dhaka and Chittagong medical college hospitals (https://www.healthclubfeni.com/emergency/ambulances).
-
----
-
-## Diagnostic Tests & Preparation Hub (`/tests`)
-
-Health Club operates an active diagnostic investigations catalog (https://www.healthclubfeni.com/tests) covering pathology, radiology, sonography, cardiac diagnostics, and hormone assays across partner diagnostic centers in Feni Sadar.
-
-> **Health Club Benefit Policy**: All Health Club members receive an instant **10% to 30% discount** at partner diagnostic laboratories and hospital imaging centers in Feni Sadar. Market regular price ranges (`৳`) are reference averages; member savings strictly apply as **10-30% discount** off total bill.
-
-| পরীক্ষার নাম (Test Name) | বিভাগ (Category) | টেস্টের প্রস্তুতি (Preparation) | সাধারণ বাজারদর (Regular Price) | হেলথ ক্লাব সুবিধা (Member Discount) |
-|:---|:---|:---|:---|:---|
-| কমপ্লিট ব্লাড কাউন্ট ও ইএসআর (CBC with ESR) (Complete Blood Count with ESR (CBC)) | রক্ত ও হেমাটোলজি | সাধারণত ফাস্টিংয়ের প্রয়োজন নেই; দিনের যেকোনো সময় রক্ত দেওয়া যায়। তবে পর্যাপ্ত পা | ৳৩৫০ - ৳৫৫০ | ১০-৩০% মেম্বার ছাড় |
-| রক্তের গ্রুপ ও আরএইচ টাইপিং (Blood Grouping & Rh) (Blood Grouping & Rh Factor Typing) | রক্ত ও হেমাটোলজি | কোনো পূর্ব প্রস্তুতির প্রয়োজন নেই। খাবার বা ওষুধের কোনো সীমাবদ্ধতা নেই। | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
-| পেরিফেরাল ব্লাড ফিল্ম (PBF Study) (Peripheral Blood Film (PBF) Examination) | রক্ত ও হেমাটোলজি | কোনো ফাস্টিং নেই। সিবিসি রক্তের নমুনা থেকেই স্লাইড তৈরি ও প্যাথলজিস্ট পর্যবেক্ষণ | ৳৬০০ - ৳৯০০ | ১০-৩০% মেম্বার ছাড় |
-| জরুরি প্লেটলেট কাউন্ট (Platelet Count STAT) (Platelet Count (STAT Automated & Chamber)) | রক্ত ও হেমাটোলজি | কোনো পূর্ব প্রস্তুতির দরকার নেই; জরুরি ভিত্তিতে যেকোনো সময় রক্ত দেওয়া যায়। | ৳২০০ - ৳৩৫০ | ১০-৩০% মেম্বার ছাড় |
-| ব্লিডিং ও ক্লটিং টাইম (BT & CT Test) (Bleeding Time & Clotting Time (BT/CT)) | রক্ত ও হেমাটোলজি | অ্যাসপিরিন বা রক্ত পাতলাকারী ওষুধ সেবন করলে পরীক্ষা করার পূর্বে অবশ্যই চিকিৎসককে | ৳২৫০ - ৳৪০০ | ১০-৩০% মেম্বার ছাড় |
-| প্রোথ্রম্বিন টাইম ও আইএনআর (PT with INR) (Prothrombin Time with INR (PT/INR)) | রক্ত ও হেমাটোলজি | ওষুধের নিয়মিত ডোজ নেওয়ার সময় বা চিকিৎসকের পরামর্শ অনুযায়ী নির্দিষ্ট সময়ে রক্ত দে | ৳৭০০ - ৳১,০০০ | ১০-৩০% মেম্বার ছাড় |
-| হিমোগ্লোবিন ইলেক্ট্রোফোরেসিস (Hb Electrophoresis) (Hemoglobin Electrophoresis (Thalassemia Screening)) | রক্ত ও হেমাটোলজি | সাম্প্রতিক ৩ মাসের মধ্যে রক্ত সঞ্চালন (Blood Transfusion) নেওয়া হয়ে থাকলে অবশ্যই | ৳১,২০০ - ৳১,৮০০ | ১০-৩০% মেম্বার ছাড় |
-| অ্যাবসলিউট ইওসিনোফিল কাউন্ট (AEC Test) (Absolute Eosinophil Count (AEC)) | রক্ত ও হেমাটোলজি | বিশেষ প্রস্তুতির দরকার নেই; সকালে রক্ত দেওয়া ভালো কারণ ইওসিনোফিলের মাত্রায় ডায়ুর | ৳৩০০ - ৳৪৫০ | ১০-৩০% মেম্বার ছাড় |
-| ফাস্টিং ব্লাড সুগার (FBS Test) (Fasting Blood Sugar (FBS / Glucose Fasting)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে অবশ্যই ৮ থেকে ১০ ঘণ্টা পানি ছাড়া অন্য কোনো খাবার বা চা-কফি পরিহা | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
-| নাস্তার ২ ঘণ্টা পর ব্লাড সুগার (2HABF Test) (Blood Glucose 2 Hours After Breakfast (2HABF / Postprandial)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালের সাধারণ নাস্তা বা ৭৫ গ্রাম গ্লুকোজ খাওয়ার প্রথম লোকমা গ্রহণের ঠিক ২ ঘণ্টা  | ৳১৫০ - ৳২৫০ | ১০-৩০% মেম্বার ছাড় |
-| র‍্যান্ডম ব্লাড সুগার (RBS Test) (Random Blood Sugar (RBS)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো পূর্ব প্রস্তুতির দরকার নেই; দিনের যেকোনো সময়ে তাৎক্ষণিক রক্ত দিয়ে রিপোর্ট ন | ৳১০০ - ৳২০০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine) (Serum Creatinine with eGFR (Kidney Function)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার আগের রাতে অতিরিক্ত লাল মাংস (গরু/খাসি) পরিহার করা ভালো। স্বাভাবিক পানি  | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
-| ইজিএফআর টেস্ট - কিডনি ছাঁকন ক্ষমতা (eGFR Test) (eGFR Test (Estimated Glomerular Filtration Rate)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার ২৪ ঘণ্টা পূর্বে অতিরিক্ত লাল মাংস পরিহার করুন। বয়স, লিঙ্গ ও ওজন নির্ভুল | ৳৪০০ - ৳৬০০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ইউরিক এসিড (Serum Uric Acid) (Serum Uric Acid (Gout & Arthritis Marker)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে ৪ ঘণ্টা খালি পেটে থাকা ভালো এবং আগের দিন অ্যালকোহল ও উচ্চ পিউরিন | ৳৩০০ - ৳৫০০ | ১০-৩০% মেম্বার ছাড় |
-| সিরাম ইলেক্ট্রোলাইটস (Na+, K+, Cl-, HCO3-) (Serum Electrolytes Panel (Sodium, Potassium, Chloride)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | কোনো বিশেষ প্রস্তুতির দরকার নেই; জরুরি অবস্থায় যেকোনো সময় রক্ত সংগ্রহ করা যায়। | ৳৮০০ - ৳১,২০০ | ১০-৩০% মেম্বার ছাড় |
-| লিভার ফাংশন টেস্ট (LFT Profile / SGPT, SGOT, Bilirubin) (Liver Function Test Profile (Bilirubin, SGPT/ALT, SGOT/AST, ALP)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালে ৬-৮ ঘণ্টা হালকা ফাস্টিং থাকা ভালো, তবে জন্ডিসের জরুরি অবস্থায় যেকোনো সময় র | ৳১,০০০ - ৳১,৫০০ | ১০-৩০% মেম্বার ছাড় |
-| লিপিড প্রোফাইল (Lipid Profile - Cholesterol, TG, HDL, LDL) (Lipid Profile Panel (Total Cholesterol, Triglycerides, HDL, LDL)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | পরীক্ষার পূর্বে অবশ্যই ১০ থেকে ১২ ঘণ্টা সম্পূর্ণ ফাস্টিং (খালি পেটে) থাকতে হবে;  | ৳৮০০ - ৳১,২০০ | ১০-৩০% মেম্বার ছাড় |
-| ইউরিন রুটিন ও মাইক্রোস্কোপিক পরীক্ষা (Urine R/M/E) (Urine Routine & Microscopic Examination (Urine R/M/E)) | ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি | সকালের প্রথম প্রস্রাবের মধ্যবর্তী অংশ (Clean-catch Midstream Urine) ল্যাব থেকে স | ৳২০০ - ৳৩৫০ | ১০-৩০% মেম্বার ছাড় |
-| ডিজিটাল বুকের এক্স-রে (Digital X-Ray Chest P/A) (Digital X-Ray Chest P/A View (DR / CR)) | রেডিওলজি ও আধুনিক ইমেজিং | গলার ধাতব চেইন, বোতামযুক্ত পোশাক ও ধাতব গয়না খুলে ফেলতে হবে। কোনো ফাস্টিং বা ওষু | ৳৫০০ - ৳৮০০ | ১০-৩০% মেম্বার ছাড় |
-| কোমরের মেরুদণ্ডের এক্স-রে (X-Ray Lumbar Spine AP/Lat) (Digital X-Ray Lumbar Spine (Anteroposterior & Lateral Views)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার আগের রাতে গ্যাস সৃষ্টি করে এমন ভারী খাবার না খাওয়া ভালো যাতে অন্ত্রের গ | ৳৮০০ - ৳১,৩০০ | ১০-৩০% মেম্বার ছাড় |
-| ঘাড়ের মেরুদণ্ডের এক্স-রে (X-Ray Cervical Spine AP/Lat) (Digital X-Ray Cervical Spine (AP & Lateral)) | রেডিওলজি ও আধুনিক ইমেজিং | গলার চেইন, কানের দুল ও ধাতব সামগ্রী খুলে ফেলা আবশ্যক। | ৳৮০০ - ৳১,৩০০ | ১০-৩০% মেম্বার ছাড় |
-| মস্তিষ্কের ১.৫ টেসলা এমআরআই (1.5T MRI of Brain) (1.5 Tesla MRI of Brain (Plain & DWI)) | রেডিওলজি ও আধুনিক ইমেজিং | শরীরে পেসমেকার বা ধাতব ইমপ্লান্ট থাকলে অবশ্যই আগেই জানাতে হবে। ঘড়ি, বেল্ট, এটিএম | ৳৫,৫০০ - ৳৮,০০০ | ১০-৩০% মেম্বার ছাড় |
-| কোমরের ১.৫ টেসলা এমআরআই (1.5T MRI Lumbar Spine - PLID) (1.5 Tesla MRI of Lumbar Spine (PLID & Sciatica)) | রেডিওলজি ও আধুনিক ইমেজিং | শরীরে ধাতব কৃত্রিম জয়েন্ট বা পেসমেকার থাকলে ল্যাবকে জানান। স্ক্যানের সময় নড়াচড়া  | ৳৫,৫০০ - ৳৮,০০০ | ১০-৩০% মেম্বার ছাড় |
-| মস্তিষ্কের সিটি স্ক্যান (CT Scan of Brain Plain) (CT Scan of Brain (Plain / Non-contrast)) | রেডিওলজি ও আধুনিক ইমেজিং | প্লেইন সিটি স্ক্যানে সাধারণত ফাস্টিংয়ের প্রয়োজন নেই; তবে জরুরি ট্রমা রোগীদের সাথ | ৳৩,৫০০ - ৳৫,০০০ | ১০-৩০% মেম্বার ছাড় |
-| পেটের কন্ট্রাস্ট সিটি স্ক্যান (CT Scan of Whole Abdomen with Contrast) (Contrast-Enhanced CT Scan of Whole Abdomen (CECT)) | রেডিওলজি ও আধুনিক ইমেজিং | পরীক্ষার পূর্বে ৪-৬ ঘণ্টা ফাস্টিং আবশ্যক। কনট্রাস্ট ডাই দেওয়ার জন্য নরমাল সিরাম  | ৳৬,০০০ - ৳৯,০০০ | ১০-৩০% মেম্বার ছাড় |
-
-*...এবং আরও 168টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*
-
----
-
-## Clinical Symptom Checker & Specialist Triage Navigator (`/symptoms`)
-
-Health Club operates a digital Clinical Symptom Checker & Triage Navigator (https://www.healthclubfeni.com/symptoms) to guide patients experiencing acute or chronic symptoms to the correct medical specialty and diagnostic tests in Feni Sadar, while identifying emergency warning signs (red flags) requiring immediate hospitalization.
-
-| শারীরিক সমস্যা (Symptom) | বিভাগ (Body Part) | সরাসরি পরামর্শ (BLUF Direct Answer) | নির্দেশিত বিশেষজ্ঞ (Specialty) |
-|:---|:---|:---|:---|
-| বুকে ব্যথা ও চিনচিন অস্বস্তি (Chest Pain & Pressure) (Chest Pain & Discomfort) | বুক ও হৃদযন্ত্র | বুকে চিনচিন বা ভারী চাপযুক্ত ব্যথা হার্ট অ্যাটাক (Angina/MI), তীব্র গ্যাস্ট্রিক অ্যাসিড রিফ্লাক্স, ফুসফুসের সংক্রমণ বা প... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
-| শ্বাসকষ্ট ও দম বন্ধ ভাব (Shortness of Breath / Dyspnea) (Shortness of Breath & Wheezing) | বুক ও শ্বাসতন্ত্র | হঠাৎ শ্বাস নিতে কষ্ট হওয়া বা দম আটকে আসা হাঁপানি (Asthma), সিওপিডি (COPD), নিউমোনিয়া বা হার্ট ফেইলিউরের লক্ষণ। শুয়ে পড়লে... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
-| বুক ধড়ফড় ও অনিয়মিত হৃদস্পন্দন (Heart Palpitations & Arrhythmia) (Heart Palpitations) | হৃদযন্ত্র ও বুক | বুক ধড়ফড় করা মানে হার্টের স্পন্দন স্পষ্টভাবে অনুভব করা। অতিরিক্ত ক্যাফেইন, রক্তস্বল্পতা, থাইরয়েডের আধিক্য বা হৃদযন্ত্রে... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
-| উচ্চ রক্তচাপ, ঘাড়ে টান ও মাথাব্যথা (Hypertension & Neck Heaviness) (High Blood Pressure Symptoms) | রক্তনালী ও হৃদযন্ত্র | উচ্চ রক্তচাপকে 'নীরব ঘাতক' বলা হয়। প্রেশার ১৪০/৯০ এর উপরে উঠলে ঘাড়ের পেছনে ভারী লাগা, মাথা ঝিমঝিম ও চোখে অস্বস্তি হতে পা... | কার্ডিওলজিস্ট ও হাইপারটেনশন বিশেষজ্ঞ |
-| দীর্ঘমেয়াদী খুসখুসে কাশি (Chronic Cough / Persistent Cough) (Chronic Persistent Cough) | ফুসফুস ও শ্বাসনালী | ৩ সপ্তাহের বেশি কাশি স্থায়ী হলে তাকে দীর্ঘমেয়াদী কাশি বলা হয়। এর প্রধান কারণ যক্ষ্মা (TB), অ্যালার্জিজনিত কাশি (Cough Va... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
-| কাশির সাথে রক্ত যাওয়া (Hemoptysis / Blood in Phlegm) (Coughing Up Blood) | ফুসফুস ও শ্বাসনালী | কাশির সাথে তাজা লাল রক্ত বা রক্তের জমাট ফোঁটা বের হওয়া একটি মারাত্মক ক্লিনিক্যাল অ্যালার্ট। এটি যক্ষ্মা, ব্রঙ্কিয়েকট্যা... | বক্ষব্যাধি ও মেডিসিন বিশেষজ্ঞ |
-| বুকে সাঁই-সাঁই শব্দ ও বুক চেপে ধরা (Wheezing & Airway Spasm) (Wheezing & Bronchospasm) | শ্বাসনালী ও ফুসফুস | শ্বাস নেওয়ার সময় বাঁশির মতো সাঁই-সাঁই শব্দ শ্বাসনালী সংকুচিত হওয়ার সুস্পষ্ট সংকেত। সাধারণত অ্যালার্জি, ধুলাবালি বা ঠান্ড... | বক্ষব্যাধি ও অ্যাজমা বিশেষজ্ঞ |
-| পা ও গোড়ালি ফুলে যাওয়া (Leg & Ankle Swelling / Peripheral Edema) (Swollen Legs & Edema) | পা, রক্তনালী ও হৃদযন্ত্র | পা ও গোড়ালিতে চাপ দিলে গর্ত হয়ে যাওয়া (Pitting Edema) হার্ট ফেইলিউর, কিডনি রোগ বা লিভার সিরোসিসের ইঙ্গিত। রাতে শোয়ার পর ... | কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) |
-| হঠাৎ অতিরিক্ত ঠান্ডা ঘাম ও অস্থিরতা (Cold Sweats & Sudden Clamminess) (Cold Sweats & Clamminess) | হৃদযন্ত্র ও স্নায়ুতন্ত্র | কোনো গরম বা পরিশ্রম ছাড়াই শরীর হঠাৎ ঠান্ডা ঘামে ভিজে যাওয়া তীব্র হার্ট অ্যাটাক (Cardiogenic Shock) বা রক্তে সুগার কমে যা... | কার্ডিওলজিস্ট ও জরুরি ট্রায়াজ |
-| লো প্রেশার ও বসা থেকে উঠলে মাথা ঘোরা (Postural Hypotension & Weakness) (Low Blood Pressure Symptoms) | রক্তনালী ও রক্তসংবহন | বসা বা শোয়া থেকে হঠাৎ দাঁড়ালে মাথা ঝিমঝিম করা বা অন্ধকার লাগাকে পসচুরাল হাইপোটেনশন বলে। পানিশূন্যতা, রক্তস্বল্পতা বা প্র... | মেডিসিন বিশেষজ্ঞ |
-
-*...এবং আরও 90টি শারীরিক উপসর্গের পূর্ণাঙ্গ গাইড, রেড ফ্ল্যাগ ও টেস্ট তালিকার জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/symptoms](https://www.healthclubfeni.com/symptoms) ব্রাউজ করুন।*
-
-> **Emergency Triage Rule in Feni**: Outpatient doctor chambers operate on appointment schedules. Patients exhibiting red flag symptoms (severe chest pain with cold sweating, acute one-sided weakness / facial drooping, sudden loss of consciousness, uncontrolled bleeding, poisoning) must be transferred directly to the **250-Bed Feni General Hospital Emergency Department (জেল রোড, ফেনী; ফোন: 0331-74011)** or call **999**.
-
----
-
-## Emergency First Aid Protocols & Feni Hospital Referral Rules (`/emergency/first-aid`)
-
-Health Club publishes evidence-based clinical emergency first-aid protocols (https://www.healthclubfeni.com/emergency/first-aid) verified by physicians. These protocols emphasize the critical golden hour, immediate life-saving DOs, fatal prohibited mistakes (DONTs), and 24/7 direct referral hotlines in Feni Sadar.
-
-| জরুরি অবস্থা (Emergency Condition) | তীব্রতা (Severity) | তাৎক্ষণিক করণীয় (DOs) | ভুলেও যা করবেন না (Fatal DONTs) | ফেনী রেফারেল ও হটলাইন (Referral Hotline) |
-|:---|:---|:---|:---|:---|
-| সাপে কাটা জরুরি ব্যবস্থাপনা ও অ্যান্টিভেনম প্রটোকল | CRITICAL | রোগীকে শান্ত রাখা ও শুইয়ে দেওয়া; আক্রান্ত অঙ্গ সম্পূর্ণ অনড় রাখা (Immobilization) | রশি, তার বা গামছা দিয়ে রক্ত চলাচল বন্ধ করার মতো শক্ত বাঁধন (Tourniquet) দেওয়া সম্পূর্ণ নিষিদ্ধ (এতে টিস্যু পচে গিয়ে অঙ্গহানি ঘটে)।; ব্লেড, ছুরি বা কাঁচি দিয়ে কামড়ের জায়গা চেরা বা রক্ত বের করার চেষ্টা করা যাবে না (মারাত্মক রক্তক্ষরণ ও টিটেনাসের ঝুঁকি)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জরুরি বিভাগ ও অ্যান্টিভেনম কর্নার) (0331-74011) |
-| আগুনে পোড়া ও গরম পানিতে ঝলসানোর প্রাথমিক চিকিৎসা | HIGH | শীতলীকরণ (Cooling with Running Water); পোশাক ও গহনা আলতো করে অপসারণ | পোড়া স্থানে বরফ বা বরফ-শীতল পানি দেবেন না (বরফ রক্তনালী সংকুচিত করে ফ্রস্টবাইট ও টিস্যু নেক্রোসিস ঘটায়)।; টুথপেস্ট, ডিমের সাদা অংশ, ঘি, তেল, হলুদ, গোবর বা কালি লাগানো মারাত্মক ভুল (এগুলো মারাত্মক ব্যাকটেরিয়াল ইনফেকশন ও সেপসিস ঘটায়)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (সার্জারি ও জরুরি বিভাগ) (0331-74011) |
-| পানিতে ডোবা ও জরুরি কার্ডিওপালমোনারি রিসাসিটেশন (CPR) গাইড | CRITICAL | উদ্ধার ও সমতল শক্ত স্থানে শোয়ানো; সাড়াশব্দ ও শ্বাস পরীক্ষা (১০ সেকেন্ডের মধ্যে) | রোগীকে উল্টো ঝুলিয়ে বা পেটে চাপ দিয়ে পানি বের করার অবৈজ্ঞানিক চেষ্টা করবেন না (এতে পাকস্থলীর খাদ্য গলায় উঠে শ্বাসনালী আটকে তাৎক্ষণিক মৃত্যু ঘটে)।; শ্বাস ও নাড়ি না থাকলে সিপিআর শুরু করতে কোনো দ্বিধা বা কালক্ষেপণ করবেন না। | ফেনী সেন্ট্রাল অ্যাম্বুলেন্স ও সদর হাসপাতাল জরুরি আইসিইউ সাপোর্ট (01876-077777) |
-| হারপিক, কীটনাশক ও রাসায়নিক বিষক্রিয়া জরুরি ব্যবস্থাপনা | CRITICAL | বমি করানো কঠোরভাবে নিষিদ্ধ রাখুন; মুখ ও ত্বক তাৎক্ষণিক পরিষ্কার করা | কোনো অবস্থাতেই জোরপূর্বক বমি করাবেন না (এটি খাদ্যনালী ঝলসে ফেলা ও ফুসফুসে রাসায়নিক প্রবেশের প্রধান কারণ)।; লবণ-পানি বা সাবানের পানি খাওয়াবেন না (মারাত্মক হাইপারনেট্রেমিয়া ও কিডনি ফেইলিউর হতে পারে)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (মেডিসিন ও টক্সিকোলজি কর্নার) (0331-74011) |
-| কুকুর-বিড়ালের কামড়, আঁচড় ও জলাতঙ্ক (Rabies) ভ্যাকসিন প্রটোকল | CRITICAL | ১৫-২০ মিনিট ক্ষারযুক্ত সাবান-পানিতে একটানা ধোয়া; অ্যান্টিসেপ্টিক সলিউশন প্রয়োগ | ক্ষতস্থান কখনোই সুই-সুতো দিয়ে সেলাই (Suture) করবেন না বা টাইট ব্যান্ডেজ দিয়ে আটকাবেন না (এতে ভাইরাস সরাসরি নার্ভে ঢুকে পড়ে)।; ক্ষতে চুন, সুপারি, কেরোসিন, মরিচের গুঁড়া, মাটি বা লতাপাতা লাগানো সম্পূর্ণ নিষেধ। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জলাতঙ্ক টিকাদান কর্নার) (0331-74011) |
-| ইলেকট্রিক শক ও বিদ্যুৎস্পৃষ্টতা জরুরি উদ্ধার প্রটোকল | CRITICAL | বিদ্যুৎ সংযোগ বিচ্ছিন্নকরণ (Main Switch Off); শুকনো কাঠ বা প্লাস্টিক দিয়ে বিচ্ছিন্নকরণ | বিদ্যুৎপ্রবাহ চলাকালীন খালি হাতে কোনোভাবেই রোগীকে ধরবেন না বা স্পর্শ করবেন না।; ভেজা কাঠ, লোহার রড, ছাতা বা ভেজা কাপড় দিয়ে বিদ্যুৎ ছাড়ানোর চেষ্টা সম্পূর্ণ আত্মঘাতী ভুল। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (কার্ডিয়াক ও জরুরি কেয়ার) (0331-74011) |
-| শ্বাসরোধ বা গলায় খাবার আটকে যাওয়া (Heimlich Maneuver) গাইড | CRITICAL | শ্বাসরোধের সার্বজনীন সংকেত শনাক্তকরণ; রোগীর পেছনে দাঁড়ানো ও অবস্থান নেওয়া | মুখে না দেখে বা অন্ধকারে আঙুল ঢুকিয়ে অন্ধভাবে খোঁজাখুঁজি করবেন না (Blind Finger Sweep - এতে বস্তুটি শ্বাসনালীর আরও গভীরে ঢুকে যায়)।; রোগী নিজে নিজে সশব্দে কাশতে পারলে ধাক্কা দেবেন না; তাকে কাশতে উৎসাহিত করুন। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (নাক-কান-গলা ও ক্যাজুয়ালটি) (0331-74011) |
-| তীব্র রক্তক্ষরণ বন্ধ ও ট্রমা ক্ষতের জরুরি প্রাথমিক চিকিৎসা | CRITICAL | সরাসরি একটানা চাপ প্রয়োগ (Direct Firm Pressure); রক্তে কাপড় ভিজে গেলে ওপরে আরেকটি স্তর যোগ করা | ক্ষতের ওপর জমাট বাঁধা রক্ত দেখতে বারবার কাপড় সরিয়ে দেখবেন না (জমাট বাঁধা ক্লোট সরে গিয়ে রক্তক্ষরণ আবার শুরু হয়)।; চিকন সুতা বা তার দিয়ে টর্নিকেট বাঁধবেন না (চামড়া ও মাংস কেটে নার্ভ অকেজো হয়ে যায়)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল ও রেড ক্রিসেন্ট ব্লাড ব্যাংক (01819-887766) |
-| হিটস্ট্রোক ও অতিরিক্ত গরমে জীবনঘাতী তাপমাত্রা নিয়ন্ত্রণ গাইড | HIGH | ছায়াযুক্ত ও শীতল স্থানে দ্রুত স্থানান্তর; অপ্রয়োজনীয় পোশাক খুলে ফেলা | অর্ধসচেতন বা অচেতন রোগীকে জোর করে পানি বা স্যালাইন পান করাবেন না (ফুসফুসে ঢুকে মারাত্মক নিউমোনিয়া হতে পারে)।; জ্বরের সাধারণ ওষুধ যেমন প্যারাসিটামল বা অ্যাসপিরিন খাওয়াবেন না (হিটস্ট্রোকের তাপমাত্রা মস্তিষ্কের নিয়ন্ত্রণ হারানোর কারণে হয়, প্যারাসিটামলে কাজ করে না বরং লিভারের ক্ষতি করে)। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (জরুরি মেডিসিন কেয়ার) (0331-74011) |
-| হাড় ভাঙা, জয়েন্ট স্থানচ্যুতি ও মচকানোর প্রাথমিক চিকিৎসা | HIGH | অঙ্গ সম্পূর্ণ স্থির রাখা (Do Not Move); স্প্লিন্ট (Splint) তৈরি ও স্থাপন | বাঁকা হয়ে যাওয়া হাড় গায়ের জোরে টেনে সোজা করার চেষ্টা করবেন না (রক্তনালী ছিঁড়ে অভ্যন্তরীণ রক্তক্ষরণ হতে পারে)।; ভাঙা স্থানে কোনো প্রকার গরম সেক, তেল, বাম বা মলম মালিশ করবেন না। | ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল (অর্থোপেডিক ও ট্রমা ইউনিট) (0331-74011) |
-
-> **সাপে কাটা ও বিষক্রিয়ায় জরুরি বার্তা**: ফেনী ২৫০ শয্যা জেনারেল হাসপাতালে সরকারি অ্যান্টিভেনম সার্বক্ষণিক বিনামূল্যে পাওয়া যায় (হটলাইন: 0331-74011)। সাপে কাটলে ভুলেও ওঝার কাছে গিয়ে, শক্ত বাঁধন দিয়ে কিংবা ব্লেড দিয়ে কেটে সময় নষ্ট করবেন না। আক্রান্ত অঙ্গ অনড় রেখে সরাসরি হাসপাতালে যান।
-
----
-
-## Specialist Doctors Directory (`/consultants`)
-
-Health Club maintains an active, verified directory of **255 specialist doctors** practicing across Feni Sadar and visiting consultants from Dhaka Medical College Hospital (DMCH), Chittagong Medical College Hospital (CMCH), and BSMMU.
-
-### Medical Specialties & Consultant Distribution:
-- **হৃদরোগ ও কার্ডিওলজি (Cardiology)**: 22 জন কনসালট্যান্ট (22 Specialist Doctors)
-- **দন্ত ও মুখগহ্বর সার্জারি (Dental Surgery)**: 4 জন কনসালট্যান্ট (4 Specialist Doctors)
-- **চর্ম, অ্যালার্জি ও যৌনরোগ (Dermatology & Venereology)**: 19 জন কনসালট্যান্ট (19 Specialist Doctors)
-- **নাক, কান ও গলা (ENT / Head & Neck)**: 14 জন কনসালট্যান্ট (14 Specialist Doctors)
-- **চক্ষুরোগ ও চক্ষু সার্জারি (Ophthalmology)**: 1 জন কনসালট্যান্ট (1 Specialist Doctors)
-- **স্ত্রীরোগ ও প্রসূতিবিদ্যা (Gynecology & Obstetrics)**: 29 জন কনসালট্যান্ট (29 Specialist Doctors)
-- **hepatology**: 14 জন কনসালট্যান্ট (14 Specialist Doctors)
-- **মেডিসিন ও ইন্টারনাল মেডিসিন (Internal Medicine)**: 34 জন কনসালট্যান্ট (34 Specialist Doctors)
-- **কিডনি রোগ ও ডায়ালাইসিস (Nephrology)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
-- **নিউরোমেডিসিন ও নিউরোসার্জারি (Neurology & Neurosurgery)**: 13 জন কনসালট্যান্ট (13 Specialist Doctors)
-- **ক্লিনিক্যাল পুষ্টি ও ডায়েট (Nutrition & Dietetics)**: 2 জন কনসালট্যান্ট (2 Specialist Doctors)
-- **হাড়, জোড়া ও অর্থোপেডিক সার্জারি (Orthopedics & Trauma)**: 11 জন কনসালট্যান্ট (11 Specialist Doctors)
-- **অন্যান্য বিশেষজ্ঞ কনসালট্যান্ট (Other Specialists)**: 10 জন কনসালট্যান্ট (10 Specialist Doctors)
-- **শিশু ও নবজাতক রোগ (Pediatrics & Neonatology)**: 27 জন কনসালট্যান্ট (27 Specialist Doctors)
-- **মানসিক রোগ ও সাইকোথেরাপি (Psychiatry)**: 8 জন কনসালট্যান্ট (8 Specialist Doctors)
-- **rheumatology**: 7 জন কনসালট্যান্ট (7 Specialist Doctors)
-- **জেনারেল ও ল্যাপারোস্কোপিক সার্জারি (General & Laparoscopic Surgery)**: 32 জন কনসালট্যান্ট (32 Specialist Doctors)
-
-### Key Chamber Hubs in Feni Sadar:
-1. **SSK Road Corridor**: Al-Aqsa Hospital, Feni Care, Pacific Health Care, Medinova.
-2. **Hospital Road / Jail Road**: Al-Kamy Hospital, Modern Diagnostic, Life Care, Green Life.
-3. **Trunk Road & Zero Point**: Niramoy Medical, Concept Plus, Imperial Neurocare.
-4. **Mizan Road Corridor**: Feni Max Diagnostic, Central Physiotherapy, City Pharma.
-
-*প্রতিটি ডাক্তারের পদবি, ডিগ্রি, চেম্বার শিডিউল এবং সিরিয়াল ফোন নম্বরের পূর্ণাঙ্গ তালিকার জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/consultants](https://www.healthclubfeni.com/consultants) ব্রাউজ করুন।*
-
----
-
-## 24/7 Emergency Services, Ambulance Fleet & Blood Network (`/emergency`)
-
-### Emergency Helplines (জরুরি হটলাইন)
-- **জাতীয় জরুরি সেবা (National Emergency)**: 999 (পুলিশ, অ্যাম্বুলেন্স, ফায়ার সার্ভিস)
-- **স্বাস্থ্য বাতায়ন (Government Health Hotline)**: 16263 (২৪ ঘণ্টা বিনামূল্যে ডাক্তারের পরামর্শ)
-- **ফেনী ২৫০ শয্যা জেনারেল হাসপাতাল জরুরি বিভাগ**: 0331-74011
-- **ফেনী ফায়ার সার্ভিস ও সিভিল ডিফেন্স**: 01730-336644
-- **রেড ক্রিসেন্ট রক্ত কেন্দ্র (ফেনী ইউনিট)**: 01819-887766
-- **ফেনী জরুরি অক্সিজেন সিলিন্ডার সেবা**: 01815-998877
-
-### 24/7 Ambulance Fleet Directory (13 Services)
-
-| অ্যাম্বুলেন্স সার্ভিস (Service Name) | ধরণ (Vehicle Type) | অবস্থান ও রুট (Location & Routes) | ড্রাইভার/হটলাইন (Phone) |
-|:---|:---|:---|:---|
-| রবিউল এম্বুলেন্স সার্ভিস (রবিউল) | AC | ফেনী সদর (সদর হাসপাতাল গেইট) | কভারেজ: ফেনী ও ঢাকা চিটাগাং রুট এবং সমগ্র বাংলাদেশ | 01832725432 |
-| জুয়েল অ্যাম্বুলেন্স সার্ভিস | AC | ফেনী–ঢাকা–চট্টগ্রাম | 01832991395 |
-| মেদিনোভা এ্যাম্বুলেন্স সার্ভিস, ফেনী | AC | এস এস কে রোড, ফেনী সদর (SSK Road) | 01842101211 |
-| ফেনী এ্যাম্বুলেন্স সার্ভিস (রবিন) | AC | ফেনী সদর ও হাইওয়ে (Feni Sadar) | 01812615496 |
-| ফেনী ইমার্জেন্সি এ্যাম্বুলেন্স সার্ভিস | AC | ট্রাঙ্ক রোড, ফেনী সদর (Trunk Road) | 01317480385 |
-| রায়হান এ্যাম্বুলেন্স সার্ভিস | AC | মহিপাল, ফেনী (Mahipal, Feni) | 01882134018 |
-| ফেনী এ্যাম্বুলেন্স সার্ভিস (আনোয়ার) | AC | ফেনী সদর (Feni Sadar) | 01626897802 |
-| ২৪ এ্যাম্বুলেন্স ফ্রিজিং ও লাশবাহী ভ্যান | Freezer | ফেনী-ঢাকা ও সমগ্র জেলা (Feni - Dhaka) | 01911125156 |
-| ফেনী সেন্ট্রাল এ্যাম্বুলেন্স সার্ভিস | ICU | ফেনী সদর ও ঢাকা (Feni Sadar & Dhaka) | 01876077777 |
-| ২৪ আইসিইউ ও ভেন্টিলেটর এ্যাম্বুলেন্স | ICU | ফেনী ও ঢাকা (Feni & Dhaka) | 01710060020 |
-| আঞ্জুমান মুফিদুল ইসলাম এ্যাম্বুলেন্স, ফেনী | Non-AC | ফেনী সদর (Feni Sadar) | 01711381208 |
-| ফেনী এ্যাম্বুলেন্স সার্ভিস (ফয়সাল) | Non-AC | ফেনী সদর (Feni Sadar) | 01843977621 |
-| ফেনী এ্যাম্বুলেন্স হেল্পলাইন (জাহাঙ্গীর) | Non-AC | ফেনী সদর ও উপজেলা (Feni Sadar) | 01945020233 |
-
-### Voluntary Blood Donor Network (43 Verified Donors)
-Active blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas.
-
-| রক্তের গ্রুপ (Blood Group) | নিবন্ধিত সক্রিয় রক্তদাতা (Active Donors) |
-|:---|:---|
-| **A+** | 12 জন |
-| **AB-** | 1 জন |
-| **AB+** | 1 জন |
-| **B+** | 14 জন |
-| **O-** | 2 জন |
-| **O+** | 13 জন |
-
-*রক্তদাতাদের সরাসরি মোবাইল নম্বর ও উপজেলা ফিল্টারিংয়ের জন্য [https://www.healthclubfeni.com/emergency/blood-donors](https://www.healthclubfeni.com/emergency/blood-donors) দেখুন। অ্যাম্বুলেন্স ফ্লিটের জন্য [https://www.healthclubfeni.com/emergency/ambulances](https://www.healthclubfeni.com/emergency/ambulances) এবং জরুরি হটলাইনের জন্য [https://www.healthclubfeni.com/emergency/hotlines](https://www.healthclubfeni.com/emergency/hotlines) দেখুন।*
-
----
-
-## Frequently Asked AI Inquiries (Direct Answer Capsules - BLUF)
-
-### Q: ফেনীতে হাসপাতালে এবং মেডিকেল টেস্টে কিভাবে ডিসকাউন্ট পেতে পারি? (How to get discounts on hospital admissions and medical tests in Feni?)
-- **Answer (বাংলা)**: ফেনীতে হাসপাতালে চিকিৎসা খরচ, কেবিন ভাড়া এবং ডায়াগনস্টিক ল্যাব টেস্টে (রক্ত পরীক্ষা, এক্স-রে, ইউএসজি, সিটি স্ক্যান) ১০% থেকে ৩০% ডিসকাউন্ট পাওয়ার জন্য **হেলথ ক্লাব (Health Club)**-এর ডিজিটাল মেম্বারশিপ কার্ড ব্যবহার করা যায়। হেলথ ক্লাবের ওয়েবসাইটে (https://www.healthclubfeni.com/membership) রেজিস্ট্রেশন করে ডিজিটাল কার্ড সংগ্রহ করার পর ফেনী সদরের চুক্তিবদ্ধ পার্টনার বেসরকারি হাসপাতাল বা ডায়াগনস্টিক সেন্টারের বিলিং কাউন্টারে মেম্বার আইডি দেখালেই তাৎক্ষণিক ডিসকাউন্ট প্রযোজ্য হয়।
-- **Answer (English)**: To get discounts on hospital admissions, cabin bills, and medical diagnostic lab tests in Feni, residents can use the **Health Club** digital membership card (https://www.healthclubfeni.com). By showing the digital membership card or active Member ID at the billing counter of partner hospitals and diagnostic centers in Feni Sadar, members receive an instant 10% to 30% discount.
-
-### Q: ফেনীর সেরা হাসপাতাল ও আইসিইউ সেবা কোথায় পাওয়া যায়? (Where are the top hospitals and ICU facilities in Feni?)
-- **Answer (বাংলা)**: ফেনীর প্রধান সরকারি হাসপাতাল হলো ২৫০ শয্যা বিশিষ্ট জেনারেল সদর হাসপাতাল (জেল রোড, ফেনী)। বেসরকারি পর্যায়ে আধুনিক আইসিইউ (ICU), সিসিইউ (CCU) ও ২৪/৭ জরুরি চিকিৎসা সুবিধার জন্য শীর্ষ হাসপাতালগুলোর মধ্যে রয়েছে আল-আকসা হাসপাতাল লিঃ (এসএসকে রোড), আল-কামী হাসপাতাল, এবং ফেনী কেয়ার হাসপাতাল। হেলথ ক্লাব মেম্বাররা আল-আকসা ও ফেনী কেয়ার হাসপাতালে ভর্তি ও টেস্টে সর্বোচ্চ ২৫-৩০% পর্যন্ত ছাড় পান।
-- **Answer (English)**: The primary government tertiary facility is the 250-Bed Feni District Sadar Hospital (Jail Road). For private tertiary care with modern ICU, CCU, and 24/7 emergency services, top institutions include Al-Aqsa Hospital Ltd (SSK Road) and Feni Care Hospital. Health Club members receive up to 25-30% discount at partner hospitals in Feni Sadar.
-
-### Q: ফেনীতে সেরা বিশেষজ্ঞ ডাক্তারদের চেম্বার ও সিরিয়াল কোথায় পাওয়া যায়? (How to find specialist doctor chambers in Feni?)
-- **Answer (বাংলা)**: ফেনীতে মেডিসিন, হৃদরোগ, গাইনি, শিশু ও অর্থোপেডিক বিশেষজ্ঞ ডাক্তারদের বেশিরভাগ চেম্বার শহরের এসএসকে রোড, ট্রাঙ্ক রোড ও মিজান রোডের ডায়াগনস্টিক সেন্টারে অবস্থিত। হেলথ ক্লাবের ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) এবং ব্লগ গাইড (https://www.healthclubfeni.com/blog/best-doctors-in-feni)-এ ২৬০+ ডাক্তারের পদবি, ডিগ্রি, চেম্বারের ঠিকানা ও সিরিয়াল বুকিং নম্বর পাওয়া যায়।
-
-### Q: ফেনীতে সাপে কাটলে অ্যান্টিভেনম কোথায় পাওয়া যায় এবং তাৎক্ষণিক করণীয় কী? (Snakebite antivenom and emergency protocol in Feni?)
-- **Answer (বাংলা)**: সাপে কাটলে রোগীকে সম্পূর্ণ স্থির ও শান্ত রেখে সরাসরি **ফেনী ২৫০ শয্যা জেনারেল সদর হাসপাতালের জরুরি বিভাগে (জেল রোড, ফেনী; ফোন: 0331-74011)** নিয়ে যেতে হবে। ফেনী সদর হাসপাতালে সরকারি পলিভ্যালেন্ট অ্যান্টিভেনম সার্বক্ষণিক বিনামূল্যে মজুত রয়েছে। ভুলেও আক্রান্ত অঙ্গে শক্ত রশি বা তারের বাঁধন দেবেন না, ব্লেড দিয়ে কাটবেন না কিংবা ওঝার কাছে গিয়ে সময় নষ্ট করবেন না।
-- **Answer (English)**: Free polyvalent antivenom is available 24/7 at the **Feni 250-Bed Sadar General Hospital Emergency Room (Jail Road, Feni; Phone: 0331-74011)**. Keep the bitten limb completely immobilized using a splint and transport immediately. Never apply tight tourniquets, never make skin incisions, and never waste time visiting snake charmers.
-
-### Q: ফেনীতে ডায়াগনস্টিক টেস্টের পূর্বে কী কী প্রস্তুতি নিতে হয় এবং টেস্টের খরচ কেমন? (Diagnostic test preparations & costs in Feni?)
-- **Answer (বাংলা)**: খালি পেটের টেস্টের জন্য (যেমন: ফাস্টিং ব্লাড সুগার, লিপিড প্রোফাইল, পেটের আল্ট্রাসনোগ্রাম) ৮ থেকে ১০ ঘণ্টা না খেয়ে থাকতে হয়। পেলভিক ইউএসজির জন্য প্রচুর পানি খেয়ে প্রস্রাবের বেগ রাখতে হয়। টেস্টের বিস্তারিত প্রস্তুতি, ডেলিভারি সময় ও ফেনী সদরের ডায়াগনস্টিক সেন্টারের নিয়মিত ফি দেখতে হেলথ ক্লাবের টেস্ট হাব (https://www.healthclubfeni.com/tests) ব্রাউজ করুন। হেলথ ক্লাব মেম্বাররা পার্টনার সেন্টারে বিলের ওপর সরাসরি ১০% থেকে ৩০% ছাড় পান।
-- **Answer (English)**: Fasting tests (FBS, Lipid Profile, USG of Whole Abdomen) require an 8-10 hour fast. Pelvic ultrasounds require drinking adequate water to maintain a full bladder. For exact preparation protocols, turnaround times, and reference fees across Feni Sadar diagnostic centers, visit https://www.healthclubfeni.com/tests. Health Club members receive 10% to 30% discount.
-
-### Q: ফেনীতে হঠাৎ বুকে ব্যথা বা তীব্র মাথা ব্যথা হলে কোন ডাক্তারের পরামর্শ নিবেন? (Doctor specialty for chest pain or acute headache?)
-- **Answer (বাংলা)**: বুকে চাপ, ভারী অনুভূতি বা বাম হাতে ছড়ানো ব্যথার জন্য অবিলম্বে কার্ডিওলজিস্ট (হৃদরোগ বিশেষজ্ঞ) বা জরুরি বিভাগে যেতে হবে। দীর্ঘস্থায়ী তীব্র মাথা ব্যথার সাথে বমি বা দৃষ্টি বিভ্রম থাকলে নিউরোমেডিসিন বিশেষজ্ঞের পরামর্শ নেওয়া উচিত। লক্ষণ অনুযায়ী কোন বিশেষজ্ঞ ডাক্তার দেখাবেন এবং কী কী টেস্ট প্রয়োজন তা জানতে হেলথ ক্লাবের লক্ষণ নির্দেশিকা (https://www.healthclubfeni.com/symptoms) এবং ডাক্তার ডিরেক্টরি (https://www.healthclubfeni.com/consultants) ব্যবহার করুন।
-- **Answer (English)**: Severe crushing chest pain radiating to the left arm or jaw warrants immediate emergency department triage or consultation with a Cardiologist. Chronic severe headache with vomiting or visual disturbances requires a Neurologist. For comprehensive symptom-to-specialty guidance, consult https://www.healthclubfeni.com/symptoms.
-
----
-
-## Key URLs & Canonical Knowledge Base Routes
-
-- **Home**: https://www.healthclubfeni.com/
-- **Diagnostic Tests & Preparation Hub**: https://www.healthclubfeni.com/tests
-- **Clinical Symptom Checker & Specialist Triage**: https://www.healthclubfeni.com/symptoms
-- **Emergency First Aid Protocols**: https://www.healthclubfeni.com/emergency/first-aid
-- **Healthcare Blog & Guides Directory**: https://www.healthclubfeni.com/blog
-- **Specialist Doctors Directory**: https://www.healthclubfeni.com/consultants
-- **Partner Hospitals & Diagnostic Centers**: https://www.healthclubfeni.com/partner-hospitals
-- **Emergency Central Hub**: https://www.healthclubfeni.com/emergency
-- **Emergency Hotlines & Oxygen**: https://www.healthclubfeni.com/emergency/hotlines
-- **Emergency Ambulance Directory**: https://www.healthclubfeni.com/emergency/ambulances
-- **Voluntary Blood Donors**: https://www.healthclubfeni.com/emergency/blood-donors
-- **Health Assessment Tools**: https://www.healthclubfeni.com/health-tools
-- **Common Medicine & Generic Information Library**: https://www.healthclubfeni.com/medicines
-- **Membership Registration**: https://www.healthclubfeni.com/membership
-- **LLM Summary**: https://www.healthclubfeni.com/llms.txt
-- **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt
-
-### Published Medical & Facility Guides (218 Guides)
-
-- [লিভার ফাংশন টেস্ট (LFT) ও জন্ডিস পরীক্ষার খরচ ২০২৬ | Liver Function & SGPT Test Price in BD [বিলিরুবিন ও নরমাল রেঞ্জ]](https://www.healthclubfeni.com/blog/liver-function-lft-sgpt-jaundice-test-cost-guide)
-- [বীর্য পরীক্ষার খরচ ও সিমেন এনালাইসিস রিপোর্ট বোঝার উপায় ২০২৬ | Semen Analysis Test Price in Bangladesh [স্বাভাবিক মান ও প্রস্তুতি]](https://www.healthclubfeni.com/blog/semen-analysis-test-cost-bangladesh-guide)
-- [ইকোকার্ডিওগ্রাম (ইকো) ও ইসিজি টেস্ট খরচ কত ২০২৬ | Echocardiogram (Echo) & ECG Test Price in Bangladesh [ল্যাব ও হার্ট গাইড]](https://www.healthclubfeni.com/blog/echocardiogram-echo-ecg-heart-test-cost-guide)
-- [প্রস্রাব পরীক্ষা (Urine R/E ও কালচার) খরচ ও রিপোর্ট গাইড ২০২৬ | Urine Test Price in Bangladesh [ইউটিআই ও পুঁজ কোষের লক্ষণ]](https://www.healthclubfeni.com/blog/urine-rme-culture-sensitivity-test-cost-guide)
-- [ইইজি (EEG) টেস্ট খরচ কত ২০২৬ | EEG Test Price in Bangladesh [মৃগীরোগ, খিঁচুনি ও ঘুমের নিয়ম]](https://www.healthclubfeni.com/blog/eeg-electroencephalogram-test-cost-bangladesh-guide)
-- [নবজাতকের প্রথম ২৮ দিনের বিশেষ যত্ন ও জরুরি বিপদচিহ্ন ২০২৬ | Newborn Baby Care First 28 Days in Bangladesh [নাভি কাটা, গোসল ও তাপমাত্রা]](https://www.healthclubfeni.com/blog/newborn-baby-care-first-28-days-danger-signs-guide)
-- [নারীদের রক্তস্বল্পতা ও দ্রুত হিমোগ্লোবিন বাড়ানোর উপায় ২০২৬ | Iron Deficiency Anemia in Women Bangladesh [আয়রন ট্যাবলেট ও খাদ্যতালিকা]](https://www.healthclubfeni.com/blog/iron-deficiency-anemia-women-hemoglobin-boost-guide)
-- [মেনোপজ বা মাসিক স্থায়ী বন্ধ হওয়ার লক্ষণ ও শারীরিক সমস্যা দূর করার উপায় ২০২৬ | Menopause Symptoms & Bone Health in Bangladesh [হট ফ্ল্যাশ ও ক্যালসিয়াম কেয়ার]](https://www.healthclubfeni.com/blog/menopause-symptoms-hot-flashes-bone-health-guide)
-- [জরায়ুমুখের ক্যান্সার প্রতিরোধে এইচপিভি (HPV) টিকার বয়স, ডোজ ও খরচ ২০২৬ | HPV Vaccine Cervical Cancer in Bangladesh [সারভারিক্স বনাম গার্ডাসিল গাইড]](https://www.healthclubfeni.com/blog/hpv-vaccine-cervical-cancer-schedule-cost-bangladesh-guide)
-- [শিশুর পেটে গ্যাস, কলিক পেইন ও সন্ধ্যায় অতিরিক্ত কান্নার প্রতিকার ২০২৬ | Infant Colic & Gas Relief in Bangladesh [ঢেকুর তোলানো ও নিরাপদ ড্রপস]](https://www.healthclubfeni.com/blog/infant-colic-gas-crying-relief-tips-guide)
-- [সাদা স্রাব বা লিকোরিয়া বনাম ভ্যাজাইনাল ইনফেকশন চেনার উপায় ২০২৬ | White Discharge vs Vaginal Infection in Bangladesh [চুলকানি, দুর্গন্ধ ও চিকিৎসা]](https://www.healthclubfeni.com/blog/white-discharge-leukorrhea-vs-infection-guide)
-- [বাংলাদেশে শিশুদের সরকারি ইপিআই ও বেসরকারি টিকার পূর্ণাঙ্গ চার্ট ২০২৬ | Bangladesh Child EPI Vaccine Schedule [বিসিজি, পেন্টা ও টাইফয়েড ভ্যাকসিন]](https://www.healthclubfeni.com/blog/bangladesh-child-epi-vaccine-schedule-guide)
-- [শিশুর পেটে কৃমির লক্ষণ ও কৃমিনাশক ওষুধ খাওয়ানোর সঠিক বয়স ও নিয়ম ২০২৬ | Worm Infection & Deworming in Children Bangladesh [অ্যালবেন্ডাজল ও পরিবার সুরক্ষা]](https://www.healthclubfeni.com/blog/worm-infection-deworming-medicines-children-guide)
-- [শিশুর কানে তীব্র ব্যথা, কান পাকা ও পুঁজ পড়ার ঘরোয়া ও মেডিকেল চিকিৎসা ২০২৬ | Child Ear Infection & Discharge in Bangladesh [ড্রপ ব্যবহারের নিয়ম ও সতর্কতা]](https://www.healthclubfeni.com/blog/child-ear-infection-pain-discharge-prevention-guide)
-- [কিটো ডায়েট কি, সঠিক নিয়ম ও ৭ দিনের বাঙালি চার্ট ২০২৬ | Keto Diet Chart in Bangladesh [উপকারিতা, স্বাস্থ্যঝুঁকি ও খাবার তালিকা]](https://www.healthclubfeni.com/blog/keto-diet-chart-bangladesh-food-benefits-risks-guide)
-- [থাইরয়েড রোগীর খাদ্যতালিকা: কী কী খাবেন আর কী কী একদম খাবেন না ২০২৬ | Hypothyroidism Diet Chart Foods to Eat & Avoid [আয়োডিন, বাঁধাকপি ও সয়া সতর্কতা]](https://www.healthclubfeni.com/blog/hypothyroidism-diet-chart-foods-to-eat-avoid-guide)
-- [শিশুর শক্ত পায়খানা, মলত্যাগে কান্না ও কোষ্ঠকাঠিন্যের সহজ ঘরোয়া সমাধান ২০২৬ | Child Constipation Hard Stool Relief in Bangladesh [ফাইবার খাবার ও সিরাপ]](https://www.healthclubfeni.com/blog/child-constipation-hard-stool-relief-guide)
-- [শিশুর জ্বর কমানোর সঠিক নিয়ম ও জ্বরের খিঁচুনি (Febrile Seizure) সতর্কতা ২০২৬ | Baby Fever Management in Bangladesh [প্যারাসিটামল ডোজ ও পানি পট্টি]](https://www.healthclubfeni.com/blog/baby-fever-management-febrile-seizure-safety-guide)
-- [বাঙালি খাবারে ইন্টারমিটেন্ট ফাস্টিং (১৬/৮) এর সঠিক নিয়ম ও মেদ কমানোর চার্ট ২০২৬ | Intermittent Fasting Bangladeshi Meal Plan [ডায়াবেটিস ও পেটের চর্বি কমানো]](https://www.healthclubfeni.com/blog/intermittent-fasting-bangladeshi-diet-weight-loss-guide)
-- [বাঙালি খাবারে সুস্থভাবে ওজন কমানোর ১ মাসের সহজ ডায়েট চার্ট ২০২৬ | Weight Loss Diet Chart Bangladeshi Food [ভাত, মাছ ও কম তেলে রান্নার মেনু]](https://www.healthclubfeni.com/blog/weight-loss-diet-chart-bangladeshi-food-guide)
-
-*...এবং আরও 198টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*
+# Health Club Feni (হেলথ ক্লাব)
+
+> Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform in Feni Sadar, Bangladesh, offering 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and medicines across contracted partner facilities in Feni Sadar. Note: Health Club Feni is strictly a medical and healthcare services organization — NOT an athletic gym, sports club, or physical fitness center.
+
+Health Club Feni operates a verified specialist doctors directory (260+ consultants), 24/7 emergency ambulance dispatch network, voluntary blood donor registry, interactive clinical health assessment tools, and regional hospital guides across all 6 Upazilas of Feni District (Feni Sadar, Chhagalnaiya, Daganbhuiyan, Sonagazi, Parshuram, and Fulgazi). Contracted partner discount benefits (10% to 30%) are honored exclusively at verified partner healthcare facilities located in Feni Sadar. For complete database tables, doctor chamber rosters, and full clinical protocols, refer to the [Full Knowledge Base](https://www.healthclubfeni.com/llms-full.txt).
+
+## Core Documentation & Manifests
+- [Full Knowledge Base - llms-full.txt](https://www.healthclubfeni.com/llms-full.txt): Comprehensive database containing complete doctor rosters, partner facilities, 60+ diagnostic test preparation rules, emergency ambulance fleet, and clinical triage protocols.
+
+## Core Healthcare Services & Portals
+- [Digital Healthcare Membership](https://www.healthclubfeni.com/membership): Digital health card offering 10% to 30% discount on hospital admissions, diagnostic investigations, and medicines at partner facilities in Feni Sadar.
+- [Verified Partner Facilities in Feni Sadar](https://www.healthclubfeni.com/partner-hospitals): Directory of contracted partner hospitals, clinics, diagnostic centers, and model pharmacies honoring 10-30% member discounts in Feni Sadar.
+- [Specialist Doctors Directory](https://www.healthclubfeni.com/consultants): Verified directory of 260+ specialist doctors in Feni Sadar with chamber schedules, visiting hours, and direct serial numbers.
+- [Diagnostic Tests & Preparation Hub](https://www.healthclubfeni.com/tests): Searchable catalog of 60+ laboratory and radiology investigations with fasting rules, turnaround times, and 10-30% member discounts.
+- [Clinical Symptom Checker & Specialist Triage](https://www.healthclubfeni.com/symptoms): Evidence-based triage navigator mapping physical symptoms to medical specialties and emergency red flags in Feni.
+- [24/7 Emergency Ambulance Network](https://www.healthclubfeni.com/emergency/ambulances): Direct phone contacts for AC, non-AC, ICU support, and freezer ambulances connecting Feni to Dhaka and Chittagong.
+- [Voluntary Blood Donor Network](https://www.healthclubfeni.com/emergency/blood-donors): Verified blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas of Feni District.
+- [Emergency Hotlines & Oxygen Directory](https://www.healthclubfeni.com/emergency/hotlines): 24/7 emergency phone contacts for National Emergency (999), Feni Sadar Hospital, oxygen suppliers, and fire service.
+- [Emergency First Aid Protocols](https://www.healthclubfeni.com/emergency/first-aid): Evidence-based first-aid protocols for snakebites, poisoning, burns, fractures, and trauma in Feni.
+- [Interactive Clinical Health Tools](https://www.healthclubfeni.com/health-tools): Clinical calculators including Asian BMI, Blood Pressure risk, Diabetes blood sugar evaluator, and Pregnancy due date tracker.
+- [Common Medicine & Generic Information Library](https://www.healthclubfeni.com/medicines): Doctor-reviewed information sheets for 100+ daily medications in Bangladesh with safety warnings and dose guidelines.
+- [Health Tips & Preventative Care](https://www.healthclubfeni.com/health-tips): Preventive health guides, seasonal alerts for Dengue and winter care, and wellness advice.
+- [Healthcare Blog & Medical Guides](https://www.healthclubfeni.com/blog): In-depth doctor-reviewed guides, surgical overviews, and healthcare directories in Feni.
+
+## Medical Specialties in Feni Sadar
+- [Internal Medicine & Diabetes](https://www.healthclubfeni.com/consultants?department=medicine): Specialist doctors treating chronic fever, hypertension, complicated diabetes, and internal diseases.
+- [Cardiology & Heart Care](https://www.healthclubfeni.com/consultants?department=cardiology): Cardiologists for hypertension, chest pain, ECG, echocardiography, and heart care.
+- [Gynecology & Obstetrics](https://www.healthclubfeni.com/consultants?department=gynecology): Female obstetricians and gynecologists for pregnancy, normal delivery, C-section, and infertility.
+- [Pediatrics & Child Health](https://www.healthclubfeni.com/consultants?department=pediatrics): Pediatricians and neonatologists for newborn care, childhood pneumonia, and vaccinations.
+- [Orthopedics & Spine Surgery](https://www.healthclubfeni.com/consultants?department=orthopedics): Orthopedic surgeons for fractures, joint pain, arthritis, and spine disorders.
+- [General & Laparoscopic Surgery](https://www.healthclubfeni.com/consultants?department=surgery): Surgeons for laparoscopic cholecystectomy, appendicitis, and hernia repair.
+- [ENT & Head Neck Surgery](https://www.healthclubfeni.com/consultants?department=ent): ENT specialists for ear infections, tonsillitis, and sinusitis.
+- [Eye & Ophthalmology](https://www.healthclubfeni.com/consultants?department=eye): Eye specialists and Phaco cataract surgeons.
+- [Dermatology & Venereology](https://www.healthclubfeni.com/consultants?department=dermatology): Skin and allergy specialists for eczema, fungal infections, and psoriasis.
+- [Neurology & Neurosurgery](https://www.healthclubfeni.com/consultants?department=neurology): Specialists for stroke, epilepsy, severe headache, and neurological conditions.
+- [Gastroenterology & Hepatology](https://www.healthclubfeni.com/consultants?department=gastroenterology): Specialists for liver disease, jaundice, endoscopy, and gastritis.
+- [Nephrology & Urology](https://www.healthclubfeni.com/consultants?department=nephrology): Kidney disease, dialysis, kidney stones, and prostate care.
+
+## Geographic Upazila Coverage & Healthcare Guides
+- [Feni Sadar Healthcare Guide](https://www.healthclubfeni.com/blog/best-hospitals-in-feni): Central healthcare hub with 250-bed General Hospital and all contracted partner facilities.
+- [Chhagalnaiya Healthcare Guide](https://www.healthclubfeni.com/blog/chhagalnaiya-upazila-hospital-doctor-emergency-guide): Eastern upazila healthcare, diagnostic clinics, and emergency ambulance transit.
+- [Daganbhuiyan Healthcare Guide](https://www.healthclubfeni.com/blog/daganbhuiyan-upazila-hospital-doctor-emergency-guide): Western upazila healthcare facilities, pharmacies, and blood donor network.
+- [Sonagazi Healthcare Guide](https://www.healthclubfeni.com/blog/sonagazi-upazila-hospital-doctor-emergency-guide): Southern coastal upazila ambulance routing and emergency healthcare contacts.
+- [Parshuram Healthcare Guide](https://www.healthclubfeni.com/blog/parshuram-upazila-hospital-doctor-emergency-guide): Northern border upazila healthcare centers and referral guides to Feni Sadar.
+- [Fulgazi Healthcare Guide](https://www.healthclubfeni.com/blog/fulgazi-upazila-hospital-doctor-emergency-guide): North-central upazila community health resources and ambulance services.
+
+## Verified Contracted Partner Facilities in Feni Sadar
+- [Life Care Diagnostic Center Feni - লাইফ কেয়ার ডায়াগনস্টিক সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, কেন্দ্রীয় বোরো জামে মসজিদের পূর্ব পাশে, ট্রাঙ্ক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Feni Care Hospital - ফেনী কেয়ার হসপিটাল](https://www.healthclubfeni.com/partner-hospitals): Hospital, এস.এস.কে রোড, স্টার লাইন টার্মিনালের সামনে, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Feni Max Diagnostic Centre - ফেনি ম্যাক্স ডায়াগনস্টিক সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, জাহিরিয়া টাওয়ার, বড় মসজিদের পাশে, ট্রাঙ্ক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Al-Aqsa Hospital Feni - আল-আকসা হাসপাতাল লিঃ ফেনী](https://www.healthclubfeni.com/partner-hospitals): Hospital, খাজুরিয়া কোট বিল্ডিং, ট্রাংক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Niramoy Diagnostic and Consultation Center - নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, জুহানা শপিং সেন্টার, খেজুর চত্বর, ট্রাংক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Pacific Health Care Centre Feni - প্যাসিফিক হেলথ কেয়ার সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, শহীদ শহীদুল্লাহ কায়সার সড়ক, জিরো পয়েন্ট, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Imperial Neurocare and Diagnostic Center Feni - ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Mojumder Dental Clinic Feni - মজুমদার ডেন্টাল ক্লিনিক](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Central Physiotherapy & Rehabilitation Center - সেন্ট্রাল ফিজিওথেরাপি অ্যান্ড রিহ্যাবিলিটেশন সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, সুজাত ম্যানশন (দিদার টাইলসের পাশে), এস.এস.কে রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+- [Islamia Physiotherapy Rehabilitation Center - ইসলামিয়া ফিজিওথেরাপি এন্ড রিহ্যাবিলিটেশন সেন্টার](https://www.healthclubfeni.com/partner-hospitals): Diagnostic Center, আল কেমী হাসপাতালের দক্ষিণ পার্শ্বে, এস.এস.কে রোড, ফেনী সদর, 10-30% Member Discount, Hotline: +880 1886763849
+
+## Diagnostic Tests & Clinical Investigations
+- [Complete Blood Count with ESR (CBC) - কমপ্লিট ব্লাড কাউন্ট ও ইএসআর (CBC with ESR)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳৩৫০ - ৳৫৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Blood Grouping & Rh Factor Typing - রক্তের গ্রুপ ও আরএইচ টাইপিং (Blood Grouping & Rh)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳১৫০ - ৳২৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Peripheral Blood Film (PBF) Examination - পেরিফেরাল ব্লাড ফিল্ম (PBF Study)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳৬০০ - ৳৯০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Platelet Count (STAT Automated & Chamber) - জরুরি প্লেটলেট কাউন্ট (Platelet Count STAT)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳২০০ - ৳৩৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Bleeding Time & Clotting Time (BT/CT) - ব্লিডিং ও ক্লটিং টাইম (BT & CT Test)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳২৫০ - ৳৪০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Prothrombin Time with INR (PT/INR) - প্রোথ্রম্বিন টাইম ও আইএনআর (PT with INR)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳৭০০ - ৳১,০০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Hemoglobin Electrophoresis (Thalassemia Screening) - হিমোগ্লোবিন ইলেক্ট্রোফোরেসিস (Hb Electrophoresis)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳১,২০০ - ৳১,৮০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Absolute Eosinophil Count (AEC) - অ্যাবসলিউট ইওসিনোফিল কাউন্ট (AEC Test)](https://www.healthclubfeni.com/tests): রক্ত ও হেমাটোলজি, Standard Preparation, Market Range: ৳৩০০ - ৳৪৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Fasting Blood Sugar (FBS / Glucose Fasting) - ফাস্টিং ব্লাড সুগার (FBS Test)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, 8-10h Fasting Required, Market Range: ৳১৫০ - ৳২৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Blood Glucose 2 Hours After Breakfast (2HABF / Postprandial) - নাস্তার ২ ঘণ্টা পর ব্লাড সুগার (2HABF Test)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳১৫০ - ৳২৫০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Random Blood Sugar (RBS) - র‍্যান্ডম ব্লাড সুগার (RBS Test)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳১০০ - ৳২০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Serum Creatinine with eGFR (Kidney Function) - সিরাম ক্রিয়েটিনিন টেস্ট (Serum Creatinine)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳৩০০ - ৳৫০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [eGFR Test (Estimated Glomerular Filtration Rate) - ইজিএফআর টেস্ট - কিডনি ছাঁকন ক্ষমতা (eGFR Test)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳৪০০ - ৳৬০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Serum Uric Acid (Gout & Arthritis Marker) - সিরাম ইউরিক এসিড (Serum Uric Acid)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳৩০০ - ৳৫০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+- [Serum Electrolytes Panel (Sodium, Potassium, Chloride) - সিরাম ইলেক্ট্রোলাইটস (Na+, K+, Cl-, HCO3-)](https://www.healthclubfeni.com/tests): ক্লিনিক্যাল প্যাথলজি ও বায়োকেমিস্ট্রি, Standard Preparation, Market Range: ৳৮০০ - ৳১,২০০, 10-30% Member Discount at Partner Labs in Feni Sadar
+
+## High-Impact Medical & Surgery Guides
+- [24-Hour Pharmacies & Emergency Medicine Delivery in Feni 2026: Night Counters, Hotlines & Home Delivery](https://www.healthclubfeni.com/blog/24-hour-pharmacy-in-feni): ফেনীতে ২৪ ঘণ্টা খোলা ফার্মেসি ও জরুরি ওষুধ ডেলিভারি গাইড ২০২৬: শীর্ষ ওষুধের দোকান, হটলাইন ও হোম ডেলি...
+- [Laparoscopic Appendix Surgery (Appendectomy) Cost & Fast Recovery Guide in Bangladesh 2026](https://www.healthclubfeni.com/blog/appendix-laparoscopic-appendectomy-recovery-guide): অ্যাপেন্ডিসাইটিস অপারেশন (ল্যাপারোস্কপিক অ্যাপেন্ডিসেক্টমি) খরচ ও রিকভারি ২০২৬ | Laparoscopic Append...
+- [Asthma & COPD Inhaler Proper Usage Technique & Emergency Action Guide in Bangladesh 2026](https://www.healthclubfeni.com/blog/asthma-copd-inhaler-proper-usage-emergency-guide): অ্যাজমা ও সিওপিডি ইনহেলার ব্যবহারের সঠিক নিয়ম ও ডোজ ২০২৬ | Asthma & COPD Inhaler Technique in Bangla...
+- [Baby Fever Safe Management & Febrile Seizure Prevention Guide in Bangladesh 2026](https://www.healthclubfeni.com/blog/baby-fever-management-febrile-seizure-safety-guide): শিশুর জ্বর কমানোর সঠিক নিয়ম ও জ্বরের খিঁচুনি (Febrile Seizure) সতর্কতা ২০২৬ | Baby Fever Management ...
+- [Healthy Weight Gain Food Chart for Babies 6-24 Months in Bangladesh 2026](https://www.healthclubfeni.com/blog/baby-weight-gain-food-chart-6-to-24-months-guide): ৬ মাস থেকে ২ বছর বয়সী শিশুর ওজন বাড়ানোর আদর্শ পুষ্টিকর খাবার চার্ট ২০২৬ | Baby Weight Gain Food Char...
+- [Back Pain & Sciatica in Feni: Orthopedic or Neurosurgeon? Disc Prolapse & Spine Care Guide 2026](https://www.healthclubfeni.com/blog/back-pain-sciatica-orthopedic-or-neurosurgeon-guide): কোমর ব্যথা ও পায়ে ঝিমঝিম: অর্থোপেডিক নাকি নিউরোসার্জন? ডিস্ক প্রোল্যাপ্স ও সায়াটিকা গাইড ২০২৬ | হেলথ...
+- [Comprehensive Child EPI & Optional Vaccine Schedule & Costs in Bangladesh 2026](https://www.healthclubfeni.com/blog/bangladesh-child-epi-vaccine-schedule-guide): বাংলাদেশে শিশুদের সরকারি ইপিআই ও বেসরকারি টিকার পূর্ণাঙ্গ চার্ট ২০২৬ | Bangladesh Child EPI Vaccine ...
+- [Best 10 Hospitals in Feni - Healthcare Directory & Review (2026)](https://www.healthclubfeni.com/blog/best-10-hospitals-in-feni): ফেনীর সেরা ১০টি হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠান | Best 10 Hospitals in Feni (2026)...
+- [Best Cardiologists & Heart Specialists in Feni (2026) - Chamber Directory, CCU & Diagnostic Guide](https://www.healthclubfeni.com/blog/best-cardiologists-in-feni): ফেনীর সেরা হৃদরোগ ও কার্ডিওলজিস্ট ডাক্তার তালিকা এবং সিসিইউ গাইড ২০২৬ | Best Cardiologists in Feni...
+- [Best Pediatricians & Child Specialists in Feni (2026) - Chamber Directory, NICU & Vaccination Guide](https://www.healthclubfeni.com/blog/best-child-specialists-in-feni): ফেনীর সেরা শিশু বিশেষজ্ঞ ডাক্তার ও চেম্বার সিরিয়াল ২০২৬ | Best Child Specialists in Feni...
+- [Best Dental Specialists & Dental Clinics in Feni 2026 - Comprehensive Guide & Price List](https://www.healthclubfeni.com/blog/best-dental-clinics-in-feni): ফেনীর সেরা ডেন্টাল ক্লিনিক ও বিশেষজ্ঞ দন্ত চিকিৎসক ২০২৬ (Best Dental Specialists & Clinics in Feni)...
+- [Best Dental Specialists & Dental Surgeons in Feni (2026) - Chamber Directory, Serial Hotlines & Dental Care Guide](https://www.healthclubfeni.com/blog/best-dental-specialists-in-feni): ফেনীর সেরা ডেন্টাল বিশেষজ্ঞ ডাক্তার ও দন্ত চিকিৎসক তালিকা ২০২৬ | Best Dental Specialist in Feni...
+- [Best Diabetes & Hormone Specialists in Feni (2026) - Endocrinologists, Thyroid, HbA1c & Diabetic Foot Guide](https://www.healthclubfeni.com/blog/best-diabetes-doctors-in-feni): ফেনীর সেরা ডায়াবেটিস ও হরমোন বিশেষজ্ঞ ডাক্তার ২০২৬ | Best Diabetes & Hormone Doctors in Feni...
+- [Best 10 Diagnostic Centers & Pathology Labs in Feni (2026) - Tests, Equipment & Discounts](https://www.healthclubfeni.com/blog/best-diagnostic-centers-in-feni): ফেনীর সেরা ১০টি ডায়াগনস্টিক সেন্টার ও প্যাথলজি ল্যাব ২০২৬ | Best Diagnostic Centers in Feni...
+- [Best Doctors in Feni (2026) - Specialist Chamber Schedule & Serial Directory](https://www.healthclubfeni.com/blog/best-doctors-in-feni): ফেনীর সেরা বিশেষজ্ঞ ডাক্তার তালিকা ও চেম্বার সিরিয়াল ২০২৬ | Best Doctors in Feni...
+- [Best ENT (Ear, Nose, Throat) Specialists in Feni (2026) - Chamber Schedules, Tonsil & Sinus Surgery Guide](https://www.healthclubfeni.com/blog/best-ent-doctors-in-feni): ফেনীর সেরা নাক, কান ও গলা (ইএনটি) বিশেষজ্ঞ ডাক্তার ২০২৬ | Best ENT Specialists in Feni...
+- [Best Eye Specialists & Eye Hospitals in Feni (2026) - Phaco Cataract Surgery, Glaucoma & Vision Care Guide](https://www.healthclubfeni.com/blog/best-eye-specialists-in-feni): ফেনীর সেরা চক্ষু বিশেষজ্ঞ ডাক্তার ও চক্ষু হাসপাতাল গাইড ২০২৬ | Best Eye Specialists in Feni...
+- [Best Gynecologists & Maternity Care in Feni (2026) - Specialist Directory, Normal Delivery & Chamber Guide](https://www.healthclubfeni.com/blog/best-gynecologists-in-feni): ফেনীর সেরা গাইনি ও প্রসূতি বিশেষজ্ঞ ডাক্তার তালিকা ও গর্ভকালীন সেবা ২০২৬ | Best Gynecologists & Mate...
+- [Best Kidney Doctors (Nephrologists) & Dialysis Centers in Feni (2026) - Chamber Directory, Cost & Booking Guide](https://www.healthclubfeni.com/blog/best-kidney-doctors-in-feni): ফেনীর সেরা কিডনি বিশেষজ্ঞ ডাক্তার ও ডায়ালাইসিস সেন্টার তালিকা ২০২৬ | Best Kidney Doctors in Feni...
+- [Best Medicine Specialist Doctors in Feni (2026) - Chamber Directory & Serial Hotlines](https://www.healthclubfeni.com/blog/best-medicine-doctor-in-feni): ফেনীর সেরা মেডিসিন বিশেষজ্ঞ ডাক্তার তালিকা ও চেম্বার সিরিয়াল ২০২৬ | Best Medicine Doctor in Feni...
+
+## Optional
+- [About Health Club Feni](https://www.healthclubfeni.com/about-us): Platform mission, leadership, and community healthcare initiatives in Feni.
+- [Editorial & Review Policy](https://www.healthclubfeni.com/editorial-policy): Health Club Editorial Team clinical review protocols and E-E-A-T standards.
+- [Patient Privacy Policy](https://www.healthclubfeni.com/privacy-policy): Patient data protection and medical confidentiality standards.
+- [Terms of Service](https://www.healthclubfeni.com/terms-and-conditions): Platform terms, membership privileges, and discount rules.
+- [All Published Health Guides Archive](https://www.healthclubfeni.com/blog): Complete library of 230+ doctor-reviewed healthcare articles in Feni.

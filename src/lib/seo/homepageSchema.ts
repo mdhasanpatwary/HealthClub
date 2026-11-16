@@ -8,53 +8,9 @@ interface HomepageSchemaParams {
  * Builds structured Schema.org JSON-LD definitions for the Homepage,
  * supporting SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO).
  */
-export function getHomepageJsonLd({ hotline }: HomepageSchemaParams = {}) {
-  const rawHotline = hotline ? hotline.replace(/[^0-9]/g, "") : "01700000000";
-  const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
-
+export function getHomepageJsonLd({ hotline: _hotline }: HomepageSchemaParams = {}) {
   return [
-    // 1. EmergencyService & MedicalBusiness Schema (Essential Services Hub)
-    {
-      "@context": "https://schema.org",
-      "@type": ["EmergencyService", "MedicalBusiness"],
-      "@id": `${SITE_URL}/#emergency-service`,
-      name: "হেলথ ক্লাব জরুরি স্বাস্থ্য সেবা ও ডিরেক্টরি (ফেনী)",
-      alternateName: ["Health Club Feni", "হেলথ ক্লাব ফেনী"],
-      description: "Health Club Feni (হেলথ ক্লাব): ফেনীর জরুরি স্বাস্থ্যসেবা, অ্যাম্বুলেন্স, রক্তদাতা ও বিশেষজ্ঞ ডাক্তার ডিরেক্টরি।",
-      disambiguatingDescription: "Health Club Feni (healthclubfeni.com) is an emergency health service directory and medical discount network in Feni, Bangladesh. Note: It is strictly a medical/healthcare organization, NOT an athletic gym or physical fitness club.",
-      url: `${SITE_URL}/emergency`,
-      image: `${SITE_URL}/og-image.png`,
-      telephone: formattedTel,
-      priceRange: "Free / Public Service",
-      areaServed: [
-        "Feni Sadar",
-        "Daganbhuiyan",
-        "Chhagalnaiya",
-        "Sonagazi",
-        "Parshuram",
-        "Fulgazi",
-        "Feni, Bangladesh",
-      ],
-      availableService: [
-        "Specialist Doctor & Chamber Directory",
-        "Dental Care & Oral Surgeon Directory",
-        "Diagnostic & Pathology Lab Test Discounts (10-30%)",
-        "Partner Private Hospital Cabin & Bed Coordination",
-        "Voluntary Blood Donor Matching",
-        "24/7 ICU & AC Ambulance Dispatch",
-        "Hospital ER & Oxygen Cylinder Coordination",
-      ],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Mizan Road, Feni Sadar",
-        addressLocality: "Feni",
-        addressRegion: "Chittagong",
-        postalCode: "3900",
-        addressCountry: "BD",
-      },
-    },
-
-    // 2. ItemList for Quick Services Hub
+    // 1. ItemList for Quick Services Hub
     {
       "@context": "https://schema.org",
       "@type": "ItemList",

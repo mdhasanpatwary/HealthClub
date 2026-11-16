@@ -13,7 +13,7 @@ import { getPartnerReviewsAction } from "@/app/actions/reviewActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
-import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
+import { KNOWN_PARTNER_ALIASES, resolveCanonicalPartnerSlug } from "@/data/partnerSlugAliases";
 import {
   formatPartnerMetaTitle,
   formatPartnerMetaDescription,
@@ -24,7 +24,7 @@ export const revalidate = false;
 export const dynamicParams = true; // Allow newly added partners from admin to render on demand without rebuild
 
 
-// Pre-render all active partner hospital pages & aliases at build time
+// Pre-render all active canonical partner hospital pages at build time
 export async function generateStaticParams() {
   const partners = await getPartnersAction();
   const slugSet = new Set<string>();
@@ -35,22 +35,6 @@ export async function generateStaticParams() {
       if (canonical && canonical.trim().length > 2) {
         slugSet.add(canonical);
       }
-      if (p.slug && p.slug.trim().length > 2) {
-        slugSet.add(p.slug);
-      }
-      if (p.id && p.id.trim().length > 2) {
-        slugSet.add(p.id);
-      }
-    }
-  }
-
-  // Pre-render all partner aliases to eliminate on-demand serverless execution
-  for (const [alias, target] of Object.entries(KNOWN_PARTNER_ALIASES)) {
-    if (target && target.trim().length > 2) {
-      slugSet.add(target);
-    }
-    if (alias && alias.trim().length > 2) {
-      slugSet.add(alias);
     }
   }
 
@@ -73,6 +57,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     decodedParam = decodeURIComponent(slug);
   } catch {
     // keep as is
+  }
+
+  // 1. Direct alias check (e.g. non-canonical spelling or hyphen variants): immediate 308 permanent redirect
+  const aliasCanonical = resolveCanonicalPartnerSlug(decodedParam) || resolveCanonicalPartnerSlug(slug);
+  if (aliasCanonical && aliasCanonical !== decodedParam && aliasCanonical !== slug) {
+    permanentRedirect(`/partner-hospitals/${encodeURIComponent(aliasCanonical)}`);
   }
 
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {
@@ -100,11 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;
 
-  if (
-    canonicalSlug &&
-    decodedParam !== canonicalSlug &&
-    KNOWN_PARTNER_ALIASES[decodedParam] !== canonicalSlug
-  ) {
+  if (canonicalSlug && decodedParam !== canonicalSlug) {
     permanentRedirect(`/partner-hospitals/${encodeURIComponent(canonicalSlug)}`);
   }
 
@@ -212,6 +198,12 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
     // keep as is
   }
 
+  // 1. Direct alias check (e.g. non-canonical spelling or hyphen variants): immediate 308 permanent redirect
+  const aliasCanonical = resolveCanonicalPartnerSlug(decodedParam) || resolveCanonicalPartnerSlug(slug);
+  if (aliasCanonical && aliasCanonical !== decodedParam && aliasCanonical !== slug) {
+    permanentRedirect(`/partner-hospitals/${encodeURIComponent(aliasCanonical)}`);
+  }
+
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {
     permanentRedirect("/blog/feni-sadar-hospital-guide");
   }
@@ -237,11 +229,7 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
 
   const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;
 
-  if (
-    canonicalSlug &&
-    decodedParam !== canonicalSlug &&
-    KNOWN_PARTNER_ALIASES[decodedParam] !== canonicalSlug
-  ) {
+  if (canonicalSlug && decodedParam !== canonicalSlug) {
     permanentRedirect(`/partner-hospitals/${encodeURIComponent(canonicalSlug)}`);
   }
 

@@ -222,31 +222,39 @@ export function formatPartnerMetaTitle(partner: {
   category?: string;
 }): string {
   const cleanName = partner.name.trim();
-  let cleanNameEn = partner.nameEn?.trim() || "";
-
-  if (!cleanNameEn) {
-    const matchedDir = FENI_HOSPITALS_DIRECTORY.find(
-      (item) => item.partnerSlug === partner.slug || item.id === partner.id || item.nameBn === cleanName
-    );
-    cleanNameEn = matchedDir?.nameEn || "";
-  }
+  const matchedDir = FENI_HOSPITALS_DIRECTORY.find(
+    (item) => item.partnerSlug === partner.slug || item.id === partner.id || item.nameBn === cleanName
+  );
+  const cleanNameEn = partner.nameEn?.trim() || matchedDir?.nameEn || "";
 
   const shortEn = cleanNameEn
-    ? cleanNameEn.replace(/\s+Feni.*$/i, "").replace(/\s+(Hospital|Diagnostic Center|Clinic|Pharmacy).*$/i, "").trim()
+    ? cleanNameEn
+        .replace(/\s+Feni.*$/i, "")
+        .replace(/\s+(&|and)?\s*(Hospital|Diagnostic|Clinic|Rehabilitation|Center|Centre|Store|Stories|Mart|Consultation|Physiotherapy).*$/i, "")
+        .trim()
     : "Feni";
 
-  const partnerDisplayName = cleanName.startsWith("ফেনী") ? cleanName : `${cleanName} ফেনী`;
+  const shortBn =
+    matchedDir?.shortNameBn ||
+    cleanName
+      .replace(/(অ্যান্ড\s*ডায়াগনস্টিক\s*সেন্টার|ডায়াগনস্টিক\s*এন্ড\s*কনসালটেশন\s*সেন্টার|ডায়াগনস্টিক\s*এন্ড\s*কনসালটেশন\s*সেন্টার|ফিজিওথেরাপি\s*এন্ড\s*রিহ্যাবিলিটেশন\s*সেন্টার|ফিজিওথেরাপি\s*অ্যান্ড\s*রিহ্যাবিলিটেশন\s*সেন্টার).*$/i, "")
+      .trim();
 
-  const c1 = `${cleanName} | ${cleanNameEn || shortEn} [১০-৩০% ছাড়]`;
+  // 1. Full Bengali Name + English + [১০-৩০% ছাড়] (preferred when <= 60 chars)
+  const c1 = `${cleanName} | ${shortEn} [১০-৩০% ছাড়]`;
   if (c1.length <= 60) return c1;
 
-  const c2 = `${cleanName} | ${shortEn} [১০-৩০% ছাড়]`;
+  // 2. Shortened Bengali Name + English + [১০-৩০% ছাড়]
+  const bnDisplay = shortBn.startsWith("ফেনী") ? shortBn : `${shortBn} ফেনী`;
+  const c2 = `${bnDisplay} | ${shortEn} [১০-৩০% ছাড়]`;
   if (c2.length <= 60) return c2;
 
-  const c3 = `${cleanName} | ${shortEn} - ডাক্তার ও টেস্ট ফি`;
+  // 3. Shortened Bengali + English + টেস্ট ফি
+  const c3 = `${bnDisplay} | ${shortEn} - টেস্ট ফি`;
   if (c3.length <= 60) return c3;
 
-  return fitMetaTitle(`${partnerDisplayName} | ${shortEn} [১০-৩০% ছাড়]`, 60);
+  // 4. Concise fallback guaranteed <= 60 chars
+  return `${bnDisplay} | ${shortEn}`.slice(0, 60);
 }
 
 /**

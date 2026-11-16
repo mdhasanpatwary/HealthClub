@@ -126,19 +126,24 @@ export default async function EmergencyHotlinesPage() {
       ],
     },
 
-    // 2. EmergencyService Schema
+    // 2. MedicalWebPage Schema
     {
       "@context": "https://schema.org",
-      "@type": ["EmergencyService", "MedicalBusiness", "LocalBusiness"],
+      "@type": ["MedicalWebPage", "CollectionPage"],
+      "@id": `${SITE_URL}/emergency/hotlines#webpage`,
       name: "ফেনী জরুরি হটলাইন ও মেডিকেল হেল্পলাইন ডিরেক্টরি",
       alternateName: "Emergency Hotlines & Medical Helplines in Feni",
       url: `${SITE_URL}/emergency/hotlines`,
-      logo: `${SITE_URL}/images/member-card-logo.webp`,
       description: "24/7 verified emergency medical helpline directory in Feni, Bangladesh: 250-bed Sadar Hospital ER, oxygen cylinders, blood banks, fire service, and national 999 hotline.",
-      areaServed: "Feni, Bangladesh",
-      telephone: formattedTel,
-      priceRange: "Free / Public Emergency Hotline",
-      openingHours: "Mo-Su 00:00-23:59",
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      about: {
+        "@type": "Service",
+        name: "Emergency Medical Hotlines & Hospital Helplines in Feni",
+        serviceType: "Emergency Helpdesk",
+        areaServed: "Feni, Bangladesh",
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["#hotlines-summary", "#hotlines-bluf", "#emergency-faq-heading"],
@@ -153,14 +158,8 @@ export default async function EmergencyHotlinesPage() {
       itemListElement: hotlines.map((hotline, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "EmergencyService",
-          name: hotline.titleBn || hotline.titleEn,
-          telephone: hotline.phone,
-          description: hotline.descriptionBn || hotline.titleBn,
-          areaServed: "Feni, Bangladesh",
-          openingHours: "Mo-Su 00:00-24:00",
-        },
+        name: hotline.titleBn || hotline.titleEn,
+        description: hotline.descriptionBn || `${hotline.titleBn} - Hotline: ${hotline.phone}`,
       })),
     },
 

@@ -369,9 +369,7 @@ export function generateDoctorJsonLd(
         serviceType: doctor.department || doctor.specialty,
         description: `${doctor.name} (${doctor.degrees}) কর্তৃক ${doctor.specialty} বিশেষজ্ঞ চিকিৎসা ও স্বাস্থ্য পরামর্শ সেবা। চেম্বার: ${doctor.chamberName}, ${doctor.chamberAddress}। রোগী দেখার সময়: ${doctor.visitingDays} (${doctor.visitingHours})।`,
         provider: {
-          "@type": "Physician",
-          name: doctor.name,
-          url: profileUrl,
+          "@id": `${profileUrl}#physician`,
         },
         areaServed: "Feni District, Bangladesh",
         ...(numericFee
@@ -389,8 +387,9 @@ export function generateDoctorJsonLd(
                     : "https://schema.org/OutOfStock",
                 validFrom: "2026-01-01",
                 seller: {
-                  "@type": "MedicalOrganization",
+                  "@type": "Organization",
                   name: hospitalAffiliationName,
+                  ...(partnerUrl ? { url: partnerUrl } : {}),
                 },
               },
             }
@@ -432,8 +431,7 @@ export function generateDoctorJsonLd(
       "@id": `${profileUrl}#physician`,
     },
     about: {
-      "@type": "Physician",
-      name: doctor.name,
+      "@id": `${profileUrl}#physician`,
     },
     aspect: [
       "Consultation",

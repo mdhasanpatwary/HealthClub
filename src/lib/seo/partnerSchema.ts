@@ -328,7 +328,7 @@ export function generatePartnerJsonLd({
             new Set(doctors.map((d) => d.specialty).filter(Boolean))
           ),
           employee: doctors.map((doc) => ({
-            "@type": "Physician",
+            "@type": "Person",
             name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
             jobTitle: doc.specialty,
             url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,

@@ -1,5 +1,6 @@
 import { collectLlmsKnowledgeData } from "./llmsDataCollector";
 import {
+  formatStrictLlmsTxt,
   formatHeaderSection,
   formatGeographicSection,
   formatCoreServicesSection,
@@ -20,27 +21,12 @@ import {
 import { LlmsKnowledgeData } from "./llmsTypes";
 
 /**
- * Generates concise, high-density curated summary markdown for /llms.txt.
- * Target: Low token friction for AI web scrapers (GPTBot, PerplexityBot, ClaudeBot, etc.)
+ * Generates strictly specification-compliant curated index markdown for /llms.txt (per llmstxt.org).
+ * Target: Clean machine-parsable Markdown for AI agents and zero audit issues on Semrush.
  */
 export async function generateLlmsTxt(cachedData?: LlmsKnowledgeData): Promise<string> {
   const data = cachedData || (await collectLlmsKnowledgeData());
-
-  let output = "";
-  output += formatHeaderSection(false);
-  output += formatGeographicSection();
-  output += formatCoreServicesSection();
-  output += formatPartnersSection(data.partners, false);
-  output += formatEnglishHealthcareIndexSection();
-  output += formatDiagnosticTestsSection(data.tests, false);
-  output += formatSymptomsSection(data.symptoms, false);
-  output += formatFirstAidSection(data.firstAidProtocols, false);
-  output += formatDoctorsSection(data.doctors, false);
-  output += formatEmergencySection(data.ambulances, data.bloodDonors, false);
-  output += formatDirectAnswersSection();
-  output += formatCanonicalRoutesSection(data.blogPosts, false);
-
-  return output;
+  return formatStrictLlmsTxt(data);
 }
 
 /**

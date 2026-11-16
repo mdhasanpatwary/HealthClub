@@ -99,7 +99,7 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
       "@type": "DiagnosticLab",
       name: "ইমপেরিয়াল নিউরোকেয়ার ডায়াগনস্টিক (Imperial Neurocare, Feni)",
       alternateName: "Imperial Neurocare",
-      url: `${SITE_URL}/partner-hospitals/imperial-neurocare-feni`,
+      url: `${SITE_URL}/partner-hospitals/imperial-neurocare-and-diagnostic-center`,
       address: {
         "@type": "PostalAddress",
         streetAddress: "শহীদ শহীদুল্লা কায়সার সড়ক",

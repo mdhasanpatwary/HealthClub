@@ -156,12 +156,15 @@ export function generateConsultantsDirectoryJsonLd(options: {
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": ["MedicalWebPage", "CollectionPage"],
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: "ফেনী ডাক্তার তালিকা ও সিরিয়াল বুকিং ডিরেক্টরি",
       description: "ফেনীর সকল হাসপাতালের বিশেষজ্ঞ ডাক্তারদের তালিকা, চেম্বার শিডিউল, রোগী দেখার সময়সূচী এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।",
       inLanguage: ["bn-BD", "en-US"],
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: [
@@ -183,19 +186,6 @@ export function generateConsultantsDirectoryJsonLd(options: {
     },
     {
       "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      name: "Health Club Specialist Doctors Network",
-      url: pageUrl,
-      description: "Directory of specialist doctors, consultants, chamber schedules, and appointment serial booking in Feni, Bangladesh.",
-      areaServed: "Feni, Bangladesh",
-      medicalSpecialty: [
-        "Psychiatry", "Medicine", "Gastroenterology", "Vascular Surgery",
-        "Orthopaedics", "Nephrology", "Hepatology", "Rheumatology",
-        "Nutrition", "Gynaecology", "Pediatrics", "Cardiology",
-      ],
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqItems.map((faq) => ({
         "@type": "Question",
@@ -213,24 +203,8 @@ export function generateConsultantsDirectoryJsonLd(options: {
       itemListElement: doctors.slice(0, 20).map((doc, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "Physician",
-          name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
-          image: doc.imageUrl || `${SITE_URL}/og-image.png`,
-          medicalSpecialty: doc.specialty,
-          jobTitle: doc.designation,
-          telephone: doc.serialPhone,
-          worksFor: {
-            "@type": "MedicalOrganization",
-            name: doc.chamberName,
-          },
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: doc.chamberAddress,
-            addressLocality: "Feni",
-            addressCountry: "BD",
-          },
-        },
+        name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
+        url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
       })),
     },
   ];
@@ -250,12 +224,21 @@ export function generateConsultantDepartmentJsonLd(options: {
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": ["MedicalWebPage", "CollectionPage"],
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: deptSeo.metaTitleBn,
       description: deptSeo.metaDescriptionBn,
       inLanguage: ["bn-BD", "en-US"],
+      about: {
+        "@type": "MedicalSpecialty",
+        name: deptSeo.nameEn,
+        alternateName: deptSeo.nameBn,
+        relevantSpecialty: deptSeo.medicalSpecialtySchema,
+      },
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: [
@@ -278,22 +261,6 @@ export function generateConsultantDepartmentJsonLd(options: {
     },
     {
       "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      name: `${deptSeo.nameBn} - হেলথ ক্লাব ফেনী`,
-      url: pageUrl,
-      description: deptSeo.metaDescriptionBn,
-      areaServed: {
-        "@type": "City",
-        name: "Feni",
-        containedInPlace: {
-          "@type": "Country",
-          name: "Bangladesh",
-        },
-      },
-      medicalSpecialty: deptSeo.medicalSpecialtySchema,
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: highDensityFaqs.map((faq) => ({
         "@type": "Question",
@@ -311,24 +278,8 @@ export function generateConsultantDepartmentJsonLd(options: {
       itemListElement: deptDoctors.slice(0, 15).map((doc, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "Physician",
-          name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
-          image: doc.imageUrl || `${SITE_URL}/og-image.png`,
-          medicalSpecialty: doc.specialty,
-          jobTitle: doc.designation,
-          telephone: doc.serialPhone,
-          worksFor: {
-            "@type": "MedicalOrganization",
-            name: doc.chamberName,
-          },
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: doc.chamberAddress,
-            addressLocality: "Feni",
-            addressCountry: "BD",
-          },
-        },
+        name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
+        url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
       })),
     },
   ];
@@ -348,12 +299,19 @@ export function generateConsultantLocationJsonLd(options: {
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": ["MedicalWebPage", "CollectionPage"],
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: upzSeo.metaTitleBn,
       description: upzSeo.metaDescriptionBn,
       inLanguage: ["bn-BD", "en-US"],
+      spatialCoverage: {
+        "@type": "Place",
+        name: `${upzSeo.nameEn}, Feni, Bangladesh`,
+      },
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: [
@@ -375,15 +333,6 @@ export function generateConsultantLocationJsonLd(options: {
     },
     {
       "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      name: `${upzSeo.nameBn} ডাক্তার ও চেম্বার ডিরেক্টরি - হেলথ ক্লাব`,
-      url: pageUrl,
-      description: upzSeo.metaDescriptionBn,
-      areaServed: upzSeo.nameEn,
-      medicalSpecialty: ["General Medicine", "Cardiology", "Gynaecology", "Pediatrics", "Orthopaedics"],
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: highDensityFaqs.map((faq) => ({
         "@type": "Question",
@@ -401,16 +350,8 @@ export function generateConsultantLocationJsonLd(options: {
       itemListElement: doctors.slice(0, 15).map((doc, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        item: {
-          "@type": "Physician",
-          name: doc.name,
-          medicalSpecialty: doc.specialty,
-          telephone: doc.serialPhone,
-          worksFor: {
-            "@type": "MedicalOrganization",
-            name: doc.chamberName,
-          },
-        },
+        name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
+        url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
       })),
     },
   ];

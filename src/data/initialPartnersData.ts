@@ -20,7 +20,7 @@ export const initialPartners: Partner[] = [
   },
   {
     id: "p_6fbae352-2681-4737-a295-5f6d794a341e",
-    slug: "imperial-neurocare-diagnostic-center",
+    slug: "imperial-neurocare-and-diagnostic-center",
     name: "ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার",
     category: "diagnostic",
     address: "ফেনী কেন্দ্রীয় বোরো জামে মসজিদ মার্কেট ২য় তলা, ট্রাঙ্ক রোড-ফেনী।",
@@ -111,7 +111,7 @@ export const initialPartners: Partner[] = [
   },
   {
     id: "p_9abc5886-459d-43a7-8d26-52d51ac9589c",
-    slug: "mojumder-dental-clinic",
+    slug: "mazumder-dental-clinic",
     name: "মজুমদার ডেন্টাল ক্লিনিক",
     category: "hospital",
     address: "জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী।",

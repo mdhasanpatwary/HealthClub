@@ -11,7 +11,26 @@ export interface JsonLdProps {
  * structured data injection for Google Search & Discover indexers.
  */
 export default function JsonLd({ data, id }: JsonLdProps) {
-  const sanitizedJson = JSON.stringify(data).replace(/</g, "\\u003c");
+  let normalizedData = data;
+
+  if (Array.isArray(data)) {
+    // When multiple schema entities are passed as an array, wrap them in a standard
+    // Schema.org @graph root object. This prevents SEMrush/Google "top-level array"
+    // syntax/parsing errors while preserving all structured knowledge graph entities.
+    normalizedData = {
+      "@context": "https://schema.org",
+      "@graph": data.map((item) => {
+        if (item && typeof item === "object" && "@context" in item) {
+          const rest = { ...(item as Record<string, unknown>) };
+          delete rest["@context"];
+          return rest;
+        }
+        return item;
+      }),
+    };
+  }
+
+  const sanitizedJson = JSON.stringify(normalizedData).replace(/</g, "\\u003c");
 
   return (
     <script

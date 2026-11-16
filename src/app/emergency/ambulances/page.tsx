@@ -130,27 +130,24 @@ export default async function EmergencyAmbulancesPage() {
       ],
     },
 
-    // 2. EmergencyService Schema
+    // 2. MedicalWebPage Schema
     {
       "@context": "https://schema.org",
-      "@type": ["EmergencyService", "MedicalBusiness", "LocalBusiness"],
+      "@type": ["MedicalWebPage", "CollectionPage"],
+      "@id": `${pageCanonicalUrl}#webpage`,
       name: "ফেনী ২৪/৭ জরুরি অ্যাম্বুলেন্স সার্ভিস ও ড্রাইভার নেটওয়ার্ক",
       alternateName: "24/7 Emergency Ambulance Service in Feni",
       url: pageCanonicalUrl,
-      logo: `${SITE_URL}/images/member-card-logo.webp`,
       description: "24/7 emergency ICU, AC, non-AC, and freezing mortuary ambulance driver directory and hospital emergency transport hotline in Feni Sadar and highways.",
-      areaServed: [
-        "Feni Sadar",
-        "Daganbhuiyan",
-        "Chhagalnaiya",
-        "Sonagazi",
-        "Parshuram",
-        "Fulgazi",
-        "Dhaka-Chittagong Highway",
-      ],
-      telephone: formattedTel,
-      priceRange: "Market Standard / Direct Negotiation",
-      openingHours: "Mo-Su 00:00-23:59",
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      about: {
+        "@type": "Service",
+        name: "Emergency Ambulance Dispatch and Transport in Feni",
+        serviceType: "Ambulance",
+        areaServed: "Feni, Bangladesh",
+      },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["#ambulance-summary", "#ambulance-bluf", "#emergency-faq-heading"],
@@ -165,14 +162,8 @@ export default async function EmergencyAmbulancesPage() {
       itemListElement: approvedAmbulances.map((amb, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "EmergencyService",
-          name: amb.name,
-          telephone: amb.phone,
-          description: `${amb.type} Ambulance Service in ${amb.location}`,
-          areaServed: amb.location,
-          openingHours: "Mo-Su 00:00-24:00",
-        },
+        name: `${amb.name} (${amb.type} অ্যাম্বুলেন্স)`,
+        description: `${amb.type} Ambulance Service in ${amb.location} - Hotline: ${amb.phone}`,
       })),
     },
 

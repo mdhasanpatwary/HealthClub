@@ -119,7 +119,8 @@ export default async function MembershipPage() {
           },
           "publisher": {
             "@type": "Organization",
-            "name": "Health Club"
+            "name": "Health Club",
+            "url": SITE_URL
           }
         },
         {
@@ -138,7 +139,8 @@ export default async function MembershipPage() {
           },
           "publisher": {
             "@type": "Organization",
-            "name": "Health Club"
+            "name": "Health Club",
+            "url": SITE_URL
           }
         },
         {
@@ -157,7 +159,8 @@ export default async function MembershipPage() {
           },
           "publisher": {
             "@type": "Organization",
-            "name": "Health Club"
+            "name": "Health Club",
+            "url": SITE_URL
           }
         }
       ],

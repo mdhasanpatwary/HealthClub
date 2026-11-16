@@ -129,7 +129,7 @@ async function main() {
 
   const partners = [
     { id: "life-care-diagnostic-center", name: "লাইফ কেয়ার ডায়াগনস্টিক সেন্টার", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
-    { id: "imperial-neurocare-diagnostic-center", name: "ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
+    { id: "imperial-neurocare-and-diagnostic-center", name: "ইম্পেরিয়াল নিউরোকেয়ার অ্যান্ড ডায়াগনস্টিক সেন্টার", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
     { id: "নিরাময়-ডায়াগনস্টিক-এন্ড-কনসালটেশন-সেন্টার", name: "নিরাময় ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
     { id: "m-rahaman-medical-stories", name: "এম রহমান মেডিকেল স্টোর", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
     { id: "ফেনী-কেয়ার-হসপিটাল", name: "ফেনী কেয়ার হসপিটাল", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },

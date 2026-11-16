@@ -136,6 +136,7 @@ export default async function EmergencyPage() {
       alternateName: "24/7 Emergency Services Hub in Feni",
       url: `${SITE_URL}/emergency`,
       logo: `${SITE_URL}/images/member-card-logo.webp`,
+      image: `${SITE_URL}/og-image.png`,
       description: "24/7 emergency medical assistance directory in Feni, Bangladesh: voluntary blood donors, ICU ambulances, oxygen cylinder delivery, and hospital ER hotlines.",
       areaServed: [
         "Feni Sadar",
@@ -148,12 +149,19 @@ export default async function EmergencyPage() {
       ],
       geo: {
         "@type": "GeoCoordinates",
-        latitude: "23.0159",
-        longitude: "91.3976",
+        latitude: 23.0159,
+        longitude: 91.3976,
       },
-      openingHours: "Mo-Su 00:00-23:59",
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "00:00",
+          closes: "23:59",
+        },
+      ],
       telephone: formattedTel,
-      priceRange: "Free / Public Service",
+      priceRange: "৳",
       availableService: [
         "Voluntary Blood Donor Matching",
         "24/7 Ambulance Dispatch",
@@ -178,14 +186,8 @@ export default async function EmergencyPage() {
       itemListElement: approvedAmbulances.map((amb, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "EmergencyService",
-          name: amb.name,
-          telephone: amb.phone,
-          description: `${amb.type} Ambulance Service in ${amb.location}`,
-          areaServed: amb.location,
-          openingHours: "Mo-Su 00:00-24:00",
-        },
+        name: `${amb.name} (${amb.type} অ্যাম্বুলেন্স)`,
+        description: `${amb.type} Ambulance Service in ${amb.location} - Hotline: ${amb.phone}`,
       })),
     },
 
@@ -197,13 +199,8 @@ export default async function EmergencyPage() {
       itemListElement: hotlines.map((hotline, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "EmergencyService",
-          name: hotline.titleBn,
-          telephone: hotline.phone,
-          description: hotline.descriptionBn || hotline.titleBn,
-          areaServed: "Feni, Bangladesh",
-        },
+        name: hotline.titleBn,
+        description: hotline.descriptionBn || `${hotline.titleBn} - Hotline: ${hotline.phone}`,
       })),
     },
 

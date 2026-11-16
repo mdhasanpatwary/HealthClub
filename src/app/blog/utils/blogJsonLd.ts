@@ -240,17 +240,10 @@ export function generateBlogJsonLd(
       itemListElement: allDoctors.map((doc, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        item: {
-          "@type": "Physician",
-          name: doc.nameBn,
-          medicalSpecialty: doc.specialtyBn,
-          description: `${doc.designationBn}, ${doc.degreesBn}`,
-          ...(getFirstPhone(doc.serialPhone) ? { telephone: getFirstPhone(doc.serialPhone) } : {}),
-          address: getFeniAddress(doc.chamberAddressBn),
-          url: doc.consultantProfileUrl
-            ? `${SITE_URL}${doc.consultantProfileUrl}`
-            : `${SITE_URL}/consultants/${doc.id}`,
-        },
+        name: doc.nameBn,
+        url: doc.consultantProfileUrl
+          ? `${SITE_URL}${doc.consultantProfileUrl}`
+          : `${SITE_URL}/consultants/${doc.id}`,
       })),
     });
   }
@@ -266,15 +259,8 @@ export function generateBlogJsonLd(
       itemListElement: post.diagnosticCenters.map((diag) => ({
         "@type": "ListItem",
         position: diag.rank,
-        item: {
-          "@type": "DiagnosticLab",
-          name: diag.nameBn,
-          description: diag.descriptionBn || (diag as unknown as { taglineBn?: string }).taglineBn || post.excerptBn,
-          ...(getFirstPhone(diag.phone || (diag as unknown as { contactHotline?: string }).contactHotline)
-            ? { telephone: getFirstPhone(diag.phone || (diag as unknown as { contactHotline?: string }).contactHotline) }
-            : {}),
-          url: getFacilityUrl(diag.partnerStatus, diag.partnerProfileSlug, pageUrl),
-        },
+        name: diag.nameBn,
+        url: getFacilityUrl(diag.partnerStatus, diag.partnerProfileSlug, pageUrl),
       })),
     });
   }

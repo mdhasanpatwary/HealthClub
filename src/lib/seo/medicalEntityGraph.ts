@@ -187,7 +187,7 @@ export function buildMedicalTestSchema(
       },
       seller: options?.partnerName
         ? {
-            "@type": "MedicalBusiness",
+            "@type": "Organization",
             name: options.partnerName,
           }
         : undefined,

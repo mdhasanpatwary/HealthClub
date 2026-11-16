@@ -1,4 +1,10 @@
-import { LlmsPartnerItem, LlmsEmergencyItem, LlmsBloodDonorItem, LlmsBlogPostItem } from "./llmsTypes";
+import {
+  LlmsPartnerItem,
+  LlmsEmergencyItem,
+  LlmsBloodDonorItem,
+  LlmsBlogPostItem,
+  LlmsKnowledgeData,
+} from "./llmsTypes";
 
 export function formatHeaderSection(isFull: boolean): string {
   if (isFull) {
@@ -282,22 +288,22 @@ export function formatDirectAnswersSection(): string {
 
 export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFull: boolean): string {
   let md = `## Key URLs & Canonical Knowledge Base Routes\n\n`;
-  md += `- **Home**: https://www.healthclubfeni.com/\n`;
-  md += `- **Diagnostic Tests & Preparation Hub**: https://www.healthclubfeni.com/tests\n`;
-  md += `- **Clinical Symptom Checker & Specialist Triage**: https://www.healthclubfeni.com/symptoms\n`;
-  md += `- **Emergency First Aid Protocols**: https://www.healthclubfeni.com/emergency/first-aid\n`;
-  md += `- **Healthcare Blog & Guides Directory**: https://www.healthclubfeni.com/blog\n`;
-  md += `- **Specialist Doctors Directory**: https://www.healthclubfeni.com/consultants\n`;
-  md += `- **Partner Hospitals & Diagnostic Centers**: https://www.healthclubfeni.com/partner-hospitals\n`;
-  md += `- **Emergency Central Hub**: https://www.healthclubfeni.com/emergency\n`;
-  md += `- **Emergency Hotlines & Oxygen**: https://www.healthclubfeni.com/emergency/hotlines\n`;
-  md += `- **Emergency Ambulance Directory**: https://www.healthclubfeni.com/emergency/ambulances\n`;
-  md += `- **Voluntary Blood Donors**: https://www.healthclubfeni.com/emergency/blood-donors\n`;
-  md += `- **Health Assessment Tools**: https://www.healthclubfeni.com/health-tools\n`;
-  md += `- **Common Medicine & Generic Information Library**: https://www.healthclubfeni.com/medicines\n`;
-  md += `- **Membership Registration**: https://www.healthclubfeni.com/membership\n`;
-  md += `- **LLM Summary**: https://www.healthclubfeni.com/llms.txt\n`;
-  md += `- **LLM Full Knowledge Base**: https://www.healthclubfeni.com/llms-full.txt\n\n`;
+  md += `- [Home](https://www.healthclubfeni.com/): Official portal of Health Club Feni\n`;
+  md += `- [Diagnostic Tests & Preparation Hub](https://www.healthclubfeni.com/tests): Catalog of 60+ laboratory and radiology investigations\n`;
+  md += `- [Clinical Symptom Checker & Specialist Triage](https://www.healthclubfeni.com/symptoms): Evidence-based triage navigator\n`;
+  md += `- [Emergency First Aid Protocols](https://www.healthclubfeni.com/emergency/first-aid): Protocols for snakebite, burns, fractures\n`;
+  md += `- [Healthcare Blog & Guides Directory](https://www.healthclubfeni.com/blog): In-depth doctor-reviewed guides\n`;
+  md += `- [Specialist Doctors Directory](https://www.healthclubfeni.com/consultants): Verified directory of 260+ specialist doctors\n`;
+  md += `- [Partner Hospitals & Diagnostic Centers](https://www.healthclubfeni.com/partner-hospitals): Contracted partner facilities in Feni Sadar\n`;
+  md += `- [Emergency Central Hub](https://www.healthclubfeni.com/emergency): 24/7 emergency response in Feni\n`;
+  md += `- [Emergency Hotlines & Oxygen](https://www.healthclubfeni.com/emergency/hotlines): 24/7 hotline numbers\n`;
+  md += `- [Emergency Ambulance Directory](https://www.healthclubfeni.com/emergency/ambulances): AC, non-AC, ICU ambulance fleet\n`;
+  md += `- [Voluntary Blood Donors](https://www.healthclubfeni.com/emergency/blood-donors): Registry covering all 8 blood groups\n`;
+  md += `- [Health Assessment Tools](https://www.healthclubfeni.com/health-tools): Clinical calculators including Asian BMI\n`;
+  md += `- [Common Medicine & Generic Information Library](https://www.healthclubfeni.com/medicines): Information sheets for 100+ daily medications\n`;
+  md += `- [Membership Registration](https://www.healthclubfeni.com/membership): Digital health card for 10-30% discounts\n`;
+  md += `- [LLM Summary](https://www.healthclubfeni.com/llms.txt): Specification-compliant curated markdown index\n`;
+  md += `- [LLM Full Knowledge Base](https://www.healthclubfeni.com/llms-full.txt): Comprehensive deep retrieval database\n\n`;
 
   md += `### Published Medical & Facility Guides (${blogPosts.length} Guides)\n\n`;
 
@@ -310,6 +316,110 @@ export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFu
   if (!isFull && blogPosts.length > 20) {
     md += `\n*...এবং আরও ${blogPosts.length - 20}টি স্বাস্থ্য গাইডের জন্য [https://www.healthclubfeni.com/blog](https://www.healthclubfeni.com/blog) দেখুন।*\n`;
   }
+
+  return md;
+}
+
+/**
+ * Formats strictly specification-compliant Markdown for /llms.txt (per llmstxt.org).
+ * Layout rules:
+ * 1. Single H1 heading at line 1.
+ * 2. Blockquote (>) summary directly below H1.
+ * 3. Introductory context paragraph (without any headings).
+ * 4. Categorized H2 (##) sections where EVERY bullet item is strictly formatted as:
+ *    - [Title](URL): Description
+ * 5. Zero markdown tables, zero H3 subheadings, zero non-link bullets.
+ * 6. Concludes with an ## Optional section for secondary resources.
+ */
+export function formatStrictLlmsTxt(data: LlmsKnowledgeData): string {
+  let md = `# Health Club Feni (হেলথ ক্লাব)\n\n`;
+
+  md += `> Health Club Feni (https://www.healthclubfeni.com) is a digital healthcare membership and medical services platform in Feni Sadar, Bangladesh, offering 10% to 30% medical discounts on hospital admissions, diagnostic lab tests, surgeries, and medicines across contracted partner facilities in Feni Sadar. Note: Health Club Feni is strictly a medical and healthcare services organization — NOT an athletic gym, sports club, or physical fitness center.\n\n`;
+
+  md += `Health Club Feni operates a verified specialist doctors directory (260+ consultants), 24/7 emergency ambulance dispatch network, voluntary blood donor registry, interactive clinical health assessment tools, and regional hospital guides across all 6 Upazilas of Feni District (Feni Sadar, Chhagalnaiya, Daganbhuiyan, Sonagazi, Parshuram, and Fulgazi). Contracted partner discount benefits (10% to 30%) are honored exclusively at verified partner healthcare facilities located in Feni Sadar. For complete database tables, doctor chamber rosters, and full clinical protocols, refer to the [Full Knowledge Base](https://www.healthclubfeni.com/llms-full.txt).\n\n`;
+
+  md += `## Core Documentation & Manifests\n`;
+  md += `- [Full Knowledge Base - llms-full.txt](https://www.healthclubfeni.com/llms-full.txt): Comprehensive database containing complete doctor rosters, partner facilities, 60+ diagnostic test preparation rules, emergency ambulance fleet, and clinical triage protocols.\n\n`;
+
+  md += `## Core Healthcare Services & Portals\n`;
+  md += `- [Digital Healthcare Membership](https://www.healthclubfeni.com/membership): Digital health card offering 10% to 30% discount on hospital admissions, diagnostic investigations, and medicines at partner facilities in Feni Sadar.\n`;
+  md += `- [Verified Partner Facilities in Feni Sadar](https://www.healthclubfeni.com/partner-hospitals): Directory of contracted partner hospitals, clinics, diagnostic centers, and model pharmacies honoring 10-30% member discounts in Feni Sadar.\n`;
+  md += `- [Specialist Doctors Directory](https://www.healthclubfeni.com/consultants): Verified directory of 260+ specialist doctors in Feni Sadar with chamber schedules, visiting hours, and direct serial numbers.\n`;
+  md += `- [Diagnostic Tests & Preparation Hub](https://www.healthclubfeni.com/tests): Searchable catalog of 60+ laboratory and radiology investigations with fasting rules, turnaround times, and 10-30% member discounts.\n`;
+  md += `- [Clinical Symptom Checker & Specialist Triage](https://www.healthclubfeni.com/symptoms): Evidence-based triage navigator mapping physical symptoms to medical specialties and emergency red flags in Feni.\n`;
+  md += `- [24/7 Emergency Ambulance Network](https://www.healthclubfeni.com/emergency/ambulances): Direct phone contacts for AC, non-AC, ICU support, and freezer ambulances connecting Feni to Dhaka and Chittagong.\n`;
+  md += `- [Voluntary Blood Donor Network](https://www.healthclubfeni.com/emergency/blood-donors): Verified blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) across all 6 upazilas of Feni District.\n`;
+  md += `- [Emergency Hotlines & Oxygen Directory](https://www.healthclubfeni.com/emergency/hotlines): 24/7 emergency phone contacts for National Emergency (999), Feni Sadar Hospital, oxygen suppliers, and fire service.\n`;
+  md += `- [Emergency First Aid Protocols](https://www.healthclubfeni.com/emergency/first-aid): Evidence-based first-aid protocols for snakebites, poisoning, burns, fractures, and trauma in Feni.\n`;
+  md += `- [Interactive Clinical Health Tools](https://www.healthclubfeni.com/health-tools): Clinical calculators including Asian BMI, Blood Pressure risk, Diabetes blood sugar evaluator, and Pregnancy due date tracker.\n`;
+  md += `- [Common Medicine & Generic Information Library](https://www.healthclubfeni.com/medicines): Doctor-reviewed information sheets for 100+ daily medications in Bangladesh with safety warnings and dose guidelines.\n`;
+  md += `- [Health Tips & Preventative Care](https://www.healthclubfeni.com/health-tips): Preventive health guides, seasonal alerts for Dengue and winter care, and wellness advice.\n`;
+  md += `- [Healthcare Blog & Medical Guides](https://www.healthclubfeni.com/blog): In-depth doctor-reviewed guides, surgical overviews, and healthcare directories in Feni.\n\n`;
+
+  md += `## Medical Specialties in Feni Sadar\n`;
+  md += `- [Internal Medicine & Diabetes](https://www.healthclubfeni.com/consultants?department=medicine): Specialist doctors treating chronic fever, hypertension, complicated diabetes, and internal diseases.\n`;
+  md += `- [Cardiology & Heart Care](https://www.healthclubfeni.com/consultants?department=cardiology): Cardiologists for hypertension, chest pain, ECG, echocardiography, and heart care.\n`;
+  md += `- [Gynecology & Obstetrics](https://www.healthclubfeni.com/consultants?department=gynecology): Female obstetricians and gynecologists for pregnancy, normal delivery, C-section, and infertility.\n`;
+  md += `- [Pediatrics & Child Health](https://www.healthclubfeni.com/consultants?department=pediatrics): Pediatricians and neonatologists for newborn care, childhood pneumonia, and vaccinations.\n`;
+  md += `- [Orthopedics & Spine Surgery](https://www.healthclubfeni.com/consultants?department=orthopedics): Orthopedic surgeons for fractures, joint pain, arthritis, and spine disorders.\n`;
+  md += `- [General & Laparoscopic Surgery](https://www.healthclubfeni.com/consultants?department=surgery): Surgeons for laparoscopic cholecystectomy, appendicitis, and hernia repair.\n`;
+  md += `- [ENT & Head Neck Surgery](https://www.healthclubfeni.com/consultants?department=ent): ENT specialists for ear infections, tonsillitis, and sinusitis.\n`;
+  md += `- [Eye & Ophthalmology](https://www.healthclubfeni.com/consultants?department=eye): Eye specialists and Phaco cataract surgeons.\n`;
+  md += `- [Dermatology & Venereology](https://www.healthclubfeni.com/consultants?department=dermatology): Skin and allergy specialists for eczema, fungal infections, and psoriasis.\n`;
+  md += `- [Neurology & Neurosurgery](https://www.healthclubfeni.com/consultants?department=neurology): Specialists for stroke, epilepsy, severe headache, and neurological conditions.\n`;
+  md += `- [Gastroenterology & Hepatology](https://www.healthclubfeni.com/consultants?department=gastroenterology): Specialists for liver disease, jaundice, endoscopy, and gastritis.\n`;
+  md += `- [Nephrology & Urology](https://www.healthclubfeni.com/consultants?department=nephrology): Kidney disease, dialysis, kidney stones, and prostate care.\n\n`;
+
+  md += `## Geographic Upazila Coverage & Healthcare Guides\n`;
+  md += `- [Feni Sadar Healthcare Guide](https://www.healthclubfeni.com/blog/best-hospitals-in-feni): Central healthcare hub with 250-bed General Hospital and all contracted partner facilities.\n`;
+  md += `- [Chhagalnaiya Healthcare Guide](https://www.healthclubfeni.com/blog/chhagalnaiya-upazila-hospital-doctor-emergency-guide): Eastern upazila healthcare, diagnostic clinics, and emergency ambulance transit.\n`;
+  md += `- [Daganbhuiyan Healthcare Guide](https://www.healthclubfeni.com/blog/daganbhuiyan-upazila-hospital-doctor-emergency-guide): Western upazila healthcare facilities, pharmacies, and blood donor network.\n`;
+  md += `- [Sonagazi Healthcare Guide](https://www.healthclubfeni.com/blog/sonagazi-upazila-hospital-doctor-emergency-guide): Southern coastal upazila ambulance routing and emergency healthcare contacts.\n`;
+  md += `- [Parshuram Healthcare Guide](https://www.healthclubfeni.com/blog/parshuram-upazila-hospital-doctor-emergency-guide): Northern border upazila healthcare centers and referral guides to Feni Sadar.\n`;
+  md += `- [Fulgazi Healthcare Guide](https://www.healthclubfeni.com/blog/fulgazi-upazila-hospital-doctor-emergency-guide): North-central upazila community health resources and ambulance services.\n\n`;
+
+  md += `## Verified Contracted Partner Facilities in Feni Sadar\n`;
+  for (const p of data.partners) {
+    const orgName = p.nameEn ? `${p.nameEn} - ${p.name}` : p.name;
+    const catLabel =
+      p.category === "hospital"
+        ? "Hospital"
+        : p.category === "diagnostic"
+          ? "Diagnostic Center"
+          : "Model Pharmacy";
+    const discount =
+      p.category === "pharmacy"
+        ? "5-10% Member Discount"
+        : "10-30% Member Discount";
+    const cleanAddress = p.address.replace(/\r?\n|\r/g, " ").trim();
+    md += `- [${orgName}](https://www.healthclubfeni.com/partner-hospitals): ${catLabel}, ${cleanAddress}, ${discount}, Hotline: ${p.phone}\n`;
+  }
+  md += "\n";
+
+  md += `## Diagnostic Tests & Clinical Investigations\n`;
+  const topTests = data.tests.slice(0, 15);
+  for (const t of topTests) {
+    const testName = t.testNameEn ? `${t.testNameEn} - ${t.testNameBn}` : t.testNameBn;
+    const prep = t.fastingRequired ? "8-10h Fasting Required" : "Standard Preparation";
+    md += `- [${testName}](https://www.healthclubfeni.com/tests): ${t.categoryBn}, ${prep}, Market Range: ${t.regularPriceRangeBn}, 10-30% Member Discount at Partner Labs in Feni Sadar\n`;
+  }
+  md += "\n";
+
+  md += `## High-Impact Medical & Surgery Guides\n`;
+  const topGuides = data.blogPosts.slice(0, 20);
+  for (const post of topGuides) {
+    const title = post.titleEn || post.titleBn;
+    const excerpt = (post.titleBn).replace(/\r?\n|\r/g, " ").slice(0, 100);
+    md += `- [${title}](https://www.healthclubfeni.com/blog/${post.slug}): ${excerpt}...\n`;
+  }
+  md += "\n";
+
+  md += `## Optional\n`;
+  md += `- [About Health Club Feni](https://www.healthclubfeni.com/about-us): Platform mission, leadership, and community healthcare initiatives in Feni.\n`;
+  md += `- [Editorial & Review Policy](https://www.healthclubfeni.com/editorial-policy): Health Club Editorial Team clinical review protocols and E-E-A-T standards.\n`;
+  md += `- [Patient Privacy Policy](https://www.healthclubfeni.com/privacy-policy): Patient data protection and medical confidentiality standards.\n`;
+  md += `- [Terms of Service](https://www.healthclubfeni.com/terms-and-conditions): Platform terms, membership privileges, and discount rules.\n`;
+  md += `- [All Published Health Guides Archive](https://www.healthclubfeni.com/blog): Complete library of 230+ doctor-reviewed healthcare articles in Feni.\n`;
 
   return md;
 }
