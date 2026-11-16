@@ -203,7 +203,7 @@ export default function BodyAgeCalculatorPage() {
             <div className="pt-1">
               <Link
                 prefetch={false}
-                href="/pricing"
+                href="/membership"
                 className={buttonVariants({ variant: "default", size: "sm" })}
               >
                 মেম্বারশিপ প্যাকেজ দেখুন

@@ -240,13 +240,19 @@ export function DoctorSpecialtySection({
                     {(group.doctors || []).map((doc, docIdx) => (
                       <tr key={`table-${doc.id || docIdx}`} className="hover:bg-muted/30 transition-colors">
                         <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
-                          <Link
-                            href={doc.consultantProfileUrl || `/consultants/${doc.id}`}
-                            prefetch={false}
-                            className="font-semibold text-foreground hover:text-primary transition-colors block"
-                          >
-                            {doc.nameBn}
-                          </Link>
+                          {doc.consultantProfileUrl ? (
+                            <Link
+                              href={doc.consultantProfileUrl}
+                              prefetch={false}
+                              className="font-semibold text-foreground hover:text-primary transition-colors block"
+                            >
+                              {doc.nameBn}
+                            </Link>
+                          ) : (
+                            <span className="font-semibold text-foreground block">
+                              {doc.nameBn}
+                            </span>
+                          )}
                           <span className="text-[11px] text-primary font-medium block leading-snug mt-0.5">
                             {doc.designationBn}
                           </span>
@@ -347,12 +353,16 @@ function DoctorCard({
         {/* Doctor Name & Designation */}
         <div>
           <h4 className="font-heading text-base sm:text-lg font-bold text-foreground hover:text-primary transition-colors">
-            <Link
-              href={doctor.consultantProfileUrl || `/consultants/${doctor.id}`}
-              prefetch={false}
-            >
-              {doctor.nameBn || doctor.nameEn}
-            </Link>
+            {doctor.consultantProfileUrl ? (
+              <Link
+                href={doctor.consultantProfileUrl}
+                prefetch={false}
+              >
+                {doctor.nameBn || doctor.nameEn}
+              </Link>
+            ) : (
+              <span>{doctor.nameBn || doctor.nameEn}</span>
+            )}
           </h4>
           <p className="text-xs text-primary font-medium mt-0.5">
             {doctor.designationBn}
@@ -405,23 +415,36 @@ function DoctorCard({
       </div>
 
       {/* Action Buttons: Serial Call & Consultant Link */}
-      <div className="grid grid-cols-2 gap-2 pt-1">
-        <a
-          href={`tel:${cleanPhone}`}
-          className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors"
-        >
-          <Phone className="h-3.5 w-3.5" />
-          <span>সিরিয়াল কল</span>
-        </a>
+      <div className={`pt-1 ${doctor.consultantProfileUrl && cleanPhone ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}`}>
+        {cleanPhone && (
+          <a
+            href={`tel:${cleanPhone}`}
+            className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors w-full"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>সিরিয়াল কল</span>
+          </a>
+        )}
 
-        <Link
-          href={doctor.consultantProfileUrl || `/consultants/${doctor.id}`}
-          prefetch={false}
-          className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors"
-        >
-          <span>প্রোফাইল</span>
-          <ExternalLink className="h-3 w-3" />
-        </Link>
+        {doctor.consultantProfileUrl ? (
+          <Link
+            href={doctor.consultantProfileUrl}
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors w-full"
+          >
+            <span>প্রোফাইল</span>
+            <ExternalLink className="h-3 w-3" />
+          </Link>
+        ) : !cleanPhone ? (
+          <Link
+            href="/consultants"
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors w-full"
+          >
+            <span>ডাক্তার তালিকা</span>
+            <ExternalLink className="h-3 w-3" />
+          </Link>
+        ) : null}
       </div>
     </BlogReviewCardWrapper>
   );

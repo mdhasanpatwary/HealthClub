@@ -4,23 +4,28 @@
  * and exploit characters before touching the database or allocating Serverless compute.
  */
 export function isMalformedSlug(slug: string): boolean {
-  if (!slug || typeof slug !== "string" || slug.length > 150) {
+  if (!slug || typeof slug !== "string" || slug.length > 200) {
+    return true;
+  }
+
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
     return true;
   }
 
   // Reject file extensions, traversal, and script injection characters
   return (
-    slug.includes(".") ||
-    slug.includes(";") ||
-    slug.includes(":") ||
-    slug.includes("<") ||
-    slug.includes(">") ||
-    slug.includes('"') ||
-    slug.includes("'") ||
-    slug.includes("\\") ||
-    slug.includes("/") ||
-    slug.includes("%") ||
-    slug.includes("?")
+    decoded.includes(".") ||
+    decoded.includes(";") ||
+    decoded.includes(":") ||
+    decoded.includes("<") ||
+    decoded.includes(">") ||
+    decoded.includes('"') ||
+    decoded.includes("'") ||
+    decoded.includes("\\") ||
+    decoded.includes("/") ||
+    decoded.includes("?")
   );
 }
-

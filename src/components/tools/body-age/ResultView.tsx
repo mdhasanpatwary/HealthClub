@@ -354,7 +354,7 @@ export default function ResultView({ result, onReset }: ResultViewProps) {
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               prefetch={false}
-              href="/pricing"
+              href="/membership"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
             >
               মেম্বারশিপ সুবিধা জানুন

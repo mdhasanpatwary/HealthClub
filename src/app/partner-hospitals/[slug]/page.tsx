@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const partner = await getPartnerByIdAction(slug);
 
   if (!partner) {
-    notFound();
+    permanentRedirect("/partner-hospitals");
   }
 
   const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;
@@ -232,7 +232,7 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
   const partner = await getPartnerByIdAction(slug);
 
   if (!partner) {
-    notFound();
+    permanentRedirect("/partner-hospitals");
   }
 
   const canonicalSlug = KNOWN_PARTNER_ALIASES[partner.slug || ""] || partner.slug || partner.id;

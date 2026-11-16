@@ -162,6 +162,25 @@ export const DOCTOR_SLUG_ALIASES: Record<string, string> = {
   "dr-monir-hossain": "dr-md-munir-hossain",
   "dr-munir-hossain": "dr-md-munir-hossain",
 
+  // Review & Cross-Reference Aliases
+  "dr-joynob-akter-munny": "dr-joynab-akter-munni",
+  "dr-md-harun-or-rashid": "dr-md-harun-or-rshid",
+  "dr-md-abdul-kuddus-shohag": "dr-md-abdul-kuddus-sohag",
+  "dr-md-morfudul-islam-maruf": "assoc-prof-dr-md-mrfudul-islam-maruf",
+  "dr-moinul-mahmud": "dr-moinul-mahmud-sunny",
+  "dr-s-m-riyasad-shahabuddin": "dr-es-em-riyasad-shahabuddin",
+  "dr-mohammad-abdul-matin": "asst-prof-dr-mohammad-abdul-mtin",
+  "assoc-prof-dr-asim-kumar-saha": "assoc-prof-dr-osim-kumar-saha",
+  "asst-prof-dr-tahira-benzir": "asst-prof-dr-tahira-benjir",
+  "dr-rashedul-islam-diabetic": "dr-rashedul-islam",
+  "dr-nusrat-jahan-retina": "dr-nusrat-jahan",
+  "dr-md-kamrul-hasan-pt": "dr-md-kamrul-hasan",
+  "dr-md-kamrul-hasan-cardiology": "dr-md-kamrul-hasan",
+  "rmo-dr-iqbal-hossain-bhuiyan": "dr-iqbal-hossain-bhuiyan",
+  "asst-prof-dr-golam-sadruddin-shamim": "asst-prof-dr-golam-sdruddin-shamim",
+  "doc_fenir_795_nila": "dr-nila-bhoumik",
+  "doc_fenir_801_oni": "dr-nurul-huda-oni",
+
   // Pediatrics - Bengali Aliases & Search Intent Normalization
   "সহকারী-অধ্যাপক-ডাঃ-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
   "সহকারী-অধ্যাপক-ডা-গাজী-গোলাম-মোস্তফা": "asst-prof-dr-gaji-golam-mostfa",
@@ -215,6 +234,7 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "নাক-কান-গলা-ও-হেড-নেক-সার্জন": "ent",
 
   // Pediatrics
+  "pediatric": "pediatrics",
   "pediatrics-child": "pediatrics",
   "শিশু": "pediatrics",
   "শিশু-রোগ": "pediatrics",
@@ -236,8 +256,12 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "চর্ম-এলার্জি-ও-যৌনরোগ": "dermatology",
   "চর্ম-এলার্জি-ও-যৌনরোগ-বিশেষজ্ঞ": "dermatology",
 
-  // Medicine
+  // Medicine, Neurology & Pulmonology
   "general-medicine": "medicine",
+  "internal-medicine": "medicine",
+  "pulmonology": "medicine",
+  "hematology": "medicine",
+  "neurology": "medicine",
   "মেডিসিন": "medicine",
   "মেডিসিন-বিশেষজ্ঞ": "medicine",
 
@@ -248,6 +272,7 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "কার্ডিওলজি-ও-হৃদরোগ-বিশেষজ্ঞ": "cardiology",
 
   // Eye
+  "ophthalmology": "eye",
   "ophthalmology-eye": "eye",
   "চক্ষু": "eye",
   "চোখ": "eye",
@@ -259,16 +284,21 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "অর্থোপেডিকস": "orthopedics",
 
   // Surgery
+  "general-surgery": "surgery",
   "general-laparoscopic-surgery": "surgery",
   "সার্জারি": "surgery",
   "জেনারেল-সার্জারি": "surgery",
 
-  // Nephrology
+  // Nephrology & Urology
   "nephrology-kidney": "nephrology",
+  "urology": "nephrology",
+  "urology-care": "nephrology",
+  "ইউরোলজি": "nephrology",
   "কিডনি": "nephrology",
   "কিডনি-রোগ": "nephrology",
 
-  // Hepatology
+  // Hepatology & Gastroenterology
+  "gastroenterology": "hepatology",
   "gastroenterology-liver": "hepatology",
   "হেপাটোলজি": "hepatology",
   "লিভার": "hepatology",
@@ -279,7 +309,8 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "ডেন্টাল": "dental",
   "দাঁত": "dental",
 
-  // Diabetes
+  // Diabetes & Endocrinology
+  "endocrinology": "diabetes",
   "diabetes-endocrinology": "diabetes",
   "diabetes-hormone": "diabetes",
   "ডায়াবেটিস": "diabetes",

@@ -8,6 +8,106 @@ import { blogStaticRedirects } from "./blogRedirectRules";
 
 export type NextRedirectList = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>;
 
+const legacyDoctorPairs: [string, string][] = [
+  ["/consultants/doc_a6446d15", "/consultants/asst-prof-dr-mohammad-abdul-mtin"],
+  ["/consultants/dr-zahid-hossain-mojumder", "/consultants/dr-jahid-hossain-mojumder"],
+  ["/consultants/dr-kamrun-nahar-roli", "/consultants/asst-prof-dr-kamrun-nahar-rli"],
+  ["/consultants/dr-salma-akter-gynecologist", "/consultants/asst-prof-dr-kamrun-nahar-rli"],
+  ["/consultants/dr-rokeya-begum-gynecology", "/consultants/asst-prof-dr-kamrun-nahar-rli"],
+  ["/consultants/dr-rokeya-begum-radiologist", "/consultants/asst-prof-dr-kamrun-nahar-rli"],
+  ["/consultants/dr-md-iqbal-hossain-orthopedic", "/consultants/dr-md-iqbal-hossain"],
+  ["/consultants/dr-md-iqbal-hossain-nephrologist", "/consultants/dr-saiful-ahsan-rana"],
+  ["/consultants/dr-md-kamrul-hasan-medicine", "/consultants/dr-md-kamrul-hasan"],
+  ["/consultants/dr-md-kabir-hossain-endocrinologist", "/consultants/dr-md-kabir-hossain"],
+  ["/consultants/dr-md-fahmidul-haque-rion", "/consultants/dr-md-fahmidul-hoque-rion"],
+  ["/consultants/dr-fatematuz-zohra-antara", "/consultants/dr-fatematuj-johra-ontra"],
+  ["/consultants/dr-ashim-kumar-saha", "/consultants/assoc-prof-dr-osim-kumar-saha"],
+  ["/consultants/dr-mohammad-shahadat-hossain-psychiatrist", "/consultants/asst-prof-dr-mohammad-shahadat-hossain"],
+  ["/consultants/dr-md-nizam-uddin-cardiologist", "/consultants/dr-muhammad-belal-hossain"],
+  ["/consultants/dr-md-nazmul-hasan-neurologist", "/consultants/dr-osim-kumar-chowdhury"],
+  ["/consultants/dr-md-saiful-islam-surgeon", "/consultants/dr-md-harun-or-rshid"],
+  ["/consultants/dr-md-saiful-islam-ent", "/consultants/dr-asif-uddin"],
+  ["/consultants/dr-mohammad-zahirul-islam-ent", "/consultants/dr-asif-uddin"],
+  ["/consultants/dr-md-rafiqul-islam-eye", "/consultants/dr-brj-gopal-pal"],
+  ["/consultants/dr-md-ziauddin-ahmed", "/consultants/dr-piyas-kanti-pal"],
+  ["/consultants/dr-md-kamrul-hasan-2", "/consultants/dr-md-kamrul-hasan"],
+  ["/consultants/dr-md-iqbal-hossain-2", "/consultants/dr-md-iqbal-hossain"],
+  ["/consultants/dr-md-fahmidul-hoque-rion-2", "/consultants/dr-md-fahmidul-hoque-rion"],
+  ["/consultants/dr-osim-kumar-chowdhury-2", "/consultants/dr-osim-kumar-chowdhury"],
+  ["/consultants/asst-prof-dr-asma-akter-2", "/consultants/asst-prof-dr-asma-akter"],
+  ["/consultants/asst-prof-dr-deoyan-mushfikur-rahman-2", "/consultants/asst-prof-dr-deoyan-mushfikur-rahman"],
+  ["/consultants/asst-prof-dr-mumtahena-amir-2", "/consultants/asst-prof-dr-mumtahena-amir"],
+  ["/consultants/asst-prof-dr-sirajul-munir-ohi-2", "/consultants/asst-prof-dr-sirajul-munir-ohi"],
+  ["/consultants/dr-champa-kundu-2", "/consultants/dr-champa-kundu"],
+  ["/consultants/dr-e-ke-em-saifur-rahman-2", "/consultants/dr-e-ke-em-saifur-rahman"],
+  ["/consultants/dr-jannatul-ferdous-2", "/consultants/dr-jannatul-ferdous"],
+  ["/consultants/dr-md-mominul-islam-sohag-2", "/consultants/dr-md-mominul-islam-sohag"],
+  ["/consultants/dr-md-rashedul-hasan-2", "/consultants/dr-md-rashedul-hasan"],
+  ["/consultants/dr-shmishtha-de-2", "/consultants/dr-shmishtha-de"],
+  ["/consultants/sayma-akter-2", "/consultants/sayma-akter"],
+  ["/consultants/dr-mnir-hossain", "/consultants/dr-md-munir-hossain"],
+  ["/consultants/dr-monir-hossain", "/consultants/dr-md-munir-hossain"],
+  ["/consultants/dr-munir-hossain", "/consultants/dr-md-munir-hossain"],
+  ["/consultants/dr-joynob-akter-munny", "/consultants/dr-joynab-akter-munni"],
+  ["/consultants/dr-md-harun-or-rashid", "/consultants/dr-md-harun-or-rshid"],
+  ["/consultants/dr-md-abdul-kuddus-shohag", "/consultants/dr-md-abdul-kuddus-sohag"],
+  ["/consultants/dr-md-morfudul-islam-maruf", "/consultants/assoc-prof-dr-md-mrfudul-islam-maruf"],
+  ["/consultants/dr-moinul-mahmud", "/consultants/dr-moinul-mahmud-sunny"],
+  ["/consultants/dr-s-m-riyasad-shahabuddin", "/consultants/dr-es-em-riyasad-shahabuddin"],
+  ["/consultants/dr-mohammad-abdul-matin", "/consultants/asst-prof-dr-mohammad-abdul-mtin"],
+  ["/consultants/assoc-prof-dr-asim-kumar-saha", "/consultants/assoc-prof-dr-osim-kumar-saha"],
+  ["/consultants/asst-prof-dr-tahira-benzir", "/consultants/asst-prof-dr-tahira-benjir"],
+  ["/consultants/dr-rashedul-islam-diabetic", "/consultants/dr-rashedul-islam"],
+  ["/consultants/dr-nusrat-jahan-retina", "/consultants/dr-nusrat-jahan"],
+  ["/consultants/dr-md-kamrul-hasan-pt", "/consultants/dr-md-kamrul-hasan"],
+  ["/consultants/dr-md-kamrul-hasan-cardiology", "/consultants/dr-md-kamrul-hasan"],
+  ["/consultants/rmo-dr-iqbal-hossain-bhuiyan", "/consultants/dr-iqbal-hossain-bhuiyan"],
+  ["/consultants/asst-prof-dr-golam-sadruddin-shamim", "/consultants/asst-prof-dr-golam-sdruddin-shamim"],
+  ["/consultants/doc_fenir_795_nila", "/consultants/dr-nila-bhoumik"],
+  ["/consultants/doc_fenir_801_oni", "/consultants/dr-nurul-huda-oni"],
+];
+
+const legacyDepartmentPairs: [string, string][] = [
+  ["/consultants/department/other", "/consultants"],
+  ["/consultants/department/all", "/consultants"],
+  ["/consultants/department/dental-care", "/consultants/department/dental"],
+  ["/consultants/department/general-medicine", "/consultants/department/medicine"],
+  ["/consultants/department/pediatrics-child", "/consultants/department/pediatrics"],
+  ["/consultants/department/gynecology-obstetrics", "/consultants/department/gynecology"],
+  ["/consultants/department/ent-head-neck", "/consultants/department/ent"],
+  ["/consultants/department/ophthalmology-eye", "/consultants/department/eye"],
+  ["/consultants/department/general-laparoscopic-surgery", "/consultants/department/surgery"],
+  ["/consultants/department/dermatology-venereology", "/consultants/department/dermatology"],
+  ["/consultants/department/nephrology-kidney", "/consultants/department/nephrology"],
+  ["/consultants/department/gastroenterology-liver", "/consultants/department/hepatology"],
+  ["/consultants/department/gastroenterology", "/consultants/department/hepatology"],
+  ["/consultants/department/urology", "/consultants/department/nephrology"],
+  ["/consultants/department/urology-care", "/consultants/department/nephrology"],
+  ["/consultants/department/pediatric", "/consultants/department/pediatrics"],
+  ["/consultants/department/ophthalmology", "/consultants/department/eye"],
+  ["/consultants/department/general-surgery", "/consultants/department/surgery"],
+  ["/consultants/department/internal-medicine", "/consultants/department/medicine"],
+  ["/consultants/department/endocrinology", "/consultants/department/diabetes"],
+  ["/consultants/department/pulmonology", "/consultants/department/medicine"],
+  ["/consultants/department/hematology", "/consultants/department/medicine"],
+  ["/consultants/department/neurology", "/consultants/department/medicine"],
+  ["/consultants/department/neurology-stroke", "/consultants/department/medicine"],
+];
+
+const legacyPartnerPairs: [string, string][] = [
+  ["/partner-hospitals/city-pharma-mart", "/partner-hospitals"],
+  ["/partner-hospitals/dd-lab-consultation", "/partner-hospitals"],
+  ["/partner-hospitals/dd-lab-consultation-feni", "/partner-hospitals"],
+  ["/partner-hospitals/feni-max", "/partner-hospitals/feni-max-diagnostic-centre"],
+  ["/partner-hospitals/al-aqsa-hospital-ltd", "/partner-hospitals/al-aqsa-hospital-ltd-feni"],
+  ["/partner-hospitals/imperial-hospital-feni", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
+  ["/partner-hospitals/imperial-diagnostic-feni", "/partner-hospitals/imperial-neurocare-and-diagnostic-center"],
+  ["/partner-hospitals/niramoy-diagnostic-feni", "/partner-hospitals/niramoy-diagnostic-and-consultation-center"],
+  ["/partner-hospitals/pacific-healthcare-feni", "/partner-hospitals/pacific-health-care-centre"],
+  ["/partner-hospitals/feni-sadar-hospital", "/blog/feni-sadar-hospital-guide"],
+  ["/partner-hospitals/feni-sadar-hospital-guide", "/blog/feni-sadar-hospital-guide"],
+];
+
 export const staticRedirects: NextRedirectList = [
   {
     source: "/doctors",
@@ -19,267 +119,37 @@ export const staticRedirects: NextRedirectList = [
     destination: "/consultants/:path*",
     permanent: true,
   },
-  // Edge-level permanent redirects for legacy doctor IDs (0 Active CPU)
+  // Pricing -> Membership
   {
-    source: "/consultants/doc_a6446d15",
-    destination: "/consultants/asst-prof-dr-mohammad-abdul-mtin",
+    source: "/pricing",
+    destination: "/membership",
     permanent: true,
   },
-  // Edge-level permanent redirects for legacy reviewer slugs (0 Active CPU)
-  {
-    source: "/consultants/dr-zahid-hossain-mojumder",
-    destination: "/consultants/dr-jahid-hossain-mojumder",
+  // Legacy doctor routes
+  ...legacyDoctorPairs.map(([source, destination]) => ({
+    source,
+    destination,
     permanent: true,
-  },
-  {
-    source: "/consultants/dr-kamrun-nahar-roli",
-    destination: "/consultants/asst-prof-dr-kamrun-nahar-rli",
+  })),
+  // Legacy department routes
+  ...legacyDepartmentPairs.map(([source, destination]) => ({
+    source,
+    destination,
     permanent: true,
-  },
-  {
-    source: "/consultants/dr-salma-akter-gynecologist",
-    destination: "/consultants/asst-prof-dr-kamrun-nahar-rli",
+  })),
+  // Legacy partner routes
+  ...legacyPartnerPairs.map(([source, destination]) => ({
+    source,
+    destination,
     permanent: true,
-  },
-  {
-    source: "/consultants/dr-rokeya-begum-gynecology",
-    destination: "/consultants/asst-prof-dr-kamrun-nahar-rli",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-rokeya-begum-radiologist",
-    destination: "/consultants/asst-prof-dr-kamrun-nahar-rli",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-iqbal-hossain-orthopedic",
-    destination: "/consultants/dr-md-iqbal-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-iqbal-hossain-nephrologist",
-    destination: "/consultants/dr-saiful-ahsan-rana",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-kamrul-hasan-medicine",
-    destination: "/consultants/dr-md-kamrul-hasan",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-kabir-hossain-endocrinologist",
-    destination: "/consultants/dr-md-kabir-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-fahmidul-haque-rion",
-    destination: "/consultants/dr-md-fahmidul-hoque-rion",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-fatematuz-zohra-antara",
-    destination: "/consultants/dr-fatematuj-johra-ontra",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-ashim-kumar-saha",
-    destination: "/consultants/assoc-prof-dr-osim-kumar-saha",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-mohammad-shahadat-hossain-psychiatrist",
-    destination: "/consultants/asst-prof-dr-mohammad-shahadat-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-nizam-uddin-cardiologist",
-    destination: "/consultants/dr-muhammad-belal-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-nazmul-hasan-neurologist",
-    destination: "/consultants/dr-osim-kumar-chowdhury",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-saiful-islam-surgeon",
-    destination: "/consultants/dr-md-harun-or-rshid",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-saiful-islam-ent",
-    destination: "/consultants/dr-asif-uddin",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-mohammad-zahirul-islam-ent",
-    destination: "/consultants/dr-asif-uddin",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-rafiqul-islam-eye",
-    destination: "/consultants/dr-brj-gopal-pal",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-ziauddin-ahmed",
-    destination: "/consultants/dr-piyas-kanti-pal",
-    permanent: true,
-  },
-  // Edge-level permanent redirects for duplicate doctor slugs (-2 suffix)
-  {
-    source: "/consultants/dr-md-kamrul-hasan-2",
-    destination: "/consultants/dr-md-kamrul-hasan",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-iqbal-hossain-2",
-    destination: "/consultants/dr-md-iqbal-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-fahmidul-hoque-rion-2",
-    destination: "/consultants/dr-md-fahmidul-hoque-rion",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-osim-kumar-chowdhury-2",
-    destination: "/consultants/dr-osim-kumar-chowdhury",
-    permanent: true,
-  },
-  {
-    source: "/consultants/asst-prof-dr-asma-akter-2",
-    destination: "/consultants/asst-prof-dr-asma-akter",
-    permanent: true,
-  },
-  {
-    source: "/consultants/asst-prof-dr-deoyan-mushfikur-rahman-2",
-    destination: "/consultants/asst-prof-dr-deoyan-mushfikur-rahman",
-    permanent: true,
-  },
-  {
-    source: "/consultants/asst-prof-dr-mumtahena-amir-2",
-    destination: "/consultants/asst-prof-dr-mumtahena-amir",
-    permanent: true,
-  },
-  {
-    source: "/consultants/asst-prof-dr-sirajul-munir-ohi-2",
-    destination: "/consultants/asst-prof-dr-sirajul-munir-ohi",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-champa-kundu-2",
-    destination: "/consultants/dr-champa-kundu",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-e-ke-em-saifur-rahman-2",
-    destination: "/consultants/dr-e-ke-em-saifur-rahman",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-jannatul-ferdous-2",
-    destination: "/consultants/dr-jannatul-ferdous",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-mominul-islam-sohag-2",
-    destination: "/consultants/dr-md-mominul-islam-sohag",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-md-rashedul-hasan-2",
-    destination: "/consultants/dr-md-rashedul-hasan",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-shmishtha-de-2",
-    destination: "/consultants/dr-shmishtha-de",
-    permanent: true,
-  },
-  {
-    source: "/consultants/sayma-akter-2",
-    destination: "/consultants/sayma-akter",
-    permanent: true,
-  },
-  // Edge-level redirects for department filter fallbacks & legacy department slugs
-  {
-    source: "/consultants/department/other",
-    destination: "/consultants",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/all",
-    destination: "/consultants",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/dental-care",
-    destination: "/consultants/department/dental",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/general-medicine",
-    destination: "/consultants/department/medicine",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/pediatrics-child",
-    destination: "/consultants/department/pediatrics",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/gynecology-obstetrics",
-    destination: "/consultants/department/gynecology",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/ent-head-neck",
-    destination: "/consultants/department/ent",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/ophthalmology-eye",
-    destination: "/consultants/department/eye",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/general-laparoscopic-surgery",
-    destination: "/consultants/department/surgery",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/dermatology-venereology",
-    destination: "/consultants/department/dermatology",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/nephrology-kidney",
-    destination: "/consultants/department/nephrology",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/gastroenterology-liver",
-    destination: "/consultants/department/hepatology",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/neurology-stroke",
-    destination: "/consultants",
-    permanent: true,
-  },
-  {
-    source: "/consultants/department/urology-care",
-    destination: "/consultants",
-    permanent: true,
-  },
+  })),
   // Edge-level redirect for malformed partner blog URLs
   {
     source: "/partner-hospitals/blog/:path*",
     destination: "/blog/:path*",
     permanent: true,
   },
-  // Edge-level redirects for legacy query parameters (0 Active CPU)
+  // Edge-level redirects for legacy query parameters
   {
     source: "/partner-hospitals",
     has: [{ type: "query", key: "category", value: "hospital" }],
@@ -316,14 +186,14 @@ export const staticRedirects: NextRedirectList = [
     destination: "/emergency/blood-donors",
     permanent: true,
   },
-  // Edge-level permanent redirects for legacy consultant department queries (0 Active CPU)
+  // Consultants query redirect (valid departments only)
   {
     source: "/consultants",
     has: [
       {
         type: "query",
         key: "dept",
-        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|urology)",
+        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|diabetes|hepatology|nutrition)",
       },
     ],
     destination: "/consultants/department/:dept",
@@ -335,26 +205,10 @@ export const staticRedirects: NextRedirectList = [
       {
         type: "query",
         key: "department",
-        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|urology)",
+        value: "(?<dept>gynecology|eye|medicine|nephrology|rheumatology|psychiatry|dental|pediatrics|cardiology|orthopedics|dermatology|surgery|ent|diabetes|hepatology|nutrition)",
       },
     ],
     destination: "/consultants/department/:dept",
-    permanent: true,
-  },
-  // Legacy partner & Cloudflare resolution redirects
-  {
-    source: "/partner-hospitals/city-pharma-mart",
-    destination: "/partner-hospitals",
-    permanent: true,
-  },
-  {
-    source: "/partner-hospitals/feni-sadar-hospital",
-    destination: "/blog/feni-sadar-hospital-guide",
-    permanent: true,
-  },
-  {
-    source: "/partner-hospitals/feni-sadar-hospital-guide",
-    destination: "/blog/feni-sadar-hospital-guide",
     permanent: true,
   },
   // Fast edge-level redirect for diagnostics hub aliases
@@ -383,17 +237,6 @@ export const staticRedirects: NextRedirectList = [
     destination: "/",
     permanent: false,
   },
-  // Doctor Munir Hossain legacy transliteration variants
-  {
-    source: "/consultants/dr-mnir-hossain",
-    destination: "/consultants/dr-md-munir-hossain",
-    permanent: true,
-  },
-  {
-    source: "/consultants/dr-monir-hossain",
-    destination: "/consultants/dr-md-munir-hossain",
-    permanent: true,
-  },
   // Consolidated admin & partner dashboard routes
   {
     source: "/admin/blog",
@@ -415,6 +258,6 @@ export const staticRedirects: NextRedirectList = [
     destination: "/partner/dashboard?tab=doctors",
     permanent: true,
   },
-  // Static Edge-level Blog Aliases (0 Node.js / Serverless CPU)
+  // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
 ];

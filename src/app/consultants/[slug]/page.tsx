@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const doctor = await getDoctorByIdAction(slug);
   // Public pages are always served in Bengali ("bn") — same as all list pages.
   if (!doctor) {
-    notFound();
+    permanentRedirect("/consultants");
   }
 
   let decodedParam = slug;
@@ -147,7 +147,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
   const doctor = await getDoctorByIdAction(slug);
 
   if (!doctor) {
-    notFound();
+    permanentRedirect("/consultants");
   }
 
   // If accessed via ID (e.g. doc_03529e97) or mismatched slug,

@@ -177,7 +177,7 @@ export const DEPARTMENT_REFERRAL_MAP: Record<string, DiagnosticDoctorReferral> =
   neurology: {
     departmentId: "neurology",
     departmentNameBn: "নিউরোমেডিসিন ও নার্ভ",
-    departmentUrl: "/consultants/department/neurology",
+    departmentUrl: "/consultants/department/medicine",
     guideSlug: "best-neurologists-in-feni",
     guideTitleBn: "ফেনীর সেরা নিউরোলজিস্ট ও স্ট্রোক বিশেষজ্ঞ গাইড",
     specialistTitleBn: "নিউরোমেডিসিন ও ব্রেন বিশেষজ্ঞ",

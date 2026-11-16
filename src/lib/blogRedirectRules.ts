@@ -25,6 +25,7 @@ export const BLOG_ALIASES_MAP: Record<string, string> = {
   "thyroid-test-cost-feni": "feni-thyroid-tsh-test-cost-guide",
   "xray-cost-feni": "feni-x-ray-digital-dr-cost-guide",
   "full-body-checkup-feni": "full-body-health-checkup-packages-in-feni",
+  "feni-cardiac-test-guide": "feni-cardiac-ecg-echo-ett-test-guide",
 
   // Regional Referral Aliases (Mapped to Central Feni Hospital Directory)
   "chauddagram-patient-referral-guide": "feni-hospital-and-clinic-list",

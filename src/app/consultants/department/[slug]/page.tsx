@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { notFound, permanentRedirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, PhoneCall, HeartHandshake, HelpCircle, Building2, ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: PageProps) {
   const deptSeo = getDepartmentSeoConfig(slug);
 
   if (!deptSeo) {
-    notFound();
+    permanentRedirect("/consultants");
   }
 
   const canonicalUrl = `${SITE_URL}/consultants/department/${deptSeo.slug}`;
@@ -116,7 +116,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
   const deptSeo = getDepartmentSeoConfig(slug);
 
   if (!deptSeo) {
-    notFound();
+    permanentRedirect("/consultants");
   }
 
   const deptDoctors = await getDoctorsByDepartmentAction(slug);
@@ -138,7 +138,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
     <div className="bg-background min-h-screen py-4 sm:py-10">
       <JsonLd data={jsonLdData} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
-        
+
         {/* Semantic Breadcrumbs */}
         <Breadcrumbs
           items={[
