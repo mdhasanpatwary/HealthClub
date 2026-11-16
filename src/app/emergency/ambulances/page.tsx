@@ -76,8 +76,6 @@ export default async function EmergencyAmbulancesPage() {
   ]);
 
   const approvedAmbulances = ambulances.filter((a) => a.status !== "pending");
-  const rawHotline = contactSettings.hotline.replace(/[^0-9]/g, "");
-  const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
   const pageCanonicalUrl = `${SITE_URL}/emergency/ambulances`;
 
   const ambulanceFaqs: FAQItem[] = [

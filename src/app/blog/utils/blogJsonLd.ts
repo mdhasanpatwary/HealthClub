@@ -13,16 +13,6 @@ function getFirstPhone(phone?: string | null): string {
   return phone.split(/[,/|]+/)[0]?.trim() || "";
 }
 
-function getFeniAddress(streetAddress: string) {
-  return {
-    "@type": "PostalAddress",
-    streetAddress,
-    addressLocality: "Feni",
-    addressRegion: "Chittagong",
-    addressCountry: "BD",
-  };
-}
-
 function getFacilityUrl(partnerStatus?: boolean, slug?: string, fallbackUrl?: string) {
   if (!slug) return fallbackUrl;
   if (slug.startsWith("/")) return `${SITE_URL}${slug}`;

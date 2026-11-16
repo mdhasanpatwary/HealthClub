@@ -80,8 +80,6 @@ export default async function EmergencyBloodDonorsPage() {
   ]);
 
   const approvedDonors = bloodDonors.filter((d) => d.status !== "pending");
-  const rawHotline = contactSettings.hotline.replace(/[^0-9]/g, "");
-  const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
   const pageCanonicalUrl = `${SITE_URL}/emergency/blood-donors`;
 
   const bloodDonorFaqs: FAQItem[] = [

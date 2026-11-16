@@ -1,14 +1,10 @@
 import { SITE_URL } from "@/lib/siteConfig";
 
-interface HomepageSchemaParams {
-  hotline?: string;
-}
-
 /**
  * Builds structured Schema.org JSON-LD definitions for the Homepage,
  * supporting SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO).
  */
-export function getHomepageJsonLd({ hotline: _hotline }: HomepageSchemaParams = {}) {
+export function getHomepageJsonLd() {
   return [
     // 1. ItemList for Quick Services Hub
     {

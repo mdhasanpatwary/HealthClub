@@ -128,9 +128,7 @@ export default async function Home() {
     address: "মহিপাল, ফেনী",
   };
 
-  const homepageJsonLd = getHomepageJsonLd({
-    hotline: contactSettings?.hotline,
-  });
+  const homepageJsonLd = getHomepageJsonLd();
 
   return (
     <div className="flex flex-col min-h-screen">

@@ -73,9 +73,6 @@ export default async function EmergencyHotlinesPage() {
     getCachedContactSettings(),
   ]);
 
-  const rawHotline = contactSettings.hotline.replace(/[^0-9]/g, "");
-  const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
-
   const hotlineFaqs: FAQItem[] = [
     {
       question: "ফেনী ২৫০ শয্যা জেনারেল হাসপাতালের জরুরি বিভাগের সরাসরি ফোন নম্বর কত?",
