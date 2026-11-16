@@ -18,6 +18,9 @@ export const MODEL_TO_POSTGRES_TABLE_MAP: Record<string, string> = {
   transactions: "transactions",
   transaction: "transactions",
   Transaction: "transactions",
+  hospitalBills: "hospital_bills",
+  hospital_bills: "hospital_bills",
+  HospitalBill: "hospital_bills",
   doctors: "doctors",
   doctor: "doctors",
   Doctor: "doctors",
@@ -112,6 +115,12 @@ export const MODEL_COLUMN_MAPS: Record<string, Record<string, string>> = {
     staffId: "staff_id",
     staffName: "staff_name",
     deskName: "desk_name",
+    createdAt: "created_at",
+  },
+  hospital_bills: {
+    partnerId: "partner_id",
+    partnerName: "partner_name",
+    receivedAt: "received_at",
     createdAt: "created_at",
   },
   doctors: {
@@ -390,6 +399,7 @@ export async function fetchAllDatabaseData(tables?: string[]) {
   if (isIncluded("partnerStaff")) data.partnerStaff = await prisma.partnerStaff.findMany();
   if (isIncluded("doctors")) data.doctors = await prisma.doctor.findMany();
   if (isIncluded("transactions")) data.transactions = await prisma.transaction.findMany();
+  if (isIncluded("hospitalBills")) data.hospitalBills = await prisma.hospitalBill.findMany();
   if (isIncluded("memberNotifications")) data.memberNotifications = await prisma.memberNotification.findMany();
   if (isIncluded("reviews")) data.reviews = await prisma.review.findMany();
 

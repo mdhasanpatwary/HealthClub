@@ -7250,6 +7250,27 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/app/sitemap.ts` (332 lines), `public/llms.txt`, `public/llms-full.txt`, `todo.md`, `todo-completed.md`
   - **Details**: Added `/probashi` to static sitemap with 0.95 priority, synchronized LLM knowledge bases with Expatriate Healthcare Concierge service details, passed TypeScript (`npx tsc --noEmit` - 0 errors), ESLint (0 errors, 0 warnings), and verified successful production build (`next build` - code 0).
 
+---
+
+## 🏥 Phase 55: Partner Hospital Bill Collection & Revenue Tracking System (TODO-579 to TODO-583)
+
+- [x] **TODO-579**: **Add `HospitalBill` Data Model in `prisma/schema.prisma` & Sync DB**
+  - **Files**: `prisma/schema.prisma`
+  - **Details**: Created `HospitalBill` model with `id`, `partnerId`, `partnerName`, `amount`, `receivedAt`, `method`, `notes`, and `createdAt`. Added relation `hospitalBills HospitalBill[]` to `Partner`. Executed table creation and indexes (`hospital_bills_partner_id_idx`, `hospital_bills_received_at_idx`, `hospital_bills_created_at_idx`) directly on the database and regenerated Prisma Client.
+- [x] **TODO-580**: **Create Server Actions & Zod Validation for Hospital Bills**
+  - **Files**: `src/lib/validations/hospitalBill.ts` (38 lines), `src/app/actions/hospitalBillActions.ts` (269 lines), `src/lib/permissions.ts`
+  - **Details**: Implemented `hospitalBillSchema` with Zod validation. Created Server Actions: `getHospitalBillsAction` (with pagination, partner, and month filtering), `getHospitalBillStatsAction` (total revenue, current month income, partner breakdown aggregation), `createHospitalBillAction`, `updateHospitalBillAction`, and `deleteHospitalBillAction`. Added `/admin/hospital-bills` to `super_admin` and `support_staff` allowed routes.
+- [x] **TODO-581**: **Develop Modular Admin Components for Hospital Bills**
+  - **Files**: `src/app/admin/hospital-bills/components/HospitalBillStatsCards.tsx` (79 lines), `src/app/admin/hospital-bills/components/HospitalBillDialog.tsx` (230 lines), `src/app/admin/hospital-bills/components/HospitalBillsTable.tsx` (282 lines), `src/app/admin/hospital-bills/components/PartnerRevenueBreakdown.tsx` (65 lines)
+  - **Details**: Built stat cards for total collected, current month collection, entry count, and partner count. Created modal dialog using React Hook Form + Zod for adding/editing bills (hospital selection, amount, date, payment method, notes). Built interactive table with date formatting in Bengali, partner names, amount badges, payment method badges, actions (edit/delete), month & partner filters, and UTF-8 CSV report export. Added visual partner revenue ranking progress widget.
+- [x] **TODO-582**: **Build Admin Hospital Bills Page (`/admin/hospital-bills`) & Navigation Card**
+  - **Files**: `src/app/admin/hospital-bills/page.tsx` (47 lines), `src/app/admin/hospital-bills/components/HospitalBillsClient.tsx` (194 lines), `src/app/admin/page.tsx` (456 lines), `src/lib/dbBackupUtils.ts`, `src/services/db.ts`, `src/app/actions/dbBackupActions.ts`
+  - **Details**: Created Server Component page with metadata and initial data fetching. Created interactive Client Component coordinating search, pagination, dialog triggers, and refresh. Added dedicated "হাসপাতাল বিল কালেকশন" card in Admin Dashboard (`/admin/page.tsx`). Integrated table in database backup and snapshot utilities.
+- [x] **TODO-583**: **Verification & Code Quality Checks**
+  - **Files**: Whole repository
+  - **Details**: Passed `npm run typecheck` (`tsc --noEmit` - 0 errors), passed `npm run lint` (`eslint` - 0 errors, 0 warnings). Verified strict 500-line code limit on all files.
+
+
 
 
 

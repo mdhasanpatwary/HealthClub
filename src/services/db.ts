@@ -268,6 +268,7 @@ export interface BackupTableStats {
   partners: number;
   partnerStaff: number;
   transactions: number;
+  hospitalBills?: number;
   doctors: number;
   partnerRequests: number;
   contactMessages: number;

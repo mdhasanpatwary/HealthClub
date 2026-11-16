@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { verifyAdmin } from "@/lib/dal";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Admin Portal",
   robots: {

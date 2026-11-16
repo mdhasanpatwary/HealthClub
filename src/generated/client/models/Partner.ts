@@ -343,6 +343,7 @@ export type PartnerWhereInput = {
   verificationCodeCreatedAt?: Prisma.DateTimeNullableFilter<"Partner"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
   transactions?: Prisma.TransactionListRelationFilter
+  hospitalBills?: Prisma.HospitalBillListRelationFilter
   doctors?: Prisma.DoctorListRelationFilter
   staff?: Prisma.PartnerStaffListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -375,6 +376,7 @@ export type PartnerOrderByWithRelationInput = {
   verificationCodeCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
+  hospitalBills?: Prisma.HospitalBillOrderByRelationAggregateInput
   doctors?: Prisma.DoctorOrderByRelationAggregateInput
   staff?: Prisma.PartnerStaffOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
@@ -410,6 +412,7 @@ export type PartnerWhereUniqueInput = Prisma.AtLeast<{
   verificationCodeCreatedAt?: Prisma.DateTimeNullableFilter<"Partner"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
   transactions?: Prisma.TransactionListRelationFilter
+  hospitalBills?: Prisma.HospitalBillListRelationFilter
   doctors?: Prisma.DoctorListRelationFilter
   staff?: Prisma.PartnerStaffListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -504,6 +507,7 @@ export type PartnerCreateInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPartnerInput
@@ -536,6 +540,7 @@ export type PartnerUncheckedCreateInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillUncheckedCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorUncheckedCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffUncheckedCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPartnerInput
@@ -568,6 +573,7 @@ export type PartnerUpdateInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPartnerNestedInput
@@ -600,6 +606,7 @@ export type PartnerUncheckedUpdateInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUncheckedUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUncheckedUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUncheckedUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPartnerNestedInput
@@ -815,6 +822,20 @@ export type PartnerUpdateOneRequiredWithoutTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutTransactionsInput, Prisma.PartnerUpdateWithoutTransactionsInput>, Prisma.PartnerUncheckedUpdateWithoutTransactionsInput>
 }
 
+export type PartnerCreateNestedOneWithoutHospitalBillsInput = {
+  create?: Prisma.XOR<Prisma.PartnerCreateWithoutHospitalBillsInput, Prisma.PartnerUncheckedCreateWithoutHospitalBillsInput>
+  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutHospitalBillsInput
+  connect?: Prisma.PartnerWhereUniqueInput
+}
+
+export type PartnerUpdateOneRequiredWithoutHospitalBillsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartnerCreateWithoutHospitalBillsInput, Prisma.PartnerUncheckedCreateWithoutHospitalBillsInput>
+  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutHospitalBillsInput
+  upsert?: Prisma.PartnerUpsertWithoutHospitalBillsInput
+  connect?: Prisma.PartnerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutHospitalBillsInput, Prisma.PartnerUpdateWithoutHospitalBillsInput>, Prisma.PartnerUncheckedUpdateWithoutHospitalBillsInput>
+}
+
 export type PartnerCreateNestedOneWithoutDoctorsInput = {
   create?: Prisma.XOR<Prisma.PartnerCreateWithoutDoctorsInput, Prisma.PartnerUncheckedCreateWithoutDoctorsInput>
   connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutDoctorsInput
@@ -872,6 +893,7 @@ export type PartnerCreateWithoutStaffInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPartnerInput
 }
@@ -903,6 +925,7 @@ export type PartnerUncheckedCreateWithoutStaffInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillUncheckedCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorUncheckedCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPartnerInput
 }
@@ -950,6 +973,7 @@ export type PartnerUpdateWithoutStaffInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPartnerNestedInput
 }
@@ -981,6 +1005,7 @@ export type PartnerUncheckedUpdateWithoutStaffInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUncheckedUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUncheckedUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPartnerNestedInput
 }
@@ -1011,6 +1036,7 @@ export type PartnerCreateWithoutTransactionsInput = {
   verificationCode?: string | null
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
+  hospitalBills?: Prisma.HospitalBillCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPartnerInput
@@ -1042,6 +1068,7 @@ export type PartnerUncheckedCreateWithoutTransactionsInput = {
   verificationCode?: string | null
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
+  hospitalBills?: Prisma.HospitalBillUncheckedCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorUncheckedCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffUncheckedCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPartnerInput
@@ -1089,6 +1116,7 @@ export type PartnerUpdateWithoutTransactionsInput = {
   verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hospitalBills?: Prisma.HospitalBillUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPartnerNestedInput
@@ -1120,6 +1148,151 @@ export type PartnerUncheckedUpdateWithoutTransactionsInput = {
   verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hospitalBills?: Prisma.HospitalBillUncheckedUpdateManyWithoutPartnerNestedInput
+  doctors?: Prisma.DoctorUncheckedUpdateManyWithoutPartnerNestedInput
+  staff?: Prisma.PartnerStaffUncheckedUpdateManyWithoutPartnerNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPartnerNestedInput
+}
+
+export type PartnerCreateWithoutHospitalBillsInput = {
+  id: string
+  slug?: string | null
+  name: string
+  category: string
+  address: string
+  discount: string
+  phone: string
+  email?: string | null
+  password?: string | null
+  logoText: string
+  mapLink?: string | null
+  imageUrl?: string | null
+  emergencyPhone?: string | null
+  ambulancePhone?: string | null
+  workingHours?: string | null
+  departmentDiscounts?: string | null
+  socialLinks?: string | null
+  facilities?: string | null
+  galleryImages?: string | null
+  featured?: boolean | null
+  isPartner?: boolean | null
+  upazila?: string | null
+  verificationCode?: string | null
+  verificationCodeCreatedAt?: Date | string | null
+  createdAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutPartnerInput
+  doctors?: Prisma.DoctorCreateNestedManyWithoutPartnerInput
+  staff?: Prisma.PartnerStaffCreateNestedManyWithoutPartnerInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutPartnerInput
+}
+
+export type PartnerUncheckedCreateWithoutHospitalBillsInput = {
+  id: string
+  slug?: string | null
+  name: string
+  category: string
+  address: string
+  discount: string
+  phone: string
+  email?: string | null
+  password?: string | null
+  logoText: string
+  mapLink?: string | null
+  imageUrl?: string | null
+  emergencyPhone?: string | null
+  ambulancePhone?: string | null
+  workingHours?: string | null
+  departmentDiscounts?: string | null
+  socialLinks?: string | null
+  facilities?: string | null
+  galleryImages?: string | null
+  featured?: boolean | null
+  isPartner?: boolean | null
+  upazila?: string | null
+  verificationCode?: string | null
+  verificationCodeCreatedAt?: Date | string | null
+  createdAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutPartnerInput
+  doctors?: Prisma.DoctorUncheckedCreateNestedManyWithoutPartnerInput
+  staff?: Prisma.PartnerStaffUncheckedCreateNestedManyWithoutPartnerInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPartnerInput
+}
+
+export type PartnerCreateOrConnectWithoutHospitalBillsInput = {
+  where: Prisma.PartnerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartnerCreateWithoutHospitalBillsInput, Prisma.PartnerUncheckedCreateWithoutHospitalBillsInput>
+}
+
+export type PartnerUpsertWithoutHospitalBillsInput = {
+  update: Prisma.XOR<Prisma.PartnerUpdateWithoutHospitalBillsInput, Prisma.PartnerUncheckedUpdateWithoutHospitalBillsInput>
+  create: Prisma.XOR<Prisma.PartnerCreateWithoutHospitalBillsInput, Prisma.PartnerUncheckedCreateWithoutHospitalBillsInput>
+  where?: Prisma.PartnerWhereInput
+}
+
+export type PartnerUpdateToOneWithWhereWithoutHospitalBillsInput = {
+  where?: Prisma.PartnerWhereInput
+  data: Prisma.XOR<Prisma.PartnerUpdateWithoutHospitalBillsInput, Prisma.PartnerUncheckedUpdateWithoutHospitalBillsInput>
+}
+
+export type PartnerUpdateWithoutHospitalBillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  discount?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoText?: Prisma.StringFieldUpdateOperationsInput | string
+  mapLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ambulancePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentDiscounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isPartner?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  upazila?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutPartnerNestedInput
+  doctors?: Prisma.DoctorUpdateManyWithoutPartnerNestedInput
+  staff?: Prisma.PartnerStaffUpdateManyWithoutPartnerNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutPartnerNestedInput
+}
+
+export type PartnerUncheckedUpdateWithoutHospitalBillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  discount?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoText?: Prisma.StringFieldUpdateOperationsInput | string
+  mapLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ambulancePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentDiscounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  isPartner?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  upazila?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUncheckedUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUncheckedUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1152,6 +1325,7 @@ export type PartnerCreateWithoutDoctorsInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPartnerInput
 }
@@ -1183,6 +1357,7 @@ export type PartnerUncheckedCreateWithoutDoctorsInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillUncheckedCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffUncheckedCreateNestedManyWithoutPartnerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPartnerInput
 }
@@ -1230,6 +1405,7 @@ export type PartnerUpdateWithoutDoctorsInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPartnerNestedInput
 }
@@ -1261,6 +1437,7 @@ export type PartnerUncheckedUpdateWithoutDoctorsInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUncheckedUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUncheckedUpdateManyWithoutPartnerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPartnerNestedInput
 }
@@ -1292,6 +1469,7 @@ export type PartnerCreateWithoutReviewsInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffCreateNestedManyWithoutPartnerInput
 }
@@ -1323,6 +1501,7 @@ export type PartnerUncheckedCreateWithoutReviewsInput = {
   verificationCodeCreatedAt?: Date | string | null
   createdAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutPartnerInput
+  hospitalBills?: Prisma.HospitalBillUncheckedCreateNestedManyWithoutPartnerInput
   doctors?: Prisma.DoctorUncheckedCreateNestedManyWithoutPartnerInput
   staff?: Prisma.PartnerStaffUncheckedCreateNestedManyWithoutPartnerInput
 }
@@ -1370,6 +1549,7 @@ export type PartnerUpdateWithoutReviewsInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUpdateManyWithoutPartnerNestedInput
 }
@@ -1401,6 +1581,7 @@ export type PartnerUncheckedUpdateWithoutReviewsInput = {
   verificationCodeCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutPartnerNestedInput
+  hospitalBills?: Prisma.HospitalBillUncheckedUpdateManyWithoutPartnerNestedInput
   doctors?: Prisma.DoctorUncheckedUpdateManyWithoutPartnerNestedInput
   staff?: Prisma.PartnerStaffUncheckedUpdateManyWithoutPartnerNestedInput
 }
@@ -1412,6 +1593,7 @@ export type PartnerUncheckedUpdateWithoutReviewsInput = {
 
 export type PartnerCountOutputType = {
   transactions: number
+  hospitalBills: number
   doctors: number
   staff: number
   reviews: number
@@ -1419,6 +1601,7 @@ export type PartnerCountOutputType = {
 
 export type PartnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | PartnerCountOutputTypeCountTransactionsArgs
+  hospitalBills?: boolean | PartnerCountOutputTypeCountHospitalBillsArgs
   doctors?: boolean | PartnerCountOutputTypeCountDoctorsArgs
   staff?: boolean | PartnerCountOutputTypeCountStaffArgs
   reviews?: boolean | PartnerCountOutputTypeCountReviewsArgs
@@ -1439,6 +1622,13 @@ export type PartnerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  */
 export type PartnerCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TransactionWhereInput
+}
+
+/**
+ * PartnerCountOutputType without action
+ */
+export type PartnerCountOutputTypeCountHospitalBillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HospitalBillWhereInput
 }
 
 /**
@@ -1490,6 +1680,7 @@ export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   verificationCodeCreatedAt?: boolean
   createdAt?: boolean
   transactions?: boolean | Prisma.Partner$transactionsArgs<ExtArgs>
+  hospitalBills?: boolean | Prisma.Partner$hospitalBillsArgs<ExtArgs>
   doctors?: boolean | Prisma.Partner$doctorsArgs<ExtArgs>
   staff?: boolean | Prisma.Partner$staffArgs<ExtArgs>
   reviews?: boolean | Prisma.Partner$reviewsArgs<ExtArgs>
@@ -1583,6 +1774,7 @@ export type PartnerSelectScalar = {
 export type PartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "category" | "address" | "discount" | "phone" | "email" | "password" | "logoText" | "mapLink" | "imageUrl" | "emergencyPhone" | "ambulancePhone" | "workingHours" | "departmentDiscounts" | "socialLinks" | "facilities" | "galleryImages" | "featured" | "isPartner" | "upazila" | "verificationCode" | "verificationCodeCreatedAt" | "createdAt", ExtArgs["result"]["partner"]>
 export type PartnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.Partner$transactionsArgs<ExtArgs>
+  hospitalBills?: boolean | Prisma.Partner$hospitalBillsArgs<ExtArgs>
   doctors?: boolean | Prisma.Partner$doctorsArgs<ExtArgs>
   staff?: boolean | Prisma.Partner$staffArgs<ExtArgs>
   reviews?: boolean | Prisma.Partner$reviewsArgs<ExtArgs>
@@ -1595,6 +1787,7 @@ export type $PartnerPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Partner"
   objects: {
     transactions: Prisma.$TransactionPayload<ExtArgs>[]
+    hospitalBills: Prisma.$HospitalBillPayload<ExtArgs>[]
     doctors: Prisma.$DoctorPayload<ExtArgs>[]
     staff: Prisma.$PartnerStaffPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
@@ -2020,6 +2213,7 @@ readonly fields: PartnerFieldRefs;
 export interface Prisma__PartnerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   transactions<T extends Prisma.Partner$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hospitalBills<T extends Prisma.Partner$hospitalBillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$hospitalBillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HospitalBillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   doctors<T extends Prisma.Partner$doctorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$doctorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DoctorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staff<T extends Prisma.Partner$staffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$staffArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerStaffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Partner$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2491,6 +2685,30 @@ export type Partner$transactionsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
+}
+
+/**
+ * Partner.hospitalBills
+ */
+export type Partner$hospitalBillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HospitalBill
+   */
+  select?: Prisma.HospitalBillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HospitalBill
+   */
+  omit?: Prisma.HospitalBillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HospitalBillInclude<ExtArgs> | null
+  where?: Prisma.HospitalBillWhereInput
+  orderBy?: Prisma.HospitalBillOrderByWithRelationInput | Prisma.HospitalBillOrderByWithRelationInput[]
+  cursor?: Prisma.HospitalBillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HospitalBillScalarFieldEnum | Prisma.HospitalBillScalarFieldEnum[]
 }
 
 /**

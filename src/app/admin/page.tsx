@@ -27,6 +27,7 @@ import {
   Newspaper,
   ShoppingBag,
   UploadCloud,
+  Wallet,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -130,6 +131,17 @@ export default function AdminDashboardPage() {
       countLabel: "টি এন্ট্রি",
       badge: null,
       color: "teal",
+    },
+    {
+      title: "হাসপাতাল বিল কালেকশন",
+      description: "অংশীদার হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত কমিশন ও বিল ট্র্যাকিং",
+      href: "/admin/hospital-bills",
+      icon: Wallet,
+      count: null,
+      countLabel: "বিল এন্ট্রি ও রিপোর্ট",
+      badge: "নতুন",
+      badgeColor: "emerald",
+      color: "emerald",
     },
     {
       title: "আর্থিক ও রাজস্ব অ্যানালিটিক্স",

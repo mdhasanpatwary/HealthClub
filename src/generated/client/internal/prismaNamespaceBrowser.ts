@@ -55,6 +55,7 @@ export const ModelName = {
   Partner: 'Partner',
   PartnerStaff: 'PartnerStaff',
   Transaction: 'Transaction',
+  HospitalBill: 'HospitalBill',
   Doctor: 'Doctor',
   PartnerRequest: 'PartnerRequest',
   ContactMessage: 'ContactMessage',
@@ -184,6 +185,20 @@ export const TransactionScalarFieldEnum = {
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const HospitalBillScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  partnerName: 'partnerName',
+  amount: 'amount',
+  receivedAt: 'receivedAt',
+  method: 'method',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type HospitalBillScalarFieldEnum = (typeof HospitalBillScalarFieldEnum)[keyof typeof HospitalBillScalarFieldEnum]
 
 
 export const DoctorScalarFieldEnum = {

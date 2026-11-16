@@ -6,6 +6,7 @@ import {
   Building2, Activity, Pill, FileCheck, Siren, BookOpen, Radio,
   Bell, Mail, Smartphone, ShieldCheck, Settings, Globe, ExternalLink,
   Newspaper, ShoppingBag, Star, UploadCloud,
+  Wallet,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -161,6 +162,24 @@ export function MobileNavAdminLinks({
               <Receipt className="h-4 w-4 text-teal-500 shrink-0" />
               <span>লেনদেন লগ</span>
             </div>
+          </Link>
+
+          <Link
+            href="/admin/hospital-bills" prefetch={false}
+            onClick={onClose}
+            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
+              isActive("/admin/hospital-bills")
+                ? "bg-primary/10 text-primary font-bold"
+                : "text-foreground hover:bg-muted"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Wallet className="h-4 w-4 text-emerald-500 shrink-0" />
+              <span>হাসপাতাল বিল কালেকশন</span>
+            </div>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              নতুন
+            </span>
           </Link>
 
           <Link

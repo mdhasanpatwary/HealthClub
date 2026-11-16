@@ -401,6 +401,7 @@ export const ModelName = {
   Partner: 'Partner',
   PartnerStaff: 'PartnerStaff',
   Transaction: 'Transaction',
+  HospitalBill: 'HospitalBill',
   Doctor: 'Doctor',
   PartnerRequest: 'PartnerRequest',
   ContactMessage: 'ContactMessage',
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom" | "medicine"
+    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "hospitalBill" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom" | "medicine"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -729,6 +730,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TransactionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    HospitalBill: {
+      payload: Prisma.$HospitalBillPayload<ExtArgs>
+      fields: Prisma.HospitalBillFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HospitalBillFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HospitalBillFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        findFirst: {
+          args: Prisma.HospitalBillFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HospitalBillFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        findMany: {
+          args: Prisma.HospitalBillFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>[]
+        }
+        create: {
+          args: Prisma.HospitalBillCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        createMany: {
+          args: Prisma.HospitalBillCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HospitalBillCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>[]
+        }
+        delete: {
+          args: Prisma.HospitalBillDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        update: {
+          args: Prisma.HospitalBillUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        deleteMany: {
+          args: Prisma.HospitalBillDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HospitalBillUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HospitalBillUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>[]
+        }
+        upsert: {
+          args: Prisma.HospitalBillUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HospitalBillPayload>
+        }
+        aggregate: {
+          args: Prisma.HospitalBillAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHospitalBill>
+        }
+        groupBy: {
+          args: Prisma.HospitalBillGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HospitalBillGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HospitalBillCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HospitalBillCountAggregateOutputType> | number
         }
       }
     }
@@ -2052,6 +2127,20 @@ export const TransactionScalarFieldEnum = {
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
 
 
+export const HospitalBillScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  partnerName: 'partnerName',
+  amount: 'amount',
+  receivedAt: 'receivedAt',
+  method: 'method',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type HospitalBillScalarFieldEnum = (typeof HospitalBillScalarFieldEnum)[keyof typeof HospitalBillScalarFieldEnum]
+
+
 export const DoctorScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -2673,6 +2762,7 @@ export type GlobalOmitConfig = {
   partner?: Prisma.PartnerOmit
   partnerStaff?: Prisma.PartnerStaffOmit
   transaction?: Prisma.TransactionOmit
+  hospitalBill?: Prisma.HospitalBillOmit
   doctor?: Prisma.DoctorOmit
   partnerRequest?: Prisma.PartnerRequestOmit
   contactMessage?: Prisma.ContactMessageOmit

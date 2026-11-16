@@ -62,6 +62,11 @@ export type PartnerStaff = Prisma.PartnerStaffModel
  */
 export type Transaction = Prisma.TransactionModel
 /**
+ * Model HospitalBill
+ * 
+ */
+export type HospitalBill = Prisma.HospitalBillModel
+/**
  * Model Doctor
  * 
  */

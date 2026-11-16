@@ -7,6 +7,7 @@ import {
   Building2, FileCheck, Siren, BookOpen, Mail, Bell, Settings,
   Smartphone, ChevronDown, Activity, Pill, Radio, ShieldCheck,
   Newspaper, ShoppingBag, ExternalLink, Star, UploadCloud,
+  Wallet,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -135,6 +136,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
     pathname.startsWith("/admin/members") ||
     pathname.startsWith("/admin/renewals") ||
     pathname.startsWith("/admin/transactions") ||
+    pathname.startsWith("/admin/hospital-bills") ||
     pathname.startsWith("/admin/analytics") ||
     pathname.startsWith("/admin/reviews");
 
@@ -240,6 +242,17 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
             title="লেনদেন লগ"
             description="ডিসকাউন্ট ও সেভিংস ট্রানজেকশন"
             active={pathname.startsWith("/admin/transactions")}
+          />
+          <AdminNavDropdownItem
+            href="/admin/hospital-bills"
+            icon={Wallet}
+            iconBg="bg-emerald-500/15"
+            iconColor="text-emerald-600 dark:text-emerald-400"
+            title="হাসপাতাল বিল কালেকশন"
+            description="রেফারেল কমিশন ও বিল আদায়"
+            badge="নতুন"
+            badgeVariant="primary"
+            active={pathname.startsWith("/admin/hospital-bills")}
           />
           <AdminNavDropdownItem
             href="/admin/analytics"

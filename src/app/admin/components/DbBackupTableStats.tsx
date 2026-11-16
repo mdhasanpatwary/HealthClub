@@ -21,6 +21,7 @@ import {
   BookOpen,
   ShoppingBag,
   Activity,
+  Wallet,
 } from "lucide-react";
 
 interface DbBackupTableStatsProps {
@@ -44,6 +45,9 @@ export function DbBackupTableStats({ stats, loading }: DbBackupTableStatsProps) 
     { label: "হাসপাতাল/ফার্মেসি", count: stats.partners, icon: Building2, color: "text-emerald-500 bg-emerald-500/10" },
     { label: "কাউন্টার স্টাফ", count: stats.partnerStaff, icon: UserCheck, color: "text-teal-500 bg-teal-500/10" },
     { label: "লেনদেন লগ", count: stats.transactions, icon: Receipt, color: "text-purple-500 bg-purple-500/10" },
+    ...(stats.hospitalBills !== undefined
+      ? [{ label: "হাসপাতাল বিল", count: stats.hospitalBills, icon: Wallet, color: "text-emerald-500 bg-emerald-500/10" }]
+      : []),
     { label: "ডাক্তারগণ", count: stats.doctors, icon: Stethoscope, color: "text-rose-500 bg-rose-500/10" },
     { label: "পার্টনার আবেদন", count: stats.partnerRequests, icon: FileCheck, color: "text-amber-500 bg-amber-500/10" },
     { label: "গ্রাহক বার্তা", count: stats.contactMessages, icon: Mail, color: "text-cyan-500 bg-cyan-500/10" },

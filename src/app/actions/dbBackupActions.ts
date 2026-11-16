@@ -29,6 +29,7 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       partners,
       partnerStaff,
       transactions,
+      hospitalBills,
       doctors,
       partnerRequests,
       contactMessages,
@@ -49,6 +50,7 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       prisma.partner.count(),
       prisma.partnerStaff.count(),
       prisma.transaction.count(),
+      prisma.hospitalBill.count(),
       prisma.doctor.count(),
       prisma.partnerRequest.count(),
       prisma.contactMessage.count(),
@@ -71,6 +73,7 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       partners +
       partnerStaff +
       transactions +
+      hospitalBills +
       doctors +
       partnerRequests +
       contactMessages +
@@ -91,6 +94,7 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
       partners,
       partnerStaff,
       transactions,
+      hospitalBills,
       doctors,
       partnerRequests,
       contactMessages,

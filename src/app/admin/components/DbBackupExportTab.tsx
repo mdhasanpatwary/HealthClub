@@ -12,7 +12,7 @@ import { toBanglaNums } from "@/lib/utils";
 export function DbBackupExportTab() {
   const [exportFormat, setExportFormat] = useState<"json" | "sql">("json");
   const [selectedTables, setSelectedTables] = useState<string[]>([
-    "members", "partners", "partnerStaff", "transactions", "doctors",
+    "members", "partners", "partnerStaff", "transactions", "hospitalBills", "doctors",
     "partnerRequests", "contactMessages", "systemSettings",
     "pwaInstallations", "memberNotifications", "adminUsers",
     "reviews", "pushSubscriptions", "bloodDonors", "ambulanceServices",
@@ -25,6 +25,7 @@ export function DbBackupExportTab() {
     { id: "partners", label: "পার্টনার হাসপাতাল" },
     { id: "partnerStaff", label: "কাউন্টার স্টাফ" },
     { id: "transactions", label: "লেনদেন লগ" },
+    { id: "hospitalBills", label: "হাসপাতাল বিল কালেকশন" },
     { id: "doctors", label: "ডাক্তার তালিকা" },
     { id: "partnerRequests", label: "অংশীদার আবেদন" },
     { id: "contactMessages", label: "গ্রাহক বার্তা" },

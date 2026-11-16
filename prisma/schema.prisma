@@ -77,6 +77,7 @@ model Partner {
   verificationCodeCreatedAt DateTime?     @map("verification_code_created_at") @db.Timestamptz
   createdAt                 DateTime      @default(now()) @map("created_at") @db.Timestamptz
   transactions              Transaction[]
+  hospitalBills             HospitalBill[]
   doctors                   Doctor[]
   staff                     PartnerStaff[]
   reviews                   Review[]
@@ -142,6 +143,24 @@ model Transaction {
   @@index([partnerName], map: "transactions_partner_name_idx")
   @@index([createdAt(sort: Desc)], map: "transactions_created_at_idx")
   @@map("transactions")
+}
+
+model HospitalBill {
+  id          String   @id @default(uuid())
+  partnerId   String   @map("partner_id")
+  partnerName String   @map("partner_name")
+  amount      Int
+  receivedAt  DateTime @map("received_at") @db.Timestamptz
+  method      String?  @default("cash") // 'cash' | 'bank' | 'bkash' | 'cheque'
+  notes       String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  partner     Partner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@index([partnerId], map: "hospital_bills_partner_id_idx")
+  @@index([receivedAt(sort: Desc)], map: "hospital_bills_received_at_idx")
+  @@index([createdAt(sort: Desc)], map: "hospital_bills_created_at_idx")
+  @@map("hospital_bills")
 }
 
 model Doctor {
