@@ -64,18 +64,24 @@ const AI_AND_SEARCH_BOTS = [
   "cohere-ai",
   "facebookexternalhit",
   "Meta-ExternalAgent",
-  "AhrefsBot",
-  "AhrefsSiteAudit",
-  "SemrushBot",
 ];
 
 const AGGRESSIVE_SCRAPERS = [
+  "AhrefsBot",
+  "AhrefsSiteAudit",
+  "SemrushBot",
   "Bytespider",
   "CCBot",
   "Amazonbot",
   "MJ12bot",
   "DotBot",
   "PetalBot",
+  "DataForSeoBot",
+  "Barkrowler",
+  "Seekport",
+  "BLEXBot",
+  "SEOkicks",
+  "ZoominfoBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -87,6 +93,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
+        crawlDelay: 10,
       },
       ...AGGRESSIVE_SCRAPERS.map((bot) => ({
         userAgent: bot,

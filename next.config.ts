@@ -94,7 +94,7 @@ const nextConfig: NextConfig = {
     // - Cloudflare (Cloudflare-CDN-Cache-Control): By default bypasses dynamic route caching unless Cloudflare Cache Rules
     //   differentiate 'RSC' requests, passing page requests to Vercel Edge.
     const publicEdgeCacheHeaders = [
-      { key: "Cache-Control", value: "public, max-age=60, stale-while-revalidate=600" },
+      { key: "Cache-Control", value: "public, max-age=900, stale-while-revalidate=86400" },
       { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
       { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" },

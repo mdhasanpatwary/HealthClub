@@ -22,8 +22,6 @@ export const BLOG_CARD_SELECT_FIELDS = {
   facilityCount: true,
   facilityLabelBn: true,
   facilityLabelEn: true,
-  tags: true,
-  metaKeywords: true,
 } as const;
 
 export type DbCardRow = {
@@ -45,11 +43,12 @@ export type DbCardRow = {
   facilityCount: number;
   facilityLabelBn: string | null;
   facilityLabelEn: string | null;
-  tags: unknown;
-  metaKeywords: unknown;
+  tags?: unknown;
+  metaKeywords?: unknown;
 };
 
 export function mapDbCardRowToItem(p: DbCardRow): BlogPostCardItem {
+  const authorObj = p.author as { nameBn?: string; nameEn?: string } | null;
   return {
     slug: p.slug,
     titleBn: p.titleBn,
@@ -64,13 +63,14 @@ export function mapDbCardRowToItem(p: DbCardRow): BlogPostCardItem {
     publishedDate: p.publishedDate,
     coverImage: p.coverImage,
     coverImageAlt: p.coverImageAlt,
-    author: p.author as unknown as BlogPostCardItem["author"],
+    author: {
+      nameBn: authorObj?.nameBn || "হেলথ ক্লাব এডিটোরিয়াল টিম",
+      nameEn: authorObj?.nameEn || "Health Club Editorial Team",
+    },
     hospitalCount: p.hospitalCount,
     facilityCount: p.facilityCount,
     facilityLabelBn: p.facilityLabelBn || undefined,
     facilityLabelEn: p.facilityLabelEn || undefined,
-    tags: (p.tags as unknown as string[]) || undefined,
-    metaKeywords: (p.metaKeywords as unknown as string[]) || undefined,
   };
 }
 
@@ -98,8 +98,6 @@ export function mapSingleStaticPostToCard(post: BlogPost): BlogPostCardItem {
     facilityCount: facilityMeta.count,
     facilityLabelBn: facilityMeta.labelBn,
     facilityLabelEn: facilityMeta.labelEn,
-    tags: post.tags,
-    metaKeywords: post.metaKeywords,
   };
 }
 

@@ -1,6 +1,7 @@
 import { DoctorSpecialtyGroup, HospitalReviewItem } from "@/types/blog";
 import { toBanglaNums } from "@/lib/utils";
 import { TocSubList } from "./BlogTocList";
+import { BlogTocItem, BlogTocDoctorGroup } from "./BlogTableOfContents";
 
 interface PricingGuideMeta {
   id: string;
@@ -10,8 +11,8 @@ interface PricingGuideMeta {
 
 interface BlogDoctorTocProps {
   isUpazilaArticle: boolean;
-  doctorGroups?: DoctorSpecialtyGroup[];
-  hospitals?: HospitalReviewItem[];
+  doctorGroups?: (BlogTocDoctorGroup | DoctorSpecialtyGroup)[];
+  hospitals?: (BlogTocItem | HospitalReviewItem)[];
   pricingGuides: PricingGuideMeta[];
   hasDoctorPricing: boolean;
   secNum: (n: number) => string;
@@ -34,20 +35,20 @@ export function BlogDoctorToc({
     (g) => Array.isArray(g.doctors) && g.doctors.length > 0
   );
 
-  const getGroupKey = (g: DoctorSpecialtyGroup, idx: number) => {
+  const getGroupKey = (g: BlogTocDoctorGroup | DoctorSpecialtyGroup, idx: number) => {
     return (
       g.department ||
-      (g as unknown as { specialtyId?: string }).specialtyId ||
+      (g as { specialtyId?: string }).specialtyId ||
       `dept-group-${idx + 1}`
     );
   };
 
-  const getGroupName = (g: DoctorSpecialtyGroup, idx: number) => {
+  const getGroupName = (g: BlogTocDoctorGroup | DoctorSpecialtyGroup, idx: number) => {
     return (
       g.departmentNameBn ||
-      (g as unknown as { categoryTitleBn?: string }).categoryTitleBn ||
-      (g as unknown as { titleBn?: string }).titleBn ||
-      (g as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+      (g as { categoryTitleBn?: string }).categoryTitleBn ||
+      (g as { titleBn?: string }).titleBn ||
+      (g as { specialtyNameBn?: string }).specialtyNameBn ||
       `বিভাগ ${toBanglaNums(idx + 1)}`
     );
   };

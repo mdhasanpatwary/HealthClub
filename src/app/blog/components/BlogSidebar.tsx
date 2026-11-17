@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Siren, ShieldCheck, ArrowRight } from "lucide-react";
-import { BlogTableOfContents } from "./BlogTableOfContents";
+import { BlogTableOfContents, BlogTocItem, BlogTocDoctorGroup } from "./BlogTableOfContents";
 import { HospitalReviewItem, DoctorSpecialtyGroup, DiagnosticCenterReviewItem, DentalClinicReviewItem, PhysiotherapyCenterReviewItem } from "@/types/blog";
 
 interface BlogSidebarProps {
   currentSlug?: string;
-  hospitals?: HospitalReviewItem[];
-  doctorGroups?: DoctorSpecialtyGroup[];
-  diagnosticCenters?: DiagnosticCenterReviewItem[];
-  dentalClinics?: DentalClinicReviewItem[];
-  physiotherapyCenters?: PhysiotherapyCenterReviewItem[];
+  hospitals?: BlogTocItem[] | HospitalReviewItem[];
+  doctorGroups?: BlogTocDoctorGroup[] | DoctorSpecialtyGroup[];
+  diagnosticCenters?: BlogTocItem[] | DiagnosticCenterReviewItem[];
+  dentalClinics?: BlogTocItem[] | DentalClinicReviewItem[];
+  physiotherapyCenters?: BlogTocItem[] | PhysiotherapyCenterReviewItem[];
   hasMaternityPricing?: boolean;
   hasCardiacPricing?: boolean;
   hasKidneyPricing?: boolean;
@@ -33,9 +33,9 @@ interface BlogSidebarProps {
   hasOxygenPricing?: boolean;
   hasDengueTyphoidPricing?: boolean;
   hasUpazilaPricing?: boolean;
-  pharmacies?: import("@/types/pharmacyBlog").PharmacyReviewItem[];
-  bloodBanks?: import("@/types/bloodBankBlog").BloodBankReviewItem[];
-  ambulances?: import("@/types/ambulanceBlog").AmbulanceReviewItem[];
+  pharmacies?: BlogTocItem[] | import("@/types/pharmacyBlog").PharmacyReviewItem[];
+  bloodBanks?: BlogTocItem[] | import("@/types/bloodBankBlog").BloodBankReviewItem[];
+  ambulances?: BlogTocItem[] | import("@/types/ambulanceBlog").AmbulanceReviewItem[];
   bookingGuideTitle?: string;
 }
 

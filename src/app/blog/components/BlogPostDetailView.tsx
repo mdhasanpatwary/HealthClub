@@ -42,6 +42,7 @@ import {
   getEmergencyDirectAnswer,
   getBlogSectionNumbers,
 } from "@/app/blog/utils/blogAeoHeadingUtils";
+import { extractBlogTocData } from "../utils/blogTocHelper";
 
 interface BlogPostDetailViewProps {
   post: BlogPost;
@@ -73,6 +74,7 @@ export function BlogPostDetailView({
   const isEmergencyOnlyArticle = post.slug === "feni-ambulance-and-oxygen-service-guide" || post.slug === "feni-blood-bank-and-donors-guide" || post.slug === "24-hour-pharmacy-in-feni";
 
   const sectionNumbers = getBlogSectionNumbers(post);
+  const tocData = extractBlogTocData(post);
   const bookingGuideTitle = bookingGuide?.titleBn
     ? bookingGuide.titleBn.replace(/^[০-৯১-৯\d]+[\.\s\:\-—]*/, "").trim()
     : undefined;
@@ -120,11 +122,11 @@ export function BlogPostDetailView({
               {/* Mobile Table of Contents (Direct in-flow jump menu) */}
               <div id="mobile-toc" className="lg:hidden scroll-mt-24">
                 <BlogTableOfContents
-                  hospitals={post.hospitals}
-                  doctorGroups={post.doctorGroups}
-                  diagnosticCenters={post.diagnosticCenters}
-                  dentalClinics={post.dentalClinics}
-                  physiotherapyCenters={post.physiotherapyCenters}
+                  hospitals={tocData.hospitals}
+                  doctorGroups={tocData.doctorGroups}
+                  diagnosticCenters={tocData.diagnosticCenters}
+                  dentalClinics={tocData.dentalClinics}
+                  physiotherapyCenters={tocData.physiotherapyCenters}
                   hasMaternityPricing={!!post.maternityCarePricingBn}
                   hasCardiacPricing={!!post.cardiacCarePricingBn}
                   hasKidneyPricing={!!post.kidneyCarePricingBn}
@@ -148,9 +150,9 @@ export function BlogPostDetailView({
                   hasOxygenPricing={!!post.oxygenPricingBn}
                   hasDengueTyphoidPricing={!!post.dengueTyphoidPricingBn}
                   hasUpazilaPricing={!!post.upazilaCarePricingBn}
-                  pharmacies={post.pharmacies}
-                  bloodBanks={post.bloodBanks}
-                  ambulances={post.ambulances}
+                  pharmacies={tocData.pharmacies}
+                  bloodBanks={tocData.bloodBanks}
+                  ambulances={tocData.ambulances}
                   currentSlug={post.slug}
                   bookingGuideTitle={bookingGuideTitle}
                   defaultOpen={false}
@@ -406,11 +408,11 @@ export function BlogPostDetailView({
             {/* Sticky Sidebar */}
             <BlogSidebar
               currentSlug={post.slug}
-              hospitals={post.hospitals}
-              doctorGroups={post.doctorGroups}
-              diagnosticCenters={post.diagnosticCenters}
-              dentalClinics={post.dentalClinics}
-              physiotherapyCenters={post.physiotherapyCenters}
+              hospitals={tocData.hospitals}
+              doctorGroups={tocData.doctorGroups}
+              diagnosticCenters={tocData.diagnosticCenters}
+              dentalClinics={tocData.dentalClinics}
+              physiotherapyCenters={tocData.physiotherapyCenters}
               hasMaternityPricing={!!post.maternityCarePricingBn}
               hasCardiacPricing={!!post.cardiacCarePricingBn}
               hasKidneyPricing={!!post.kidneyCarePricingBn}
@@ -435,9 +437,9 @@ export function BlogPostDetailView({
               hasDengueTyphoidPricing={!!post.dengueTyphoidPricingBn}
               hasUpazilaPricing={!!post.upazilaCarePricingBn}
               bookingGuideTitle={bookingGuideTitle}
-              pharmacies={post.pharmacies}
-              bloodBanks={post.bloodBanks}
-              ambulances={post.ambulances}
+              pharmacies={tocData.pharmacies}
+              bloodBanks={tocData.bloodBanks}
+              ambulances={tocData.ambulances}
             />
           </div>
         </article>

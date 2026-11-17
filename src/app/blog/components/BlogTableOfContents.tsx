@@ -13,12 +13,28 @@ import { toBanglaNums } from "@/lib/utils";
 import { StandardEntityToc, getPricingGuides, getDiagnosticTocTitles, getHospitalTocTitles } from "./BlogTocList";
 import { BlogDoctorToc } from "./BlogDoctorToc";
 
+export interface BlogTocItem {
+  rank: number;
+  nameBn: string;
+  slug?: string;
+}
+
+export interface BlogTocDoctorGroup {
+  department?: string;
+  departmentNameBn?: string;
+  categoryTitleBn?: string;
+  titleBn?: string;
+  specialtyNameBn?: string;
+  specialtyId?: string;
+  doctors?: unknown[];
+}
+
 interface BlogTableOfContentsProps {
-  hospitals?: HospitalReviewItem[];
-  doctorGroups?: DoctorSpecialtyGroup[];
-  diagnosticCenters?: DiagnosticCenterReviewItem[];
-  dentalClinics?: DentalClinicReviewItem[];
-  physiotherapyCenters?: PhysiotherapyCenterReviewItem[];
+  hospitals?: BlogTocItem[] | HospitalReviewItem[];
+  doctorGroups?: BlogTocDoctorGroup[] | DoctorSpecialtyGroup[];
+  diagnosticCenters?: BlogTocItem[] | DiagnosticCenterReviewItem[];
+  dentalClinics?: BlogTocItem[] | DentalClinicReviewItem[];
+  physiotherapyCenters?: BlogTocItem[] | PhysiotherapyCenterReviewItem[];
   hasMaternityPricing?: boolean; hasCardiacPricing?: boolean; hasKidneyPricing?: boolean;
   hasPediatricPricing?: boolean; hasSkinPricing?: boolean; hasEyePricing?: boolean;
   hasOrthopedicPricing?: boolean; hasEntPricing?: boolean; hasSurgeryPricing?: boolean;
@@ -26,9 +42,9 @@ interface BlogTableOfContentsProps {
   hasSadarHospitalPricing?: boolean; hasDiabeticHospitalPricing?: boolean;
   hasPharmacyPricing?: boolean; hasBloodPricing?: boolean; hasAmbulancePricing?: boolean;
   hasCriticalCarePricing?: boolean; hasStrokeCardiacPricing?: boolean; hasHomeCarePricing?: boolean; hasOxygenPricing?: boolean; hasDengueTyphoidPricing?: boolean; hasUpazilaPricing?: boolean;
-  pharmacies?: import("@/types/pharmacyBlog").PharmacyReviewItem[];
-  bloodBanks?: import("@/types/bloodBankBlog").BloodBankReviewItem[];
-  ambulances?: import("@/types/ambulanceBlog").AmbulanceReviewItem[];
+  pharmacies?: BlogTocItem[] | import("@/types/pharmacyBlog").PharmacyReviewItem[];
+  bloodBanks?: BlogTocItem[] | import("@/types/bloodBankBlog").BloodBankReviewItem[];
+  ambulances?: BlogTocItem[] | import("@/types/ambulanceBlog").AmbulanceReviewItem[];
   bookingGuideTitle?: string;
   currentSlug?: string;
   className?: string;
