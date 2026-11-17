@@ -40,18 +40,44 @@ export function BlogSearchFilter({
   const [selectedCategory, setSelectedCategory] = useState(currentCategory);
   const [currentPage, setCurrentPage] = useState(initialCurrentPage);
 
-  // Sync state with URL query parameters on initial client mount
+  // Sync state with URL query parameters on initial client mount & browser back/forward navigation
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get("category");
-    const q = params.get("search");
-    const p = parseInt(params.get("page") || "1", 10);
-    queueMicrotask(() => {
+
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+      let p = parseInt(params.get("page") || "1", 10);
+
+      // Support legacy hash if someone accesses /blog#page-5 or /blog?page=5#page-5
+      if (hash && hash.startsWith("#page-")) {
+        const hashPage = parseInt(hash.replace("#page-", ""), 10);
+        if (!isNaN(hashPage) && hashPage > 0 && !params.get("page")) {
+          p = hashPage;
+        }
+      }
+
+      const cat = params.get("category");
+      const q = params.get("search");
+
       if (cat) setSelectedCategory(cat);
       if (q) setSearchQuery(q);
-      if (p > 1) setCurrentPage(p);
-    });
+      if (p > 0) setCurrentPage(p);
+
+      // Clean up legacy #page-* hash from URL if present in address bar
+      if (window.location.hash && window.location.hash.startsWith("#page-")) {
+        const cleanParams = new URLSearchParams(window.location.search);
+        if (p > 1) cleanParams.set("page", String(p));
+        if (cat && cat !== "all") cleanParams.set("category", cat);
+        if (q && q.trim()) cleanParams.set("search", q.trim());
+        const qs = cleanParams.toString();
+        window.history.replaceState(null, "", `/blog${qs ? `?${qs}` : ""}`);
+      }
+    };
+
+    queueMicrotask(syncFromUrl);
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
   }, []);
 
   // In-memory pagination result when allPosts is provided
@@ -71,7 +97,7 @@ export function BlogSearchFilter({
   const cardPosts = clientResult ? clientResult.posts : [];
 
   // Sync URL in address bar without triggering Next.js server actions / RSC
-  const updateUrlParams = useCallback((p: number, cat: string, q: string) => {
+  const updateUrlParams = useCallback((p: number, cat: string, q: string, replace = true) => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams();
     if (p > 1) params.set("page", String(p));
@@ -79,8 +105,28 @@ export function BlogSearchFilter({
     if (q.trim()) params.set("search", q.trim());
     const qs = params.toString();
     const newPath = `/blog${qs ? `?${qs}` : ""}`;
-    window.history.replaceState(null, "", newPath);
+    if (replace) {
+      window.history.replaceState(null, "", newPath);
+    } else {
+      window.history.pushState(null, "", newPath);
+    }
   }, []);
+
+  const getPageUrl = useCallback(
+    (page: number) => {
+      const params = new URLSearchParams();
+      if (page > 1) params.set("page", String(page));
+      if (selectedCategory && selectedCategory !== "all") {
+        params.set("category", selectedCategory);
+      }
+      if (searchQuery.trim()) {
+        params.set("search", searchQuery.trim());
+      }
+      const qs = params.toString();
+      return `/blog${qs ? `?${qs}` : ""}`;
+    },
+    [selectedCategory, searchQuery]
+  );
 
   const handleCategorySelect = (categoryId: string) => {
     if (categoryId === selectedCategory) return;
@@ -110,7 +156,7 @@ export function BlogSearchFilter({
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    updateUrlParams(page, selectedCategory, searchQuery);
+    updateUrlParams(page, selectedCategory, searchQuery, false);
     if (containerRef.current) {
       containerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -250,7 +296,7 @@ export function BlogSearchFilter({
             totalPages={totalPages}
             pageSize={pageSize}
             totalItems={totalItems}
-            getPageUrl={(page) => `#page-${page}`}
+            getPageUrl={getPageUrl}
             onPageChange={(page) => handlePageChange(page)}
             className="rounded-2xl border border-border/70 bg-card shadow-xs"
           />

@@ -41,20 +41,44 @@ export function BloodDonorDirectory({
   const [selectedUpazila, setSelectedUpazila] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Sync with URL query parameters on initial client mount
+  // Sync with URL query parameters on initial client mount & browser popstate
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const g = normalizeBloodGroup(params.get("group") || params.get("bloodGroup") || "");
-    const u = params.get("upazila");
-    const q = params.get("search");
-    const p = parseInt(params.get("page") || "1", 10);
-    queueMicrotask(() => {
+
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+      const g = normalizeBloodGroup(params.get("group") || params.get("bloodGroup") || "");
+      const u = params.get("upazila");
+      const q = params.get("search");
+      let p = parseInt(params.get("page") || "1", 10);
+
+      if (hash && hash.startsWith("#page-")) {
+        const hashPage = parseInt(hash.replace("#page-", ""), 10);
+        if (!isNaN(hashPage) && hashPage > 0 && !params.get("page")) {
+          p = hashPage;
+        }
+      }
+
       if (g && g !== "all") setSelectedGroup(g);
       if (u) setSelectedUpazila(u);
       if (q) setSearchQuery(q);
-      if (p > 1) setCurrentPage(p);
-    });
+      if (p > 0) setCurrentPage(p);
+
+      if (window.location.hash && window.location.hash.startsWith("#page-")) {
+        const cleanParams = new URLSearchParams(window.location.search);
+        if (p > 1) cleanParams.set("page", String(p));
+        if (g && g !== "all") cleanParams.set("group", g);
+        if (u && u !== "all") cleanParams.set("upazila", u);
+        if (q && q.trim()) cleanParams.set("search", q.trim());
+        const qs = cleanParams.toString();
+        window.history.replaceState(null, "", `/emergency/blood-donors${qs ? `?${qs}` : ""}`);
+      }
+    };
+
+    queueMicrotask(syncFromUrl);
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
   }, []);
 
   const paginatedResult = useMemo(() => {
@@ -83,6 +107,19 @@ export function BloodDonorDirectory({
     const newPath = `/emergency/blood-donors${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", newPath);
   }, []);
+
+  const getPageUrl = useCallback(
+    (page: number) => {
+      const params = new URLSearchParams();
+      if (page > 1) params.set("page", String(page));
+      if (selectedGroup && selectedGroup !== "all") params.set("group", selectedGroup);
+      if (selectedUpazila && selectedUpazila !== "all") params.set("upazila", selectedUpazila);
+      if (searchQuery.trim()) params.set("search", searchQuery.trim());
+      const qs = params.toString();
+      return `/emergency/blood-donors${qs ? `?${qs}` : ""}`;
+    },
+    [selectedGroup, selectedUpazila, searchQuery]
+  );
 
   const handleGroupSelect = (group: string) => {
     if (group === selectedGroup) return;
@@ -364,7 +401,7 @@ export function BloodDonorDirectory({
             totalPages={totalPages}
             pageSize={pageSize}
             totalItems={totalItems}
-            getPageUrl={(page) => `#page-${page}`}
+            getPageUrl={getPageUrl}
             onPageChange={(page) => handlePageChange(page)}
             itemLabel="জন রক্তদাতা"
             className="rounded-2xl border border-border/70 bg-card shadow-xs"

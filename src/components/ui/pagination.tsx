@@ -144,8 +144,14 @@ export function Pagination({
         ) : getPageUrl ? (
           <Link
             prefetch={false}
+            scroll={false}
             href={getPageUrl(1)}
-            onClick={() => onPageChange?.(1)}
+            onClick={(e) => {
+              if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onPageChange(1);
+              }
+            }}
             aria-label="প্রথম পেজ"
             title="প্রথম পেজ"
             className={cn(
@@ -183,8 +189,14 @@ export function Pagination({
         ) : getPageUrl ? (
           <Link
             prefetch={false}
+            scroll={false}
             href={getPageUrl(safeCurrentPage - 1)}
-            onClick={() => onPageChange?.(safeCurrentPage - 1)}
+            onClick={(e) => {
+              if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onPageChange(safeCurrentPage - 1);
+              }
+            }}
             aria-label="পূর্ববর্তী পেজ"
             title="পূর্ববর্তী পেজ"
             className={cn(
@@ -237,9 +249,15 @@ export function Pagination({
               return (
                 <Link
                   prefetch={false}
+                  scroll={false}
                   key={page}
                   href={getPageUrl(page)}
-                  onClick={() => onPageChange?.(page)}
+                  onClick={(e) => {
+                    if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onPageChange(page);
+                    }
+                  }}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     buttonVariants({
@@ -294,8 +312,14 @@ export function Pagination({
         ) : getPageUrl ? (
           <Link
             prefetch={false}
+            scroll={false}
             href={getPageUrl(safeCurrentPage + 1)}
-            onClick={() => onPageChange?.(safeCurrentPage + 1)}
+            onClick={(e) => {
+              if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onPageChange(safeCurrentPage + 1);
+              }
+            }}
             aria-label="পরবর্তী পেজ"
             title="পরবর্তী পেজ"
             className={cn(
@@ -333,8 +357,14 @@ export function Pagination({
         ) : getPageUrl ? (
           <Link
             prefetch={false}
+            scroll={false}
             href={getPageUrl(safeTotalPages)}
-            onClick={() => onPageChange?.(safeTotalPages)}
+            onClick={(e) => {
+              if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onPageChange(safeTotalPages);
+              }
+            }}
             aria-label="শেষ পেজ"
             title="শেষ পেজ"
             className={cn(
