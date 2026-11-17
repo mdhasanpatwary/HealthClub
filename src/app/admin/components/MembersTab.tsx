@@ -1,17 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Search, User, Edit3, Trash2, Download, Crown, Sparkles, Users, LayoutDashboard, Loader2 } from "lucide-react";
+import { User, Edit3, Trash2, Download, Crown, Sparkles, Users, LayoutDashboard, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { Pagination } from "@/components/ui/pagination";
 import { Member } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
 import { exportToCsv } from "@/lib/exportUtils";
-
 import { Skeleton } from "@/components/ui/skeleton";
+import { MemberActivityFilter, MemberSortOption } from "@/app/actions/memberAdminActions";
+import { MemberActivityBadge } from "./MemberActivityBadge";
+import { MemberActivityFilterToolbar } from "./MemberActivityFilterToolbar";
 
 interface MembersTabProps {
   members: Member[];
@@ -27,6 +28,10 @@ interface MembersTabProps {
   onTierFilterChange?: (tier: "all" | "free" | "premium") => void;
   statusFilter?: "all" | "active" | "inactive" | "pending_approval";
   onStatusFilterChange?: (status: "all" | "active" | "inactive" | "pending_approval") => void;
+  activityFilter?: MemberActivityFilter;
+  onActivityFilterChange?: (activity: MemberActivityFilter) => void;
+  sortBy?: MemberSortOption;
+  onSortByChange?: (sort: MemberSortOption) => void;
   onNewMemberClick: () => void;
   onViewMemberClick: (m: Member) => void;
   onViewDashboard?: (m: Member) => void;
@@ -52,6 +57,10 @@ export function MembersTab({
   onTierFilterChange,
   statusFilter = "all",
   onStatusFilterChange,
+  activityFilter = "all",
+  onActivityFilterChange,
+  sortBy = "newest",
+  onSortByChange,
   onNewMemberClick,
   onViewMemberClick,
   onViewDashboard,
@@ -68,7 +77,7 @@ export function MembersTab({
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <CardTitle className="font-heading text-lg font-bold text-secondary">নিবন্ধিত মেম্বারবৃন্দ</CardTitle>
-            <CardDescription>মেম্বারদের তথ্য, সাবস্ক্রিপশন স্ট্যাটাস ও সঞ্চয় পর্যবেক্ষণ করুন</CardDescription>
+            <CardDescription>মেম্বারদের তথ্য, অনলাইন কার্যকলাপ, সাবস্ক্রিপশন স্ট্যাটাস ও সঞ্চয় পর্যবেক্ষণ করুন</CardDescription>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -81,6 +90,9 @@ export function MembersTab({
                   { header: "Email", accessor: (m) => m.email || "" },
                   { header: "Tier", accessor: "tier" },
                   { header: "Status", accessor: "status" },
+                  { header: "Last Active", accessor: (m) => m.lastActiveAt || "" },
+                  { header: "Last Login", accessor: (m) => m.lastLoginAt || "" },
+                  { header: "Login Count", accessor: (m) => m.loginCount || 0 },
                   { header: "Joined Date", accessor: "joinedDate" },
                   { header: "Expiry Date", accessor: "expiryDate" },
                   { header: "Total Saved (BDT)", accessor: "totalSaved" },
@@ -102,143 +114,20 @@ export function MembersTab({
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-3 border-t border-border/60">
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Tier Filter Pills */}
-            <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl border border-border/60 overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => onTierFilterChange?.("all")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${tierFilter === "all"
-                    ? "bg-primary text-white shadow-xs"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/60"
-                  }`}
-              >
-                <Users className="h-3.5 w-3.5" />
-                <span>সকল মেম্বার</span>
-                {tierFilter === "all" && statusFilter === "all" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onTierFilterChange?.("free")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${tierFilter === "free"
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/60"
-                  }`}
-              >
-                <Sparkles className="h-3.5 w-3.5 text-emerald-200" />
-                <span>ফ্রি</span>
-                {tierFilter === "free" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onTierFilterChange?.("premium")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${tierFilter === "premium"
-                    ? "bg-amber-600 text-white shadow-xs"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/60"
-                  }`}
-              >
-                <Crown className="h-3.5 w-3.5 text-amber-200" />
-                <span>প্রিমিয়াম</span>
-                {tierFilter === "premium" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-            </div>
-
-            {/* Status Filter Pills */}
-            <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl border border-border/60 overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => onStatusFilterChange?.("all")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${statusFilter === "all"
-                    ? "bg-slate-700 text-white dark:bg-slate-200 dark:text-slate-900 shadow-xs"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/60"
-                  }`}
-              >
-                <span>সব স্ট্যাটাস</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onStatusFilterChange?.("active")}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${statusFilter === "active"
-                    ? "bg-green-600 text-white shadow-xs"
-                    : "text-muted-foreground hover:text-green-600 hover:bg-background/60"
-                  }`}
-              >
-                <span className={`h-2 w-2 rounded-full ${statusFilter === "active" ? "bg-white" : "bg-green-500"}`} />
-                <span>সক্রিয়</span>
-                {statusFilter === "active" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onStatusFilterChange?.("inactive")}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${statusFilter === "inactive"
-                    ? "bg-rose-600 text-white shadow-xs"
-                    : "text-muted-foreground hover:text-rose-600 hover:bg-background/60"
-                  }`}
-              >
-                <span className={`h-2 w-2 rounded-full ${statusFilter === "inactive" ? "bg-white" : "bg-rose-500"}`} />
-                <span>নিষ্ক্রিয়</span>
-                {statusFilter === "inactive" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onStatusFilterChange?.("pending_approval")}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${statusFilter === "pending_approval"
-                    ? "bg-amber-600 text-white shadow-xs"
-                    : "text-muted-foreground hover:text-amber-600 hover:bg-background/60"
-                  }`}
-              >
-                <span className={`h-2 w-2 rounded-full ${statusFilter === "pending_approval" ? "bg-white" : "bg-amber-500"}`} />
-                <span>পেন্ডিং</span>
-                {statusFilter === "pending_approval" && totalItems > 0 && (
-                  <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">
-                    {toBanglaNums(totalItems)}
-                  </span>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Search Box */}
-          <div className="relative flex-1 lg:w-64 lg:max-w-xs min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="নাম, ফোন বা আইডি দিয়ে খুঁজুন..."
-              value={memberSearch}
-              onChange={(e) => {
-                setMemberSearch(e.target.value);
-                onPageChange(1);
-              }}
-              className="pl-9 h-9 border-border bg-background text-xs sm:text-sm"
-            />
-          </div>
-        </div>
+        <MemberActivityFilterToolbar
+          memberSearch={memberSearch}
+          setMemberSearch={setMemberSearch}
+          tierFilter={tierFilter}
+          onTierFilterChange={(t) => onTierFilterChange?.(t)}
+          statusFilter={statusFilter}
+          onStatusFilterChange={(s) => onStatusFilterChange?.(s)}
+          activityFilter={activityFilter}
+          onActivityFilterChange={(a) => onActivityFilterChange?.(a)}
+          sortBy={sortBy}
+          onSortByChange={(s) => onSortByChange?.(s)}
+          totalItems={totalItems}
+          onPageReset={() => onPageChange(1)}
+        />
       </CardHeader>
 
       <CardContent className="p-0">
@@ -250,6 +139,7 @@ export function MembersTab({
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">নাম</TableHead>
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">মোবাইল নম্বর</TableHead>
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">প্ল্যান / টিয়ার</TableHead>
+                <TableHead className="font-semibold text-secondary whitespace-nowrap">কার্যক্রম ও অনলাইন</TableHead>
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">মোট সাশ্রয়</TableHead>
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">স্ট্যাটাস</TableHead>
                 <TableHead className="font-semibold text-secondary text-right whitespace-nowrap">অ্যাকশন</TableHead>
@@ -276,6 +166,9 @@ export function MembersTab({
                     </TableCell>
                     <TableCell>
                       <Skeleton className="h-4 w-16" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-5 w-24 rounded-md" />
                     </TableCell>
                     <TableCell>
                       <Skeleton className="h-4 w-16 font-mono" />
@@ -343,10 +236,11 @@ export function MembersTab({
                               e.stopPropagation();
                               onToggleTier(m.id, m.tier === "premium" ? "free" : "premium");
                             }}
-                            className={`text-[10px] font-semibold underline underline-offset-2 transition-colors cursor-pointer ${m.tier === "premium"
+                            className={`text-[10px] font-semibold underline underline-offset-2 transition-colors cursor-pointer ${
+                              m.tier === "premium"
                                 ? "text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400"
                                 : "text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400"
-                              }`}
+                            }`}
                             title={m.tier === "premium" ? "ফ্রি মেম্বারে রূপান্তর করুন" : "প্রিমিয়াম মেম্বারে রূপান্তর করুন"}
                           >
                             {m.tier === "premium" ? "ফ্রি করুন ⇄" : "প্রিমিয়াম করুন ⇄"}
@@ -354,14 +248,21 @@ export function MembersTab({
                         )}
                       </div>
                     </TableCell>
+
+                    {/* Member Activity & Online Status Column */}
+                    <TableCell className="whitespace-nowrap">
+                      <MemberActivityBadge member={m} />
+                    </TableCell>
+
                     <TableCell className="font-mono font-semibold whitespace-nowrap">৳{toBanglaNums(m.totalSaved || 0)}</TableCell>
                     <TableCell>
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${m.status === "active"
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        m.status === "active"
                           ? "bg-green-50 text-green-600 border border-green-200"
                           : m.status === "pending_approval"
                             ? "bg-amber-50 text-amber-600 border border-amber-200"
                             : "bg-rose-50 text-rose-600 border border-rose-200"
-                        }`}>
+                      }`}>
                         {m.status === "active"
                           ? "সক্রিয়"
                           : m.status === "pending_approval"
@@ -432,21 +333,25 @@ export function MembersTab({
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center py-10 text-muted-foreground text-xs sm:text-sm">
+                  <TableCell colSpan={8} className="text-center py-10 text-muted-foreground text-xs sm:text-sm">
                     <div className="flex flex-col items-center justify-center gap-1.5 py-4">
                       <Users className="h-8 w-8 text-muted-foreground/40" />
                       <p className="font-medium text-foreground">
-                        {statusFilter === "active"
-                          ? "কোনো সক্রিয় মেম্বার পাওয়া যায়নি"
-                          : statusFilter === "inactive"
-                            ? "কোনো নিষ্ক্রিয় মেম্বার পাওয়া যায়নি"
-                            : statusFilter === "pending_approval"
-                              ? "কোনো অনুমোদন পেন্ডিং মেম্বার পাওয়া যায়নি"
-                              : tierFilter === "free"
-                                ? "কোনো ফ্রি মেম্বার পাওয়া যায়নি"
-                                : tierFilter === "premium"
-                                  ? "কোনো প্রিমিয়াম মেম্বার পাওয়া যায়নি"
-                                  : "কোনো মেম্বার পাওয়া যায়নি"}
+                        {activityFilter === "vanished"
+                          ? "কোনো ভ্যানিশ মেম্বার পাওয়া যায়নি"
+                          : activityFilter === "online"
+                            ? "বর্তমানে কোনো মেম্বার অনলাইনে নেই"
+                            : statusFilter === "active"
+                              ? "কোনো সক্রিয় মেম্বার পাওয়া যায়নি"
+                              : statusFilter === "inactive"
+                                ? "কোনো নিষ্ক্রিয় মেম্বার পাওয়া যায়নি"
+                                : statusFilter === "pending_approval"
+                                  ? "কোনো অনুমোদন পেন্ডিং মেম্বার পাওয়া যায়নি"
+                                  : tierFilter === "free"
+                                    ? "কোনো ফ্রি মেম্বার পাওয়া যায়নি"
+                                    : tierFilter === "premium"
+                                      ? "কোনো প্রিমিয়াম মেম্বার পাওয়া যায়নি"
+                                      : "কোনো মেম্বার পাওয়া যায়নি"}
                       </p>
                       {memberSearch && (
                         <span className="text-xs text-muted-foreground">
@@ -478,4 +383,3 @@ export function MembersTab({
     </Card>
   );
 }
-

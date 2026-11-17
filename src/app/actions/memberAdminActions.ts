@@ -29,12 +29,17 @@ import {
 } from "./memberRenewalActions";
 export type { GetPaginatedRenewalsParams } from "./memberRenewalActions";
 
+export type MemberActivityFilter = "all" | "online" | "active_today" | "active_7d" | "active_30d" | "inactive_30d" | "vanished";
+export type MemberSortOption = "newest" | "recent_active" | "most_active" | "least_active" | "vanished";
+
 export interface GetPaginatedMembersParams {
   page?: number;
   pageSize?: number;
   search?: string;
   status?: string;
   tier?: string;
+  activity?: MemberActivityFilter;
+  sortBy?: MemberSortOption;
 }
 
 export async function getPaginatedMembersAction(
@@ -97,12 +102,59 @@ export async function getPaginatedMembersAction(
     }
   }
 
+  const activity = params?.activity;
+  if (activity && activity !== "all") {
+    const now = new Date();
+    if (activity === "online") {
+      const fifteenMinAgo = new Date(now.getTime() - 15 * 60 * 1000);
+      where.lastActiveAt = { gte: fifteenMinAgo };
+    } else if (activity === "active_today") {
+      const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      where.lastActiveAt = { gte: oneDayAgo };
+    } else if (activity === "active_7d") {
+      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      where.lastActiveAt = { gte: sevenDaysAgo };
+    } else if (activity === "active_30d") {
+      const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      where.lastActiveAt = { gte: thirtyDaysAgo };
+    } else if (activity === "inactive_30d") {
+      const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+      where.AND = [
+        { lastLoginAt: { not: null } },
+        {
+          OR: [
+            { lastActiveAt: { lt: thirtyDaysAgo } },
+            { lastActiveAt: null },
+          ],
+        },
+      ];
+    } else if (activity === "vanished") {
+      where.OR = [
+        { lastLoginAt: null },
+        { loginCount: 0 },
+      ];
+    }
+  }
+
+  const sortBy = params?.sortBy || "newest";
+  let orderBy: Prisma.MemberOrderByWithRelationInput | Prisma.MemberOrderByWithRelationInput[] = { createdAt: "desc" };
+
+  if (sortBy === "recent_active") {
+    orderBy = [{ lastActiveAt: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }];
+  } else if (sortBy === "most_active") {
+    orderBy = [{ loginCount: "desc" }, { lastActiveAt: { sort: "desc", nulls: "last" } }];
+  } else if (sortBy === "least_active") {
+    orderBy = [{ lastActiveAt: { sort: "asc", nulls: "first" } }, { createdAt: "asc" }];
+  } else if (sortBy === "vanished") {
+    orderBy = [{ lastLoginAt: { sort: "asc", nulls: "first" } }, { createdAt: "desc" }];
+  }
+
   try {
     const [totalItems, data] = await Promise.all([
       prisma.member.count({ where }),
       prisma.member.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy,
         skip: (page - 1) * pageSize,
         take: pageSize,
         select: MEMBER_SELECT_FIELDS,

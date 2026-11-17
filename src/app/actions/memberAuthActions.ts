@@ -23,6 +23,9 @@ const MEMBER_SESSION_SELECT = {
   profession: true,
   emailVerified: true,
   bkashTxnId: true,
+  lastLoginAt: true,
+  lastActiveAt: true,
+  loginCount: true,
 } as const;
 
 const MEMBER_AUTH_SELECT = {
@@ -52,6 +55,9 @@ function toSafeMember(m: {
     birthDate: m.birthDate ? formatDate(m.birthDate) : undefined,
     profession: safe.profession || undefined,
     profilePictureUrl: safe.profilePictureUrl || undefined,
+    lastLoginAt: m.lastLoginAt ? (m.lastLoginAt instanceof Date ? m.lastLoginAt.toISOString() : String(m.lastLoginAt)) : undefined,
+    lastActiveAt: m.lastActiveAt ? (m.lastActiveAt instanceof Date ? m.lastActiveAt.toISOString() : String(m.lastActiveAt)) : undefined,
+    loginCount: typeof m.loginCount === "number" ? m.loginCount : 0,
   } as Member;
 }
 
@@ -120,7 +126,24 @@ export async function loginMemberAction(
 
     resetRateLimit(`login_id:${cleanId}`);
 
-    const safeMember = toSafeMember(m);
+    const now = new Date();
+    await prisma.member.update({
+      where: { id: m.id },
+      data: {
+        lastLoginAt: now,
+        lastActiveAt: now,
+        loginCount: { increment: 1 },
+      },
+    }).catch((err) => {
+      logger.warn(`Failed to update lastLoginAt for member ${m.id}:`, err);
+    });
+
+    const safeMember = toSafeMember({
+      ...m,
+      lastLoginAt: now,
+      lastActiveAt: now,
+      loginCount: ((m as { loginCount?: number }).loginCount || 0) + 1,
+    });
 
     await setSessionUser(safeMember.id, "user");
     return { success: true, member: safeMember };

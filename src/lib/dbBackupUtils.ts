@@ -88,6 +88,9 @@ export const MODEL_COLUMN_MAPS: Record<string, Record<string, string>> = {
     renewalStatus: "renewal_status",
     renewalBkashSender: "renewal_bkash_sender",
     renewalBkashTxnId: "renewal_bkash_txn_id",
+    lastLoginAt: "last_login_at",
+    lastActiveAt: "last_active_at",
+    loginCount: "login_count",
   },
   partners: {
     logoText: "logo_text",

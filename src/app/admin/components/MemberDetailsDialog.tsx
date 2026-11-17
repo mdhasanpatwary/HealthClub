@@ -13,6 +13,7 @@ import { Member, Transaction } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
 import { getMemberProfilePictureAction } from "@/app/actions/memberAdminActions";
 import { getTransactionsAction } from "@/app/actions/transactionActions";
+import { MemberActivityDetailCard } from "./MemberActivityDetailCard";
 
 interface MemberDetailsDialogProps {
   viewingMember: Member | null;
@@ -313,6 +314,9 @@ export function MemberDetailsDialog({
                 </div>
               </div>
             )}
+
+            {/* Member Activity & Engagement */}
+            <MemberActivityDetailCard member={viewingMember} />
 
             {/* Member Transactions */}
             <div className="border-t border-border pt-4">

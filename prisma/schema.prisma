@@ -33,6 +33,9 @@ model Member {
   renewalStatus     String?       @default("none") @map("renewal_status")
   renewalBkashSender String?      @map("renewal_bkash_sender")
   renewalBkashTxnId  String?      @map("renewal_bkash_txn_id")
+  lastLoginAt       DateTime?     @map("last_login_at") @db.Timestamptz
+  lastActiveAt      DateTime?     @map("last_active_at") @db.Timestamptz
+  loginCount        Int           @default(0) @map("login_count")
   transactions      Transaction[]
   notifications     MemberNotification[]
   reviews           Review[]
@@ -47,6 +50,8 @@ model Member {
   @@index([tier, status], map: "members_tier_status_idx")
   @@index([status, createdAt(sort: Desc)], map: "members_status_created_at_idx")
   @@index([createdAt(sort: Desc)], map: "members_created_at_idx")
+  @@index([lastActiveAt(sort: Desc)], map: "members_last_active_at_idx")
+  @@index([lastLoginAt(sort: Desc)], map: "members_last_login_at_idx")
   @@map("members")
 }
 

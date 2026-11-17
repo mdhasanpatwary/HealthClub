@@ -22,6 +22,9 @@ export interface Member {
   renewalBkashSender?: string;
   renewalBkashTxnId?: string;
   discountAmount?: number;
+  lastLoginAt?: string;
+  lastActiveAt?: string;
+  loginCount?: number;
   role?: string;
   adminRole?: AdminRole;
 }

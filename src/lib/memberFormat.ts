@@ -21,6 +21,9 @@ export const MEMBER_SELECT_FIELDS = {
   renewalStatus: true,
   renewalBkashSender: true,
   renewalBkashTxnId: true,
+  lastLoginAt: true,
+  lastActiveAt: true,
+  loginCount: true,
 } as const;
 
 export const MEMBER_DETAIL_SELECT_FIELDS = {
@@ -62,6 +65,9 @@ export function mapPrismaMember(m: PrismaMemberRecord): Member {
     renewalStatus: m.renewalStatus || undefined,
     renewalBkashSender: m.renewalBkashSender || undefined,
     renewalBkashTxnId: m.renewalBkashTxnId || undefined,
+    lastLoginAt: (m as { lastLoginAt?: Date | null }).lastLoginAt ? (m as { lastLoginAt?: Date | null }).lastLoginAt!.toISOString() : undefined,
+    lastActiveAt: (m as { lastActiveAt?: Date | null }).lastActiveAt ? (m as { lastActiveAt?: Date | null }).lastActiveAt!.toISOString() : undefined,
+    loginCount: (m as { loginCount?: number | null }).loginCount ?? 0,
     discountAmount: (m as { discountAmount?: number | null }).discountAmount ?? 0,
   };
 }

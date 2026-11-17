@@ -29,11 +29,13 @@ export type AggregateMember = {
 export type MemberAvgAggregateOutputType = {
   totalSaved: number | null
   discountAmount: number | null
+  loginCount: number | null
 }
 
 export type MemberSumAggregateOutputType = {
   totalSaved: number | null
   discountAmount: number | null
+  loginCount: number | null
 }
 
 export type MemberMinAggregateOutputType = {
@@ -62,6 +64,9 @@ export type MemberMinAggregateOutputType = {
   renewalStatus: string | null
   renewalBkashSender: string | null
   renewalBkashTxnId: string | null
+  lastLoginAt: Date | null
+  lastActiveAt: Date | null
+  loginCount: number | null
 }
 
 export type MemberMaxAggregateOutputType = {
@@ -90,6 +95,9 @@ export type MemberMaxAggregateOutputType = {
   renewalStatus: string | null
   renewalBkashSender: string | null
   renewalBkashTxnId: string | null
+  lastLoginAt: Date | null
+  lastActiveAt: Date | null
+  loginCount: number | null
 }
 
 export type MemberCountAggregateOutputType = {
@@ -118,6 +126,9 @@ export type MemberCountAggregateOutputType = {
   renewalStatus: number
   renewalBkashSender: number
   renewalBkashTxnId: number
+  lastLoginAt: number
+  lastActiveAt: number
+  loginCount: number
   _all: number
 }
 
@@ -125,11 +136,13 @@ export type MemberCountAggregateOutputType = {
 export type MemberAvgAggregateInputType = {
   totalSaved?: true
   discountAmount?: true
+  loginCount?: true
 }
 
 export type MemberSumAggregateInputType = {
   totalSaved?: true
   discountAmount?: true
+  loginCount?: true
 }
 
 export type MemberMinAggregateInputType = {
@@ -158,6 +171,9 @@ export type MemberMinAggregateInputType = {
   renewalStatus?: true
   renewalBkashSender?: true
   renewalBkashTxnId?: true
+  lastLoginAt?: true
+  lastActiveAt?: true
+  loginCount?: true
 }
 
 export type MemberMaxAggregateInputType = {
@@ -186,6 +202,9 @@ export type MemberMaxAggregateInputType = {
   renewalStatus?: true
   renewalBkashSender?: true
   renewalBkashTxnId?: true
+  lastLoginAt?: true
+  lastActiveAt?: true
+  loginCount?: true
 }
 
 export type MemberCountAggregateInputType = {
@@ -214,6 +233,9 @@ export type MemberCountAggregateInputType = {
   renewalStatus?: true
   renewalBkashSender?: true
   renewalBkashTxnId?: true
+  lastLoginAt?: true
+  lastActiveAt?: true
+  loginCount?: true
   _all?: true
 }
 
@@ -329,6 +351,9 @@ export type MemberGroupByOutputType = {
   renewalStatus: string | null
   renewalBkashSender: string | null
   renewalBkashTxnId: string | null
+  lastLoginAt: Date | null
+  lastActiveAt: Date | null
+  loginCount: number
   _count: MemberCountAggregateOutputType | null
   _avg: MemberAvgAggregateOutputType | null
   _sum: MemberSumAggregateOutputType | null
@@ -380,6 +405,9 @@ export type MemberWhereInput = {
   renewalStatus?: Prisma.StringNullableFilter<"Member"> | string | null
   renewalBkashSender?: Prisma.StringNullableFilter<"Member"> | string | null
   renewalBkashTxnId?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  lastActiveAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  loginCount?: Prisma.IntFilter<"Member"> | number
   transactions?: Prisma.TransactionListRelationFilter
   notifications?: Prisma.MemberNotificationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -411,6 +439,9 @@ export type MemberOrderByWithRelationInput = {
   renewalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   renewalBkashSender?: Prisma.SortOrderInput | Prisma.SortOrder
   renewalBkashTxnId?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   notifications?: Prisma.MemberNotificationOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
@@ -445,6 +476,9 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   renewalStatus?: Prisma.StringNullableFilter<"Member"> | string | null
   renewalBkashSender?: Prisma.StringNullableFilter<"Member"> | string | null
   renewalBkashTxnId?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  lastActiveAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  loginCount?: Prisma.IntFilter<"Member"> | number
   transactions?: Prisma.TransactionListRelationFilter
   notifications?: Prisma.MemberNotificationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -476,6 +510,9 @@ export type MemberOrderByWithAggregationInput = {
   renewalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   renewalBkashSender?: Prisma.SortOrderInput | Prisma.SortOrder
   renewalBkashTxnId?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   _count?: Prisma.MemberCountOrderByAggregateInput
   _avg?: Prisma.MemberAvgOrderByAggregateInput
   _max?: Prisma.MemberMaxOrderByAggregateInput
@@ -512,6 +549,9 @@ export type MemberScalarWhereWithAggregatesInput = {
   renewalStatus?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   renewalBkashSender?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   renewalBkashTxnId?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
+  lastActiveAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
+  loginCount?: Prisma.IntWithAggregatesFilter<"Member"> | number
 }
 
 export type MemberCreateInput = {
@@ -540,6 +580,9 @@ export type MemberCreateInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
@@ -571,6 +614,9 @@ export type MemberUncheckedCreateInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
@@ -602,6 +648,9 @@ export type MemberUpdateInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
@@ -633,6 +682,9 @@ export type MemberUncheckedUpdateInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
@@ -664,6 +716,9 @@ export type MemberCreateManyInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
 }
 
 export type MemberUpdateManyMutationInput = {
@@ -692,6 +747,9 @@ export type MemberUpdateManyMutationInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MemberUncheckedUpdateManyInput = {
@@ -720,6 +778,9 @@ export type MemberUncheckedUpdateManyInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type MemberCountOrderByAggregateInput = {
@@ -748,11 +809,15 @@ export type MemberCountOrderByAggregateInput = {
   renewalStatus?: Prisma.SortOrder
   renewalBkashSender?: Prisma.SortOrder
   renewalBkashTxnId?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
 }
 
 export type MemberAvgOrderByAggregateInput = {
   totalSaved?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
 }
 
 export type MemberMaxOrderByAggregateInput = {
@@ -781,6 +846,9 @@ export type MemberMaxOrderByAggregateInput = {
   renewalStatus?: Prisma.SortOrder
   renewalBkashSender?: Prisma.SortOrder
   renewalBkashTxnId?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
 }
 
 export type MemberMinOrderByAggregateInput = {
@@ -809,11 +877,15 @@ export type MemberMinOrderByAggregateInput = {
   renewalStatus?: Prisma.SortOrder
   renewalBkashSender?: Prisma.SortOrder
   renewalBkashTxnId?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
 }
 
 export type MemberSumOrderByAggregateInput = {
   totalSaved?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
 }
 
 export type MemberScalarRelationFilter = {
@@ -917,6 +989,9 @@ export type MemberCreateWithoutTransactionsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
 }
@@ -947,6 +1022,9 @@ export type MemberUncheckedCreateWithoutTransactionsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -993,6 +1071,9 @@ export type MemberUpdateWithoutTransactionsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
 }
@@ -1023,6 +1104,9 @@ export type MemberUncheckedUpdateWithoutTransactionsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1053,6 +1137,9 @@ export type MemberCreateWithoutNotificationsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
 }
@@ -1083,6 +1170,9 @@ export type MemberUncheckedCreateWithoutNotificationsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1129,6 +1219,9 @@ export type MemberUpdateWithoutNotificationsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
 }
@@ -1159,6 +1252,9 @@ export type MemberUncheckedUpdateWithoutNotificationsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1189,6 +1285,9 @@ export type MemberCreateWithoutReviewsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
 }
@@ -1219,6 +1318,9 @@ export type MemberUncheckedCreateWithoutReviewsInput = {
   renewalStatus?: string | null
   renewalBkashSender?: string | null
   renewalBkashTxnId?: string | null
+  lastLoginAt?: Date | string | null
+  lastActiveAt?: Date | string | null
+  loginCount?: number
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1265,6 +1367,9 @@ export type MemberUpdateWithoutReviewsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
 }
@@ -1295,6 +1400,9 @@ export type MemberUncheckedUpdateWithoutReviewsInput = {
   renewalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashSender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   renewalBkashTxnId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1374,6 +1482,9 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   renewalStatus?: boolean
   renewalBkashSender?: boolean
   renewalBkashTxnId?: boolean
+  lastLoginAt?: boolean
+  lastActiveAt?: boolean
+  loginCount?: boolean
   transactions?: boolean | Prisma.Member$transactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.Member$notificationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Member$reviewsArgs<ExtArgs>
@@ -1406,6 +1517,9 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   renewalStatus?: boolean
   renewalBkashSender?: boolean
   renewalBkashTxnId?: boolean
+  lastLoginAt?: boolean
+  lastActiveAt?: boolean
+  loginCount?: boolean
 }, ExtArgs["result"]["member"]>
 
 export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1434,6 +1548,9 @@ export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   renewalStatus?: boolean
   renewalBkashSender?: boolean
   renewalBkashTxnId?: boolean
+  lastLoginAt?: boolean
+  lastActiveAt?: boolean
+  loginCount?: boolean
 }, ExtArgs["result"]["member"]>
 
 export type MemberSelectScalar = {
@@ -1462,9 +1579,12 @@ export type MemberSelectScalar = {
   renewalStatus?: boolean
   renewalBkashSender?: boolean
   renewalBkashTxnId?: boolean
+  lastLoginAt?: boolean
+  lastActiveAt?: boolean
+  loginCount?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "password" | "tier" | "status" | "joinedDate" | "expiryDate" | "qrCodeUrl" | "totalSaved" | "address" | "birthDate" | "profession" | "profilePictureUrl" | "emailVerified" | "verificationCode" | "verificationCodeCreatedAt" | "createdAt" | "bkashSender" | "bkashTxnId" | "discountAmount" | "renewalStatus" | "renewalBkashSender" | "renewalBkashTxnId", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "password" | "tier" | "status" | "joinedDate" | "expiryDate" | "qrCodeUrl" | "totalSaved" | "address" | "birthDate" | "profession" | "profilePictureUrl" | "emailVerified" | "verificationCode" | "verificationCodeCreatedAt" | "createdAt" | "bkashSender" | "bkashTxnId" | "discountAmount" | "renewalStatus" | "renewalBkashSender" | "renewalBkashTxnId" | "lastLoginAt" | "lastActiveAt" | "loginCount", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.Member$transactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.Member$notificationsArgs<ExtArgs>
@@ -1507,6 +1627,9 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     renewalStatus: string | null
     renewalBkashSender: string | null
     renewalBkashTxnId: string | null
+    lastLoginAt: Date | null
+    lastActiveAt: Date | null
+    loginCount: number
   }, ExtArgs["result"]["member"]>
   composites: {}
 }
@@ -1958,6 +2081,9 @@ export interface MemberFieldRefs {
   readonly renewalStatus: Prisma.FieldRef<"Member", 'String'>
   readonly renewalBkashSender: Prisma.FieldRef<"Member", 'String'>
   readonly renewalBkashTxnId: Prisma.FieldRef<"Member", 'String'>
+  readonly lastLoginAt: Prisma.FieldRef<"Member", 'DateTime'>
+  readonly lastActiveAt: Prisma.FieldRef<"Member", 'DateTime'>
+  readonly loginCount: Prisma.FieldRef<"Member", 'Int'>
 }
     
 

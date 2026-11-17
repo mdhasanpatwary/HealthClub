@@ -164,6 +164,9 @@ export async function addMemberAction(
         profession: m.profession || undefined,
         profilePictureUrl: m.profilePictureUrl || undefined,
         discountAmount: m.discountAmount,
+        lastLoginAt: m.lastLoginAt ? m.lastLoginAt.toISOString() : undefined,
+        lastActiveAt: m.lastActiveAt ? m.lastActiveAt.toISOString() : undefined,
+        loginCount: m.loginCount ?? 0,
       } as Member;
     } catch (error: unknown) {
       logger.error("Error in addMemberAction (admin):", error);
@@ -209,6 +212,9 @@ export async function addMemberAction(
         profilePictureUrl: finalProfilePicture,
         emailVerified: true,
         discountAmount: 0,
+        lastLoginAt: joined,
+        lastActiveAt: joined,
+        loginCount: 1,
       },
     });
 
@@ -234,6 +240,9 @@ export async function addMemberAction(
       profession: createdMember.profession || undefined,
       profilePictureUrl: createdMember.profilePictureUrl || undefined,
       discountAmount: createdMember.discountAmount,
+      lastLoginAt: createdMember.lastLoginAt ? createdMember.lastLoginAt.toISOString() : undefined,
+      lastActiveAt: createdMember.lastActiveAt ? createdMember.lastActiveAt.toISOString() : undefined,
+      loginCount: createdMember.loginCount ?? 0,
     } as Member;
   } catch (error: unknown) {
     logger.error("Error in addMemberAction (public):", error);

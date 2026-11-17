@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/session";
 import { MemberImpersonationBanner } from "@/components/dashboard/MemberImpersonationBanner";
+import { MemberActivityTracker } from "@/components/dashboard/MemberActivityTracker";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default async function DashboardLayout({
 
   return (
     <>
+      <MemberActivityTracker />
       {isImpersonating && (
         <MemberImpersonationBanner
           adminName={session?.impersonatorAdminName || "সুপার অ্যাডমিন"}

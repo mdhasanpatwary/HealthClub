@@ -11,7 +11,13 @@ import {
   deleteMemberAction,
   updateMemberStatusAction,
   updateMemberTierAction,
+  MemberActivityFilter,
+  MemberSortOption,
 } from "@/app/actions/memberAdminActions";
+import {
+  getMemberActivityInsightsAction,
+  MemberActivityInsights as InsightsType,
+} from "@/app/actions/memberActivityAdminActions";
 import { impersonateMemberAction } from "@/app/actions/memberImpersonationActions";
 import { addMemberAction } from "@/app/actions/memberActions";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,6 +26,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { MembersTab } from "../components/MembersTab";
 import { MemberDialog } from "../components/MemberDialog";
 import { MemberDetailsDialog } from "../components/MemberDetailsDialog";
+import { MemberActivityInsights } from "../components/MemberActivityInsights";
 
 export default function AdminMembersPage() {
   const [loading, setLoading] = useState(true);
@@ -31,6 +38,10 @@ export default function AdminMembersPage() {
   const [memberSearch, setMemberSearch] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | "free" | "premium">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive" | "pending_approval">("all");
+  const [activityFilter, setActivityFilter] = useState<MemberActivityFilter>("all");
+  const [sortBy, setSortBy] = useState<MemberSortOption>("newest");
+  const [insights, setInsights] = useState<InsightsType | null>(null);
+  const [insightsLoading, setInsightsLoading] = useState(true);
   const debouncedSearch = useDebounce(memberSearch, 300);
 
   // Dialog States
@@ -57,6 +68,8 @@ export default function AdminMembersPage() {
         search: debouncedSearch,
         tier: tierFilter !== "all" ? tierFilter : undefined,
         status: statusFilter !== "all" ? statusFilter : undefined,
+        activity: activityFilter !== "all" ? activityFilter : undefined,
+        sortBy,
       });
       setMembers(membersRes.data);
       setTotalItems(membersRes.totalItems);
@@ -66,7 +79,18 @@ export default function AdminMembersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, debouncedSearch, tierFilter, statusFilter]);
+  }, [page, pageSize, debouncedSearch, tierFilter, statusFilter, activityFilter, sortBy]);
+
+  const loadInsights = useCallback(async () => {
+    try {
+      const res = await getMemberActivityInsightsAction();
+      if (res) setInsights(res);
+    } catch {
+      // non-critical stats load error
+    } finally {
+      setInsightsLoading(false);
+    }
+  }, []);
 
   const handleTierFilterChange = (newTier: "all" | "free" | "premium") => {
     setTierFilter(newTier);
@@ -78,21 +102,32 @@ export default function AdminMembersPage() {
     setPage(1);
   };
 
+  const handleActivityFilterChange = (newActivity: MemberActivityFilter) => {
+    setActivityFilter(newActivity);
+    setPage(1);
+  };
+
+  const handleSortByChange = (newSort: MemberSortOption) => {
+    setSortBy(newSort);
+    setPage(1);
+  };
+
   useEffect(() => {
     let isMounted = true;
     Promise.resolve().then(() => {
       if (isMounted) {
         loadData();
+        loadInsights();
       }
     });
     return () => {
       isMounted = false;
     };
-  }, [loadData]);
-
+  }, [loadData, loadInsights]);
 
   const notifyChange = () => {
     window.dispatchEvent(new Event("admin-data-change"));
+    loadInsights();
   };
 
   const handleSaveMember = async (e: React.FormEvent) => {
@@ -325,6 +360,20 @@ export default function AdminMembersPage() {
 
   return (
     <div className="space-y-6">
+      {/* Member Activity Insights & Overview */}
+      <MemberActivityInsights
+        insights={insights}
+        activeFilter={activityFilter}
+        onSelectFilter={(filter, sort) => {
+          setActivityFilter(filter);
+          if (sort) setSortBy(sort);
+          setPage(1);
+        }}
+        onViewMember={setViewingMember}
+        onViewDashboard={handleViewDashboard}
+        loading={insightsLoading}
+      />
+
       <MembersTab
         members={members}
         totalItems={totalItems}
@@ -342,6 +391,10 @@ export default function AdminMembersPage() {
         onTierFilterChange={handleTierFilterChange}
         statusFilter={statusFilter}
         onStatusFilterChange={handleStatusFilterChange}
+        activityFilter={activityFilter}
+        onActivityFilterChange={handleActivityFilterChange}
+        sortBy={sortBy}
+        onSortByChange={handleSortByChange}
         onNewMemberClick={() => {
           setEditingMember(null);
           setNewMember({
