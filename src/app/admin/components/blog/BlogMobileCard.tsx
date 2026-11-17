@@ -47,7 +47,7 @@ export function BlogMobileCard({
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1">
           <Badge variant="secondary" className="text-[10px] font-medium">
-            {post.categoryNameBn}
+            {post.categoryNameBn || post.category || "ব্লগ"}
           </Badge>
           <h4 className="text-sm font-bold text-foreground leading-snug line-clamp-2">
             {post.titleBn}
@@ -60,7 +60,7 @@ export function BlogMobileCard({
           <div className="relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border">
             <Image
               src={post.coverImage}
-              alt={post.titleBn}
+              alt={post.coverImageAlt || post.titleBn || "Blog Cover"}
               fill
               className="object-cover"
               sizes="64px"

@@ -232,6 +232,63 @@ export function normalizeBookingGuide(guide: unknown): BlogPost["bookingGuideBn"
   };
 }
 
+function normalizeStringArray(val: unknown): string[] {
+  if (Array.isArray(val)) return val.map((x) => String(x || "")).filter(Boolean);
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) return parsed.map((x) => String(x || "")).filter(Boolean);
+      } catch {
+        // fall through to comma split
+      }
+    }
+    return trimmed.split(",").map((s) => s.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function normalizeAuthor(raw: unknown): BlogAuthor {
+  if (typeof raw === "string") {
+    return {
+      nameBn: raw,
+      nameEn: "Health Club Team",
+      roleBn: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+      roleEn: "Health Club Editorial Team",
+    };
+  }
+  if (raw && typeof raw === "object") {
+    const obj = raw as Record<string, unknown>;
+    return {
+      nameBn: String(obj.nameBn || obj.name || "হেলথ ক্লাব এডিটোরিয়াল টিম"),
+      nameEn: String(obj.nameEn || "Health Club Editorial Team"),
+      roleBn: String(obj.roleBn || obj.role || "মেডিকেল এডিটোরিয়াল বোর্ড"),
+      roleEn: String(obj.roleEn || obj.role || "Medical Editorial Board"),
+      avatarUrl: typeof (obj.avatarUrl || obj.avatar) === "string" ? String(obj.avatarUrl || obj.avatar) : undefined,
+    };
+  }
+  return {
+    nameBn: "হেলথ ক্লাব এডিটোরিয়াল টিম",
+    nameEn: "Health Club Editorial Team",
+    roleBn: "মেডিকেল এডিটোরিয়াল বোর্ড",
+    roleEn: "Medical Editorial Board",
+  };
+}
+
+function normalizeFaqs(raw: unknown): BlogFAQItem[] {
+  if (Array.isArray(raw)) return raw as BlogFAQItem[];
+  if (typeof raw === "string") {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed as BlogFAQItem[];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 export function mapDbRowToBlogPost(dbPost: {
   slug: string;
   titleBn: string;
@@ -278,9 +335,9 @@ export function mapDbRowToBlogPost(dbPost: {
     readTimeEn: dbPost.readTimeEn,
     coverImage: dbPost.coverImage,
     coverImageAlt: dbPost.coverImageAlt,
-    author: dbPost.author as unknown as BlogAuthor,
-    tags: (dbPost.tags as unknown as string[]) || payload.tags || [],
-    metaKeywords: (dbPost.metaKeywords as unknown as string[]) || payload.metaKeywords || [],
+    author: normalizeAuthor(dbPost.author || payload.author),
+    tags: normalizeStringArray(dbPost.tags ?? payload.tags),
+    metaKeywords: normalizeStringArray(dbPost.metaKeywords ?? payload.metaKeywords),
     keyHighlightsBn: (dbPost.keyHighlightsBn as unknown as string[]) || payload.keyHighlightsBn,
     introParagraphsBn: (dbPost.introParagraphsBn as unknown as string[]) || payload.introParagraphsBn || [],
     diagnosticComparisonTable: (dbPost.diagnosticComparisonTable as unknown as BlogPost["diagnosticComparisonTable"]) || payload.diagnosticComparisonTable,
@@ -288,7 +345,7 @@ export function mapDbRowToBlogPost(dbPost: {
     diagnosticTestPricingBn: normalizeDiagnosticPricing(dbPost.diagnosticTestPricingBn || payload.diagnosticTestPricingBn),
     bookingGuideBn: normalizeBookingGuide(dbPost.bookingGuideBn || payload.bookingGuideBn),
     selectionGuideBn: normalizeSelectionGuide(dbPost.selectionGuideBn || payload.selectionGuideBn),
-    faqs: (dbPost.faqs as unknown as BlogFAQItem[]) || payload.faqs || [],
+    faqs: normalizeFaqs(dbPost.faqs ?? payload.faqs),
     relatedSlugs: (dbPost.relatedSlugs as unknown as string[]) || payload.relatedSlugs,
   };
 }

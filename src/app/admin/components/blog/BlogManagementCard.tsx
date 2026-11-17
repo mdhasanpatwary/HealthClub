@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -41,7 +41,29 @@ export function BlogManagementCard({
 }: BlogManagementCardProps) {
   const [copied, setCopied] = useState(false);
   const [isPinging, setIsPinging] = useState(false);
-  const serpAnalysis = analyzeBlogPostSerp(post);
+
+  const serpAnalysis = useMemo(() => {
+    try {
+      return analyzeBlogPostSerp(post);
+    } catch {
+      return {
+        score: 0,
+        grade: "F" as const,
+        statusColor: "text-destructive",
+        rules: [],
+        titleBnMetric: { length: 0, pixelEstimate: 0, status: "short" as const, labelBn: "", labelEn: "" },
+        titleEnMetric: { length: 0, pixelEstimate: 0, status: "short" as const, labelBn: "", labelEn: "" },
+        descBnMetric: { length: 0, pixelEstimate: 0, status: "short" as const, labelBn: "", labelEn: "" },
+        descEnMetric: { length: 0, pixelEstimate: 0, status: "short" as const, labelBn: "", labelEn: "" },
+        summary: { passedCount: 0, warnCount: 0, failCount: 0 },
+      };
+    }
+  }, [post]);
+
+  const authorDisplayName =
+    (typeof post.author === "string"
+      ? post.author
+      : post.author?.nameBn || (post.author as unknown as { name?: string })?.name) || "হেলথ ক্লাব এডিটোরিয়াল টিম";
 
   const copySlug = () => {
     navigator.clipboard.writeText(`${SITE_URL}/blog/${post.slug}`);
@@ -72,7 +94,7 @@ export function BlogManagementCard({
         {/* Top Badges & SEO Score */}
         <div className="flex items-center justify-between gap-2">
           <Badge variant="secondary" className="text-[11px] font-semibold">
-            {post.categoryNameBn}
+            {post.categoryNameBn || post.category || "ব্লগ"}
           </Badge>
 
           {/* Quick SERP Health Pill */}
@@ -112,7 +134,7 @@ export function BlogManagementCard({
             <div className="relative w-16 h-14 rounded-xl overflow-hidden shrink-0 border bg-muted">
               <Image
                 src={post.coverImage}
-                alt={post.coverImageAlt || post.titleBn}
+                alt={post.coverImageAlt || post.titleBn || "Blog Cover"}
                 fill
                 className="object-cover"
                 sizes="64px"
@@ -143,19 +165,19 @@ export function BlogManagementCard({
           <div className="p-1.5 rounded-lg bg-muted/30 border border-border/40">
             <div className="text-muted-foreground">টাইটেল সাইজ</div>
             <div className="font-bold text-foreground mt-0.5">
-              {post.titleBn.length} অক্ষর
+              {(post.titleBn || "").length} অক্ষর
             </div>
           </div>
           <div className="p-1.5 rounded-lg bg-muted/30 border border-border/40">
             <div className="text-muted-foreground">সারাংশ সাইজ</div>
             <div className="font-bold text-foreground mt-0.5">
-              {post.excerptBn ? `${post.excerptBn.length} অক্ষর` : "খালি"}
+              {(post.excerptBn || "").length ? `${(post.excerptBn || "").length} অক্ষর` : "খালি"}
             </div>
           </div>
           <div className="p-1.5 rounded-lg bg-muted/30 border border-border/40">
             <div className="text-muted-foreground">FAQ স্কিমা</div>
             <div className="font-bold text-foreground mt-0.5">
-              {post.faqs?.length ? `${post.faqs.length}টি প্রশ্ন` : "নেই"}
+              {Array.isArray(post.faqs) && post.faqs.length > 0 ? `${post.faqs.length}টি প্রশ্ন` : "নেই"}
             </div>
           </div>
         </div>
@@ -164,7 +186,7 @@ export function BlogManagementCard({
         <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/40">
           <span className="flex items-center gap-1 truncate max-w-[140px]">
             <User className="h-3 w-3 text-primary" />
-            <span className="truncate">{post.author?.nameBn || "টিম"}</span>
+            <span className="truncate">{authorDisplayName}</span>
           </span>
           <div className="flex items-center gap-2 shrink-0">
             <span className="flex items-center gap-1">

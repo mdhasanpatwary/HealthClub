@@ -41,7 +41,13 @@ export function GoogleSerpSimulator({
   const excerpt = (activeLang === "bn" ? post.excerptBn : post.excerptEn) ||
     "ফেনীতে বিশেষজ্ঞ ডাক্তার সিরিয়াল, টেস্ট ফি তালিকা এবং হেলথ ক্লাব মেম্বারদের জন্য ১০-৩০% বিশেষ ছাড় সম্পর্কিত সম্পূর্ণ তথ্য।";
   const slug = post.slug || "healthcare-guide-feni";
-  const faqs = post.faqs || [];
+  const faqs = Array.isArray(post.faqs) ? post.faqs : [];
+
+  const metaKeywordsList: string[] = Array.isArray(post.metaKeywords)
+    ? (post.metaKeywords as unknown[]).map((k) => String(k || "")).filter(Boolean)
+    : typeof post.metaKeywords === "string"
+    ? (post.metaKeywords as string).split(",").map((k) => k.trim()).filter(Boolean)
+    : [];
 
   const displayTitle = titleMetric.status === "truncated" && showTruncationGuide
     ? title.slice(0, 58) + "..."
@@ -52,8 +58,8 @@ export function GoogleSerpSimulator({
     : excerpt;
 
   const primarySearchQuery = activeLang === "bn"
-    ? (post.metaKeywords?.[0] || post.titleBn?.slice(0, 30) || "ফেনী হাসপাতাল ডাক্তার সিরিয়াল")
-    : (post.metaKeywords?.find((k) => /[a-zA-Z]/.test(k)) || post.titleEn?.slice(0, 30) || "best doctors in feni");
+    ? (metaKeywordsList[0] || post.titleBn?.slice(0, 30) || "ফেনী হাসপাতাল ডাক্তার সিরিয়াল")
+    : (metaKeywordsList.find((k) => /[a-zA-Z]/.test(k)) || post.titleEn?.slice(0, 30) || "best doctors in feni");
 
   return (
     <div className="space-y-4">

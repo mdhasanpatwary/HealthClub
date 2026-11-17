@@ -65,7 +65,7 @@ export function BlogTable({ posts, onEdit, onDelete, onPreviewSeo }: BlogTablePr
                     <div className="relative w-12 h-10 rounded-lg overflow-hidden shrink-0 border">
                       <Image
                         src={post.coverImage}
-                        alt={post.titleBn}
+                        alt={post.coverImageAlt || post.titleBn || "Blog Cover"}
                         fill
                         className="object-cover"
                         sizes="48px"
@@ -84,7 +84,7 @@ export function BlogTable({ posts, onEdit, onDelete, onPreviewSeo }: BlogTablePr
               </TableCell>
               <TableCell>
                 <Badge variant="outline" className="text-[11px]">
-                  {post.categoryNameBn}
+                  {post.categoryNameBn || post.category || "ব্লগ"}
                 </Badge>
               </TableCell>
               <TableCell className="text-xs text-muted-foreground">

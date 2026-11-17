@@ -8,33 +8,54 @@ import {
 
 export * from "./serpMetrics";
 
+const FALLBACK_SERP_RESULT: SerpAnalysisResult = {
+  score: 0,
+  grade: "F",
+  statusColor: "text-destructive",
+  rules: [],
+  titleBnMetric: evaluateTitleMetric(""),
+  titleEnMetric: evaluateTitleMetric(""),
+  descBnMetric: evaluateSnippetMetric(""),
+  descEnMetric: evaluateSnippetMetric(""),
+  summary: { passedCount: 0, warnCount: 0, failCount: 0 },
+};
+
+function toCleanStringArray(val: unknown): string[] {
+  if (Array.isArray(val)) return val.map((k) => String(k || "")).filter(Boolean);
+  if (typeof val === "string") return val.split(",").map((k) => k.trim()).filter(Boolean);
+  return [];
+}
+
 export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysisResult {
-  if (!post) {
-    return {
-      score: 0,
-      grade: "F",
-      statusColor: "text-destructive",
-      rules: [],
-      titleBnMetric: evaluateTitleMetric(""),
-      titleEnMetric: evaluateTitleMetric(""),
-      descBnMetric: evaluateSnippetMetric(""),
-      descEnMetric: evaluateSnippetMetric(""),
-      summary: { passedCount: 0, warnCount: 0, failCount: 0 },
-    };
-  }
+  if (!post) return FALLBACK_SERP_RESULT;
 
-  const rules: SerpValidationRule[] = [];
+  try {
+    const rules: SerpValidationRule[] = [];
 
-  const titleBn = (post.titleBn || "").trim();
-  const titleEn = (post.titleEn || "").trim();
-  const excerptBn = (post.excerptBn || "").trim();
-  const excerptEn = (post.excerptEn || "").trim();
-  const slug = (post.slug || "").trim();
-  const coverImage = (post.coverImage || "").trim();
-  const coverImageAlt = (post.coverImageAlt || "").trim();
-  const metaKeywords = post.metaKeywords || [];
-  const tags = post.tags || [];
-  const faqs = post.faqs || [];
+    const titleBn = (post.titleBn || "").trim();
+    const titleEn = (post.titleEn || "").trim();
+    const excerptBn = (post.excerptBn || "").trim();
+    const excerptEn = (post.excerptEn || "").trim();
+    const slug = (post.slug || "").trim();
+    const coverImage = (post.coverImage || "").trim();
+    const coverImageAlt = (post.coverImageAlt || "").trim();
+
+    const metaKeywords = toCleanStringArray(post.metaKeywords);
+    const tags = toCleanStringArray(post.tags);
+
+    const rawFaqs = Array.isArray(post.faqs)
+      ? post.faqs
+      : typeof post.faqs === "string"
+      ? (() => {
+          try {
+            const parsed = JSON.parse(post.faqs as string);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        })()
+      : [];
+    const faqs = rawFaqs;
 
   const titleBnMetric = evaluateTitleMetric(titleBn);
   const titleEnMetric = evaluateTitleMetric(titleEn);
@@ -281,8 +302,8 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
   }
 
   // 7. Bilingual Keywords & Tags
-  const hasBnKeywords = metaKeywords.some((k) => /[\u0980-\u09FF]/.test(k));
-  const hasEnKeywords = metaKeywords.some((k) => /[a-zA-Z]/.test(k));
+  const hasBnKeywords = metaKeywords.some((k) => typeof k === "string" && /[\u0980-\u09FF]/.test(k));
+  const hasEnKeywords = metaKeywords.some((k) => typeof k === "string" && /[a-zA-Z]/.test(k));
   if (metaKeywords.length === 0 && tags.length === 0) {
     rules.push({
       id: "bilingual_keywords",
@@ -322,7 +343,15 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
 
   // 8. FAQ Rich Snippet Schema
   const validFaqs = faqs.filter(
-    (f) => f.questionBn?.trim() && f.answerBn?.trim() && f.questionEn?.trim() && f.answerEn?.trim()
+    (f) =>
+      Boolean(
+        f &&
+          typeof f === "object" &&
+          typeof f.questionBn === "string" &&
+          f.questionBn.trim() &&
+          typeof f.answerBn === "string" &&
+          f.answerBn.trim()
+      )
   );
   if (validFaqs.length === 0) {
     rules.push({
@@ -362,8 +391,26 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
   }
 
   // 9. E-E-A-T Medical Attribution
-  const hasAuthor = Boolean(post.author?.nameBn && post.author?.roleBn);
-  const hasReviewer = Boolean(post.reviewedBy?.doctorNameBn);
+  const authorName =
+    typeof post.author === "string"
+      ? post.author
+      : typeof post.author === "object" && post.author
+      ? (post.author.nameBn || (post.author as unknown as { name?: string })?.name || "")
+      : "";
+  const authorRole =
+    typeof post.author === "object" && post.author
+      ? (post.author.roleBn || (post.author as unknown as { role?: string })?.role || "")
+      : "";
+  const hasAuthor = Boolean(authorName);
+
+  const reviewerName =
+    typeof post.reviewedBy === "string"
+      ? post.reviewedBy
+      : typeof post.reviewedBy === "object" && post.reviewedBy
+      ? (post.reviewedBy.doctorNameBn || (post.reviewedBy as unknown as { name?: string })?.name || "")
+      : "";
+  const hasReviewer = Boolean(reviewerName);
+
   if (!hasAuthor) {
     rules.push({
       id: "eeat_attribution",
@@ -383,7 +430,7 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
       nameEn: "Medical E-E-A-T Attribution",
       status: "pass",
       scoreWeight: 10,
-      messageBn: `লেখক: ${post.author?.nameBn} (${post.author?.roleBn})${hasReviewer ? ` · রিভিউয়ার: ${post.reviewedBy?.doctorNameBn}` : ""}।`,
+      messageBn: `লেখক: ${authorName || "টিম"}${authorRole ? ` (${authorRole})` : ""}${hasReviewer ? ` · রিভিউয়ার: ${reviewerName}` : ""}।`,
       messageEn: `Author verified with proper E-E-A-T credentials.`,
     });
   }
@@ -410,25 +457,14 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
 
   const finalScore = maxPossibleScore > 0 ? Math.round((earnedScore / maxPossibleScore) * 100) : 0;
 
-  let grade: "A+" | "A" | "B" | "C" | "F" = "F";
-  let statusColor = "text-destructive";
-
-  if (finalScore >= 95) {
-    grade = "A+";
-    statusColor = "text-emerald-600 dark:text-emerald-400";
-  } else if (finalScore >= 85) {
-    grade = "A";
-    statusColor = "text-emerald-600 dark:text-emerald-400";
-  } else if (finalScore >= 75) {
-    grade = "B";
-    statusColor = "text-amber-600 dark:text-amber-400";
-  } else if (finalScore >= 60) {
-    grade = "C";
-    statusColor = "text-amber-600 dark:text-amber-400";
-  } else {
-    grade = "F";
-    statusColor = "text-destructive";
-  }
+  const grade: "A+" | "A" | "B" | "C" | "F" =
+    finalScore >= 95 ? "A+" : finalScore >= 85 ? "A" : finalScore >= 75 ? "B" : finalScore >= 60 ? "C" : "F";
+  const statusColor =
+    finalScore >= 85
+      ? "text-emerald-600 dark:text-emerald-400"
+      : finalScore >= 60
+      ? "text-amber-600 dark:text-amber-400"
+      : "text-destructive";
 
   return {
     score: finalScore,
@@ -445,4 +481,8 @@ export function analyzeBlogPostSerp(post: Partial<BlogPost> | null): SerpAnalysi
       failCount,
     },
   };
+  } catch (err) {
+    console.warn("Error running analyzeBlogPostSerp:", err);
+    return FALLBACK_SERP_RESULT;
+  }
 }
