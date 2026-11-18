@@ -325,6 +325,27 @@ export default async function RootLayout({
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
+        {/* Google News Reader Revenue Manager / Subscribe with Google Basic */}
+        <Script
+          src="https://news.google.com/swg/js/v1/swg-basic.js"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="swg-basic-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (self.SWG_BASIC = self.SWG_BASIC || []).push(function(basicSubscriptions) {
+                basicSubscriptions.init({
+                  type: "NewsArticle",
+                  isPartOfType: ["Product"],
+                  isPartOfProductId: "${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",
+                  clientOptions: { theme: "light", lang: "bn" },
+                });
+              });
+            `,
+          }}
+        />
         {process.env.NODE_ENV === "development" && (
           <Script
             id="dev-sw-cache-clear"
