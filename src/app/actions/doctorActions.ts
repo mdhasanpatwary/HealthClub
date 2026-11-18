@@ -12,6 +12,7 @@ import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, sanitizeDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
+import { notifyDoctorUpdatedToIndexNow } from "@/lib/seo/indexNowHelper";
 import {
   serializeDoctorWithChambers,
   stripInternalDoctorNotice,
@@ -55,11 +56,19 @@ export async function getRelatedDoctorsAction(
 
 const DOCTORS_TAG = "doctors";
 
-function bustDoctorCaches() {
+function bustDoctorCaches(slugOrId?: string, department?: string) {
   invalidateMemoryCacheByTag(DOCTORS_TAG);
   invalidateMemoryCacheByTag("admin-stats");
   updateTag(DOCTORS_TAG);
   updateTag("admin-stats");
+  revalidatePath("/consultants");
+  revalidatePath("/admin/doctors");
+  if (slugOrId) {
+    revalidatePath(`/consultants/${slugOrId}`);
+    notifyDoctorUpdatedToIndexNow(slugOrId, department).catch((err) => {
+      logger.warn(`[IndexNow] Doctor ping failed for ${slugOrId}:`, err);
+    });
+  }
 }
 
 async function verifyDoctorAdmin(): Promise<boolean> {
@@ -264,7 +273,7 @@ export async function addDoctorAction(
       select: DOCTOR_FULL_SELECT_FIELDS,
     });
 
-    bustDoctorCaches();
+    bustDoctorCaches(d.slug || d.id, d.department);
     return {
       success: true,
       doctor: formatDoctor(d),
@@ -360,9 +369,7 @@ export async function updateDoctorAction(
 
     updateTag(`doctor-${id.toLowerCase()}`);
     if (finalSlug) updateTag(`doctor-${finalSlug.toLowerCase()}`);
-    bustDoctorCaches();
-    revalidatePath("/consultants");
-    if (finalSlug) revalidatePath(`/consultants/${finalSlug}`);
+    bustDoctorCaches(finalSlug || id, doctor.department);
     return { success: true };
   } catch (error) {
     logger.error("Error in updateDoctorAction:", error);
@@ -383,7 +390,7 @@ export async function approveDoctorAction(
   try {
     const existing = await prisma.doctor.findUnique({
       where: { id },
-      select: { id: true, name: true, slug: true, notice: true },
+      select: { id: true, name: true, slug: true, notice: true, department: true },
     });
 
     if (!existing) {
@@ -401,12 +408,7 @@ export async function approveDoctorAction(
       },
     });
 
-    bustDoctorCaches();
-    revalidatePath("/consultants");
-    revalidatePath("/admin/doctors");
-    if (existing.slug) {
-      revalidatePath(`/consultants/${existing.slug}`);
-    }
+    bustDoctorCaches(existing.slug || existing.id, existing.department);
 
     return {
       success: true,
@@ -433,9 +435,7 @@ export async function deleteDoctorAction(id: string): Promise<{ success: boolean
     await prisma.doctor.delete({
       where: { id },
     });
-    bustDoctorCaches();
-    revalidatePath("/consultants");
-    revalidatePath("/admin/doctors");
+    bustDoctorCaches(id);
     return { success: true };
   } catch (error) {
     logger.error("Error in deleteDoctorAction:", error);

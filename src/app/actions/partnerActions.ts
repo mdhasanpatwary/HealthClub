@@ -44,6 +44,7 @@ import {
 import { hasAdminPermission } from "@/lib/permissions";
 import { generatePartnerSlug, sanitizePartnerSlug, resolveUniquePartnerSlug } from "@/lib/slugify";
 import { ensureStorageUrl } from "@/services/storageService";
+import { notifyPartnerUpdatedToIndexNow } from "@/lib/seo/indexNowHelper";
 
 const PARTNERS_TAG = "partners";
 
@@ -149,7 +150,7 @@ export async function getPaginatedPartnersAdminAction(
   }
 }
 
-function revalidatePartnerCaches(slugOrId?: string) {
+function revalidatePartnerCaches(slugOrId?: string, category?: string) {
   try {
     invalidateMemoryCacheByTag(PARTNERS_TAG);
     invalidateMemoryCacheByTag("homepage-partners");
@@ -161,17 +162,15 @@ function revalidatePartnerCaches(slugOrId?: string) {
     revalidateTag("homepage-partners", "max");
     revalidateTag("admin-stats", "max");
 
-    // Only revalidate the specific partner page that changed (not all partner slug pages).
-    // Note: Hospital edits MUST NEVER bust DOCTORS_TAG (avoids cascading doctor profile regenerations & ISR writes).
-    // Removed: revalidatePath("/partner-hospitals/[slug]", "page") — was invalidating ALL partner pages at once.
-    // Removed: revalidatePath("/consultants") — doctors have independent cache tags.
-    // Removed: revalidatePath("/") — homepage is force-static and uses tag-based cache.
     revalidatePath("/partner-hospitals");
     revalidatePath("/admin/partners");
     revalidatePath("/dashboard");
     revalidatePath("/partner/dashboard");
     if (slugOrId) {
       revalidatePath(`/partner-hospitals/${slugOrId}`);
+      notifyPartnerUpdatedToIndexNow(slugOrId, category).catch((err) => {
+        logger.warn(`[IndexNow] Partner ping failed for ${slugOrId}:`, err);
+      });
     }
   } catch (err) {
     logger.warn("[partnerActions] Revalidation error:", err);
@@ -232,7 +231,7 @@ export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Pa
       select: PARTNER_SELECT_FIELDS,
     });
 
-    revalidatePartnerCaches(p.slug || p.id);
+    revalidatePartnerCaches(p.slug || p.id, p.category);
     return formatPartner(p);
   } catch (error) {
     logger.error("Error in addPartnerAction:", error);
@@ -283,7 +282,7 @@ export async function updatePartnerAction(id: string, partner: Omit<Partner, "id
       },
     });
 
-    revalidatePartnerCaches(finalSlug || id);
+    revalidatePartnerCaches(finalSlug || id, partner.category);
     return true;
   } catch (error) {
     logger.error("Error in updatePartnerAction:", error);
@@ -417,7 +416,7 @@ export async function updatePartnerProfileAction(
       select: PARTNER_SELECT_FIELDS,
     });
 
-    revalidatePartnerCaches(updated.slug || session.userId);
+    revalidatePartnerCaches(updated.slug || session.userId, updated.category);
     return {
       success: true,
       partner: formatPartner(updated),

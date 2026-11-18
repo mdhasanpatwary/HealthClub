@@ -7388,6 +7388,11 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/lib/seo/rssGenerator.ts` (84 lines), `src/app/feed.xml/route.ts` (31 lines), `src/app/layout.tsx` (357 lines), `src/app/robots.ts` (114 lines), `src/lib/redirectRules.ts` (304 lines), `next.config.ts` (352 lines), `src/app/actions/blogAdminActions.ts` (494 lines)
   - **Details**: Generated standard RSS 2.0 XML with Atom and Dublin Core namespaces at `/feed.xml`, curating the latest 60 articles with CDATA escaping, publication dates, excerpts, and image enclosures. Configured Edge CDN caching in `next.config.ts` (`staticFeedSources`). Added `<link rel="alternate" type="application/rss+xml" ...>` to root metadata in `layout.tsx`. Configured edge 301 redirects for standard reader aliases (`/rss.xml`, `/rss`, `/feed` -> `/feed.xml`) in `redirectRules.ts`. Added automatic on-demand cache busting via `revalidatePath("/feed.xml")` in `blogAdminActions.ts`. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
 
+- [x] **TODO-597**: **Bing Webmaster Verification & Universal IndexNow Expansion**
+  - **Files**: `src/app/layout.tsx` (363 lines), `src/lib/seo/indexNowHelper.ts` (286 lines), `src/app/actions/doctorActions.ts` (497 lines), `src/app/actions/partnerActions.ts` (482 lines), `.env.example` (84 lines)
+  - **Details**: Added Bing Webmaster Tools site verification meta tag (`msvalidate.01`) in root metadata (`src/app/layout.tsx`). Created `notifyDoctorUpdatedToIndexNow` and `notifyPartnerUpdatedToIndexNow` helpers in `indexNowHelper.ts`. Wired automatic non-blocking IndexNow pings into `doctorActions.ts` (`bustDoctorCaches` on add, update, approve, delete) and `partnerActions.ts` (`revalidatePartnerCaches` on add, update, profile change, delete). Consolidated duplicate cache revalidation calls keeping `doctorActions.ts` (497 lines) and `partnerActions.ts` (482 lines) strictly below the 500-line limit. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+
 
 
 

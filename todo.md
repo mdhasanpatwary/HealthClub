@@ -100,8 +100,6 @@
 
 ## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
 
-- [ ] **TODO-597: Bing Webmaster Verification & Universal IndexNow Expansion**
-  - Add Bing Webmaster Tools site verification (`msvalidate.01`) in `src/app/layout.tsx`. Expand `indexNowHelper.ts` invocations into `doctorActions.ts` and `partnerActions.ts` so whenever doctors or partner hospitals are created or edited in admin, IndexNow pings Bing/Yandex immediately.
 - [ ] **TODO-598: Real-Time Dynamic `lastmod` Timestamps in Sitemap**
   - Replace static `STATIC_FALLBACK_DATE` in `src/app/sitemap.ts` for department routes, upazila routes, partner categories, diagnostic tests, and symptoms with calculated dynamic timestamps (derived from the most recently updated item in that category/department).
 - [ ] **TODO-599: `/blog` 100% Crawlable Directory Index (`AllBlogsCrawlableIndex`)**

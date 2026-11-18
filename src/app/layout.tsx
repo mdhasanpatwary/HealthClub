@@ -101,6 +101,12 @@ export const metadata: Metadata = {
       process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
       process.env.GOOGLE_SITE_VERIFICATION ||
       "google526cd03c34c4b84b",
+    other: {
+      "msvalidate.01":
+        process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
+        process.env.BING_SITE_VERIFICATION ||
+        "7A4E4E6AEBE4066FD928BC76ACCF43A3",
+    },
   },
   robots: {
     index: true,

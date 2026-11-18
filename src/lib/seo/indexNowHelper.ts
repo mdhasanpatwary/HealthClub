@@ -225,8 +225,55 @@ export async function notifyBlogUpdatedToIndexNow(slug: string): Promise<IndexNo
     `${SITE_URL}/blog/${cleanSlug}`,
     `${SITE_URL}/blog`,
     `${SITE_URL}/sitemap.xml`,
+    `${SITE_URL}/feed.xml`,
     `${SITE_URL}/`,
   ];
+
+  return submitUrlsToIndexNow(urlsToPing, { primaryEndpointOnly: false });
+}
+
+/**
+ * Convenience helper to notify IndexNow when a doctor is added or updated.
+ * Automatically pings doctor canonical profile, /consultants directory, department hub, and sitemap.
+ */
+export async function notifyDoctorUpdatedToIndexNow(
+  slugOrId: string,
+  department?: string
+): Promise<IndexNowSubmissionResult> {
+  const cleanSlug = encodeURIComponent(slugOrId.trim().toLowerCase());
+  const urlsToPing = [
+    `${SITE_URL}/consultants/${cleanSlug}`,
+    `${SITE_URL}/consultants`,
+    `${SITE_URL}/sitemap.xml`,
+    `${SITE_URL}/`,
+  ];
+
+  if (department && department !== "all" && department !== "other") {
+    urlsToPing.push(`${SITE_URL}/consultants/department/${encodeURIComponent(department)}`);
+  }
+
+  return submitUrlsToIndexNow(urlsToPing, { primaryEndpointOnly: false });
+}
+
+/**
+ * Convenience helper to notify IndexNow when a partner facility is added or updated.
+ * Automatically pings partner canonical profile, /partner-hospitals directory, category hub, and sitemap.
+ */
+export async function notifyPartnerUpdatedToIndexNow(
+  slugOrId: string,
+  category?: string
+): Promise<IndexNowSubmissionResult> {
+  const cleanSlug = encodeURIComponent(slugOrId.trim().toLowerCase());
+  const urlsToPing = [
+    `${SITE_URL}/partner-hospitals/${cleanSlug}`,
+    `${SITE_URL}/partner-hospitals`,
+    `${SITE_URL}/sitemap.xml`,
+    `${SITE_URL}/`,
+  ];
+
+  if (category && category !== "all") {
+    urlsToPing.push(`${SITE_URL}/partner-hospitals/category/${encodeURIComponent(category)}`);
+  }
 
   return submitUrlsToIndexNow(urlsToPing, { primaryEndpointOnly: false });
 }
