@@ -20,6 +20,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { toBanglaNums } from "@/lib/utils";
 import {
@@ -41,9 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: {
-      canonical: `${SITE_URL}/editorial-policy`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/editorial-policy`),
     openGraph: {
       title: ogTitle,
       description,

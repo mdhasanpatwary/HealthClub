@@ -25,6 +25,7 @@ import {
   DISCOVER_ROBOTS_METADATA,
   buildDiscoverOpenGraphImages,
   buildDiscoverTwitterImages,
+  buildCanonicalAlternates,
 } from "@/lib/seo/openGraphHelper";
 
 interface BlogPostPageProps {
@@ -116,9 +117,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     title: pageTitle,
     description,
     keywords: allKeywords,
-    alternates: {
-      canonical: `${SITE_URL}/blog/${post.slug}`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/blog/${post.slug}`),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: fullBrandTitle,

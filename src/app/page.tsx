@@ -20,6 +20,7 @@ import { LandingPricing } from "@/components/landing/LandingPricing";
 import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
 import { getHomepageStats, getHomepagePartners, getHomepageBlogPosts } from "@/lib/homepageData";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
@@ -31,9 +32,7 @@ export async function generateMetadata() {
   return {
     title: { absolute: titleText },
     description: descText,
-    alternates: {
-      canonical: SITE_URL,
-    },
+    alternates: buildCanonicalAlternates(SITE_URL),
     keywords: [
       "health club feni",
       "Health Club Feni",

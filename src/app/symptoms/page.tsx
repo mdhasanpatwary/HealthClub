@@ -14,6 +14,7 @@ import {
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { toSymptomCardItem } from "@/data/symptomsData";
 import { generateSymptomsHubJsonLd } from "./symptomSeo";
@@ -26,9 +27,7 @@ export const metadata: Metadata = {
   title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide [ক্লিনিক্যাল রেড-ফ্ল্যাগ]",
   description:
     "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
-  alternates: {
-    canonical: `${SITE_URL}/symptoms`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/symptoms`),
   openGraph: {
     title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide - হেলথ ক্লাব",
     description:

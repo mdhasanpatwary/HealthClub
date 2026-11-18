@@ -89,6 +89,19 @@ function formatBangladeshiPhoneIntl(phone: string): string {
 }
 
 /**
+ * Extracts Bangladesh Medical & Dental Council (BMDC) registration number from degrees or designation.
+ * Matches patterns like "BMDC Reg No-A 63047", "BMDC REG NO: A-24759", "BMDC-13513", "রেজিস্ট্রেশন নং A-55649"
+ */
+function extractBmdcRegistrationNumber(text?: string | null): string | null {
+  if (!text) return null;
+  const match = text.match(/(?:bmdc\s*(?:reg(?:istration)?\.?\s*(?:no\.?)?|রেজিস্ট্রেশন\s*(?:নং)?)\s*[:\-]?\s*([a-zA-Z]?\s*[-]?\s*\d{3,6}))/i);
+  if (match && match[1]) {
+    return match[1].replace(/\s+/g, "").toUpperCase();
+  }
+  return null;
+}
+
+/**
  * Parses visiting hours string into opens/closes times for OpeningHoursSpecification
  */
 function parseVisitingHoursToTimes(visitingHours?: string): { opens: string; closes: string } {
@@ -222,6 +235,10 @@ export function generateDoctorJsonLd(
     },
   };
 
+  const bmdcRegNo =
+    extractBmdcRegistrationNumber(doctor.degrees) ||
+    extractBmdcRegistrationNumber(doctor.designation);
+
   // 1. Breadcrumb Schema
   const breadcrumbsSchema = {
     "@context": "https://schema.org",
@@ -309,6 +326,16 @@ export function generateDoctorJsonLd(
       latitude: "23.0159",
       longitude: "91.3976",
     },
+    ...(bmdcRegNo
+      ? {
+          identifier: {
+            "@type": "PropertyValue",
+            name: "BMDC Registration Number",
+            propertyID: "https://www.bmdc.org.bd",
+            value: bmdcRegNo,
+          },
+        }
+      : {}),
     // Schema.org MedicalSpecialty linkage
     medicalSpecialty: [
       specialtyInfo.uri,

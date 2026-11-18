@@ -33,6 +33,7 @@ import {
   DISCOVER_ROBOTS_METADATA,
   buildDiscoverOpenGraphImages,
   buildDiscoverTwitterImages,
+  buildCanonicalAlternates,
 } from "@/lib/seo/openGraphHelper";
 
 // Pure static SSG: all health tips pre-rendered at build time
@@ -80,9 +81,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   return {
     title: pageTitle,
     description,
-    alternates: {
-      canonical: `${SITE_URL}/health-tips/${article.slug}`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/health-tips/${article.slug}`),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,

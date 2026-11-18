@@ -163,6 +163,24 @@ export interface BuildDiscoverArticleMetadataParams {
 }
 
 /**
+ * Standardized Canonical & Hreflang Alternates builder.
+ * Ensures consistent Bangladesh regional geotargeting (bn-BD) and universal fallback (x-default)
+ * without being stripped by Next.js metadata shallow merging.
+ */
+export function buildCanonicalAlternates(canonicalUrl: string): NonNullable<Metadata["alternates"]> {
+  const cleanUrl = canonicalUrl.startsWith("http")
+    ? canonicalUrl
+    : `${SITE_URL}${canonicalUrl.startsWith("/") ? "" : "/"}${canonicalUrl}`;
+  return {
+    canonical: cleanUrl,
+    languages: {
+      "bn-BD": cleanUrl,
+      "x-default": cleanUrl,
+    },
+  };
+}
+
+/**
  * Complete metadata builder for articles, guides and alerts ensuring
  * 100% compliance with Google Discover, OpenGraph, Twitter and SEO indexing.
  */
@@ -181,13 +199,7 @@ export function buildDiscoverArticleMetadata(
     title: params.title,
     description: params.description,
     keywords: params.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "bn-BD": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: fullBrandTitle,

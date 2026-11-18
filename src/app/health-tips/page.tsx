@@ -9,7 +9,7 @@ import { BookOpen, Stethoscope, ArrowRight, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
-import { DISCOVER_ROBOTS_METADATA } from "@/lib/seo/openGraphHelper";
+import { DISCOVER_ROBOTS_METADATA, buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 
 export const dynamic = "force-static";
@@ -22,9 +22,7 @@ export async function generateMetadata() {
   return {
     title: "স্বাস্থ্য টিপস, রোগ প্রতিরোধ ও মেডিকেল গাইড",
     description: "অভিজ্ঞ বিশেষজ্ঞ চিকিৎসকদের পরামর্শ, ডায়াবেটিস ও উচ্চ রক্তচাপ নিয়ন্ত্রণ, ডেঙ্গু ও হিটস্ট্রোক প্রতিরোধ, হার্ট অ্যাটাক ও স্ট্রোকের লক্ষণ, পুষ্টিকর খাদ্যতালিকা ও স্বাস্থ্যকর জীবনযাপনের নির্ভরযোগ্য গাইড।",
-    alternates: {
-      canonical: `${SITE_URL}/health-tips`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/health-tips`),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,

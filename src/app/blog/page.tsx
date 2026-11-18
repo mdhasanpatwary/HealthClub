@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
-import { DISCOVER_ROBOTS_METADATA } from "@/lib/seo/openGraphHelper";
+import { DISCOVER_ROBOTS_METADATA, buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on blog updates)
@@ -24,9 +24,7 @@ export async function generateMetadata() {
   return {
     title: ogTitle,
     description: ogDesc,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
       title: ogTitle,

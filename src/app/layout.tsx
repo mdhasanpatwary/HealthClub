@@ -201,7 +201,35 @@ export default async function RootLayout({
         contactSettings.instagramUrl,
         contactSettings.xUrl,
         contactSettings.linkedinUrl,
+        process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL,
+        process.env.NEXT_PUBLIC_GOOGLE_KGMID
+          ? `https://www.google.com/search?kgmid=${process.env.NEXT_PUBLIC_GOOGLE_KGMID}`
+          : undefined,
       ].filter(Boolean),
+      ...((process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID || process.env.NEXT_PUBLIC_GOOGLE_KGMID)
+        ? {
+            identifier: [
+              ...(process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID
+                ? [
+                    {
+                      "@type": "PropertyValue" as const,
+                      name: "Google Place ID",
+                      value: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID,
+                    },
+                  ]
+                : []),
+              ...(process.env.NEXT_PUBLIC_GOOGLE_KGMID
+                ? [
+                    {
+                      "@type": "PropertyValue" as const,
+                      name: "Google Knowledge Graph ID",
+                      value: process.env.NEXT_PUBLIC_GOOGLE_KGMID,
+                    },
+                  ]
+                : []),
+            ],
+          }
+        : {}),
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "SSK Road, Feni Sadar",
@@ -215,7 +243,7 @@ export default async function RootLayout({
         "latitude": 23.0159,
         "longitude": 91.3976
       },
-      "hasMap": "https://maps.google.com/?q=23.0159,91.3976",
+      "hasMap": process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "https://maps.google.com/?q=23.0159,91.3976",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",

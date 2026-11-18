@@ -13,6 +13,7 @@ import { MedicineDosageTable } from "../components/MedicineDosageTable";
 import { MedicineSideEffectsSection } from "../components/MedicineSideEffectsSection";
 import { MedicineQuickFacts } from "../components/MedicineQuickFacts";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import {
   Pill,
   ChevronRight,
@@ -85,9 +86,7 @@ export async function generateMetadata({ params }: MedicinePageProps) {
   return {
     title: metaTitle,
     description: metaDesc,
-    alternates: {
-      canonical: `${SITE_URL}/medicines/${medicine.slug}`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/medicines/${medicine.slug}`),
     openGraph: {
       title: metaTitle,
       description: metaDesc,

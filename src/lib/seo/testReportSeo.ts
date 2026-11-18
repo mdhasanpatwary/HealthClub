@@ -7,6 +7,7 @@ import {
 import { getTestReportBySlug } from "@/data/diagnosticTestReportsData";
 import { getDiagnosticTestBySlug } from "@/data/diagnosticTestsCatalog";
 import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 /**
  * Verified Feni Sadar Partner Diagnostic Labs for JSON-LD structured data.
@@ -104,13 +105,7 @@ export function generateTestReportMetadata(slug: string): Metadata {
   return {
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "bn-BD": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     openGraph: {
       title,
       description,

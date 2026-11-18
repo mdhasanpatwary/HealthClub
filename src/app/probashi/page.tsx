@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 
@@ -24,9 +25,7 @@ const descText =
 export const metadata: Metadata = {
   title: titleText,
   description: descText,
-  alternates: {
-    canonical: `${SITE_URL}/probashi`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/probashi`),
   keywords: [
     "probashi health care feni",
     "probashi feni doctor serial",

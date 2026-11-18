@@ -127,7 +127,7 @@ export default function HospitalGalleryModal({
         <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-black/40 border border-border/40 flex items-center justify-center">
           <Image
             src={currentImg.src}
-            alt={partner.name}
+            alt={currentImg.caption || `${partner.name} (${partner.logoText || "Hospital in Feni"}) - ফটো গ্যালারি`}
             fill
             sizes="(max-width: 1024px) 100vw, 896px"
             className="object-contain"
@@ -170,7 +170,7 @@ export default function HospitalGalleryModal({
             >
               <Image
                 src={img.src}
-                alt={`Thumbnail ${idx + 1}`}
+                alt={`${partner.name} থাম্বনেইল ${toBanglaNums(idx + 1)}`}
                 fill
                 sizes="80px"
                 className="object-cover"

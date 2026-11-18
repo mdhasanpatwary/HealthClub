@@ -8,6 +8,7 @@ import { PhoneForwarded, ShieldAlert, PhoneCall, Building2, Wind } from "lucide-
 import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
@@ -20,9 +21,7 @@ export async function generateMetadata() {
   return {
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords: [
       "feni emergency hotlines",
       "feni hospital emergency number",

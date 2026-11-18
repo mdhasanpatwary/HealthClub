@@ -3,6 +3,7 @@ import { ShoppingBag, ShieldCheck, Truck, RotateCcw, MessageCircle } from "lucid
 import { getProductsAction } from "@/app/actions/productActions";
 import { ShopProductCatalog } from "./components/ShopProductCatalog";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProductCatalogJsonLd } from "@/lib/seo/productSchema";
 
@@ -22,9 +23,7 @@ export const metadata: Metadata = {
     "মেডিকেল সামগ্রী অনলাইন",
     "Health Club Feni",
   ],
-  alternates: {
-    canonical: `${SITE_URL}/shop`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/shop`),
   openGraph: {
     title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
     description:

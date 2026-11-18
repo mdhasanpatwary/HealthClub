@@ -11,6 +11,7 @@
 - **Headquarters**: Feni Sadar, Feni District, Chittagong Division, Bangladesh
 - **Coordinates**: Latitude 23.0159° N, Longitude 91.3976° E
 - **Supported Languages**: Bengali (বাংলা - primary), English (en-US, bn-BD)
+- **RSS Syndication Feed**: https://www.healthclubfeni.com/feed.xml
 - **Sector**: Healthcare Membership, Telehealth, Diagnostic Discount Network, Emergency Medical Services Directory, Digital Health Assessment
 - **Nature of Business**: Digital Healthcare Platform & Medical Discount Service (NOT a fitness gym or sports club)
 

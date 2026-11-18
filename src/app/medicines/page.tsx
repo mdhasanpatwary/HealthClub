@@ -6,6 +6,7 @@ import { PediatricDoseCalculator } from "./components/PediatricDoseCalculator";
 import { MedicineSafeUsageRules } from "./components/MedicineSafeUsageRules";
 import { MedicineHomeBoxGuide } from "./components/MedicineHomeBoxGuide";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { Pill, ShieldAlert, BookOpen, ChevronRight, HelpCircle, Sparkles, CheckCircle2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -20,9 +21,7 @@ export async function generateMetadata() {
   return {
     title: ogTitle,
     description: ogDesc,
-    alternates: {
-      canonical: `${SITE_URL}/medicines`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/medicines`),
     openGraph: {
       title: ogTitle,
       description: ogDesc,

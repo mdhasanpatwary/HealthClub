@@ -13,6 +13,7 @@ import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import {
   detectUpazilaFromText,
   getAllUpazilaSlugs,
@@ -46,9 +47,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: seo.metaTitleBn,
     description: seo.metaDescriptionBn,
     keywords: seo.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     openGraph: {
       title: seo.metaTitleBn,
       description: seo.metaDescriptionBn,

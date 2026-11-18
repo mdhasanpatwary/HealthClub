@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export async function generateMetadata() {
   const title = "গোপনীয়তা নীতি";
@@ -11,9 +12,7 @@ export async function generateMetadata() {
   return {
     title,
     description,
-    alternates: {
-      canonical: `${SITE_URL}/privacy-policy`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/privacy-policy`),
     openGraph: {
       title: ogTitle,
       description,

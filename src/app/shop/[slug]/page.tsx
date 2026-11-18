@@ -22,6 +22,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { OrderButton } from "../components/OrderButton";
 import { ProductCard } from "../components/ProductCard";
 import { SITE_URL } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { toBanglaNums } from "@/lib/utils";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProductJsonLd } from "@/lib/seo/productSchema";
@@ -67,9 +68,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title,
     description,
-    alternates: {
-      canonical: `${SITE_URL}/shop/${product.slug}`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/shop/${product.slug}`),
     openGraph: {
       title,
       description,

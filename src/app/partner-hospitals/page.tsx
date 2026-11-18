@@ -6,6 +6,7 @@ import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { Sparkles, ShieldCheck, Tag, Pill, MapPin, PlusCircle, ArrowRight } from "lucide-react";
 import { generatePartnerHospitalsHubJsonLd } from "./utils/hospitalJsonLd";
 
@@ -24,9 +25,7 @@ export async function generateMetadata() {
   return {
     title: pageTitle,
     description: pageDesc,
-    alternates: {
-      canonical: `${SITE_URL}/partner-hospitals`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/partner-hospitals`),
     keywords: [
       "feni hospital list",
       "feni diagnostic center list",

@@ -43,7 +43,7 @@ export function DoctorCard({
           >
             <DoctorAvatar
               src={doc.imageUrl}
-              alt={doc.name}
+              alt={`${doc.name} (${doc.nameEn || "Doctor in Feni"}) - ${doc.specialty} ফেনী`}
               className="h-16 w-16 sm:h-18 sm:w-18 rounded-2xl shadow-2xs"
             />
           </Link>

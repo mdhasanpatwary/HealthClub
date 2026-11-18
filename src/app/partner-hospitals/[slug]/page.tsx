@@ -11,6 +11,7 @@ import {
 } from "@/app/actions/partnerActions";
 import { getPartnerReviewsAction } from "@/app/actions/reviewActions";
 import { SITE_URL } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { generatePartnerJsonLd } from "@/lib/seo/partnerSchema";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { KNOWN_PARTNER_ALIASES, resolveCanonicalPartnerSlug } from "@/data/partnerSlugAliases";
@@ -137,9 +138,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle,
     description: pageDesc,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords: [
       partner.name,
       partner.address,

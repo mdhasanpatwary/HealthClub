@@ -6,6 +6,7 @@ import {
 } from "@/components/landing/LazyLandingComponents";
 import { LandingComparison } from "@/components/landing/LandingComparison";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import WhatsAppAssistanceCard from "@/components/common/WhatsAppAssistanceCard";
 import {
@@ -25,9 +26,7 @@ export async function generateMetadata() {
   return {
     title: ogTitle,
     description: ogDesc,
-    alternates: {
-      canonical: `${SITE_URL}/membership`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/membership`),
     openGraph: {
       title: ogTitle,
       description: ogDesc,

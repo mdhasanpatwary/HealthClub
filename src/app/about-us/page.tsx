@@ -1,6 +1,7 @@
 import { Heart, ShieldCheck, Users, Award, Target, Zap } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -12,9 +13,7 @@ export async function generateMetadata() {
   return {
     title: "আমাদের সম্পর্কে - পরিচিতি ও লক্ষ্য | Health Club Feni",
     description: "Health Club Feni (হেলথ ক্লাব): ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ছাড় প্ল্যাটফর্ম। আমাদের ভিশন, লক্ষ্য এবং কীভাবে আমরা সাধারণ মানুষের স্বাস্থ্যসেবা সহজলভ্য করছি তা জানুন।",
-    alternates: {
-      canonical: `${SITE_URL}/about-us`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/about-us`),
     openGraph: {
       title: ogTitle,
       description: ogDesc,

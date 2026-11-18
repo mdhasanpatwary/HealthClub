@@ -9,6 +9,7 @@ import { Truck, ShieldCheck, PhoneCall, Activity, Wind, Snowflake, PlusCircle } 
 import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
@@ -21,9 +22,7 @@ export async function generateMetadata() {
   return {
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords: [
       "ambulance in feni",
       "feni ambulance number",

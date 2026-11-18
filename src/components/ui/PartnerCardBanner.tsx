@@ -22,10 +22,24 @@ export default function PartnerCardBanner({
     setImgSrc(targetSrc);
   }
 
+  const categoryLabel =
+    partner.category === "hospital"
+      ? "হাসপাতাল"
+      : partner.category === "diagnostic"
+      ? "ডায়াগনস্টিক সেন্টার"
+      : "ফার্মেসি";
+  const categoryLabelEn =
+    partner.category === "hospital"
+      ? "Hospital"
+      : partner.category === "diagnostic"
+      ? "Diagnostic Center"
+      : "Pharmacy";
+  const semanticAlt = `${partner.name} (${partner.logoText || `${categoryLabelEn} in Feni`}) - ${categoryLabel} ফেনী`;
+
   return (
     <Image
       src={imgSrc}
-      alt={partner.name}
+      alt={semanticAlt}
       fill
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       onError={() => setImgSrc(fallbackImage)}

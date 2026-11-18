@@ -13,6 +13,7 @@ import { detectUpazilaFromText } from "@/data/feniLocations";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight } from "lucide-react";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 import { generateConsultantsDirectoryJsonLd } from "./utils/consultantJsonLd";
 
@@ -26,9 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: ogTitle,
     description: ogDesc,
-    alternates: {
-      canonical: `${SITE_URL}/consultants`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/consultants`),
     keywords: [
       "feni doctor list",
       "feni doctor serial number",

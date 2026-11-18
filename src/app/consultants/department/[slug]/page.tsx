@@ -14,13 +14,16 @@ const CommunityNetworkCTA = dynamic(
   { ssr: true }
 );
 import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
+import { getSymptomsByDepartmentAction } from "@/app/actions/symptomActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getDepartmentSeoConfig, getAllDepartmentSlugs, DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
 import { generateConsultantDepartmentJsonLd, getHighDensityDepartmentFaqs } from "../../utils/consultantJsonLd";
 import { resolveCanonicalDepartmentSlug, DEPARTMENT_SLUG_ALIASES } from "@/data/doctorSlugAliases";
 import { fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 import { DepartmentIntroCapsule } from "./components/DepartmentIntroCapsule";
 import { DepartmentChamberBookingGuide } from "./components/DepartmentChamberBookingGuide";
+import { DepartmentRelatedSymptoms } from "./components/DepartmentRelatedSymptoms";
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 export const dynamicParams = false; // All valid departments pre-rendered at build; unknown slugs get 404 (saves ISR reads)
@@ -82,9 +85,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: pageTitle,
     description: pageDesc,
     keywords: deptSeo.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     openGraph: {
       title: pageTitle,
       description: pageDesc,
@@ -119,7 +120,10 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
     permanentRedirect("/consultants");
   }
 
-  const deptDoctors = await getDoctorsByDepartmentAction(slug);
+  const [deptDoctors, deptSymptoms] = await Promise.all([
+    getDoctorsByDepartmentAction(slug),
+    getSymptomsByDepartmentAction(slug),
+  ]);
   const pageUrl = `${SITE_URL}/consultants/department/${deptSeo.slug}`;
 
   const departmentFaqs = getHighDensityDepartmentFaqs(deptSeo);
@@ -304,6 +308,12 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
             ))}
           </div>
         </div>
+
+        {/* Department Related Clinical Symptoms & Guidance */}
+        <DepartmentRelatedSymptoms
+          symptoms={deptSymptoms}
+          departmentNameBn={deptSeo.nameBn}
+        />
 
         {/* Department-Curated FAQ Section (AEO & Speakable Featured Snippets) */}
         {departmentFaqs && departmentFaqs.length > 0 && (

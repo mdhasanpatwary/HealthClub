@@ -118,7 +118,7 @@ export default function HospitalProfileView({
           <div className="relative h-36 sm:h-52 md:h-60 w-full bg-slate-900 overflow-hidden">
             <Image
               src={partner.imageUrl || fallbackImage}
-              alt={partner.name}
+              alt={`${partner.name} (${partner.logoText || "Hospital in Feni"}) - ${getCategoryLabel(partner.category)} ফেনী`}
               fill
               priority
               sizes="(max-width: 1280px) 100vw, 1280px"

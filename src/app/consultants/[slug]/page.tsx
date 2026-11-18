@@ -9,6 +9,7 @@ import {
   getDepartmentDoctorCountAction,
 } from "@/app/actions/doctorContentLinkActions";
 import { SITE_URL } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { generateDoctorJsonLd } from "@/lib/seo/doctorSchema";
 import {
   formatDoctorMetaTitle,
@@ -108,9 +109,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: pageTitle,
     description: pageDesc,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords,
     openGraph: {
       title: ogTitle,

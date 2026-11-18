@@ -6,6 +6,7 @@ Health Club Feni operates a verified specialist doctors directory (260+ consulta
 
 ## Core Documentation & Manifests
 - [Full Knowledge Base - llms-full.txt](https://www.healthclubfeni.com/llms-full.txt): Comprehensive database containing complete doctor rosters, partner facilities, 60+ diagnostic test preparation rules, emergency ambulance fleet, and clinical triage protocols.
+- [RSS 2.0 Feed - feed.xml](https://www.healthclubfeni.com/feed.xml): Real-time XML syndication feed for newly published medical guides, hospital reviews, and healthcare articles.
 
 ## Core Healthcare Services & Portals
 - [Digital Healthcare Membership](https://www.healthclubfeni.com/membership): Digital health card offering 10% to 30% discount on hospital admissions, diagnostic investigations, and medicines at partner facilities in Feni Sadar.

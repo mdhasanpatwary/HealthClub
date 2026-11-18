@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 
 export const dynamic = "force-static";
@@ -13,9 +14,7 @@ export const revalidate = false; // Pure static SSG (zero ISR writes)
 export const metadata: Metadata = {
   title: "যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni",
   description: "যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তার মাধ্যম।",
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/contact`),
   openGraph: {
     title: "যোগাযোগ ও কাস্টমার কেয়ার | Contact Us - Health Club Feni",
     description: "যোগাযোগ করুন (Contact Health Club Feni): হেলথ ক্লাব কাস্টমার কেয়ার হটলাইন, অফিস ঠিকানা, ইমেইল ও সরাসরি হোয়াটসঅ্যাপ সহায়তার মাধ্যম।",

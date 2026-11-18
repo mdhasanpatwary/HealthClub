@@ -11,6 +11,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import {
   ALL_DIAGNOSTIC_TESTS,
   getPopularDiagnosticTests,
@@ -26,9 +27,7 @@ export const metadata: Metadata = {
   title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Tests in Feni [১০-৩০% মেম্বার ছাড়]",
   description:
     "ডায়াগনস্টিক টেস্ট তালিকা (Diagnostic Tests in Feni): সিবিসি, ইউএসজি, সিটি স্ক্যান ও রক্তের পরীক্ষার সঠিক প্রস্তুতি ও খরচ। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
-  alternates: {
-    canonical: `${SITE_URL}/tests`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/tests`),
   openGraph: {
     title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Lab Tests in Feni - হেলথ ক্লাব",
     description:

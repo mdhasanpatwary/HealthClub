@@ -29,6 +29,7 @@ import {
 import { generateSingleSymptomJsonLd } from "../symptomSeo";
 import { SymptomCompactCard } from "../components/SymptomCompactCard";
 import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -65,13 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "bn-BD": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     openGraph: {
       title,
       description,

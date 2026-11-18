@@ -71,7 +71,7 @@ export default function DoctorProfileView({
             <div className="relative shrink-0 mx-auto md:mx-0">
               <DoctorAvatar
                 src={doctor.imageUrl}
-                alt={doctor.name}
+                alt={`${doctor.name} (${doctor.nameEn || "Doctor in Feni"}) - ${doctor.specialty} ফেনী`}
                 priority={Boolean(doctor.imageUrl)}
                 sizes="(max-width: 640px) 112px, 144px"
                 className="h-28 w-28 sm:h-36 sm:w-36 rounded-3xl shadow-sm border-2 border-primary/20"
@@ -343,7 +343,7 @@ export default function DoctorProfileView({
                     >
                       <DoctorAvatar
                         src={relDoc.imageUrl}
-                        alt={relDoc.name}
+                        alt={`${relDoc.name} (${relDoc.nameEn || "Doctor in Feni"}) - ${relDoc.specialty} ফেনী`}
                         className="h-12 w-12 rounded-xl shrink-0"
                       />
                       <div className="min-w-0 flex-1 space-y-0.5">

@@ -13,6 +13,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import DoctorRegistrationForm from "./DoctorRegistrationForm";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { toBanglaNums } from "@/lib/utils";
@@ -27,9 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: ogTitle,
     description: ogDesc,
-    alternates: {
-      canonical: `${SITE_URL}/doctor-registration`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/doctor-registration`),
     keywords: [
       "doctor registration form feni",
       "feni doctor chamber listing",

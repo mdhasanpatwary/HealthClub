@@ -179,6 +179,21 @@ export async function getAllSymptomsAction(): Promise<SymptomItem[]> {
 }
 
 /**
+ * Public action: get symptoms matching a given department / specialty slug.
+ */
+export async function getSymptomsByDepartmentAction(
+  departmentSlug: string
+): Promise<SymptomItem[]> {
+  const all = await getCachedAllSymptoms();
+  const normalized = departmentSlug.toLowerCase().trim();
+  return all.filter(
+    (s) =>
+      s.specialtySlug.toLowerCase() === normalized ||
+      s.alternativeSpecialtySlug?.toLowerCase() === normalized
+  );
+}
+
+/**
  * Public action: get single symptom by slug.
  */
 export async function getSymptomBySlugAction(slug: string): Promise<SymptomItem | null> {

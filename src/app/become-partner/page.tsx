@@ -16,6 +16,7 @@ import PartnerRequestForm from "./PartnerRequestForm";
 import BecomePartnerFaqAccordion from "./BecomePartnerFaqAccordion";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { buildBecomePartnerJsonLd } from "./becomePartnerSeo";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { toBanglaNums } from "@/lib/utils";
@@ -30,9 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: pageTitle,
     description: pageDesc,
-    alternates: {
-      canonical: `${SITE_URL}/become-partner`,
-    },
+    alternates: buildCanonicalAlternates(`${SITE_URL}/become-partner`),
     keywords: [
       "feni hospital partnership",
       "become partner hospital feni",
