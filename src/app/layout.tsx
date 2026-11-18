@@ -87,6 +87,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     types: {
+      "application/rss+xml": [
+        { url: "/feed.xml", title: "হেলথ ক্লাব ফেনী - স্বাস্থ্য ব্লগ ও গাইড RSS Feed" },
+      ],
       "text/markdown": [
         { url: "/llms.txt", title: "LLM Knowledge Base" },
         { url: "/llms-full.txt", title: "Full LLM Knowledge Base" },

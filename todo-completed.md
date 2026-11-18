@@ -7384,6 +7384,11 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/app/sitemap.ts` (369 lines), `src/app/actions/doctorQueryActions.ts` (391 lines), `src/app/actions/productActions.ts` (276 lines)
   - **Details**: Integrated Google XML Image Sitemap specification into `MetadataRoute.Sitemap`. Created `toAbsoluteImageUrl` helper ensuring base64 data URIs and empty strings are filtered out while normalizing local paths to absolute HTTPS URLs. Added dedicated `getDoctorSitemapEntriesAction()` selecting `imageUrl` without bloating directory card payloads. Enhanced partner hospital, blog article (`post.coverImage`), shop product (`imageUrl`), and static branding routes (`/`, `/consultants`, `/partner-hospitals`, `/membership`) with image tags for Google Image Search discovery. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
 
+- [x] **TODO-596**: **RSS / Atom Feed Generation (`/feed.xml`)**
+  - **Files**: `src/lib/seo/rssGenerator.ts` (84 lines), `src/app/feed.xml/route.ts` (31 lines), `src/app/layout.tsx` (357 lines), `src/app/robots.ts` (114 lines), `src/lib/redirectRules.ts` (304 lines), `next.config.ts` (352 lines), `src/app/actions/blogAdminActions.ts` (494 lines)
+  - **Details**: Generated standard RSS 2.0 XML with Atom and Dublin Core namespaces at `/feed.xml`, curating the latest 60 articles with CDATA escaping, publication dates, excerpts, and image enclosures. Configured Edge CDN caching in `next.config.ts` (`staticFeedSources`). Added `<link rel="alternate" type="application/rss+xml" ...>` to root metadata in `layout.tsx`. Configured edge 301 redirects for standard reader aliases (`/rss.xml`, `/rss`, `/feed` -> `/feed.xml`) in `redirectRules.ts`. Added automatic on-demand cache busting via `revalidatePath("/feed.xml")` in `blogAdminActions.ts`. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+
 
 
 

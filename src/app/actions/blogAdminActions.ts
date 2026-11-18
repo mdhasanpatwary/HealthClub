@@ -327,9 +327,7 @@ function bustBlogCaches(slug: string) {
   updateTag(`blog-post-${slug}`);
   updateTag(BLOG_CARDS_TAG);
   updateTag("admin-stats");
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
-  revalidatePath("/admin/blogs");
+  ["/blog", `/blog/${slug}`, "/admin/blogs", "/feed.xml", "/sitemap.xml"].forEach((p) => revalidatePath(p));
 }
 
 /**

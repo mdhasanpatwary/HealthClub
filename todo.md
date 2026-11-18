@@ -100,8 +100,6 @@
 
 ## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
 
-- [ ] **TODO-596: RSS / Atom Feed Generation (`/feed.xml`)**
-  - Implement dynamic RSS/Atom feed route (`src/app/feed.xml/route.ts`) serving valid RSS 2.0 XML with the latest 50+ blog articles, health tips, and clinical updates for fast Google News / Bing discovery. Declare feed URL in `src/app/layout.tsx` metadata alternates.
 - [ ] **TODO-597: Bing Webmaster Verification & Universal IndexNow Expansion**
   - Add Bing Webmaster Tools site verification (`msvalidate.01`) in `src/app/layout.tsx`. Expand `indexNowHelper.ts` invocations into `doctorActions.ts` and `partnerActions.ts` so whenever doctors or partner hospitals are created or edited in admin, IndexNow pings Bing/Yandex immediately.
 - [ ] **TODO-598: Real-Time Dynamic `lastmod` Timestamps in Sitemap**

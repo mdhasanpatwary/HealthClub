@@ -39,6 +39,8 @@ const ALLOWED_PATHS = [
   "/health-tools",
   "/llms.txt",
   "/llms-full.txt",
+  "/feed.xml",
+  "/rss.xml",
   "/_next/*",
   "/images/*",
   "/favicon.ico",

@@ -179,6 +179,7 @@ const nextConfig: NextConfig = {
       "/sitemap.xml",
       "/robots.txt",
       "/manifest.webmanifest",
+      "/feed.xml",
     ];
 
     const staticFeedCacheHeaders = [

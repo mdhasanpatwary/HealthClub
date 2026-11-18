@@ -275,6 +275,22 @@ const rawStaticRedirects: NextRedirectList = [
     destination: "/partner/dashboard?tab=doctors",
     permanent: true,
   },
+  // Static Edge-level RSS Feed Aliases (standard RSS reader endpoints)
+  {
+    source: "/rss.xml",
+    destination: "/feed.xml",
+    permanent: true,
+  },
+  {
+    source: "/rss",
+    destination: "/feed.xml",
+    permanent: true,
+  },
+  {
+    source: "/feed",
+    destination: "/feed.xml",
+    permanent: true,
+  },
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
 ];
