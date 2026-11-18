@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 
 // Cache sitemap statically at build time; on-demand revalidation via revalidatePath("/sitemap.xml")
 export const revalidate = false;
-import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctorSitemapEntriesAction } from "@/app/actions/doctorQueryActions";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { HEALTH_TIPS_ARTICLES, HealthTipArticle } from "@/data/healthTipsData";
@@ -21,6 +21,21 @@ import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
 
 import { parseArticleDate, STATIC_FALLBACK_DATE as STATIC_LAST_MODIFIED } from "@/lib/dateUtils";
+
+/**
+ * Normalizes image paths to absolute HTTP/HTTPS URLs for Google XML Image Sitemap.
+ * Filters out base64 data URIs, empty strings, and malformed paths.
+ */
+function toAbsoluteImageUrl(rawUrl?: string | null, baseUrl: string = SITE_URL): string | undefined {
+  if (!rawUrl || typeof rawUrl !== "string") return undefined;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith("data:") || trimmed.length < 5) return undefined;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  const cleanPath = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return `${baseUrl}${cleanPath}`;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
@@ -128,12 +143,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     const url = route === "" ? `${baseUrl}/` : `${baseUrl}${route}`;
+    const images: string[] = [];
+
+    if (route === "") {
+      images.push(`${baseUrl}/og-image.png`, `${baseUrl}/images/member-card-logo.webp`);
+    } else if (route === "/consultants" || route === "/partner-hospitals" || route === "/blog") {
+      images.push(`${baseUrl}/og-image.png`);
+    } else if (route === "/membership") {
+      images.push(`${baseUrl}/images/member-card-front.webp`, `${baseUrl}/images/member-card-back.webp`);
+    }
 
     return {
       url,
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency,
       priority,
+      ...(images.length > 0 ? { images } : {}),
     };
   });
 
@@ -156,10 +181,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Dynamic doctor profiles (strictly canonical, deduplicated, zero redirects)
+  // Dynamic doctor profiles (strictly canonical, deduplicated, zero redirects, with Google Image XML sitemap)
   let doctorEntries: MetadataRoute.Sitemap = [];
   try {
-    const doctors = await getDoctorsAction();
+    const doctors = await getDoctorSitemapEntriesAction();
     const seenDoctorUrls = new Set<string>();
 
     for (const doc of doctors) {
@@ -178,11 +203,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? new Date(doc.createdAt)
           : STATIC_LAST_MODIFIED;
 
+      const doctorImage = toAbsoluteImageUrl(doc.imageUrl, baseUrl);
+
       doctorEntries.push({
         url,
         lastModified,
         changeFrequency: "daily",
         priority: 0.85,
+        ...(doctorImage ? { images: [doctorImage] } : {}),
       });
     }
   } catch (error) {
@@ -190,7 +218,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     doctorEntries = [];
   }
 
-  // Dynamic partner hospital, diagnostic lab & clinic profiles (strictly canonical, deduplicated)
+  // Dynamic partner hospital, diagnostic lab & clinic profiles (strictly canonical, deduplicated, with images)
   let partnerEntries: MetadataRoute.Sitemap = [];
   try {
     const partners = await getPartnersAction();
@@ -212,11 +240,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? new Date(partner.createdAt)
           : STATIC_LAST_MODIFIED;
 
+      const partnerImage = toAbsoluteImageUrl(partner.imageUrl, baseUrl);
+
       partnerEntries.push({
         url,
         lastModified,
         changeFrequency: "daily",
         priority: 0.85,
+        ...(partnerImage ? { images: [partnerImage] } : {}),
       });
     }
   } catch (error) {
@@ -257,28 +288,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // Dynamic blog articles (e.g. Best 10 Hospitals in Feni)
+  // Dynamic blog articles (e.g. Best 10 Hospitals in Feni, with WebP cover images)
   const blogPosts = await getAllBlogPostCardsAction();
   const blogPostEntries: MetadataRoute.Sitemap = blogPosts.map((post) => {
     const url = `${baseUrl}/blog/${encodeURIComponent(post.slug)}`;
     const lastModified = parseArticleDate(post.publishedDate, STATIC_LAST_MODIFIED);
+    const coverImage = toAbsoluteImageUrl(post.coverImage, baseUrl);
 
     return {
       url,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
+      ...(coverImage ? { images: [coverImage] } : {}),
     };
   });
 
-  // Dynamic shop products
+  // Dynamic shop products (with product images)
   const products = await getAllProductSlugsAction();
-  const productEntries: MetadataRoute.Sitemap = products.map((item) => ({
-    url: `${baseUrl}/shop/${encodeURIComponent(item.slug)}`,
-    lastModified: parseArticleDate(item.updatedAt, STATIC_LAST_MODIFIED),
-    changeFrequency: "daily",
-    priority: 0.85,
-  }));
+  const productEntries: MetadataRoute.Sitemap = products.map((item) => {
+    const productImage = toAbsoluteImageUrl(item.imageUrl, baseUrl);
+    return {
+      url: `${baseUrl}/shop/${encodeURIComponent(item.slug)}`,
+      lastModified: parseArticleDate(item.updatedAt, STATIC_LAST_MODIFIED),
+      changeFrequency: "daily",
+      priority: 0.85,
+      ...(productImage ? { images: [productImage] } : {}),
+    };
+  });
 
   // Dynamic common medicine & generic guides from database
   const medicineItems = await getMedicineSitemapEntriesAction();

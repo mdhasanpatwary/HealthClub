@@ -96,6 +96,26 @@
 
 > ✅ **Phase 58 Complete**: All 5 day-wise member addition analytics and reporting tasks (TODO-590 to TODO-594) successfully implemented with daily bar chart, daily breakdown table, today & peak day highlights, month selector, 4 summary KPI cards, and seamless monthly/daily tab switching. Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), all files strictly <500 lines, and archived in [todo-completed.md](todo-completed.md).
 
+---
+
+## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
+
+- [ ] **TODO-596: RSS / Atom Feed Generation (`/feed.xml`)**
+  - Implement dynamic RSS/Atom feed route (`src/app/feed.xml/route.ts`) serving valid RSS 2.0 XML with the latest 50+ blog articles, health tips, and clinical updates for fast Google News / Bing discovery. Declare feed URL in `src/app/layout.tsx` metadata alternates.
+- [ ] **TODO-597: Bing Webmaster Verification & Universal IndexNow Expansion**
+  - Add Bing Webmaster Tools site verification (`msvalidate.01`) in `src/app/layout.tsx`. Expand `indexNowHelper.ts` invocations into `doctorActions.ts` and `partnerActions.ts` so whenever doctors or partner hospitals are created or edited in admin, IndexNow pings Bing/Yandex immediately.
+- [ ] **TODO-598: Real-Time Dynamic `lastmod` Timestamps in Sitemap**
+  - Replace static `STATIC_FALLBACK_DATE` in `src/app/sitemap.ts` for department routes, upazila routes, partner categories, diagnostic tests, and symptoms with calculated dynamic timestamps (derived from the most recently updated item in that category/department).
+- [ ] **TODO-599: `/blog` 100% Crawlable Directory Index (`AllBlogsCrawlableIndex`)**
+  - Build `AllBlogsCrawlableIndex.tsx` using native semantic HTML `<details>` accordion on `/blog` (matching `AllDoctorsCrawlableIndex.tsx` pattern) so all 250+ blog articles have direct crawlable `<a>` links in the initial RSC DOM, eliminating pagination crawl depth barriers and near-orphan post issues.
+- [ ] **TODO-600: Hreflang & Regional Geotargeting (`bn-BD`, `x-default`)**
+  - Configure `alternates.languages` with `bn-BD` and `x-default` targeting in `src/app/layout.tsx` to explicitly signal Bangladesh target audience on generic `.com` domain.
+- [ ] **TODO-601: Symptom Detail Pages 3-Part Bilingual Title Enforcement**
+  - Update `src/app/symptoms/[slug]/page.tsx` metadata to generate strict bilingual titles (`[Bangla Query] | [English Query] | [High-Converting CTR Bracket]`) conforming to the mandatory 3-part title standard.
+- [ ] **TODO-602: Schema.org E-E-A-T & Google Policy Alignment (Product Reviews & BMDC ID)**
+  - Sanitize `productSchema.ts` by removing synthetic/algorithmic review generation (`reviewCount: 28 + (hash % 25)`) to eliminate Google structured data spam manual action risk. Add `identifier` (BMDC Registration No.) and verified Organization Place ID / Google Maps CID to `doctorSchema.ts` and Organization Schema in `layout.tsx`.
+
+
 
 
 

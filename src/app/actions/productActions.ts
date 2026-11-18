@@ -247,17 +247,18 @@ export const getProductBySlugAction = cache(
 /**
  * Fetch all product slugs for static params generation and sitemap
  */
-export async function getAllProductSlugsAction(): Promise<{ slug: string; updatedAt: string }[]> {
+export async function getAllProductSlugsAction(): Promise<{ slug: string; updatedAt: string; imageUrl?: string }[]> {
   try {
     const rows = await prisma.product.findMany({
       where: { isActive: true },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, imageUrl: true },
       orderBy: { createdAt: "desc" },
     });
     if (rows && rows.length > 0) {
       return rows.map((r) => ({
         slug: r.slug,
         updatedAt: r.updatedAt.toISOString(),
+        imageUrl: r.imageUrl,
       }));
     }
   } catch (error) {
@@ -270,5 +271,6 @@ export async function getAllProductSlugsAction(): Promise<{ slug: string; update
     .map((p) => ({
       slug: p.slug,
       updatedAt: p.updatedAt,
+      imageUrl: p.imageUrl,
     }));
 }

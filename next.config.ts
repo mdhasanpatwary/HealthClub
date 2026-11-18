@@ -85,19 +85,22 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // RFC 9213 targeted Edge CDN headers:
-    // - Browser (Cache-Control): max-age=60 with 10-minute stale-while-revalidate.
+    // - Browser (Cache-Control): max-age=900 (15 min) with 24-hour stale-while-revalidate.
     //   Allows client browsers to reuse cached responses during active browsing,
-    //   preventing duplicate network calls on back/forward navigation while fetching fresh content within 60s of new deploy.
+    //   preventing duplicate network calls on back/forward navigation while serving fresh content quickly.
     // - Vercel Edge Network (Vercel-CDN-Cache-Control & CDN-Cache-Control): 7-day edge cache with 30-day stale-while-revalidate.
     //   Dramatically shields Vercel Free Plan limits (absorbs 99%+ of origin requests, eliminates repeated ISR Reads & Fast Origin Transfer).
     //   Vercel natively splits cache by 'RSC' and 'Accept' headers, ensuring 100% safe App Router caching.
-    // - Cloudflare (Cloudflare-CDN-Cache-Control): By default bypasses dynamic route caching unless Cloudflare Cache Rules
-    //   differentiate 'RSC' requests, passing page requests to Vercel Edge.
+    // - Cloudflare Edge (Cloudflare-CDN-Cache-Control): 24-hour edge cache with 7-day stale-while-revalidate.
+    //   Enables Cloudflare's 300+ global edge data centers to absorb crawler and bot traffic (Googlebot, Bing, Ahrefs, GPTBot)
+    //   completely free, preventing runaway Fast Origin Transfer and durable ISR read counts on Vercel.
+    // - Vary header: Ensures browsers, CDNs, and proxies cleanly separate HTML document requests from Next.js RSC flight data payloads.
     const publicEdgeCacheHeaders = [
       { key: "Cache-Control", value: "public, max-age=900, stale-while-revalidate=86400" },
       { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "no-cache, no-store, max-age=0, must-revalidate" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Vary", value: "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding" },
     ];
 
     // Immutable caching headers for static content-hashed chunks, images, icons, and logos.
@@ -161,6 +164,8 @@ const nextConfig: NextConfig = {
       "/editorial-policy",
       "/privacy-policy",
       "/terms-conditions",
+      "/probashi",
+      "/probashi/:path*",
       "/offline",
       "/install",
       "/install/:path*",

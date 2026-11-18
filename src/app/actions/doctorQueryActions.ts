@@ -329,3 +329,63 @@ export async function getRelatedDoctorsAction(
 ): Promise<Doctor[]> {
   return fetchRelatedDoctorsCached(department, excludeDoctorId, limit);
 }
+
+export interface DoctorSitemapEntry {
+  id: string;
+  slug: string | null;
+  createdAt: string | null;
+  imageUrl: string | null;
+  isActive: boolean;
+}
+
+const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> =>
+  withMemoryCache(
+    "doctor-sitemap-entries-v1",
+    async (): Promise<DoctorSitemapEntry[]> => {
+      try {
+        if (!prisma?.doctor) {
+          return [];
+        }
+
+        const rows = await prisma.doctor.findMany({
+          where: { isActive: true },
+          select: {
+            id: true,
+            slug: true,
+            createdAt: true,
+            imageUrl: true,
+            isActive: true,
+          },
+          orderBy: { createdAt: "desc" },
+        });
+
+        if (rows && rows.length > 0) {
+          return rows.map((r) => ({
+            id: r.id,
+            slug: r.slug,
+            createdAt: r.createdAt ? r.createdAt.toISOString() : null,
+            imageUrl: r.imageUrl,
+            isActive: r.isActive,
+          }));
+        }
+      } catch (error) {
+        logger.warn("Error fetching doctor sitemap entries from DB, using fallback:", error);
+      }
+
+      return Array.from(FALLBACK_DOCTORS_LOOKUP.values())
+        .filter((d) => d.isActive !== false)
+        .map((d) => ({
+          id: d.id,
+          slug: d.slug || null,
+          createdAt: typeof d.createdAt === "string" ? d.createdAt : null,
+          imageUrl: d.imageUrl || null,
+          isActive: true,
+        }));
+    },
+    { ttlMs: 15 * 60 * 1000, tags: [DOCTORS_TAG] }
+  );
+
+export async function getDoctorSitemapEntriesAction(): Promise<DoctorSitemapEntry[]> {
+  return fetchDoctorSitemapEntriesCached();
+}
+

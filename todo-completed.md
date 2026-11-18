@@ -7376,6 +7376,15 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/app/admin/components/MonthlyMemberGrowthCard.tsx` (442 lines), `src/app/admin/components/MonthlyMemberGrowthChart.tsx` (151 lines)
   - **Details**: Extracted monthly bar chart into dedicated component to guarantee all files remain strictly under 500 lines. Added top navigation segmented tabs (`[ মাসিক গ্রোথ ]` | `[ চলতি মাসের দৈনিক রিপোর্ট ]`) with live green indicator dot. Added 1-click deep-link button in the "চলতি মাসে নতুন" KPI card. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors, 0 warnings).
 
+---
+
+## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
+
+- [x] **TODO-595**: **XML Image Sitemap Integration & Media Discovery**
+  - **Files**: `src/app/sitemap.ts` (369 lines), `src/app/actions/doctorQueryActions.ts` (391 lines), `src/app/actions/productActions.ts` (276 lines)
+  - **Details**: Integrated Google XML Image Sitemap specification into `MetadataRoute.Sitemap`. Created `toAbsoluteImageUrl` helper ensuring base64 data URIs and empty strings are filtered out while normalizing local paths to absolute HTTPS URLs. Added dedicated `getDoctorSitemapEntriesAction()` selecting `imageUrl` without bloating directory card payloads. Enhanced partner hospital, blog article (`post.coverImage`), shop product (`imageUrl`), and static branding routes (`/`, `/consultants`, `/partner-hospitals`, `/membership`) with image tags for Google Image Search discovery. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+
 
 
 
