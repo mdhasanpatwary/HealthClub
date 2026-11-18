@@ -7270,6 +7270,20 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: Whole repository
   - **Details**: Passed `npm run typecheck` (`tsc --noEmit` - 0 errors), passed `npm run lint` (`eslint` - 0 errors, 0 warnings). Verified strict 500-line code limit on all files.
 
+---
+
+## 🔗 Phase 56: Doctor Profile & Clinical Knowledge Hub Linkup Architecture (TODO-584)
+
+- [x] **TODO-584**: **Doctor Details Page Related Articles, Content & Category Linkup (Option 3 Hybrid Architecture)**
+  - **Files**: `src/app/actions/doctorContentLinkActions.ts` (126 lines), `src/components/consultants/DoctorRelatedGuidesSection.tsx` (183 lines), `src/components/consultants/DoctorCategoryKnowledgeCard.tsx` (95 lines), `src/components/consultants/DoctorProfileView.tsx` (382 lines), `src/app/consultants/[slug]/page.tsx` (189 lines)
+  - **Details**: Successfully implemented Option 3 Hybrid Linkup Architecture on Doctor Details page:
+    1) Header Category Linkup: Turned department badge into an accessible, interactive link directly to `/consultants/department/[slug]` with hover micro-interactions.
+    2) Main Column Clinical Knowledge Section: Replaced single pillar card with a high-density, responsive 3-card related articles and diagnostic guides grid (`DoctorRelatedGuidesSection`) complete with thumbnails, reading times, category badges, excerpts, and "১০-৩০% মেম্বার ছাড়" diagnostic savings callout.
+    3) Sidebar Knowledge Desk: Added `DoctorCategoryKnowledgeCard` in right sidebar with department count, directory link, and health guide shortcut.
+    4) High Performance RSC Actions: Created `doctorContentLinkActions.ts` with in-memory caching for zero-overhead server rendering.
+    5) Verification: Passed TypeScript (`npx tsc --noEmit` - 0 errors), ESLint (0 errors, 0 warnings), and verified strict 500-line code limit on all files.
+
+
 
 
 

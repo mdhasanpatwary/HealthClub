@@ -10,7 +10,8 @@ import { DoctorAvatar } from "@/components/ui/doctors/DoctorAvatar";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "@/components/ui/doctors/DoctorAvailabilityBadge";
 import { DEPT_ICONS, CLINICAL_FOCUS_MAP, DEPT_LABEL_MAP } from "./consultantData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { DoctorPillarGuideCard } from "./DoctorPillarGuideCard";
+import { DoctorRelatedGuidesSection } from "./DoctorRelatedGuidesSection";
+import { DoctorCategoryKnowledgeCard } from "./DoctorCategoryKnowledgeCard";
 import { DoctorQuickSummary } from "./DoctorQuickSummary";
 import { DoctorChamberSchedule } from "./DoctorChamberSchedule";
 import { DoctorSerialCtaCard } from "./DoctorSerialCtaCard";
@@ -21,15 +22,20 @@ import { DoctorMemberBenefitHook } from "./DoctorMemberBenefitHook";
 import { DoctorPrescribedInvestigationCard } from "./DoctorPrescribedInvestigationCard";
 import { DoctorWhenToConsult } from "./DoctorWhenToConsult";
 import { getDoctorClinicalScope, getDoctorSymptomKeywords } from "@/data/doctorSeoData";
+import { BlogPostCardItem } from "@/types/blog";
 
 interface DoctorProfileViewProps {
   doctor: Doctor & { partner?: Partner | null };
   relatedDoctors?: Doctor[];
+  relatedArticles?: BlogPostCardItem[];
+  deptDoctorCount?: number;
 }
 
 export default function DoctorProfileView({
   doctor,
   relatedDoctors = [],
+  relatedArticles = [],
+  deptDoctorCount = 0,
 }: DoctorProfileViewProps) {
   const DeptIcon = DEPT_ICONS[doctor.department] || Stethoscope;
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
@@ -78,10 +84,23 @@ export default function DoctorProfileView({
             {/* Main Info */}
             <div className="space-y-3 flex-1 text-center md:text-left min-w-0">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-xs font-bold px-3 py-1 rounded-full gap-1.5">
-                  <DeptIcon className="h-3.5 w-3.5" />
-                  <span>{deptLabel}</span>
-                </Badge>
+                {doctor.department && doctor.department !== "other" && doctor.department !== "all" ? (
+                  <Link
+                    href={`/consultants/department/${doctor.department}`}
+                    prefetch={false}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 text-xs font-bold transition-all hover:scale-[1.02] shadow-2xs group"
+                    title={`ফেনীর ${deptLabel} বিশেষজ্ঞ ডাক্তার তালিকা দেখুন`}
+                  >
+                    <DeptIcon className="h-3.5 w-3.5" />
+                    <span>{deptLabel} বিভাগ</span>
+                    <span className="text-[10px] text-primary/70 group-hover:translate-x-0.5 transition-transform">→</span>
+                  </Link>
+                ) : (
+                  <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-xs font-bold px-3 py-1 rounded-full gap-1.5">
+                    <DeptIcon className="h-3.5 w-3.5" />
+                    <span>{deptLabel}</span>
+                  </Badge>
+                )}
                 <DoctorAvailabilityBadge doctor={doctor} size="md" />
                 <Badge variant="outline" className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 px-2.5 py-0.5 rounded-full gap-1">
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -274,16 +293,23 @@ export default function DoctorProfileView({
             {/* Department Conversational FAQs */}
             <DoctorDepartmentFaq doctor={doctor} />
 
-            {/* Contextual Department Blog Pillar Guide Card */}
-            <DoctorPillarGuideCard
-              department={doctor.department}
-              specialty={doctor.specialty}
+            {/* Contextual Department Blog & Clinical Health Guides Section */}
+            <DoctorRelatedGuidesSection
+              doctor={doctor}
+              articles={relatedArticles}
             />
           </div>
 
           {/* Right Column: Member Discount Callout & Related Doctors */}
           <div className="space-y-6">
             
+            {/* Category Specialty Knowledge Desk Callout */}
+            <DoctorCategoryKnowledgeCard
+              department={doctor.department}
+              deptLabel={deptLabel}
+              doctorCount={deptDoctorCount}
+            />
+
             {/* Health Club Member Savings Callout (Desktop Sidebar) */}
             <DoctorMemberBenefitHook
               variant="sidebar"

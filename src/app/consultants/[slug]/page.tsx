@@ -4,6 +4,10 @@ import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import DoctorProfileView from "@/components/consultants/DoctorProfileView";
 import { getDoctorByIdAction, getDoctorsAction, getRelatedDoctorsAction } from "@/app/actions/doctorActions";
+import {
+  getRelatedArticlesForDoctorAction,
+  getDepartmentDoctorCountAction,
+} from "@/app/actions/doctorContentLinkActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { generateDoctorJsonLd } from "@/lib/seo/doctorSchema";
 import {
@@ -163,14 +167,23 @@ export default async function DoctorDetailPage({ params }: PageProps) {
     permanentRedirect(`/consultants/${encodeURIComponent(doctor.slug)}`);
   }
 
-  const relatedDoctors = await getRelatedDoctorsAction(doctor.department, doctor.id, 4);
+  const [relatedDoctors, relatedArticles, deptDoctorCount] = await Promise.all([
+    getRelatedDoctorsAction(doctor.department, doctor.id, 4),
+    getRelatedArticlesForDoctorAction(doctor.department, doctor.specialty, 3),
+    getDepartmentDoctorCountAction(doctor.department),
+  ]);
 
   const jsonLdData = generateDoctorJsonLd(doctor);
 
   return (
     <>
       <JsonLd data={jsonLdData} />
-      <DoctorProfileView doctor={doctor} relatedDoctors={relatedDoctors} />
+      <DoctorProfileView
+        doctor={doctor}
+        relatedDoctors={relatedDoctors}
+        relatedArticles={relatedArticles}
+        deptDoctorCount={deptDoctorCount}
+      />
     </>
   );
 }
