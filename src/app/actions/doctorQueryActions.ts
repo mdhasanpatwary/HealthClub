@@ -333,6 +333,8 @@ export async function getRelatedDoctorsAction(
 export interface DoctorSitemapEntry {
   id: string;
   slug: string | null;
+  department: string | null;
+  upazila: string | null;
   createdAt: string | null;
   imageUrl: string | null;
   isActive: boolean;
@@ -340,7 +342,7 @@ export interface DoctorSitemapEntry {
 
 const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> =>
   withMemoryCache(
-    "doctor-sitemap-entries-v1",
+    "doctor-sitemap-entries-v2",
     async (): Promise<DoctorSitemapEntry[]> => {
       try {
         if (!prisma?.doctor) {
@@ -352,6 +354,8 @@ const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> 
           select: {
             id: true,
             slug: true,
+            department: true,
+            upazila: true,
             createdAt: true,
             imageUrl: true,
             isActive: true,
@@ -363,6 +367,8 @@ const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> 
           return rows.map((r) => ({
             id: r.id,
             slug: r.slug,
+            department: r.department,
+            upazila: r.upazila,
             createdAt: r.createdAt ? r.createdAt.toISOString() : null,
             imageUrl: r.imageUrl,
             isActive: r.isActive,
@@ -377,6 +383,8 @@ const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> 
         .map((d) => ({
           id: d.id,
           slug: d.slug || null,
+          department: d.department || null,
+          upazila: d.upazila || null,
           createdAt: typeof d.createdAt === "string" ? d.createdAt : null,
           imageUrl: d.imageUrl || null,
           isActive: true,

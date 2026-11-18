@@ -16,6 +16,7 @@ import { getMedicineSitemapEntriesAction } from "@/app/actions/medicineActions";
 import { getAllProtocolSlugs } from "@/data/firstAidData";
 import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
+import { DIAGNOSTIC_TEST_GUIDE_MAP } from "@/data/diagnosticTests/diagnosticGuideMapping";
 import { resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { logger } from "@/lib/logger";
@@ -40,7 +41,127 @@ function toAbsoluteImageUrl(rawUrl?: string | null, baseUrl: string = SITE_URL):
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
 
-  // Public static routes
+  const toValidDate = (dateVal: string | Date | null | undefined, fallback: Date = STATIC_LAST_MODIFIED): Date => {
+    if (!dateVal) return fallback;
+    const d = typeof dateVal === "string" ? new Date(dateVal) : dateVal;
+    return isNaN(d.getTime()) ? fallback : d;
+  };
+
+  // 1. Fetch all data sources concurrently for maximum build & request performance
+  const [
+    doctors,
+    partners,
+    blogPosts,
+    products,
+    medicineItems,
+    healthTips,
+    symptoms,
+  ] = await Promise.all([
+    getDoctorSitemapEntriesAction().catch((err) => {
+      logger.error("Error fetching doctors in sitemap:", err);
+      return [];
+    }),
+    getPartnersAction().catch((err) => {
+      logger.error("Error fetching partners in sitemap:", err);
+      return [];
+    }),
+    getAllBlogPostCardsAction().catch((err) => {
+      logger.error("Error fetching blog posts in sitemap:", err);
+      return [];
+    }),
+    getAllProductSlugsAction().catch((err) => {
+      logger.error("Error fetching products in sitemap:", err);
+      return [];
+    }),
+    getMedicineSitemapEntriesAction().catch((err) => {
+      logger.error("Error fetching medicines in sitemap:", err);
+      return [];
+    }),
+    getAllHealthTipsAction().catch((err) => {
+      logger.error("Error fetching health tips in sitemap:", err);
+      return HEALTH_TIPS_ARTICLES;
+    }),
+    getAllSymptomsAction().catch((err) => {
+      logger.error("Error fetching symptoms in sitemap:", err);
+      return [];
+    }),
+  ]);
+
+  // 2. Doctor dynamic timestamps per department and upazila
+  const departmentLatestDateMap = new Map<string, Date>();
+  const upazilaLatestDateMap = new Map<string, Date>();
+  let latestDoctorDate = STATIC_LAST_MODIFIED;
+
+  for (const doc of doctors) {
+    if (!doc.isActive) continue;
+    const docDate = toValidDate(doc.createdAt);
+    if (docDate > latestDoctorDate) latestDoctorDate = docDate;
+
+    if (doc.department) {
+      const existing = departmentLatestDateMap.get(doc.department);
+      if (!existing || docDate > existing) {
+        departmentLatestDateMap.set(doc.department, docDate);
+      }
+    }
+    const upz = doc.upazila || "feni-sadar";
+    const existingUpz = upazilaLatestDateMap.get(upz);
+    if (!existingUpz || docDate > existingUpz) {
+      upazilaLatestDateMap.set(upz, docDate);
+    }
+  }
+
+  // 3. Partner dynamic timestamps per category and upazila
+  const partnerCategoryLatestDateMap = new Map<string, Date>();
+  let latestPartnerDate = STATIC_LAST_MODIFIED;
+
+  for (const p of partners) {
+    if (p.isPartner === false) continue;
+    const pDate = toValidDate(p.createdAt);
+    if (pDate > latestPartnerDate) latestPartnerDate = pDate;
+
+    if (p.category) {
+      const existing = partnerCategoryLatestDateMap.get(p.category);
+      if (!existing || pDate > existing) {
+        partnerCategoryLatestDateMap.set(p.category, pDate);
+      }
+    }
+    const upz = p.upazila || "feni-sadar";
+    const existingUpz = upazilaLatestDateMap.get(upz);
+    if (!existingUpz || pDate > existingUpz) {
+      upazilaLatestDateMap.set(upz, pDate);
+    }
+  }
+
+  // 4. Blog article timestamps & guide slug date map
+  const blogGuideDateMap = new Map<string, Date>();
+  let latestBlogDate = STATIC_LAST_MODIFIED;
+
+  for (const post of blogPosts) {
+    const postDate = parseArticleDate(post.publishedDate, STATIC_LAST_MODIFIED);
+    blogGuideDateMap.set(post.slug, postDate);
+    if (postDate > latestBlogDate) latestBlogDate = postDate;
+  }
+
+  // 5. Medicine and Product latest timestamps
+  let latestMedicineDate = STATIC_LAST_MODIFIED;
+  for (const med of medicineItems) {
+    const medDate = parseArticleDate(med.lastUpdatedDate, STATIC_LAST_MODIFIED);
+    if (medDate > latestMedicineDate) latestMedicineDate = medDate;
+  }
+
+  let latestProductDate = STATIC_LAST_MODIFIED;
+  for (const prod of products) {
+    const prodDate = parseArticleDate(prod.updatedAt, STATIC_LAST_MODIFIED);
+    if (prodDate > latestProductDate) latestProductDate = prodDate;
+  }
+
+  // 6. Global freshness timestamp for platform root routes
+  const globalFreshDate = [latestBlogDate, latestDoctorDate, latestPartnerDate].reduce(
+    (max, cur) => (cur > max ? cur : max),
+    STATIC_LAST_MODIFIED
+  );
+
+  // 7. Public static routes with real-time dynamic lastModified
   const staticRoutes = [
     "",
     "/emergency",
@@ -84,10 +205,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => {
     let priority = 0.8;
     let changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never" = "weekly";
+    let lastModified = globalFreshDate;
 
     if (route === "") {
       priority = 1.0;
       changeFrequency = "daily";
+      lastModified = globalFreshDate;
     } else if (
       route === "/emergency" ||
       route === "/emergency/hotlines" ||
@@ -114,6 +237,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ) {
       priority = 0.95;
       changeFrequency = "daily";
+      if (route === "/consultants" || route.startsWith("/emergency")) {
+        lastModified = latestDoctorDate;
+      } else {
+        lastModified = latestBlogDate;
+      }
     } else if (
       route === "/partner-hospitals" ||
       route === "/membership" ||
@@ -123,9 +251,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ) {
       priority = 0.9;
       changeFrequency = "daily";
+      if (route === "/partner-hospitals") lastModified = latestPartnerDate;
+      else if (route === "/blog") lastModified = latestBlogDate;
+      else if (route === "/medicines") lastModified = latestMedicineDate;
+      else if (route === "/shop") lastModified = latestProductDate;
+      else lastModified = globalFreshDate;
     } else if (route === "/health-tips" || route === "/health-tools") {
       priority = 0.85;
       changeFrequency = "daily";
+      lastModified = latestBlogDate;
     } else if (
       route === "/about-us" ||
       route === "/contact" ||
@@ -134,12 +268,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ) {
       priority = 0.8;
       changeFrequency = "weekly";
+      lastModified = globalFreshDate;
     } else if (route === "/editorial-policy") {
       priority = 0.6;
       changeFrequency = "monthly";
+      lastModified = latestBlogDate;
     } else if (route === "/privacy-policy" || route === "/terms-conditions") {
       priority = 0.3;
       changeFrequency = "monthly";
+      lastModified = STATIC_LAST_MODIFIED;
     }
 
     const url = route === "" ? `${baseUrl}/` : `${baseUrl}${route}`;
@@ -155,7 +292,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return {
       url,
-      lastModified: STATIC_LAST_MODIFIED,
+      lastModified,
       changeFrequency,
       priority,
       ...(images.length > 0 ? { images } : {}),
@@ -163,136 +300,94 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // Dynamic health tip articles
-  let articles: HealthTipArticle[] = [];
-  try {
-    articles = await getAllHealthTipsAction();
-  } catch (error) {
-    logger.error("Error fetching health tips in sitemap:", error);
-    articles = HEALTH_TIPS_ARTICLES;
-  }
-
-  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => {
-    const url = `${baseUrl}/health-tips/${article.slug}`;
-    return {
-      url,
-      lastModified: parseArticleDate(article.publishedDate),
-      changeFrequency: "weekly",
-      priority: 0.85,
-    };
-  });
+  const articleEntries: MetadataRoute.Sitemap = healthTips.map((article: HealthTipArticle) => ({
+    url: `${baseUrl}/health-tips/${article.slug}`,
+    lastModified: parseArticleDate(article.publishedDate, STATIC_LAST_MODIFIED),
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
 
   // Dynamic doctor profiles (strictly canonical, deduplicated, zero redirects, with Google Image XML sitemap)
-  let doctorEntries: MetadataRoute.Sitemap = [];
-  try {
-    const doctors = await getDoctorSitemapEntriesAction();
-    const seenDoctorUrls = new Set<string>();
+  const seenDoctorUrls = new Set<string>();
+  const doctorEntries: MetadataRoute.Sitemap = [];
 
-    for (const doc of doctors) {
-      if (doc.isActive === false) continue;
-      const rawSlug = (doc.slug || doc.id || "").trim();
-      if (!rawSlug) continue;
+  for (const doc of doctors) {
+    if (doc.isActive === false) continue;
+    const rawSlug = (doc.slug || doc.id || "").trim();
+    if (!rawSlug) continue;
 
-      const canonicalSlug = resolveCanonicalDoctorSlug(rawSlug) || rawSlug;
-      const doctorSlug = encodeURIComponent(canonicalSlug);
-      const url = `${baseUrl}/consultants/${doctorSlug}`;
-      if (seenDoctorUrls.has(url)) continue;
-      seenDoctorUrls.add(url);
+    const canonicalSlug = resolveCanonicalDoctorSlug(rawSlug) || rawSlug;
+    const doctorSlug = encodeURIComponent(canonicalSlug);
+    const url = `${baseUrl}/consultants/${doctorSlug}`;
+    if (seenDoctorUrls.has(url)) continue;
+    seenDoctorUrls.add(url);
 
-      const lastModified =
-        doc.createdAt && !isNaN(new Date(doc.createdAt).getTime())
-          ? new Date(doc.createdAt)
-          : STATIC_LAST_MODIFIED;
+    const lastModified = toValidDate(doc.createdAt, latestDoctorDate);
+    const doctorImage = toAbsoluteImageUrl(doc.imageUrl, baseUrl);
 
-      const doctorImage = toAbsoluteImageUrl(doc.imageUrl, baseUrl);
-
-      doctorEntries.push({
-        url,
-        lastModified,
-        changeFrequency: "daily",
-        priority: 0.85,
-        ...(doctorImage ? { images: [doctorImage] } : {}),
-      });
-    }
-  } catch (error) {
-    logger.error("Error fetching doctors in sitemap:", error);
-    doctorEntries = [];
+    doctorEntries.push({
+      url,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.85,
+      ...(doctorImage ? { images: [doctorImage] } : {}),
+    });
   }
 
   // Dynamic partner hospital, diagnostic lab & clinic profiles (strictly canonical, deduplicated, with images)
-  let partnerEntries: MetadataRoute.Sitemap = [];
-  try {
-    const partners = await getPartnersAction();
-    const seenPartnerUrls = new Set<string>();
+  const seenPartnerUrls = new Set<string>();
+  const partnerEntries: MetadataRoute.Sitemap = [];
 
-    for (const partner of partners) {
-      if (partner.isPartner === false) continue;
-      const rawSlug = (partner.slug || partner.id || "").trim();
-      // Filter out invalid single-character anomalies or empty slugs
-      if (!rawSlug || rawSlug.length <= 2) continue;
+  for (const partner of partners) {
+    if (partner.isPartner === false) continue;
+    const rawSlug = (partner.slug || partner.id || "").trim();
+    if (!rawSlug || rawSlug.length <= 2) continue;
 
-      const canonicalSlug = KNOWN_PARTNER_ALIASES[rawSlug] || rawSlug;
-      const url = `${baseUrl}/partner-hospitals/${encodeURIComponent(canonicalSlug)}`;
-      if (seenPartnerUrls.has(url)) continue;
-      seenPartnerUrls.add(url);
+    const canonicalSlug = KNOWN_PARTNER_ALIASES[rawSlug] || rawSlug;
+    const url = `${baseUrl}/partner-hospitals/${encodeURIComponent(canonicalSlug)}`;
+    if (seenPartnerUrls.has(url)) continue;
+    seenPartnerUrls.add(url);
 
-      const lastModified =
-        partner.createdAt && !isNaN(new Date(partner.createdAt).getTime())
-          ? new Date(partner.createdAt)
-          : STATIC_LAST_MODIFIED;
+    const lastModified = toValidDate(partner.createdAt, latestPartnerDate);
+    const partnerImage = toAbsoluteImageUrl(partner.imageUrl, baseUrl);
 
-      const partnerImage = toAbsoluteImageUrl(partner.imageUrl, baseUrl);
-
-      partnerEntries.push({
-        url,
-        lastModified,
-        changeFrequency: "daily",
-        priority: 0.85,
-        ...(partnerImage ? { images: [partnerImage] } : {}),
-      });
-    }
-  } catch (error) {
-    logger.error("Error fetching partners in sitemap:", error);
-    partnerEntries = [];
+    partnerEntries.push({
+      url,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.85,
+      ...(partnerImage ? { images: [partnerImage] } : {}),
+    });
   }
 
-  // Dynamic specialized doctor department clean SEO landing routes
-  const departmentEntries: MetadataRoute.Sitemap = getAllDepartmentSlugs().map((slug) => {
-    const url = `${baseUrl}/consultants/department/${slug}`;
-    return {
-      url,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "daily",
-      priority: 0.9,
-    };
-  });
+  // Dynamic specialized doctor department clean SEO landing routes with real-time lastModified
+  const departmentEntries: MetadataRoute.Sitemap = getAllDepartmentSlugs().map((slug) => ({
+    url: `${baseUrl}/consultants/department/${slug}`,
+    lastModified: departmentLatestDateMap.get(slug) || latestDoctorDate,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
-  // Dynamic programmatic upazila doctor landing routes (e.g. /consultants/location/feni-sadar)
-  const upazilaEntries: MetadataRoute.Sitemap = getAllUpazilaSlugs().map((slug) => {
-    const url = `${baseUrl}/consultants/location/${slug}`;
-    return {
-      url,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "daily",
-      priority: 0.9,
-    };
-  });
+  // Dynamic programmatic upazila doctor landing routes with real-time lastModified
+  const upazilaEntries: MetadataRoute.Sitemap = getAllUpazilaSlugs().map((slug) => ({
+    url: `${baseUrl}/consultants/location/${slug}`,
+    lastModified: upazilaLatestDateMap.get(slug) || latestDoctorDate,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
-  // Dynamic partner category canonical SEO landing routes (hospital, diagnostic, pharmacy)
-  const partnerCategoryEntries: MetadataRoute.Sitemap = getAllPartnerCategorySlugs().map((category) => {
-    const url = `${baseUrl}/partner-hospitals/category/${category}`;
-    return {
-      url,
-      lastModified: STATIC_LAST_MODIFIED,
-      changeFrequency: "daily",
-      priority: 0.9,
-    };
-  });
+  // Dynamic partner category canonical SEO landing routes with real-time lastModified
+  const partnerCategoryEntries: MetadataRoute.Sitemap = getAllPartnerCategorySlugs().map((category) => ({
+    url: `${baseUrl}/partner-hospitals/category/${category}`,
+    lastModified: partnerCategoryLatestDateMap.get(category) || latestPartnerDate,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
-  // Dynamic blog articles (e.g. Best 10 Hospitals in Feni, with WebP cover images)
-  const blogPosts = await getAllBlogPostCardsAction();
+  // Dynamic blog articles (with WebP cover images)
   const blogPostEntries: MetadataRoute.Sitemap = blogPosts.map((post) => {
     const url = `${baseUrl}/blog/${encodeURIComponent(post.slug)}`;
-    const lastModified = parseArticleDate(post.publishedDate, STATIC_LAST_MODIFIED);
+    const lastModified = parseArticleDate(post.publishedDate, latestBlogDate);
     const coverImage = toAbsoluteImageUrl(post.coverImage, baseUrl);
 
     return {
@@ -305,12 +400,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // Dynamic shop products (with product images)
-  const products = await getAllProductSlugsAction();
   const productEntries: MetadataRoute.Sitemap = products.map((item) => {
     const productImage = toAbsoluteImageUrl(item.imageUrl, baseUrl);
     return {
       url: `${baseUrl}/shop/${encodeURIComponent(item.slug)}`,
-      lastModified: parseArticleDate(item.updatedAt, STATIC_LAST_MODIFIED),
+      lastModified: parseArticleDate(item.updatedAt, latestProductDate),
       changeFrequency: "daily",
       priority: 0.85,
       ...(productImage ? { images: [productImage] } : {}),
@@ -318,38 +412,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // Dynamic common medicine & generic guides from database
-  const medicineItems = await getMedicineSitemapEntriesAction();
   const medicineEntries: MetadataRoute.Sitemap = medicineItems.map((med) => ({
     url: `${baseUrl}/medicines/${encodeURIComponent(med.slug)}`,
-    lastModified: parseArticleDate(med.lastUpdatedDate, STATIC_LAST_MODIFIED),
+    lastModified: parseArticleDate(med.lastUpdatedDate, latestMedicineDate),
     changeFrequency: "weekly",
     priority: 0.9,
   }));
 
-  // Dynamic emergency first-aid protocols (e.g. /emergency/first-aid/snakebite-antivenom-protocol)
+  // Dynamic emergency first-aid protocols with real-time protocol review timestamps
   const firstAidEntries: MetadataRoute.Sitemap = getAllProtocolSlugs().map((slug) => ({
     url: `${baseUrl}/emergency/first-aid/${encodeURIComponent(slug)}`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: latestDoctorDate > latestBlogDate ? latestDoctorDate : latestBlogDate,
     changeFrequency: "daily",
     priority: 0.95,
   }));
 
-  // Dynamic symptom-to-specialist clinical guides (e.g. /symptoms/chest-pain-cardiology)
-  const symptoms = await getAllSymptomsAction();
-  const symptomEntries: MetadataRoute.Sitemap = symptoms.map((symptom) => ({
-    url: `${baseUrl}/symptoms/${encodeURIComponent(symptom.slug)}`,
-    lastModified: STATIC_LAST_MODIFIED,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  // Dynamic symptom-to-specialist clinical guides with associated guide lastModified
+  const symptomEntries: MetadataRoute.Sitemap = symptoms.map((symptom) => {
+    const guideDate = symptom.guideSlug ? blogGuideDateMap.get(symptom.guideSlug) : undefined;
+    return {
+      url: `${baseUrl}/symptoms/${encodeURIComponent(symptom.slug)}`,
+      lastModified: guideDate || latestBlogDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    };
+  });
 
-  // Dynamic diagnostic lab test & normal range explainer routes (e.g. /tests/cbc-blood-test)
-  const testEntries: MetadataRoute.Sitemap = ALL_DIAGNOSTIC_TESTS.map((test) => ({
-    url: `${baseUrl}/tests/${encodeURIComponent(test.slug)}`,
-    lastModified: STATIC_LAST_MODIFIED,
-    changeFrequency: "daily",
-    priority: 0.9,
-  }));
+  // Dynamic diagnostic lab test explainer routes with associated guide lastModified
+  const testEntries: MetadataRoute.Sitemap = ALL_DIAGNOSTIC_TESTS.map((test) => {
+    const guide = DIAGNOSTIC_TEST_GUIDE_MAP[test.id];
+    const guideDate = guide?.slug ? blogGuideDateMap.get(guide.slug) : undefined;
+    return {
+      url: `${baseUrl}/tests/${encodeURIComponent(test.slug)}`,
+      lastModified: guideDate || latestBlogDate,
+      changeFrequency: "daily",
+      priority: 0.9,
+    };
+  });
 
   return [
     ...staticEntries,

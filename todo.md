@@ -100,8 +100,6 @@
 
 ## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
 
-- [ ] **TODO-598: Real-Time Dynamic `lastmod` Timestamps in Sitemap**
-  - Replace static `STATIC_FALLBACK_DATE` in `src/app/sitemap.ts` for department routes, upazila routes, partner categories, diagnostic tests, and symptoms with calculated dynamic timestamps (derived from the most recently updated item in that category/department).
 - [ ] **TODO-599: `/blog` 100% Crawlable Directory Index (`AllBlogsCrawlableIndex`)**
   - Build `AllBlogsCrawlableIndex.tsx` using native semantic HTML `<details>` accordion on `/blog` (matching `AllDoctorsCrawlableIndex.tsx` pattern) so all 250+ blog articles have direct crawlable `<a>` links in the initial RSC DOM, eliminating pagination crawl depth barriers and near-orphan post issues.
 - [ ] **TODO-600: Hreflang & Regional Geotargeting (`bn-BD`, `x-default`)**

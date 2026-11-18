@@ -7392,6 +7392,11 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/app/layout.tsx` (363 lines), `src/lib/seo/indexNowHelper.ts` (286 lines), `src/app/actions/doctorActions.ts` (497 lines), `src/app/actions/partnerActions.ts` (482 lines), `.env.example` (84 lines)
   - **Details**: Added Bing Webmaster Tools site verification meta tag (`msvalidate.01`) in root metadata (`src/app/layout.tsx`). Created `notifyDoctorUpdatedToIndexNow` and `notifyPartnerUpdatedToIndexNow` helpers in `indexNowHelper.ts`. Wired automatic non-blocking IndexNow pings into `doctorActions.ts` (`bustDoctorCaches` on add, update, approve, delete) and `partnerActions.ts` (`revalidatePartnerCaches` on add, update, profile change, delete). Consolidated duplicate cache revalidation calls keeping `doctorActions.ts` (497 lines) and `partnerActions.ts` (482 lines) strictly below the 500-line limit. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
 
+- [x] **TODO-598**: **Real-Time Dynamic `lastmod` Timestamps in Sitemap**
+  - **Files**: `src/app/sitemap.ts` (468 lines), `src/app/actions/doctorQueryActions.ts` (399 lines)
+  - **Details**: Replaced hardcoded static fallback dates (`STATIC_FALLBACK_DATE`) across all department routes, upazila routes, partner categories, diagnostic tests, symptoms, and static pages with real-time calculated timestamps. Enhanced `getDoctorSitemapEntriesAction()` to return `department` and `upazila` fields. Built in-memory timestamp aggregation computing `departmentLatestDateMap`, `upazilaLatestDateMap`, `partnerCategoryLatestDateMap`, `blogGuideDateMap`, and `globalFreshDate`. Mapped diagnostic tests and symptoms directly to their associated medical guide's lastModified date, and static roots (`/consultants`, `/partner-hospitals`, `/blog`, `/shop`, `/medicines`, `/`) to the maximum freshness of their catalog items. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+
 
 
 
