@@ -7396,6 +7396,18 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Files**: `src/app/sitemap.ts` (468 lines), `src/app/actions/doctorQueryActions.ts` (399 lines)
   - **Details**: Replaced hardcoded static fallback dates (`STATIC_FALLBACK_DATE`) across all department routes, upazila routes, partner categories, diagnostic tests, symptoms, and static pages with real-time calculated timestamps. Enhanced `getDoctorSitemapEntriesAction()` to return `department` and `upazila` fields. Built in-memory timestamp aggregation computing `departmentLatestDateMap`, `upazilaLatestDateMap`, `partnerCategoryLatestDateMap`, `blogGuideDateMap`, and `globalFreshDate`. Mapped diagnostic tests and symptoms directly to their associated medical guide's lastModified date, and static roots (`/consultants`, `/partner-hospitals`, `/blog`, `/shop`, `/medicines`, `/`) to the maximum freshness of their catalog items. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
 
+- [x] **TODO-599**: **`/blog` 100% Crawlable Directory Index (`AllBlogsCrawlableIndex`)**
+  - **Files**: `src/app/blog/components/AllBlogsCrawlableIndex.tsx` (92 lines), `src/app/blog/page.tsx` (177 lines)
+  - **Details**: Built server-rendered `AllBlogsCrawlableIndex` utilizing native HTML `<details>` accordion on `/blog` (matching `AllDoctorsCrawlableIndex.tsx` architecture). Provides 100% crawlable, pure HTML semantic `<a>` links to every published blog article in the initial RSC DOM sorted alphabetically, eliminating pagination crawl depth bottlenecks and orphan post risks for Googlebot, Bingbot, and AI crawlers while maintaining a lightweight, uncluttered mobile UX. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-600**: **Hreflang & Regional Geotargeting (`bn-BD`, `x-default`)**
+  - **Files**: `src/app/layout.tsx` (368 lines), `src/lib/seo/openGraphHelper.ts` (211 lines), `src/lib/seo/testReportSeo.ts` (264 lines)
+  - **Details**: Configured `alternates.languages` with explicit `"bn-BD"` (Bangladesh Bengali) and `"x-default"` (universal fallback) geotargeting in root `layout.tsx` metadata, signaling regional relevance for local healthcare queries on a generic `.com` domain. Propagated matching hreflang definitions across `openGraphHelper.ts` (governing all dynamic blog/guide articles) and `testReportSeo.ts` (diagnostic test pages). Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
+- [x] **TODO-601**: **Symptom Detail Pages 3-Part Bilingual Title Enforcement**
+  - **Files**: `src/app/symptoms/[slug]/page.tsx` (479 lines)
+  - **Details**: Refactored `generateMetadata` in symptom detail pages to strictly enforce the mandatory 3-part bilingual title formula (`[Bangla Query] | [English Query] | [High-Converting CTR Bracket]`) with `fitMetaTitle` length constraint ($\le 60$ chars). Incorporated English entity transliteration in meta descriptions and bounded length via `fitMetaDescription(rawDesc, 140, 155)`. Added `"bn-BD"` and `"x-default"` hreflang regional geotargeting to `alternates`. Verified with `npm run typecheck` (0 errors) and `npm run lint` (0 errors, 0 warnings).
+
 
 
 

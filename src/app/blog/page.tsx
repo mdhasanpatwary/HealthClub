@@ -2,6 +2,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { BLOG_FILTER_PILLS } from "@/data/blog/blogCategories";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { BlogSearchFilter } from "./components/BlogSearchFilter";
+import { AllBlogsCrawlableIndex } from "./components/AllBlogsCrawlableIndex";
 import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 import {
   BookOpen,
@@ -168,6 +169,8 @@ export default async function BlogPage() {
             allPosts={allCardPosts}
             filterPills={BLOG_FILTER_PILLS}
           />
+
+          <AllBlogsCrawlableIndex posts={allCardPosts} />
         </section>
       </div>
     </div>

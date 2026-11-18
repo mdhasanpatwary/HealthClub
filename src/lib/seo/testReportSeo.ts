@@ -106,6 +106,10 @@ export function generateTestReportMetadata(slug: string): Metadata {
     description,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "bn-BD": canonicalUrl,
+        "x-default": canonicalUrl,
+      },
     },
     openGraph: {
       title,

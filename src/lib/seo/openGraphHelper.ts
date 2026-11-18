@@ -183,6 +183,10 @@ export function buildDiscoverArticleMetadata(
     keywords: params.keywords,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "bn-BD": canonicalUrl,
+        "x-default": canonicalUrl,
+      },
     },
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {

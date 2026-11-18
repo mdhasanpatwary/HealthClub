@@ -100,12 +100,6 @@
 
 ## 🚀 Phase 59: Technical & On-Page SEO Ranking Gaps Remediation (TODO-595 to TODO-602)
 
-- [ ] **TODO-599: `/blog` 100% Crawlable Directory Index (`AllBlogsCrawlableIndex`)**
-  - Build `AllBlogsCrawlableIndex.tsx` using native semantic HTML `<details>` accordion on `/blog` (matching `AllDoctorsCrawlableIndex.tsx` pattern) so all 250+ blog articles have direct crawlable `<a>` links in the initial RSC DOM, eliminating pagination crawl depth barriers and near-orphan post issues.
-- [ ] **TODO-600: Hreflang & Regional Geotargeting (`bn-BD`, `x-default`)**
-  - Configure `alternates.languages` with `bn-BD` and `x-default` targeting in `src/app/layout.tsx` to explicitly signal Bangladesh target audience on generic `.com` domain.
-- [ ] **TODO-601: Symptom Detail Pages 3-Part Bilingual Title Enforcement**
-  - Update `src/app/symptoms/[slug]/page.tsx` metadata to generate strict bilingual titles (`[Bangla Query] | [English Query] | [High-Converting CTR Bracket]`) conforming to the mandatory 3-part title standard.
 - [ ] **TODO-602: Schema.org E-E-A-T & Google Policy Alignment (Product Reviews & BMDC ID)**
   - Sanitize `productSchema.ts` by removing synthetic/algorithmic review generation (`reviewCount: 28 + (hash % 25)`) to eliminate Google structured data spam manual action risk. Add `identifier` (BMDC Registration No.) and verified Organization Place ID / Google Maps CID to `doctorSchema.ts` and Organization Schema in `layout.tsx`.
 

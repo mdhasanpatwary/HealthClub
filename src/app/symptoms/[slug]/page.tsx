@@ -28,6 +28,7 @@ import {
 } from "@/app/actions/symptomActions";
 import { generateSingleSymptomJsonLd } from "../symptomSeo";
 import { SymptomCompactCard } from "../components/SymptomCompactCard";
+import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -54,8 +55,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `${symptom.popularQueryBn} হলে কোন ডাক্তার দেখাবেন ও করণীয় | হেলথ ক্লাব`;
-  const description = `${symptom.popularQueryBn}: ${symptom.blufAnswerBn.slice(0, 140)}... জানুন সঠিক বিশেষজ্ঞ ডাক্তার, প্রাথমিক করণীয় ও ১০-৩০% মেম্বার ছাড়ে ডায়াগনস্টিক তথ্য।`;
+  const rawTitle = `${symptom.popularQueryBn} কোন ডাক্তার দেখাবেন | ${symptom.titleEn || symptom.slug} [পরামর্শ]`;
+  const title = rawTitle.length <= 60 ? rawTitle : fitMetaTitle(rawTitle, 60);
+
+  const rawDesc = `${symptom.popularQueryBn} (${symptom.titleEn}): ${symptom.blufAnswerBn} জানুন সঠিক বিশেষজ্ঞ ডাক্তার, প্রাথমিক করণীয় ও ১০-৩০% মেম্বার ছাড়ে ডায়াগনস্টিক তথ্য।`;
+  const description = fitMetaDescription(rawDesc, 140, 155);
   const canonicalUrl = `${SITE_URL}/symptoms/${symptom.slug}`;
 
   return {
@@ -63,6 +67,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "bn-BD": canonicalUrl,
+        "x-default": canonicalUrl,
+      },
     },
     openGraph: {
       title,

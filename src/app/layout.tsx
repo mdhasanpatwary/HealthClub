@@ -86,6 +86,11 @@ export const metadata: Metadata = {
     apple: "/icons/apple-touch-icon.png",
   },
   alternates: {
+    canonical: SITE_URL,
+    languages: {
+      "bn-BD": SITE_URL,
+      "x-default": SITE_URL,
+    },
     types: {
       "application/rss+xml": [
         { url: "/feed.xml", title: "হেলথ ক্লাব ফেনী - স্বাস্থ্য ব্লগ ও গাইড RSS Feed" },
