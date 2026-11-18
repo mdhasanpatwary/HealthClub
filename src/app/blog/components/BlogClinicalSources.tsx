@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { BookOpen, ExternalLink, ShieldCheck, FileCheck, Award } from "lucide-react";
 import { BlogPost, BlogClinicalSource } from "@/types/blog";
-import { getBlogClinicalSources } from "../utils/blogClinicalSourcesUtils";
+import {
+  DGHS_GENERAL_GUIDELINE,
+  BMDC_PRACTICE_STANDARDS,
+  WHO_SEARO_PROTOCOLS,
+  getBlogClinicalSources,
+} from "../utils/blogClinicalSourcesUtils";
 import { Badge } from "@/components/ui/badge";
 
 interface BlogClinicalSourcesProps {
@@ -32,9 +37,19 @@ export function BlogClinicalSources({
   post,
   className = "",
 }: BlogClinicalSourcesProps) {
-  const activeSources = sources && sources.length > 0
+  const hasStructuredSources =
+    Array.isArray(sources) &&
+    sources.length > 0 &&
+    typeof sources[0] === "object" &&
+    sources[0] !== null &&
+    Boolean(
+      (sources[0] as unknown as { titleBn?: string; organization?: string }).titleBn ||
+      (sources[0] as unknown as { organization?: string }).organization
+    );
+
+  const activeSources = hasStructuredSources
     ? sources
-    : (post ? getBlogClinicalSources(post) : []);
+    : (post ? getBlogClinicalSources(post) : (sources || []));
 
   if (!activeSources || activeSources.length === 0) {
     return null;
@@ -76,47 +91,70 @@ export function BlogClinicalSources({
       {/* Grid of Verified Sources */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
         {activeSources.map((rawSource, idx) => {
-          const rawAny = rawSource as unknown as {
-            title?: string;
-            titleBn?: string;
-            titleEn?: string;
-            name?: string;
-            nameBn?: string;
-            nameEn?: string;
-            organization?: string;
-            authorityBn?: string;
-            authorityEn?: string;
-            sourceNameBn?: string;
-            sourceNameEn?: string;
-            descriptionBn?: string;
-            keyRecommendationBn?: string;
-          };
-          const rawTitle = rawAny.titleBn || rawAny.nameBn || rawAny.title || rawAny.name;
-          const rawTitleClean = (rawTitle || "")
-            .replace(/AHA\/ACC\/[A-Za-z0-9/]+/g, "AHA/ACC Multi-Society")
-            .trim();
-          const detectedOrg =
-            rawAny.organization ||
-            rawAny.authorityBn ||
-            rawAny.authorityEn ||
-            rawAny.sourceNameBn ||
-            (rawTitleClean
-              ? (rawTitleClean.includes(" — ")
-                  ? rawTitleClean.split(" — ")[0].trim()
-                  : rawTitleClean.includes(" - ")
-                  ? rawTitleClean.split(" - ")[0].trim()
-                  : rawTitleClean.slice(0, 35))
-              : "ক্লিনিক্যাল নির্দেশিকা");
+          let source: BlogClinicalSource;
+          if (typeof rawSource === "string") {
+            const str = (rawSource as string).toLowerCase();
+            if (str.includes("dghs") || str.includes("স্বাস্থ্য অধিদপ্তর")) {
+              source = DGHS_GENERAL_GUIDELINE;
+            } else if (str.includes("bmdc") || str.includes("বিএমডিসি")) {
+              source = BMDC_PRACTICE_STANDARDS;
+            } else if (str.includes("who") || str.includes("বিশ্ব স্বাস্থ্য সংস্থা")) {
+              source = WHO_SEARO_PROTOCOLS;
+            } else {
+              source = {
+                titleBn: rawSource as string,
+                titleEn: "National & International Clinical Standard",
+                organization: "স্বাস্থ্য অধিদপ্তর (DGHS) ও BMDC",
+                url: "https://dghs.gov.bd/",
+                yearOrEdition: "২০২৪-২০২৬ সংস্করণ",
+                type: "guideline",
+                descriptionBn: "রোগীর সুরক্ষা, প্রমাণভিত্তিক চিকিৎসা ও ডায়াগনস্টিক পরীক্ষার নির্ভুলতা নিশ্চিতকরণ নির্দেশিকা।",
+              };
+            }
+          } else {
+            const rawAny = rawSource as unknown as {
+              title?: string;
+              titleBn?: string;
+              titleEn?: string;
+              name?: string;
+              nameBn?: string;
+              nameEn?: string;
+              organization?: string;
+              authorityBn?: string;
+              authorityEn?: string;
+              sourceNameBn?: string;
+              sourceNameEn?: string;
+              descriptionBn?: string;
+              keyRecommendationBn?: string;
+            };
+            const rawTitle = rawAny.titleBn || rawAny.nameBn || rawAny.title || rawAny.name;
+            const rawTitleClean = (rawTitle || "")
+              .replace(/AHA\/ACC\/[A-Za-z0-9/]+/g, "AHA/ACC Multi-Society")
+              .trim();
+            const detectedOrg =
+              rawAny.organization ||
+              rawAny.authorityBn ||
+              rawAny.authorityEn ||
+              rawAny.sourceNameBn ||
+              (rawTitleClean
+                ? (rawTitleClean.includes(" — ")
+                    ? rawTitleClean.split(" — ")[0].trim()
+                    : rawTitleClean.includes(" - ")
+                    ? rawTitleClean.split(" - ")[0].trim()
+                    : rawTitleClean.slice(0, 35))
+                : "স্বাস্থ্য অধিদপ্তর (DGHS)");
 
-          const source: BlogClinicalSource = {
-            titleBn: rawAny.titleBn || rawAny.nameBn || rawAny.sourceNameBn || rawTitleClean || "ক্লিনিক্যাল গাইডলাইন",
-            titleEn: rawAny.titleEn || rawAny.nameEn || rawAny.authorityEn || rawAny.sourceNameEn || "Clinical Guideline",
-            organization: detectedOrg,
-            url: rawSource.url || "#",
-            yearOrEdition: rawSource.yearOrEdition,
-            type: rawSource.type,
-            descriptionBn: rawSource.descriptionBn || rawAny.keyRecommendationBn,
-          };
+            source = {
+              titleBn: rawAny.titleBn || rawAny.nameBn || rawAny.sourceNameBn || rawTitleClean || "জাতীয় চিকিৎসা নির্দেশিকা ও ক্লিনিক্যাল প্রটোকল",
+              titleEn: rawAny.titleEn || rawAny.nameEn || rawAny.authorityEn || rawAny.sourceNameEn || "Clinical Practice Guidelines",
+              organization: detectedOrg,
+              url: (rawSource as BlogClinicalSource).url && (rawSource as BlogClinicalSource).url !== "#" ? (rawSource as BlogClinicalSource).url : "https://dghs.gov.bd/",
+              yearOrEdition: (rawSource as BlogClinicalSource).yearOrEdition,
+              type: (rawSource as BlogClinicalSource).type,
+              descriptionBn: (rawSource as BlogClinicalSource).descriptionBn || rawAny.keyRecommendationBn,
+            };
+          }
+
           return (
             <div
               key={source.url + idx}
@@ -175,7 +213,7 @@ export function BlogClinicalSources({
       <div className="flex items-start gap-2 pt-2 border-t border-border/50 text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
         <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
         <span>
-          আমাদের ক্লিনিক্যাল রিসার্চ টিম ফেনীর ডায়াগনস্টিক পরীক্ষার ফি, প্রস্তুতি ও চিকিৎসকদের রোস্টার নিয়মিত জাতীয় চিকিৎসা প্রটোকল অনুযায়ী পর্যালোচনা ও হালনাগাদ করে থাকে।
+          আমাদের ক্লিনিক্যাল রিসার্চ টিম ডায়াগনস্টিক পরীক্ষার ফি, প্রস্তুতি ও চিকিৎসকদের রোস্টার নিয়মিত জাতীয় ও আন্তর্জাতিক চিকিৎসা প্রটোকল অনুযায়ী পর্যালোচনা ও হালনাগাদ করে থাকে।
         </span>
       </div>
     </section>

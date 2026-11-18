@@ -153,12 +153,21 @@ const DEPARTMENT_CLINICAL_SOURCES: Record<string, BlogClinicalSource> = {
 
 /**
  * Returns structured clinical sources for a given blog post.
- * Prioritizes custom post.clinicalSources, otherwise resolves top authoritative DGHS,
- * BMDC, WHO, and specialty-specific clinical guidelines.
+ * Prioritizes custom post.clinicalSources if structured as valid objects, otherwise
+ * resolves top authoritative DGHS, BMDC, WHO, and specialty-specific clinical guidelines.
  */
 export function getBlogClinicalSources(post: BlogPost): BlogClinicalSource[] {
-  if (post.clinicalSources && post.clinicalSources.length > 0) {
-    return post.clinicalSources;
+  if (
+    post.clinicalSources &&
+    post.clinicalSources.length > 0 &&
+    typeof post.clinicalSources[0] === "object" &&
+    post.clinicalSources[0] !== null &&
+    Boolean(
+      (post.clinicalSources[0] as unknown as { titleBn?: string; organization?: string }).titleBn ||
+      (post.clinicalSources[0] as unknown as { organization?: string }).organization
+    )
+  ) {
+    return post.clinicalSources as BlogClinicalSource[];
   }
 
   const dept = getBlogDoctorDepartment(post.slug, post.doctorGroups?.[0]?.department);

@@ -29,6 +29,7 @@ import {
 import { TestReportExplainer } from "@/components/diagnostic/TestReportExplainer";
 import { NormalRangeTable } from "@/components/diagnostic/NormalRangeTable";
 import { TestRedFlagsCard } from "@/components/diagnostic/TestRedFlagsCard";
+import { NationalTestPriceMatrix } from "@/components/diagnostic/NationalTestPriceMatrix";
 import { PremiumUpgradeCallout } from "@/components/membership/PremiumUpgradeCallout";
 
 export const dynamic = "force-static";
@@ -191,6 +192,14 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
               {bluf}
             </p>
           </section>
+
+          {/* 3-Tier National vs Local Price Matrix */}
+          <NationalTestPriceMatrix
+            testNameBn={nameBn}
+            testNameEn={nameEn}
+            regularPriceRangeBn={regularPrice}
+            turnaroundTimeBn={deliveryTimeBn}
+          />
 
           {/* Interactive Report Explainer (For Pillar Lab Reports) */}
           {report && (

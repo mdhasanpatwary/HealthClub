@@ -73,9 +73,11 @@ export function generateTestReportMetadata(slug: string): Metadata {
     : nameEn.replace(/\s*\([^)]*\)/g, "").trim().split(" - ")[0].slice(0, 20).trim();
 
   // Concise 3-Part Title Formula strictly <= 60 characters:
-  const candidate1 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price in Feni`;
-  const candidate2 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price`;
-  const candidate3 = `${nameBn} রিপোর্ট ও খরচ | ${cleanEnName}`;
+  const candidate1 = `${nameBn} খরচ কত ২০২৬ | ${cleanEnName} Price in BD`;
+  const candidate2 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price in BD`;
+  const candidate3 = `${nameBn} টেস্ট খরচ কত | ${cleanEnName} Price in BD`;
+  const candidate4 = `${nameBn} খরচ ২০২৬ | ${cleanEnName} Price in Feni`;
+  const candidate5 = `${nameBn} খরচ ও রিপোর্ট | ${cleanEnName} Price`;
 
   const title = candidate1.length <= 60
     ? candidate1
@@ -83,12 +85,16 @@ export function generateTestReportMetadata(slug: string): Metadata {
     ? candidate2
     : candidate3.length <= 60
     ? candidate3
-    : fitMetaTitle(`${nameBn} খরচ | ${cleanEnName}`, 60);
+    : candidate4.length <= 60
+    ? candidate4
+    : candidate5.length <= 60
+    ? candidate5
+    : fitMetaTitle(`${nameBn} খরচ ২০২৬ | ${cleanEnName} Price`, 60);
 
   // Raw description containing all high-intent power phrases
   const rawDesc = report
-    ? `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): স্বাভাবিক মান, ফলাফল বোঝার নিয়ম ও বাজারদর। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`
-    : `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): ডায়াগনস্টিক পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও রিপোর্ট নির্দেশিকা। সরাসরি সিরিয়াল হটলাইন: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`;
+    ? `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): টেস্ট খরচ, স্বাভাবিক মান, ফলাফল বোঝার নিয়ম ও ল্যাব রেট। সরাসরি সিরিয়াল: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`
+    : `${nameBn} (${cleanEnName} Price in Bangladesh & Feni): ডায়াগনস্টিক পরীক্ষার সঠিক প্রস্তুতি, বাজারদর ও রিপোর্ট নির্দেশিকা। সরাসরি সিরিয়াল: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`;
 
   // Strict 140-155 character constraint via fitMetaDescription
   const description = fitMetaDescription(rawDesc, 140, 155);
