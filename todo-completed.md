@@ -7352,6 +7352,31 @@ This roadmap outlines the strategic localized content cluster required to achiev
   - **Details**: Synchronized `public/llms.txt` and `public/llms-full.txt` (now cataloging 254 published medical guides, 255 specialist doctors, 193 diagnostic tests). Successfully executed `npm run audit:geo` (100% passed across all 254 guides and 946 source files), `npm run typecheck` (0 errors), and `npm run lint` (0 errors, 0 warnings).
   - **Phase 54 Assets & Clinical References Resolution**: Generated all 16 missing WebP cover images (`public/images/blog/*.webp`, 1280x720) via Sharp. Resolved Clinical Reference cards bug in `BlogClinicalSources.tsx` and `blogClinicalSourcesUtils.ts` so DGHS, BMDC, WHO, and specialty clinical sources render authoritative titles, real organization names, and working external URLs (eliminating duplicate generic fallback `#` links). All 16 Phase 54 posts in database and backup JSON updated.
 
+---
+
+## 📊 Phase 58: Running Month Day-Wise Member Addition Analytics & Reporting (TODO-590 to TODO-594)
+
+- [x] **TODO-590**: **Define TypeScript Data Contracts & Interfaces for Day-Wise Member Growth**
+  - **Files**: `src/types/memberGrowth.ts` (106 lines)
+  - **Details**: Added `DailyMemberGrowthItem`, `DailyMemberGrowthSummary`, `AvailableMonthOption`, `DailyMemberGrowthData`, and `DailyMemberGrowthResponse` types defining day keys, Bangla day/weekday labels, total/free/premium counts, cumulative tracking, today/future flags, and monthly summary metrics.
+
+- [x] **TODO-591**: **Implement Server Action for Daily Member Additions with Cache & Timezone Precision**
+  - **Files**: `src/app/actions/adminDailyMemberGrowthActions.ts` (272 lines), `src/app/actions/adminMemberGrowthActions.ts` (266 lines)
+  - **Details**: Created `getDailyMemberGrowthAction` with admin session security check, PostgreSQL date grouping by `TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM-DD')`, auto-resolution for running month or selected past months, in-memory caching (`withMemoryCache`), and seamless re-export from `adminMemberGrowthActions.ts`.
+
+- [x] **TODO-592**: **Build Modular Daily Growth Bar Chart & Daily Growth Table Components**
+  - **Files**: `src/app/admin/components/daily-growth/DailyMemberGrowthChart.tsx` (213 lines), `src/app/admin/components/daily-growth/DailyMemberGrowthTable.tsx` (140 lines)
+  - **Details**: Built interactive responsive daily bar chart with stacked Free/Premium segments, glowing today indicator, peak day star badges, subtle future day markers, rich hover tooltips, and a comprehensive daily breakdown table.
+
+- [x] **TODO-593**: **Build Running Month Daily Analytics View with KPI Cards, Month Switcher & Day Filters**
+  - **Files**: `src/app/admin/components/daily-growth/DailyMemberGrowthView.tsx` (358 lines)
+  - **Details**: Built full daily report view featuring month dropdown selector (defaulting to current running month), 4 high-impact KPI summary cards ("আজ নতুন যোগ", "চলতি মাসে মোট", "দৈনিক গড় বৃদ্ধি", "শীর্ষ রেকর্ড দিন"), filter toggle ("সব দিন" vs "আজ পর্যন্ত"), view mode toggle (Chart vs Table), and manual refresh.
+
+- [x] **TODO-594**: **Refactor `MonthlyMemberGrowthCard.tsx` with Seamless Monthly vs Daily Tab Switcher & KPI Deep-Link**
+  - **Files**: `src/app/admin/components/MonthlyMemberGrowthCard.tsx` (442 lines), `src/app/admin/components/MonthlyMemberGrowthChart.tsx` (151 lines)
+  - **Details**: Extracted monthly bar chart into dedicated component to guarantee all files remain strictly under 500 lines. Added top navigation segmented tabs (`[ মাসিক গ্রোথ ]` | `[ চলতি মাসের দৈনিক রিপোর্ট ]`) with live green indicator dot. Added 1-click deep-link button in the "চলতি মাসে নতুন" KPI card. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors, 0 warnings).
+
+
 
 
 
