@@ -417,7 +417,8 @@ export const ModelName = {
   BlogPost: 'BlogPost',
   Product: 'Product',
   Symptom: 'Symptom',
-  Medicine: 'Medicine'
+  Medicine: 'Medicine',
+  CallLog: 'CallLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "hospitalBill" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom" | "medicine"
+    modelProps: "member" | "partner" | "partnerStaff" | "transaction" | "hospitalBill" | "doctor" | "partnerRequest" | "contactMessage" | "systemSetting" | "pwaInstallation" | "memberNotification" | "adminUser" | "databaseSnapshot" | "review" | "pushSubscription" | "bloodDonor" | "ambulanceService" | "blogPost" | "product" | "symptom" | "medicine" | "callLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1991,6 +1992,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CallLog: {
+      payload: Prisma.$CallLogPayload<ExtArgs>
+      fields: Prisma.CallLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CallLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CallLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        findFirst: {
+          args: Prisma.CallLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CallLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        findMany: {
+          args: Prisma.CallLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>[]
+        }
+        create: {
+          args: Prisma.CallLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        createMany: {
+          args: Prisma.CallLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CallLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>[]
+        }
+        delete: {
+          args: Prisma.CallLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        update: {
+          args: Prisma.CallLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.CallLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CallLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CallLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.CallLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CallLogPayload>
+        }
+        aggregate: {
+          args: Prisma.CallLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCallLog>
+        }
+        groupBy: {
+          args: Prisma.CallLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CallLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CallLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CallLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2480,6 +2555,24 @@ export const MedicineScalarFieldEnum = {
 export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typeof MedicineScalarFieldEnum]
 
 
+export const CallLogScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  entityName: 'entityName',
+  entitySlug: 'entitySlug',
+  phoneNumber: 'phoneNumber',
+  phoneType: 'phoneType',
+  sourcePage: 'sourcePage',
+  sourceComponent: 'sourceComponent',
+  callerIp: 'callerIp',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type CallLogScalarFieldEnum = (typeof CallLogScalarFieldEnum)[keyof typeof CallLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2782,6 +2875,7 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   symptom?: Prisma.SymptomOmit
   medicine?: Prisma.MedicineOmit
+  callLog?: Prisma.CallLogOmit
 }
 
 /* Types for Logging */

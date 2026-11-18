@@ -18,6 +18,7 @@ import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { getDiagnosticDoctorReferral } from "@/data/blog/departmentBlogMapping";
 import { DOCTOR_DEPARTMENTS_SEO } from "@/data/doctorSeoData";
+import { ClickToCallButton } from "@/components/common/ClickToCallButton";
 
 export interface BlogRelatedDoctorsCardProps {
   postSlug: string;
@@ -245,13 +246,19 @@ export function BlogRelatedDoctorsCard({
                   </div>
 
                   <div className="pt-2 border-t border-border/60 flex items-center gap-2">
-                    <a
-                      href={`tel:${cleanSerial}`}
+                    <ClickToCallButton
+                      entityType="doctor"
+                      entityId={doc.id}
+                      entityName={doc.name}
+                      entitySlug={doc.slug}
+                      phoneNumber={cleanSerial}
+                      phoneType="serial"
+                      sourceComponent="BlogRelatedDoctorsCard"
                       className="inline-flex items-center justify-center gap-1 flex-1 py-1.5 px-2 rounded-xl bg-primary text-primary-foreground text-[11px] font-bold shadow-2xs hover:bg-primary/90 transition-colors"
                     >
                       <PhoneCall className="h-3 w-3" />
                       <span>সিরিয়াল কল</span>
-                    </a>
+                    </ClickToCallButton>
 
                     <Link
                       href={`/consultants/${doc.slug}`}

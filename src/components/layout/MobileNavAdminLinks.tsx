@@ -6,7 +6,7 @@ import {
   Building2, Activity, Pill, FileCheck, Siren, BookOpen, Radio,
   Bell, Mail, Smartphone, ShieldCheck, Settings, Globe, ExternalLink,
   Newspaper, ShoppingBag, Star, UploadCloud,
-  Wallet,
+  Wallet, PhoneCall,
 } from "lucide-react";
 import { AdminRole } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
@@ -38,6 +38,11 @@ export function MobileNavAdminLinks({
     if (path === "/admin") return pathname === path;
     return pathname.startsWith(path);
   };
+
+  const linkCls = (path: string) =>
+    `flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
+      isActive(path) ? "bg-primary/10 text-primary font-bold" : "text-foreground hover:bg-muted"
+    }`;
 
   if (adminRole === "shop_owner") {
     return (
@@ -95,13 +100,10 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-        href="/admin/members" prefetch={false}
+            href="/admin/members"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/members")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/members")}
           >
             <div className="flex items-center gap-2.5">
               <Users className="h-4 w-4 text-indigo-500 shrink-0" />
@@ -110,13 +112,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/renewals" prefetch={false}
+            href="/admin/renewals"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/renewals")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/renewals")}
           >
             <div className="flex items-center gap-2.5">
               <RotateCcw className="h-4 w-4 text-purple-500 shrink-0" />
@@ -130,13 +129,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/reviews" prefetch={false}
+            href="/admin/reviews"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/reviews")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/reviews")}
           >
             <div className="flex items-center gap-2.5">
               <Star className="h-4 w-4 text-amber-500 shrink-0" />
@@ -150,13 +146,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/transactions" prefetch={false}
+            href="/admin/transactions"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/transactions")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/transactions")}
           >
             <div className="flex items-center gap-2.5">
               <Receipt className="h-4 w-4 text-teal-500 shrink-0" />
@@ -165,13 +158,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-            href="/admin/hospital-bills" prefetch={false}
+            href="/admin/hospital-bills"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/hospital-bills")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/hospital-bills")}
           >
             <div className="flex items-center gap-2.5">
               <Wallet className="h-4 w-4 text-emerald-500 shrink-0" />
@@ -183,13 +173,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/analytics" prefetch={false}
+            href="/admin/analytics"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/analytics")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/analytics")}
           >
             <div className="flex items-center gap-2.5">
               <TrendingUp className="h-4 w-4 text-emerald-500 shrink-0" />
@@ -206,13 +193,10 @@ export function MobileNavAdminLinks({
         </div>
         <div className="space-y-1 pl-1">
           <Link
-        href="/admin/doctors" prefetch={false}
+            href="/admin/doctors"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/doctors")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/doctors")}
           >
             <div className="flex items-center gap-2.5">
               <Stethoscope className="h-4 w-4 text-blue-500 shrink-0" />
@@ -230,13 +214,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/partners?category=hospital" prefetch={false}
+            href="/admin/partners?category=hospital"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              pathname === "/admin/partners" || pathname.startsWith("/admin/partners")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/partners")}
           >
             <div className="flex items-center gap-2.5">
               <Building2 className="h-4 w-4 text-emerald-500 shrink-0" />
@@ -245,9 +226,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/partners?category=diagnostic" prefetch={false}
+            href="/admin/partners?category=diagnostic"
+            prefetch={false}
             onClick={onClose}
-            className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors text-foreground hover:bg-muted"
+            className={linkCls("/admin/partners?category=diagnostic")}
           >
             <div className="flex items-center gap-2.5">
               <Activity className="h-4 w-4 text-sky-500 shrink-0" />
@@ -256,9 +238,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/partners?category=pharmacy" prefetch={false}
+            href="/admin/partners?category=pharmacy"
+            prefetch={false}
             onClick={onClose}
-            className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors text-foreground hover:bg-muted"
+            className={linkCls("/admin/partners?category=pharmacy")}
           >
             <div className="flex items-center gap-2.5">
               <Pill className="h-4 w-4 text-purple-500 shrink-0" />
@@ -267,13 +250,10 @@ export function MobileNavAdminLinks({
           </Link>
 
           <Link
-        href="/admin/partner-requests" prefetch={false}
+            href="/admin/partner-requests"
+            prefetch={false}
             onClick={onClose}
-            className={`flex items-center justify-between p-2 rounded-xl text-xs font-semibold transition-colors ${
-              isActive("/admin/partner-requests")
-                ? "bg-primary/10 text-primary font-bold"
-                : "text-foreground hover:bg-muted"
-            }`}
+            className={linkCls("/admin/partner-requests")}
           >
             <div className="flex items-center gap-2.5">
               <FileCheck className="h-4 w-4 text-amber-500 shrink-0" />
@@ -284,6 +264,21 @@ export function MobileNavAdminLinks({
                 {toBanglaNums(pendingPartnerRequests)} পেন্ডিং
               </span>
             )}
+          </Link>
+
+          <Link
+            href="/admin/calls"
+            prefetch={false}
+            onClick={onClose}
+            className={linkCls("/admin/calls")}
+          >
+            <div className="flex items-center gap-2.5">
+              <PhoneCall className="h-4 w-4 text-indigo-500 shrink-0" />
+              <span>কল ট্র্যাকিং ও লিড</span>
+            </div>
+            <span className="text-[10px] px-1.5 py-0.5 rounded font-bold bg-primary/10 text-primary">
+              নতুন
+            </span>
           </Link>
         </div>
       </div>

@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card";
 import { formatDiscount } from "@/lib/utils";
 import { toast } from "sonner";
 import { SITE_URL } from "@/lib/siteConfig";
-import { trackEvent } from "@/lib/analytics";
+import { trackCallClick } from "@/lib/callTracking";
 import HospitalSocialLinks from "./HospitalSocialLinks";
 
 interface HospitalContactSidebarProps {
@@ -105,11 +105,14 @@ export default function HospitalContactSidebar({
           <a
             href={`tel:${partner.phone}`}
             onClick={() => {
-              trackEvent("hospital_contact_click", {
-                partner_id: partner.id,
-                partner_name: partner.name,
-                upazila: partner.upazila,
-                phone: partner.phone,
+              trackCallClick({
+                entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+                entityId: partner.id,
+                entityName: partner.name,
+                entitySlug: partner.slug,
+                phoneNumber: partner.phone,
+                phoneType: "reception",
+                sourceComponent: "HospitalContactSidebar",
               });
             }}
             className={buttonVariants({
@@ -127,11 +130,14 @@ export default function HospitalContactSidebar({
             <a
               href={`tel:${partner.emergencyPhone}`}
               onClick={() => {
-                trackEvent("emergency_dial", {
-                  service_type: "hospital",
-                  target_name: `${partner.name} (Emergency 24/7)`,
-                  phone: partner.emergencyPhone!,
-                  upazila: partner.upazila,
+                trackCallClick({
+                  entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+                  entityId: partner.id,
+                  entityName: `${partner.name} (ইমার্জেন্সি)`,
+                  entitySlug: partner.slug,
+                  phoneNumber: partner.emergencyPhone!,
+                  phoneType: "emergency",
+                  sourceComponent: "HospitalContactSidebar",
                 });
               }}
               className={buttonVariants({
@@ -150,11 +156,14 @@ export default function HospitalContactSidebar({
             <a
               href={`tel:${partner.ambulancePhone}`}
               onClick={() => {
-                trackEvent("emergency_dial", {
-                  service_type: "ambulance",
-                  target_name: `${partner.name} (Ambulance)`,
-                  phone: partner.ambulancePhone!,
-                  upazila: partner.upazila,
+                trackCallClick({
+                  entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+                  entityId: partner.id,
+                  entityName: `${partner.name} (অ্যাম্বুলেন্স)`,
+                  entitySlug: partner.slug,
+                  phoneNumber: partner.ambulancePhone!,
+                  phoneType: "ambulance",
+                  sourceComponent: "HospitalContactSidebar",
                 });
               }}
               className={buttonVariants({

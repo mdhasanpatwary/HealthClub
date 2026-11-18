@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { trackEvent } from "@/lib/analytics";
+import { trackCallClick } from "@/lib/callTracking";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -184,12 +185,14 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                       key={pIdx}
                       href={`tel:${phone.replace(/\s+/g, "")}`}
                       onClick={() => {
-                        trackEvent("doctor_serial_click", {
-                          doctor_id: doctor.id,
-                          doctor_name: doctor.name,
-                          specialty: doctor.specialty,
-                          hospital: chambers.map((c) => c.chamberName).join(", "),
-                          phone: phone.trim(),
+                        trackCallClick({
+                          entityType: "doctor",
+                          entityId: doctor.id,
+                          entityName: doctor.name,
+                          entitySlug: doctor.slug,
+                          phoneNumber: phone.trim(),
+                          phoneType: "serial",
+                          sourceComponent: "DoctorSerialModal",
                         });
                       }}
                       className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
@@ -248,12 +251,14 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                           key={pIdx}
                           href={`tel:${phone.replace(/\s+/g, "")}`}
                           onClick={() => {
-                            trackEvent("doctor_serial_click", {
-                              doctor_id: doctor.id,
-                              doctor_name: doctor.name,
-                              specialty: doctor.specialty,
-                              hospital: chamber.chamberName,
-                              phone: phone.trim(),
+                            trackCallClick({
+                              entityType: "doctor",
+                              entityId: doctor.id,
+                              entityName: doctor.name,
+                              entitySlug: doctor.slug,
+                              phoneNumber: phone.trim(),
+                              phoneType: "serial",
+                              sourceComponent: "DoctorSerialModal",
                             });
                           }}
                           className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
@@ -287,12 +292,14 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                 key={idx}
                 href={`tel:${phone.replace(/\s+/g, "")}`}
                 onClick={() => {
-                  trackEvent("doctor_serial_click", {
-                    doctor_id: doctor.id,
-                    doctor_name: doctor.name,
-                    specialty: doctor.specialty,
-                    hospital: doctor.chamberName,
-                    phone: phone.trim(),
+                  trackCallClick({
+                    entityType: "doctor",
+                    entityId: doctor.id,
+                    entityName: doctor.name,
+                    entitySlug: doctor.slug,
+                    phoneNumber: phone.trim(),
+                    phoneType: "serial",
+                    sourceComponent: "DoctorSerialModal",
                   });
                 }}
                 className="flex items-center justify-between p-3.5 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors group cursor-pointer"

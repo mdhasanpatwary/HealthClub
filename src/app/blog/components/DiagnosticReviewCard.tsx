@@ -15,6 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { DiagnosticCenterReviewItem } from "@/types/blog";
 import { BlogReviewCardWrapper } from "./BlogReviewCardWrapper";
+import { ClickToCallButton } from "@/components/common/ClickToCallButton";
 
 interface DiagnosticReviewCardProps {
   center: DiagnosticCenterReviewItem;
@@ -211,24 +212,34 @@ export function DiagnosticReviewCard({
       <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {phone && (
-            <a
-              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
+            <ClickToCallButton
+              entityType="diagnostic"
+              entityName={name}
+              entitySlug={center.partnerProfileSlug || null}
+              phoneNumber={phone}
+              phoneType="reception"
+              sourceComponent="DiagnosticReviewCard"
               aria-label={`কল করুন ${name}: ${phone}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{phone}</span>
-            </a>
+            </ClickToCallButton>
           )}
 
           {hotline && hotline !== phone && (
-            <a
-              href={`tel:${hotline.replace(/[^0-9]/g, "")}`}
+            <ClickToCallButton
+              entityType="diagnostic"
+              entityName={`${name} (হটলাইন)`}
+              entitySlug={center.partnerProfileSlug || null}
+              phoneNumber={hotline}
+              phoneType="serial"
+              sourceComponent="DiagnosticReviewCard"
               aria-label={`হটলাইন ${name}: ${hotline}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-foreground text-xs font-semibold transition-colors cursor-pointer"
             >
               <span>{"হটলাইন: "}{hotline}</span>
-            </a>
+            </ClickToCallButton>
           )}
         </div>
 

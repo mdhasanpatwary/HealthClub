@@ -7283,6 +7283,34 @@ This roadmap outlines the strategic localized content cluster required to achiev
     4) High Performance RSC Actions: Created `doctorContentLinkActions.ts` with in-memory caching for zero-overhead server rendering.
     5) Verification: Passed TypeScript (`npx tsc --noEmit` - 0 errors), ESLint (0 errors, 0 warnings), and verified strict 500-line code limit on all files.
 
+---
+
+## 📞 Phase 57: Doctor & Partner Outbound Call Tracking & Lead Analytics System (TODO-585 to TODO-589)
+
+- [x] **TODO-585**: **Prisma `CallLog` Model Definition & Database Push**
+  - **Files**: `prisma/schema.prisma`
+  - **Details**: Added `CallLog` model to Prisma schema with fields: `id`, `entityType` ('doctor' | 'diagnostic' | 'hospital'), `entityId`, `entityName`, `entitySlug`, `phoneNumber`, `phoneType`, `sourcePage`, `sourceComponent`, `callerIp`, `userAgent`, `createdAt`. Added composite and single indexes for fast aggregation by `entityType`, `entityId`, `entityName`, and `createdAt(sort: Desc)`. Successfully synchronized remote database schema with `npm run db:push` and generated Prisma client.
+
+- [x] **TODO-586**: **Resilient Call Tracking Engine & API Endpoint (`/api/track/call` & Server Action)**
+  - **Files**: `src/lib/validations/callTracking.ts` (25 lines), `src/app/api/track/call/route.ts` (54 lines), `src/lib/callTracking.ts` (56 lines), `src/app/actions/callTrackingActions.ts` (323 lines)
+  - **Details**: Built Zod validation schema for call tracking inputs and periods. Created non-blocking `/api/track/call` Route Handler supporting `navigator.sendBeacon` and `fetch(keepalive: true)` with IP and User-Agent capture. Created client tracking utility `trackCallClick` that dispatches without blocking the OS telephone dialer prompt. Created Server Actions for call logging, KPI aggregation, leaderboards, and paginated logs.
+
+- [x] **TODO-587**: **Universal Click-to-Call Tracking Integration**
+  - **Files**: `src/components/common/ClickToCallButton.tsx` (75 lines), `src/components/ui/PartnerCallButton.tsx` (47 lines), `src/components/consultants/DoctorSerialCtaCard.tsx` (471 lines), `src/components/ui/doctors/DoctorModals.tsx` (381 lines), `src/components/consultants/DoctorChamberSchedule.tsx` (277 lines), `src/components/partner-hospitals/HospitalContactSidebar.tsx` (322 lines), `src/components/ui/PartnerCard.tsx` (173 lines), `src/components/blog/BlogRelatedDoctorsCard.tsx` (337 lines), `src/app/blog/components/HospitalReviewCard.tsx` (234 lines), `src/app/blog/components/DiagnosticReviewCard.tsx` (263 lines)
+  - **Details**: Integrated automatic call tracking on every outbound click-to-call link across the platform. When visitors tap to call a doctor's serial, chamber, diagnostic reception, hospital emergency, or ambulance hotline, the event is recorded asynchronously in `call_logs`.
+
+- [x] **TODO-588**: **Admin Call Tracking & Lead Analytics Hub (`/admin/calls`)**
+  - **Files**: `src/app/admin/calls/page.tsx` (39 lines), `src/app/admin/calls/components/CallTrackingClient.tsx` (220 lines), `src/app/admin/calls/components/CallTrackingStatsCards.tsx` (94 lines), `src/app/admin/calls/components/CallLeaderboardTable.tsx` (291 lines), `src/app/admin/calls/components/CallLogsTable.tsx` (355 lines)
+  - **Details**: Built dedicated admin call tracking hub with:
+    1) KPI Stats: Total calls, doctor calls, diagnostic calls, hospital calls, and today's active calls.
+    2) Leaderboard Table: Who received how many calls ranked with visual progress bars, category badges, direct profile links, and timeframe filtering (Today, Week, Month, All Time).
+    3) Detailed Logs: Real-time call stream with search by doctor/partner/phone, entity filter, source page, device detection (Mobile vs. Desktop), and UTF-8 CSV report export.
+
+- [x] **TODO-589**: **Admin Dashboard Integration & Production Verification**
+  - **Files**: `src/app/admin/page.tsx` (470 lines)
+  - **Details**: Added "কল ট্র্যাকিং ও লিড অ্যানালিটিক্স" quick link card to the main Admin Dashboard (`/admin/page.tsx`). Ran complete validation suite: TypeScript compilation (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), automated SERP/AEO/GEO audit (`npm run audit:geo` - 100% passed), and verified all modified files comply strictly with the 500-line code limit.
+
+
 
 
 

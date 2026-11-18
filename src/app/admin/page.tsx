@@ -28,6 +28,7 @@ import {
   ShoppingBag,
   UploadCloud,
   Wallet,
+  PhoneCall,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -142,6 +143,17 @@ export default function AdminDashboardPage() {
       badge: "নতুন",
       badgeColor: "emerald",
       color: "emerald",
+    },
+    {
+      title: "কল ট্র্যাকিং ও লিড অ্যানালিটিক্স",
+      description: "ডাক্তার, ডায়াগনস্টিক ও হাসপাতাল ওয়েবসাইট থেকে কতগুলো কল পেলেন তার হিসাব",
+      href: "/admin/calls",
+      icon: PhoneCall,
+      count: null,
+      countLabel: "লিডারবোর্ড ও কল লগ",
+      badge: "নতুন",
+      badgeColor: "indigo",
+      color: "indigo",
     },
     {
       title: "আর্থিক ও রাজস্ব অ্যানালিটিক্স",

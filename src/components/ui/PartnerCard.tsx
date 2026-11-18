@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { MapPin, Phone, Clock, Hospital, ShieldAlert, Pill, HeartHandshake, ChevronRight } from "lucide-react";
+import { MapPin, Clock, Hospital, ShieldAlert, Pill, HeartHandshake, ChevronRight } from "lucide-react";
 import { Partner } from "@/services/db";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDiscount, cn } from "@/lib/utils";
 import { getUpazilaLabel } from "@/data/feniLocations";
 import PartnerCardBanner from "@/components/ui/PartnerCardBanner";
+import { PartnerCallButton } from "@/components/ui/PartnerCallButton";
 
 interface PartnerCardProps {
   partner: Partner & { resolvedUpazila?: string };
@@ -158,19 +159,13 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
             <MapPin className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <a
-            href={`tel:${partner.phone}`}
-            aria-label={`কল করুন - ${partner.name}`}
-            className={buttonVariants({
-              variant: "default",
-              size: "sm",
-              className:
-                "h-8 px-3 text-xs bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg gap-1.5 shadow-2xs",
-            })}
-          >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>কল করুন</span>
-          </a>
+          <PartnerCallButton
+            partnerId={partner.id}
+            partnerName={partner.name}
+            partnerSlug={partner.slug}
+            partnerCategory={partner.category}
+            phone={partner.phone}
+          />
         </div>
       </div>
     </Card>

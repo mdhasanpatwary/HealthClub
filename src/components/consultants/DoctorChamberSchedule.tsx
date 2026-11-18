@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Calendar,
   Clock,
@@ -17,6 +19,7 @@ import {
   type DoctorChamberItem,
 } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
+import { trackCallClick } from "@/lib/callTracking";
 
 interface DoctorChamberScheduleProps {
   doctor: Doctor & { partner?: Partner | null };
@@ -91,6 +94,9 @@ export function DoctorChamberSchedule({
             index={idx}
             isMultiChamber={isMultiChamber}
             showHotlines={showHotlines}
+            doctorId={doctor.id}
+            doctorName={doctor.name}
+            doctorSlug={doctor.slug}
           />
         ))}
       </div>
@@ -103,6 +109,9 @@ interface ChamberScheduleItemProps {
   index: number;
   isMultiChamber: boolean;
   showHotlines?: boolean;
+  doctorId?: string;
+  doctorName?: string;
+  doctorSlug?: string | null;
 }
 
 function ChamberScheduleItem({
@@ -110,6 +119,9 @@ function ChamberScheduleItem({
   index,
   isMultiChamber,
   showHotlines = false,
+  doctorId,
+  doctorName,
+  doctorSlug,
 }: ChamberScheduleItemProps) {
   const phoneNumbers = parseChamberPhones(chamber.serialPhone);
 
@@ -233,6 +245,17 @@ function ChamberScheduleItem({
               <a
                 key={pIdx}
                 href={`tel:${phone.replace(/\s+/g, "")}`}
+                onClick={() => {
+                  trackCallClick({
+                    entityType: "doctor",
+                    entityId: doctorId,
+                    entityName: doctorName || chamber.chamberName,
+                    entitySlug: doctorSlug || null,
+                    phoneNumber: phone.trim(),
+                    phoneType: "serial",
+                    sourceComponent: "DoctorChamberSchedule",
+                  });
+                }}
                 className="flex items-center justify-between p-3 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">

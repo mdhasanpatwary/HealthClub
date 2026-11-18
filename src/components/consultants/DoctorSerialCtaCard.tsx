@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
+import { trackCallClick } from "@/lib/callTracking";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -107,12 +108,14 @@ export function DoctorSerialCtaCard({
   };
 
   const handleCallClick = (phone: string) => {
-    trackEvent("doctor_serial_click", {
-      doctor_id: doctor.id,
-      doctor_name: doctor.name,
-      specialty: doctor.specialty,
-      hospital: doctor.chamberName,
-      phone,
+    trackCallClick({
+      entityType: "doctor",
+      entityId: doctor.id,
+      entityName: doctor.name,
+      entitySlug: doctor.slug,
+      phoneNumber: phone,
+      phoneType: "serial",
+      sourceComponent: "DoctorSerialCtaCard",
     });
   };
 

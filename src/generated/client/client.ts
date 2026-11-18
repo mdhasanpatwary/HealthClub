@@ -146,3 +146,8 @@ export type Symptom = Prisma.SymptomModel
  * 
  */
 export type Medicine = Prisma.MedicineModel
+/**
+ * Model CallLog
+ * 
+ */
+export type CallLog = Prisma.CallLogModel

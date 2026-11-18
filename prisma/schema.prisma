@@ -564,4 +564,27 @@ model Medicine {
   @@map("medicines")
 }
 
+model CallLog {
+  id              String   @id @default(uuid())
+  entityType      String   @map("entity_type") // 'doctor' | 'diagnostic' | 'hospital' | 'emergency' | 'general'
+  entityId        String?  @map("entity_id")
+  entityName      String   @map("entity_name")
+  entitySlug      String?  @map("entity_slug")
+  phoneNumber     String   @map("phone_number")
+  phoneType       String?  @default("serial") @map("phone_type") // 'serial' | 'reception' | 'emergency' | 'ambulance' | 'general'
+  sourcePage      String?  @map("source_page")
+  sourceComponent String?  @map("source_component")
+  callerIp        String?  @map("caller_ip")
+  userAgent       String?  @map("user_agent")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([entityType], map: "call_logs_entity_type_idx")
+  @@index([entityId], map: "call_logs_entity_id_idx")
+  @@index([entityName], map: "call_logs_entity_name_idx")
+  @@index([createdAt(sort: Desc)], map: "call_logs_created_at_idx")
+  @@index([entityType, createdAt(sort: Desc)], map: "call_logs_entity_type_created_at_idx")
+  @@index([entityId, createdAt(sort: Desc)], map: "call_logs_entity_id_created_at_idx")
+  @@map("call_logs")
+}
+
 

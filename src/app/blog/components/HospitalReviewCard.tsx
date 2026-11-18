@@ -13,6 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { HospitalReviewItem } from "@/types/blog";
 import { BlogReviewCardWrapper } from "./BlogReviewCardWrapper";
+import { ClickToCallButton } from "@/components/common/ClickToCallButton";
 
 interface HospitalReviewCardProps {
   hospital: HospitalReviewItem;
@@ -162,25 +163,35 @@ export function HospitalReviewCard({
         <div className="flex flex-wrap items-center gap-2">
           {/* Main Phone */}
           {hospital.phone && (
-            <a
-              href={`tel:${hospital.phone.replace(/[^0-9]/g, "")}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold transition-colors"
+            <ClickToCallButton
+              entityType="hospital"
+              entityName={name}
+              entitySlug={hospital.partnerProfileSlug || null}
+              phoneNumber={hospital.phone}
+              phoneType="reception"
+              sourceComponent="HospitalReviewCard"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold transition-colors cursor-pointer"
             >
               <Phone className="h-3.5 w-3.5 text-primary" />
               <span>{hospital.phone}</span>
-            </a>
+            </ClickToCallButton>
           )}
 
           {/* Emergency Phone */}
           {hospital.emergencyPhone && (
-            <a
-              href={`tel:${hospital.emergencyPhone.replace(/[^0-9]/g, "")}`}
+            <ClickToCallButton
+              entityType="hospital"
+              entityName={`${name} (জরুরি)`}
+              entitySlug={hospital.partnerProfileSlug || null}
+              phoneNumber={hospital.emergencyPhone}
+              phoneType="emergency"
+              sourceComponent="HospitalReviewCard"
               aria-label={`জরুরি হেল্পলাইন ${name}: ${hospital.emergencyPhone}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-xs font-bold transition-colors cursor-pointer"
             >
               <Siren className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
               <span>{"জরুরি: "}{hospital.emergencyPhone}</span>
-            </a>
+            </ClickToCallButton>
           )}
         </div>
 

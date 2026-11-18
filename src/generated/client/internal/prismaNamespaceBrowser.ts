@@ -71,7 +71,8 @@ export const ModelName = {
   BlogPost: 'BlogPost',
   Product: 'Product',
   Symptom: 'Symptom',
-  Medicine: 'Medicine'
+  Medicine: 'Medicine',
+  CallLog: 'CallLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -538,6 +539,24 @@ export const MedicineScalarFieldEnum = {
 } as const
 
 export type MedicineScalarFieldEnum = (typeof MedicineScalarFieldEnum)[keyof typeof MedicineScalarFieldEnum]
+
+
+export const CallLogScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  entityName: 'entityName',
+  entitySlug: 'entitySlug',
+  phoneNumber: 'phoneNumber',
+  phoneType: 'phoneType',
+  sourcePage: 'sourcePage',
+  sourceComponent: 'sourceComponent',
+  callerIp: 'callerIp',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type CallLogScalarFieldEnum = (typeof CallLogScalarFieldEnum)[keyof typeof CallLogScalarFieldEnum]
 
 
 export const SortOrder = {
