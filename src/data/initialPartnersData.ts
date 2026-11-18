@@ -112,7 +112,7 @@ export const initialPartners: Partner[] = [
   {
     id: "p_9abc5886-459d-43a7-8d26-52d51ac9589c",
     slug: "mazumder-dental-clinic",
-    name: "মজুমদার ডেন্টাল ক্লিনিক",
+    name: "মজুমদার ডেন্টাল কেয়ার",
     category: "hospital",
     address: "জিরো পয়েন্ট, ট্রাঙ্ক রোড, ফেনী।",
     discount: "১০-৩০% মেম্বার ছাড়",

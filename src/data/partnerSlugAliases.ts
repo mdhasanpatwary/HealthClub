@@ -72,7 +72,7 @@ export const KNOWN_PARTNER_ALIASES: Record<string, string> = {
   "dd-lab-consultation-feni": "feni-medical-center",
   "ডিডি-ল্যাব": "feni-medical-center",
 
-  // Mojumder Dental (all spelling variants routed to canonical mazumder-dental-clinic)
+  // Mojumder Dental Care & Clinic (all spelling variants routed to canonical mazumder-dental-clinic)
   "mojumder-dental-clinic": "mazumder-dental-clinic",
   "mojumdar-dental-clinic": "mazumder-dental-clinic",
   "mozumder-dental-clinic": "mazumder-dental-clinic",
@@ -81,6 +81,15 @@ export const KNOWN_PARTNER_ALIASES: Record<string, string> = {
   "mozumdar-dental-clinic": "mazumder-dental-clinic",
   "majumdar-dental-clinic": "mazumder-dental-clinic",
   "মজুমদার-ডেন্টাল-ক্লিনিক": "mazumder-dental-clinic",
+  "mojumder-dental-care": "mazumder-dental-clinic",
+  "mojumdar-dental-care": "mazumder-dental-clinic",
+  "mozumder-dental-care": "mazumder-dental-clinic",
+  "mazumder-dental-care": "mazumder-dental-clinic",
+  "majumder-dental-care": "mazumder-dental-clinic",
+  "mozumdar-dental-care": "mazumder-dental-clinic",
+  "majumdar-dental-care": "mazumder-dental-clinic",
+  "মজুমদার-ডেন্টাল-কেয়ার": "mazumder-dental-clinic",
+  "মজুমদার-ডেন্টাল": "mazumder-dental-clinic",
 
   // Central Physiotherapy
   "central-physiotherapy": "central-physiotherapy-and-rehabilitation-center",

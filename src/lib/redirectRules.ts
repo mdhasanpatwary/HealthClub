@@ -110,6 +110,9 @@ const legacyPartnerPairs: [string, string][] = [
   ["/partner-hospitals/pacific-healthcare-feni", "/partner-hospitals/pacific-health-care-centre"],
   ["/partner-hospitals/feni-sadar-hospital", "/blog/feni-sadar-hospital-guide"],
   ["/partner-hospitals/feni-sadar-hospital-guide", "/blog/feni-sadar-hospital-guide"],
+  ["/partner-hospitals/mojumder-dental-clinic", "/partner-hospitals/mazumder-dental-clinic"],
+  ["/partner-hospitals/mojumder-dental-care", "/partner-hospitals/mazumder-dental-clinic"],
+  ["/partner-hospitals/mazumder-dental-care", "/partner-hospitals/mazumder-dental-clinic"],
 ];
 
 const partnerAliasRedirects: NextRedirectList = Object.entries(KNOWN_PARTNER_ALIASES)
