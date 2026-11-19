@@ -12,6 +12,7 @@ import {
   Stethoscope,
   Activity,
   Building2,
+  UserCheck,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -34,6 +35,8 @@ interface CallLogsTableProps {
   onEntityTypeChange: (type: string) => void;
   period: string;
   onPeriodChange: (period: string) => void;
+  memberFilter?: string;
+  onMemberFilterChange?: (filter: string) => void;
 }
 
 export function CallLogsTable({
@@ -49,6 +52,8 @@ export function CallLogsTable({
   onEntityTypeChange,
   period,
   onPeriodChange,
+  memberFilter,
+  onMemberFilterChange,
 }: CallLogsTableProps) {
   const [exporting, setExporting] = useState(false);
 
@@ -67,7 +72,12 @@ export function CallLogsTable({
         "ডাক্তার / প্রতিষ্ঠানের নাম",
         "ফোন নম্বর",
         "কল টাইপ",
-        "সোর্স পেজ",
+        "কলার টাইপ",
+        "মেম্বার নাম",
+        "মেম্বার ফোন",
+        "মেম্বার টায়ার",
+        "মেম্বার আইডি",
+        "উৎস পেজ",
       ];
 
       const rows = logs.map((log) => [
@@ -77,6 +87,11 @@ export function CallLogsTable({
         `"${log.entityName.replace(/"/g, '""')}"`,
         `"${log.phoneNumber}"`,
         log.phoneType || "serial",
+        log.isMember ? "মেম্বার" : "সাধারণ ভিজিটর",
+        `"${log.memberName ? log.memberName.replace(/"/g, '""') : ""}"`,
+        `"${log.memberPhone || ""}"`,
+        `"${log.memberTier || ""}"`,
+        `"${log.memberId || ""}"`,
         `"${log.sourcePage || ""}"`,
       ]);
 
@@ -189,7 +204,17 @@ export function CallLogsTable({
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <select
+              value={memberFilter || "all"}
+              onChange={(e) => onMemberFilterChange?.(e.target.value)}
+              className="h-10 px-3 rounded-xl text-xs font-semibold bg-background border border-border/80 text-foreground cursor-pointer"
+            >
+              <option value="all">সকল কলার</option>
+              <option value="member">মেম্বারদের কল</option>
+              <option value="guest">সাধারণ ভিজিটর</option>
+            </select>
+
             <select
               value={entityType}
               onChange={(e) => onEntityTypeChange(e.target.value)}
@@ -239,6 +264,7 @@ export function CallLogsTable({
               <thead className="bg-muted/40 text-muted-foreground text-[11px] font-mono uppercase tracking-wider border-b border-border/60">
                 <tr>
                   <th className="py-3 px-4">সময় ও তারিখ</th>
+                  <th className="py-3 px-4">কলার (Caller)</th>
                   <th className="py-3 px-4">এনটিটি ও ক্যাটাগরি</th>
                   <th className="py-3 px-4">ডায়ালকৃত ফোন</th>
                   <th className="py-3 px-4 hidden md:table-cell">উৎস পেজ (Source)</th>
@@ -259,6 +285,44 @@ export function CallLogsTable({
                     >
                       <td className="py-3.5 px-4 font-mono text-xs text-foreground whitespace-nowrap">
                         {formatTimestamp(log.createdAt)}
+                      </td>
+
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        {log.isMember ? (
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-1.5">
+                              <Badge
+                                variant="outline"
+                                className="border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 font-bold text-[10px] px-1.5 py-0"
+                              >
+                                <UserCheck className="h-3 w-3 mr-1 text-emerald-600" />
+                                মেম্বার
+                              </Badge>
+                              {log.memberTier && (
+                                <span className="text-[10px] font-semibold text-primary font-mono uppercase">
+                                  {log.memberTier === "founding" ? "ফাউন্ডিং" : "প্রিমিয়াম"}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs font-bold text-foreground truncate max-w-[140px]">
+                              {log.memberName || "নাম অপ্রকাশিত"}
+                            </div>
+                            {log.memberPhone && (
+                              <div className="text-[11px] font-mono text-muted-foreground">
+                                {log.memberPhone}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1 text-muted-foreground text-xs">
+                            <Badge
+                              variant="secondary"
+                              className="bg-muted text-muted-foreground text-[10px] font-medium px-1.5 py-0"
+                            >
+                              ভিজিটর
+                            </Badge>
+                          </div>
+                        )}
                       </td>
 
                       <td className="py-3.5 px-4">

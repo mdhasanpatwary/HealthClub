@@ -2567,6 +2567,11 @@ export const CallLogScalarFieldEnum = {
   sourceComponent: 'sourceComponent',
   callerIp: 'callerIp',
   userAgent: 'userAgent',
+  isMember: 'isMember',
+  memberId: 'memberId',
+  memberName: 'memberName',
+  memberPhone: 'memberPhone',
+  memberTier: 'memberTier',
   createdAt: 'createdAt'
 } as const
 

@@ -163,27 +163,50 @@ export function serializeDoctorWithChambers(
   };
 }
 
+const BANGLA_TO_ENG_DIGITS: Record<string, string> = {
+  "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
+  "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+};
+
+/**
+ * Converts Bengali digits (০-৯) to English ASCII digits (0-9).
+ */
+export function toEnglishDigits(str: string): string {
+  return str.replace(/[০-৯]/g, (d) => BANGLA_TO_ENG_DIGITS[d] || d);
+}
+
+/**
+ * Cleans and standardizes phone number for `tel:` URL protocol links.
+ * Preserves leading '+' for international codes while converting Bengali digits.
+ */
+export function formatDialablePhone(phone: string): string {
+  const eng = toEnglishDigits(phone.trim());
+  const hasPlus = eng.startsWith("+");
+  const digits = eng.replace(/[^0-9]/g, "");
+  return hasPlus ? `+${digits}` : digits;
+}
+
 /**
  * Splits comma/slash separated phone numbers into a trimmed, deduplicated string array.
  * Deduplicates by both exact match and numeric digit sequences to eliminate
- * formatting variations of the same phone number.
+ * formatting variations of the same phone number. Handles Bengali numerals cleanly.
  */
 export function parseChamberPhones(phoneStr?: string | null): string[] {
   if (!phoneStr) return [];
   const rawList = phoneStr
     .split(/[,/|]+/)
-    .map((p) => p.trim())
+    .map((p) => p.trim().replace(/^[,;.\s]+|[,;.\s]+$/g, ""))
     .filter(Boolean);
 
   const seen = new Set<string>();
   const uniquePhones: string[] = [];
 
-  for (const phone of rawList) {
-    const digits = phone.replace(/[^0-9]/g, "");
-    const key = digits.length >= 7 ? digits : phone;
+  for (const rawPhone of rawList) {
+    const normalizedDigits = toEnglishDigits(rawPhone).replace(/[^0-9]/g, "");
+    const key = normalizedDigits.length >= 7 ? normalizedDigits : rawPhone;
     if (!seen.has(key)) {
       seen.add(key);
-      uniquePhones.push(phone);
+      uniquePhones.push(rawPhone);
     }
   }
 

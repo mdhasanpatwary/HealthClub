@@ -26,7 +26,7 @@ import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
 } from "@/lib/utils/whatsappHelper";
-import { getDoctorChambers, parseChamberPhones } from "@/lib/doctorChamberUtils";
+import { getDoctorChambers, parseChamberPhones, formatDialablePhone } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
 
 interface DoctorSerialCtaCardProps {
@@ -212,7 +212,7 @@ export function DoctorSerialCtaCard({
 
                   <div className={`grid ${unifiedMultiPhones.length > 1 && !isSidebar ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-2 pt-0.5`}>
                     {unifiedMultiPhones.map((phone, idx) => {
-                      const cleanPhone = phone.replace(/[^0-9]/g, "");
+                      const cleanPhone = formatDialablePhone(phone);
                       const isCopied = copiedPhone === phone;
                       return (
                         <div
@@ -279,7 +279,7 @@ export function DoctorSerialCtaCard({
 
                       <div className="space-y-1.5 pt-0.5">
                         {cPhones.map((phone, idx) => {
-                          const cleanPhone = phone.replace(/[^0-9]/g, "");
+                          const cleanPhone = formatDialablePhone(phone);
                           const isCopied = copiedPhone === phone;
                           return (
                             <div
@@ -327,7 +327,7 @@ export function DoctorSerialCtaCard({
           ) : (
             <div className={`grid ${phoneNumbers.length > 1 && !isSidebar ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-2`}>
               {phoneNumbers.map((phone, idx) => {
-                const cleanPhone = phone.replace(/[^0-9]/g, "");
+                const cleanPhone = formatDialablePhone(phone);
                 const isCopied = copiedPhone === phone;
                 return (
                   <div

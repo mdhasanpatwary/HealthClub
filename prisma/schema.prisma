@@ -576,11 +576,18 @@ model CallLog {
   sourceComponent String?  @map("source_component")
   callerIp        String?  @map("caller_ip")
   userAgent       String?  @map("user_agent")
+  isMember        Boolean  @default(false) @map("is_member")
+  memberId        String?  @map("member_id")
+  memberName      String?  @map("member_name")
+  memberPhone     String?  @map("member_phone")
+  memberTier      String?  @map("member_tier")
   createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
 
   @@index([entityType], map: "call_logs_entity_type_idx")
   @@index([entityId], map: "call_logs_entity_id_idx")
   @@index([entityName], map: "call_logs_entity_name_idx")
+  @@index([isMember], map: "call_logs_is_member_idx")
+  @@index([memberId], map: "call_logs_member_id_idx")
   @@index([createdAt(sort: Desc)], map: "call_logs_created_at_idx")
   @@index([entityType, createdAt(sort: Desc)], map: "call_logs_entity_type_created_at_idx")
   @@index([entityId, createdAt(sort: Desc)], map: "call_logs_entity_id_created_at_idx")

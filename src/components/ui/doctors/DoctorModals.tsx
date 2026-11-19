@@ -15,7 +15,7 @@ import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
 } from "@/lib/utils/whatsappHelper";
-import { getDoctorChambers, parseChamberPhones } from "@/lib/doctorChamberUtils";
+import { getDoctorChambers, parseChamberPhones, formatDialablePhone } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
 
 import { DoctorAvatar } from "./DoctorAvatar";
@@ -183,7 +183,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                   {unifiedMultiPhones.map((phone, pIdx) => (
                     <a
                       key={pIdx}
-                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      href={`tel:${formatDialablePhone(phone)}`}
                       onClick={() => {
                         trackCallClick({
                           entityType: "doctor",
@@ -249,7 +249,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                       {phones.map((phone, pIdx) => (
                         <a
                           key={pIdx}
-                          href={`tel:${phone.replace(/\s+/g, "")}`}
+                          href={`tel:${formatDialablePhone(phone)}`}
                           onClick={() => {
                             trackCallClick({
                               entityType: "doctor",
@@ -290,7 +290,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
             {parseChamberPhones(doctor.serialPhone).map((phone, idx) => (
               <a
                 key={idx}
-                href={`tel:${phone.replace(/\s+/g, "")}`}
+                href={`tel:${formatDialablePhone(phone)}`}
                 onClick={() => {
                   trackCallClick({
                     entityType: "doctor",

@@ -1,4 +1,4 @@
-import { PhoneCall, Stethoscope, Activity, Building2, Flame } from "lucide-react";
+import { PhoneCall, Stethoscope, Activity, Building2, Flame, UserCheck, Users } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { toBanglaNums } from "@/lib/utils";
 import { CallTrackingStats } from "@/app/actions/callTrackingActions";
@@ -16,7 +16,24 @@ export function CallTrackingStatsCards({ stats, loading }: CallTrackingStatsCard
       description: "ওয়েবসাইট থেকে মোট আউটবাউন্ড কল",
       icon: PhoneCall,
       color: "text-indigo-600 dark:text-indigo-400",
-      bg: "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200/60 dark:border-indigo-800/40",
+      bg: "bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200/60 dark:border-indigo-800/40",
+    },
+    {
+      title: "মেম্বারদের কল",
+      value: stats?.memberCalls ?? 0,
+      description: "রেজিস্টার্ড সদস্যদের মোট ডায়ালিং",
+      icon: UserCheck,
+      color: "text-emerald-600 dark:text-emerald-400",
+      bg: "bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-300/80 dark:border-emerald-700/50 shadow-xs",
+      highlight: true,
+    },
+    {
+      title: "সাধারণ ভিজিটর",
+      value: stats?.guestCalls ?? 0,
+      description: "লগইনবিহীন ভিজিটরদের কল",
+      icon: Users,
+      color: "text-slate-600 dark:text-slate-400",
+      bg: "bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/60 dark:border-slate-800/40",
     },
     {
       title: "ডাক্তারদের কল",
@@ -24,7 +41,7 @@ export function CallTrackingStatsCards({ stats, loading }: CallTrackingStatsCard
       description: "সিরিয়াল ও চেম্বার ডায়ালিং",
       icon: Stethoscope,
       color: "text-blue-600 dark:text-blue-400",
-      bg: "bg-blue-50 dark:bg-blue-950/40 border-blue-200/60 dark:border-blue-800/40",
+      bg: "bg-blue-50/70 dark:bg-blue-950/40 border-blue-200/60 dark:border-blue-800/40",
     },
     {
       title: "ডায়াগনস্টিক কল",
@@ -32,15 +49,7 @@ export function CallTrackingStatsCards({ stats, loading }: CallTrackingStatsCard
       description: "ল্যাব ও টেস্ট অনুসন্ধান",
       icon: Activity,
       color: "text-sky-600 dark:text-sky-400",
-      bg: "bg-sky-50 dark:bg-sky-950/40 border-sky-200/60 dark:border-sky-800/40",
-    },
-    {
-      title: "হাসপাতাল কল",
-      value: stats?.hospitalCalls ?? 0,
-      description: "রিসেপশন ও ভর্তি তথ্য",
-      icon: Building2,
-      color: "text-emerald-600 dark:text-emerald-400",
-      bg: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/60 dark:border-emerald-800/40",
+      bg: "bg-sky-50/70 dark:bg-sky-950/40 border-sky-200/60 dark:border-sky-800/40",
     },
     {
       title: "আজকের কল",
@@ -48,13 +57,12 @@ export function CallTrackingStatsCards({ stats, loading }: CallTrackingStatsCard
       description: "গত ২৪ ঘণ্টায় সক্রিয় লিড",
       icon: Flame,
       color: "text-amber-600 dark:text-amber-400",
-      bg: "bg-amber-50 dark:bg-amber-950/40 border-amber-200/60 dark:border-amber-800/40",
-      highlight: true,
+      bg: "bg-amber-50/70 dark:bg-amber-950/40 border-amber-200/60 dark:border-amber-800/40",
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
       {cards.map((card, idx) => {
         const Icon = card.icon;
         return (

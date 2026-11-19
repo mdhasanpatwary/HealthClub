@@ -57,6 +57,7 @@ export const ALL_TABLES: { name: string; pk: string; label: string }[] = [
   { name: "symptoms", pk: "id", label: "Symptoms" },
   { name: "medicines", pk: "id", label: "Medicines" },
   { name: "database_snapshots", pk: "id", label: "Database Snapshots" },
+  { name: "call_logs", pk: "id", label: "Call Logs" },
 ];
 
 async function main() {

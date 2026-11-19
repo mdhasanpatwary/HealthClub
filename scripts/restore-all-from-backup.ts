@@ -52,6 +52,7 @@ const RESTORE_ORDER: { name: string; pk: string }[] = [
   { name: "symptoms", pk: "id" },
   { name: "medicines", pk: "id" },
   { name: "database_snapshots", pk: "id" },
+  { name: "call_logs", pk: "id" },
 ];
 
 const args = process.argv.slice(2);

@@ -36,6 +36,11 @@ export type CallLogMinAggregateOutputType = {
   sourceComponent: string | null
   callerIp: string | null
   userAgent: string | null
+  isMember: boolean | null
+  memberId: string | null
+  memberName: string | null
+  memberPhone: string | null
+  memberTier: string | null
   createdAt: Date | null
 }
 
@@ -51,6 +56,11 @@ export type CallLogMaxAggregateOutputType = {
   sourceComponent: string | null
   callerIp: string | null
   userAgent: string | null
+  isMember: boolean | null
+  memberId: string | null
+  memberName: string | null
+  memberPhone: string | null
+  memberTier: string | null
   createdAt: Date | null
 }
 
@@ -66,6 +76,11 @@ export type CallLogCountAggregateOutputType = {
   sourceComponent: number
   callerIp: number
   userAgent: number
+  isMember: number
+  memberId: number
+  memberName: number
+  memberPhone: number
+  memberTier: number
   createdAt: number
   _all: number
 }
@@ -83,6 +98,11 @@ export type CallLogMinAggregateInputType = {
   sourceComponent?: true
   callerIp?: true
   userAgent?: true
+  isMember?: true
+  memberId?: true
+  memberName?: true
+  memberPhone?: true
+  memberTier?: true
   createdAt?: true
 }
 
@@ -98,6 +118,11 @@ export type CallLogMaxAggregateInputType = {
   sourceComponent?: true
   callerIp?: true
   userAgent?: true
+  isMember?: true
+  memberId?: true
+  memberName?: true
+  memberPhone?: true
+  memberTier?: true
   createdAt?: true
 }
 
@@ -113,6 +138,11 @@ export type CallLogCountAggregateInputType = {
   sourceComponent?: true
   callerIp?: true
   userAgent?: true
+  isMember?: true
+  memberId?: true
+  memberName?: true
+  memberPhone?: true
+  memberTier?: true
   createdAt?: true
   _all?: true
 }
@@ -201,6 +231,11 @@ export type CallLogGroupByOutputType = {
   sourceComponent: string | null
   callerIp: string | null
   userAgent: string | null
+  isMember: boolean
+  memberId: string | null
+  memberName: string | null
+  memberPhone: string | null
+  memberTier: string | null
   createdAt: Date
   _count: CallLogCountAggregateOutputType | null
   _min: CallLogMinAggregateOutputType | null
@@ -237,6 +272,11 @@ export type CallLogWhereInput = {
   sourceComponent?: Prisma.StringNullableFilter<"CallLog"> | string | null
   callerIp?: Prisma.StringNullableFilter<"CallLog"> | string | null
   userAgent?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  isMember?: Prisma.BoolFilter<"CallLog"> | boolean
+  memberId?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberName?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberPhone?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberTier?: Prisma.StringNullableFilter<"CallLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
 }
 
@@ -252,6 +292,11 @@ export type CallLogOrderByWithRelationInput = {
   sourceComponent?: Prisma.SortOrderInput | Prisma.SortOrder
   callerIp?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  isMember?: Prisma.SortOrder
+  memberId?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberName?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberTier?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -270,6 +315,11 @@ export type CallLogWhereUniqueInput = Prisma.AtLeast<{
   sourceComponent?: Prisma.StringNullableFilter<"CallLog"> | string | null
   callerIp?: Prisma.StringNullableFilter<"CallLog"> | string | null
   userAgent?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  isMember?: Prisma.BoolFilter<"CallLog"> | boolean
+  memberId?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberName?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberPhone?: Prisma.StringNullableFilter<"CallLog"> | string | null
+  memberTier?: Prisma.StringNullableFilter<"CallLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CallLog"> | Date | string
 }, "id">
 
@@ -285,6 +335,11 @@ export type CallLogOrderByWithAggregationInput = {
   sourceComponent?: Prisma.SortOrderInput | Prisma.SortOrder
   callerIp?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  isMember?: Prisma.SortOrder
+  memberId?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberName?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  memberTier?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CallLogCountOrderByAggregateInput
   _max?: Prisma.CallLogMaxOrderByAggregateInput
@@ -306,6 +361,11 @@ export type CallLogScalarWhereWithAggregatesInput = {
   sourceComponent?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
   callerIp?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
+  isMember?: Prisma.BoolWithAggregatesFilter<"CallLog"> | boolean
+  memberId?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
+  memberName?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
+  memberPhone?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
+  memberTier?: Prisma.StringNullableWithAggregatesFilter<"CallLog"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CallLog"> | Date | string
 }
 
@@ -321,6 +381,11 @@ export type CallLogCreateInput = {
   sourceComponent?: string | null
   callerIp?: string | null
   userAgent?: string | null
+  isMember?: boolean
+  memberId?: string | null
+  memberName?: string | null
+  memberPhone?: string | null
+  memberTier?: string | null
   createdAt?: Date | string
 }
 
@@ -336,6 +401,11 @@ export type CallLogUncheckedCreateInput = {
   sourceComponent?: string | null
   callerIp?: string | null
   userAgent?: string | null
+  isMember?: boolean
+  memberId?: string | null
+  memberName?: string | null
+  memberPhone?: string | null
+  memberTier?: string | null
   createdAt?: Date | string
 }
 
@@ -351,6 +421,11 @@ export type CallLogUpdateInput = {
   sourceComponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   callerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMember?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberTier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -366,6 +441,11 @@ export type CallLogUncheckedUpdateInput = {
   sourceComponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   callerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMember?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberTier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -381,6 +461,11 @@ export type CallLogCreateManyInput = {
   sourceComponent?: string | null
   callerIp?: string | null
   userAgent?: string | null
+  isMember?: boolean
+  memberId?: string | null
+  memberName?: string | null
+  memberPhone?: string | null
+  memberTier?: string | null
   createdAt?: Date | string
 }
 
@@ -396,6 +481,11 @@ export type CallLogUpdateManyMutationInput = {
   sourceComponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   callerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMember?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberTier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -411,6 +501,11 @@ export type CallLogUncheckedUpdateManyInput = {
   sourceComponent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   callerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isMember?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memberTier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -426,6 +521,11 @@ export type CallLogCountOrderByAggregateInput = {
   sourceComponent?: Prisma.SortOrder
   callerIp?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  isMember?: Prisma.SortOrder
+  memberId?: Prisma.SortOrder
+  memberName?: Prisma.SortOrder
+  memberPhone?: Prisma.SortOrder
+  memberTier?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -441,6 +541,11 @@ export type CallLogMaxOrderByAggregateInput = {
   sourceComponent?: Prisma.SortOrder
   callerIp?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  isMember?: Prisma.SortOrder
+  memberId?: Prisma.SortOrder
+  memberName?: Prisma.SortOrder
+  memberPhone?: Prisma.SortOrder
+  memberTier?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -456,6 +561,11 @@ export type CallLogMinOrderByAggregateInput = {
   sourceComponent?: Prisma.SortOrder
   callerIp?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  isMember?: Prisma.SortOrder
+  memberId?: Prisma.SortOrder
+  memberName?: Prisma.SortOrder
+  memberPhone?: Prisma.SortOrder
+  memberTier?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -473,6 +583,11 @@ export type CallLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   sourceComponent?: boolean
   callerIp?: boolean
   userAgent?: boolean
+  isMember?: boolean
+  memberId?: boolean
+  memberName?: boolean
+  memberPhone?: boolean
+  memberTier?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["callLog"]>
 
@@ -488,6 +603,11 @@ export type CallLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   sourceComponent?: boolean
   callerIp?: boolean
   userAgent?: boolean
+  isMember?: boolean
+  memberId?: boolean
+  memberName?: boolean
+  memberPhone?: boolean
+  memberTier?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["callLog"]>
 
@@ -503,6 +623,11 @@ export type CallLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   sourceComponent?: boolean
   callerIp?: boolean
   userAgent?: boolean
+  isMember?: boolean
+  memberId?: boolean
+  memberName?: boolean
+  memberPhone?: boolean
+  memberTier?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["callLog"]>
 
@@ -518,10 +643,15 @@ export type CallLogSelectScalar = {
   sourceComponent?: boolean
   callerIp?: boolean
   userAgent?: boolean
+  isMember?: boolean
+  memberId?: boolean
+  memberName?: boolean
+  memberPhone?: boolean
+  memberTier?: boolean
   createdAt?: boolean
 }
 
-export type CallLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entityType" | "entityId" | "entityName" | "entitySlug" | "phoneNumber" | "phoneType" | "sourcePage" | "sourceComponent" | "callerIp" | "userAgent" | "createdAt", ExtArgs["result"]["callLog"]>
+export type CallLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entityType" | "entityId" | "entityName" | "entitySlug" | "phoneNumber" | "phoneType" | "sourcePage" | "sourceComponent" | "callerIp" | "userAgent" | "isMember" | "memberId" | "memberName" | "memberPhone" | "memberTier" | "createdAt", ExtArgs["result"]["callLog"]>
 
 export type $CallLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CallLog"
@@ -538,6 +668,11 @@ export type $CallLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     sourceComponent: string | null
     callerIp: string | null
     userAgent: string | null
+    isMember: boolean
+    memberId: string | null
+    memberName: string | null
+    memberPhone: string | null
+    memberTier: string | null
     createdAt: Date
   }, ExtArgs["result"]["callLog"]>
   composites: {}
@@ -973,6 +1108,11 @@ export interface CallLogFieldRefs {
   readonly sourceComponent: Prisma.FieldRef<"CallLog", 'String'>
   readonly callerIp: Prisma.FieldRef<"CallLog", 'String'>
   readonly userAgent: Prisma.FieldRef<"CallLog", 'String'>
+  readonly isMember: Prisma.FieldRef<"CallLog", 'Boolean'>
+  readonly memberId: Prisma.FieldRef<"CallLog", 'String'>
+  readonly memberName: Prisma.FieldRef<"CallLog", 'String'>
+  readonly memberPhone: Prisma.FieldRef<"CallLog", 'String'>
+  readonly memberTier: Prisma.FieldRef<"CallLog", 'String'>
   readonly createdAt: Prisma.FieldRef<"CallLog", 'DateTime'>
 }
     

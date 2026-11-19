@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { callLogSchema } from "@/lib/validations/callTracking";
+import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 
 export const runtime = "nodejs";
@@ -40,6 +41,48 @@ export async function POST(request: NextRequest) {
       null;
     const userAgent = request.headers.get("user-agent") || null;
 
+    // Detect if caller is a registered Health Club member
+    const session = await getSessionUser();
+    let isMember = false;
+    let memberId: string | null = null;
+    let memberName: string | null = null;
+    let memberPhone: string | null = null;
+    let memberTier: string | null = null;
+
+    if (session && session.userId && session.role === "user") {
+      try {
+        const member = await prisma.member.findUnique({
+          where: { id: session.userId },
+          select: { id: true, name: true, phone: true, tier: true },
+        });
+        if (member) {
+          isMember = true;
+          memberId = member.id;
+          memberName = member.name;
+          memberPhone = member.phone;
+          memberTier = member.tier;
+        }
+      } catch (err) {
+        logger.warn("[CALL_TRACKING_API] Failed to fetch caller member details:", err);
+      }
+    } else if (data.memberId) {
+      try {
+        const member = await prisma.member.findUnique({
+          where: { id: data.memberId },
+          select: { id: true, name: true, phone: true, tier: true },
+        });
+        if (member) {
+          isMember = true;
+          memberId = member.id;
+          memberName = member.name;
+          memberPhone = member.phone;
+          memberTier = member.tier;
+        }
+      } catch {
+        // silent fallback
+      }
+    }
+
     await prisma.callLog.create({
       data: {
         entityType: data.entityType,
@@ -52,6 +95,11 @@ export async function POST(request: NextRequest) {
         sourceComponent: data.sourceComponent || null,
         callerIp: ip ? ip.slice(0, 45) : null,
         userAgent: userAgent ? userAgent.slice(0, 255) : null,
+        isMember,
+        memberId,
+        memberName,
+        memberPhone,
+        memberTier,
       },
     });
 

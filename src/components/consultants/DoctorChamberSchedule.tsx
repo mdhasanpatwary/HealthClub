@@ -16,6 +16,7 @@ import { DoctorAvailabilityBadge } from "@/components/ui/doctors/DoctorAvailabil
 import {
   getDoctorChambers,
   parseChamberPhones,
+  formatDialablePhone,
   type DoctorChamberItem,
 } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
@@ -244,7 +245,7 @@ function ChamberScheduleItem({
             {phoneNumbers.map((phone, pIdx) => (
               <a
                 key={pIdx}
-                href={`tel:${phone.replace(/\s+/g, "")}`}
+                href={`tel:${formatDialablePhone(phone)}`}
                 onClick={() => {
                   trackCallClick({
                     entityType: "doctor",

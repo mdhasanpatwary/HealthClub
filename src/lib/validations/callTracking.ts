@@ -17,6 +17,11 @@ export const callLogSchema = z.object({
   phoneType: z.enum(callPhoneTypes).optional().default("serial"),
   sourcePage: z.string().trim().max(500).optional().nullable(),
   sourceComponent: z.string().trim().max(100).optional().nullable(),
+  isMember: z.boolean().optional(),
+  memberId: z.string().trim().max(100).optional().nullable(),
+  memberName: z.string().trim().max(200).optional().nullable(),
+  memberPhone: z.string().trim().max(50).optional().nullable(),
+  memberTier: z.string().trim().max(50).optional().nullable(),
 });
 
 export type CallLogInput = z.infer<typeof callLogSchema>;

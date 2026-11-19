@@ -18,6 +18,11 @@ export interface CallLogItem {
   sourceComponent: string | null;
   callerIp: string | null;
   userAgent: string | null;
+  isMember: boolean;
+  memberId: string | null;
+  memberName: string | null;
+  memberPhone: string | null;
+  memberTier: string | null;
   createdAt: string;
 }
 
@@ -40,11 +45,14 @@ export interface CallTrackingStats {
   todayCalls: number;
   weekCalls: number;
   monthCalls: number;
+  memberCalls: number;
+  guestCalls: number;
 }
 
 export interface GetCallLogsParams {
   entityType?: string; // 'all' | 'doctor' | 'diagnostic' | 'hospital'
   period?: string; // 'today' | 'week' | 'month' | 'all'
+  memberFilter?: string; // 'all' | 'member' | 'guest'
   search?: string;
   page?: number;
   pageSize?: number;
@@ -80,6 +88,31 @@ export async function recordCallLogAction(rawInput: CallLogInput) {
     }
 
     const data = validation.data;
+    const session = await getSessionUser();
+    let isMember = false;
+    let memberId: string | null = null;
+    let memberName: string | null = null;
+    let memberPhone: string | null = null;
+    let memberTier: string | null = null;
+
+    if (session && session.userId && session.role === "user") {
+      try {
+        const member = await prisma.member.findUnique({
+          where: { id: session.userId },
+          select: { id: true, name: true, phone: true, tier: true },
+        });
+        if (member) {
+          isMember = true;
+          memberId = member.id;
+          memberName = member.name;
+          memberPhone = member.phone;
+          memberTier = member.tier;
+        }
+      } catch {
+        // silent
+      }
+    }
+
     const log = await prisma.callLog.create({
       data: {
         entityType: data.entityType,
@@ -90,6 +123,11 @@ export async function recordCallLogAction(rawInput: CallLogInput) {
         phoneType: data.phoneType || "serial",
         sourcePage: data.sourcePage || null,
         sourceComponent: data.sourceComponent || null,
+        isMember,
+        memberId,
+        memberName,
+        memberPhone,
+        memberTier,
       },
     });
 
@@ -127,6 +165,7 @@ export async function getCallTrackingStatsAction(): Promise<{
       todayCalls,
       weekCalls,
       monthCalls,
+      memberCalls,
     ] = await Promise.all([
       prisma.callLog.count(),
       prisma.callLog.count({ where: { entityType: "doctor" } }),
@@ -135,7 +174,10 @@ export async function getCallTrackingStatsAction(): Promise<{
       prisma.callLog.count({ where: { createdAt: { gte: todayStart } } }),
       prisma.callLog.count({ where: { createdAt: { gte: weekStart } } }),
       prisma.callLog.count({ where: { createdAt: { gte: monthStart } } }),
+      prisma.callLog.count({ where: { isMember: true } }),
     ]);
+
+    const guestCalls = Math.max(0, totalCalls - memberCalls);
 
     return {
       success: true,
@@ -147,6 +189,8 @@ export async function getCallTrackingStatsAction(): Promise<{
         todayCalls,
         weekCalls,
         monthCalls,
+        memberCalls,
+        guestCalls,
       },
     };
   } catch (error) {
@@ -276,12 +320,21 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
       where.createdAt = { gte: startDate };
     }
 
+    if (params?.memberFilter === "member") {
+      where.isMember = true;
+    } else if (params?.memberFilter === "guest") {
+      where.isMember = false;
+    }
+
     if (params?.search && params.search.trim()) {
       const q = params.search.trim();
       where.OR = [
         { entityName: { contains: q, mode: "insensitive" } },
         { phoneNumber: { contains: q, mode: "insensitive" } },
         { sourcePage: { contains: q, mode: "insensitive" } },
+        { memberName: { contains: q, mode: "insensitive" } },
+        { memberPhone: { contains: q, mode: "insensitive" } },
+        { memberId: { contains: q, mode: "insensitive" } },
       ];
     }
 

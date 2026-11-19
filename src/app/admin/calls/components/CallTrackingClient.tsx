@@ -56,6 +56,7 @@ export function CallTrackingClient({
   const [logSearch, setLogSearch] = useState("");
   const [logEntityType, setLogEntityType] = useState("all");
   const [logPeriod, setLogPeriod] = useState("all");
+  const [logMemberFilter, setLogMemberFilter] = useState("all");
 
   // Fetch updated leaderboard
   const fetchLeaderboard = useCallback(async () => {
@@ -78,6 +79,7 @@ export function CallTrackingClient({
         search: logSearch,
         entityType: logEntityType,
         period: logPeriod,
+        memberFilter: logMemberFilter,
       });
 
       if (res.success) {
@@ -89,7 +91,7 @@ export function CallTrackingClient({
     } finally {
       setLoading(false);
     }
-  }, [logSearch, logEntityType, logPeriod]);
+  }, [logSearch, logEntityType, logPeriod, logMemberFilter]);
 
   // Full refresh
   const handleFullRefresh = async () => {
@@ -214,6 +216,8 @@ export function CallTrackingClient({
         onEntityTypeChange={setLogEntityType}
         period={logPeriod}
         onPeriodChange={setLogPeriod}
+        memberFilter={logMemberFilter}
+        onMemberFilterChange={setLogMemberFilter}
       />
     </div>
   );

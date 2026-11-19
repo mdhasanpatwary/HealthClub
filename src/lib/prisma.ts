@@ -32,13 +32,13 @@ const maxPoolSize = process.env.PG_MAX_POOL_SIZE
   : 10;
 
 // Connection timeout:
-// 60s during build (SSG headroom) and 4s during serverless runtime.
-// Failing fast (4s) prevents serverless executions from hanging until Vercel 10-15s timeout / 504 Gateway Timeout.
+// 60s during build (SSG headroom) and 8s during runtime.
+// Prevents connection timeouts during cross-region TLS handshakes while failing well within Vercel execution limits.
 const connectionTimeoutMillis = process.env.PG_CONNECTION_TIMEOUT_MS
   ? parseInt(process.env.PG_CONNECTION_TIMEOUT_MS, 10)
   : isBuild
   ? 60_000
-  : 4_000;
+  : 8_000;
 
 // Idle timeout:
 // 60s during build preserves warm TLS connections across static page generations; 20s in runtime.
@@ -103,11 +103,17 @@ const createPrismaClient = () => {
   });
 };
 
-export const prisma = globalWithKey.prisma ?? createPrismaClient();
+// In development, always instantiate fresh PrismaClient wrapper on hot-reload so schema changes
+// (prisma generate) are picked up immediately without restarting the dev server.
+// Database connection pooling is managed safely via the persistent globalWithKey.pool.
+export const prisma =
+  isProduction && globalWithKey.prisma
+    ? globalWithKey.prisma
+    : createPrismaClient();
 
-// Always preserve prisma instance on global to prevent duplicate PrismaClient instances
-// across warm container invocations in both development and production serverless runtimes.
-globalWithKey.prisma = prisma;
+if (isProduction) {
+  globalWithKey.prisma = prisma;
+}
 
 /**
  * Executes a database operation with automatic retry on transient connection timeouts.
