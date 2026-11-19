@@ -5,7 +5,7 @@ import { cache } from "react";
 import { logger } from "@/lib/logger";
 import { AdminRole } from "@/services/db";
 
-function getSessionSecret(): Uint8Array {
+export function getSessionSecret(): Uint8Array {
   const secret = process.env.SESSION_SECRET;
   if (!secret) {
     if (process.env.NODE_ENV === "production") {

@@ -4,8 +4,18 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { hospitalBillSchema, HospitalBillInput } from "@/lib/validations/hospitalBill";
+
+function revalidateHospitalBillCaches() {
+  try {
+    invalidateMemoryCacheByTag("admin-stats");
+    updateTag("admin-stats");
+  } catch (err) {
+    logger.warn("Failed to invalidate admin-stats cache tag:", err);
+  }
+}
 
 export interface HospitalBillRecord {
   id: string;
@@ -240,6 +250,7 @@ export async function createHospitalBillAction(input: HospitalBillInput) {
 
     revalidatePath("/admin/hospital-bills");
     revalidatePath("/admin");
+    revalidateHospitalBillCaches();
 
     return {
       success: true,
@@ -298,6 +309,7 @@ export async function updateHospitalBillAction(id: string, input: HospitalBillIn
 
     revalidatePath("/admin/hospital-bills");
     revalidatePath("/admin");
+    revalidateHospitalBillCaches();
 
     return {
       success: true,
@@ -332,6 +344,7 @@ export async function deleteHospitalBillAction(id: string) {
 
     revalidatePath("/admin/hospital-bills");
     revalidatePath("/admin");
+    revalidateHospitalBillCaches();
 
     return { success: true };
   } catch (error) {

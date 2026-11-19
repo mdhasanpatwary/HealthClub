@@ -26,6 +26,8 @@ const MEMBER_SESSION_SELECT = {
   lastLoginAt: true,
   lastActiveAt: true,
   loginCount: true,
+  authProvider: true,
+  lastLoginMethod: true,
 } as const;
 
 const MEMBER_AUTH_SELECT = {
@@ -58,6 +60,8 @@ function toSafeMember(m: {
     lastLoginAt: m.lastLoginAt ? (m.lastLoginAt instanceof Date ? m.lastLoginAt.toISOString() : String(m.lastLoginAt)) : undefined,
     lastActiveAt: m.lastActiveAt ? (m.lastActiveAt instanceof Date ? m.lastActiveAt.toISOString() : String(m.lastActiveAt)) : undefined,
     loginCount: typeof m.loginCount === "number" ? m.loginCount : 0,
+    authProvider: ((m as { authProvider?: string | null }).authProvider as Member["authProvider"]) || "credentials",
+    lastLoginMethod: ((m as { lastLoginMethod?: string | null }).lastLoginMethod as Member["lastLoginMethod"]) || "credentials",
   } as Member;
 }
 
@@ -133,6 +137,7 @@ export async function loginMemberAction(
         lastLoginAt: now,
         lastActiveAt: now,
         loginCount: { increment: 1 },
+        lastLoginMethod: "credentials",
       },
     }).catch((err) => {
       logger.warn(`Failed to update lastLoginAt for member ${m.id}:`, err);

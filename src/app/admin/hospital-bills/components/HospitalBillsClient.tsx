@@ -115,6 +115,7 @@ export function HospitalBillsClient({
       if (res.success) {
         toast.success("বিল এন্ট্রি সফলভাবে মুছে ফেলা হয়েছে।");
         fetchBills(currentPage, selectedPartner, selectedMonth);
+        window.dispatchEvent(new Event("admin-data-change"));
       } else {
         toast.error(res.error || "মুছে ফেলা সম্ভব হয়নি।");
       }
@@ -192,7 +193,10 @@ export function HospitalBillsClient({
           setIsDialogOpen(false);
           setEditingBill(null);
         }}
-        onSuccess={() => fetchBills(currentPage, selectedPartner, selectedMonth)}
+        onSuccess={() => {
+          fetchBills(currentPage, selectedPartner, selectedMonth);
+          window.dispatchEvent(new Event("admin-data-change"));
+        }}
         initialData={editingBill}
         partners={partners}
       />

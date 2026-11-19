@@ -24,6 +24,8 @@ export const MEMBER_SELECT_FIELDS = {
   lastLoginAt: true,
   lastActiveAt: true,
   loginCount: true,
+  authProvider: true,
+  lastLoginMethod: true,
 } as const;
 
 export const MEMBER_DETAIL_SELECT_FIELDS = {
@@ -69,5 +71,7 @@ export function mapPrismaMember(m: PrismaMemberRecord): Member {
     lastActiveAt: (m as { lastActiveAt?: Date | null }).lastActiveAt ? (m as { lastActiveAt?: Date | null }).lastActiveAt!.toISOString() : undefined,
     loginCount: (m as { loginCount?: number | null }).loginCount ?? 0,
     discountAmount: (m as { discountAmount?: number | null }).discountAmount ?? 0,
+    authProvider: ((m as { authProvider?: string | null }).authProvider as Member["authProvider"]) || "credentials",
+    lastLoginMethod: ((m as { lastLoginMethod?: string | null }).lastLoginMethod as Member["lastLoginMethod"]) || ((m as { authProvider?: string | null }).authProvider as Member["lastLoginMethod"]) || "credentials",
   };
 }

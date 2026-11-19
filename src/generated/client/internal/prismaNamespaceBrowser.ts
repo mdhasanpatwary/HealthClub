@@ -119,7 +119,9 @@ export const MemberScalarFieldEnum = {
   renewalBkashTxnId: 'renewalBkashTxnId',
   lastLoginAt: 'lastLoginAt',
   lastActiveAt: 'lastActiveAt',
-  loginCount: 'loginCount'
+  loginCount: 'loginCount',
+  authProvider: 'authProvider',
+  lastLoginMethod: 'lastLoginMethod'
 } as const
 
 export type MemberScalarFieldEnum = (typeof MemberScalarFieldEnum)[keyof typeof MemberScalarFieldEnum]

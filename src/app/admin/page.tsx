@@ -138,9 +138,12 @@ export default function AdminDashboardPage() {
       description: "অংশীদার হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত কমিশন ও বিল ট্র্যাকিং",
       href: "/admin/hospital-bills",
       icon: Wallet,
-      count: null,
-      countLabel: "বিল এন্ট্রি ও রিপোর্ট",
-      badge: "নতুন",
+      count: stats.hospitalBillsCount ?? 0,
+      countLabel: "টি বিল এন্ট্রি",
+      badge:
+        (stats.hospitalBillsTotalAmount ?? 0) > 0
+          ? `৳${toBanglaNums(stats.hospitalBillsTotalAmount?.toLocaleString("en-US"))}`
+          : null,
       badgeColor: "emerald",
       color: "emerald",
     },
@@ -149,9 +152,12 @@ export default function AdminDashboardPage() {
       description: "ডাক্তার, ডায়াগনস্টিক ও হাসপাতাল ওয়েবসাইট থেকে কতগুলো কল পেলেন তার হিসাব",
       href: "/admin/calls",
       icon: PhoneCall,
-      count: null,
-      countLabel: "লিডারবোর্ড ও কল লগ",
-      badge: "নতুন",
+      count: stats.callLogsCount ?? 0,
+      countLabel: "টি কল ট্র্যাকড",
+      badge:
+        (stats.todayCallsCount ?? 0) > 0
+          ? `${toBanglaNums(stats.todayCallsCount ?? 0)}টি আজ`
+          : null,
       badgeColor: "indigo",
       color: "indigo",
     },

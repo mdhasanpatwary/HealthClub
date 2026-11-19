@@ -7457,3 +7457,41 @@ This roadmap outlines the strategic localized content cluster required to achiev
 
 
 
+
+
+---
+
+## 🔐 Phase 61: Native Next.js Google OAuth 2.0 Login & Registration (TODO-607 to TODO-612)
+
+- [x] **TODO-607**: **Environment Variable Definitions & Google OAuth Helper Utilities**
+  - **Files**: `src/lib/googleAuth.ts` (198 lines), `src/lib/session.ts` (314 lines), `.env.example`
+  - **Details**: Built production-ready OAuth 2.0 utility suite with dynamic redirect URL computation supporting localhost and production domains, CSRF state generation, authorization code exchange with Google token endpoints, OpenID Connect UserInfo fetching, and short-lived (15-minute) tamper-proof JWT signing (`createPendingGoogleToken`, `verifyPendingGoogleToken`) via `jose` and `getSessionSecret` for new user onboarding.
+
+- [x] **TODO-608**: **Google OAuth Route Handlers**
+  - **Files**: `src/app/api/auth/google/route.ts` (39 lines), `src/app/api/auth/google/callback/route.ts` (157 lines)
+  - **Details**: Implemented initiation and callback handlers. `/api/auth/google` creates secure `hc_oauth_state` HttpOnly cookie and redirects to Google Consent. `/api/auth/google/callback` validates CSRF token, exchanges code for access tokens, fetches verified email and profile, guards against admin accounts, logs in existing members with JWT cookie (`setSessionUser`), and redirects new signups to `/register/google-complete` with pending token.
+
+- [x] **TODO-609**: **Server Action for Completing Google Registration**
+  - **Files**: `src/app/actions/googleAuthActions.ts` (253 lines)
+  - **Details**: Created `getPendingGoogleUserAction` and `completeGoogleRegistrationAction`. Enforces Bangladeshi 11-digit mobile validation (`01XXXXXXXXX`), checks duplicates in admin and member records, creates unique member IDs (`HC-${year}-${rand}`), auto-hashes secure fallback password, activates free tier (50-year lifetime validity) or queues premium tier, creates `jose` session, triggers non-blocking welcome emails, and updates admin stats tags.
+
+- [x] **TODO-610**: **Reusable Google Auth Button & Login/Register Integration**
+  - **Files**: `src/components/auth/GoogleAuthButton.tsx` (72 lines), `src/app/login/page.tsx` (223 lines), `src/app/register/page.tsx` (435 lines)
+  - **Details**: Built high-converting `<GoogleAuthButton />` with official 4-color Google SVG icon, accessible labels, loading spinners, and dark mode support. Integrated into login and registration pages with visual dividers ("অথবা পাসওয়ার্ড দিয়ে" / "অথবা ম্যানুয়ালি ফর্ম পূরণ করুন") and toast error handlers.
+
+- [x] **TODO-611**: **Dedicated Google Complete Registration Page**
+  - **Files**: `src/app/register/google-complete/page.tsx` (380 lines), `src/app/register/google-complete/layout.tsx` (18 lines)
+  - **Details**: Built user-friendly onboarding screen displaying user's Google avatar, name, and verified email badge (`Google Verified`). Requires only mandatory mobile number (`01XXXXXXXXX`), plan selector (Free ৳০ vs. Premium ৳৫০০), collapsible optional profile fields, and instant membership card activation. Configured `robots: { index: false, follow: false }` to prevent search engine indexing.
+
+- [x] **TODO-612**: **Quality Assurance & Verification**
+  - **Files**: All modified files verified
+  - **Details**: Executed `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), verified that all modified and newly created files are strictly under 500 lines, documented required environment variables in `.env.example`, and safely synchronized documentation.
+
+
+---
+
+## 🛡️ Phase 62: Admin Member Table Auth Provider & Login Method Badges (TODO-613)
+
+- [x] **TODO-613**: **Admin Member Table Auth Provider & Login Method Tracking (Google vs Manual)**
+  - **Files**: `prisma/schema.prisma` (599 lines), `src/services/db.ts` (349 lines), `src/lib/memberFormat.ts` (77 lines), `src/app/actions/memberAuthActions.ts` (230 lines), `src/app/actions/googleAuthActions.ts` (255 lines), `src/app/actions/memberActions.ts` (461 lines), `src/app/api/auth/google/callback/route.ts` (158 lines), `src/app/admin/components/MembersTab.tsx` (409 lines), `src/app/admin/components/MemberDetailsDialog.tsx` (481 lines)
+  - **Details**: Added `auth_provider` and `last_login_method` database columns and Prisma fields. Automatically tracks whether a member signed up or logged in via Google OAuth or manually with credentials (phone/password). Rendered high-contrast visual badges in the Admin Members Table: an official multi-color Google SVG badge `Google` for Google users, and a sleek `ম্যানুয়াল` badge for phone/password users. Added detailed authentication method card in `MemberDetailsDialog` and added `Login Method` to CSV exports. Verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and all files strictly <500 lines.

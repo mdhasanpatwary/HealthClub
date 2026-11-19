@@ -156,6 +156,8 @@ export async function addMemberAction(
           profilePictureUrl: (await ensureStorageUrl(member.profilePictureUrl, "members", newId)) || null,
           emailVerified: true,
           discountAmount: member.discountAmount ?? 0,
+          authProvider: "credentials",
+          lastLoginMethod: "credentials",
         },
       });
 
@@ -225,6 +227,8 @@ export async function addMemberAction(
         profilePictureUrl: finalProfilePicture,
         emailVerified: true,
         discountAmount: 0,
+        authProvider: "credentials",
+        lastLoginMethod: "credentials",
         lastLoginAt: joined,
         lastActiveAt: joined,
         loginCount: 1,

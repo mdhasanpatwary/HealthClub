@@ -108,4 +108,19 @@
 
 > ✅ **Phase 60 Complete**: All 4 universal hreflang propagation and cross-directory SEO authority tasks (TODO-603 to TODO-606: universal `buildCanonicalAlternates` helper with 100% propagation across all 34 public routes, feed syndication linkage in `llms.txt` / `llms-full.txt`, symptom-to-department bidirectional cross-linking `<DepartmentRelatedSymptoms>`, and doctor & hospital image semantic bilingual alt text optimization) have been successfully implemented, verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), all files strictly <500 lines, and archived in [todo-completed.md](todo-completed.md).
 
+---
+
+## 🔐 Phase 61: Native Next.js Google OAuth 2.0 Login & Registration (TODO-607 to TODO-612)
+
+> ✅ **Phase 61 Complete**: All 6 Google OAuth login and registration tasks (TODO-607 to TODO-612: OAuth helpers & pending token signing `googleAuth.ts`, route handlers `/api/auth/google` and `/api/auth/google/callback`, Server Action `completeGoogleRegistrationAction`, reusable `<GoogleAuthButton />`, login & registration page integration, and dedicated onboarding flow `/register/google-complete`) have been successfully implemented, verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), all files strictly <500 lines, and archived in [todo-completed.md](todo-completed.md).
+
+---
+
+## 🛡️ Phase 62: Admin Member Table Auth Provider & Login Method Badges (TODO-613)
+
+> ✅ **Phase 62 Complete**: Successfully added `auth_provider` and `last_login_method` tracking in database & Prisma, updated auth actions to record login origin (`google` vs `credentials`), added Google multi-color badge & Manual badge in Admin Members Table (`MembersTab.tsx`), integrated auth method row in `MemberDetailsDialog.tsx`, and included `Login Method` in CSV report exports. Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+
+
+
 

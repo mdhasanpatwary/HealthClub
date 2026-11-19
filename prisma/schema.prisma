@@ -36,6 +36,8 @@ model Member {
   lastLoginAt       DateTime?     @map("last_login_at") @db.Timestamptz
   lastActiveAt      DateTime?     @map("last_active_at") @db.Timestamptz
   loginCount        Int           @default(0) @map("login_count")
+  authProvider      String?       @default("credentials") @map("auth_provider")
+  lastLoginMethod   String?       @default("credentials") @map("last_login_method")
   transactions      Transaction[]
   notifications     MemberNotification[]
   reviews           Review[]

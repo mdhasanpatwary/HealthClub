@@ -6,8 +6,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  Heart, User, Phone, Lock, MapPin, Calendar, Briefcase,
-  ArrowRight, Sparkles, Check, Crown
+  Heart,
+  User,
+  Phone,
+  Lock,
+  MapPin,
+  Calendar,
+  Briefcase,
+  ArrowRight,
+  Sparkles,
+  Crown,
 } from "lucide-react";
 import { addMemberAction } from "@/app/actions/memberActions";
 import {
@@ -21,6 +29,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { authStore } from "@/services/authStore";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import WhatsAppAssistanceCard from "@/components/common/WhatsAppAssistanceCard";
 
 function RegisterForm() {
@@ -42,7 +51,7 @@ function RegisterForm() {
       phone: "",
       email: "",
       password: "",
-      tier: (isPremiumParam ? "premium" : "free"),
+      tier: isPremiumParam ? "premium" : "free",
       address: "",
       birthDate: "",
       profession: "",
@@ -55,6 +64,15 @@ function RegisterForm() {
   const [showMoreDetails, setShowMoreDetails] = useState(false);
 
   useEffect(() => {
+    const error = searchParams.get("error");
+    if (error === "google_not_configured") {
+      toast.warning("গুগল অথেনটিকেশন এখনও কনফিগার করা হয়নি। নিচের ফর্মটি পূরণ করে রেজিস্ট্রেশন করুন।");
+    } else if (error === "google_cancelled") {
+      toast.info("গুগল রেজিস্ট্রেশন বাতিল করা হয়েছে।");
+    } else if (error === "state_mismatch" || error === "token_exchange_failed" || error === "user_info_failed") {
+      toast.error("গুগল অথেনটিকেশনে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+    }
+
     const currentUser = authStore.getCurrentUser();
     if (currentUser) {
       if (isPremiumParam && currentUser.tier?.toLowerCase() !== "premium") {
@@ -65,7 +83,7 @@ function RegisterForm() {
       return;
     }
     setValue("tier", isPremiumParam ? "premium" : "free", { shouldValidate: true });
-  }, [isPremiumParam, router, setValue]);
+  }, [isPremiumParam, router, searchParams, setValue]);
 
   const onSubmit = async (data: MemberRegistrationInput) => {
     try {
@@ -95,17 +113,15 @@ function RegisterForm() {
   const isPremiumSelected = selectedTier === "premium";
 
   return (
-    <div className="relative bg-background/95 dark:bg-slate-900/95 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full max-w-xl">
+    <div className="relative bg-background/95 dark:bg-slate-900/95 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full">
       {/* Top accent */}
       <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent" />
 
-      <div className="p-6 sm:p-10 space-y-5">
-        {/* Logo & Title */}
-        <div className="text-center space-y-2">
+      <div className="p-6 sm:p-8 space-y-4">
+        {/* Header */}
+        <div className="text-center space-y-1.5">
           <Link prefetch={false} href="/" className="inline-flex items-center justify-center space-x-2 group">
-            <div className="relative">
-              <Heart className="h-7 w-7 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
-            </div>
+            <Heart className="h-7 w-7 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
             <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
               হেলথ <span className="gradient-text">ক্লাব</span>
             </span>
@@ -113,88 +129,70 @@ function RegisterForm() {
           <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
             নতুন সদস্য নিবন্ধন
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             মাত্র ৩০ সেকেন্ডে তৈরি করুন আপনার ডিজিটাল মেম্বারশিপ কার্ড
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
-            <Sparkles className="h-3 w-3 text-emerald-600" />
-            <span>আজীবন ১০০% ফ্রি • কোনো রিনিউয়াল ফি বা গোপন চার্জ নেই</span>
+        </div>
+
+        {/* 1-Click Fast Google Sign Up */}
+        <div className="space-y-3 pt-1">
+          <GoogleAuthButton
+            variant="register"
+            plan={isPremiumSelected ? "premium" : "free"}
+            redirect={isPremiumSelected ? "/dashboard/upgrade" : "/dashboard"}
+          />
+          <div className="relative flex items-center justify-center">
+            <div className="border-t border-border/70 w-full" />
+            <span className="bg-background dark:bg-slate-900 px-3 text-[11px] uppercase tracking-wider text-muted-foreground font-medium shrink-0">
+              অথবা মোবাইল নম্বর দিয়ে
+            </span>
+            <div className="border-t border-border/70 w-full" />
           </div>
         </div>
 
-        {/* Single Plan Card — Shows only the requested plan to eliminate confusion */}
-        {!isPremiumSelected ? (
-          <div className="relative p-4 rounded-2xl border-2 border-primary bg-primary/5 dark:bg-primary/10 shadow-xs space-y-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-bold text-secondary dark:text-white">ফ্রি ডিজিটাল কার্ড</p>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">আজীবন ফ্রি</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">৳০ / কোনো ফি নেই</span>
-                  </div>
-                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% মেম্বার ছাড় • আজীবন কোনো রিনিউয়াল ফি লাগবে না</p>
-                </div>
-              </div>
-              <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-xs">
-                <Check className="h-3.5 w-3.5 text-white" />
-              </div>
+        {/* Compact 2-Pill Plan Switcher */}
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-muted/60 dark:bg-slate-800/60 border border-border/60">
+          <button
+            type="button"
+            onClick={() => setValue("tier", "free")}
+            className={`flex flex-col items-center justify-center py-2 px-3 rounded-xl text-center transition-all cursor-pointer ${
+              !isPremiumSelected
+                ? "bg-background dark:bg-slate-900 text-secondary dark:text-white shadow-xs font-bold border border-primary/30"
+                : "text-muted-foreground hover:text-secondary dark:hover:text-white font-medium"
+            }`}
+          >
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs">ফ্রি ডিজিটাল কার্ড</span>
+              {!isPremiumSelected && (
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              )}
             </div>
-            <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
-              <span className="text-emerald-700 dark:text-emerald-400 font-medium">✓ সম্পূর্ণ নিঃশর্ত ফ্রি • আজীবন কোনো নবায়ন বা রিনিউ ফি নেই</span>
-              <Link
-                prefetch={false}
-                href="/register?plan=premium"
-                className="text-amber-600 dark:text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
-              >
-                <span>১৫-৩০% সর্বোচ্চ ছাড় চান? মাত্র ৳৫০০-তে প্রিমিয়াম নিন</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div className="relative p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/5 dark:bg-amber-500/10 shadow-xs space-y-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Crown className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বারশিপ</p>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">বাৎসরিক মাত্র ৳৫০০</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">পরিবার ও আত্মীয় কভার্ড</span>
-                  </div>
-                  <p className="text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">১৫-৩০% সর্বোচ্চ ছাড় • পরিবার ও যে কোনো আত্মীয়ের বিলে প্রযোজ্য</p>
-                </div>
-              </div>
-              <div className="h-6 w-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-xs">
-                <Check className="h-3.5 w-3.5 text-white" />
-              </div>
-            </div>
+            <span className="text-[10px] text-primary font-bold mt-0.5">৳০ আজীবন ফ্রি (১০-২৫% ছাড়)</span>
+          </button>
 
-            {/* Trust & Guarantee Box */}
-            <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-950 dark:text-amber-200 text-[11px] leading-relaxed">
-              ✓ <strong>নিরাপদ নিশ্চয়তা:</strong> ১টি কার্ডেই নিজের পুরো পরিবার ও যে কোনো আত্মীয়-স্বজনের চিকিৎসা বিলে ছাড়। কোনো অটো-রিনিউয়াল নেই।
+          <button
+            type="button"
+            onClick={() => setValue("tier", "premium")}
+            className={`flex flex-col items-center justify-center py-2 px-3 rounded-xl text-center transition-all cursor-pointer ${
+              isPremiumSelected
+                ? "bg-background dark:bg-slate-900 text-secondary dark:text-white shadow-xs font-bold border border-amber-500/40"
+                : "text-muted-foreground hover:text-secondary dark:hover:text-white font-medium"
+            }`}
+          >
+            <div className="flex items-center gap-1.5">
+              <Crown className="h-3.5 w-3.5 text-amber-500" />
+              <span className="text-xs">প্রিমিয়াম মেম্বারশিপ</span>
+              {isPremiumSelected && (
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+              )}
             </div>
-            <div className="pt-2 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
-              <span>✓ পরবর্তী ধাপে বিকাশ পেমেন্ট সম্পন্ন করতে হবে</span>
-              <Link
-                prefetch={false}
-                href="/register?plan=free"
-                className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
-              >
-                <span>১০০% ফ্রি কার্ড নিতে চান?</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
-        )}
+            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold mt-0.5">৳৫০০ / বছর (১৫-৩০% ছাড়)</span>
+          </button>
+        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5">
+        {/* Clean Manual Form */}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
           {/* Core Essential 1: Name */}
           <div className="space-y-1">
             <label htmlFor="reg-name" className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1.5 cursor-pointer">
@@ -250,18 +248,18 @@ function RegisterForm() {
           </div>
 
           {/* Optional Collapsible Extra Profile Fields */}
-          <div className="pt-1">
+          <div className="pt-0.5">
             <button
               type="button"
               onClick={() => setShowMoreDetails((prev) => !prev)}
               className="text-xs font-semibold text-primary hover:text-primary-dark inline-flex items-center gap-1.5 transition-colors cursor-pointer py-1"
             >
-              <span>{showMoreDetails ? "− অতিরিক্ত তথ্য লুকান" : "+ প্রোফাইল ছবি ও ঠিকানা যোগ করুন (ঐচ্ছিক)"}</span>
+              <span>{showMoreDetails ? "− অতিরিক্ত তথ্য লুকান" : "+ ছবি ও ঠিকানা যোগ করুন (ঐচ্ছিক)"}</span>
             </button>
           </div>
 
           {showMoreDetails && (
-            <div className="space-y-3.5 pt-2 border-t border-border/50 animate-in fade-in duration-200">
+            <div className="space-y-3 pt-2 border-t border-border/50 animate-in fade-in duration-200">
               <Controller
                 name="profilePictureUrl"
                 control={control}
@@ -271,7 +269,7 @@ function RegisterForm() {
                       value={field.value || ""}
                       onChange={field.onChange}
                       onUploadingChange={setIsPhotoUploading}
-                      label="প্রোফাইল ছবি (ঐচ্ছিক - ড্যাশবোর্ড থেকেও দেওয়া যাবে)"
+                      label="প্রোফাইল ছবি (ঐচ্ছিক)"
                       folder="members"
                     />
                   </div>
@@ -347,17 +345,12 @@ function RegisterForm() {
           </Button>
         </form>
 
-        <div className="text-center text-xs text-muted-foreground border-t border-border/60 pt-4">
+        <div className="text-center text-xs text-muted-foreground border-t border-border/60 pt-3">
           ইতিমধ্যে অ্যাকাউন্ট আছে?{" "}
           <Link prefetch={false} href="/login" className="text-primary hover:text-primary-dark font-semibold transition-colors">
-            লগইন করুন
+            লগইন করুন →
           </Link>
         </div>
-
-        <WhatsAppAssistanceCard
-          context="register"
-          variant="compact"
-        />
       </div>
     </div>
   );
@@ -377,33 +370,36 @@ export default function RegisterPage() {
         }}
       />
 
-      <Suspense fallback={
-        <Card className="relative bg-background/90 dark:bg-slate-900/90 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full max-w-xl p-8 sm:p-10 space-y-6 animate-pulse">
-          <div className="text-center space-y-3">
-            <Skeleton className="h-10 w-36 mx-auto rounded-xl" />
-            <Skeleton className="h-6 w-52 mx-auto" />
-            <Skeleton className="h-4 w-72 mx-auto" />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Card className="p-4 border-2 border-border/60 space-y-2">
-              <Skeleton className="h-5 w-5 rounded-md" />
-              <Skeleton className="h-4 w-20" />
+      <div className="relative w-full max-w-lg space-y-4">
+        <Suspense
+          fallback={
+            <Card className="relative bg-background/90 dark:bg-slate-900/90 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full p-8 space-y-6 animate-pulse">
+              <div className="text-center space-y-3">
+                <Skeleton className="h-10 w-36 mx-auto rounded-xl" />
+                <Skeleton className="h-6 w-52 mx-auto" />
+              </div>
+              <Skeleton className="h-11 w-full rounded-2xl" />
+              <div className="space-y-3">
+                <Skeleton className="h-10 w-full rounded-xl" />
+                <Skeleton className="h-10 w-full rounded-xl" />
+                <Skeleton className="h-10 w-full rounded-xl" />
+                <Skeleton className="h-11 w-full rounded-xl mt-3" />
+              </div>
             </Card>
-            <Card className="p-4 border-2 border-border/60 space-y-2">
-              <Skeleton className="h-5 w-5 rounded-md" />
-              <Skeleton className="h-4 w-20" />
-            </Card>
-          </div>
-          <div className="space-y-4">
-            <Skeleton className="h-10 w-full rounded-xl" />
-            <Skeleton className="h-10 w-full rounded-xl" />
-            <Skeleton className="h-10 w-full rounded-xl" />
-            <Skeleton className="h-11 w-full rounded-xl mt-4" />
-          </div>
-        </Card>
-      }>
-        <RegisterForm />
-      </Suspense>
+          }
+        >
+          <RegisterForm />
+        </Suspense>
+
+        {/* WhatsApp Assistance Card comfortably positioned below the card */}
+        <WhatsAppAssistanceCard context="register" variant="compact" />
+
+        {/* Bottom trust badge */}
+        <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
+          <Heart className="h-3 w-3 fill-primary text-primary" />
+          হেলথ ক্লাব — স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী
+        </p>
+      </div>
     </div>
   );
 }

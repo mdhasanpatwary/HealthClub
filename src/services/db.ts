@@ -25,6 +25,8 @@ export interface Member {
   lastLoginAt?: string;
   lastActiveAt?: string;
   loginCount?: number;
+  authProvider?: "google" | "credentials" | "phone";
+  lastLoginMethod?: "google" | "credentials" | "phone";
   role?: string;
   adminRole?: AdminRole;
 }

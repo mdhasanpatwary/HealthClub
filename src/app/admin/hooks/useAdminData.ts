@@ -48,6 +48,10 @@ export function useAdminData() {
     blogPostsCount: 0,
     productsCount: 0,
     staffCount: 0,
+    hospitalBillsCount: 0,
+    hospitalBillsTotalAmount: 0,
+    callLogsCount: 0,
+    todayCallsCount: 0,
     topPartners: [],
   });
 

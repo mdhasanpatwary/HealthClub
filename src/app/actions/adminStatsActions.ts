@@ -45,6 +45,10 @@ const DEFAULT_STATS = {
   blogPostsCount: 0,
   productsCount: 0,
   staffCount: 0,
+  hospitalBillsCount: 0,
+  hospitalBillsTotalAmount: 0,
+  callLogsCount: 0,
+  todayCallsCount: 0,
   topPartners: [] as Array<{ id: string; name: string; totalSaved: number; transactionCount: number }>,
 };
 
@@ -55,6 +59,7 @@ const DEFAULT_STATS = {
  */
 const fetchAdminStatsInternal = async () => {
     const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
     const past30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -99,6 +104,10 @@ const fetchAdminStatsInternal = async () => {
           blog_posts_count: bigint;
           products_count: bigint;
           staff_count: bigint;
+          hospital_bills_count: bigint;
+          hospital_bills_total_amount: bigint;
+          call_logs_count: bigint;
+          today_calls_count: bigint;
         }>
       >`WITH
           m_stats AS (
@@ -177,7 +186,11 @@ const fetchAdminStatsInternal = async () => {
           rev.*,
           (SELECT COUNT(*) FROM blog_posts) AS blog_posts_count,
           (SELECT COUNT(*) FROM products) AS products_count,
-          (SELECT COUNT(*) FROM admin_users) AS staff_count
+          (SELECT COUNT(*) FROM admin_users) AS staff_count,
+          (SELECT COUNT(*) FROM hospital_bills) AS hospital_bills_count,
+          (SELECT COALESCE(SUM(amount), 0) FROM hospital_bills) AS hospital_bills_total_amount,
+          (SELECT COUNT(*) FROM call_logs) AS call_logs_count,
+          (SELECT COUNT(*) FROM call_logs WHERE created_at >= ${todayStart}) AS today_calls_count
         FROM m_stats m, p_stats p, t_stats t, pwa_stats pwa, d_stats d, bd_stats bd, amb_stats amb, rev_stats rev`,
       // 2. Top partners query
       prisma.transaction.groupBy({
@@ -278,12 +291,16 @@ const fetchAdminStatsInternal = async () => {
       blogPostsCount,
       productsCount: Number(row?.products_count ?? 0),
       staffCount: Number(row?.staff_count ?? 0),
+      hospitalBillsCount: Number(row?.hospital_bills_count ?? 0),
+      hospitalBillsTotalAmount: Number(row?.hospital_bills_total_amount ?? 0),
+      callLogsCount: Number(row?.call_logs_count ?? 0),
+      todayCallsCount: Number(row?.today_calls_count ?? 0),
       topPartners,
     };
 };
 
 const getCachedAdminStats = () =>
-  withMemoryCache("admin-stats-v2", fetchAdminStatsInternal, {
+  withMemoryCache("admin-stats-v3", fetchAdminStatsInternal, {
     ttlMs: 2 * 60 * 1000,
     tags: [ADMIN_STATS_TAG],
   });

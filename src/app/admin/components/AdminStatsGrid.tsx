@@ -64,12 +64,11 @@ export interface AdminStatsData {
   blogPostsCount?: number;
   productsCount?: number;
   staffCount?: number;
-  topPartners: Array<{
-    id: string;
-    name: string;
-    totalSaved: number;
-    transactionCount: number;
-  }>;
+  hospitalBillsCount?: number;
+  hospitalBillsTotalAmount?: number;
+  callLogsCount?: number;
+  todayCallsCount?: number;
+  topPartners: Array<{ id: string; name: string; totalSaved: number; transactionCount: number }>;
 }
 
 interface AdminStatsGridProps {

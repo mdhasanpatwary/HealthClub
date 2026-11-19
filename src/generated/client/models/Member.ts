@@ -67,6 +67,8 @@ export type MemberMinAggregateOutputType = {
   lastLoginAt: Date | null
   lastActiveAt: Date | null
   loginCount: number | null
+  authProvider: string | null
+  lastLoginMethod: string | null
 }
 
 export type MemberMaxAggregateOutputType = {
@@ -98,6 +100,8 @@ export type MemberMaxAggregateOutputType = {
   lastLoginAt: Date | null
   lastActiveAt: Date | null
   loginCount: number | null
+  authProvider: string | null
+  lastLoginMethod: string | null
 }
 
 export type MemberCountAggregateOutputType = {
@@ -129,6 +133,8 @@ export type MemberCountAggregateOutputType = {
   lastLoginAt: number
   lastActiveAt: number
   loginCount: number
+  authProvider: number
+  lastLoginMethod: number
   _all: number
 }
 
@@ -174,6 +180,8 @@ export type MemberMinAggregateInputType = {
   lastLoginAt?: true
   lastActiveAt?: true
   loginCount?: true
+  authProvider?: true
+  lastLoginMethod?: true
 }
 
 export type MemberMaxAggregateInputType = {
@@ -205,6 +213,8 @@ export type MemberMaxAggregateInputType = {
   lastLoginAt?: true
   lastActiveAt?: true
   loginCount?: true
+  authProvider?: true
+  lastLoginMethod?: true
 }
 
 export type MemberCountAggregateInputType = {
@@ -236,6 +246,8 @@ export type MemberCountAggregateInputType = {
   lastLoginAt?: true
   lastActiveAt?: true
   loginCount?: true
+  authProvider?: true
+  lastLoginMethod?: true
   _all?: true
 }
 
@@ -354,6 +366,8 @@ export type MemberGroupByOutputType = {
   lastLoginAt: Date | null
   lastActiveAt: Date | null
   loginCount: number
+  authProvider: string | null
+  lastLoginMethod: string | null
   _count: MemberCountAggregateOutputType | null
   _avg: MemberAvgAggregateOutputType | null
   _sum: MemberSumAggregateOutputType | null
@@ -408,6 +422,8 @@ export type MemberWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   lastActiveAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   loginCount?: Prisma.IntFilter<"Member"> | number
+  authProvider?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastLoginMethod?: Prisma.StringNullableFilter<"Member"> | string | null
   transactions?: Prisma.TransactionListRelationFilter
   notifications?: Prisma.MemberNotificationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -442,6 +458,8 @@ export type MemberOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrderInput | Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  authProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   transactions?: Prisma.TransactionOrderByRelationAggregateInput
   notifications?: Prisma.MemberNotificationOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
@@ -479,6 +497,8 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   lastLoginAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   lastActiveAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   loginCount?: Prisma.IntFilter<"Member"> | number
+  authProvider?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastLoginMethod?: Prisma.StringNullableFilter<"Member"> | string | null
   transactions?: Prisma.TransactionListRelationFilter
   notifications?: Prisma.MemberNotificationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
@@ -513,6 +533,8 @@ export type MemberOrderByWithAggregationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrderInput | Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  authProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastLoginMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MemberCountOrderByAggregateInput
   _avg?: Prisma.MemberAvgOrderByAggregateInput
   _max?: Prisma.MemberMaxOrderByAggregateInput
@@ -552,6 +574,8 @@ export type MemberScalarWhereWithAggregatesInput = {
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
   lastActiveAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
   loginCount?: Prisma.IntWithAggregatesFilter<"Member"> | number
+  authProvider?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  lastLoginMethod?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
 }
 
 export type MemberCreateInput = {
@@ -583,6 +607,8 @@ export type MemberCreateInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
@@ -617,6 +643,8 @@ export type MemberUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
@@ -651,6 +679,8 @@ export type MemberUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
@@ -685,6 +715,8 @@ export type MemberUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
@@ -719,6 +751,8 @@ export type MemberCreateManyInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
 }
 
 export type MemberUpdateManyMutationInput = {
@@ -750,6 +784,8 @@ export type MemberUpdateManyMutationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MemberUncheckedUpdateManyInput = {
@@ -781,6 +817,8 @@ export type MemberUncheckedUpdateManyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MemberCountOrderByAggregateInput = {
@@ -812,6 +850,8 @@ export type MemberCountOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  authProvider?: Prisma.SortOrder
+  lastLoginMethod?: Prisma.SortOrder
 }
 
 export type MemberAvgOrderByAggregateInput = {
@@ -849,6 +889,8 @@ export type MemberMaxOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  authProvider?: Prisma.SortOrder
+  lastLoginMethod?: Prisma.SortOrder
 }
 
 export type MemberMinOrderByAggregateInput = {
@@ -880,6 +922,8 @@ export type MemberMinOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
   loginCount?: Prisma.SortOrder
+  authProvider?: Prisma.SortOrder
+  lastLoginMethod?: Prisma.SortOrder
 }
 
 export type MemberSumOrderByAggregateInput = {
@@ -992,6 +1036,8 @@ export type MemberCreateWithoutTransactionsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
 }
@@ -1025,6 +1071,8 @@ export type MemberUncheckedCreateWithoutTransactionsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1074,6 +1122,8 @@ export type MemberUpdateWithoutTransactionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
 }
@@ -1107,6 +1157,8 @@ export type MemberUncheckedUpdateWithoutTransactionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1140,6 +1192,8 @@ export type MemberCreateWithoutNotificationsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutMemberInput
 }
@@ -1173,6 +1227,8 @@ export type MemberUncheckedCreateWithoutNotificationsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1222,6 +1278,8 @@ export type MemberUpdateWithoutNotificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutMemberNestedInput
 }
@@ -1255,6 +1313,8 @@ export type MemberUncheckedUpdateWithoutNotificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1288,6 +1348,8 @@ export type MemberCreateWithoutReviewsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationCreateNestedManyWithoutMemberInput
 }
@@ -1321,6 +1383,8 @@ export type MemberUncheckedCreateWithoutReviewsInput = {
   lastLoginAt?: Date | string | null
   lastActiveAt?: Date | string | null
   loginCount?: number
+  authProvider?: string | null
+  lastLoginMethod?: string | null
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutMemberInput
   notifications?: Prisma.MemberNotificationUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1370,6 +1434,8 @@ export type MemberUpdateWithoutReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUpdateManyWithoutMemberNestedInput
 }
@@ -1403,6 +1469,8 @@ export type MemberUncheckedUpdateWithoutReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastActiveAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  authProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutMemberNestedInput
   notifications?: Prisma.MemberNotificationUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1485,6 +1553,8 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   lastLoginAt?: boolean
   lastActiveAt?: boolean
   loginCount?: boolean
+  authProvider?: boolean
+  lastLoginMethod?: boolean
   transactions?: boolean | Prisma.Member$transactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.Member$notificationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Member$reviewsArgs<ExtArgs>
@@ -1520,6 +1590,8 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   lastLoginAt?: boolean
   lastActiveAt?: boolean
   loginCount?: boolean
+  authProvider?: boolean
+  lastLoginMethod?: boolean
 }, ExtArgs["result"]["member"]>
 
 export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1551,6 +1623,8 @@ export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   lastLoginAt?: boolean
   lastActiveAt?: boolean
   loginCount?: boolean
+  authProvider?: boolean
+  lastLoginMethod?: boolean
 }, ExtArgs["result"]["member"]>
 
 export type MemberSelectScalar = {
@@ -1582,9 +1656,11 @@ export type MemberSelectScalar = {
   lastLoginAt?: boolean
   lastActiveAt?: boolean
   loginCount?: boolean
+  authProvider?: boolean
+  lastLoginMethod?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "password" | "tier" | "status" | "joinedDate" | "expiryDate" | "qrCodeUrl" | "totalSaved" | "address" | "birthDate" | "profession" | "profilePictureUrl" | "emailVerified" | "verificationCode" | "verificationCodeCreatedAt" | "createdAt" | "bkashSender" | "bkashTxnId" | "discountAmount" | "renewalStatus" | "renewalBkashSender" | "renewalBkashTxnId" | "lastLoginAt" | "lastActiveAt" | "loginCount", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "email" | "password" | "tier" | "status" | "joinedDate" | "expiryDate" | "qrCodeUrl" | "totalSaved" | "address" | "birthDate" | "profession" | "profilePictureUrl" | "emailVerified" | "verificationCode" | "verificationCodeCreatedAt" | "createdAt" | "bkashSender" | "bkashTxnId" | "discountAmount" | "renewalStatus" | "renewalBkashSender" | "renewalBkashTxnId" | "lastLoginAt" | "lastActiveAt" | "loginCount" | "authProvider" | "lastLoginMethod", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.Member$transactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.Member$notificationsArgs<ExtArgs>
@@ -1630,6 +1706,8 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     lastLoginAt: Date | null
     lastActiveAt: Date | null
     loginCount: number
+    authProvider: string | null
+    lastLoginMethod: string | null
   }, ExtArgs["result"]["member"]>
   composites: {}
 }
@@ -2084,6 +2162,8 @@ export interface MemberFieldRefs {
   readonly lastLoginAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly lastActiveAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly loginCount: Prisma.FieldRef<"Member", 'Int'>
+  readonly authProvider: Prisma.FieldRef<"Member", 'String'>
+  readonly lastLoginMethod: Prisma.FieldRef<"Member", 'String'>
 }
     
 
