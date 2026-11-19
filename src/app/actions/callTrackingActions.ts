@@ -1,6 +1,6 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
@@ -97,10 +97,12 @@ export async function recordCallLogAction(rawInput: CallLogInput) {
 
     if (session && session.userId && session.role === "user") {
       try {
-        const member = await prisma.member.findUnique({
-          where: { id: session.userId },
-          select: { id: true, name: true, phone: true, tier: true },
-        });
+        const member = await withDbRetry(() =>
+          prisma.member.findUnique({
+            where: { id: session.userId },
+            select: { id: true, name: true, phone: true, tier: true },
+          })
+        );
         if (member) {
           isMember = true;
           memberId = member.id;
@@ -113,23 +115,25 @@ export async function recordCallLogAction(rawInput: CallLogInput) {
       }
     }
 
-    const log = await prisma.callLog.create({
-      data: {
-        entityType: data.entityType,
-        entityId: data.entityId || null,
-        entityName: data.entityName,
-        entitySlug: data.entitySlug || null,
-        phoneNumber: data.phoneNumber,
-        phoneType: data.phoneType || "serial",
-        sourcePage: data.sourcePage || null,
-        sourceComponent: data.sourceComponent || null,
-        isMember,
-        memberId,
-        memberName,
-        memberPhone,
-        memberTier,
-      },
-    });
+    const log = await withDbRetry(() =>
+      prisma.callLog.create({
+        data: {
+          entityType: data.entityType,
+          entityId: data.entityId || null,
+          entityName: data.entityName,
+          entitySlug: data.entitySlug || null,
+          phoneNumber: data.phoneNumber,
+          phoneType: data.phoneType || "serial",
+          sourcePage: data.sourcePage || null,
+          sourceComponent: data.sourceComponent || null,
+          isMember,
+          memberId,
+          memberName,
+          memberPhone,
+          memberTier,
+        },
+      })
+    );
 
     return { success: true, id: log.id };
   } catch (error) {
@@ -166,16 +170,18 @@ export async function getCallTrackingStatsAction(): Promise<{
       weekCalls,
       monthCalls,
       memberCalls,
-    ] = await Promise.all([
-      prisma.callLog.count(),
-      prisma.callLog.count({ where: { entityType: "doctor" } }),
-      prisma.callLog.count({ where: { entityType: "diagnostic" } }),
-      prisma.callLog.count({ where: { entityType: "hospital" } }),
-      prisma.callLog.count({ where: { createdAt: { gte: todayStart } } }),
-      prisma.callLog.count({ where: { createdAt: { gte: weekStart } } }),
-      prisma.callLog.count({ where: { createdAt: { gte: monthStart } } }),
-      prisma.callLog.count({ where: { isMember: true } }),
-    ]);
+    ] = await withDbRetry(() =>
+      Promise.all([
+        prisma.callLog.count(),
+        prisma.callLog.count({ where: { entityType: "doctor" } }),
+        prisma.callLog.count({ where: { entityType: "diagnostic" } }),
+        prisma.callLog.count({ where: { entityType: "hospital" } }),
+        prisma.callLog.count({ where: { createdAt: { gte: todayStart } } }),
+        prisma.callLog.count({ where: { createdAt: { gte: weekStart } } }),
+        prisma.callLog.count({ where: { createdAt: { gte: monthStart } } }),
+        prisma.callLog.count({ where: { isMember: true } }),
+      ])
+    );
 
     const guestCalls = Math.max(0, totalCalls - memberCalls);
 
@@ -229,22 +235,24 @@ export async function getCallLeaderboardAction(params?: {
     }
 
     // Group by entityName, entityType, entityId
-    const grouped = await prisma.callLog.groupBy({
-      by: ["entityName", "entityType", "entityId", "entitySlug"],
-      where,
-      _count: {
-        id: true,
-      },
-      _max: {
-        createdAt: true,
-      },
-      orderBy: {
+    const grouped = await withDbRetry(() =>
+      prisma.callLog.groupBy({
+        by: ["entityName", "entityType", "entityId", "entitySlug"],
+        where,
         _count: {
-          id: "desc",
+          id: true,
         },
-      },
-      take: params?.limit || 50,
-    });
+        _max: {
+          createdAt: true,
+        },
+        orderBy: {
+          _count: {
+            id: "desc",
+          },
+        },
+        take: params?.limit || 50,
+      })
+    );
 
     // Fetch latest phone number for top entities
     const items: CallLeaderboardItem[] = await Promise.all(
@@ -338,15 +346,17 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
       ];
     }
 
-    const [logs, totalItems] = await Promise.all([
-      prisma.callLog.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        skip,
-        take: pageSize,
-      }),
-      prisma.callLog.count({ where }),
-    ]);
+    const [logs, totalItems] = await withDbRetry(() =>
+      Promise.all([
+        prisma.callLog.findMany({
+          where,
+          orderBy: { createdAt: "desc" },
+          skip,
+          take: pageSize,
+        }),
+        prisma.callLog.count({ where }),
+      ])
+    );
 
     const totalPages = Math.ceil(totalItems / pageSize) || 1;
 

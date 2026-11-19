@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import { callLogSchema } from "@/lib/validations/callTracking";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
@@ -51,10 +51,12 @@ export async function POST(request: NextRequest) {
 
     if (session && session.userId && session.role === "user") {
       try {
-        const member = await prisma.member.findUnique({
-          where: { id: session.userId },
-          select: { id: true, name: true, phone: true, tier: true },
-        });
+        const member = await withDbRetry(() =>
+          prisma.member.findUnique({
+            where: { id: session.userId },
+            select: { id: true, name: true, phone: true, tier: true },
+          })
+        );
         if (member) {
           isMember = true;
           memberId = member.id;
@@ -65,12 +67,15 @@ export async function POST(request: NextRequest) {
       } catch (err) {
         logger.warn("[CALL_TRACKING_API] Failed to fetch caller member details:", err);
       }
-    } else if (data.memberId) {
+    } else if (typeof data.memberId === "string" && data.memberId.trim()) {
       try {
-        const member = await prisma.member.findUnique({
-          where: { id: data.memberId },
-          select: { id: true, name: true, phone: true, tier: true },
-        });
+        const targetMemberId = data.memberId.trim();
+        const member = await withDbRetry(() =>
+          prisma.member.findUnique({
+            where: { id: targetMemberId },
+            select: { id: true, name: true, phone: true, tier: true },
+          })
+        );
         if (member) {
           isMember = true;
           memberId = member.id;
@@ -83,29 +88,31 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    await prisma.callLog.create({
-      data: {
-        entityType: data.entityType,
-        entityId: data.entityId || null,
-        entityName: data.entityName,
-        entitySlug: data.entitySlug || null,
-        phoneNumber: data.phoneNumber,
-        phoneType: data.phoneType || "serial",
-        sourcePage: data.sourcePage || null,
-        sourceComponent: data.sourceComponent || null,
-        callerIp: ip ? ip.slice(0, 45) : null,
-        userAgent: userAgent ? userAgent.slice(0, 255) : null,
-        isMember,
-        memberId,
-        memberName,
-        memberPhone,
-        memberTier,
-      },
-    });
+    await withDbRetry(() =>
+      prisma.callLog.create({
+        data: {
+          entityType: data.entityType,
+          entityId: data.entityId || null,
+          entityName: data.entityName,
+          entitySlug: data.entitySlug || null,
+          phoneNumber: data.phoneNumber,
+          phoneType: data.phoneType || "serial",
+          sourcePage: data.sourcePage || null,
+          sourceComponent: data.sourceComponent || null,
+          callerIp: ip ? ip.slice(0, 45) : null,
+          userAgent: userAgent ? userAgent.slice(0, 255) : null,
+          isMember,
+          memberId,
+          memberName,
+          memberPhone,
+          memberTier,
+        },
+      })
+    );
 
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
-    logger.warn("[CALL_TRACKING_API] Error recording call log:", error);
+    logger.error("[CALL_TRACKING_API] Error recording call log:", error);
     return NextResponse.json({ success: false, error: "Internal error" }, { status: 500 });
   }
 }
