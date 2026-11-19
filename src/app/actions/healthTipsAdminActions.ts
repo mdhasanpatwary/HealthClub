@@ -13,6 +13,14 @@ const HEALTH_TIPS_TAG = "health-tips-data";
 const ARTICLES_SETTING_KEY = "health_tips_articles";
 const DELETED_SLUGS_SETTING_KEY = "health_tips_deleted_slugs";
 
+const isBuild =
+  process.env.NEXT_PHASE === "phase-production-build" ||
+  process.env.npm_lifecycle_event === "build" ||
+  Boolean(process.env.NEXT_IS_BUILD) ||
+  (typeof process !== "undefined" &&
+    process.argv?.some((arg) => typeof arg === "string" && arg.includes("build")));
+const DB_TIMEOUT_MS = isBuild ? 25_000 : 3_000;
+
 async function verifyAdmin(): Promise<boolean> {
   const session = await getSessionUser();
   if (!session || session.role !== "admin") return false;
@@ -28,7 +36,7 @@ async function getDeletedSlugs(): Promise<string[]> {
         select: { value: true },
       }),
       new Promise<null>((_, reject) =>
-        setTimeout(() => reject(new Error("Deleted slugs DB timeout")), 3000)
+        setTimeout(() => reject(new Error("Deleted slugs DB timeout")), DB_TIMEOUT_MS)
       ),
     ]).catch(() => null);
 
@@ -122,7 +130,6 @@ export async function getPaginatedHealthTipsAdminAction(
     );
   }
 
-
   const totalItems = filtered.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const startIndex = (page - 1) * pageSize;
@@ -136,7 +143,6 @@ export async function getPaginatedHealthTipsAdminAction(
     pageSize,
   };
 }
-
 
 /**
  * Fetch all health tips articles from system_settings.
@@ -157,10 +163,13 @@ export const getAllHealthTipsAction = async (): Promise<HealthTipArticle[]> =>
           select: { value: true },
         }),
         new Promise<null>((_, reject) =>
-          setTimeout(() => reject(new Error("Health tips DB timeout")), 3000)
+          setTimeout(() => reject(new Error("Health tips DB timeout")), DB_TIMEOUT_MS)
         ),
       ]).catch((err) => {
-        logger.warn("Health tips DB fetch timed out or failed, falling back to static:", err);
+        logger.warn(
+          "Health tips DB fetch timed out or failed, falling back to static:",
+          err instanceof Error ? err.message : err
+        );
         return null;
       });
 
@@ -488,5 +497,3 @@ export async function submitArticleReactionAction(
     return { success: false, error: "মতামত সংরক্ষণ করতে সমস্যা হয়েছে।" };
   }
 }
-
-
