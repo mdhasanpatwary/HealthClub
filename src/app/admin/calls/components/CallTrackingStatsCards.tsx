@@ -1,4 +1,4 @@
-import { PhoneCall, Stethoscope, Activity, Building2, Flame, UserCheck, Users } from "lucide-react";
+import { PhoneCall, Stethoscope, Activity, Flame, UserCheck, Users } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { toBanglaNums } from "@/lib/utils";
 import { CallTrackingStats } from "@/app/actions/callTrackingActions";

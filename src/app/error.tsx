@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
 import { telemetry } from "@/lib/telemetry";
+import { handleChunkErrorAutoRecovery, isChunkLoadError } from "@/lib/chunkErrorRecovery";
 
 export default function GlobalError({
   error,
@@ -13,9 +14,21 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log and capture unexpected runtime errors for production observability
+    // 1. Transparent auto-recovery for missing chunks caused by Vercel deployments / rotated chunk hashes
+    const didRecover = handleChunkErrorAutoRecovery(error);
+    if (didRecover) return;
+
+    // 2. Log and capture unexpected runtime errors for production observability
     telemetry.captureException(error, { digest: error.digest, boundary: "app/error" });
   }, [error]);
+
+  const handleRetry = () => {
+    if (typeof window !== "undefined" && isChunkLoadError(error)) {
+      window.location.reload();
+    } else {
+      reset();
+    }
+  };
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-16 bg-slate-50 dark:bg-slate-950">
@@ -41,7 +54,7 @@ export default function GlobalError({
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <button
-            onClick={() => reset()}
+            onClick={handleRetry}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-md transition-all active:scale-[0.98]"
           >
             <RefreshCw className="w-4 h-4" />

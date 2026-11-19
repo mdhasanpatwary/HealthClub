@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { AlertTriangle, RefreshCw, Home } from "lucide-react";
 import { telemetry } from "@/lib/telemetry";
+import { handleChunkErrorAutoRecovery, isChunkLoadError } from "@/lib/chunkErrorRecovery";
 
 export default function RootGlobalError({
   error,
@@ -13,8 +14,19 @@ export default function RootGlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
+    const didRecover = handleChunkErrorAutoRecovery(error);
+    if (didRecover) return;
+
     telemetry.captureException(error, { digest: error.digest, boundary: "app/global-error" });
   }, [error]);
+
+  const handleRetry = () => {
+    if (typeof window !== "undefined" && isChunkLoadError(error)) {
+      window.location.reload();
+    } else {
+      reset();
+    }
+  };
 
   return (
     <html lang="bn">
@@ -41,7 +53,7 @@ export default function RootGlobalError({
           {/* Actions */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
-              onClick={() => reset()}
+              onClick={handleRetry}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />

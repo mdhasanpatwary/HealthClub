@@ -2,26 +2,32 @@
 
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
+import { SafeClientBoundary } from "@/components/common/SafeClientBoundary";
+import { handleChunkErrorAutoRecovery } from "@/lib/chunkErrorRecovery";
 
-const InstallAppBanner = dynamic(() => import("@/components/layout/InstallAppBanner"), {
-  ssr: false,
-});
+// Graceful dynamic imports: If an ad-blocker blocks analytics or a chunk fails, resolve to a no-op null component
+const InstallAppBanner = dynamic(
+  () => import("@/components/layout/InstallAppBanner").catch(() => () => null),
+  { ssr: false }
+);
 const PushNotificationPrompt = dynamic(
-  () => import("@/components/pwa/PushNotificationPrompt"),
+  () => import("@/components/pwa/PushNotificationPrompt").catch(() => () => null),
   { ssr: false }
 );
-const PwaTracker = dynamic(() => import("@/components/pwa/PwaTracker"), {
-  ssr: false,
-});
+const PwaTracker = dynamic(
+  () => import("@/components/pwa/PwaTracker").catch(() => () => null),
+  { ssr: false }
+);
 const WebVitalsTracker = dynamic(
-  () => import("@/components/analytics/WebVitalsTracker"),
+  () => import("@/components/analytics/WebVitalsTracker").catch(() => () => null),
   { ssr: false }
 );
-const Toaster = dynamic(() => import("sonner").then((m) => m.Toaster), {
-  ssr: false,
-});
+const Toaster = dynamic(
+  () => import("sonner").then((m) => m.Toaster).catch(() => () => null),
+  { ssr: false }
+);
 const Analytics = dynamic(
-  () => import("@vercel/analytics/react").then((m) => m.Analytics),
+  () => import("@vercel/analytics/react").then((m) => m.Analytics).catch(() => () => null),
   { ssr: false }
 );
 
@@ -52,34 +58,50 @@ export default function DeferredClientComponents() {
       }
     }
 
+    // Global client-side unhandled rejection listener for chunk load errors during navigation
+    const handleRejection = (event: PromiseRejectionEvent) => {
+      if (handleChunkErrorAutoRecovery(event.reason)) {
+        event.preventDefault();
+      }
+    };
+    window.addEventListener("unhandledrejection", handleRejection);
+
+    let idleCallbackId: number | null = null;
+    let fallbackTimer: NodeJS.Timeout | null = null;
+
     // Schedule background components when the main thread is completely idle,
     // avoiding freezing the main thread on the user's first touch/click (preserves INP).
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const idleCallback = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
-        () => setCanLoad(true),
-        { timeout: 3500 }
-      );
-      return () => {
-        if ("cancelIdleCallback" in window) {
-          (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleCallback);
-        }
+      const idleWindow = window as unknown as {
+        requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback: (id: number) => void;
       };
+      idleCallbackId = idleWindow.requestIdleCallback(() => setCanLoad(true), { timeout: 3500 });
     } else {
-      const timer = setTimeout(() => setCanLoad(true), 3000);
-      return () => clearTimeout(timer);
+      fallbackTimer = setTimeout(() => setCanLoad(true), 3000);
     }
+
+    return () => {
+      window.removeEventListener("unhandledrejection", handleRejection);
+      if (idleCallbackId !== null && typeof window !== "undefined" && "cancelIdleCallback" in window) {
+        (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleCallbackId);
+      }
+      if (fallbackTimer !== null) {
+        clearTimeout(fallbackTimer);
+      }
+    };
   }, []);
 
   if (!canLoad) return null;
 
   return (
-    <>
+    <SafeClientBoundary fallback={null} boundaryName="DeferredClientComponents" silent>
       <PwaTracker />
       <InstallAppBanner />
       <PushNotificationPrompt />
       <WebVitalsTracker />
       <Toaster richColors position="top-right" />
       <Analytics />
-    </>
+    </SafeClientBoundary>
   );
 }

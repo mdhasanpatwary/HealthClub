@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { telemetry } from "@/lib/telemetry";
 import { cn } from "@/lib/utils";
+import { handleChunkErrorAutoRecovery, isChunkLoadError } from "@/lib/chunkErrorRecovery";
 
 export interface PortalErrorViewProps {
   error: Error & { digest?: string };
@@ -30,12 +31,23 @@ export function PortalErrorView({
   description,
 }: PortalErrorViewProps) {
   useEffect(() => {
+    const didRecover = handleChunkErrorAutoRecovery(error);
+    if (didRecover) return;
+
     telemetry.captureException(error, {
       digest: error.digest,
       boundary: boundaryName,
       portal: portalEnglishName,
     });
   }, [error, boundaryName, portalEnglishName]);
+
+  const handleRetry = () => {
+    if (typeof window !== "undefined" && isChunkLoadError(error)) {
+      window.location.reload();
+    } else {
+      reset();
+    }
+  };
 
   return (
     <div className="min-h-[65vh] flex items-center justify-center px-4 py-8 sm:py-12 w-full">
@@ -75,7 +87,7 @@ export function PortalErrorView({
           {/* Mobile-First Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
             <Button
-              onClick={() => reset()}
+              onClick={handleRetry}
               size="lg"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-[0.98] transition-all"
             >
