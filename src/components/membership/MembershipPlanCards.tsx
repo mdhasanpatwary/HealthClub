@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * High-Converting & Compact Membership Plan Cards (Free vs. Premium VIP).
- * Perfectly balanced height and spacing with clear future pricing context
- * (Free later ৳১,০০০, Premium later ৳৫,০০০).
+ * Perfectly balanced height and spacing with clear pricing context
+ * (Free is 100% lifetime free with no renewal fee, Premium is early-bird ৳500 / later ৳5,000).
  */
 export function MembershipPlanCards() {
   return (
@@ -34,13 +34,12 @@ export function MembershipPlanCards() {
 
           <div className="pt-1 space-y-1">
             <div className="flex flex-wrap items-baseline gap-2 text-secondary dark:text-white">
-              <span className="text-3xl sm:text-4xl font-extrabold font-mono">৳০</span>
-              <span className="line-through text-sm sm:text-base font-bold text-muted-foreground font-mono">৳১,০০০</span>
-              <span className="text-xs text-muted-foreground font-semibold">/ এখন বিনামূল্যে</span>
+              <span className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">৳০</span>
+              <span className="text-sm sm:text-base font-bold text-secondary dark:text-white">/ আজীবন সম্পূর্ণ ফ্রি</span>
             </div>
             <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold flex flex-wrap items-center gap-1.5">
-              <span>⚡ সীমিত আর্লি-বার্ড অফার</span>
-              <span className="text-muted-foreground font-normal">• পরবর্তীতে রেগুলার ফি ৳১,০০০</span>
+              <span>✓ আজীবন ১০০% ফ্রি</span>
+              <span className="text-muted-foreground font-normal">• কোনো রিনিউয়াল ফি বা গোপন চার্জ নেই</span>
             </p>
           </div>
 
@@ -51,8 +50,9 @@ export function MembershipPlanCards() {
             <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               {[
                 "হাসপাতাল ও টেস্টে ১০-২৫% নিশ্চিত ডিসকাউন্ট",
-                "১টি কার্ডে পরিবারের সকল সদস্যের ডিসকাউন্ট কভারেজ",
-                "লাইফটাইম ডিজিটাল মেম্বারশিপ কার্ড ও কিউআর",
+                "১টি কার্ডেই পরিবার ও সকল আত্মীয়-স্বজনের ডিসকাউন্ট কভারেজ",
+                "আজীবন ফ্রি ডিজিটাল মেম্বারশিপ কার্ড ও কিউআর",
+                "কখনো কোনো রিনিউয়াল ফি বা বাৎসরিক চার্জ নেই",
                 "অনলাইনে ১ মিনিটে তাৎক্ষণিক ফ্রি রেজিস্ট্রেশন",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5">
@@ -81,8 +81,8 @@ export function MembershipPlanCards() {
             <span>ফ্রি কার্ড সংগ্রহ করুন (৳০)</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="text-center text-[11px] text-muted-foreground">
-            ✓ কোনো পেমেন্ট ছাড়াই সাথে সাথে কার্ড সক্রিয়
+          <p className="text-center text-[11px] text-muted-foreground font-medium">
+            ✓ আজীবন সম্পূর্ণ ফ্রি • কোনো পেমেন্ট বা রিনিউয়াল ফি লাগবে না
           </p>
         </div>
       </div>
@@ -120,17 +120,16 @@ export function MembershipPlanCards() {
           <div className="pt-1 space-y-1">
             <div className="flex flex-wrap items-baseline gap-2 text-secondary dark:text-white">
               <span className="text-3xl sm:text-4xl font-extrabold font-mono text-primary">৳৫০০</span>
-              <span className="line-through text-sm sm:text-base font-bold text-muted-foreground font-mono">৳৫,০০০</span>
-              <span className="text-xs sm:text-sm text-muted-foreground font-semibold">
-                / বাৎসরিক
+              <span className="text-xs sm:text-sm font-bold text-secondary dark:text-white">
+                / বাৎসরিক ফি
               </span>
-              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25">
-                ৯০% ছাড়
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+                পরিবার ও আত্মীয় কভার্ড
               </span>
             </div>
-            <p className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold flex flex-wrap items-center gap-1.5">
-              <span>🔥 প্রথম ৫০০ জনের অফার (পরে ৳৫,০০০)</span>
-              <span className="text-muted-foreground font-normal">• দিনে মাত্র ৳১.৩৭</span>
+            <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold flex flex-wrap items-center gap-1.5">
+              <span>✓ দিনে মাত্র ৳১.৩৭ (মাসে ৳৪২)</span>
+              <span className="text-muted-foreground font-normal">• কোনো অটো-রিনিউয়াল বা গোপন চার্জ নেই</span>
             </p>
           </div>
 
@@ -140,9 +139,10 @@ export function MembershipPlanCards() {
             </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-secondary/90 dark:text-slate-200">
               {[
-                "হাসপাতাল, ল্যাব টেস্ট ও অপারেশনে সর্বোচ্চ ১৫-৩০% ছাড়",
+                "হাসপাতাল ও ল্যাব টেস্টের বিলে সর্বোচ্চ ১৫-৩০% নিশ্চিত ছাড়",
                 "ফেনীর বিশেষজ্ঞ ডাক্তার চেম্বার ও সিরিয়ালে শীর্ষ প্রায়োরিটি",
-                "১টি প্রিমিয়াম কার্ডে পুরো পরিবারের সকল সদস্য কভার্ড",
+                "১টি কার্ডেই নিজের পরিবার ও যে কোনো আত্মীয়-স্বজন কভার্ড",
+                "কোনো অটো-রিনিউয়াল নেই — মেয়াদ শেষেও ফ্রিতে সচল থাকবে",
                 "জরুরি প্রয়োজনে সার্বক্ষণিক ডেডিকেটেড ফোন ও হোয়াটসঅ্যাপ সহায়তা",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5">
@@ -167,11 +167,11 @@ export function MembershipPlanCards() {
               })
             )}
           >
-            <span>প্রিমিয়াম মেম্বার হোন (মাত্র ৳৫০০)</span>
+            <span>প্রিমিয়াম মেম্বার হোন (বাৎসরিক ৳৫০০)</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="text-center text-[11px] text-amber-700 dark:text-amber-400 font-semibold">
-            ⚡ অফার শেষ হলে পরবর্তীতে নির্ধারিত ফি হবে ৳৫,০০০
+          <p className="text-center text-[11px] text-muted-foreground font-medium">
+            ✓ পরিবার ও আত্মীয়দের জন্য প্রযোজ্য • কোনো অটো-রিনিউয়াল নেই
           </p>
         </div>
       </div>

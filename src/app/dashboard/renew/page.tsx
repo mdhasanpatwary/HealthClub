@@ -51,6 +51,12 @@ export default function RenewalPage() {
         return;
       }
       
+      // Free members have lifetime validity and never need renewal
+      if (currentUser.tier?.toLowerCase() !== "premium") {
+        router.replace("/dashboard/upgrade");
+        return;
+      }
+
       // Set cached user immediately
       setMember(currentUser);
       setProfession(currentUser.profession || "");
@@ -67,6 +73,10 @@ export default function RenewalPage() {
         }
 
         const activeUser = freshUser || currentUser;
+        if (activeUser.tier?.toLowerCase() !== "premium") {
+          router.replace("/dashboard/upgrade");
+          return;
+        }
         setMember(activeUser);
         setProfession(activeUser.profession || "");
       } catch {

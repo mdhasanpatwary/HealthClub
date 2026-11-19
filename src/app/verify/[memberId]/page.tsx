@@ -78,9 +78,10 @@ export default function VerificationPage() {
         </Card>
       ) : member ? (
         (() => {
+          const isFreeTier = member.tier?.toLowerCase() !== "premium";
           const expiryDate = new Date(member.expiryDate);
           expiryDate.setHours(23, 59, 59, 999);
-          const isExpired = expiryDate < new Date();
+          const isExpired = !isFreeTier && expiryDate < new Date();
           const isActive = member.status === "active" && !isExpired;
 
           return isActive ? (

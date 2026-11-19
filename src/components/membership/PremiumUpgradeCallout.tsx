@@ -101,13 +101,13 @@ export function PremiumUpgradeCallout({
         <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
         <div className="text-xs space-y-0.5">
           <p className="font-bold text-amber-900 dark:text-amber-300 flex flex-wrap items-center gap-1.5">
-            <span>সীমিত কোটা অফার: রেগুলার ফি ৳৫,০০০ এর পরিবর্তে এখন মাত্র ৳৫০০!</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold border border-rose-500/25">
-              ৯০% ছাড় (৳৪,৫০০ সাশ্রয়)
+            <span>পরিবার ও আত্মীয়দের সুবিধা: বাৎসরিক মাত্র ৳৫০০ (দিনে মাত্র ৳১.৩৭)</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/25">
+              পরিবার ও আত্মীয় কভার্ড
             </span>
           </p>
           <p className="text-[11px] text-foreground/80 dark:text-slate-300 leading-snug">
-            শীঘ্রই প্রিমিয়াম মেম্বারশিপ ফি ৫,০০০ টাকা (এবং ফ্রি কার্ড ১,০০০ টাকা) করা হবে। প্রাথমিক কোটা শেষ হওয়ার আগেই মাত্র ৫০০ টাকায় ১ বছরের সম্পূর্ণ প্রিমিয়াম সুবিধা নিশ্চিত করুন।
+            হাসপাতাল ও টেস্টে সর্বোচ্চ ১৫-৩০% ছাড়। নিজের পরিবার ও যে কোনো আত্মীয়ের চিকিৎসা বিলে প্রযোজ্য — কোনো অটো-রিনিউয়াল নেই।
           </p>
         </div>
       </div>
@@ -152,9 +152,9 @@ export function PremiumUpgradeCallout({
         <div className="p-3 rounded-2xl bg-card/90 border border-border/60 flex items-start gap-2.5">
           <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <div className="space-y-0.5 text-xs">
-            <span className="font-bold text-foreground block">১ কার্ডে পুরো পরিবার</span>
+            <span className="font-bold text-foreground block">১ কার্ডে পরিবার ও আত্মীয় কভার্ড</span>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              বাৎসরিক মাত্র ৳৫০০-এ পরিবারের সকল সদস্যের কভারেজ।
+              বাৎসরিক মাত্র ৳৫০০-এ নিজের পরিবার ও যে কোনো আত্মীয়ের কভারেজ।
             </p>
           </div>
         </div>

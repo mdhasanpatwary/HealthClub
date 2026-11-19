@@ -28,8 +28,7 @@ export function LandingComparison() {
                     <span>ফ্রি মেম্বারশিপ</span>
                   </div>
                   <span className="text-[11px] font-normal text-emerald-300/80 block mt-0.5">
-                    <span className="line-through opacity-70 mr-1">৳১,০০০</span>
-                    <span>৳০ (বর্তমান অফারে ফ্রি)</span>
+                    <span>৳০ (আজীবন সম্পূর্ণ ফ্রি • কোনো রিনিউয়াল ফি নেই)</span>
                   </span>
                 </th>
                 <th className="p-4 md:p-5 font-semibold text-amber-300 bg-amber-950/30 rounded-tr-2xl w-[24%]">
@@ -38,8 +37,7 @@ export function LandingComparison() {
                     <span>প্রিমিয়াম মেম্বারশিপ</span>
                   </div>
                   <span className="text-[11px] font-normal text-amber-300/80 block mt-0.5">
-                    <span className="line-through opacity-70 mr-1">৳৫,০০০</span>
-                    <span>৳৫০০ / বছর (সীমিত অফার)</span>
+                    <span>৳৫০০ / বছর (পরিবার ও আত্মীয় কভার্ড)</span>
                   </span>
                 </th>
               </tr>
@@ -169,7 +167,7 @@ export function LandingComparison() {
                   প্রযোজ্য নয়
                 </td>
                 <td className="p-4 md:p-5 font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/5">
-                  ৳০ (১০০% ফ্রি)
+                  ৳০ (আজীবন ফ্রি • কোনো রিনিউয়াল ফি নেই)
                 </td>
                 <td className="p-4 md:p-5 font-bold text-amber-800 dark:text-amber-300 bg-amber-500/5">
                   ৳৫০০ / বছর
@@ -179,9 +177,9 @@ export function LandingComparison() {
           </table>
         </div>
 
-        {/* Urgency Disclaimer Note */}
-        <div className="max-w-2xl mx-auto rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-center text-xs text-amber-900 dark:text-amber-200">
-          ⚠️ <strong>আর্লি-বার্ড নোটিশ:</strong> পরবর্তীতে প্রিমিয়াম মেম্বারশিপ ফি <strong>৳৫,০০০</strong> এবং ফ্রি মেম্বারশিপ ফি <strong>৳১,০০০</strong> নির্ধারণ করা হবে। সীমিত কোটার সুযোগ থাকতে এখনই মাত্র <strong>৳৫০০</strong>-তে প্রিমিয়াম নিশ্চিত করুন!
+        {/* Clear Guarantee Note */}
+        <div className="max-w-2xl mx-auto rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-center text-xs text-emerald-900 dark:text-emerald-200">
+          ✓ <strong>সুস্পষ্ট নিশ্চয়তা:</strong> ফ্রি কার্ড আজীবন সম্পূর্ণ বিনামূল্যে। প্রিমিয়াম কার্ডে কোনো অটো-রিনিউয়াল নেই — ১ বছর পর রিনিউ না করলেও কার্ড বাতিল হয় না, আজীবন ফ্রি কার্ড হিসেবে সচল থাকে।
         </div>
 
         {/* Action CTAs */}

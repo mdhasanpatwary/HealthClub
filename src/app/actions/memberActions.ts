@@ -125,9 +125,16 @@ export async function addMemberAction(
     const year = new Date().getFullYear();
     const rand = crypto.randomUUID().slice(0, 8).toUpperCase();
     const newId = `HC-${year}-${rand}`;
+    const isFreeTier = member.tier === "free" || member.tier === "founding";
     const joined = new Date();
     const expiry = new Date();
-    expiry.setFullYear(joined.getFullYear() + 1);
+    if (isFreeTier) {
+      // Free digital card is lifetime valid (50 years into the future - no renewal fee)
+      expiry.setFullYear(joined.getFullYear() + 50);
+    } else {
+      // Premium tier valid for 1 year
+      expiry.setFullYear(joined.getFullYear() + 1);
+    }
 
     try {
       const m = await prisma.member.create({
@@ -179,11 +186,17 @@ export async function addMemberAction(
     const year = new Date().getFullYear();
     const rand = crypto.randomUUID().slice(0, 8).toUpperCase();
     const newId = `HC-${year}-${rand}`;
+    const isFreeTier = member.tier === "free" || member.tier === "founding";
     const joined = new Date();
     const expiry = new Date();
-    expiry.setFullYear(joined.getFullYear() + 1);
+    if (isFreeTier) {
+      // Free digital card is lifetime valid (50 years into the future - no renewal fee)
+      expiry.setFullYear(joined.getFullYear() + 50);
+    } else {
+      // Premium tier valid for 1 year
+      expiry.setFullYear(joined.getFullYear() + 1);
+    }
 
-    const isFreeTier = member.tier === "free" || member.tier === "founding";
     const paymentSettings = await getCachedPaymentSettings();
     const standardFee = isFreeTier ? 0 : parseInt(paymentSettings.premiumFee || "500", 10);
     const isFree = isFreeTier || standardFee === 0;

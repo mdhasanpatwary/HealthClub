@@ -143,14 +143,15 @@ function DashboardContent() {
         hotlines: INITIAL_EMERGENCY_HOTLINES,
       }).catch(() => {});
 
+      const isFreeTier = currentUser.tier?.toLowerCase() !== "premium";
       const expiry = new Date(currentUser.expiryDate);
       const today = new Date();
       expiry.setHours(0, 0, 0, 0);
       today.setHours(0, 0, 0, 0);
       const diffTime = expiry.getTime() - today.getTime();
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      setDaysRemaining(diffDays);
-      setIsExpired(diffDays < 0);
+      setDaysRemaining(isFreeTier ? null : diffDays);
+      setIsExpired(isFreeTier ? false : diffDays < 0);
 
       try {
         const bootstrap = await getMemberDashboardBootstrapAction(currentUser.id).catch(() => null);
@@ -174,12 +175,13 @@ function DashboardContent() {
 
         applyProfile(activeUser);
 
+        const isFreshFreeTier = activeUser.tier?.toLowerCase() !== "premium";
         const freshExpiry = new Date(activeUser.expiryDate);
         freshExpiry.setHours(0, 0, 0, 0);
         const freshDiffTime = freshExpiry.getTime() - today.getTime();
         const freshDiffDays = Math.ceil(freshDiffTime / (1000 * 60 * 60 * 24));
-        setDaysRemaining(freshDiffDays);
-        setIsExpired(freshDiffDays < 0);
+        setDaysRemaining(isFreshFreeTier ? null : freshDiffDays);
+        setIsExpired(isFreshFreeTier ? false : freshDiffDays < 0);
 
         setTransactions(userTx);
         setAllowMemberTx(allowed);

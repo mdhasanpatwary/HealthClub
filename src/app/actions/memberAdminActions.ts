@@ -236,7 +236,7 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
   try {
     const member = await prisma.member.findUnique({
       where: { id },
-      select: { id: true, joinedDate: true, status: true },
+      select: { id: true, joinedDate: true, status: true, tier: true },
     });
     if (!member) return false;
 
@@ -247,8 +247,9 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
       if (!member.joinedDate || isNaN(new Date(member.joinedDate).getTime())) {
         updateData.joinedDate = now;
       }
+      const isFreeTier = member.tier === "free" || member.tier === "founding";
       const expiry = new Date(now);
-      expiry.setFullYear(now.getFullYear() + 1);
+      expiry.setFullYear(now.getFullYear() + (isFreeTier ? 50 : 1));
       updateData.expiryDate = expiry;
       updateData.renewalStatus = null;
       updateData.renewalBkashSender = null;
@@ -386,7 +387,7 @@ export async function updateMemberTierAction(
   try {
     const member = await prisma.member.findUnique({
       where: { id },
-      select: { id: true, joinedDate: true, status: true },
+      select: { id: true, joinedDate: true, status: true, tier: true },
     });
     if (!member) {
       return { success: false, error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
@@ -414,7 +415,7 @@ export async function updateMemberTierAction(
         updateData.joinedDate = now;
       }
       const expiry = new Date(now);
-      expiry.setFullYear(now.getFullYear() + 1);
+      expiry.setFullYear(now.getFullYear() + 50);
       updateData.expiryDate = expiry;
       updateData.renewalStatus = "none";
     }

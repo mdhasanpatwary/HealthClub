@@ -421,3 +421,56 @@ export async function requestTierUpgradeAction(
     return { success: false, message: "সার্ভার ত্রুটি। আপগ্রেড অনুরোধ পাঠাতে সমস্যা হয়েছে।" };
   }
 }
+
+/**
+ * Allows a user who signed up for premium (or was pending payment) to immediately
+ * activate the 100% Lifetime Free Card without any payment or waiting.
+ */
+export async function switchToFreeCardAction(targetMemberId?: string): Promise<{ success: boolean; message?: string }> {
+  try {
+    const session = await getSessionUser();
+    if (!session || !session.userId) {
+      return { success: false, message: "লগইন সেশন পাওয়া যায়নি।" };
+    }
+
+    const cleanId = (targetMemberId || "").trim() || session.userId;
+    const isAuthorized = session.role === "admin" || session.userId === cleanId;
+    if (!isAuthorized) {
+      return { success: false, message: "অননুমোদিত অনুরোধ।" };
+    }
+
+    const now = new Date();
+    const expiry = new Date(now);
+    expiry.setFullYear(now.getFullYear() + 50);
+
+    await prisma.member.update({
+      where: { id: cleanId },
+      data: {
+        tier: "free",
+        status: "active",
+        expiryDate: expiry,
+        renewalStatus: "none",
+      },
+    });
+
+    updateTag("admin-stats");
+
+    await createMemberNotification({
+      memberId: cleanId,
+      type: "system",
+      titleBn: "ফ্রি মেম্বারশিপ কার্ড সক্রিয় হয়েছে",
+      titleEn: "Free Membership Card Activated",
+      messageBn: "আপনার হেলথ ক্লাব ফ্রি ডিজিটাল কার্ড সফলভাবে সক্রিয় হয়েছে। পার্টনার হাসপাতালে আজীবন ১০-২৫% ডিসকাউন্ট উপভোগ করুন।",
+      messageEn: "Your Health Club Free Digital Card has been successfully activated. Enjoy 10-25% discounts at partner facilities for life.",
+      link: "/dashboard",
+    }).catch(() => {});
+
+    return {
+      success: true,
+      message: "আপনার আজীবন ফ্রি মেম্বারশিপ কার্ড সফলভাবে সক্রিয় হয়েছে!",
+    };
+  } catch (error) {
+    logger.error("Error in switchToFreeCardAction:", error);
+    return { success: false, message: "ফ্রি কার্ড সক্রিয় করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।" };
+  }
+}

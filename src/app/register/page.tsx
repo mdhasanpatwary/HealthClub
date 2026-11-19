@@ -118,7 +118,7 @@ function RegisterForm() {
           </p>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
             <Sparkles className="h-3 w-3 text-emerald-600" />
-            <span>কোনো গোপন ফি নেই • সাথে সাথে কার্ড চালু</span>
+            <span>আজীবন ১০০% ফ্রি • কোনো রিনিউয়াল ফি বা গোপন চার্জ নেই</span>
           </div>
         </div>
 
@@ -133,10 +133,10 @@ function RegisterForm() {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-secondary dark:text-white">ফ্রি ডিজিটাল কার্ড</p>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">১০০% ফ্রি</span>
-                    <span className="line-through text-xs font-bold text-muted-foreground">৳১,০০০</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">আজীবন ফ্রি</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">৳০ / কোনো ফি নেই</span>
                   </div>
-                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% মেম্বার ছাড় (পরবর্তীতে রেগুলার ফি ৳১,০০০)</p>
+                  <p className="text-xs text-primary font-bold mt-0.5">১০-২৫% মেম্বার ছাড় • আজীবন কোনো রিনিউয়াল ফি লাগবে না</p>
                 </div>
               </div>
               <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-xs">
@@ -144,7 +144,7 @@ function RegisterForm() {
               </div>
             </div>
             <div className="pt-2 border-t border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
-              <span>✓ কোনো ফি বা পেমেন্ট ছাড়াই সাথে সাথে কার্ড চালু</span>
+              <span className="text-emerald-700 dark:text-emerald-400 font-medium">✓ সম্পূর্ণ নিঃশর্ত ফ্রি • আজীবন কোনো নবায়ন বা রিনিউ ফি নেই</span>
               <Link
                 prefetch={false}
                 href="/register?plan=premium"
@@ -165,10 +165,10 @@ function RegisterForm() {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-secondary dark:text-white">প্রিমিয়াম মেম্বারশিপ</p>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">বাৎসরিক ৳৫০০</span>
-                    <span className="line-through text-xs font-bold text-muted-foreground">৳৫,০০০</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">বাৎসরিক মাত্র ৳৫০০</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">পরিবার ও আত্মীয় কভার্ড</span>
                   </div>
-                  <p className="text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">১৫-৩০% সর্বোচ্চ ছাড় ও প্রায়োরিটি সুবিধা</p>
+                  <p className="text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">১৫-৩০% সর্বোচ্চ ছাড় • পরিবার ও যে কোনো আত্মীয়ের বিলে প্রযোজ্য</p>
                 </div>
               </div>
               <div className="h-6 w-6 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-xs">
@@ -176,9 +176,9 @@ function RegisterForm() {
               </div>
             </div>
 
-            {/* Urgency Disclaimer Box */}
+            {/* Trust & Guarantee Box */}
             <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-950 dark:text-amber-200 text-[11px] leading-relaxed">
-              ⚡ <strong>সীমিত কোটা আর্লি-বার্ড অফার:</strong> শীঘ্রই প্রিমিয়াম মেম্বারশিপ ফি বাড়িয়ে <strong>৳৫,০০০</strong> নির্ধারণ করা হবে। সীমিত কোটা চলাকালীন মাত্র <strong>৳৫০০</strong>-তে ১ বছরের প্রিমিয়াম সুবিধা নিশ্চিত করুন!
+              ✓ <strong>নিরাপদ নিশ্চয়তা:</strong> ১টি কার্ডেই নিজের পুরো পরিবার ও যে কোনো আত্মীয়-স্বজনের চিকিৎসা বিলে ছাড়। কোনো অটো-রিনিউয়াল নেই।
             </div>
             <div className="pt-2 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span>✓ পরবর্তী ধাপে বিকাশ পেমেন্ট সম্পন্ন করতে হবে</span>

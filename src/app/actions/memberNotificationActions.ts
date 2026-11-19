@@ -98,13 +98,13 @@ export async function getMemberNotificationsAction(
   const memberId = session.userId;
 
   try {
-    // 1. Fetch member to check expiry status
+    // 1. Fetch member to check expiry status (only for paid premium memberships)
     const member = await prisma.member.findUnique({
       where: { id: memberId },
-      select: { id: true, name: true, expiryDate: true, status: true },
+      select: { id: true, name: true, expiryDate: true, status: true, tier: true },
     });
 
-    if (member && member.status === "active") {
+    if (member && member.status === "active" && member.tier?.toLowerCase() === "premium") {
       const now = new Date();
       now.setHours(0, 0, 0, 0);
       const expiry = new Date(member.expiryDate);

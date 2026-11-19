@@ -3,11 +3,11 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, AlertCircle, CheckCircle2, Copy, Check, Smartphone, User, ArrowLeft } from "lucide-react";
+import { ShieldCheck, AlertCircle, CheckCircle2, Copy, Check, Smartphone, User, ArrowLeft, Crown, Sparkles } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { submitBkashPaymentAction, getMemberForPaymentAction } from "@/app/actions/memberPaymentActions";
+import { submitBkashPaymentAction, getMemberForPaymentAction, switchToFreeCardAction } from "@/app/actions/memberPaymentActions";
 import { getPublicPaymentSettingsAction } from "@/app/actions/systemSettingsActions";
 import type { PublicPaymentSettings } from "@/app/actions/systemSettingsActions";
 import { Member } from "@/services/db";
@@ -164,6 +164,33 @@ function PaymentForm() {
     }
   };
 
+  const [isSwitchingFree, setIsSwitchingFree] = useState(false);
+
+  const handleSwitchToFree = async () => {
+    setIsSwitchingFree(true);
+    try {
+      const res = await switchToFreeCardAction(paramMemberId || member?.id);
+      if (res.success) {
+        toast.success(res.message || "আপনার আজীবন ফ্রি মেম্বারশিপ কার্ড সফলভাবে সক্রিয় হয়েছে!");
+        const current = authStore.getCurrentUser();
+        if (current) {
+          authStore.setCurrentUser({
+            ...current,
+            tier: "free",
+            status: "active",
+          });
+        }
+        router.replace("/dashboard");
+      } else {
+        toast.error(res.message || "ফ্রি কার্ড সক্রিয় করতে সমস্যা হয়েছে।");
+      }
+    } catch {
+      toast.error("সার্ভার ত্রুটি। অনুগ্রহ করে আবার চেষ্টা করুন।");
+    } finally {
+      setIsSwitchingFree(false);
+    }
+  };
+
   if (loading) {
     return <PaymentCardSkeleton />;
   }
@@ -267,19 +294,19 @@ function PaymentForm() {
                 </div>
               )}
 
-              {/* Limited-Slot Early-Bird Urgency Banner */}
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-1 shadow-xs">
-                <div className="flex items-center justify-between font-bold text-amber-900 dark:text-amber-300 text-[11px]">
+              {/* Premium Value & Safety Banner */}
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-1.5 shadow-xs">
+                <div className="flex items-center justify-between font-bold text-amber-900 dark:text-amber-300 text-xs">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-ping" />
-                    আর্লি-বার্ড অফার: মাত্র {displayFee}
+                    <Crown className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    প্রিমিয়াম ভিআইপি সুবিধা: বাৎসরিক {displayFee}
                   </span>
-                  <span className="text-[10px] text-muted-foreground line-through font-mono">
-                    রেগুলার ৳৫,০০০
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    পরিবার ও আত্মীয় কভার্ড
                   </span>
                 </div>
-                <p className="text-[10px] text-amber-950/80 dark:text-amber-200/80 leading-relaxed">
-                  পরবর্তী ব্যাচে প্রিমিয়াম মেম্বারশিপ ফি বাড়িয়ে ৳৫,০০০ নির্ধারণ করা হবে। এখনই পেমেন্ট সম্পন্ন করে কম খরচে ১ বছরের প্রিমিয়াম সুবিধা নিশ্চিত করুন।
+                <p className="text-[11px] text-amber-950/90 dark:text-amber-200/90 leading-relaxed">
+                  ✓ ১টি কার্ডেই নিজের পরিবার ও যে কোনো আত্মীয়-স্বজনের চিকিৎসা বিলে সর্বোচ্চ ১৫-৩০% ছাড়। কোনো অটো-রিনিউয়াল নেই — ১ বছর পর রিনিউ না করলেও কার্ডটি আজীবন ফ্রিতে সচল থাকবে।
                 </p>
               </div>
 
@@ -395,7 +422,7 @@ function PaymentForm() {
                   <div className="space-y-2.5 pt-2">
                     <Button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || isSwitchingFree}
                       size="lg"
                       className="w-full cursor-pointer font-bold"
                     >
@@ -403,13 +430,23 @@ function PaymentForm() {
                       {isSubmitting ? "যাচাই করা হচ্ছে..." : "পেমেন্ট নিশ্চিত করুন"}
                     </Button>
 
+                    <button
+                      type="button"
+                      disabled={isSwitchingFree || isSubmitting}
+                      onClick={handleSwitchToFree}
+                      className="w-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 hover:bg-emerald-100/50 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                      <span>{isSwitchingFree ? "ফ্রি কার্ড সক্রিয় হচ্ছে..." : "আপাতত পেমেন্ট ছাড়া আজীবন ফ্রি কার্ড চালু করুন (৳০)"}</span>
+                    </button>
+
                     <Link
                       prefetch={false}
                       href="/dashboard"
                       className={buttonVariants({
-                        variant: "outline",
-                        size: "lg",
-                        className: "w-full text-muted-foreground cursor-pointer",
+                        variant: "ghost",
+                        size: "sm",
+                        className: "w-full text-muted-foreground cursor-pointer text-xs",
                       })}
                     >
                       <span>পরে পেমেন্ট করব (ড্যাশবোর্ডে যান)</span>
@@ -427,34 +464,13 @@ function PaymentForm() {
 
 function PaymentCardSkeleton() {
   return (
-    <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur overflow-hidden rounded-3xl animate-pulse">
-      <div className="bg-[#e2125d] p-6 text-center space-y-2">
-        <Skeleton className="h-10 w-10 rounded-full mx-auto bg-white/20" />
-        <Skeleton className="h-6 w-48 mx-auto bg-white/30" />
-        <Skeleton className="h-3.5 w-36 mx-auto bg-white/20" />
-      </div>
-      <CardContent className="p-6 space-y-6">
-        <div className="bg-[#e2125d]/5 border border-[#e2125d]/20 rounded-2xl p-4 space-y-3">
-          <Skeleton className="h-4 w-32" />
-          <Skeleton className="h-3 w-full" />
-          <div className="flex items-center justify-between bg-white dark:bg-slate-900 border border-border p-2.5 rounded-xl">
-            <Skeleton className="h-4 w-28" />
-            <Skeleton className="h-7 w-16 rounded-lg" />
-          </div>
-        </div>
-        <div className="space-y-4">
-          <Skeleton className="h-4 w-36 border-b border-border pb-1" />
-          <div className="space-y-1.5">
-            <Skeleton className="h-3.5 w-28" />
-            <Skeleton className="h-10 w-full rounded-md" />
-          </div>
-          <div className="space-y-1.5">
-            <Skeleton className="h-3.5 w-36" />
-            <Skeleton className="h-10 w-full rounded-md" />
-          </div>
-          <Skeleton className="h-11 w-full rounded-xl mt-4" />
-        </div>
-      </CardContent>
+    <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur overflow-hidden rounded-3xl p-6 space-y-6 animate-pulse">
+      <Skeleton className="h-16 w-16 rounded-full mx-auto" />
+      <Skeleton className="h-6 w-48 mx-auto" />
+      <Skeleton className="h-24 w-full rounded-2xl" />
+      <Skeleton className="h-10 w-full rounded-xl" />
+      <Skeleton className="h-10 w-full rounded-xl" />
+      <Skeleton className="h-12 w-full rounded-xl mt-4" />
     </Card>
   );
 }

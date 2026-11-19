@@ -44,10 +44,8 @@ export function DashboardWelcomeHeader({
 
   const status = statusConfig[user.status as keyof typeof statusConfig] || statusConfig.inactive;
 
-  const tierLabel =
-    user.tier?.toLowerCase() === "premium"
-      ? "প্রিমিয়াম মেম্বার"
-      : "ফ্রি মেম্বার";
+  const isPremium = user.tier?.toLowerCase() === "premium";
+  const tierLabel = isPremium ? "প্রিমিয়াম মেম্বার" : "ফ্রি মেম্বার";
 
   return (
     <>
@@ -219,12 +217,12 @@ export function DashboardWelcomeHeader({
             </div>
           </div>
         )
-      ) : isExpired ? (
+      ) : isExpired && isPremium ? (
         <div className="bg-destructive/10 border border-destructive/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-destructive animate-in fade-in duration-200">
           <div className="flex items-center gap-3.5">
             <AlertTriangle className="h-5 w-5 shrink-0 text-rose-500" />
             <div className="text-sm font-bold">
-              আপনার মেম্বারশিপের মেয়াদ শেষ হয়ে গেছে। ছাড় ও অন্যান্য সুবিধা অব্যাহত রাখতে অনুগ্রহ করে নবায়ন করুন।
+              আপনার প্রিমিয়াম মেম্বারশিপের মেয়াদ শেষ হয়ে গেছে। প্রিমিয়াম সুবিধা অব্যাহত রাখতে অনুগ্রহ করে নবায়ন করুন।
             </div>
           </div>
           <Link
@@ -235,12 +233,12 @@ export function DashboardWelcomeHeader({
             এখনই নবায়ন করুন
           </Link>
         </div>
-      ) : daysRemaining !== null && daysRemaining <= 30 && daysRemaining >= 0 ? (
+      ) : isPremium && daysRemaining !== null && daysRemaining <= 30 && daysRemaining >= 0 ? (
         <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-amber-700 dark:text-amber-500 animate-in fade-in duration-200">
           <div className="flex items-center gap-3.5">
             <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
             <div className="text-sm font-bold">
-              আপনার মেম্বারশিপের মেয়াদ আর মাত্র {toBanglaNums(daysRemaining)} দিন বাকি আছে।
+              আপনার প্রিমিয়াম মেম্বারশিপের মেয়াদ আর মাত্র {toBanglaNums(daysRemaining)} দিন বাকি আছে।
             </div>
           </div>
           <Link

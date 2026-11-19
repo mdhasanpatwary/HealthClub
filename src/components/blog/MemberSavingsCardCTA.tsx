@@ -80,10 +80,10 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
           <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="text-xs font-bold text-foreground block">
-              ১ কার্ডে পুরো পরিবার কভার্ড
+              ১ কার্ডে পরিবার ও আত্মীয় কভার্ড
             </span>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              আলাদা কার্ডের প্রয়োজন নেই — পরিবারের সকল সদস্য একই কার্ডে ছাড় পাবেন।
+              আলাদা কার্ডের প্রয়োজন নেই — নিজের পরিবার ও যে কোনো আত্মীয়ের চিকিৎসার বিলে ছাড় পাওয়া যাবে।
             </p>
           </div>
         </div>
@@ -92,10 +92,10 @@ export function MemberSavingsCardCTA({ className = "", sourceContext }: MemberSa
       {/* Limited-Slot Urgency Notice */}
       <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
         <p className="text-[11px] text-amber-900 dark:text-amber-200">
-          ⚡ <strong>আর্লি-বার্ড অফার:</strong> শীঘ্রই প্রিমিয়াম ফি বেড়ে <strong>৳৫,০০০</strong> (ও ফ্রি কার্ড <strong>৳১,০০০</strong>) হবে। বর্তমান অফারে মাত্র <strong>৳৫০০</strong>-তে প্রিমিয়াম নিশ্চিত করুন।
+          ✓ <strong>পারিবারিক ও আত্মীয় নিশ্চয়তা:</strong> ফ্রি কার্ড আজীবন বিনামূল্যে। আর মাত্র <strong>৳৫০০</strong>-তে নিজের পরিবার ও যে কোনো আত্মীয়ের জন্য প্রিমিয়াম কার্ডে পান ১৫-৩০% সর্বোচ্চ ছাড় (কোনো অটো-চার্জ নেই)।
         </p>
         <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-900 dark:text-amber-200 text-[10px] font-bold shrink-0">
-          ৯০% বিশেষ ছাড়
+          পরিবার ও আত্মীয়
         </span>
       </div>
 
