@@ -66,12 +66,13 @@ const AI_AND_SEARCH_BOTS = [
   "cohere-ai",
   "facebookexternalhit",
   "Meta-ExternalAgent",
-];
-
-const AGGRESSIVE_SCRAPERS = [
   "AhrefsBot",
   "AhrefsSiteAudit",
   "SemrushBot",
+  "SiteAuditBot",
+];
+
+const AGGRESSIVE_SCRAPERS = [
   "Bytespider",
   "CCBot",
   "Amazonbot",

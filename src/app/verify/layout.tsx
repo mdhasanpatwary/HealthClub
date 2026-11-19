@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import JsonLd from "@/components/seo/JsonLd";
-import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "ডিজিটাল মেম্বারশিপ কার্ড ভেরিফিকেশন - হেলথ ক্লাব",
@@ -8,11 +7,16 @@ export const metadata: Metadata = {
   robots: {
     index: false,
     follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
   },
   openGraph: {
     title: "সদস্যতা যাচাই - হেলথ ক্লাব",
     description: "হেলথ ক্লাব মেম্বারশিপ কার্ড যাচাইকরণ সিস্টেম।",
-    url: `${SITE_URL}/verify`,
     siteName: "হেলথ ক্লাব (Health Club)",
     type: "website",
     images: DEFAULT_OG_IMAGES,
@@ -30,32 +34,7 @@ export default function VerifyLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLdData = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "হোম",
-          item: SITE_URL,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "সদস্য যাচাই",
-          item: `${SITE_URL}/verify`,
-        },
-      ],
-    },
-  ];
-
-  return (
-    <>
-      <JsonLd data={jsonLdData} />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }
+
 

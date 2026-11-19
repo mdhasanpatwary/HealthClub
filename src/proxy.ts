@@ -37,7 +37,7 @@ export async function proxy(req: NextRequest) {
 
     // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
     const userAgent = req.headers.get("user-agent") || "";
-    if (/(Bytespider|MJ12bot|DotBot|SemrushBot|AhrefsBot)/i.test(userAgent)) {
+    if (/(Bytespider|MJ12bot|DotBot)/i.test(userAgent)) {
       return new NextResponse("Access restricted for automated scrapers", { status: 403 });
     }
 
