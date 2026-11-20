@@ -221,11 +221,11 @@ const nextConfig: NextConfig = {
     // Whitelists official infrastructure (Supabase, Vercel, Cloudflare, Google AdSense)
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://va.vercel-scripts.com https://static.cloudflareinsights.com blob:",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.googletagmanager.com https://www.googletagmanager.com https://va.vercel-scripts.com https://static.cloudflareinsights.com blob:",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://api.qrserver.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vitals.vercel-insights.com https://*.vercel-insights.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google https://cloudflareinsights.com https://api.qrserver.com",
+      "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://api.qrserver.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vitals.vercel-insights.com https://*.vercel-insights.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google https://cloudflareinsights.com https://api.qrserver.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
       "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net",
       "media-src 'self' https://*.supabase.co blob: data:",
       "worker-src 'self' blob:",
