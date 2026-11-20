@@ -6,6 +6,7 @@ import {
   Serwist,
   NetworkFirst,
   CacheFirst,
+  NetworkOnly,
   ExpirationPlugin,
 } from "serwist";
 
@@ -22,13 +23,28 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 // ---------------------------------------------------------------------------
-// High-Priority Offline Caching Strategies
+// High-Priority Offline Caching Strategies (Version 3)
 // ---------------------------------------------------------------------------
 
-const HTML_PAGES_CACHE = "hc-critical-html-pages-v2";
-const RSC_PAYLOADS_CACHE = "hc-critical-rsc-payloads-v2";
+const HTML_PAGES_CACHE = "hc-critical-html-pages-v3";
+const RSC_PAYLOADS_CACHE = "hc-critical-rsc-payloads-v3";
 
 const customOfflineCache: RuntimeCaching[] = [
+  // 0. MANDATORY: NetworkOnly for Administrative, Partner, and Auth Routes
+  // Strictly prevent SW from ever intercepting or caching /admin, /partner, /login/admin,
+  // or auth endpoints. This completely eliminates RSC payload leaks and auth redirection issues.
+  {
+    matcher: ({ url: { pathname } }) =>
+      pathname === "/admin" ||
+      pathname.startsWith("/admin/") ||
+      pathname === "/partner" ||
+      pathname.startsWith("/partner/") ||
+      pathname.startsWith("/login/admin") ||
+      pathname.startsWith("/login/partner") ||
+      pathname.startsWith("/api/auth"),
+    handler: new NetworkOnly(),
+  },
+
   // 1. Next.js Static JS Chunks (immutable hashes) - Cache First with 30-day TTL
   {
     matcher: /\/_next\/static.+\.js$/i,
@@ -129,7 +145,26 @@ const customOfflineCache: RuntimeCaching[] = [
     }),
   },
 
-  // 5. Member Card QR Code Generator Service - Cache First with long TTL
+  // 5. Public Dynamic Route Navigations and RSC Requests -> NetworkOnly
+  // Routes like /blog, /consultants, /tests, /symptoms, /medicines, /shop etc. MUST bypass
+  // generic Service Worker caching to eliminate deployment skew (ChunkLoadError / System Alert)
+  // and prevent RSC payload corruption on mobile. When offline, document navigations cleanly
+  // fallback to /offline via Serwist fallbacks configuration.
+  {
+    matcher: ({ request, url: { pathname }, sameOrigin }) =>
+      sameOrigin &&
+      (request.headers.get("RSC") === "1" ||
+        request.destination === "document" ||
+        request.mode === "navigate") &&
+      pathname !== "/dashboard" &&
+      !pathname.startsWith("/dashboard/") &&
+      pathname !== "/emergency" &&
+      !pathname.startsWith("/emergency/") &&
+      pathname !== "/offline",
+    handler: new NetworkOnly(),
+  },
+
+  // 6. Member Card QR Code Generator Service - Cache First with long TTL
   {
     matcher: ({ url, sameOrigin }) =>
       (sameOrigin && url.pathname.startsWith("/api/qr")) ||
@@ -146,7 +181,7 @@ const customOfflineCache: RuntimeCaching[] = [
     }),
   },
 
-  // 6. Member Card Assets, Logos, and Background Textures - Cache First
+  // 7. Member Card Assets, Logos, and Background Textures - Cache First
   {
     matcher: ({ url: { pathname }, sameOrigin }) =>
       sameOrigin &&
@@ -166,7 +201,7 @@ const customOfflineCache: RuntimeCaching[] = [
     }),
   },
 
-  // 7. Supabase CDN Avatars and Profile Images - Cache First
+  // 8. Supabase CDN Avatars and Profile Images - Cache First
   {
     matcher: ({ url }) =>
       url.hostname.includes("supabase.co") && url.pathname.includes("/storage/v1/object/public/"),
@@ -182,6 +217,18 @@ const customOfflineCache: RuntimeCaching[] = [
     }),
   },
 ];
+
+// Safely filter defaultCache to exclude broad pages, pages-rsc, and others catch-all caches
+// that conflict with Next.js App Router and cause mobile RSC leakages and deployment skews.
+const safeDefaultCache = defaultCache.filter((entry) => {
+  const cacheName = (entry.handler as { cacheName?: string })?.cacheName || "";
+  return !(
+    cacheName === "pages-rsc" ||
+    cacheName === "pages-rsc-prefetch" ||
+    cacheName === "pages" ||
+    cacheName === "others"
+  );
+});
 
 // Filter precache entries to ensure all core runtime, layout, styles, and offline chunks
 // are precached, while excluding heavy administrative panels (admin & partner portal)
@@ -210,7 +257,7 @@ const serwist = new Serwist({
   clientsClaim: true,
   // Navigation preload is disabled to prevent preloaded RSC payloads from leaking into document navigations
   navigationPreload: false,
-  runtimeCaching: [...customOfflineCache, ...defaultCache],
+  runtimeCaching: [...customOfflineCache, ...safeDefaultCache],
   fallbacks: {
     entries: [
       {
@@ -236,6 +283,8 @@ self.addEventListener("activate", (event: ExtendableEvent) => {
           "hc-critical-rsc-payloads",
           "hc-critical-offline-pages",
           "hc-partner-hospitals-cache",
+          "hc-critical-html-pages-v2",
+          "hc-critical-rsc-payloads-v2",
           "pages",
           "pages-rsc",
           "pages-rsc-prefetch",

@@ -191,8 +191,7 @@ export default function MobileNavDrawer({
                   <span className="truncate">{user.name}</span>
                 </div>
                 {isAdminUser(user) ? (
-                  <Link
-                    prefetch={false}
+                  <a
                     href="/admin"
                     onClick={onClose}
                     className={buttonVariants({
@@ -202,7 +201,7 @@ export default function MobileNavDrawer({
                   >
                     <LayoutDashboard className="h-4 w-4 mr-2" />
                     <span>এডমিন প্যানেল</span>
-                  </Link>
+                  </a>
                 ) : (
                   <>
                     <Link

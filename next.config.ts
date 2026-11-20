@@ -189,6 +189,28 @@ const nextConfig: NextConfig = {
       { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
     ];
 
+    // Administrative, partner portal, and dynamic authenticated routes:
+    // Strictly forbid edge CDN, Cloudflare, and browser caching to prevent RSC payload leakage
+    // and guarantee live session validation.
+    const privateNoStoreSources = [
+      "/admin",
+      "/admin/:path*",
+      "/partner",
+      "/partner/:path*",
+      "/dashboard",
+      "/dashboard/:path*",
+      "/login/admin",
+      "/login/partner",
+    ];
+
+    const privateNoStoreHeaders = [
+      { key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" },
+      { key: "CDN-Cache-Control", value: "no-store" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "no-store" },
+      { key: "Vary", value: "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding" },
+      { key: "X-Robots-Tag", value: "noindex, nofollow" },
+    ];
+
     const isProd = process.env.NODE_ENV === "production";
 
     // Robust Content-Security-Policy (CSP) mitigating XSS, code injection, and data exfiltration
@@ -255,6 +277,11 @@ const nextConfig: NextConfig = {
       ...rootStaticAssetSources.map((source) => ({
         source,
         headers: rootStaticAssetHeaders,
+      })),
+      // Administrative & authenticated dashboard routes (strictly un-cached)
+      ...privateNoStoreSources.map((source) => ({
+        source,
+        headers: privateNoStoreHeaders,
       })),
       // Public directory Edge CDN caching for all static/SSG public pages
       ...publicRouteSources.map((source) => ({
