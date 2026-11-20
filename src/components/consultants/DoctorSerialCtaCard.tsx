@@ -21,7 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
-import { trackCallClick } from "@/lib/callTracking";
+import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -90,6 +90,16 @@ export function DoctorSerialCtaCard({
       setCopiedPhone(phone);
       toast.success(`সিরিয়াল নাম্বার কপি করা হয়েছে: ${phone}`);
       setTimeout(() => setCopiedPhone(null), 2500);
+
+      trackPhoneCopy({
+        entityType: "doctor",
+        entityId: doctor.id,
+        entityName: doctor.name,
+        entitySlug: doctor.slug,
+        phoneNumber: phone,
+        phoneType: "serial",
+        sourceComponent: "DoctorSerialCtaCard:copy",
+      });
     } catch {
       toast.error("নাম্বার কপি করা সম্ভব হয়নি।");
     }

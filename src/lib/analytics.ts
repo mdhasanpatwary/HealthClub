@@ -17,6 +17,7 @@ export type AnalyticsEventName =
   | "emergency_share"
   | "doctor_search"
   | "doctor_serial_click"
+  | "phone_copy_click"
   | "hospital_search"
   | "hospital_contact_click"
   | "partner_social_click"
@@ -55,6 +56,13 @@ export interface AnalyticsEventParams {
     specialty?: string;
     hospital?: string;
     phone: string;
+  };
+  phone_copy_click: {
+    entity_type: "doctor" | "diagnostic" | "hospital" | "emergency" | "general";
+    entity_id?: string;
+    entity_name: string;
+    phone: string;
+    source_component?: string;
   };
   hospital_search: {
     query?: string;

@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight, Layers
+  Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight, Layers, Copy, Check
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { trackEvent } from "@/lib/analytics";
-import { trackCallClick } from "@/lib/callTracking";
+import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
+import { toast } from "sonner";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -27,6 +28,8 @@ interface DoctorSerialModalProps {
 }
 
 export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
+  const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -36,6 +39,29 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
+
+  const handleCopy = async (e: React.MouseEvent, phone: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopiedPhone(phone);
+      toast.success(`সিরিয়াল নাম্বার কপি করা হয়েছে: ${phone}`);
+      setTimeout(() => setCopiedPhone(null), 2500);
+
+      trackPhoneCopy({
+        entityType: "doctor",
+        entityId: doctor.id,
+        entityName: doctor.name,
+        entitySlug: doctor.slug,
+        phoneNumber: phone.trim(),
+        phoneType: "serial",
+        sourceComponent: "DoctorSerialModal:copy",
+      });
+    } catch {
+      toast.error("নাম্বার কপি করা সম্ভব হয়নি।");
+    }
+  };
 
   const chambers = getDoctorChambers(doctor);
   const isMultiChamber = chambers.length > 1;
@@ -181,32 +207,49 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
 
                 <div className="space-y-1.5 pt-1">
                   {unifiedMultiPhones.map((phone, pIdx) => (
-                    <a
+                    <div
                       key={pIdx}
-                      href={`tel:${formatDialablePhone(phone)}`}
-                      onClick={() => {
-                        trackCallClick({
-                          entityType: "doctor",
-                          entityId: doctor.id,
-                          entityName: doctor.name,
-                          entitySlug: doctor.slug,
-                          phoneNumber: phone.trim(),
-                          phoneType: "serial",
-                          sourceComponent: "DoctorSerialModal",
-                        });
-                      }}
-                      className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
+                      className="flex items-center justify-between p-2 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors"
                     >
-                      <div className="flex items-center gap-2">
-                        <Phone className="h-3.5 w-3.5 text-primary" />
-                        <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono">
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                        <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono truncate">
                           {phone}
                         </span>
                       </div>
-                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
-                        কল দিন
-                      </span>
-                    </a>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => handleCopy(e, phone)}
+                          className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                          title="নাম্বার কপি করুন"
+                          aria-label="নাম্বার কপি করুন"
+                        >
+                          {copiedPhone === phone ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                        <a
+                          href={`tel:${formatDialablePhone(phone)}`}
+                          onClick={() => {
+                            trackCallClick({
+                              entityType: "doctor",
+                              entityId: doctor.id,
+                              entityName: doctor.name,
+                              entitySlug: doctor.slug,
+                              phoneNumber: phone.trim(),
+                              phoneType: "serial",
+                              sourceComponent: "DoctorSerialModal",
+                            });
+                          }}
+                          className="text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary hover:text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        >
+                          কল দিন
+                        </a>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -247,32 +290,49 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
 
                     <div className="space-y-1.5 pt-1">
                       {phones.map((phone, pIdx) => (
-                        <a
+                        <div
                           key={pIdx}
-                          href={`tel:${formatDialablePhone(phone)}`}
-                          onClick={() => {
-                            trackCallClick({
-                              entityType: "doctor",
-                              entityId: doctor.id,
-                              entityName: doctor.name,
-                              entitySlug: doctor.slug,
-                              phoneNumber: phone.trim(),
-                              phoneType: "serial",
-                              sourceComponent: "DoctorSerialModal",
-                            });
-                          }}
-                          className="flex items-center justify-between p-2.5 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors group cursor-pointer"
+                          className="flex items-center justify-between p-2 rounded-xl border border-primary/20 bg-background hover:bg-primary/5 transition-colors"
                         >
-                          <div className="flex items-center gap-2">
-                            <Phone className="h-3.5 w-3.5 text-primary" />
-                            <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono">
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                            <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                            <span className="font-heading font-bold text-xs sm:text-sm text-foreground font-mono truncate">
                               {phone}
                             </span>
                           </div>
-                          <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
-                            কল দিন
-                          </span>
-                        </a>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => handleCopy(e, phone)}
+                              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                              title="নাম্বার কপি করুন"
+                              aria-label="নাম্বার কপি করুন"
+                            >
+                              {copiedPhone === phone ? (
+                                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                              ) : (
+                                <Copy className="h-3.5 w-3.5" />
+                              )}
+                            </button>
+                            <a
+                              href={`tel:${formatDialablePhone(phone)}`}
+                              onClick={() => {
+                                trackCallClick({
+                                  entityType: "doctor",
+                                  entityId: doctor.id,
+                                  entityName: doctor.name,
+                                  entitySlug: doctor.slug,
+                                  phoneNumber: phone.trim(),
+                                  phoneType: "serial",
+                                  sourceComponent: "DoctorSerialModal",
+                                });
+                              }}
+                              className="text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary hover:text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                            >
+                              কল দিন
+                            </a>
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -288,32 +348,49 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
               <span className="text-[10px] text-primary font-semibold">হটলাইন কল</span>
             </p>
             {parseChamberPhones(doctor.serialPhone).map((phone, idx) => (
-              <a
+              <div
                 key={idx}
-                href={`tel:${formatDialablePhone(phone)}`}
-                onClick={() => {
-                  trackCallClick({
-                    entityType: "doctor",
-                    entityId: doctor.id,
-                    entityName: doctor.name,
-                    entitySlug: doctor.slug,
-                    phoneNumber: phone.trim(),
-                    phoneType: "serial",
-                    sourceComponent: "DoctorSerialModal",
-                  });
-                }}
-                className="flex items-center justify-between p-3.5 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors group cursor-pointer"
+                className="flex items-center justify-between p-3 rounded-2xl border-2 border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-primary" />
-                  <span className="font-heading font-bold text-sm sm:text-base text-foreground tracking-wide font-mono">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <Phone className="h-4 w-4 text-primary shrink-0" />
+                  <span className="font-heading font-bold text-sm sm:text-base text-foreground tracking-wide font-mono truncate">
                     {phone}
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-xl group-hover:bg-primary group-hover:text-white transition-colors">
-                  কল দিন
-                </span>
-              </a>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={(e) => handleCopy(e, phone)}
+                    className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                    title="নাম্বার কপি করুন"
+                    aria-label="নাম্বার কপি করুন"
+                  >
+                    {copiedPhone === phone ? (
+                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </button>
+                  <a
+                    href={`tel:${formatDialablePhone(phone)}`}
+                    onClick={() => {
+                      trackCallClick({
+                        entityType: "doctor",
+                        entityId: doctor.id,
+                        entityName: doctor.name,
+                        entitySlug: doctor.slug,
+                        phoneNumber: phone.trim(),
+                        phoneType: "serial",
+                        sourceComponent: "DoctorSerialModal",
+                      });
+                    }}
+                    className="text-xs font-bold text-primary bg-primary/10 hover:bg-primary hover:text-white px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                  >
+                    কল দিন
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         )}

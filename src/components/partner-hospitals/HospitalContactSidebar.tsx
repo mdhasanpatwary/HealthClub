@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   Phone,
@@ -13,6 +14,8 @@ import {
   ChevronRight,
   CheckCircle2,
   ExternalLink,
+  Copy,
+  Check,
 } from "lucide-react";
 import { Partner } from "@/services/db";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -20,7 +23,7 @@ import { Card } from "@/components/ui/card";
 import { formatDiscount } from "@/lib/utils";
 import { toast } from "sonner";
 import { SITE_URL } from "@/lib/siteConfig";
-import { trackCallClick } from "@/lib/callTracking";
+import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
 import HospitalSocialLinks from "./HospitalSocialLinks";
 
 interface HospitalContactSidebarProps {
@@ -32,8 +35,30 @@ export default function HospitalContactSidebar({
   partner,
   relatedPartners = [],
 }: HospitalContactSidebarProps) {
+  const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
   const isPharmacy = partner.category === "pharmacy";
   const isDiagnostic = partner.category === "diagnostic";
+
+  const handleCopyPhone = async (phone: string, phoneType: "reception" | "emergency" | "ambulance") => {
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopiedPhone(phone);
+      toast.success(`নাম্বার কপি করা হয়েছে: ${phone}`);
+      setTimeout(() => setCopiedPhone(null), 2500);
+
+      trackPhoneCopy({
+        entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+        entityId: partner.id,
+        entityName: partner.name,
+        entitySlug: partner.slug,
+        phoneNumber: phone,
+        phoneType,
+        sourceComponent: "HospitalContactSidebar:copy",
+      });
+    } catch {
+      toast.error("নাম্বার কপি করা সম্ভব হয়নি।");
+    }
+  };
 
   const getMapUrl = () => {
     if (partner.mapLink) return partner.mapLink;
@@ -102,79 +127,130 @@ export default function HospitalContactSidebar({
 
         {/* Primary Call Button */}
         <div className="space-y-2">
-          <a
-            href={`tel:${partner.phone}`}
-            onClick={() => {
-              trackCallClick({
-                entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
-                entityId: partner.id,
-                entityName: partner.name,
-                entitySlug: partner.slug,
-                phoneNumber: partner.phone,
-                phoneType: "reception",
-                sourceComponent: "HospitalContactSidebar",
-              });
-            }}
-            className={buttonVariants({
-              variant: "default",
-              size: "lg",
-              className: "w-full h-11 rounded-2xl bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow-sm cursor-pointer",
-            })}
-          >
-            <Phone className="h-4 w-4 mr-2 shrink-0" />
-            <span>{callBtnLabel}</span>
-          </a>
-
-          {/* Emergency 24/7 Call Button */}
-          {partner.emergencyPhone && (
+          <div className="flex items-center gap-1.5">
             <a
-              href={`tel:${partner.emergencyPhone}`}
+              href={`tel:${partner.phone}`}
               onClick={() => {
                 trackCallClick({
                   entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
                   entityId: partner.id,
-                  entityName: `${partner.name} (ইমার্জেন্সি)`,
+                  entityName: partner.name,
                   entitySlug: partner.slug,
-                  phoneNumber: partner.emergencyPhone!,
-                  phoneType: "emergency",
+                  phoneNumber: partner.phone,
+                  phoneType: "reception",
                   sourceComponent: "HospitalContactSidebar",
                 });
               }}
               className={buttonVariants({
-                variant: "outline",
+                variant: "default",
                 size: "lg",
-                className: "w-full h-11 rounded-2xl border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 font-bold text-sm shadow-2xs cursor-pointer",
+                className: "flex-1 h-11 rounded-2xl bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow-sm cursor-pointer",
               })}
             >
-              <PhoneCall className="h-4 w-4 mr-2 shrink-0" />
-              <span>২৪/৭ জরুরি হটলাইন: {partner.emergencyPhone}</span>
+              <Phone className="h-4 w-4 mr-2 shrink-0" />
+              <span>{callBtnLabel}</span>
             </a>
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              onClick={() => handleCopyPhone(partner.phone, "reception")}
+              className="h-11 w-11 rounded-2xl border-primary/25 hover:border-primary/50 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+              title="নাম্বার কপি করুন"
+              aria-label="নাম্বার কপি করুন"
+            >
+              {copiedPhone === partner.phone ? (
+                <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              ) : (
+                <Copy className="h-4 w-4" />
+              )}
+            </Button>
+          </div>
+
+          {/* Emergency 24/7 Call Button */}
+          {partner.emergencyPhone && (
+            <div className="flex items-center gap-1.5">
+              <a
+                href={`tel:${partner.emergencyPhone}`}
+                onClick={() => {
+                  trackCallClick({
+                    entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+                    entityId: partner.id,
+                    entityName: `${partner.name} (ইমার্জেন্সি)`,
+                    entitySlug: partner.slug,
+                    phoneNumber: partner.emergencyPhone!,
+                    phoneType: "emergency",
+                    sourceComponent: "HospitalContactSidebar",
+                  });
+                }}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "lg",
+                  className: "flex-1 h-11 rounded-2xl border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 font-bold text-xs sm:text-sm shadow-2xs cursor-pointer truncate",
+                })}
+              >
+                <PhoneCall className="h-4 w-4 mr-2 shrink-0" />
+                <span className="truncate">২৪/৭ হটলাইন: {partner.emergencyPhone}</span>
+              </a>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => handleCopyPhone(partner.emergencyPhone!, "emergency")}
+                className="h-11 w-11 rounded-2xl border-red-500/30 hover:border-red-500/50 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+                title="জরুরি হটলাইন কপি করুন"
+                aria-label="জরুরি হটলাইন কপি করুন"
+              >
+                {copiedPhone === partner.emergencyPhone ? (
+                  <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
           )}
 
           {/* Dedicated Ambulance Call Button */}
           {partner.ambulancePhone && (
-            <a
-              href={`tel:${partner.ambulancePhone}`}
-              onClick={() => {
-                trackCallClick({
-                  entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
-                  entityId: partner.id,
-                  entityName: `${partner.name} (অ্যাম্বুলেন্স)`,
-                  entitySlug: partner.slug,
-                  phoneNumber: partner.ambulancePhone!,
-                  phoneType: "ambulance",
-                  sourceComponent: "HospitalContactSidebar",
-                });
-              }}
-              className={buttonVariants({
-                variant: "outline",
-                size: "lg",
-                className: "w-full h-11 rounded-2xl border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-sm shadow-2xs cursor-pointer",
-              })}
-            >
-              <Truck className="h-4 w-4 mr-2 shrink-0" />
-              <span>জরুরি অ্যাম্বুলেন্স: {partner.ambulancePhone}</span>
-            </a>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={`tel:${partner.ambulancePhone}`}
+                onClick={() => {
+                  trackCallClick({
+                    entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
+                    entityId: partner.id,
+                    entityName: `${partner.name} (অ্যাম্বুলেন্স)`,
+                    entitySlug: partner.slug,
+                    phoneNumber: partner.ambulancePhone!,
+                    phoneType: "ambulance",
+                    sourceComponent: "HospitalContactSidebar",
+                  });
+                }}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "lg",
+                  className: "flex-1 h-11 rounded-2xl border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs sm:text-sm shadow-2xs cursor-pointer truncate",
+                })}
+              >
+                <Truck className="h-4 w-4 mr-2 shrink-0" />
+                <span className="truncate">জরুরি অ্যাম্বুলেন্স: {partner.ambulancePhone}</span>
+              </a>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => handleCopyPhone(partner.ambulancePhone!, "ambulance")}
+                className="h-11 w-11 rounded-2xl border-amber-500/30 hover:border-amber-500/50 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+                title="অ্যাম্বুলেন্স নাম্বার কপি করুন"
+                aria-label="অ্যাম্বুলেন্স নাম্বার কপি করুন"
+              >
+                {copiedPhone === partner.ambulancePhone ? (
+                  <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
           )}
 
           {/* Location / Google Maps */}

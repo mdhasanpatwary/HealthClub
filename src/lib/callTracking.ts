@@ -67,3 +67,68 @@ export function trackCallClick(input: CallLogInput): void {
     // Graceful silent fallback
   }
 }
+
+/**
+ * Universal Phone Number Copy Tracker.
+ * Emits copy telemetry to /api/track/call with a ':copy' sourceComponent suffix
+ * and dispatches 'phone_copy_click' to GA4 / internal analytics.
+ * Non-blocking, fails gracefully.
+ */
+export function trackPhoneCopy(input: CallLogInput): void {
+  if (typeof window === "undefined") return;
+
+  const normalizedPhone = toEnglishDigits(input.phoneNumber || "")
+    .trim()
+    .replace(/^[,;.\s]+|[,;.\s]+$/g, "");
+
+  const baseComponent = input.sourceComponent || "copy";
+  const sourceComponent = baseComponent.includes(":copy")
+    ? baseComponent
+    : `${baseComponent}:copy`;
+
+  const payload: CallLogInput = {
+    ...input,
+    phoneNumber: normalizedPhone || input.phoneNumber,
+    sourceComponent,
+    sourcePage: input.sourcePage || window.location.pathname,
+  };
+
+  try {
+    const jsonString = JSON.stringify(payload);
+    let sent = false;
+
+    if (typeof fetch === "function") {
+      try {
+        fetch("/api/track/call", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: jsonString,
+          keepalive: true,
+        }).catch(() => {});
+        sent = true;
+      } catch {
+        sent = false;
+      }
+    }
+
+    if (!sent && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+      try {
+        const blob = new Blob([jsonString], { type: "text/plain" });
+        navigator.sendBeacon("/api/track/call", blob);
+      } catch {
+        // silent fallback
+      }
+    }
+
+    // Dispatch to internal analytics / GA4 logger
+    trackEvent("phone_copy_click", {
+      entity_type: payload.entityType,
+      entity_id: payload.entityId || "",
+      entity_name: payload.entityName,
+      phone: payload.phoneNumber,
+      source_component: sourceComponent,
+    });
+  } catch {
+    // Graceful silent fallback
+  }
+}

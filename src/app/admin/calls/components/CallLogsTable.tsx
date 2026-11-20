@@ -4,6 +4,8 @@ import { useState } from "react";
 import {
   Search,
   Phone,
+  PhoneCall,
+  Copy,
   FileSpreadsheet,
   Smartphone,
   Monitor,
@@ -68,6 +70,7 @@ export function CallLogsTable({
       const headers = [
         "আইডি",
         "তারিখ ও সময়",
+        "ইন্টারেকশন ধরন",
         "এনটিটি ধরন",
         "ডাক্তার / প্রতিষ্ঠানের নাম",
         "ফোন নম্বর",
@@ -83,6 +86,9 @@ export function CallLogsTable({
       const rows = logs.map((log) => [
         log.id,
         new Date(log.createdAt).toLocaleString("bn-BD"),
+        log.sourceComponent?.includes(":copy") || log.sourceComponent === "copy"
+          ? "কপি (Copy)"
+          : "সরাসরি কল (Direct Call)",
         log.entityType,
         `"${log.entityName.replace(/"/g, '""')}"`,
         `"${log.phoneNumber}"`,
@@ -340,13 +346,34 @@ export function CallLogsTable({
                       </td>
 
                       <td className="py-3.5 px-4 font-mono text-xs whitespace-nowrap">
-                        <a
-                          href={`tel:${log.phoneNumber.replace(/[^0-9]/g, "")}`}
-                          className="hover:text-primary transition-colors inline-flex items-center gap-1 text-foreground font-semibold"
-                        >
-                          <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
-                          <span>{log.phoneNumber}</span>
-                        </a>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <a
+                            href={`tel:${log.phoneNumber.replace(/[^0-9]/g, "")}`}
+                            className="hover:text-primary transition-colors inline-flex items-center gap-1 text-foreground font-semibold"
+                          >
+                            <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                            <span>{log.phoneNumber}</span>
+                          </a>
+                          {log.sourceComponent?.includes(":copy") || log.sourceComponent === "copy" ? (
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] py-0 px-1.5 border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold gap-1"
+                              title="ইউজার নাম্বারটি কপি করেছেন"
+                            >
+                              <Copy className="h-2.5 w-2.5" />
+                              <span>কপি</span>
+                            </Badge>
+                          ) : (
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] py-0 px-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold gap-1"
+                              title="ইউজার সরাসরি কল বাটনে চাপ দিয়েছেন"
+                            >
+                              <PhoneCall className="h-2.5 w-2.5" />
+                              <span>কল</span>
+                            </Badge>
+                          )}
+                        </div>
                       </td>
 
                       <td className="py-3.5 px-4 hidden md:table-cell text-xs text-muted-foreground max-w-xs truncate font-mono">
