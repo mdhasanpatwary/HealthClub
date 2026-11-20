@@ -166,6 +166,7 @@ export function useAdminData() {
         partnerName: partner.name,
         amount: billAmount,
         saved: saved,
+        date: newTx.date || undefined,
       });
 
       if ("error" in res) {

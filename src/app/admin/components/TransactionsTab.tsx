@@ -5,6 +5,7 @@ import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/com
 import { Pagination } from "@/components/ui/pagination";
 import { Transaction } from "@/services/db";
 import { formatNum } from "@/lib/utils";
+import { formatTransactionDateTime } from "@/lib/transactionFormat";
 import { Download, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { exportToCsv } from "@/lib/exportUtils";
@@ -43,16 +44,23 @@ export function TransactionsTab({
         </div>
         <Button
           onClick={() =>
-            exportToCsv(transactions, "healthclub_transactions", [
-              { header: "Transaction ID", accessor: "id" },
-              { header: "Member ID", accessor: "memberId" },
-              { header: "Member Name", accessor: "memberName" },
-              { header: "Partner ID", accessor: "partnerId" },
-              { header: "Partner Name", accessor: "partnerName" },
-              { header: "Bill Amount (BDT)", accessor: "amount" },
-              { header: "Saved Amount (BDT)", accessor: "saved" },
-              { header: "Date", accessor: "date" },
-            ])
+            exportToCsv(
+              transactions.map((tx) => ({
+                ...tx,
+                formattedDate: formatTransactionDateTime(tx.date).full,
+              })),
+              "healthclub_transactions",
+              [
+                { header: "Transaction ID", accessor: "id" },
+                { header: "Member ID", accessor: "memberId" },
+                { header: "Member Name", accessor: "memberName" },
+                { header: "Partner ID", accessor: "partnerId" },
+                { header: "Partner Name", accessor: "partnerName" },
+                { header: "Bill Amount (BDT)", accessor: "amount" },
+                { header: "Saved Amount (BDT)", accessor: "saved" },
+                { header: "Date", accessor: "formattedDate" },
+              ]
+            )
           }
           variant="outline"
           size="sm"
@@ -110,7 +118,23 @@ export function TransactionsTab({
                       <span className="block text-[10px] text-muted-foreground font-mono font-normal">{tx.memberId}</span>
                     </TableCell>
                     <TableCell className="text-secondary whitespace-nowrap">{tx.partnerName}</TableCell>
-                    <TableCell className="text-muted-foreground whitespace-nowrap">{tx.date}</TableCell>
+                    <TableCell className="text-muted-foreground whitespace-nowrap">
+                      {(() => {
+                        const { date, time } = formatTransactionDateTime(tx.date);
+                        return (
+                          <div title={tx.date}>
+                            <span className="font-medium text-foreground block">
+                              {date}
+                            </span>
+                            {time && (
+                              <span className="text-[11px] text-muted-foreground font-mono">
+                                {time}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </TableCell>
                     <TableCell className="text-right font-mono whitespace-nowrap">৳{formatNum(tx.amount)}</TableCell>
                     <TableCell className="text-right font-mono text-primary font-bold whitespace-nowrap">৳{formatNum(tx.saved)}</TableCell>
                     <TableCell className="text-right whitespace-nowrap">

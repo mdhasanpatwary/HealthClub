@@ -134,7 +134,9 @@ export async function getTransactionsAction(memberId?: string, limit?: number): 
   }
 }
 
-export async function addTransactionAction(tx: Omit<Transaction, "id" | "date">): Promise<Transaction | { error: string }> {
+export async function addTransactionAction(
+  tx: Omit<Transaction, "id" | "date"> & { date?: string }
+): Promise<Transaction | { error: string }> {
   const session = await getSessionUser();
   if (!session) return { error: "অননুমোদিত অ্যাক্সেস।" };
 
@@ -198,7 +200,8 @@ export async function addTransactionAction(tx: Omit<Transaction, "id" | "date">)
     }
 
     const newTxId = `tx_${crypto.randomUUID()}`;
-    const now = new Date();
+    const txDate = tx.date ? new Date(tx.date) : new Date();
+    const effectiveDate = isNaN(txDate.getTime()) ? new Date() : txDate;
 
     const data = await prisma.$transaction(async (txPrisma) => {
       // 1. Create transaction
@@ -211,7 +214,7 @@ export async function addTransactionAction(tx: Omit<Transaction, "id" | "date">)
           partnerName: partner.name,
           amount: billAmount,
           saved: validatedSaved,
-          date: now,
+          date: effectiveDate,
         },
       });
 
@@ -285,6 +288,7 @@ export interface UpdateTransactionParams {
   partnerId: string;
   amount: number;
   saved: number;
+  date?: string;
 }
 
 export async function updateTransactionAction(
@@ -404,16 +408,25 @@ export async function updateTransactionAction(
         });
       }
 
+      const updatePayload: Prisma.TransactionUncheckedUpdateInput = {
+        memberId: targetMember.id,
+        memberName: targetMember.name,
+        partnerId: partner.id,
+        partnerName: partner.name,
+        amount: billAmount,
+        saved: validatedSaved,
+      };
+
+      if (params.date) {
+        const parsedDate = new Date(params.date);
+        if (!isNaN(parsedDate.getTime())) {
+          updatePayload.date = parsedDate;
+        }
+      }
+
       const txRecord = await txPrisma.transaction.update({
         where: { id: existingTx.id },
-        data: {
-          memberId: targetMember.id,
-          memberName: targetMember.name,
-          partnerId: partner.id,
-          partnerName: partner.name,
-          amount: billAmount,
-          saved: validatedSaved,
-        },
+        data: updatePayload,
         select: TRANSACTION_SELECT_FIELDS,
       });
 

@@ -15,6 +15,7 @@ export interface AdminTxState {
   amount: string;
   discountType: DiscountType;
   discountValue: string;
+  date?: string;
 }
 
 interface TransactionDialogProps {
@@ -199,6 +200,27 @@ export function TransactionDialog({
             idPrefix="admin-tx"
             disabled={submitting}
           />
+
+          {/* Transaction Date (Optional) */}
+          <div className="space-y-1.5">
+            <label
+              htmlFor="admin-tx-date"
+              className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center justify-between"
+            >
+              <span>লেনদেনের তারিখ ও সময়</span>
+              <span className="text-[10px] text-muted-foreground font-normal">ডিফল্ট: বর্তমান সময়</span>
+            </label>
+            <Input
+              id="admin-tx-date"
+              type="datetime-local"
+              disabled={submitting}
+              value={newTx.date || ""}
+              onChange={(e) =>
+                setNewTx((prev) => ({ ...prev, date: e.target.value }))
+              }
+              className="border-border/60 rounded-xl focus:border-primary/40 font-medium text-xs sm:text-sm"
+            />
+          </div>
 
           <Button
             type="submit"

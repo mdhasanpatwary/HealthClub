@@ -41,24 +41,38 @@ export default function AdminTransactionsPage() {
 
   const handleOpenAdd = () => {
     setEditingTx(null);
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
     setNewTx({
       memberId: "",
       partnerId: "",
       amount: "",
       discountType: "percent",
       discountValue: "",
+      date: todayStr,
     });
     setIsTxOpen(true);
   };
 
   const handleOpenEdit = (tx: Transaction) => {
     setEditingTx(tx);
+    let formattedDate = "";
+    if (tx.date) {
+      const d = new Date(tx.date);
+      if (!isNaN(d.getTime())) {
+        const pad = (n: number) => String(n).padStart(2, "0");
+        formattedDate = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+    }
     setNewTx({
       memberId: tx.memberId,
       partnerId: tx.partnerId,
       amount: String(tx.amount),
       discountType: "amount",
       discountValue: String(tx.saved),
+      date: formattedDate,
     });
     setIsTxOpen(true);
   };
@@ -167,6 +181,7 @@ export default function AdminTransactionsPage() {
           partnerId: partner.id,
           amount: billAmount,
           saved: saved,
+          date: newTx.date || undefined,
         });
 
         if ("error" in res) {
@@ -183,6 +198,7 @@ export default function AdminTransactionsPage() {
           partnerName: partner.name,
           amount: billAmount,
           saved: saved,
+          date: newTx.date || undefined,
         });
 
         if ("error" in res) {

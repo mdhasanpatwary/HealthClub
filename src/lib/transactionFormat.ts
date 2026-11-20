@@ -13,6 +13,7 @@ export const TRANSACTION_SELECT_FIELDS = {
   amount: true,
   saved: true,
   date: true,
+  createdAt: true,
 } as const;
 
 export type PrismaTransactionRecord = Prisma.TransactionGetPayload<{
@@ -20,6 +21,9 @@ export type PrismaTransactionRecord = Prisma.TransactionGetPayload<{
 }>;
 
 export function mapPrismaTransaction(t: PrismaTransactionRecord): Transaction {
+  const resolvedDate = t.date || (t as { createdAt?: Date }).createdAt || new Date();
+  const dateIso = resolvedDate instanceof Date ? resolvedDate.toISOString() : new Date(resolvedDate).toISOString();
+
   return {
     id: t.id,
     memberId: t.memberId,
@@ -31,6 +35,37 @@ export function mapPrismaTransaction(t: PrismaTransactionRecord): Transaction {
     deskName: t.deskName || undefined,
     amount: t.amount,
     saved: t.saved,
-    date: t.date.toISOString(),
+    date: dateIso,
+  };
+}
+
+export function formatTransactionDateTime(dateStr?: string | Date | null): {
+  date: string;
+  time: string;
+  full: string;
+} {
+  if (!dateStr) {
+    return { date: "—", time: "", full: "—" };
+  }
+  const d = typeof dateStr === "string" ? new Date(dateStr) : dateStr;
+  if (isNaN(d.getTime())) {
+    return { date: "—", time: "", full: "—" };
+  }
+
+  const dateFormatted = d.toLocaleDateString("bn-BD", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  const timeFormatted = d.toLocaleTimeString("bn-BD", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+
+  return {
+    date: dateFormatted,
+    time: timeFormatted,
+    full: `${dateFormatted}, ${timeFormatted}`,
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +16,7 @@ import {
   Trophy,
   Users,
   Percent,
+  ExternalLink,
 } from "lucide-react";
 
 interface PartnerPerformanceTableProps {
@@ -70,7 +72,7 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
   };
 
   return (
-    <Card className="border-border/80 shadow-xs rounded-3xl bg-card">
+    <Card id="partner-performance" className="border-border/80 shadow-xs rounded-3xl bg-card scroll-mt-20">
       <CardHeader className="p-5 pb-3 sm:p-6 sm:pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/40">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -81,9 +83,19 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
               শীর্ষ পার্টনার হাসপাতাল ও ডায়াগনস্টিক পারফরম্যান্স
             </CardTitle>
           </div>
-          <CardDescription className="text-xs text-muted-foreground">
-            সদস্যদের চিকিৎসা সাশ্রয় ও রোগী ভলিউমের ভিত্তিতে পার্টনারদের তুলনামূলক র‍্যাংকিং
-          </CardDescription>
+          <div className="flex flex-wrap items-center gap-3">
+            <CardDescription className="text-xs text-muted-foreground">
+              সদস্যদের চিকিৎসা সাশ্রয় ও রোগী ভলিউমের ভিত্তিতে পার্টনারদের তুলনামূলক র‍্যাংকিং
+            </CardDescription>
+            <Link
+              prefetch={false}
+              href="/admin/partners"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+            >
+              পার্টনার ডিরেক্টরি
+              <ExternalLink className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

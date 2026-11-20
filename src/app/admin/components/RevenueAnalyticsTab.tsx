@@ -50,6 +50,15 @@ export function RevenueAnalyticsTab() {
     };
   }, [loadData]);
 
+  useEffect(() => {
+    if (!loading && data && typeof window !== "undefined" && window.location.hash === "#partner-performance") {
+      const el = document.getElementById("partner-performance");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [loading, data]);
+
   const handleRefresh = async () => {
     setLoading(true);
     await loadData();

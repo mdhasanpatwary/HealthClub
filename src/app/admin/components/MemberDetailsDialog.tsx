@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Member, Transaction } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
+import { formatTransactionDateTime } from "@/lib/transactionFormat";
 import { getMemberProfilePictureAction } from "@/app/actions/memberAdminActions";
 import { getTransactionsAction } from "@/app/actions/transactionActions";
 import { MemberActivityDetailCard } from "./MemberActivityDetailCard";
@@ -369,7 +370,7 @@ export function MemberDetailsDialog({
                         <TableRow key={tx.id}>
                           <TableCell className="font-semibold text-secondary py-2">{tx.partnerName}</TableCell>
                           <TableCell className="text-muted-foreground py-2 font-mono">
-                            {tx.date.includes("T") ? toBanglaNums(tx.date.split("T")[0]) : toBanglaNums(tx.date.split(" ")[0].replace(/,$/, ""))}
+                            {formatTransactionDateTime(tx.date).date}
                           </TableCell>
                           <TableCell className="text-right font-mono py-2">৳{toBanglaNums(tx.amount)}</TableCell>
                           <TableCell className="text-right font-mono text-primary font-bold py-2">৳{toBanglaNums(tx.saved)}</TableCell>

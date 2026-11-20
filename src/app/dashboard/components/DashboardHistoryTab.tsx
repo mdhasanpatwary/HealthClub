@@ -8,6 +8,7 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@
 import { Pagination } from "@/components/ui/pagination";
 import { Transaction, Member, Partner } from "@/services/db";
 import { getPaginatedTransactionsAction } from "@/app/actions/transactionActions";
+import { formatTransactionDateTime } from "@/lib/transactionFormat";
 import { EditMemberTxDialog } from "./EditMemberTxDialog";
 
 interface DashboardHistoryTabProps {
@@ -112,7 +113,17 @@ export function DashboardHistoryTab({
                   {paginatedTxs.map((tx) => (
                     <TableRow key={tx.id} className="hover:bg-muted/40 dark:hover:bg-slate-800/40 transition-colors">
                       <TableCell className="font-medium text-secondary dark:text-white">{tx.partnerName}</TableCell>
-                      <TableCell className="text-muted-foreground">{tx.date}</TableCell>
+                      <TableCell className="text-muted-foreground whitespace-nowrap">
+                        {(() => {
+                          const { date, time } = formatTransactionDateTime(tx.date);
+                          return (
+                            <span title={tx.date}>
+                              {date}
+                              {time && <span className="text-[11px] block font-mono text-muted-foreground">{time}</span>}
+                            </span>
+                          );
+                        })()}
+                      </TableCell>
                       <TableCell className="text-right font-mono">৳{tx.amount.toLocaleString("bn-BD")}</TableCell>
                       <TableCell className="text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">৳{tx.saved.toLocaleString("bn-BD")}</TableCell>
                       <TableCell className="text-right whitespace-nowrap">
