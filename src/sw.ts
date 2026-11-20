@@ -31,16 +31,20 @@ const RSC_PAYLOADS_CACHE = "hc-critical-rsc-payloads-v3";
 
 const customOfflineCache: RuntimeCaching[] = [
   // 0. MANDATORY: NetworkOnly for Administrative, Partner, and Auth Routes
-  // Strictly prevent SW from ever intercepting or caching /admin, /partner, /login/admin,
-  // or auth endpoints. This completely eliminates RSC payload leaks and auth redirection issues.
+  // Strictly prevent SW from ever intercepting or caching /admin, /partner, /login,
+  // /register, /forgot-password, or auth endpoints. This completely eliminates RSC payload leaks and auth redirection issues.
   {
     matcher: ({ url: { pathname } }) =>
       pathname === "/admin" ||
       pathname.startsWith("/admin/") ||
       pathname === "/partner" ||
       pathname.startsWith("/partner/") ||
-      pathname.startsWith("/login/admin") ||
-      pathname.startsWith("/login/partner") ||
+      pathname === "/login" ||
+      pathname.startsWith("/login/") ||
+      pathname === "/register" ||
+      pathname.startsWith("/register/") ||
+      pathname === "/forgot-password" ||
+      pathname.startsWith("/forgot-password/") ||
       pathname.startsWith("/api/auth"),
     handler: new NetworkOnly(),
   },

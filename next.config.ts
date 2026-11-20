@@ -99,7 +99,7 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: "public, max-age=900, stale-while-revalidate=86400" },
       { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
       { key: "Vary", value: "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding" },
     ];
 
@@ -183,10 +183,10 @@ const nextConfig: NextConfig = {
     ];
 
     const staticFeedCacheHeaders = [
-      { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
-      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
-      { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
     ];
 
     // Administrative, partner portal, and dynamic authenticated routes:
@@ -199,8 +199,12 @@ const nextConfig: NextConfig = {
       "/partner/:path*",
       "/dashboard",
       "/dashboard/:path*",
-      "/login/admin",
-      "/login/partner",
+      "/login",
+      "/login/:path*",
+      "/register",
+      "/register/:path*",
+      "/forgot-password",
+      "/forgot-password/:path*",
     ];
 
     const privateNoStoreHeaders = [

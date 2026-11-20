@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 
+// Pre-render manifest.webmanifest statically at build time (0 ISR reads & 0 Fluid CPU compute)
+export const dynamic = "force-static";
+export const revalidate = false;
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",

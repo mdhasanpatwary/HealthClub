@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 
+// Pre-render robots.txt statically at build time (0 ISR reads & 0 Fluid CPU compute)
+export const dynamic = "force-static";
+export const revalidate = false;
+
 /**
  * Disallowed API endpoints and private/dynamic SSR routes.
  * Blocks automated crawlers and search bots from crawling private, authentication,

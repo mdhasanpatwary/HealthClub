@@ -7495,3 +7495,26 @@ This roadmap outlines the strategic localized content cluster required to achiev
 - [x] **TODO-613**: **Admin Member Table Auth Provider & Login Method Tracking (Google vs Manual)**
   - **Files**: `prisma/schema.prisma` (599 lines), `src/services/db.ts` (349 lines), `src/lib/memberFormat.ts` (77 lines), `src/app/actions/memberAuthActions.ts` (230 lines), `src/app/actions/googleAuthActions.ts` (255 lines), `src/app/actions/memberActions.ts` (461 lines), `src/app/api/auth/google/callback/route.ts` (158 lines), `src/app/admin/components/MembersTab.tsx` (409 lines), `src/app/admin/components/MemberDetailsDialog.tsx` (481 lines)
   - **Details**: Added `auth_provider` and `last_login_method` database columns and Prisma fields. Automatically tracks whether a member signed up or logged in via Google OAuth or manually with credentials (phone/password). Rendered high-contrast visual badges in the Admin Members Table: an official multi-color Google SVG badge `Google` for Google users, and a sleek `ম্যানুয়াল` badge for phone/password users. Added detailed authentication method card in `MemberDetailsDialog` and added `Login Method` to CSV exports. Verified with `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+## ⚡ Phase 63: Vercel Resource & Cost Optimization Directives (TODO-614)
+
+- [x] **TODO-614**: **Codify Vercel Resource Optimization Directives in Agent Rules**
+  - **Files**: `AGENTS.md` (293 lines), `.agents/AGENTS.md` (341 lines), `todo.md` (128 lines), `todo-completed.md`
+  - **Details**: Codified comprehensive, non-negotiable architectural directives protecting Vercel Free/Hobby Tier limits across 4 critical resource pillars: Fast Origin Transfer (<=10 GB), ISR Reads (<=1M), ISR Writes (<=200K), and Fluid Active CPU (<=4h). Enforces mandatory `publicRouteSources` registration in `next.config.ts`, pure static SSG (`export const revalidate = false;`), surgical on-demand cache revalidation (strictly forbidding `revalidatePath('/', 'layout')` and revalidation inside loops), `<Link prefetch={false}>` discipline for multi-link views, container-level in-memory caching via `src/lib/memoryCache.ts`, and a mandatory 7-point pre-implementation / pre-commit verification checklist for all agents and developers.
+
+---
+
+## 🚀 Phase 64: Vercel Active Resource Leak Remediation & Edge Shielding (TODO-615)
+
+- [x] **TODO-615**: **Vercel Active Resource Leak Remediation & Edge Shielding**
+  - **Files**: `src/app/robots.ts` (122 lines), `src/app/manifest.ts` (58 lines), `next.config.ts` (314 lines), `src/proxy.ts` (166 lines), `public/images/placeholders/`, `todo.md` (135 lines), `todo-completed.md`
+  - **Details**: Successfully implemented 5 high-impact optimizations:
+    1. Pre-rendered metadata routes (`robots.ts`, `manifest.ts`) at build time via `export const dynamic = "force-static"; export const revalidate = false;`, eliminating runtime serverless SSR for `/robots.txt` and `/manifest.webmanifest`.
+    2. Extended Edge CDN cache on static feeds (`/llms-full.txt` 1MB knowledge base, `/sitemap.xml`, `/feed.xml`) from 24h to 7 days (`s-maxage=604800, stale-while-revalidate=2592000`, Cloudflare `max-age=604800`), shielding Vercel's 10GB Fast Origin Transfer quota against AI bot download churn.
+    3. Added edge-cached 403 headers (`PROBE_BLOCK_HEADERS` with 7-day immutable cache) when rejecting aggressive scrapers in `src/proxy.ts`, and expanded bot coverage to all 11 aggressive scrapers (`Bytespider`, `MJ12bot`, `DotBot`, `PetalBot`, `DataForSeoBot`, `Barkrowler`, `Seekport`, `BLEXBot`, `SEOkicks`, `ZoominfoBot`).
+    4. Implemented lazy JWT decryption in `src/proxy.ts` so session verification only runs on protected or auth routes, bypassing cryptographic CPU overhead on public page navigations.
+    5. Extended Cloudflare Edge cache for public routes from 24h to 7 days (`max-age=604800, stale-while-revalidate=2592000`) matching Vercel Edge.
+    6. Deleted 3.65 MB of legacy uncompressed placeholder PNG files (`hospital.png`, `pharmacy.png`, `default.png`, `diagnostic.png`, `doctor.png`) in favor of existing 20-45KB `.webp` images.
+    7. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors, 0 warnings), with all files strictly under 500 lines.

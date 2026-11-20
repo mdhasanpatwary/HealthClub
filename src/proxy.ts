@@ -36,17 +36,27 @@ export async function proxy(req: NextRequest) {
     }
 
     // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
+    // Edge-cache the 403 response for 7 days so Cloudflare drops subsequent bot requests at edge
     const userAgent = req.headers.get("user-agent") || "";
-    if (/(Bytespider|MJ12bot|DotBot)/i.test(userAgent)) {
-      return new NextResponse("Access restricted for automated scrapers", { status: 403 });
+    if (/(Bytespider|MJ12bot|DotBot|PetalBot|DataForSeoBot|Barkrowler|Seekport|BLEXBot|SEOkicks|ZoominfoBot)/i.test(userAgent)) {
+      return new NextResponse("Access restricted for automated scrapers", {
+        status: 403,
+        headers: PROBE_BLOCK_HEADERS,
+      });
     }
 
-    // Read session cookie directly (no DB call — optimistic JWT decrypt)
-    const sessionCookie = req.cookies.get("session")?.value;
-    const session = await decrypt(sessionCookie);
+    const isProtectedRoute = protectedRoutes.some((r) => matchRoute(path, r));
+    const isAuthRoute = authRoutes.some((r) => matchRoute(path, r));
+
+    // Lazy JWT session decrypt: only run cryptographic verification for protected or auth flows,
+    // avoiding unnecessary CPU overhead on public paths
+    let session = null;
+    if (isProtectedRoute || isAuthRoute) {
+      const sessionCookie = req.cookies.get("session")?.value;
+      session = await decrypt(sessionCookie);
+    }
 
     // If user is NOT authenticated and trying to access protected routes
-    const isProtectedRoute = protectedRoutes.some((r) => matchRoute(path, r));
     if (isProtectedRoute && !session?.userId) {
       if (matchRoute(path, "/admin")) {
         return NextResponse.redirect(new URL("/login/admin", req.nextUrl));
@@ -92,7 +102,6 @@ export async function proxy(req: NextRequest) {
       }
 
       // 4. Authenticated users should not see login/register pages
-      const isAuthRoute = authRoutes.some((r) => matchRoute(path, r));
       if (isAuthRoute) {
         // Allow unauthenticated admins to see admin login
         if (matchRoute(path, "/login/admin")) {

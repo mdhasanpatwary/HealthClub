@@ -70,6 +70,88 @@ Always use the following color variables or class equivalents:
 - **Strict 500-Line Code Limit**: No single source code file should exceed 500 lines of code. Keep files short and split concerns into smaller, modular subcomponents, hooks, or helpers.
 - **Clean & Optimized Code**: Write optimized, readable, and maintainable TypeScript following industry best practices.
 
+### Vercel Resource & Cost Optimization Directives (Strict Free-Tier Protection)
+
+**CRITICAL MANDATE — ZERO-COST & FREE-TIER LIMIT PROTECTION**:
+The Health Club platform operates on Vercel's Free/Hobby Tier, which has strict monthly resource quotas:
+- **Fast Origin Transfer**: 10 GB limit (Already exceeded — must be rigorously minimized)
+- **ISR Reads**: 1,000,000 reads limit (Already exceeded — must be strictly eliminated)
+- **ISR Writes**: 200,000 writes limit (Critical at ~194K / 97% — write churn must be prevented)
+- **Fluid Active CPU**: 4.0 Hours limit (70%+ used — execution duration must be minimized)
+
+All agents and developers MUST strictly enforce these four resource pillars in EVERY code change, new route, feature implementation, server action, or data fetching logic to prevent runaway usage, billing overages, or service disruption:
+
+#### 1. Fast Origin Transfer (Max 10 GB) — Network & Payload Safeguards
+- **Mandatory `publicRouteSources` Registration in `next.config.ts`**:
+  - Whenever ANY new public page or route is created under `src/app/` (e.g. `/symptoms`, `/tests`, `/tools/...`, `/new-feature`), you MUST immediately add its path pattern to `publicRouteSources` in `next.config.ts`.
+  - Missing routes do NOT receive RFC 9213 edge cache headers, causing every visitor, mobile app, and bot hit to bypass Edge CDN and download uncached HTML/RSC payloads directly from Vercel origin compute.
+- **Lightweight DTOs & Selective Database Projections**:
+  - In all public listing pages, tables, grids, card components, and search endpoints (`/blog`, `/consultants`, `/partner-hospitals`, `/tests`, `/medicines`), NEVER fetch or pass full database records or rich-text bodies into client props or RSC payloads.
+  - Always project minimal card DTOs via Prisma `select: { ... }` (e.g., `BlogPostCardItem`, `DoctorCardItem`). Keep RSC flight payloads under 15KB per route.
+- **Link Prefetch Discipline (`prefetch={false}`)**:
+  - In components rendering lists or grids with multiple links (doctor directories, blog cards, test lists, footer links, dropdown menus), ALWAYS explicitly declare `<Link href="..." prefetch={false}>`.
+  - Next.js default viewport prefetching downloads RSC flight payloads for every link visible on scroll, consuming gigabytes of Fast Origin Transfer unnecessarily.
+- **Zero Vercel Image Transformation (`images.unoptimized: true`)**:
+  - Keep `images.unoptimized: true` in `next.config.ts`. Remote images must load directly from external CDNs (Supabase Storage, Unsplash) using compressed WebP/AVIF formats.
+  - Never serve binary files, large base64 strings, or PDFs through Next.js Server Components or serverless function responses.
+- **Service Worker (PWA) Fetch Boundaries**:
+  - Keep `cacheOnNavigation: false` in Serwist/PWA config. Precache patterns (`globPublicPatterns`) must strictly include only essential branding shell assets (favicons, logos). Never precache full HTML routes or remote CDN media in SW.
+
+#### 2. ISR Reads (Max 1M) — Durable Cache Elimination
+- **Zero Time-Based ISR on Public Content Routes (`revalidate = false`)**:
+  - STRICTLY FORBIDDEN: Never use time-based revalidation (e.g., `export const revalidate = 60`, `revalidate = 3600`) on public pages.
+  - Time-based ISR forces Vercel to check durable storage on EVERY single incoming request to verify TTL expiration. With thousands of URLs and active crawlers, 1M reads are exhausted in days.
+  - ALL public pages MUST declare `export const revalidate = false;` (Pure Static SSG) paired with event-driven, on-demand revalidation (`revalidateTag` / `updateTag` / `revalidatePath`) triggered strictly upon admin mutations.
+- **Never Use `unstable_cache` for High-Frequency or Layout Data**:
+  - `unstable_cache()` writes to and reads from Vercel Data Cache, burning 1 ISR Read on every invocation across serverless instances.
+  - For site settings, emergency banners, contact numbers, and navigation data, ALWAYS use container-level in-memory caching (`src/lib/memoryCache.ts` or React `cache()`), which incurs exactly **0 ISR Reads and 0 ISR Writes**.
+- **Edge CDN Shielding (Vercel Edge & Cloudflare Edge)**:
+  - All public routes and static feeds (`/llms.txt`, `/sitemap.xml`, `/feed.xml`, `/robots.txt`) must declare `s-maxage=604800` (7 days) or `31536000` (1 year) in `Vercel-CDN-Cache-Control` and `Cloudflare-CDN-Cache-Control`.
+  - When requests hit Cloudflare or Vercel Edge POPs, they are served from edge memory without reaching Vercel's durable ISR storage layer.
+- **Aggressive Scraper & Probe Filtering in `src/proxy.ts`**:
+  - Non-search scrapers (Bytespider, MJ12bot, DotBot, PetalBot) and scanner probes must be dropped at the edge in `src/proxy.ts` with a static 403 response before hitting Next.js page routing or ISR storage.
+
+#### 3. ISR Writes (Max 200K) — Write Churn Prevention
+- **Targeted Surgical Invalidation ONLY (Zero Broad Invalidation)**:
+  - STRICTLY PROHIBITED: Never call `revalidatePath("/", "layout")`, `revalidatePath("/")`, or revalidate the root layout. This evicts the entire website's static cache and forces all pages to regenerate and write back to ISR storage!
+  - Always invalidate surgically using granular tags (`revalidateTag("doctors", "max")`, `updateTag("partners")`) or single specific paths (`revalidatePath("/consultants/" + slug)`).
+- **Never Invalidate in Loops or Batch Scripts**:
+  - In bulk imports, seeders, sync scripts, migrations, or batch admin updates, NEVER call `revalidatePath` or `revalidateTag` inside a loop!
+  - Batch all database updates first, then call `revalidateTag` once at the very end of the action or batch job.
+- **Dynamic Param & Malformed Slug Guarding (`isMalformedSlug`)**:
+  - On dynamic routes `[slug]`, always validate slugs early using `isMalformedSlug(slug)` or verify database existence, returning `notFound()` immediately before any rendering or caching logic.
+  - Never allow random or scanner query URLs to trigger on-demand page generation and write to ISR cache.
+- **Pre-render Known Slugs via `generateStaticParams()`**:
+  - For all high-traffic dynamic entities (articles, doctors, hospitals, tests, medicines), always implement `generateStaticParams()` returning known active slugs.
+  - This writes pages to cache cleanly during the deployment build rather than thrashing production ISR writes during live user traffic.
+
+#### 4. Fluid Active CPU (Max 4 Hours) — Execution Time Minimization
+- **Strict RSC & No Unnecessary Dynamic SSR**:
+  - Never declare `export const dynamic = 'force-dynamic'` unless a page strictly requires live, per-user authenticated data (e.g. `/admin`, `/partner`, `/dashboard`).
+  - Do NOT call `cookies()`, `headers()`, or top-level dynamic helpers inside public marketing, content, or directory pages. Doing so turns the entire route into on-demand SSR, spinning up a Serverless Function on every page view.
+- **Prisma Query Lean Optimization & Database Indexing**:
+  - Every Prisma query in Server Components and Server Actions MUST use explicit `select: { ... }`.
+  - Every column used in `where` filters or `orderBy` clauses MUST have an index (`@@index`) in `prisma/schema.prisma`.
+  - Avoid N+1 database queries. Batch queries using `in: [...]` or Prisma relations (`include`).
+- **In-Memory Shielding for Shared Data (`withMemoryCache`)**:
+  - System settings (contact numbers, emergency banners, site metadata) are read on every page render.
+  - Wrap them in `withMemoryCache('system-settings', ...)` so subsequent requests inside the serverless container execute with 0 ms DB time and 0 CPU cycle overhead.
+- **Non-Blocking Telemetry & Asynchronous Operations**:
+  - Never make Server Actions or Serverless Functions block on telemetry, call tracking, or logging.
+  - Use async non-blocking calls or client-side beacon/fetch with retry resilience so the server function finishes and terminates immediately, minimizing Active CPU duration.
+- **Fast-Drop Scanner Probes in `src/proxy.ts`**:
+  - Vulnerability probes (`.env`, `wp-admin`, `.git`, phpmyadmin, etc.) must be returned immediately with a lightweight `NextResponse("Access Denied", { status: 403, headers: PROBE_BLOCK_HEADERS })`. This aborts execution before loading React components, session decryption, or database connections.
+
+#### 5. Pre-Implementation & Pre-Commit Verification Checklist
+Before completing any task or committing changes:
+- [ ] **Route Registration**: If a new public route was created, is it registered in `publicRouteSources` in `next.config.ts`?
+- [ ] **Static SSG Declared**: Does the page declare `export const revalidate = false;` (zero time-based ISR)?
+- [ ] **Surgical Revalidation**: If modifying data, does the server action use targeted `revalidateTag` or single `revalidatePath` (no `revalidatePath('/', 'layout')` and no loops)?
+- [ ] **Link Prefetching**: Are card grids or multi-link lists using `<Link prefetch={false}>`?
+- [ ] **Query Efficiency**: Are Prisma queries using minimal `select` projections and indexed fields?
+- [ ] **No Top-Level Dynamic Leaks**: Are public pages free from unnecessary `cookies()` or `headers()` calls?
+- [ ] **Memory Cache Usage**: Are repetitive global settings cached via `src/lib/memoryCache.ts` instead of `unstable_cache`?
+
 ### Forms & Validation
 - **Validation**: Always use **Zod** for schema validation.
 - **Form Management**: Always use **React Hook Form** for form state, submission handling, and validation binding.

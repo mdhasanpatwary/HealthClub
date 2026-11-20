@@ -8,7 +8,7 @@ import { authStore } from "@/services/authStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
-import { loginMemberAction } from "@/app/actions/memberAuthActions";
+import { loginMemberAction, getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import { toast } from "sonner";
 
 function LoginForm() {
@@ -16,6 +16,22 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    // If client storage contains an old member profile while on the login page, verify against server session
+    // to purge any stale/orphaned ghost state (especially in standalone PWA)
+    if (authStore.getCurrentUser()) {
+      getCurrentSessionMemberAction()
+        .then((sessionMember) => {
+          if (!sessionMember) {
+            authStore.clearCurrentUser();
+          }
+        })
+        .catch(() => {
+          authStore.clearCurrentUser();
+        });
+    }
+  }, []);
 
   useEffect(() => {
     const error = searchParams.get("error");

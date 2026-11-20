@@ -18,6 +18,7 @@ import {
   Crown,
 } from "lucide-react";
 import { addMemberAction } from "@/app/actions/memberActions";
+import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import {
   memberRegistrationSchema,
   type MemberRegistrationInput,
@@ -75,12 +76,24 @@ function RegisterForm() {
 
     const currentUser = authStore.getCurrentUser();
     if (currentUser) {
-      if (isPremiumParam && currentUser.tier?.toLowerCase() !== "premium") {
-        router.replace("/dashboard/upgrade");
-        return;
-      }
-      router.replace("/dashboard");
-      return;
+      // Avoid blindly trusting client localStorage in PWA. Verify live server session first
+      // to eliminate ghost redirect bounce loops back to /login.
+      getCurrentSessionMemberAction()
+        .then((sessionMember) => {
+          if (sessionMember) {
+            if (isPremiumParam && sessionMember.tier?.toLowerCase() !== "premium") {
+              router.replace("/dashboard/upgrade");
+              return;
+            }
+            router.replace("/dashboard");
+          } else {
+            // Stale client ghost state without active server session — purge immediately
+            authStore.clearCurrentUser();
+          }
+        })
+        .catch(() => {
+          authStore.clearCurrentUser();
+        });
     }
     setValue("tier", isPremiumParam ? "premium" : "free", { shouldValidate: true });
   }, [isPremiumParam, router, searchParams, setValue]);

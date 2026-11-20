@@ -120,6 +120,20 @@
 
 > ✅ **Phase 62 Complete**: Successfully added `auth_provider` and `last_login_method` tracking in database & Prisma, updated auth actions to record login origin (`google` vs `credentials`), added Google multi-color badge & Manual badge in Admin Members Table (`MembersTab.tsx`), integrated auth method row in `MemberDetailsDialog.tsx`, and included `Login Method` in CSV report exports. Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
 
+---
+
+## ⚡ Phase 63: Vercel Resource & Cost Optimization Directives (TODO-614)
+
+> ✅ **Phase 63 Complete**: Codified strict Vercel Resource & Cost Optimization Directives across `AGENTS.md` and `.agents/AGENTS.md` safeguarding Free/Hobby tier limits (Fast Origin Transfer <=10GB, ISR Reads <=1M, ISR Writes <=200K, Fluid Active CPU <=4h) with mandatory public route edge cache sync, pure static SSG (revalidate = false), surgical cache invalidation, link prefetch controls, in-memory shielding, and pre-commit verification checklist. Transferred to [todo-completed.md](todo-completed.md).
+
+---
+
+## 🚀 Phase 64: Vercel Active Resource Leak Remediation & Edge Shielding (TODO-615)
+
+> ✅ **Phase 64 Complete**: Successfully applied 5 critical Vercel resource optimizations: pre-rendered metadata routes (`robots.ts`, `manifest.ts` with `force-static` & `revalidate = false`), extended Edge CDN cache on static feeds (`/llms-full.txt` 1MB shielded for 7 days with `s-maxage=604800` & `max-age=604800` at Cloudflare/Vercel edge), edge-cached 403s on aggressive scrapers with full 11-bot list in `src/proxy.ts`, lazy JWT session decryption in proxy for public routes, aligned Cloudflare public route cache to 7 days, and purged 3.65 MB of legacy uncompressed PNG placeholders. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors, 0 warnings). Transferred to [todo-completed.md](todo-completed.md).
+
+
+
 
 
 
