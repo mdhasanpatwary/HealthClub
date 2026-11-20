@@ -5,8 +5,8 @@ import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/com
 import { Pagination } from "@/components/ui/pagination";
 import { Transaction } from "@/services/db";
 import { formatNum } from "@/lib/utils";
-import { formatTransactionDateTime } from "@/lib/transactionFormat";
-import { Download, Pencil } from "lucide-react";
+import { formatTransactionDateTime, resolveTransactionAddedBy } from "@/lib/transactionFormat";
+import { Download, Pencil, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { exportToCsv } from "@/lib/exportUtils";
 
@@ -80,6 +80,7 @@ export function TransactionsTab({
                 <TableHead className="font-semibold text-secondary whitespace-nowrap">তারিখ</TableHead>
                 <TableHead className="font-semibold text-secondary text-right whitespace-nowrap">মোট বিল</TableHead>
                 <TableHead className="font-semibold text-primary text-right whitespace-nowrap">সাশ্রয় (ডিসকাউন্ট)</TableHead>
+                <TableHead className="font-semibold text-secondary whitespace-nowrap">কে যুক্ত করেছেন</TableHead>
                 <TableHead className="font-semibold text-secondary text-right whitespace-nowrap">অ্যাকশন</TableHead>
               </TableRow>
             </TableHeader>
@@ -104,6 +105,9 @@ export function TransactionsTab({
                     </TableCell>
                     <TableCell className="text-right">
                       <Skeleton className="h-4 w-16 ml-auto font-mono" />
+                    </TableCell>
+                    <TableCell>
+                      <Skeleton className="h-4 w-28" />
                     </TableCell>
                     <TableCell className="text-right">
                       <Skeleton className="h-7 w-7 ml-auto rounded-lg" />
@@ -137,6 +141,12 @@ export function TransactionsTab({
                     </TableCell>
                     <TableCell className="text-right font-mono whitespace-nowrap">৳{formatNum(tx.amount)}</TableCell>
                     <TableCell className="text-right font-mono text-primary font-bold whitespace-nowrap">৳{formatNum(tx.saved)}</TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs text-foreground font-medium border border-border/40">
+                        <UserCheck className="h-3 w-3 text-primary shrink-0" />
+                        {resolveTransactionAddedBy(tx)}
+                      </span>
+                    </TableCell>
                     <TableCell className="text-right whitespace-nowrap">
                       {onEdit && (
                         <Button
@@ -155,7 +165,7 @@ export function TransactionsTab({
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground text-xs">
+                  <TableCell colSpan={7} className="text-center py-8 text-muted-foreground text-xs">
                     কোনো লেনদেনের রেকর্ড পাওয়া যায়নি।
                   </TableCell>
                 </TableRow>

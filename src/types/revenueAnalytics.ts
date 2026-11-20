@@ -41,6 +41,8 @@ export interface TopPartnerPerformance {
   transactionCount: number;
   uniquePatients: number;
   averageSavingsRate: number;
+  lastTransactionAt?: string | null;
+  lastTransactionAddedBy?: string | null;
 }
 
 export interface RenewalRetentionMetrics {

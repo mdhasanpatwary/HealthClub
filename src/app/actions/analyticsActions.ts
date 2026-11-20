@@ -12,6 +12,7 @@ import {
   RenewalRetentionMetrics,
   TierBreakdownMetrics,
 } from "@/types/revenueAnalytics";
+import { resolveTransactionAddedBy } from "@/lib/transactionFormat";
 
 const BN_MONTHS = [
   "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -91,6 +92,7 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
       monthlyRenewalRows,
       monthlyTransactionRows,
       partnerPerformanceRows,
+      recentPartnerTransactions,
     ] = await Promise.all([
       prisma.systemSetting.findMany({
         where: { key: { in: ["premium_fee", "founding_fee"] } },
@@ -156,6 +158,22 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
         GROUP BY t.partner_id, p.name, p.category
         ORDER BY total_saved DESC
       `,
+      prisma.transaction.findMany({
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+        take: 100,
+        select: {
+          id: true,
+          partnerId: true,
+          memberId: true,
+          memberName: true,
+          amount: true,
+          saved: true,
+          date: true,
+          createdAt: true,
+          staffName: true,
+          deskName: true,
+        },
+      }),
     ]);
 
     // 2. Parse subscription fees
@@ -322,7 +340,7 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
       };
     });
 
-    // 5. Format Top Partner Performance
+    // 5. Format Top Partner Performance with attribution and latest transaction info
     const topPartners: TopPartnerPerformance[] = partnerPerformanceRows.map((p) => {
       const totalBilled = Number(p.total_billed ?? 0);
       const totalSaved = Number(p.total_saved ?? 0);
@@ -330,6 +348,17 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
       const uniquePatients = Number(p.unique_patients ?? 0);
       const averageSavingsRate =
         totalBilled > 0 ? Math.round((totalSaved / totalBilled) * 100) : 0;
+
+      const lastTx = recentPartnerTransactions.find((tx) => tx.partnerId === p.partner_id) || null;
+
+      let lastTransactionAt: string | null = null;
+      let lastTransactionAddedBy: string | null = null;
+
+      if (lastTx) {
+        const resolvedDate = lastTx.date || (lastTx as { createdAt?: Date }).createdAt || new Date();
+        lastTransactionAt = resolvedDate instanceof Date ? resolvedDate.toISOString() : new Date(resolvedDate).toISOString();
+        lastTransactionAddedBy = resolveTransactionAddedBy(lastTx);
+      }
 
       return {
         partnerId: p.partner_id,
@@ -340,6 +369,8 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
         transactionCount,
         uniquePatients,
         averageSavingsRate,
+        lastTransactionAt,
+        lastTransactionAddedBy,
       };
     });
 

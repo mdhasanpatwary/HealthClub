@@ -22,8 +22,8 @@ export function MonthlyMemberGrowthChart({
 }: MonthlyMemberGrowthChartProps) {
   return (
     <div className="space-y-4">
-      <div className="h-64 sm:h-72 w-full flex items-end justify-between gap-2 sm:gap-4 pt-10 pb-2 px-1 sm:px-3 border-b border-border/60">
-        {months.map((point) => {
+      <div className="h-72 sm:h-80 w-full flex items-end justify-between gap-2 sm:gap-4 pt-24 pb-2 px-1 sm:px-3 border-b border-border/60">
+        {months.map((point, index) => {
           const heightPercent =
             maxMonthlyCount > 0 ? Math.max((point.totalCount / maxMonthlyCount) * 100, 4) : 4;
           const isPeak =
@@ -37,7 +37,15 @@ export function MonthlyMemberGrowthChart({
               className="flex-1 flex flex-col items-center h-full justify-end group relative cursor-pointer"
             >
               {/* Hover Tooltip */}
-              <div className="absolute -top-24 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] py-2 px-3 rounded-xl shadow-xl pointer-events-none whitespace-nowrap z-20 border border-slate-700 space-y-0.5">
+              <div
+                className={`absolute -top-20 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] py-2 px-3 rounded-xl shadow-xl pointer-events-none whitespace-nowrap z-20 border border-slate-700 space-y-0.5 ${
+                  index === 0
+                    ? "left-0"
+                    : index === months.length - 1
+                    ? "right-0"
+                    : "left-1/2 -translate-x-1/2"
+                }`}
+              >
                 <p className="font-bold flex items-center justify-between gap-3">
                   <span>{point.monthLabelBn}</span>
                   {isPeak && <span className="text-[10px] text-amber-400 font-normal">★ শীর্ষ মাস</span>}

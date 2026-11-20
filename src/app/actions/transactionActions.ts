@@ -203,6 +203,27 @@ export async function addTransactionAction(
     const txDate = tx.date ? new Date(tx.date) : new Date();
     const effectiveDate = isNaN(txDate.getTime()) ? new Date() : txDate;
 
+    let resolvedStaffName: string | null = tx.staffName || null;
+    let resolvedDeskName: string | null = tx.deskName || null;
+    let resolvedStaffId: string | null = tx.staffId || null;
+
+    if (!resolvedStaffName) {
+      if (session.role === "admin") {
+        resolvedStaffName = session.adminName || "অ্যাডমিন";
+        resolvedDeskName = "অ্যাডমিন প্যানেল";
+      } else if (session.role === "partner_staff") {
+        resolvedStaffId = session.staffId || null;
+        resolvedStaffName = session.staffName || "কাউন্টার স্টাফ";
+        resolvedDeskName = session.deskName || "পার্টনার ডেস্ক";
+      } else if (session.role === "partner") {
+        resolvedStaffName = "হাসপাতাল অ্যাডমিন";
+        resolvedDeskName = "মূল কাউন্টার / অ্যাডমিন";
+      } else {
+        resolvedStaffName = `${member.name} (মেম্বার নিজে)`;
+        resolvedDeskName = "মেম্বার ড্যাশবোর্ড";
+      }
+    }
+
     const data = await prisma.$transaction(async (txPrisma) => {
       // 1. Create transaction
       const newTx = await txPrisma.transaction.create({
@@ -212,6 +233,9 @@ export async function addTransactionAction(
           memberName: member.name,
           partnerId: partner.id,
           partnerName: partner.name,
+          staffId: resolvedStaffId,
+          staffName: resolvedStaffName,
+          deskName: resolvedDeskName,
           amount: billAmount,
           saved: validatedSaved,
           date: effectiveDate,
@@ -289,6 +313,8 @@ export interface UpdateTransactionParams {
   amount: number;
   saved: number;
   date?: string;
+  staffName?: string;
+  deskName?: string;
 }
 
 export async function updateTransactionAction(
@@ -422,6 +448,13 @@ export async function updateTransactionAction(
         if (!isNaN(parsedDate.getTime())) {
           updatePayload.date = parsedDate;
         }
+      }
+
+      if (params.staffName !== undefined) {
+        updatePayload.staffName = params.staffName;
+      }
+      if (params.deskName !== undefined) {
+        updatePayload.deskName = params.deskName;
       }
 
       const txRecord = await txPrisma.transaction.update({

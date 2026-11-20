@@ -69,3 +69,22 @@ export function formatTransactionDateTime(dateStr?: string | Date | null): {
     full: `${dateFormatted}, ${timeFormatted}`,
   };
 }
+
+export function resolveTransactionAddedBy(t?: {
+  staffName?: string | null;
+  deskName?: string | null;
+  memberName?: string | null;
+} | null): string {
+  if (!t) return "অ্যাডমিন প্যানেল / সিস্টেম";
+
+  if (t.staffName && t.staffName.trim()) {
+    if (t.deskName && t.deskName.trim()) {
+      return `${t.staffName} (${t.deskName})`;
+    }
+    return t.staffName;
+  }
+  if (t.memberName && t.memberName.trim()) {
+    return `${t.memberName} (মেম্বার) বা অ্যাডমিন`;
+  }
+  return "অ্যাডমিন প্যানেল / সিস্টেম";
+}

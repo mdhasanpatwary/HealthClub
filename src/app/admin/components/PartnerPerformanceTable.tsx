@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { TopPartnerPerformance } from "@/types/revenueAnalytics";
 import { formatNum } from "@/lib/utils";
+import { formatTransactionDateTime } from "@/lib/transactionFormat";
 import {
   Building2,
   Activity,
@@ -17,6 +18,8 @@ import {
   Users,
   Percent,
   ExternalLink,
+  Clock,
+  UserCheck,
 } from "lucide-react";
 
 interface PartnerPerformanceTableProps {
@@ -85,7 +88,7 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <CardDescription className="text-xs text-muted-foreground">
-              সদস্যদের চিকিৎসা সাশ্রয় ও রোগী ভলিউমের ভিত্তিতে পার্টনারদের তুলনামূলক র‍্যাংকিং
+              সদস্যদের চিকিৎসা সাশ্রয়, লেনদেন ভলিউম ও সর্বশেষ এন্ট্রি পর্যবেক্ষণ
             </CardDescription>
             <Link
               prefetch={false}
@@ -146,93 +149,156 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
                     <th className="py-3 px-4 font-bold text-right">মোট বিলিং</th>
                     <th className="py-3 px-4 font-bold text-right">মোট ডিসকাউন্ট সাশ্রয়</th>
                     <th className="py-3 px-4 font-bold text-center">গড় ডিসকাউন্ট হার</th>
+                    <th className="py-3 px-4 font-bold">কে যুক্ত করেছেন</th>
+                    <th className="py-3 px-4 font-bold">কখন যুক্ত হয়েছে</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/50 font-medium">
-                  {filteredPartners.map((partner, index) => (
-                    <tr key={partner.partnerId} className="hover:bg-muted/30 transition-colors group">
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`h-6 w-6 rounded-full flex items-center justify-center font-mono font-bold text-xs shrink-0 ${
-                              index === 0
-                                ? "bg-amber-500 text-white shadow-xs"
-                                : index === 1
-                                ? "bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200"
-                                : index === 2
-                                ? "bg-amber-700/60 text-white"
-                                : "bg-muted text-muted-foreground"
-                            }`}
-                          >
-                            {index + 1}
-                          </span>
-                          <div>
-                            <p className="font-bold text-foreground group-hover:text-primary transition-colors">
-                              {partner.partnerName}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-normal">
-                              <Users className="h-3 w-3" />
-                              {formatNum(partner.uniquePatients)} জন স্বতন্ত্র সদস্য
-                            </p>
+                  {filteredPartners.map((partner, index) => {
+                    const lastTxDt = partner.lastTransactionAt
+                      ? formatTransactionDateTime(partner.lastTransactionAt)
+                      : null;
+
+                    return (
+                      <tr key={partner.partnerId} className="hover:bg-muted/30 transition-colors group">
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`h-6 w-6 rounded-full flex items-center justify-center font-mono font-bold text-xs shrink-0 ${
+                                index === 0
+                                  ? "bg-amber-500 text-white shadow-xs"
+                                  : index === 1
+                                  ? "bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200"
+                                  : index === 2
+                                  ? "bg-amber-700/60 text-white"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
+                            >
+                              {index + 1}
+                            </span>
+                            <div>
+                              <p className="font-bold text-foreground group-hover:text-primary transition-colors">
+                                {partner.partnerName}
+                              </p>
+                              <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-normal">
+                                <Users className="h-3 w-3" />
+                                {formatNum(partner.uniquePatients)} জন স্বতন্ত্র সদস্য
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-4">{getCategoryBadge(partner.category)}</td>
-                      <td className="py-3.5 px-4 text-center font-mono font-bold text-foreground">
-                        {formatNum(partner.transactionCount)}
-                      </td>
-                      <td className="py-3.5 px-4 text-right font-mono text-muted-foreground">
-                        ৳{formatNum(partner.totalBilled)}
-                      </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                        ৳{formatNum(partner.totalSaved)}
-                      </td>
-                      <td className="py-3.5 px-4 text-center">
-                        <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                          <Percent className="h-2.5 w-2.5" />
-                          {formatNum(partner.averageSavingsRate)}%
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="py-3.5 px-4">{getCategoryBadge(partner.category)}</td>
+                        <td className="py-3.5 px-4 text-center font-mono font-bold text-foreground">
+                          {formatNum(partner.transactionCount)}
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-mono text-muted-foreground">
+                          ৳{formatNum(partner.totalBilled)}
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                          ৳{formatNum(partner.totalSaved)}
+                        </td>
+                        <td className="py-3.5 px-4 text-center">
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                            <Percent className="h-2.5 w-2.5" />
+                            {formatNum(partner.averageSavingsRate)}%
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 whitespace-nowrap">
+                          {partner.lastTransactionAddedBy ? (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs text-foreground font-medium border border-border/40">
+                              <UserCheck className="h-3 w-3 text-primary shrink-0" />
+                              {partner.lastTransactionAddedBy}
+                            </span>
+                          ) : (
+                            <span className="text-muted-foreground text-xs">—</span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-4 font-mono whitespace-nowrap">
+                          {lastTxDt ? (
+                            <div>
+                              <span className="font-semibold text-foreground block">{lastTxDt.date}</span>
+                              <span className="text-[10px] text-muted-foreground flex items-center gap-1 font-normal">
+                                <Clock className="h-2.5 w-2.5" />
+                                {lastTxDt.time}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground text-xs">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
 
             <div className="md:hidden divide-y divide-border/60">
-              {filteredPartners.map((partner, index) => (
-                <div key={partner.partnerId} className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="h-6 w-6 rounded-full bg-muted text-muted-foreground flex items-center justify-center font-mono font-bold text-xs shrink-0">
-                        {index + 1}
-                      </span>
-                      <div>
-                        <h4 className="font-bold text-sm text-foreground">{partner.partnerName}</h4>
-                        <p className="text-[11px] text-muted-foreground">
-                          {formatNum(partner.uniquePatients)} জন সদস্য সেবা নিয়েছেন
-                        </p>
+              {filteredPartners.map((partner, index) => {
+                const lastTxDt = partner.lastTransactionAt
+                  ? formatTransactionDateTime(partner.lastTransactionAt)
+                  : null;
+
+                return (
+                  <div key={partner.partnerId} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="h-6 w-6 rounded-full bg-muted text-muted-foreground flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                          {index + 1}
+                        </span>
+                        <div>
+                          <h4 className="font-bold text-sm text-foreground">{partner.partnerName}</h4>
+                          <p className="text-[11px] text-muted-foreground">
+                            {formatNum(partner.uniquePatients)} জন সদস্য সেবা নিয়েছেন
+                          </p>
+                        </div>
+                      </div>
+                      {getCategoryBadge(partner.category)}
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 pt-1 text-xs border-t border-border/40 font-mono">
+                      <div className="p-2 rounded-xl bg-muted/40 text-center">
+                        <span className="text-[10px] text-muted-foreground block font-sans">মোট লেনদেন</span>
+                        <span className="font-bold">{formatNum(partner.transactionCount)}</span>
+                      </div>
+                      <div className="p-2 rounded-xl bg-muted/40 text-center">
+                        <span className="text-[10px] text-muted-foreground block font-sans">মোট বিল</span>
+                        <span className="font-bold">৳{formatNum(partner.totalBilled)}</span>
+                      </div>
+                      <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center text-emerald-700 dark:text-emerald-300">
+                        <span className="text-[10px] block font-sans">মোট সাশ্রয়</span>
+                        <span className="font-bold">৳{formatNum(partner.totalSaved)}</span>
                       </div>
                     </div>
-                    {getCategoryBadge(partner.category)}
-                  </div>
 
-                  <div className="grid grid-cols-3 gap-2 pt-1 text-xs border-t border-border/40 font-mono">
-                    <div className="p-2 rounded-xl bg-muted/40 text-center">
-                      <span className="text-[10px] text-muted-foreground block font-sans">মোট লেনদেন</span>
-                      <span className="font-bold">{formatNum(partner.transactionCount)}</span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-muted/40 text-center">
-                      <span className="text-[10px] text-muted-foreground block font-sans">মোট বিল</span>
-                      <span className="font-bold">৳{formatNum(partner.totalBilled)}</span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center text-emerald-700 dark:text-emerald-300">
-                      <span className="text-[10px] block font-sans">মোট সাশ্রয়</span>
-                      <span className="font-bold">৳{formatNum(partner.totalSaved)}</span>
-                    </div>
+                    {lastTxDt && (
+                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/40 text-xs">
+                        <div className="p-2 rounded-xl bg-muted/40">
+                          <span className="text-[10px] text-muted-foreground flex items-center gap-1 mb-0.5">
+                            <UserCheck className="h-2.5 w-2.5 text-primary" />
+                            কে যুক্ত করেছেন
+                          </span>
+                          <span
+                            className="font-semibold text-foreground text-[11px] block truncate"
+                            title={partner.lastTransactionAddedBy || ""}
+                          >
+                            {partner.lastTransactionAddedBy || "—"}
+                          </span>
+                        </div>
+                        <div className="p-2 rounded-xl bg-muted/40 font-mono">
+                          <span className="text-[10px] text-muted-foreground flex items-center gap-1 mb-0.5 font-sans">
+                            <Clock className="h-2.5 w-2.5" />
+                            কখন যুক্ত হয়েছে
+                          </span>
+                          <span className="font-semibold text-foreground text-[11px] block">
+                            {lastTxDt.full}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
