@@ -21,14 +21,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "শিশুর বয়স অনুযায়ী আদর্শ ওজন ও উচ্চতা ক্যালকুলেটর | Child Growth Calculator Bangladesh",
+  title: "শিশুর বৃদ্ধি ক্যালকুলেটর | Child Growth Calculator",
   description:
     "শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/child-growth-calculator`,
   },
   openGraph: {
-    title: "শিশুর বয়স অনুযায়ী আদর্শ ওজন ও উচ্চতা ক্যালকুলেটর | Child Growth Calculator Bangladesh - হেলথ ক্লাব",
+    title: "শিশুর বৃদ্ধি ক্যালকুলেটর | Child Growth Calculator",
     description:
       "শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।",
     url: `${SITE_URL}/health-tools/child-growth-calculator`,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "শিশুর বয়স অনুযায়ী আদর্শ ওজন ও উচ্চতা ক্যালকুলেটর | Child Growth Calculator Bangladesh - হেলথ ক্লাব",
+    title: "শিশুর বৃদ্ধি ক্যালকুলেটর | Child Growth Calculator",
     description:
       "শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।",
     images: DEFAULT_TWITTER_IMAGES,

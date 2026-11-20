@@ -45,7 +45,7 @@ export const EMERGENCY_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "heart-attack-warning-signs-first-aid",
-    titleBn: "হার্ট অ্যাটাকের লক্ষণ, সাইলেন্ট অ্যাটাক ও গোল্ডেন আওয়ারে জরুরি ফার্স্ট এইড",
+    titleBn: "হার্ট অ্যাটাকের লক্ষণ ও গোল্ডেন আওয়ারে জরুরি ফার্স্ট এইড",
     titleEn: "Heart Attack Warning Signs: Silent Symptoms & Golden Hour First Aid",
     excerptBn: "বুকের চাপ বনাম গ্যাস্ট্রিকের ব্যথার পার্থক্য, অ্যাসপিরিন গ্রহণের নিয়ম এবং জরুরি সময়ে জীবন বাঁচানোর সুনির্দিষ্ট পদক্ষেপ।",
     excerptEn: "Differentiating cardiac chest pain from gastric reflux, chewable aspirin protocol, and urgent golden-hour actions.",
@@ -85,7 +85,7 @@ export const EMERGENCY_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "stroke-symptoms-fast-action",
-    titleBn: "ব্রেন স্ট্রোকের লক্ষণ চেনার FAST ফর্মুলা ও তাৎক্ষণিক জীবনরক্ষাকারী পদক্ষেপ",
+    titleBn: "ব্রেন স্ট্রোকের লক্ষণ (FAST ফর্মুলা) ও জরুরি পদক্ষেপ",
     titleEn: "Recognizing Stroke Symptoms: The F.A.S.T Protocol and Emergency Actions",
     excerptBn: "স্ট্রোকের প্রাথমিক লক্ষণ, থ্রম্বোলাইসিসের ৩ ঘণ্টার উইন্ডো এবং ভুল চিকিৎসা রোধের চিকিৎসা নির্দেশিকা।",
     excerptEn: "Master the F.A.S.T mnemonic for brain stroke, window of thrombolysis, and critical pre-hospital precautions.",

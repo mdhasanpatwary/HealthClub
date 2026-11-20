@@ -23,14 +23,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ওভুলেশন ক্যালকুলেটর ও উর্বর দিন ২০২৬ | Ovulation Calculator Bangladesh [গর্ভধারণের সেরা সময়]",
+  title: "ওভুলেশন ক্যালকুলেটর | Ovulation Calculator Feni",
   description:
     "ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/ovulation-calculator`,
   },
   openGraph: {
-    title: "ওভুলেশন ক্যালকুলেটর ও উর্বর দিন ২০২৬ | Ovulation Calculator Bangladesh - হেলথ ক্লাব",
+    title: "ওভুলেশন ক্যালকুলেটর | Ovulation Calculator Feni",
     description:
       "ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।",
     url: `${SITE_URL}/health-tools/ovulation-calculator`,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ওভুলেশন ক্যালকুলেটর ও উর্বর দিন ২০২৬ | Ovulation Calculator Bangladesh - হেলথ ক্লাব",
+    title: "ওভুলেশন ক্যালকুলেটর | Ovulation Calculator Feni",
     description:
       "ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,

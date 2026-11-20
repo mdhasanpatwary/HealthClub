@@ -40,6 +40,23 @@ export async function generateStaticParams() {
   return slugs.map((item) => ({ slug: item.slug }));
 }
 
+function formatProductMetaTitle(nameBn: string, nameEn: string, price: number | string): string {
+  const cleanBn = nameBn.split("(")[0].replace(/[-–—]\s*দাম.*$/, "").trim();
+  const cleanEn = nameEn.split("(")[0].replace(/[-–—].*$/, "").trim();
+  const shortEn = cleanEn.split(/\s+/).slice(0, 3).join(" ");
+  const priceStr = `৳${toBanglaNums(price)}`;
+
+  let title = `${cleanBn} (${shortEn}) - ${priceStr}`;
+  if (title.length <= 60) return title;
+
+  title = `${cleanBn} - ${priceStr} | ${shortEn}`;
+  if (title.length <= 60) return title;
+
+  const maxBnLen = Math.max(15, 60 - shortEn.length - priceStr.length - 7);
+  const truncatedBn = cleanBn.length > maxBnLen ? cleanBn.slice(0, maxBnLen).trim() + ".." : cleanBn;
+  return `${truncatedBn} (${shortEn}) - ${priceStr}`;
+}
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
 
@@ -59,7 +76,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  const title = `${product.nameBn} (${product.nameEn}) - মূল্য ৳${toBanglaNums(product.price)} | হেলথ ক্লাব শপ`;
+  const title = formatProductMetaTitle(product.nameBn, product.nameEn, product.price);
   const description =
     product.descriptionBn.length > 155
       ? `${product.descriptionBn.slice(0, 152)}...`

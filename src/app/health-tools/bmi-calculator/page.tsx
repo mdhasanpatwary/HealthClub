@@ -18,14 +18,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla [আদর্শ ওজন চার্ট]",
+  title: "বিএমআই ক্যালকুলেটর | BMI Calculator in Bangla",
   description:
     "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন। WHO ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/bmi-calculator`,
   },
   openGraph: {
-    title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla - হেলথ ক্লাব",
+    title: "বিএমআই ক্যালকুলেটর | BMI Calculator in Bangla",
     description:
       "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন। WHO ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
     url: `${SITE_URL}/health-tools/bmi-calculator`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "বিএমআই ও আদর্শ ওজন ক্যালকুলেটর ২০২৬ | BMI Calculator in Bangla - হেলথ ক্লাব",
+    title: "বিএমআই ক্যালকুলেটর | BMI Calculator in Bangla",
     description:
       "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন।",
     images: DEFAULT_TWITTER_IMAGES,

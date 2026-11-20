@@ -2,9 +2,21 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 import { FirstAidProtocolItem } from "@/data/firstAidData";
 import { Metadata } from "next";
 
+function formatProtocolMetaTitle(titleBn: string, titleEn: string): string {
+  const cleanBn = titleBn.split("(")[0].replace(/[-–—].*$/, "").trim();
+  const cleanEn = titleEn.split("(")[0].replace(/[-–—].*$/, "").replace(/Emergency|First Aid|Rescue|Protocol/gi, "").trim();
+  const shortEn = cleanEn.split(/\s+/).filter(Boolean).slice(0, 2).join(" ");
+
+  const candidate = shortEn ? `${cleanBn} | ${shortEn} First Aid` : `${cleanBn} | First Aid Feni`;
+  if (candidate.length <= 60) return candidate;
+
+  const maxBn = Math.max(20, 60 - (shortEn.length + 13));
+  return `${cleanBn.slice(0, maxBn).trim()}.. | ${shortEn} First Aid`;
+}
+
 export function getProtocolMetadata(protocol: FirstAidProtocolItem): Metadata {
   const pageUrl = `${SITE_URL}/emergency/first-aid/${protocol.slug}`;
-  const title = `${protocol.titleBn} (${protocol.titleEn}) - জরুরি প্রাথমিক চিকিৎসা ও প্রটোকল | হেলথ ক্লাব ফেনী`;
+  const title = formatProtocolMetaTitle(protocol.titleBn, protocol.titleEn);
   const description = `${protocol.blufAnswerBn} ফেনী সদর হাসপাতালে রেফারেল হটলাইন ও জরুরি করণীয় পদক্ষেপ।`;
 
   const keywords = [

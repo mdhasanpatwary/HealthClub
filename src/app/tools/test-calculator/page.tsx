@@ -29,14 +29,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni [১০-৩০% মেম্বার সাশ্রয়]",
+  title: "টেস্ট খরচ ক্যালকুলেটর | Diagnostic Test Calculator Feni",
   description:
     "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/tools/test-calculator`,
   },
   openGraph: {
-    title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni",
+    title: "টেস্ট খরচ ক্যালকুলেটর | Diagnostic Test Calculator Feni",
     description:
       "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
     url: `${SITE_URL}/tools/test-calculator`,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ডায়াগনস্টিক টেস্ট খরচ ক্যালকুলেটর ২০২৬ | Diagnostic Test Cost Calculator in Feni",
+    title: "টেস্ট খরচ ক্যালকুলেটর | Diagnostic Test Calculator Feni",
     description:
       "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,

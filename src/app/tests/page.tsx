@@ -24,7 +24,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ডায়াগনস্টিক টেস্ট ক্যাটালগ ও খরচ ২০২৬ | Diagnostic Tests in Feni [১০-৩০% মেম্বার ছাড়]",
+  title: "ডায়াগনস্টিক টেস্ট তালিকা ও খরচ | Diagnostic Tests Feni",
   description:
     "ডায়াগনস্টিক টেস্ট তালিকা (Diagnostic Tests in Feni): সিবিসি, ইউএসজি, সিটি স্ক্যান ও রক্তের পরীক্ষার সঠিক প্রস্তুতি ও খরচ। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।",
   alternates: buildCanonicalAlternates(`${SITE_URL}/tests`),

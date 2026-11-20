@@ -28,6 +28,8 @@ const DISALLOWED_PATHS = [
   "/profile/*",
   "/login/admin",
   "/login/partner",
+  "/forgot-password",
+  "/forgot-password/*",
 ];
 
 const ALLOWED_PATHS = [

@@ -25,7 +25,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pageTitle = "পার্টনার অনবোর্ডিং পোর্টাল ২০২৬ | Become Partner Hospital in Feni [হেলথ ক্লাব]";
+  const pageTitle = "পার্টনার অনবোর্ডিং | Become Partner Hospital Feni";
   const pageDesc = "পার্টনার হোন (Become Partner Hospital in Feni): ফেনী সদর এলাকার হাসপাতাল, ডায়াগনস্টিক সেন্টার ও ফার্মেসির জন্য অফিশিয়াল নেটওয়ার্ক অনবোর্ডিং পোর্টাল।";
 
   return {

@@ -233,7 +233,7 @@ export function generateBlogJsonLd(
         name: doc.nameBn,
         url: doc.consultantProfileUrl
           ? `${SITE_URL}${doc.consultantProfileUrl}`
-          : `${SITE_URL}/consultants/${doc.id}`,
+          : `${pageUrl}#doctor-${doc.id || idx}`,
       })),
     });
   }

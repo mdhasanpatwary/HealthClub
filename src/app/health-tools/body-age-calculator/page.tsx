@@ -20,14 +20,14 @@ import {
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "লাইফস্টাইল বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni [মজার কুইজ ও ফটো কার্ড ২০২৬]",
+  title: "বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni",
   description:
     "বডি বয়স ক্যালকুলেটর (Lifestyle Body Age Quiz): আপনার আসল বয়স বনাম অভ্যাসের শরীরের বয়স জেনে নিন। ১ মিনিটের মজার টেস্ট দিয়ে ফটো কার্ড ডাউনলোড করে বন্ধুদের সাথে শেয়ার করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/body-age-calculator`,
   },
   openGraph: {
-    title: "লাইফস্টাইল বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni - হেলথ ক্লাব ফেনী",
+    title: "বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni",
     description:
       "বডি বয়স ক্যালকুলেটর (Lifestyle Body Age Quiz): আপনার আসল বয়স বনাম অভ্যাসের শরীরের বয়স জেনে নিন। ১ মিনিটের মজার টেস্ট দিয়ে ফটো কার্ড সেভ করুন।",
     url: `${SITE_URL}/health-tools/body-age-calculator`,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "লাইফস্টাইল বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni - হেলথ ক্লাব ফেনী",
+    title: "বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni",
     description:
       "বডি বয়স ক্যালকুলেটর (Lifestyle Body Age Quiz): আপনার আসল বয়স বনাম অভ্যাসের শরীরের বয়স জেনে নিন। ১ মিনিটের মজার টেস্ট দিয়ে ফটো কার্ড সেভ করুন।",
     images: DEFAULT_TWITTER_IMAGES,

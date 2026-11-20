@@ -12,13 +12,13 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators [বিএমআই ও ক্যালোরি]",
+  title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর | Health Tools & Calculators",
   description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
   alternates: {
     canonical: `${SITE_URL}/health-tools`,
   },
   openGraph: {
-    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators - হেলথ ক্লাব",
+    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর | Health Tools & Calculators",
     description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
     url: `${SITE_URL}/health-tools`,
     siteName: "হেলথ ক্লাব (Health Club)",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর ২০২৬ | Health Tools & Calculators - হেলথ ক্লাব",
+    title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর | Health Tools & Calculators",
     description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
     images: DEFAULT_TWITTER_IMAGES,
   },

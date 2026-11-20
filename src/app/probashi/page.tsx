@@ -18,7 +18,7 @@ import { ProbashiFaqSection, PROBASHI_FAQS } from "./components/ProbashiFaqSecti
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG
 
-const titleText = "প্রবাসী হেলথ কেয়ার ডেস্ক ফেনী | Probashi Health Care Desk Feni [ডাক্তার সিরিয়াল ও টেস্টে ছাড়]";
+const titleText = "প্রবাসী হেলথ কেয়ার ডেস্ক | Probashi Health Desk Feni";
 const descText =
   "প্রবাসীদের (Probashi Feni) পরিবারের জন্য ফেনীর বিশেষজ্ঞ ডাক্তার সিরিয়াল, পার্টনার হাসপাতালে ১০-৩০% মেম্বার ছাড় ও প্রায়োরিটি সহায়তা দিতে হেলথ ক্লাব প্রস্তুত।";
 

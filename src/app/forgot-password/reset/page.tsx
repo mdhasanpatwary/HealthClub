@@ -74,7 +74,9 @@ function ResetPasswordForm() {
           </span>
         </Link>
         <CardTitle className="font-heading text-xl font-bold text-secondary dark:text-white pt-2">
-          নতুন পাসওয়ার্ড সেট করুন
+          <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+            নতুন পাসওয়ার্ড সেট করুন
+          </h1>
         </CardTitle>
         <CardDescription>
           {email ? `${email}-এ পাঠানো ওটিপি কোড এবং নতুন পাসওয়ার্ড দিন` : "আপনার ইমেইলে পাঠানো ওটিপি কোড এবং নতুন পাসওয়ার্ড দিন"}
@@ -163,13 +165,24 @@ function ResetPasswordForm() {
 
 function ResetPasswordSkeleton() {
   return (
-    <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur rounded-3xl animate-pulse">
-      <CardHeader className="text-center space-y-3 pb-6">
-        <Skeleton className="h-8 w-32 mx-auto rounded-lg" />
-        <Skeleton className="h-6 w-44 mx-auto" />
-        <Skeleton className="h-4 w-60 mx-auto" />
+    <Card className="w-full max-w-md border border-border shadow-xl bg-background/80 backdrop-blur rounded-3xl">
+      <CardHeader className="text-center space-y-2 pb-6">
+        <Link prefetch={false} href="/" className="flex items-center justify-center space-x-2 text-primary mx-auto">
+          <Heart className="h-7 w-7 fill-primary" />
+          <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
+            হেলথ <span className="text-primary">ক্লাব</span>
+          </span>
+        </Link>
+        <CardTitle className="font-heading text-xl font-bold text-secondary dark:text-white pt-2">
+          <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+            নতুন পাসওয়ার্ড সেট করুন
+          </h1>
+        </CardTitle>
+        <CardDescription>
+          আপনার ইমেইলে পাঠানো ওটিপি কোড এবং নতুন পাসওয়ার্ড দিন
+        </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 space-y-5">
+      <CardContent className="p-6 sm:p-8 space-y-5 animate-pulse">
         <div className="space-y-2">
           <Skeleton className="h-3.5 w-36" />
           <Skeleton className="h-12 w-full rounded-xl" />

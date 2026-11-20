@@ -22,14 +22,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ডায়াবেটিস রক্তের শর্করা কনভার্টার ২০২৬ | Blood Sugar Unit Converter (mmol/L to mg/dL)",
+  title: "ব্লাড সুগার কনভার্টার | Blood Sugar Unit Converter",
   description:
     "ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/blood-sugar-converter`,
   },
   openGraph: {
-    title: "ডায়াবেটিস রক্তের শর্করা কনভার্টার ২০২৬ | Blood Sugar Unit Converter - হেলথ ক্লাব",
+    title: "ব্লাড সুগার কনভার্টার | Blood Sugar Unit Converter",
     description:
       "ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।",
     url: `${SITE_URL}/health-tools/blood-sugar-converter`,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ডায়াবেটিস রক্তের শর্করা কনভার্টার ২০২৬ | Blood Sugar Unit Converter - হেলথ ক্লাব",
+    title: "ব্লাড সুগার কনভার্টার | Blood Sugar Unit Converter",
     description:
       "ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।",
     images: DEFAULT_TWITTER_IMAGES,

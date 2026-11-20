@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { UserCheck, ChevronDown, ChevronRight, Stethoscope } from "lucide-react";
+import { UserCheck, ChevronDown, Stethoscope } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
 
@@ -57,7 +57,7 @@ export default function AllDoctorsCrawlableIndex({ doctors }: AllDoctorsCrawlabl
           </p>
 
           {/* Crawlable Semantic Link Grid for 100% Internal Link Equity */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {sortedDoctors.map((doc) => {
               const slug = doc.slug || doc.id;
               const url = `/consultants/${encodeURIComponent(slug)}`;
@@ -69,17 +69,14 @@ export default function AllDoctorsCrawlableIndex({ doctors }: AllDoctorsCrawlabl
                   key={doc.id}
                   href={url}
                   prefetch={false}
-                  className="group/item p-2.5 rounded-xl bg-muted/30 hover:bg-muted/70 border border-border/60 hover:border-primary/40 transition-all shadow-2xs hover:shadow-xs flex items-center justify-between gap-2"
+                  className="p-2.5 rounded-xl bg-muted/30 hover:bg-muted/70 border border-border/60 hover:border-primary/40 transition-colors block text-xs"
                 >
-                  <div className="min-w-0 flex-1">
-                    <span className="font-semibold text-xs text-foreground group-hover/item:text-primary transition-colors block truncate">
-                      {doc.name}
-                    </span>
-                    <span className="text-[11px] text-muted-foreground block truncate">
-                      {specialty} • {chamber}
-                    </span>
-                  </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 group-hover/item:text-primary shrink-0 transition-transform group-hover/item:translate-x-0.5" />
+                  <span className="font-semibold text-foreground hover:text-primary transition-colors block truncate">
+                    {doc.name}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground block truncate">
+                    {specialty} • {chamber}
+                  </span>
                 </Link>
               );
             })}

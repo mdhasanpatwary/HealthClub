@@ -24,12 +24,12 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide [ক্লিনিক্যাল রেড-ফ্ল্যাগ]",
+  title: "লক্ষণ দেখে ডাক্তার নির্দেশিকা | Symptoms Checker Feni",
   description:
     "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
   alternates: buildCanonicalAlternates(`${SITE_URL}/symptoms`),
   openGraph: {
-    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide - হেলথ ক্লাব",
+    title: "লক্ষণ দেখে ডাক্তার নির্দেশিকা | Symptoms Checker Feni",
     description:
       "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
     url: `${SITE_URL}/symptoms`,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "লক্ষণ দেখে বিশেষজ্ঞ ডাক্তার নির্দেশিকা ২০২৬ | Symptoms Checker Guide - হেলথ ক্লাব",
+    title: "লক্ষণ দেখে ডাক্তার নির্দেশিকা | Symptoms Checker Feni",
     description:
       "লক্ষণ দেখে ডাক্তার (Symptoms Checker Guide): বুকে ব্যথা, শ্বাসকষ্ট বা পেটে ব্যথায় কোন বিশেষজ্ঞ ডাক্তার দেখাবেন ও প্রাথমিক করণীয়। জানুন রেড-ফ্ল্যাগ অ্যালার্ট।",
     images: DEFAULT_TWITTER_IMAGES,

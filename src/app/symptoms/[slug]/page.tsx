@@ -56,8 +56,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const rawTitle = `${symptom.popularQueryBn} কোন ডাক্তার দেখাবেন | ${symptom.titleEn || symptom.slug} [পরামর্শ]`;
-  const title = rawTitle.length <= 60 ? rawTitle : fitMetaTitle(rawTitle, 60);
+  const cleanPop = symptom.popularQueryBn.split("(")[0].trim();
+  const cleanEn = (symptom.titleEn || symptom.slug).split(",")[0].split("&")[0].trim();
+  const candidate = `${cleanPop} কোন ডাক্তার দেখাবেন | ${cleanEn}`;
+  const title = candidate.length <= 60 ? candidate : fitMetaTitle(candidate, 60);
 
   const rawDesc = `${symptom.popularQueryBn} (${symptom.titleEn}): ${symptom.blufAnswerBn} জানুন সঠিক বিশেষজ্ঞ ডাক্তার, প্রাথমিক করণীয় ও ১০-৩০% মেম্বার ছাড়ে ডায়াগনস্টিক তথ্য।`;
   const description = fitMetaDescription(rawDesc, 140, 155);

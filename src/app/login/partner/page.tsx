@@ -58,7 +58,9 @@ export default function PartnerLoginPage() {
             পার্টনার হাসপাতাল পোর্টাল
           </div>
           <CardTitle className="font-heading text-xl font-bold text-secondary dark:text-white pt-1">
-            পার্টনার হাসপাতাল পোর্টাল
+            <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+              পার্টনার হাসপাতাল পোর্টাল
+            </h1>
           </CardTitle>
           <CardDescription>
             সদস্য কার্ড ভেরিফিকেশন ও ডিসকাউন্ট লেনদেনের জন্য লগইন করুন।

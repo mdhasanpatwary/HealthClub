@@ -231,7 +231,37 @@ export default function LoginPage() {
         }}
       />
 
-      <Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse bg-card/50 rounded-3xl" />}>
+      <Suspense
+        fallback={
+          <div className="relative w-full max-w-md">
+            <div className="relative bg-background/90 dark:bg-slate-900/90 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden p-8 sm:p-10">
+              <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent" />
+              <div className="text-center mb-8">
+                <Link prefetch={false} href="/" className="inline-flex items-center justify-center space-x-2 group mb-5">
+                  <div className="relative">
+                    <Heart className="h-8 w-8 fill-primary text-primary transition-transform duration-300 group-hover:scale-110" />
+                    <span className="absolute inset-0 h-8 w-8 rounded-full bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                  <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
+                    হেলথ <span className="gradient-text">ক্লাব</span>
+                  </span>
+                </Link>
+                <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+                  অ্যাকাউন্টে লগইন করুন
+                </h1>
+                <p className="text-sm text-muted-foreground mt-1.5">
+                  আপনার মেম্বার আইডি দেখতে এবং ড্যাশবোর্ড অ্যাক্সেস করতে লগইন করুন।
+                </p>
+              </div>
+              <div className="space-y-4 animate-pulse">
+                <div className="h-10 bg-muted/60 rounded-xl" />
+                <div className="h-10 bg-muted/60 rounded-xl" />
+                <div className="h-11 bg-primary/20 rounded-xl mt-4" />
+              </div>
+            </div>
+          </div>
+        }
+      >
         <LoginForm />
       </Suspense>
     </div>

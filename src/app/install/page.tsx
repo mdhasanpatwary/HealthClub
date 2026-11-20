@@ -6,14 +6,14 @@ import { InstallAppClient } from "./components/InstallAppClient";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "হেলথ ক্লাব অ্যাপ ইনস্টল ও ডাউনলোড | Install Health Club App Feni [১০-৩০% মেম্বার ছাড়]",
+  title: "হেলথ ক্লাব অ্যাপ ডাউনলোড | Install Health Club App",
   description:
     "ফেনীর পার্টনার হাসপাতাল ও ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় পেতে ইনস্টল করুন হেলথ ক্লাব মোবাইল অ্যাপ (Health Club App Feni)। Android ও iPhone ইনস্টল গাইড।",
   alternates: {
     canonical: `${SITE_URL}/install`,
   },
   openGraph: {
-    title: "হেলথ ক্লাব অ্যাপ ইনস্টল ও ডাউনলোড | Install Health Club App Feni [১০-৩০% মেম্বার ছাড়]",
+    title: "হেলথ ক্লাব অ্যাপ ডাউনলোড | Install Health Club App",
     description:
       "ফেনীর পার্টনার হাসপাতাল ও ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় পেতে ইনস্টল করুন হেলথ ক্লাব মোবাইল অ্যাপ (Health Club App Feni)। Android ও iPhone ইনস্টল গাইড।",
     url: `${SITE_URL}/install`,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "হেলথ ক্লাব অ্যাপ ইনস্টল ও ডাউনলোড | Install Health Club App Feni",
+    title: "হেলথ ক্লাব অ্যাপ ডাউনলোড | Install Health Club App",
     description:
       "ফেনীর পার্টনার হাসপাতাল ও ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় পেতে ইনস্টল করুন হেলথ ক্লাব মোবাইল অ্যাপ (Health Club App Feni)।",
     images: DEFAULT_TWITTER_IMAGES,

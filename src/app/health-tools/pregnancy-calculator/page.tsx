@@ -21,14 +21,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator [EDD ও সপ্তাহ]",
+  title: "গর্ভকালীন ডেট ক্যালকুলেটর | Pregnancy Calculator",
   description:
     "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/pregnancy-calculator`,
   },
   openGraph: {
-    title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator - হেলথ ক্লাব",
+    title: "গর্ভকালীন ডেট ক্যালকুলেটর | Pregnancy Calculator",
     description:
       "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
     url: `${SITE_URL}/health-tools/pregnancy-calculator`,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "গর্ভকালীন ডেলিভারি ডেট ক্যালকুলেটর ২০২৬ | Pregnancy Due Date Calculator - হেলথ ক্লাব",
+    title: "গর্ভকালীন ডেট ক্যালকুলেটর | Pregnancy Calculator",
     description:
       "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
     images: DEFAULT_TWITTER_IMAGES,

@@ -20,7 +20,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export async function generateMetadata() {
-  const ogTitle = "মেম্বারশিপ প্ল্যান ও কার্ড রেজিস্ট্রেশন ২০২৬ | Health Club Feni Membership Plans";
+  const ogTitle = "মেম্বারশিপ প্ল্যান ও কার্ড | Health Club Membership";
   const ogDesc = "মেম্বারশিপ প্ল্যান (Health Club Feni Membership): ফ্রি ও প্রিমিয়াম মেম্বার কার্ডে ফেনীর সেরা হাসপাতাল, ডায়াগনস্টিক ল্যাব ও টেস্টে পান ১০-৩০% মেম্বার ছাড়।";
 
   return {

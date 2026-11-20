@@ -60,6 +60,18 @@ interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
+function formatHealthTipMetaTitle(titleBn: string): string {
+  if (titleBn.length <= 60) return titleBn;
+  if (titleBn.includes(":")) {
+    const parts = titleBn.split(":");
+    const mainPart = parts[0].trim();
+    if (mainPart.length >= 20 && mainPart.length <= 60) {
+      return mainPart;
+    }
+  }
+  return titleBn.slice(0, 57).trim() + "..";
+}
+
 export async function generateMetadata({ params }: ArticlePageProps) {
   const { slug } = await params;
 
@@ -72,8 +84,8 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const pageTitle = article.titleBn;
-  const ogTitle = `${article.titleBn} - হেলথ ক্লাব`;
+  const pageTitle = formatHealthTipMetaTitle(article.titleBn);
+  const ogTitle = `${pageTitle} | হেলথ ক্লাব`;
   const description = article.excerptBn;
   const articleIsoDate = getArticleIsoDate(article.publishedDate);
   const ogImageUrl = article.coverImage || "/opengraph-image.png";

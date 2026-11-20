@@ -18,14 +18,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator [চার্ট ও নরমাল রেঞ্জ]",
+  title: "রক্তচাপ ও সুগার মূল্যায়ন | BP & Sugar Evaluator",
   description:
     "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/blood-pressure-evaluator`,
   },
   openGraph: {
-    title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator - হেলথ ক্লাব",
+    title: "রক্তচাপ ও সুগার মূল্যায়ন | BP & Sugar Evaluator",
     description:
       "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
     url: `${SITE_URL}/health-tools/blood-pressure-evaluator`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন টুল ২০২৬ | Blood Pressure & Diabetes Evaluator - হেলথ ক্লাব",
+    title: "রক্তচাপ ও সুগার মূল্যায়ন | BP & Sugar Evaluator",
     description:
       "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
     images: DEFAULT_TWITTER_IMAGES,

@@ -64,7 +64,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
   const canonicalSlug = resolveCanonicalDoctorSlug(slug);
   if (canonicalSlug) {
-    permanentRedirect(`/consultants/${encodeURIComponent(canonicalSlug)}`);
+    const targetUrl = canonicalSlug.startsWith("/")
+      ? canonicalSlug
+      : `/consultants/${encodeURIComponent(canonicalSlug)}`;
+    permanentRedirect(targetUrl);
   }
 
   const doctor = await getDoctorByIdAction(slug);
@@ -144,7 +147,10 @@ export default async function DoctorDetailPage({ params }: PageProps) {
   // 1. Check for Bengali-encoded slugs or aliases requiring 301 permanent redirect
   const canonicalSlug = resolveCanonicalDoctorSlug(slug);
   if (canonicalSlug) {
-    permanentRedirect(`/consultants/${encodeURIComponent(canonicalSlug)}`);
+    const targetUrl = canonicalSlug.startsWith("/")
+      ? canonicalSlug
+      : `/consultants/${encodeURIComponent(canonicalSlug)}`;
+    permanentRedirect(targetUrl);
   }
 
   const doctor = await getDoctorByIdAction(slug);

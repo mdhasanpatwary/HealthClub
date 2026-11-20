@@ -18,14 +18,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla [হাইড্রেশন গাইড]",
+  title: "পানির চাহিদা ক্যালকুলেটর | Water Intake Calculator",
   description:
     "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/water-intake-calculator`,
   },
   openGraph: {
-    title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla - হেলথ ক্লাব",
+    title: "পানির চাহিদা ক্যালকুলেটর | Water Intake Calculator",
     description:
       "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
     url: `${SITE_URL}/health-tools/water-intake-calculator`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "দৈনিক পানির চাহিদা ক্যালকুলেটর ২০২৬ | Water Intake Calculator in Bangla - হেলথ ক্লাব",
+    title: "পানির চাহিদা ক্যালকুলেটর | Water Intake Calculator",
     description:
       "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,

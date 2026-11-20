@@ -63,7 +63,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 1. Direct alias check (e.g. non-canonical spelling or hyphen variants): immediate 308 permanent redirect
   const aliasCanonical = resolveCanonicalPartnerSlug(decodedParam) || resolveCanonicalPartnerSlug(slug);
   if (aliasCanonical && aliasCanonical !== decodedParam && aliasCanonical !== slug) {
-    permanentRedirect(`/partner-hospitals/${encodeURIComponent(aliasCanonical)}`);
+    const targetUrl = aliasCanonical.startsWith("/")
+      ? aliasCanonical
+      : `/partner-hospitals/${encodeURIComponent(aliasCanonical)}`;
+    permanentRedirect(targetUrl);
   }
 
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {
@@ -200,7 +203,10 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
   // 1. Direct alias check (e.g. non-canonical spelling or hyphen variants): immediate 308 permanent redirect
   const aliasCanonical = resolveCanonicalPartnerSlug(decodedParam) || resolveCanonicalPartnerSlug(slug);
   if (aliasCanonical && aliasCanonical !== decodedParam && aliasCanonical !== slug) {
-    permanentRedirect(`/partner-hospitals/${encodeURIComponent(aliasCanonical)}`);
+    const targetUrl = aliasCanonical.startsWith("/")
+      ? aliasCanonical
+      : `/partner-hospitals/${encodeURIComponent(aliasCanonical)}`;
+    permanentRedirect(targetUrl);
   }
 
   if (decodedParam === "feni-sadar-hospital" || decodedParam === "feni-sadar-hospital-guide") {

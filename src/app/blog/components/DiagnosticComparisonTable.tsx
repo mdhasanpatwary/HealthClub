@@ -1,6 +1,6 @@
 import { DiagnosticComparisonItem } from "@/types/blog";
 import { toBanglaNums } from "@/lib/utils";
-import { CheckCircle2, XCircle, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 interface DiagnosticComparisonTableProps {
   items: DiagnosticComparisonItem[];
@@ -12,22 +12,20 @@ export function DiagnosticComparisonTable({
   const renderStatus = (val: boolean | string) => {
     if (val === true) {
       return (
-        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          <span>আছে</span>
+        <span className="text-emerald-700 dark:text-emerald-400 font-semibold text-xs bg-emerald-500/10 px-1.5 py-0.5 rounded">
+          ✓ আছে
         </span>
       );
     }
     if (val === false) {
       return (
-        <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
-          <XCircle className="h-3.5 w-3.5 text-slate-400" />
-          <span>নেই</span>
+        <span className="text-muted-foreground text-xs">
+          — নেই
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center text-amber-600 dark:text-amber-400 font-medium text-xs">
+      <span className="text-amber-700 dark:text-amber-400 font-medium text-xs">
         {val}
       </span>
     );

@@ -3,7 +3,7 @@ import { HealthTipArticle } from "../healthTipsData";
 export const CHRONIC_CARE_HEALTH_TIPS: HealthTipArticle[] = [
   {
     slug: "diabetes-diet-blood-sugar-control",
-    titleBn: "ডায়াবেটিস নিয়ন্ত্রণে সঠিক খাদ্যাভ্যাস, ডায়েট চার্ট ও লাইফস্টাইল টিপস",
+    titleBn: "ডায়াবেটিস নিয়ন্ত্রণ ও ব্লাড সুগার কমানোর ডায়েট চার্ট",
     titleEn: "Managing Diabetes: Low-Glycemic Nutrition, Plate Method & Blood Sugar Control",
     excerptBn: "রক্তে শর্করার মাত্রা নিয়ন্ত্রণে রাখতে ৫০-২৫-২৫ প্লেট মেথড, লো-গ্লাইসেমিক খাদ্যতালিকা ও নিয়মিত ব্যায়ামের গাইড।",
     excerptEn: "Evidence-based diabetic diet charts, low-GI foods, aerobic exercise plans, and HbA1c control strategies.",
@@ -83,7 +83,7 @@ export const CHRONIC_CARE_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "fatty-liver-diet-lifestyle-reversal",
-    titleBn: "ফ্যাটি লিভার কী? গ্রেড ১-২ নিয়ন্ত্রণ ও লিভার সুস্থ রাখার সঠিক খাদ্যাভ্যাস",
+    titleBn: "ফ্যাটি লিভার গ্রেড ১-২ নিয়ন্ত্রণ ও লিভার সুরক্ষার ডায়েট",
     titleEn: "Reversing Non-Alcoholic Fatty Liver Disease (NAFLD): Diet & Habits",
     excerptBn: "লিভারে অতিরিক্ত চর্বি জমার কারণ, ফ্রুক্টোজ বর্জন, ওজন কমানোর নিরাপদ পদ্ধতি ও লিভার পুনরুজ্জীবনের চিকিৎসা গাইড।",
     excerptEn: "Clinical protocol to reverse hepatic steatosis (Grade 1 & 2) with low-fructose nutrition, exercise, and lipid control.",

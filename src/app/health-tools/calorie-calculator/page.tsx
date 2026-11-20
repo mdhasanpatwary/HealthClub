@@ -18,14 +18,14 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
 
 export const metadata: Metadata = {
-  title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla [বিএমআর ও ডায়েট]",
+  title: "ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator",
   description:
     "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
   alternates: {
     canonical: `${SITE_URL}/health-tools/calorie-calculator`,
   },
   openGraph: {
-    title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla - হেলথ ক্লাব",
+    title: "ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator",
     description:
       "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
     url: `${SITE_URL}/health-tools/calorie-calculator`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ক্যালোরি ক্যালকুলেটর বাংলা ২০২৬ | Daily Calorie Calculator in Bangla - হেলথ ক্লাব",
+    title: "ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator",
     description:
       "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
     images: DEFAULT_TWITTER_IMAGES,

@@ -29,12 +29,12 @@ import {
 export const revalidate = false; // Pure static SSG
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogTitle = "অ্যাম্বুলেন্স ও ড্রাইভার নিবন্ধন ফরম | ফেনী জরুরি অ্যাম্বুলেন্স তালিকাভুক্তি - হেলথ ক্লাব";
+  const ogTitle = "অ্যাম্বুলেন্স নিবন্ধন | Ambulance Registration Feni";
   const ogDesc = "ফেনী জেলা ও মহাসড়কের সকল অ্যাম্বুলেন্স চালক ও মালিকদের জন্য ১০০% ফ্রি অ্যাম্বুলেন্স তালিকাভুক্তি পোর্টাল। আপনার আইসিইউ, এসি বা ফ্রিজার গাড়ি যুক্ত করুন।";
   const canonicalUrl = `${SITE_URL}/emergency/ambulances/register`;
 
   return {
-    title: "অ্যাম্বুলেন্স ও ড্রাইভার নিবন্ধন ফরম | ফেনী জরুরি অ্যাম্বুলেন্স তালিকাভুক্তি",
+    title: "অ্যাম্বুলেন্স নিবন্ধন | Ambulance Registration Feni",
     description: "ফেনীর অ্যাম্বুলেন্স চালক ও মালিকদের জন্য ১০০% ফ্রি লিস্টিং পোর্টাল। আইসিইউ, এসি, নন-এসি ও ফ্রিজিং অ্যাম্বুলেন্সের স্ট্যান্ড লোকেশন ও ফোন নম্বর হেলথ ক্লাবে যুক্ত করুন।",
     alternates: {
       canonical: canonicalUrl,

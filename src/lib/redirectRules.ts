@@ -58,6 +58,16 @@ const legacyDoctorPairs: [string, string][] = [
   ["/consultants/dr-mohammad-abdul-matin", "/consultants/asst-prof-dr-mohammad-abdul-mtin"],
   ["/consultants/assoc-prof-dr-asim-kumar-saha", "/consultants/assoc-prof-dr-osim-kumar-saha"],
   ["/consultants/asst-prof-dr-tahira-benzir", "/consultants/asst-prof-dr-tahira-benjir"],
+  ["/consultants/dr-tahira-benzir", "/consultants/asst-prof-dr-tahira-benjir"],
+  ["/consultants/dr-akm-shahjahan-eye", "/consultants/department/eye"],
+  ["/consultants/dr-farhana-sharmin-dental", "/consultants/department/dental"],
+  ["/consultants/dr-tareq-mahmud-surgeon", "/consultants/department/surgery"],
+  ["/consultants/dr-tahmina-sultana-nila", "/consultants/department/gynecology"],
+  ["/consultants/doc_fenir_320", "/consultants/department/gynecology"],
+  ["/consultants/doc_fenir_945", "/consultants/department/gynecology"],
+  ["/consultants/doc_fenir_901", "/consultants/department/gynecology"],
+  ["/consultants/dr-shamima-nasrin", "/consultants/department/gynecology"],
+  ["/consultants/dr-najnin-akter-rumi", "/consultants/department/gynecology"],
   ["/consultants/dr-rashedul-islam-diabetic", "/consultants/dr-rashedul-islam"],
   ["/consultants/dr-nusrat-jahan-retina", "/consultants/dr-nusrat-jahan"],
   ["/consultants/dr-md-kamrul-hasan-pt", "/consultants/dr-md-kamrul-hasan"],
@@ -116,12 +126,25 @@ const legacyPartnerPairs: [string, string][] = [
 ];
 
 const partnerAliasRedirects: NextRedirectList = Object.entries(KNOWN_PARTNER_ALIASES)
-  .filter(([alias, target]) => alias !== target && !/[\u0980-\u09FF]/.test(alias))
-  .map(([alias, target]) => ({
-    source: `/partner-hospitals/${alias}`,
-    destination: `/partner-hospitals/${target}`,
-    permanent: true,
-  }));
+  .filter(([alias, target]) => alias !== target)
+  .flatMap(([alias, target]) => {
+    const list: NextRedirectList = [
+      {
+        source: `/partner-hospitals/${alias}`,
+        destination: `/partner-hospitals/${target}`,
+        permanent: true,
+      },
+    ];
+    const encoded = encodeURI(alias);
+    if (encoded !== alias) {
+      list.push({
+        source: `/partner-hospitals/${encoded}`,
+        destination: `/partner-hospitals/${target}`,
+        permanent: true,
+      });
+    }
+    return list;
+  });
 
 const rawStaticRedirects: NextRedirectList = [
   {
@@ -201,6 +224,67 @@ const rawStaticRedirects: NextRedirectList = [
     source: "/emergency",
     has: [{ type: "query", key: "tab", value: "donors" }],
     destination: "/emergency/blood-donors",
+    permanent: true,
+  },
+  // Consultants query redirect for department aliases
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "department", value: "endocrinology" }],
+    destination: "/consultants/department/diabetes",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "dept", value: "endocrinology" }],
+    destination: "/consultants/department/diabetes",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "department", value: "urology" }],
+    destination: "/consultants/department/nephrology",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "dept", value: "urology" }],
+    destination: "/consultants/department/nephrology",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "department", value: "neurology" }],
+    destination: "/consultants/department/medicine",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "dept", value: "neurology" }],
+    destination: "/consultants/department/medicine",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "department", value: "neuromedicine" }],
+    destination: "/consultants/department/medicine",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "dept", value: "neuromedicine" }],
+    destination: "/consultants/department/medicine",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "department", value: "gastroenterology" }],
+    destination: "/consultants/department/hepatology",
+    permanent: true,
+  },
+  {
+    source: "/consultants",
+    has: [{ type: "query", key: "dept", value: "gastroenterology" }],
+    destination: "/consultants/department/hepatology",
     permanent: true,
   },
   // Consultants query redirect (valid departments only)
@@ -295,10 +379,16 @@ const rawStaticRedirects: NextRedirectList = [
   ...blogStaticRedirects,
 ];
 
-// Deduplicate by source route to guarantee zero Next.js redirect collision warnings
-const seenSources = new Set<string>();
+// Deduplicate by source route + query conditions to guarantee zero Next.js redirect collision warnings
+const seenRedirectKeys = new Set<string>();
 export const staticRedirects: NextRedirectList = rawStaticRedirects.filter((r) => {
-  if (seenSources.has(r.source)) return false;
-  seenSources.add(r.source);
+  const hasKey = r.has
+    ? (r.has as Array<{ type?: string; key?: string; value?: string }>)
+        .map((h) => `${h.type || ""}:${h.key || ""}:${h.value || ""}`)
+        .join(",")
+    : "";
+  const key = `${r.source}::${hasKey}`;
+  if (seenRedirectKeys.has(key)) return false;
+  seenRedirectKeys.add(key);
   return true;
 });

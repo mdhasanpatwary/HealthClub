@@ -23,7 +23,7 @@ export const PARTNER_CATEGORIES_SEO: Record<string, PartnerCategorySeoConfig> = 
     nameBn: "হাসপাতাল",
     nameEn: "Hospitals",
     h1TitleBn: "পার্টনার হাসপাতাল তালিকা (Private Hospitals in Feni Sadar)",
-    metaTitleBn: "ফেনী সদর পার্টনার হাসপাতাল তালিকা ২০২৬ | Private Hospitals in Feni [১০-৩০% মেম্বার ছাড়]",
+    metaTitleBn: "ফেনী পার্টনার হাসপাতাল | Private Hospitals in Feni",
     metaDescriptionBn: "ফেনী সদর পার্টনার হাসপাতাল (Private Hospitals in Feni): অনুমোদিত বেসরকারি হাসপাতালের তালিকা। কেবিন ভাড়া ও অপারেশনে পান ১০-৩০% মেম্বার ছাড়।",
     badgeTextBn: "ফেনী সদর হাসপাতাল নেটওয়ার্ক ও মেম্বার ছাড়",
     keywords: [
@@ -76,7 +76,7 @@ export const PARTNER_CATEGORIES_SEO: Record<string, PartnerCategorySeoConfig> = 
     nameBn: "ডায়াগনস্টিক ও প্যাথলজি ল্যাব",
     nameEn: "Diagnostic & Pathology Labs",
     h1TitleBn: "পার্টনার ডায়াগনস্টিক ও ল্যাব তালিকা (Diagnostic Centers in Feni Sadar)",
-    metaTitleBn: "ফেনী ডায়াগনস্টিক সেন্টার ও ল্যাব ২০২৬ | Diagnostic Centers in Feni [১০-৩০% মেম্বার ছাড়]",
+    metaTitleBn: "ফেনী ডায়াগনস্টিক সেন্টার | Diagnostic Centers Feni",
     metaDescriptionBn: "ফেনী ডায়াগনস্টিক সেন্টার ও ল্যাব (Diagnostic Centers in Feni): রক্ত পরীক্ষা, এক্স-রে, ইউএসজি ও সিটি স্ক্যানে পান ১০-৩০% বিশেষ মেম্বার ডিসকাউন্ট।",
     badgeTextBn: "ফেনী সদর ডায়াগনস্টিক ও ল্যাব নেটওয়ার্ক",
     keywords: [
@@ -129,7 +129,7 @@ export const PARTNER_CATEGORIES_SEO: Record<string, PartnerCategorySeoConfig> = 
     nameBn: "মডেল ফার্মেসি",
     nameEn: "Model Pharmacies",
     h1TitleBn: "পার্টনার মডেল ফার্মেসি তালিকা (Model Pharmacies in Feni Sadar)",
-    metaTitleBn: "ফেনী মডেল ফার্মেসি তালিকা ২০২৬ | Model Pharmacies in Feni [জেনুইন ঔষধে ছাড়]",
+    metaTitleBn: "ফেনী মডেল ফার্মেসি তালিকা | Model Pharmacies in Feni",
     metaDescriptionBn: "ফেনী মডেল ফার্মেসি (Model Pharmacies in Feni): অনুমোদিত পার্টনার ফার্মেসির তালিকা। হেলথ ক্লাব মেম্বার কার্ডে জেনুইন প্রেসক্রিপশন ঔষধে পান বিশেষ ডিসকাউন্ট।",
     badgeTextBn: "ফেনী সদর মডেল ফার্মেসি নেটওয়ার্ক",
     keywords: [

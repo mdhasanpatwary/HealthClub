@@ -16,7 +16,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
 
 export async function generateMetadata() {
-  const title = "ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ | Blood Donors in Feni [ভেরিফাইড ডোনার ও ব্লাড ব্যাংক]";
+  const title = "ফেনী রক্তদাতা ডিরেক্টরি | Blood Donors in Feni";
   const description = "ফেনী রক্তদাতা ডিরেক্টরি (Blood Donors in Feni): A+, B+, O+, AB+ সহ সকল গ্রুপের ভেরিফাইড ডোনারদের মোবাইল নম্বর। জরুরি রক্তের জন্য সরাসরি কল ও WhatsApp করুন।";
   const canonicalUrl = `${SITE_URL}/emergency/blood-donors`;
 

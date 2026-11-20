@@ -43,7 +43,7 @@ export const WELLNESS_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "gastric-acidity-peptic-ulcer-remedies",
-    titleBn: "গ্যাস্ট্রিক, বুকজ্বালা ও এসিডিটি দূর করার ঘরোয়া ও চিকিৎসাগত স্থায়ী সমাধান",
+    titleBn: "গ্যাস্ট্রিক, বুকজ্বালা ও এসিডিটি দূর করার স্থায়ী সমাধান",
     titleEn: "Permanent Relief from Gastric Acidity, GERD & Peptic Ulcer Disease",
     excerptBn: "খাবারের সঠিক সময়, অতিরিক্ত গ্যাস্ট্রিকের ওষুধের ক্ষতিকর দিক, হেলিকোব্যাকটার পাইলোরি এবং এসিডিটি মুক্ত থাকার নিয়ম।",
     excerptEn: "Evidence-based strategies to cure gastroesophageal reflux (GERD), prevent peptic ulcers, and safely taper PPIs.",
@@ -79,7 +79,7 @@ export const WELLNESS_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "pregnancy-care-trimester-nutrition",
-    titleBn: "গর্ভকালীন তিন ট্রাইমেস্টারে প্রয়োজনীয় পুষ্টি, বিশ্রাম ও নিরাপদ প্রসব প্রস্তুতি",
+    titleBn: "গর্ভকালীন তিন ট্রাইমেস্টারে সঠিক পুষ্টি ও প্রসব প্রস্তুতি",
     titleEn: "Pregnancy Care by Trimester: Maternal Nutrition, ANC Visits & Safe Delivery",
     excerptBn: "ফলিক অ্যাসিড, আয়রন ও ক্যালসিয়ামের সময়সূচী, গর্ভকালীন বিপদচিহ্ন এবং নিরাপদ প্রাতিষ্ঠানিক প্রসবের চেকলিস্ট।",
     excerptEn: "Comprehensive trimester-by-trimester antenatal care (ANC), essential micronutrient supplementation, and birth preparedness.",

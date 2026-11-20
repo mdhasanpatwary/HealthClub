@@ -26,7 +26,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ImageUpload } from "@/components/ui/ImageUpload";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { authStore } from "@/services/authStore";
@@ -386,19 +385,35 @@ export default function RegisterPage() {
       <div className="relative w-full max-w-lg space-y-4">
         <Suspense
           fallback={
-            <Card className="relative bg-background/90 dark:bg-slate-900/90 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full p-8 space-y-6 animate-pulse">
-              <div className="text-center space-y-3">
-                <Skeleton className="h-10 w-36 mx-auto rounded-xl" />
-                <Skeleton className="h-6 w-52 mx-auto" />
+            <div className="relative bg-background/95 dark:bg-slate-900/95 backdrop-blur-xl border border-border/60 rounded-3xl shadow-2xl overflow-hidden w-full">
+              <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent" />
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="text-center space-y-1.5">
+                  <div className="inline-flex items-center justify-center space-x-2">
+                    <Heart className="h-7 w-7 fill-primary text-primary" />
+                    <span className="font-heading text-2xl font-bold text-secondary dark:text-white">
+                      হেলথ <span className="gradient-text">ক্লাব</span>
+                    </span>
+                  </div>
+                  <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+                    নতুন সদস্য নিবন্ধন
+                  </h1>
+                  <p className="text-xs text-muted-foreground">
+                    মাত্র ৩০ সেকেন্ডে তৈরি করুন আপনার ডিজিটাল মেম্বারশিপ কার্ড
+                  </p>
+                </div>
+                <div className="space-y-3 pt-2 animate-pulse">
+                  <Skeleton className="h-11 w-full rounded-2xl" />
+                  <Skeleton className="h-12 w-full rounded-2xl" />
+                  <div className="space-y-2.5 pt-2">
+                    <Skeleton className="h-10 w-full rounded-xl" />
+                    <Skeleton className="h-10 w-full rounded-xl" />
+                    <Skeleton className="h-10 w-full rounded-xl" />
+                    <Skeleton className="h-11 w-full rounded-xl mt-3" />
+                  </div>
+                </div>
               </div>
-              <Skeleton className="h-11 w-full rounded-2xl" />
-              <div className="space-y-3">
-                <Skeleton className="h-10 w-full rounded-xl" />
-                <Skeleton className="h-10 w-full rounded-xl" />
-                <Skeleton className="h-10 w-full rounded-xl" />
-                <Skeleton className="h-11 w-full rounded-xl mt-3" />
-              </div>
-            </Card>
+            </div>
           }
         >
           <RegisterForm />

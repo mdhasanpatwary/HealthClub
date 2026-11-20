@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
 
 export const metadata: Metadata = {
-  title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
+  title: "মেডিকেল ইকুইপমেন্ট শপ ফেনী | Medical Shop in Feni",
   description:
     "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: buildCanonicalAlternates(`${SITE_URL}/shop`),
   openGraph: {
-    title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
+    title: "মেডিকেল ইকুইপমেন্ট শপ ফেনী | Medical Shop in Feni",
     description:
       "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
     url: `${SITE_URL}/shop`,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "মেডিকেল ইকুইপমেন্ট ও হেলথকেয়ার শপ ২০২৬ | Medical Equipment Shop in Feni",
+    title: "মেডিকেল ইকুইপমেন্ট শপ ফেনী | Medical Shop in Feni",
     description:
       "হেলথ ক্লাব শপ (Medical Equipment Shop in Feni): ডিজিটাল বিপি মেশিন, গ্লুকোমিটার, নেবুলাইজার ও জরুরি মেডিকেল ডিভাইস কিনুন ঘরে বসেই। আসল পণ্যের নিশ্চয়তা।",
     images: DEFAULT_TWITTER_IMAGES,

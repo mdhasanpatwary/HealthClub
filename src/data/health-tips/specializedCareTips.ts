@@ -75,7 +75,7 @@ export const SPECIALIZED_CARE_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "pcos-irregular-periods-weight-management",
-    titleBn: "পলিসিস্টিক ওভারিয়ান সিনড্রোম (PCOS): অনিয়মিত পিরিয়ড ও ওজন নিয়ন্ত্রণের ডায়েট",
+    titleBn: "পলিসিস্টিক ওভারিয়ান সিনড্রোম (PCOS) ও ওজন নিয়ন্ত্রণ গাইড",
     titleEn: "Polycystic Ovary Syndrome (PCOS): Regulating Cycles & Hormonal Diet",
     excerptBn: "ইনসুলিন রেজিস্ট্যান্স, অতিরিক্ত লোম গজানো ও ব্রণের চিকিৎসা, লো-কার্ব খাদ্যতালিকা এবং ডিম্বাশয়ের স্বাস্থ্য সুরক্ষার গাইড।",
     excerptEn: "Overcoming insulin resistance, managing hyperandrogenism, fertility support, and anti-inflammatory PCOS nutrition.",

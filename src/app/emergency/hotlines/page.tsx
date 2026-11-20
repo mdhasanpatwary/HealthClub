@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
 
 export async function generateMetadata() {
-  const title = "ফেনী জরুরি হটলাইন নম্বর ২০২৬ | Emergency Hotlines & Helplines in Feni [হাসপাতাল ও অক্সিজেন]";
+  const title = "ফেনী জরুরি হটলাইন | Emergency Hotlines in Feni";
   const description = "ফেনী জরুরি হটলাইন (Emergency Hotlines in Feni): ২৫০ শয্যা সদর হাসপাতাল, অক্সিজেন সিলিন্ডার, ফায়ার সার্ভিস ও পুলিশের সরাসরি ফোন নম্বর ডিরেক্টরি।";
   const canonicalUrl = `${SITE_URL}/emergency/hotlines`;
 

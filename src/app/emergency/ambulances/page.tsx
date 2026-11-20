@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG on base page, on-demand revalidated on emergency updates
 
 export async function generateMetadata() {
-  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস নম্বর ২০২৬ | 24/7 Emergency Ambulance Service in Feni [আইসিইউ ও এসি অ্যাম্বুলেন্স]";
+  const title = "ফেনী অ্যাম্বুলেন্স সার্ভিস | Ambulance Service in Feni";
   const description = "ফেনী অ্যাম্বুলেন্স সার্ভিস (Ambulance in Feni): ২৪/৭ আইসিইউ, এসি ও ফ্রিজার অ্যাম্বুলেন্স চালকদের সরাসরি মোবাইল নম্বর। ফেনী সদর ও হাইওয়েতে দ্রুত কল করুন।";
   const canonicalUrl = `${SITE_URL}/emergency/ambulances`;
 

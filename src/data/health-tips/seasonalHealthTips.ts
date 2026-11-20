@@ -3,7 +3,7 @@ import { HealthTipArticle } from "../healthTipsData";
 export const SEASONAL_HEALTH_TIPS: HealthTipArticle[] = [
   {
     slug: "seasonal-cold-cough-flu-care",
-    titleBn: "ঋতু পরিবর্তনের সর্দি-কাশি, গলাব্যথা ও ভাইরাল ফ্লু: অ্যান্টিবায়োটিক ছাড়া দ্রুত সুস্থতার বৈজ্ঞানিক উপায়",
+    titleBn: "ঋতু পরিবর্তনের সর্দি-কাশি, গলাব্যথা ও ফ্লু প্রতিকার",
     titleEn: "Seasonal Cold, Cough & Viral Flu Management: Fast Recovery Without Antibiotics",
     excerptBn: "আবহাওয়া পরিবর্তনের সময় সর্দি, কাশি, গলা খুসখুস ও মৌসুমি ফ্লু হলে কী করবেন? কুসুম গরম পানির ভাপ, লবণ-পানির গড়গড়া, ঘরোয়া পথ্য ও ড্রাগ রেজিস্ট্যান্স প্রতিরোধে চিকিৎসকের নির্দেশনা।",
     excerptEn: "Evidence-based home recovery protocols for seasonal upper respiratory viral infections, steam inhalation, hydration science, and antibiotic stewardship.",
@@ -46,7 +46,7 @@ export const SEASONAL_HEALTH_TIPS: HealthTipArticle[] = [
   },
   {
     slug: "winter-elderly-health-care",
-    titleBn: "তীব্র শীতে প্রবীণদের স্বাস্থ্য সুরক্ষা: স্ট্রোক, হার্ট অ্যাটাক, উচ্চ রক্তচাপ ও নিউমোনিয়া প্রতিরোধ গাইড",
+    titleBn: "শীতকালে বয়স্কদের স্বাস্থ্য সুরক্ষা ও রোগ প্রতিরোধ গাইড",
     titleEn: "Severe Winter Healthcare for the Elderly: Preventing Stroke, Heart Attacks, Hypertension & Pneumonia",
     excerptBn: "শীতকালে প্রবীণদের রক্তচাপ হঠাৎ বৃদ্ধি, ভোরের ঠান্ডায় স্ট্রোক ও হার্ট অ্যাটাকের ঝুঁকি, বাতের ব্যথা ও নিউমোনিয়া থেকে সুরক্ষিত রাখতে পরিবারের করণীয় ও জরুরি সতর্কতা।",
     excerptEn: "Comprehensive winter geriatric clinical guide on vasoconstriction-induced hypertension spikes, stroke alerts, hypothermia, arthritis pain, and pneumonia defense.",

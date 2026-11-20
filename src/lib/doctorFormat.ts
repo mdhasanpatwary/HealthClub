@@ -171,14 +171,17 @@ export function toDoctorCardItem(d: Doctor): Doctor {
     isActive: d.isActive,
     availableToday: d.availableToday,
     notice: d.notice,
-    chambers: d.chambers?.map((c) => ({
-      chamberName: c.chamberName,
-      chamberAddress: c.chamberAddress,
-      roomNo: c.roomNo,
-      visitingDays: c.visitingDays,
-      visitingHours: c.visitingHours,
-      serialPhone: c.serialPhone,
-      consultationFee: c.consultationFee,
-    })),
+    chambers:
+      d.chambers && d.chambers.length > 1
+        ? d.chambers.map((c) => ({
+            chamberName: c.chamberName,
+            chamberAddress: c.chamberAddress,
+            roomNo: c.roomNo,
+            visitingDays: c.visitingDays,
+            visitingHours: c.visitingHours,
+            serialPhone: c.serialPhone,
+            consultationFee: c.consultationFee,
+          }))
+        : undefined,
   };
 }

@@ -1,6 +1,6 @@
 import { HospitalComparisonItem } from "@/types/blog";
 import { toBanglaNums } from "@/lib/utils";
-import { CheckCircle2, XCircle, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 interface HospitalComparisonTableProps {
   items: HospitalComparisonItem[];
@@ -92,21 +92,18 @@ export function HospitalComparisonTable({
                   </td>
                   <td className="py-3 px-3 sm:px-4 text-center whitespace-nowrap">
                     {item.icu.toLowerCase().includes("নয়") || item.icu.toLowerCase().includes("নেই") ? (
-                      <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
-                        <XCircle className="h-3.5 w-3.5 text-slate-400" />
-                        <span>নেই</span>
+                      <span className="text-muted-foreground text-xs">
+                        — নেই
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>{item.icu}</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-semibold text-xs bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                        ✓ {item.icu}
                       </span>
                     )}
                   </td>
                   <td className="py-3 px-3 sm:px-4 text-center whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1 text-primary font-semibold text-xs">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>{item.emergency}</span>
+                    <span className="text-primary font-semibold text-xs bg-primary/10 px-1.5 py-0.5 rounded">
+                      ✓ {item.emergency}
                     </span>
                   </td>
                   <td className="py-3 px-3 sm:px-4 text-xs">

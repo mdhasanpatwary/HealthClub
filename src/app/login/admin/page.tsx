@@ -55,7 +55,9 @@ export default function AdminLoginPage() {
             এডমিন পোর্টাল লগইন
           </div>
           <CardTitle className="font-heading text-xl font-bold text-secondary dark:text-white pt-1">
-            এডমিন পোর্টাল লগইন
+            <h1 className="font-heading text-xl font-bold text-secondary dark:text-white">
+              এডমিন পোর্টাল লগইন
+            </h1>
           </CardTitle>
           <CardDescription>
             সদস্য ও সিস্টেম পরিচালনার জন্য এডমিন ক্রেডেনশিয়াল দিয়ে লগইন করুন।
