@@ -303,6 +303,7 @@ export default async function RootLayout({
     <html lang="bn" data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
       <head>
         {/* Google Tag (gtag.js) - G-T3YQYKGPY7 — raw <script> in <head> for server-rendered HTML detection */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga -- intentional: raw <script> required so the tag appears in server-rendered HTML for Google's tag detection crawler */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7" />
         <script
           dangerouslySetInnerHTML={{

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   Phone, PhoneCall, Calendar, Building2, X, Layers, Copy, Check
 } from "lucide-react";
