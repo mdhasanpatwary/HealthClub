@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
           memberId = member.id;
           memberName = member.name;
           memberPhone = member.phone;
-          memberTier = member.tier;
+          memberTier = member.tier || "free";
         }
       } catch (err) {
         logger.warn("[CALL_TRACKING_API] Failed to fetch caller member details:", err);
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
           memberId = member.id;
           memberName = member.name;
           memberPhone = member.phone;
-          memberTier = member.tier;
+          memberTier = member.tier || "free";
         }
       } catch {
         // silent fallback

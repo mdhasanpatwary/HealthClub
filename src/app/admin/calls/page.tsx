@@ -20,7 +20,7 @@ export default async function AdminCallTrackingPage() {
   const [statsRes, leaderboardRes, logsRes] = await Promise.all([
     getCallTrackingStatsAction(),
     getCallLeaderboardAction({ entityType: "all", period: "all" }),
-    getCallLogsAction({ page: 1, pageSize: 25, entityType: "all", period: "all" }),
+    getCallLogsAction({ page: 1, pageSize: 10, entityType: "all", period: "all" }),
   ]);
 
   return (
@@ -32,7 +32,7 @@ export default async function AdminCallTrackingPage() {
         totalItems: logsRes.totalItems || 0,
         totalPages: logsRes.totalPages || 1,
         currentPage: logsRes.currentPage || 1,
-        pageSize: logsRes.pageSize || 25,
+        pageSize: logsRes.pageSize || 10,
       }}
     />
   );

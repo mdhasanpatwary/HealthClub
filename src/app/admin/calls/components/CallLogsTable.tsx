@@ -9,17 +9,18 @@ import {
   FileSpreadsheet,
   Smartphone,
   Monitor,
-  ChevronLeft,
-  ChevronRight,
   Stethoscope,
   Activity,
   Building2,
   UserCheck,
+  Crown,
+  Sparkles,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/ui/pagination";
 import { toBanglaNums } from "@/lib/utils";
 import { CallLogItem } from "@/app/actions/callTrackingActions";
 import { toast } from "sonner";
@@ -29,8 +30,10 @@ interface CallLogsTableProps {
   totalItems: number;
   totalPages: number;
   currentPage: number;
+  pageSize: number;
   loading?: boolean;
   onPageChange: (page: number) => void;
+  onPageSizeChange?: (size: number) => void;
   search: string;
   onSearchChange: (search: string) => void;
   entityType: string;
@@ -46,8 +49,10 @@ export function CallLogsTable({
   totalItems,
   totalPages,
   currentPage,
+  pageSize,
   loading,
   onPageChange,
+  onPageSizeChange,
   search,
   onSearchChange,
   entityType,
@@ -96,7 +101,15 @@ export function CallLogsTable({
         log.isMember ? "মেম্বার" : "সাধারণ ভিজিটর",
         `"${log.memberName ? log.memberName.replace(/"/g, '""') : ""}"`,
         `"${log.memberPhone || ""}"`,
-        `"${log.memberTier || ""}"`,
+        `"${
+          !log.isMember
+            ? ""
+            : (log.memberTier || "free").toLowerCase() === "premium"
+            ? "প্রিমিয়াম"
+            : (log.memberTier || "free").toLowerCase() === "founding"
+            ? "ফাউন্ডিং"
+            : "ফ্রি"
+        }"`,
         `"${log.memberId || ""}"`,
         `"${log.sourcePage || ""}"`,
       ]);
@@ -154,6 +167,58 @@ export function CallLogsTable({
           </Badge>
         );
     }
+  };
+
+  const getCallerBadge = (log: CallLogItem) => {
+    if (!log.isMember) {
+      return (
+        <Badge
+          variant="secondary"
+          className="bg-muted text-muted-foreground text-[10px] font-medium px-1.5 py-0"
+        >
+          ভিজিটর
+        </Badge>
+      );
+    }
+
+    const tier = (log.memberTier || "free").toLowerCase();
+
+    if (tier === "premium") {
+      return (
+        <Badge
+          variant="outline"
+          className="border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-50/70 dark:bg-amber-950/40 font-bold text-[10px] px-1.5 py-0 inline-flex items-center gap-1"
+          title={log.memberId ? `মেম্বার আইডি: ${log.memberId}` : undefined}
+        >
+          <Crown className="h-2.5 w-2.5 text-amber-500" />
+          <span>প্রিমিয়াম মেম্বার</span>
+        </Badge>
+      );
+    }
+
+    if (tier === "founding") {
+      return (
+        <Badge
+          variant="outline"
+          className="border-blue-500/40 text-blue-700 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/40 font-bold text-[10px] px-1.5 py-0 inline-flex items-center gap-1"
+          title={log.memberId ? `মেম্বার আইডি: ${log.memberId}` : undefined}
+        >
+          <Sparkles className="h-2.5 w-2.5 text-blue-600" />
+          <span>ফাউন্ডিং মেম্বার</span>
+        </Badge>
+      );
+    }
+
+    return (
+      <Badge
+        variant="outline"
+        className="border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 font-bold text-[10px] px-1.5 py-0 inline-flex items-center gap-1"
+        title={log.memberId ? `মেম্বার আইডি: ${log.memberId}` : undefined}
+      >
+        <UserCheck className="h-2.5 w-2.5 text-emerald-600" />
+        <span>ফ্রি মেম্বার</span>
+      </Badge>
+    );
   };
 
   const formatTimestamp = (isoString: string) => {
@@ -297,18 +362,7 @@ export function CallLogsTable({
                         {log.isMember ? (
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5">
-                              <Badge
-                                variant="outline"
-                                className="border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 font-bold text-[10px] px-1.5 py-0"
-                              >
-                                <UserCheck className="h-3 w-3 mr-1 text-emerald-600" />
-                                মেম্বার
-                              </Badge>
-                              {log.memberTier && (
-                                <span className="text-[10px] font-semibold text-primary font-mono uppercase">
-                                  {log.memberTier === "founding" ? "ফাউন্ডিং" : "প্রিমিয়াম"}
-                                </span>
-                              )}
+                              {getCallerBadge(log)}
                             </div>
                             <div className="text-xs font-bold text-foreground truncate max-w-[140px]">
                               {log.memberName || "নাম অপ্রকাশিত"}
@@ -321,12 +375,7 @@ export function CallLogsTable({
                           </div>
                         ) : (
                           <div className="flex items-center gap-1 text-muted-foreground text-xs">
-                            <Badge
-                              variant="secondary"
-                              className="bg-muted text-muted-foreground text-[10px] font-medium px-1.5 py-0"
-                            >
-                              ভিজিটর
-                            </Badge>
+                            {getCallerBadge(log)}
                           </div>
                         )}
                       </td>
@@ -410,35 +459,18 @@ export function CallLogsTable({
         )}
 
         {/* Pagination Footer */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between p-4 border-t border-border/60 bg-muted/20">
-            <span className="text-xs text-muted-foreground font-mono">
-              পৃষ্ঠা {toBanglaNums(currentPage)} / {toBanglaNums(totalPages)}
-            </span>
-
-            <div className="flex items-center gap-1.5">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-                disabled={currentPage <= 1 || loading}
-                className="h-8 px-2.5 rounded-xl border-border/80 text-xs cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4 mr-1" />
-                পূর্ববর্তী
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
-                disabled={currentPage >= totalPages || loading}
-                className="h-8 px-2.5 rounded-xl border-border/80 text-xs cursor-pointer"
-              >
-                পরবর্তী
-                <ChevronRight className="h-4 w-4 ml-1" />
-              </Button>
-            </div>
-          </div>
+        {totalItems > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            onPageChange={onPageChange}
+            onPageSizeChange={onPageSizeChange}
+            pageSizeOptions={[10, 20, 50, 100]}
+            itemLabel="টি কল রেকর্ড"
+            disabled={loading}
+          />
         )}
       </CardContent>
     </Card>

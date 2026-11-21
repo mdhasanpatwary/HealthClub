@@ -43,7 +43,8 @@ export function CallTrackingClient({
   const [logs, setLogs] = useState<CallLogItem[]>(initialLogs.data);
   const [totalItems, setTotalItems] = useState(initialLogs.totalItems);
   const [totalPages, setTotalPages] = useState(initialLogs.totalPages);
-  const [currentPage, setCurrentPage] = useState(initialLogs.currentPage);
+  const [currentPage, setCurrentPage] = useState(initialLogs.currentPage || 1);
+  const [pageSize, setPageSize] = useState(initialLogs.pageSize || 10);
 
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -70,28 +71,42 @@ export function CallTrackingClient({
   }, [leaderboardType, leaderboardPeriod]);
 
   // Fetch updated logs
-  const fetchLogs = useCallback(async (page: number = 1) => {
-    setLoading(true);
-    try {
-      const res = await getCallLogsAction({
-        page,
-        pageSize: 25,
-        search: logSearch,
-        entityType: logEntityType,
-        period: logPeriod,
-        memberFilter: logMemberFilter,
-      });
+  const fetchLogs = useCallback(
+    async (page: number = 1, size: number = pageSize) => {
+      setLoading(true);
+      try {
+        const res = await getCallLogsAction({
+          page,
+          pageSize: size,
+          search: logSearch,
+          entityType: logEntityType,
+          period: logPeriod,
+          memberFilter: logMemberFilter,
+        });
 
-      if (res.success) {
-        setLogs(res.data);
-        setTotalItems(res.totalItems);
-        setTotalPages(res.totalPages);
-        setCurrentPage(res.currentPage);
+        if (res.success) {
+          setLogs(res.data);
+          setTotalItems(res.totalItems);
+          setTotalPages(res.totalPages);
+          setCurrentPage(res.currentPage);
+        }
+      } finally {
+        setLoading(false);
       }
-    } finally {
-      setLoading(false);
-    }
-  }, [logSearch, logEntityType, logPeriod, logMemberFilter]);
+    },
+    [logSearch, logEntityType, logPeriod, logMemberFilter, pageSize]
+  );
+
+  const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
+    fetchLogs(newPage, pageSize);
+  };
+
+  const handlePageSizeChange = (newSize: number) => {
+    setPageSize(newSize);
+    setCurrentPage(1);
+    fetchLogs(1, newSize);
+  };
 
   // Full refresh
   const handleFullRefresh = async () => {
@@ -100,7 +115,7 @@ export function CallTrackingClient({
       const [statsRes] = await Promise.all([
         getCallTrackingStatsAction(),
         fetchLeaderboard(),
-        fetchLogs(1),
+        fetchLogs(currentPage, pageSize),
       ]);
 
       if (statsRes.success && statsRes.data) {
@@ -131,10 +146,11 @@ export function CallTrackingClient({
       return;
     }
     const timer = setTimeout(() => {
-      fetchLogs(1);
+      setCurrentPage(1);
+      fetchLogs(1, pageSize);
     }, 300);
     return () => clearTimeout(timer);
-  }, [fetchLogs]);
+  }, [logSearch, logEntityType, logPeriod, logMemberFilter, pageSize, fetchLogs]);
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -208,8 +224,10 @@ export function CallTrackingClient({
         totalItems={totalItems}
         totalPages={totalPages}
         currentPage={currentPage}
+        pageSize={pageSize}
         loading={loading}
-        onPageChange={fetchLogs}
+        onPageChange={handlePageChange}
+        onPageSizeChange={handlePageSizeChange}
         search={logSearch}
         onSearchChange={setLogSearch}
         entityType={logEntityType}

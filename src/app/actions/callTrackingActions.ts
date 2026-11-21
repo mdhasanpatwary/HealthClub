@@ -108,7 +108,7 @@ export async function recordCallLogAction(rawInput: CallLogInput) {
           memberId = member.id;
           memberName = member.name;
           memberPhone = member.phone;
-          memberTier = member.tier;
+          memberTier = member.tier || "free";
         }
       } catch {
         // silent
@@ -307,14 +307,14 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
       totalItems: 0,
       totalPages: 1,
       currentPage: 1,
-      pageSize: 20,
+      pageSize: 10,
       error: "অননুমোদিত অ্যাক্সেস।",
     };
   }
 
   try {
     const page = Math.max(1, params?.page || 1);
-    const pageSize = Math.max(1, Math.min(100, params?.pageSize || 25));
+    const pageSize = Math.max(1, Math.min(100, params?.pageSize || 10));
     const skip = (page - 1) * pageSize;
 
     const where: Prisma.CallLogWhereInput = {};
@@ -360,12 +360,38 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
 
     const totalPages = Math.ceil(totalItems / pageSize) || 1;
 
+    // Collect distinct member IDs to ensure tier, name, and phone are accurate
+    const memberIds = Array.from(
+      new Set(logs.filter((l) => l.isMember && l.memberId).map((l) => l.memberId as string))
+    );
+
+    let memberMap = new Map<string, { tier: string; name: string; phone: string }>();
+    if (memberIds.length > 0) {
+      try {
+        const members = await withDbRetry(() =>
+          prisma.member.findMany({
+            where: { id: { in: memberIds } },
+            select: { id: true, tier: true, name: true, phone: true },
+          })
+        );
+        memberMap = new Map(members.map((m) => [m.id, m]));
+      } catch {
+        // silent fallback to snapshot fields
+      }
+    }
+
     return {
       success: true,
-      data: logs.map((l) => ({
-        ...l,
-        createdAt: l.createdAt.toISOString(),
-      })),
+      data: logs.map((l) => {
+        const currentMember = l.memberId ? memberMap.get(l.memberId) : undefined;
+        return {
+          ...l,
+          memberName: l.memberName || currentMember?.name || null,
+          memberPhone: l.memberPhone || currentMember?.phone || null,
+          memberTier: currentMember?.tier || l.memberTier || (l.isMember ? "free" : null),
+          createdAt: l.createdAt.toISOString(),
+        };
+      }),
       totalItems,
       totalPages,
       currentPage: page,
@@ -380,7 +406,7 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
       totalItems: 0,
       totalPages: 1,
       currentPage: 1,
-      pageSize: 20,
+      pageSize: 10,
       error: "কল লগ লোড করা যায়নি।",
     };
   }
