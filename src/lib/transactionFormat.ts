@@ -75,16 +75,23 @@ export function resolveTransactionAddedBy(t?: {
   deskName?: string | null;
   memberName?: string | null;
 } | null): string {
-  if (!t) return "অ্যাডমিন প্যানেল / সিস্টেম";
+  if (!t || (!t.staffName?.trim() && !t.deskName?.trim())) {
+    return "ডাটা নেই";
+  }
 
-  if (t.staffName && t.staffName.trim()) {
-    if (t.deskName && t.deskName.trim()) {
-      return `${t.staffName} (${t.deskName})`;
+  const staff = t.staffName?.trim();
+  const desk = t.deskName?.trim();
+
+  if (!staff) {
+    return desk || "ডাটা নেই";
+  }
+
+  if (desk && !staff.includes(desk) && !desk.includes(staff)) {
+    if (staff.includes("(মেম্বার")) {
+      return staff;
     }
-    return t.staffName;
+    return `${staff} (${desk})`;
   }
-  if (t.memberName && t.memberName.trim()) {
-    return `${t.memberName} (মেম্বার) বা অ্যাডমিন`;
-  }
-  return "অ্যাডমিন প্যানেল / সিস্টেম";
+
+  return staff;
 }

@@ -300,24 +300,24 @@ export default async function RootLayout({
 
   return (
     <html lang="bn" data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      {/* Google Tag (gtag.js) - G-T3YQYKGPY7 — must use beforeInteractive to inject into <head> for Google's tag detection */}
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
-        strategy="beforeInteractive"
-      />
-      <Script
-        id="google-tag-init"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-T3YQYKGPY7');
-          `,
-        }}
-      />
       <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
+        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
+          strategy="beforeInteractive"
+        />
+        <Script
+          id="google-tag-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-T3YQYKGPY7');
+            `,
+          }}
+        />
         {/* Google AdSense */}
         <Script
           async

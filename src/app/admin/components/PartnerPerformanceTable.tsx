@@ -205,12 +205,23 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           {partner.lastTransactionAddedBy ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs text-foreground font-medium border border-border/40">
-                              <UserCheck className="h-3 w-3 text-primary shrink-0" />
-                              {partner.lastTransactionAddedBy}
-                            </span>
+                            (() => {
+                              const isMissing = partner.lastTransactionAddedBy === "ডাটা নেই";
+                              return (
+                                <span
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                                    isMissing
+                                      ? "bg-muted/30 text-muted-foreground border-border/30"
+                                      : "bg-muted/60 text-foreground border-border/40"
+                                  }`}
+                                >
+                                  <UserCheck className={`h-3 w-3 shrink-0 ${isMissing ? "text-muted-foreground" : "text-primary"}`} />
+                                  {partner.lastTransactionAddedBy}
+                                </span>
+                              );
+                            })()
                           ) : (
-                            <span className="text-muted-foreground text-xs">—</span>
+                            <span className="text-muted-foreground text-xs">ডাটা নেই</span>
                           )}
                         </td>
                         <td className="py-3.5 px-4 font-mono whitespace-nowrap">

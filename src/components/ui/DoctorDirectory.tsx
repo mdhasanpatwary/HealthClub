@@ -183,9 +183,17 @@ export default function DoctorDirectory({
       const specialtyAliases = getSpecialtySearchAliases(`${doc.specialty} ${doc.department}`);
       const chamberAliases = getChamberSearchAliases(doc);
       const diseaseKeywords = getDoctorDiseaseKeywords(doc);
-      const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${chamberAliases} ${diseaseKeywords}`;
+      const multiChamberSearchText = Array.isArray(doc.chambers)
+        ? doc.chambers.map((c) => `${c.chamberName || ""} ${c.chamberAddress || ""}`).join(" ")
+        : "";
+      const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${multiChamberSearchText} ${chamberAliases} ${diseaseKeywords}`;
       const searchIndex = normalizeBengaliQuery(rawSearchable);
-      const isAvailableToday = isDoctorAvailableToday(doc);
+      const isAvailableToday =
+        isDoctorAvailableToday(doc) ||
+        Boolean(
+          doc.availableToday !== false &&
+            doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, todayInfo.index))
+        );
 
       return {
         ...doc,
@@ -194,7 +202,7 @@ export default function DoctorDirectory({
         isAvailableToday,
       };
     });
-  }, [doctors]);
+  }, [doctors, todayInfo.index]);
 
   // Single-pass computation of department, upazila, available-today, and weekly day counts
   const { departmentCounts, upazilaCounts, availableTodayCount, dayCounts } = useMemo(() => {
@@ -214,7 +222,10 @@ export default function DoctorDirectory({
         dayMap.today++;
       }
       for (let d = 0; d < 7; d++) {
-        if (isAvailableOnDay(doc.visitingDays, d)) {
+        if (
+          isAvailableOnDay(doc.visitingDays, d) ||
+          Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, d)))
+        ) {
           dayMap[String(d)]++;
         }
       }
@@ -249,7 +260,10 @@ export default function DoctorDirectory({
       if (activeDayFilter === "today") {
         if (!doc.isAvailableToday) return false;
       } else if (typeof activeDayFilter === "number") {
-        if (!isAvailableOnDay(doc.visitingDays, activeDayFilter)) return false;
+        const matchesDay =
+          isAvailableOnDay(doc.visitingDays, activeDayFilter) ||
+          Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, activeDayFilter)));
+        if (!matchesDay) return false;
       }
 
       // 2. Search query check

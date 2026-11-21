@@ -4,15 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/client/client";
 import { Doctor } from "@/services/db";
 import { initialDoctors } from "@/services/initialDoctors";
-import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidatePath } from "next/cache";
-import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
-import { PaginatedResult } from "@/types/pagination";
-import { hasAdminPermission } from "@/lib/permissions";
+import { updateTag } from "next/cache";
 import { ensureStorageUrl } from "@/services/storageService";
 import { generateDoctorSlug, sanitizeDoctorSlug, resolveUniqueDoctorSlug } from "@/lib/slugify";
-import { notifyDoctorUpdatedToIndexNow } from "@/lib/seo/indexNowHelper";
 import {
   serializeDoctorWithChambers,
   stripInternalDoctorNotice,
@@ -22,6 +17,7 @@ import {
   DOCTOR_FULL_SELECT_FIELDS,
   DOCTOR_ADMIN_SELECT_FIELDS,
 } from "@/lib/doctorFormat";
+import { bustDoctorCaches, verifyDoctorAdmin } from "@/lib/doctorAdminUtils";
 import {
   getDoctorsAction as _getDoctorsAction,
   getDoctorsByDepartmentAction as _getDoctorsByDepartmentAction,
@@ -52,136 +48,6 @@ export async function getRelatedDoctorsAction(
   limit = 3
 ) {
   return _getRelatedDoctorsAction(department, excludeDoctorId, limit);
-}
-
-const DOCTORS_TAG = "doctors";
-
-function bustDoctorCaches(slugOrId?: string, department?: string) {
-  invalidateMemoryCacheByTag(DOCTORS_TAG);
-  invalidateMemoryCacheByTag("admin-stats");
-  updateTag(DOCTORS_TAG);
-  updateTag("admin-stats");
-  revalidatePath("/consultants");
-  revalidatePath("/admin/doctors");
-  if (slugOrId) {
-    revalidatePath(`/consultants/${slugOrId}`);
-    notifyDoctorUpdatedToIndexNow(slugOrId, department).catch((err) => {
-      logger.warn(`[IndexNow] Doctor ping failed for ${slugOrId}:`, err);
-    });
-  }
-}
-
-async function verifyDoctorAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_doctors");
-}
-
-export interface GetPaginatedDoctorsAdminParams {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-  department?: string;
-  upazila?: string;
-  isActive?: boolean;
-}
-
-export interface PaginatedDoctorsAdminResult extends PaginatedResult<Doctor> {
-  pendingCount: number;
-}
-
-export async function getPaginatedDoctorsAdminAction(
-  params?: GetPaginatedDoctorsAdminParams
-): Promise<PaginatedDoctorsAdminResult> {
-  if (!await verifyDoctorAdmin()) {
-    return {
-      data: [],
-      totalItems: 0,
-      totalPages: 1,
-      currentPage: 1,
-      pageSize: params?.pageSize || 10,
-      pendingCount: 0,
-    };
-  }
-
-  const page = Math.max(1, params?.page || 1);
-  const pageSize = Math.max(1, params?.pageSize || 10);
-  const search = params?.search?.trim();
-  const department = params?.department;
-  const upazila = params?.upazila;
-  const isActive = params?.isActive;
-
-  const where: Prisma.DoctorWhereInput = {};
-  if (department && department !== "all") {
-    where.department = department;
-  }
-  if (upazila && upazila !== "all") {
-    where.upazila = upazila;
-  }
-  if (isActive !== undefined) {
-    where.isActive = isActive;
-  }
-  if (search) {
-    where.OR = [
-      { name: { contains: search, mode: "insensitive" } },
-      { nameEn: { contains: search, mode: "insensitive" } },
-      { specialty: { contains: search, mode: "insensitive" } },
-      { department: { contains: search, mode: "insensitive" } },
-      { chamberName: { contains: search, mode: "insensitive" } },
-      { chamberAddress: { contains: search, mode: "insensitive" } },
-      { serialPhone: { contains: search, mode: "insensitive" } },
-      { partner: { is: { name: { contains: search, mode: "insensitive" } } } },
-      { partner: { is: { logoText: { contains: search, mode: "insensitive" } } } },
-    ];
-  }
-
-  try {
-    const [totalItems, data, pendingCount] = await Promise.all([
-      prisma.doctor.count({ where }),
-      prisma.doctor.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-        select: {
-          ...DOCTOR_ADMIN_SELECT_FIELDS,
-          imageUrl: false,
-        },
-      }),
-      prisma.doctor.count({ where: { isActive: false } }),
-    ]);
-
-    // Non-blocking auto-cleanup of legacy partner notice tags in the database
-    prisma.doctor.findMany({
-      where: { notice: { contains: "[পার্টনার আবেদন:" } },
-      select: { id: true, notice: true },
-      take: 20,
-    }).then((legacyDocs) => {
-      for (const d of legacyDocs) {
-        prisma.doctor.update({
-          where: { id: d.id },
-          data: {
-            notice: stripInternalDoctorNotice(d.notice),
-            isActive: true,
-            availableToday: true,
-          },
-        }).catch(() => {});
-      }
-    }).catch(() => {});
-
-    return {
-      data: data.map(formatDoctor),
-      totalItems,
-      totalPages: Math.max(1, Math.ceil(totalItems / pageSize)),
-      currentPage: page,
-      pageSize,
-      pendingCount,
-    };
-  } catch (error) {
-    logger.error("Error in getPaginatedDoctorsAdminAction:", error);
-    return { data: [], totalItems: 0, totalPages: 1, currentPage: 1, pageSize, pendingCount: 0 };
-  }
 }
 
 /**

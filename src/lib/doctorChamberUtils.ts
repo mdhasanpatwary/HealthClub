@@ -87,18 +87,25 @@ export function getDoctorChambers(
     }
   }
 
-  // 3. Fallback to primary root fields
-  if (doctor.chamberName || doctor.chamberAddress || doctor.serialPhone) {
+  // 3. Fallback to primary root fields (supporting both camelCase and snake_case)
+  const chamberName =
+    doctor.chamberName || (doctor as Record<string, unknown>).chamber_name as string;
+  const chamberAddress =
+    doctor.chamberAddress || (doctor as Record<string, unknown>).chamber_address as string;
+  const serialPhone =
+    doctor.serialPhone || (doctor as Record<string, unknown>).serial_phone as string;
+
+  if (chamberName || chamberAddress || serialPhone) {
     return [
       {
-        chamberName: doctor.chamberName || "",
-        chamberAddress: doctor.chamberAddress || "",
-        roomNo: doctor.roomNo || undefined,
-        visitingDays: doctor.visitingDays || "",
-        visitingHours: doctor.visitingHours || "",
-        serialPhone: doctor.serialPhone || "",
-        consultationFee: doctor.consultationFee || undefined,
-        partnerId: doctor.partnerId || undefined,
+        chamberName: chamberName || "",
+        chamberAddress: chamberAddress || "",
+        roomNo: doctor.roomNo || (doctor as Record<string, unknown>).room_no as string || undefined,
+        visitingDays: doctor.visitingDays || (doctor as Record<string, unknown>).visiting_days as string || "",
+        visitingHours: doctor.visitingHours || (doctor as Record<string, unknown>).visiting_hours as string || "",
+        serialPhone: serialPhone || "",
+        consultationFee: doctor.consultationFee || (doctor as Record<string, unknown>).consultation_fee as string || undefined,
+        partnerId: doctor.partnerId || (doctor as Record<string, unknown>).partner_id as string || undefined,
         upazila: doctor.upazila || undefined,
       },
     ];

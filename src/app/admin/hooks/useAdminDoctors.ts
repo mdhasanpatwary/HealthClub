@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { Doctor } from "@/services/db";
 import {
-  getPaginatedDoctorsAdminAction,
   getDoctorImageAction,
   updateDoctorAction,
   addDoctorAction,
@@ -12,6 +11,10 @@ import {
   approveDoctorAction,
   rejectDoctorAction,
 } from "@/app/actions/doctorActions";
+import {
+  getPaginatedDoctorsAdminAction,
+  revalidateDoctorsAction,
+} from "@/app/actions/doctorAdminActions";
 import { useDebounce } from "@/hooks/useDebounce";
 import { logger } from "@/lib/logger";
 import { getDoctorChambers, type DoctorChamberItem } from "@/lib/doctorChamberUtils";
@@ -25,8 +28,11 @@ export function useAdminDoctors() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [doctorSearch, setDoctorSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "active" | "duplicate">("all");
   const [pendingCount, setPendingCount] = useState(0);
+  const [uniqueDoctorsCount, setUniqueDoctorsCount] = useState(0);
+  const [duplicateCount, setDuplicateCount] = useState(0);
+  const [revalidating, setRevalidating] = useState(false);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const debouncedSearch = useDebounce(doctorSearch, 300);
 
@@ -66,11 +72,14 @@ export function useAdminDoctors() {
         pageSize,
         search: debouncedSearch,
         isActive: activeParam,
+        statusFilter,
       });
       setDoctors(res.data);
       setTotalItems(res.totalItems);
       setTotalPages(res.totalPages);
       setPendingCount(res.pendingCount ?? 0);
+      setUniqueDoctorsCount(res.uniqueDoctorsCount ?? 0);
+      setDuplicateCount(res.duplicateCount ?? 0);
     } catch (error) {
       logger.error("Failed to load admin doctors:", error);
       toast.error("ডাক্তারদের তথ্য লোড করতে সমস্যা হয়েছে।");
@@ -254,6 +263,24 @@ export function useAdminDoctors() {
     }
   };
 
+  const handleRevalidateDirectory = async () => {
+    try {
+      setRevalidating(true);
+      const res = await revalidateDoctorsAction();
+      if (res.success) {
+        toast.success(res.message);
+        await loadDoctors();
+        window.dispatchEvent(new Event("admin-data-change"));
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("ক্যাশ সিঙ্ক করতে সমস্যা হয়েছে।");
+    } finally {
+      setRevalidating(false);
+    }
+  };
+
   return {
     loading,
     doctors,
@@ -268,6 +295,10 @@ export function useAdminDoctors() {
     statusFilter,
     setStatusFilter,
     pendingCount,
+    uniqueDoctorsCount,
+    duplicateCount,
+    revalidating,
+    handleRevalidateDirectory,
     processingId,
     isDoctorOpen,
     setIsDoctorOpen,

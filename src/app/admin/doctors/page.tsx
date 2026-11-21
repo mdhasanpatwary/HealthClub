@@ -19,6 +19,10 @@ export default function AdminDoctorsPage() {
     statusFilter,
     setStatusFilter,
     pendingCount,
+    uniqueDoctorsCount,
+    duplicateCount,
+    revalidating,
+    handleRevalidateDirectory,
     processingId,
     isDoctorOpen,
     setIsDoctorOpen,
@@ -65,6 +69,10 @@ export default function AdminDoctorsPage() {
         statusFilter={statusFilter}
         onStatusFilterChange={setStatusFilter}
         pendingCount={pendingCount}
+        uniqueDoctorsCount={uniqueDoctorsCount}
+        duplicateCount={duplicateCount}
+        revalidating={revalidating}
+        onRevalidate={handleRevalidateDirectory}
         onApprove={onApprove}
         processingId={processingId}
         onNewDoctorClick={handleOpenNewDoctor}

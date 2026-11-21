@@ -1,4 +1,16 @@
 import { Doctor } from "@/services/db";
+import { getDoctorChambers } from "@/lib/doctorChamberUtils";
+
+/**
+ * Checks if two chamber names represent the same physical facility
+ */
+function isSameChamber(nameA?: string | null, nameB?: string | null): boolean {
+  if (!nameA || !nameB) return false;
+  const normA = nameA.toLowerCase().replace(/[\s.,/#!$%^&*;:{}=\-_`~()]/g, "");
+  const normB = nameB.toLowerCase().replace(/[\s.,/#!$%^&*;:{}=\-_`~()]/g, "");
+  if (!normA || !normB) return false;
+  return normA === normB || normA.includes(normB) || normB.includes(normA);
+}
 
 /**
  * Safely extracts a numeric timestamp from string or Date
@@ -46,10 +58,37 @@ export function distributeDoctorsFairly(doctors: Doctor[]): Doctor[] {
     if (seenDoctorKeys.has(cleanKey)) {
       const existingIdx = seenDoctorKeys.get(cleanKey)!;
       const existing = dedupedDoctors[existingIdx];
-      // Prefer partner-linked doctor or non-empty chamber
-      if ((!existing.partnerId && doc.partnerId) || (!existing.chamberName?.trim() && doc.chamberName?.trim())) {
-        dedupedDoctors[existingIdx] = doc;
+
+      // Prefer partner-linked doctor or complete chamber entry as primary base
+      const preferDoc =
+        (!existing.partnerId && doc.partnerId) ||
+        (!existing.chamberName?.trim() && doc.chamberName?.trim());
+      const base = preferDoc ? { ...doc } : { ...existing };
+      const secondary = preferDoc ? existing : doc;
+
+      // Merge chambers without dropping multi-chamber practices
+      const baseChambers = getDoctorChambers(base);
+      const secondaryChambers = getDoctorChambers(secondary);
+
+      const mergedChambers = [...baseChambers];
+      for (const ch of secondaryChambers) {
+        if (!ch.chamberName?.trim()) continue;
+        const exists = mergedChambers.some((c) => isSameChamber(c.chamberName, ch.chamberName));
+        if (!exists) {
+          mergedChambers.push(ch);
+        }
       }
+
+      if (mergedChambers.length > 1) {
+        base.chambers = mergedChambers;
+      }
+
+      // Merge visiting days so availability matches across all chambers
+      if (secondary.visitingDays && !base.visitingDays?.includes(secondary.visitingDays)) {
+        base.visitingDays = `${base.visitingDays || ""} • ${secondary.visitingDays}`.trim();
+      }
+
+      dedupedDoctors[existingIdx] = base;
     } else {
       seenDoctorKeys.set(cleanKey, dedupedDoctors.length);
       dedupedDoctors.push(doc);

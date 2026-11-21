@@ -219,7 +219,7 @@ export async function addTransactionAction(
         resolvedStaffName = "হাসপাতাল অ্যাডমিন";
         resolvedDeskName = "মূল কাউন্টার / অ্যাডমিন";
       } else {
-        resolvedStaffName = `${member.name} (মেম্বার নিজে)`;
+        resolvedStaffName = `${member.name} (মেম্বার)`;
         resolvedDeskName = "মেম্বার ড্যাশবোর্ড";
       }
     }

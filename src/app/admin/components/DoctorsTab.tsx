@@ -3,23 +3,17 @@
 import { useState } from "react";
 import {
   Search,
-  Edit3,
-  Trash2,
-  Phone,
   Stethoscope,
   Download,
   UploadCloud,
-  CheckCircle2,
+  RefreshCw,
   AlertCircle,
-  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toBanglaNums } from "@/lib/utils";
 import {
   Table,
-  TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow,
@@ -35,9 +29,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { Doctor } from "@/services/db";
 import { exportToCsv } from "@/lib/exportUtils";
 import { BulkImportDialog } from "./BulkImportDialog";
-import { DoctorAvailabilityBadge } from "@/components/ui/doctors/DoctorAvailabilityBadge";
-
-import { Skeleton } from "@/components/ui/skeleton";
+import { DoctorsTableBody } from "./doctors/DoctorsTableBody";
 
 interface DoctorsTabProps {
   doctors: Doctor[];
@@ -49,9 +41,13 @@ interface DoctorsTabProps {
   onPageSizeChange: (size: number) => void;
   doctorSearch: string;
   setDoctorSearch: (val: string) => void;
-  statusFilter?: "all" | "pending" | "active";
-  onStatusFilterChange?: (status: "all" | "pending" | "active") => void;
+  statusFilter?: "all" | "pending" | "active" | "duplicate";
+  onStatusFilterChange?: (status: "all" | "pending" | "active" | "duplicate") => void;
   pendingCount?: number;
+  uniqueDoctorsCount?: number;
+  duplicateCount?: number;
+  revalidating?: boolean;
+  onRevalidate?: () => void;
   onApprove?: (id: string, name: string) => void;
   processingId?: string | null;
   onNewDoctorClick: () => void;
@@ -73,6 +69,10 @@ export function DoctorsTab({
   statusFilter = "all",
   onStatusFilterChange,
   pendingCount = 0,
+  uniqueDoctorsCount = 0,
+  duplicateCount = 0,
+  revalidating = false,
+  onRevalidate,
   onApprove,
   processingId = null,
   onNewDoctorClick,
@@ -91,7 +91,16 @@ export function DoctorsTab({
               <Stethoscope className="h-5 w-5 text-primary" />
               <span>ডাক্তারদের তালিকা</span>
             </CardTitle>
-            <CardDescription>ডাক্তারদের তথ্য, চেম্বারের সময়সূচি এবং সিরিয়াল নম্বর পরিচালনা করুন</CardDescription>
+            <CardDescription className="text-xs text-muted-foreground mt-0.5">
+              ডাক্তারদের তথ্য ও চেম্বারের সময়সূচি পরিচালনা করুন
+              {uniqueDoctorsCount > 0 && (
+                <span>
+                  {" "}• মোট ইউনিক ডাক্তার:{" "}
+                  <strong className="text-foreground">{toBanglaNums(uniqueDoctorsCount)} জন</strong>{" "}
+                  (চেম্বার প্রোফাইল: {toBanglaNums(totalItems)}টি)
+                </span>
+              )}
+            </CardDescription>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -108,6 +117,20 @@ export function DoctorsTab({
                 className="pl-9 h-9 border-border bg-background"
               />
             </div>
+
+            {onRevalidate && (
+              <Button
+                onClick={onRevalidate}
+                variant="outline"
+                size="sm"
+                disabled={revalidating}
+                className="border-border gap-1.5 text-xs font-semibold shrink-0 cursor-pointer"
+                title="ফ্রন্টএন্ড ডাক্তার ডিরেক্টরি ক্যাশ রিফ্রেশ ও রিভ্যালিডেট করুন"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${revalidating ? "animate-spin text-primary" : "text-muted-foreground"}`} />
+                <span>{revalidating ? "সিঙ্ক হচ্ছে..." : "ডিরেক্টরি সিঙ্ক"}</span>
+              </Button>
+            )}
 
             <Button
               onClick={() => setIsImportOpen(true)}
@@ -171,7 +194,7 @@ export function DoctorsTab({
                   statusFilter === "all" ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                সকল ডাক্তার ({toBanglaNums(totalItems)})
+                সকল চেম্বার ({toBanglaNums(totalItems)})
               </Button>
               <Button
                 type="button"
@@ -216,6 +239,34 @@ export function DoctorsTab({
               >
                 অনুমোদিত ও লাইভ
               </Button>
+              {duplicateCount > 0 && (
+                <Button
+                  type="button"
+                  variant={statusFilter === "duplicate" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => {
+                    onStatusFilterChange("duplicate");
+                    onPageChange(1);
+                  }}
+                  className={`text-xs h-7 px-3 rounded-lg cursor-pointer transition-colors flex items-center gap-1.5 ${
+                    statusFilter === "duplicate"
+                      ? "bg-purple-600 text-white hover:bg-purple-700"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                  title="যেসব ডাক্তারের একাধিক চেম্বার বা এন্ট্রি রয়েছে"
+                >
+                  <span>মাল্টি-চেম্বার / ডুপ্লিকেট</span>
+                  <span
+                    className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      statusFilter === "duplicate"
+                        ? "bg-white text-purple-700"
+                        : "bg-purple-500/20 text-purple-700 dark:text-purple-300"
+                    }`}
+                  >
+                    {toBanglaNums(duplicateCount)}
+                  </span>
+                </Button>
+              )}
             </div>
 
             {pendingCount > 0 && statusFilter !== "pending" && (
@@ -263,165 +314,16 @@ export function DoctorsTab({
                 </TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="text-xs sm:text-sm">
-              {loading ? (
-                Array.from({ length: Math.min(pageSize, 10) }).map((_, i) => (
-                  <TableRow key={`skeleton-${i}`} className="hover:bg-transparent">
-                    <TableCell>
-                      <div className="space-y-1.5 py-1">
-                        <Skeleton className="h-4 w-36" />
-                        <Skeleton className="h-3 w-28" />
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-5 w-20 rounded-full" />
-                    </TableCell>
-                    <TableCell>
-                      <div className="space-y-1">
-                        <Skeleton className="h-4 w-32" />
-                        <Skeleton className="h-3 w-24" />
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="space-y-1">
-                        <Skeleton className="h-4 w-28" />
-                        <Skeleton className="h-3 w-20" />
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-4 w-24 font-mono" />
-                    </TableCell>
-                    <TableCell>
-                      <Skeleton className="h-5 w-20 rounded-full" />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-1">
-                        <Skeleton className="h-7 w-7 rounded-md" />
-                        <Skeleton className="h-7 w-7 rounded-md" />
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : doctors.length > 0 ? (
-                doctors.map((doc) => (
-                  <TableRow key={doc.id}>
-                    <TableCell className="font-bold text-secondary whitespace-nowrap">
-                      <div>
-                        <p>{doc.name}</p>
-                        <p
-                          className="text-[11px] text-muted-foreground font-normal leading-tight line-clamp-2 overflow-hidden max-w-xs"
-                          title={doc.degrees}
-                        >
-                          {doc.degrees}
-                        </p>
-                      </div>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      <div className="space-y-1.5">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">
-                          {doc.specialty}
-                        </span>
-                        <div>
-                          <DoctorAvailabilityBadge doctor={doc} size="sm" />
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div>
-                        <p className="font-medium text-foreground">{doc.chamberName}</p>
-                        <p className="text-[11px] text-muted-foreground">{doc.chamberAddress}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      <div>
-                        <p className="font-medium text-foreground">{doc.visitingDays}</p>
-                        <p className="text-[11px] text-muted-foreground">{doc.visitingHours}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs whitespace-nowrap text-primary font-semibold">
-                      <div className="flex items-center gap-1">
-                        <Phone className="h-3 w-3" />
-                        <span>{doc.serialPhone}</span>
-                      </div>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      {doc.isActive ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                          অনুমোদিত
-                        </span>
-                      ) : (
-                        <div className="space-y-1 max-w-[150px]">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
-                            <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
-                            রিভিউ অপেক্ষমাণ
-                          </span>
-                          {doc.partnerId ? (
-                            <p
-                              className="text-[10px] text-amber-700 dark:text-amber-400 font-medium line-clamp-1 truncate"
-                              title={`পার্টনার আবেদন: ${doc.chamberName}`}
-                            >
-                              পার্টনার: {doc.chamberName}
-                            </p>
-                          ) : doc.notice ? (
-                            <p
-                              className="text-[10px] text-muted-foreground line-clamp-1 truncate"
-                              title={doc.notice}
-                            >
-                              {doc.notice}
-                            </p>
-                          ) : null}
-                        </div>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end items-center gap-1">
-                        {!doc.isActive && onApprove && (
-                          <Button
-                            size="sm"
-                            onClick={() => onApprove(doc.id, doc.name)}
-                            disabled={processingId === doc.id}
-                            className="h-8 px-2.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1 cursor-pointer shrink-0"
-                            title="অনুমোদন করে মূল ডিরেক্টরিতে যোগ করুন"
-                          >
-                            {processingId === doc.id ? (
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            ) : (
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                            )}
-                            <span>অনুমোদন</span>
-                          </Button>
-                        )}
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => onEditClick(doc)}
-                          aria-label={`ডাঃ ${doc.name} এর তথ্য এডিট করুন`}
-                          className="h-8 w-8 text-primary hover:text-primary-dark hover:bg-primary-light cursor-pointer"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => onDeleteClick(doc.id, doc.name)}
-                          aria-label={`ডাঃ ${doc.name} ডিলিট করুন`}
-                          className="h-8 w-8 text-destructive hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
-                    কোনো ডাক্তার পাওয়া যায়নি
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
+            <DoctorsTableBody
+              loading={loading}
+              pageSize={pageSize}
+              doctors={doctors}
+              statusFilter={statusFilter}
+              processingId={processingId}
+              onApprove={onApprove}
+              onEditClick={onEditClick}
+              onDeleteClick={onDeleteClick}
+            />
           </Table>
         </div>
 

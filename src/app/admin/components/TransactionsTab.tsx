@@ -48,6 +48,7 @@ export function TransactionsTab({
               transactions.map((tx) => ({
                 ...tx,
                 formattedDate: formatTransactionDateTime(tx.date).full,
+                addedBy: resolveTransactionAddedBy(tx),
               })),
               "healthclub_transactions",
               [
@@ -59,6 +60,7 @@ export function TransactionsTab({
                 { header: "Bill Amount (BDT)", accessor: "amount" },
                 { header: "Saved Amount (BDT)", accessor: "saved" },
                 { header: "Date", accessor: "formattedDate" },
+                { header: "Added By", accessor: "addedBy" },
               ]
             )
           }
@@ -142,10 +144,22 @@ export function TransactionsTab({
                     <TableCell className="text-right font-mono whitespace-nowrap">৳{formatNum(tx.amount)}</TableCell>
                     <TableCell className="text-right font-mono text-primary font-bold whitespace-nowrap">৳{formatNum(tx.saved)}</TableCell>
                     <TableCell className="whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs text-foreground font-medium border border-border/40">
-                        <UserCheck className="h-3 w-3 text-primary shrink-0" />
-                        {resolveTransactionAddedBy(tx)}
-                      </span>
+                      {(() => {
+                        const addedBy = resolveTransactionAddedBy(tx);
+                        const isMissing = addedBy === "ডাটা নেই";
+                        return (
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                              isMissing
+                                ? "bg-muted/30 text-muted-foreground border-border/30"
+                                : "bg-muted/60 text-foreground border-border/40"
+                            }`}
+                          >
+                            <UserCheck className={`h-3 w-3 shrink-0 ${isMissing ? "text-muted-foreground" : "text-primary"}`} />
+                            {addedBy}
+                          </span>
+                        );
+                      })()}
                     </TableCell>
                     <TableCell className="text-right whitespace-nowrap">
                       {onEdit && (

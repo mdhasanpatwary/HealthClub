@@ -107,27 +107,27 @@ export function formatDoctor(d: PrismaDoctorRecord): Doctor {
     id: d.id,
     slug: canonicalSlug,
     name: d.name,
-    nameEn: d.nameEn || undefined,
+    nameEn: d.nameEn || (d as Record<string, unknown>).name_en as string || undefined,
     specialty: d.specialty,
     department: d.department,
     degrees: d.degrees || "",
-    designation: d.designation,
-    chamberName: d.chamberName,
-    chamberAddress: d.chamberAddress,
-    roomNo: d.roomNo || undefined,
-    visitingDays: d.visitingDays,
-    visitingHours: d.visitingHours,
-    serialPhone: d.serialPhone,
-    consultationFee: d.consultationFee || undefined,
+    designation: d.designation || "",
+    chamberName: d.chamberName || (d as Record<string, unknown>).chamber_name as string || "",
+    chamberAddress: d.chamberAddress || (d as Record<string, unknown>).chamber_address as string || "",
+    roomNo: d.roomNo || (d as Record<string, unknown>).room_no as string || undefined,
+    visitingDays: d.visitingDays || (d as Record<string, unknown>).visiting_days as string || "",
+    visitingHours: d.visitingHours || (d as Record<string, unknown>).visiting_hours as string || "",
+    serialPhone: d.serialPhone || (d as Record<string, unknown>).serial_phone as string || "",
+    consultationFee: d.consultationFee || (d as Record<string, unknown>).consultation_fee as string || undefined,
     imageUrl: d.imageUrl
       ? d.imageUrl.startsWith("/images/doctors/ddlab_doc_")
         ? d.imageUrl.replace(/\.(png|jpg)$/, ".webp")
         : d.imageUrl
-      : undefined,
-    partnerId: d.partnerId || undefined,
+      : ((d as Record<string, unknown>).image_url as string | undefined) || undefined,
+    partnerId: d.partnerId || (d as Record<string, unknown>).partner_id as string || undefined,
     upazila: d.upazila || (d.chamberAddress ? detectUpazilaFromText(d.chamberAddress) : undefined) || "feni-sadar",
-    isActive: d.isActive,
-    availableToday: d.availableToday ?? true,
+    isActive: d.isActive !== undefined ? d.isActive : Boolean((d as Record<string, unknown>).is_active ?? true),
+    availableToday: d.availableToday ?? ((d as Record<string, unknown>).available_today as boolean | undefined) ?? true,
     onLeaveUntil: d.onLeaveUntil
       ? typeof d.onLeaveUntil === "string"
         ? d.onLeaveUntil

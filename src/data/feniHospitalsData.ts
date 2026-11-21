@@ -313,11 +313,17 @@ export function matchesHospitalDoctor(
   const address = (doc.chamberAddress || "").toLowerCase();
   const partnerId = (doc.partnerId || "").toLowerCase();
 
+  const allChambers = Array.isArray(doc.chambers) ? doc.chambers : [];
+  const allChamberTexts = [
+    chamber,
+    address,
+    ...allChambers.map((c) => `${c.chamberName || ""} ${c.chamberAddress || ""}`.toLowerCase()),
+  ];
+
   return searchTerms.some((term) => {
     const t = term.toLowerCase();
     return (
-      chamber.includes(t) ||
-      address.includes(t) ||
+      allChamberTexts.some((text) => text.includes(t)) ||
       (hospital?.partnerSlug && partnerId === hospital.partnerSlug.toLowerCase()) ||
       (hospital?.id && partnerId.includes(hospital.id.toLowerCase()))
     );
