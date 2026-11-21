@@ -310,15 +310,14 @@ export default async function RootLayout({
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T3YQYKGPY7');`,
           }}
         />
-      </head>
-      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
-        {/* Google AdSense */}
-        <Script
+        {/* Google AdSense — raw <script> in <head> prevents the Next.js `data-nscript` attribute warning and ensures proper crawler detection */}
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178"}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
+      </head>
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Google News Reader Revenue Manager / Subscribe with Google Basic */}
         <Script
           src="https://news.google.com/swg/js/v1/swg-basic.js"
