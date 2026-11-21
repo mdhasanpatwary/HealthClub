@@ -21,6 +21,7 @@ import {
 } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
 import { trackCallClick } from "@/lib/callTracking";
+import { useCallRouting } from "@/context/CallRoutingContext";
 
 interface DoctorChamberScheduleProps {
   doctor: Doctor & { partner?: Partner | null };
@@ -124,7 +125,9 @@ function ChamberScheduleItem({
   doctorName,
   doctorSlug,
 }: ChamberScheduleItemProps) {
+  const { isEnabled, hotline, resolveDialable } = useCallRouting();
   const phoneNumbers = parseChamberPhones(chamber.serialPhone);
+  const displayPhones = isEnabled ? [hotline] : phoneNumbers;
 
   return (
     <div
@@ -229,30 +232,32 @@ function ChamberScheduleItem({
       )}
 
       {/* Direct Serial Helpline List for this specific chamber (only when showHotlines=true) */}
-      {showHotlines && phoneNumbers.length > 0 && (
+      {showHotlines && displayPhones.length > 0 && (
         <div className="space-y-2.5 pt-1">
           <h4 className="font-heading font-bold text-xs text-foreground uppercase tracking-wider text-muted-foreground flex items-center justify-between">
             <span>
-              {isMultiChamber
+              {isEnabled
+                ? "হেলথ ক্লাব সিরিয়াল হটলাইন"
+                : isMultiChamber
                 ? `${chamber.chamberName} - সিরিয়াল ও বুকিং নাম্বার`
                 : "চেম্বার সিরিয়াল ও বুকিং নাম্বার"}
             </span>
             <span className="text-[10px] text-primary font-semibold">
-              সরাসরি কল
+              {isEnabled ? "সেন্ট্রাল কল" : "সরাসরি কল"}
             </span>
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {phoneNumbers.map((phone, pIdx) => (
+            {displayPhones.map((phone, pIdx) => (
               <a
                 key={pIdx}
-                href={`tel:${formatDialablePhone(phone)}`}
+                href={`tel:${isEnabled ? resolveDialable(hotline) : formatDialablePhone(phone)}`}
                 onClick={() => {
                   trackCallClick({
                     entityType: "doctor",
                     entityId: doctorId,
                     entityName: doctorName || chamber.chamberName,
                     entitySlug: doctorSlug || null,
-                    phoneNumber: phone.trim(),
+                    phoneNumber: isEnabled ? hotline : phone.trim(),
                     phoneType: "serial",
                     sourceComponent: "DoctorChamberSchedule",
                   });

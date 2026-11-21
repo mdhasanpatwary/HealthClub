@@ -15,9 +15,17 @@ export interface GlobalNoticeSetting {
   text: string;
 }
 
+export interface CallRoutingSettings {
+  enabled: boolean;
+  hotline: string;
+  whatsapp: string;
+  noticeText?: string;
+}
+
 export interface PublicLayoutSettings {
   notice: GlobalNoticeSetting;
   contact: PublicContactSettings;
+  callRouting: CallRoutingSettings;
 }
 
 export async function getSystemSettingAction(key: string, defaultValue: string = "false"): Promise<string> {
@@ -111,6 +119,10 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
                 "x_url",
                 "twitter_url",
                 "linkedin_url",
+                "centralized_call_routing_enabled",
+                "centralized_hotline_phone",
+                "centralized_whatsapp_phone",
+                "centralized_routing_notice",
               ],
             },
           },
@@ -121,24 +133,27 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
       for (const s of settings) {
         map[s.key] = s.value;
       }
+      const defaultHotline =
+        map["contact_hotline"] ||
+        map["hotline_phone"] ||
+        process.env.NEXT_PUBLIC_HOTLINE_PHONE ||
+        process.env.HOTLINE_PHONE ||
+        "01886763849";
+      const defaultWhatsapp =
+        map["contact_whatsapp"] ||
+        map["whatsapp_phone"] ||
+        process.env.NEXT_PUBLIC_WHATSAPP_PHONE ||
+        process.env.WHATSAPP_PHONE ||
+        "01886763849";
+
       return {
         notice: {
           enabled: map["notice_enabled"] === "true",
           text: map["notice_text"] || "",
         },
         contact: {
-          hotline:
-            map["contact_hotline"] ||
-            map["hotline_phone"] ||
-            process.env.NEXT_PUBLIC_HOTLINE_PHONE ||
-            process.env.HOTLINE_PHONE ||
-            "01886763849",
-          whatsapp:
-            map["contact_whatsapp"] ||
-            map["whatsapp_phone"] ||
-            process.env.NEXT_PUBLIC_WHATSAPP_PHONE ||
-            process.env.WHATSAPP_PHONE ||
-            "01886763849",
+          hotline: defaultHotline,
+          whatsapp: defaultWhatsapp,
           email:
             map["contact_email"] ||
             map["official_email"] ||
@@ -169,20 +184,34 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
             process.env.NEXT_PUBLIC_LINKEDIN_URL ||
             "",
         },
+        callRouting: {
+          enabled: map["centralized_call_routing_enabled"] === "true",
+          hotline: map["centralized_hotline_phone"] || defaultHotline,
+          whatsapp: map["centralized_whatsapp_phone"] || defaultWhatsapp,
+          noticeText: map["centralized_routing_notice"] || "হেলথ ক্লাব কনসিয়ার্জের মাধ্যমে সিরিয়াল ও সেবা নিশ্চিত করা হবে",
+        },
       };
     } catch (error) {
       logger.error("Error fetching layout settings:", error);
+      const fallbackHotline = process.env.NEXT_PUBLIC_HOTLINE_PHONE || process.env.HOTLINE_PHONE || "01886763849";
+      const fallbackWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || process.env.WHATSAPP_PHONE || "01886763849";
       return {
         notice: { enabled: false, text: "" },
         contact: {
-          hotline: process.env.NEXT_PUBLIC_HOTLINE_PHONE || process.env.HOTLINE_PHONE || "01886763849",
-          whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_PHONE || process.env.WHATSAPP_PHONE || "01886763849",
+          hotline: fallbackHotline,
+          whatsapp: fallbackWhatsapp,
           email: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || process.env.OFFICIAL_EMAIL || process.env.NEXT_PUBLIC_ADMIN_EMAIL || "healthclubfeni@gmail.com",
           facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/profile.php?id=61591616953090",
           youtubeUrl: "",
           instagramUrl: "",
           xUrl: "",
           linkedinUrl: "",
+        },
+        callRouting: {
+          enabled: false,
+          hotline: fallbackHotline,
+          whatsapp: fallbackWhatsapp,
+          noticeText: "হেলথ ক্লাব কনসিয়ার্জের মাধ্যমে সিরিয়াল ও সেবা নিশ্চিত করা হবে",
         },
       };
     }
@@ -205,6 +234,15 @@ export const getCachedLayoutSettings = async (): Promise<PublicLayoutSettings> =
 export const getCachedNoticeSetting = async (): Promise<GlobalNoticeSetting> => {
   const { notice } = await getCachedLayoutSettings();
   return notice;
+};
+
+export const getCachedCallRoutingSettings = async (): Promise<CallRoutingSettings> => {
+  const { callRouting } = await getCachedLayoutSettings();
+  return callRouting;
+};
+
+export async function getPublicCallRoutingSettingsAction(): Promise<CallRoutingSettings> {
+  return getCachedCallRoutingSettings();
 };
 
 export async function getAllSystemSettingsAction(): Promise<Record<string, string>> {

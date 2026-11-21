@@ -9,12 +9,10 @@ import {
   ShieldCheck,
   Copy,
   Check,
-  ArrowRight,
   Calendar,
   Clock,
   CreditCard,
   Building2,
-  CheckCircle2,
 } from "lucide-react";
 import { Doctor, Partner } from "@/services/db";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +20,8 @@ import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
+import { useCallRouting } from "@/context/CallRoutingContext";
+import { DoctorSerialReassurance } from "./DoctorSerialReassurance";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -45,6 +45,8 @@ export function DoctorSerialCtaCard({
   variant = "full",
   className = "",
 }: DoctorSerialCtaCardProps) {
+  const { isEnabled, hotline, whatsapp, resolveDialable, resolveCopy, getCopyMessage } =
+    useCallRouting();
   const [includeDiscount, setIncludeDiscount] = useState(true);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
 
@@ -82,13 +84,17 @@ export function DoctorSerialCtaCard({
     includeMemberDiscount: includeDiscount,
   };
 
-  const whatsappUniversalUrl = getDoctorSerialWhatsAppUrl(conciergeOptions);
+  const whatsappUniversalUrl = getDoctorSerialWhatsAppUrl(
+    conciergeOptions,
+    isEnabled ? whatsapp : undefined
+  );
 
   const handleCopy = async (phone: string) => {
     try {
-      await navigator.clipboard.writeText(phone);
+      const targetPhone = resolveCopy(phone);
+      await navigator.clipboard.writeText(targetPhone);
       setCopiedPhone(phone);
-      toast.success(`সিরিয়াল নাম্বার কপি করা হয়েছে: ${phone}`);
+      toast.success(getCopyMessage(doctor.name));
       setTimeout(() => setCopiedPhone(null), 2500);
 
       trackPhoneCopy({
@@ -96,7 +102,7 @@ export function DoctorSerialCtaCard({
         entityId: doctor.id,
         entityName: doctor.name,
         entitySlug: doctor.slug,
-        phoneNumber: phone,
+        phoneNumber: targetPhone,
         phoneType: "serial",
         sourceComponent: "DoctorSerialCtaCard:copy",
       });
@@ -112,9 +118,9 @@ export function DoctorSerialCtaCard({
       doctor_name: doctor.name,
       specialty: doctor.specialty,
       hospital: doctor.chamberName,
-      phone: "whatsapp_concierge",
+      phone: isEnabled ? whatsapp : "whatsapp_concierge",
     });
-    openDoctorSerialWhatsApp(conciergeOptions);
+    openDoctorSerialWhatsApp(conciergeOptions, isEnabled ? whatsapp : undefined);
   };
 
   const handleCallClick = (phone: string) => {
@@ -123,7 +129,7 @@ export function DoctorSerialCtaCard({
       entityId: doctor.id,
       entityName: doctor.name,
       entitySlug: doctor.slug,
-      phoneNumber: phone,
+      phoneNumber: isEnabled ? hotline : phone,
       phoneType: "serial",
       sourceComponent: "DoctorSerialCtaCard",
     });
@@ -197,14 +203,61 @@ export function DoctorSerialCtaCard({
           )}
         </div>
 
-        {/* Official Direct Hotlines */}
+        {/* Official Direct Hotlines or Central Concierge */}
         <div className="space-y-2.5 relative z-10">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="font-bold text-foreground">সরাসরি চেম্বার সিরিয়াল হটলাইন:</span>
+            <span className="font-bold text-foreground">
+              {isEnabled ? "হেলথ ক্লাব সিরিয়াল হটলাইন:" : "সরাসরি চেম্বার সিরিয়াল হটলাইন:"}
+            </span>
             <span className="text-[11px]">এক ক্লিকে ডায়াল</span>
           </div>
 
-          {isMultiChamber ? (
+          {isEnabled ? (
+            <div className="space-y-2.5">
+              <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-foreground">
+                  <span className="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>সেন্ট্রাল সিরিয়াল কনসিয়ার্জ</span>
+                  </span>
+                  <Badge className="bg-emerald-600 text-white text-[10px] font-bold">অফিসিয়াল হেল্পলাইন</Badge>
+                </div>
+                <p className="text-[11px] text-muted-foreground leading-snug">
+                  কল বা হোয়াটসঅ্যাপ করুন। হেলথ ক্লাব টিম আপনার হয়ে ডাক্তারের চেম্বার সিরিয়াল নিশ্চিত করবে।
+                </p>
+              </div>
+              <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-card border-2 border-emerald-500/30 hover:border-emerald-500/60 transition-all shadow-xs">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <Phone className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span className="font-heading font-bold text-sm sm:text-base text-foreground font-mono tracking-wide truncate">
+                    {hotline}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(hotline)}
+                    className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                    title="নাম্বার কপি করুন"
+                    aria-label="নাম্বার কপি করুন"
+                  >
+                    {copiedPhone === hotline ? (
+                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </button>
+                  <a
+                    href={`tel:${resolveDialable(hotline)}`}
+                    onClick={() => handleCallClick(hotline)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
+                  >
+                    <span>কল দিন</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : isMultiChamber ? (
             allChambersSamePhone ? (
               <div className="space-y-2.5">
                 <div className="p-3.5 rounded-2xl bg-muted/20 border border-border/80 space-y-2.5">
@@ -422,61 +475,11 @@ export function DoctorSerialCtaCard({
           </p>
         </div>
 
-        {/* Member Discount Transparency Reassurance */}
-        <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-primary/5 to-teal-500/10 border border-emerald-500/25 space-y-2 relative z-10">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="text-xs font-bold text-foreground">
-                প্রেসক্রিপশনের টেস্টে ১০-৩০% মেম্বার ছাড়
-              </span>
-            </div>
-            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-full">
-              ১০০% ফ্রি
-            </span>
-          </div>
-
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
-            {isPartnerChamber
-              ? "এই পার্টনার চেম্বারে ও ফেনী সদরের সকল পার্টনার ল্যাবে হেলথ ক্লাব মেম্বাররা সকল প্যাথলজি ও টেস্টে ১০-৩০% নির্ধারিত ছাড় পান।"
-              : "ডাক্তার দেখানোর পর যেকোনো টেস্টে ফেনী সদরের অনুমোদিত পার্টনার হাসপাতালে ১০-৩০% ছাড় পেতে ফ্রি হেলথ ক্লাব কার্ড সাথে রাখুন।"}
-          </p>
-
-          <Link
-            prefetch={false}
-            href="/membership"
-            onClick={() => {
-              trackEvent("membership_funnel", {
-                step: "serial_cta_click",
-                source: `serial_card_${doctor.id}`,
-              });
-            }}
-            className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark pt-0.5 hover:underline"
-          >
-            <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        {/* Probashi Special Care Callout */}
-        <div className="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-between gap-2.5 relative z-10">
-          <div className="space-y-0.5">
-            <span className="text-xs font-bold text-sky-800 dark:text-sky-300 flex items-center gap-1.5">
-              <span>🌍</span>
-              <span>প্রবাস থেকে পরিবারের জন্য সিরিয়াল চাইছেন?</span>
-            </span>
-            <p className="text-[11px] text-muted-foreground leading-snug">
-              সৌদি, আমিরাত বা যেকোনো দেশ থেকে যোগাযোগ করলে আমরা সিরিয়াল ও ছাড় সমন্বয় করব।
-            </p>
-          </div>
-          <Link
-            href="/probashi"
-            prefetch={false}
-            className="shrink-0 px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition-colors"
-          >
-            প্রবাসী ডেস্ক
-          </Link>
-        </div>
+        {/* Member Discount Transparency Reassurance & Probashi Desk */}
+        <DoctorSerialReassurance
+          doctorId={doctor.id}
+          isPartnerChamber={isPartnerChamber}
+        />
       </div>
   );
 }

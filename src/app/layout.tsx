@@ -9,6 +9,7 @@ import GlobalNoticeBanner from "@/components/layout/GlobalNoticeBanner";
 import DeferredClientComponents from "@/components/layout/DeferredClientComponents";
 import { getCachedLayoutSettings } from "@/app/actions/systemSettingsActions";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { CallRoutingProvider } from "@/context/CallRoutingContext";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
@@ -163,7 +164,7 @@ export default async function RootLayout({
 }>) {
   const theme = "light";
 
-  const { notice, contact: contactSettings } = await getCachedLayoutSettings();
+  const { notice, contact: contactSettings, callRouting } = await getCachedLayoutSettings();
 
   const rawHotline = contactSettings.hotline.replace(/[^0-9]/g, "");
   const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
@@ -402,14 +403,16 @@ export default async function RootLayout({
         </a>
         <JsonLd data={globalJsonLd} />
         <ThemeProvider initialTheme={theme}>
-          <GlobalNoticeBanner notice={notice} />
-          <Header />
-          <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
-            {children}
-          </main>
-          <Footer />
-          <BottomNav />
-          <DeferredClientComponents />
+          <CallRoutingProvider initialRouting={callRouting}>
+            <GlobalNoticeBanner notice={notice} />
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
+              {children}
+            </main>
+            <Footer />
+            <BottomNav />
+            <DeferredClientComponents />
+          </CallRoutingProvider>
         </ThemeProvider>
       </body>
     </html>

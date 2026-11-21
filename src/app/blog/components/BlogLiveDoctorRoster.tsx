@@ -15,6 +15,8 @@ import { Doctor } from "@/services/db";
 import { Badge } from "@/components/ui/badge";
 import { toBanglaNums } from "@/lib/utils";
 import { DEPT_LABEL_MAP } from "@/components/consultants/consultantData";
+import { getCachedCallRoutingSettings } from "@/app/actions/systemSettingsActions";
+import { resolveDialablePhone } from "@/lib/callRouting";
 
 interface BlogLiveDoctorRosterProps {
   doctors: Doctor[];
@@ -30,7 +32,7 @@ interface BlogLiveDoctorRosterProps {
  * Fetches verified, active doctors from the live database for that department,
  * ensuring real-time chamber schedules, verified serials, and high-converting internal links.
  */
-export function BlogLiveDoctorRoster({
+export async function BlogLiveDoctorRoster({
   doctors,
   department = "medicine",
   departmentNameBn,
@@ -41,6 +43,8 @@ export function BlogLiveDoctorRoster({
   if (!doctors || doctors.length === 0) {
     return null;
   }
+
+  const callRouting = await getCachedCallRoutingSettings();
 
   const deptLabel =
     departmentNameBn || DEPT_LABEL_MAP[department] || "বিশেষজ্ঞ ডাক্তার";
@@ -106,7 +110,10 @@ export function BlogLiveDoctorRoster({
           const primaryPhone = doctor.serialPhone
             ? doctor.serialPhone.split(/[,/|]+/)[0].trim()
             : "";
-          const cleanPhone = primaryPhone.replace(/[^0-9]/g, "");
+          const dialablePhone = resolveDialablePhone({
+            originalPhone: primaryPhone,
+            routing: callRouting,
+          });
           const profileSlug = encodeURIComponent(doctor.slug || doctor.id);
 
           return (
@@ -208,13 +215,13 @@ export function BlogLiveDoctorRoster({
 
               {/* Action Buttons: Direct Call & Profile Link */}
               <div className="grid grid-cols-2 gap-2 pt-3 mt-2 border-t border-border/60">
-                {cleanPhone ? (
+                {dialablePhone ? (
                   <a
-                    href={`tel:${cleanPhone}`}
+                    href={`tel:${dialablePhone}`}
                     className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    <span>সিরিয়াল কল</span>
+                    <span>{callRouting.enabled ? "হেলথ ক্লাবে কল" : "সিরিয়াল কল"}</span>
                   </a>
                 ) : (
                   <Link

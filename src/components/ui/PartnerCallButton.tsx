@@ -3,6 +3,7 @@
 import { Phone } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { trackCallClick } from "@/lib/callTracking";
+import { useCallRouting } from "@/context/CallRoutingContext";
 
 interface PartnerCallButtonProps {
   partnerId: string;
@@ -21,18 +22,19 @@ export function PartnerCallButton({
   phone,
   className,
 }: PartnerCallButtonProps) {
-  const cleanPhone = phone.replace(/[^0-9]/g, "");
+  const { isEnabled, hotline, resolveDialable } = useCallRouting();
+  const dialablePhone = resolveDialable(phone);
 
   return (
     <a
-      href={`tel:${cleanPhone}`}
+      href={`tel:${dialablePhone}`}
       onClick={() => {
         trackCallClick({
           entityType: partnerCategory === "diagnostic" ? "diagnostic" : "hospital",
           entityId: partnerId,
           entityName: partnerName,
           entitySlug: partnerSlug || null,
-          phoneNumber: phone,
+          phoneNumber: isEnabled ? hotline : phone,
           phoneType: "reception",
           sourceComponent: "PartnerCard",
         });
@@ -47,7 +49,7 @@ export function PartnerCallButton({
       })}
     >
       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-      <span>কল করুন</span>
+      <span>{isEnabled ? "হেলথ ক্লাবে কল" : "কল করুন"}</span>
     </a>
   );
 }

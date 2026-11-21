@@ -78,6 +78,22 @@ export const systemSettingsSchema = z.object({
   notice_enabled: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
   notice_text: z.string().trim().optional(),
   allow_member_tx: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
+  centralized_call_routing_enabled: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
+  centralized_hotline_phone: z
+    .string()
+    .trim()
+    .optional()
+    .refine((val) => !val || bangladeshiPhoneRegex.test(val), {
+      message: "সঠিক সেন্ট্রালাইজড হটলাইন নম্বর দিন।",
+    }),
+  centralized_whatsapp_phone: z
+    .string()
+    .trim()
+    .optional()
+    .refine((val) => !val || bangladeshiPhoneRegex.test(val), {
+      message: "সঠিক সেন্ট্রালাইজড হোয়াটসঅ্যাপ নম্বর দিন।",
+    }),
+  centralized_routing_notice: z.string().trim().optional(),
 });
 
 export type SystemSettingsFormValues = z.infer<typeof systemSettingsSchema>;

@@ -24,6 +24,8 @@ import { formatDiscount } from "@/lib/utils";
 import { toast } from "sonner";
 import { SITE_URL } from "@/lib/siteConfig";
 import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
+import { useCallRouting } from "@/context/CallRoutingContext";
+import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import HospitalSocialLinks from "./HospitalSocialLinks";
 
 interface HospitalContactSidebarProps {
@@ -35,15 +37,19 @@ export default function HospitalContactSidebar({
   partner,
   relatedPartners = [],
 }: HospitalContactSidebarProps) {
+  const { isEnabled, hotline, whatsapp, resolveDialable, resolveCopy, getCopyMessage } =
+    useCallRouting();
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
   const isPharmacy = partner.category === "pharmacy";
   const isDiagnostic = partner.category === "diagnostic";
 
   const handleCopyPhone = async (phone: string, phoneType: "reception" | "emergency" | "ambulance") => {
     try {
-      await navigator.clipboard.writeText(phone);
+      const isEmergency = phoneType === "emergency" || phoneType === "ambulance";
+      const targetPhone = resolveCopy(phone, isEmergency);
+      await navigator.clipboard.writeText(targetPhone);
       setCopiedPhone(phone);
-      toast.success(`নাম্বার কপি করা হয়েছে: ${phone}`);
+      toast.success(getCopyMessage(partner.name, isEmergency));
       setTimeout(() => setCopiedPhone(null), 2500);
 
       trackPhoneCopy({
@@ -51,7 +57,7 @@ export default function HospitalContactSidebar({
         entityId: partner.id,
         entityName: partner.name,
         entitySlug: partner.slug,
-        phoneNumber: phone,
+        phoneNumber: targetPhone,
         phoneType,
         sourceComponent: "HospitalContactSidebar:copy",
       });
@@ -125,18 +131,23 @@ export default function HospitalContactSidebar({
           </h3>
         </div>
 
-        {/* Primary Call Button */}
+        {/* Primary Call Button & Central Concierge */}
         <div className="space-y-2">
+          {isEnabled && (
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-800 dark:text-emerald-300">
+              <span className="font-bold">সেন্ট্রাল হেল্পলাইন:</span> কল বা হোয়াটসঅ্যাপ করলে হেলথ ক্লাব প্রতিনিধি তথ্য ও ছাড় নিশ্চিত করবেন।
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
             <a
-              href={`tel:${partner.phone}`}
+              href={`tel:${resolveDialable(partner.phone)}`}
               onClick={() => {
                 trackCallClick({
                   entityType: partner.category === "diagnostic" ? "diagnostic" : "hospital",
                   entityId: partner.id,
                   entityName: partner.name,
                   entitySlug: partner.slug,
-                  phoneNumber: partner.phone,
+                  phoneNumber: isEnabled ? hotline : partner.phone,
                   phoneType: "reception",
                   sourceComponent: "HospitalContactSidebar",
                 });
@@ -148,7 +159,7 @@ export default function HospitalContactSidebar({
               })}
             >
               <Phone className="h-4 w-4 mr-2 shrink-0" />
-              <span>{callBtnLabel}</span>
+              <span>{isEnabled ? "হেলথ ক্লাবে কল দিন" : callBtnLabel}</span>
             </a>
             <Button
               type="button"
@@ -166,6 +177,27 @@ export default function HospitalContactSidebar({
               )}
             </Button>
           </div>
+
+          {isEnabled && (
+            <a
+              href={`https://wa.me/880${whatsapp.replace(/[^0-9]/g, "").replace(/^(880|88|0)/, "")}?text=${encodeURIComponent(
+                `আসসালামু আলাইকুম, আমি হেলথ ক্লাব ওয়েবসাইট থেকে ${partner.name} (${
+                  isDiagnostic ? "ডায়াগনস্টিক" : "হাসপাতাল"
+                }) সংক্রান্ত তথ্য ও মেম্বার ছাড় সুবিধার জন্য যোগাযোগ করছি।`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className:
+                  "w-full h-11 rounded-2xl border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm shadow-2xs cursor-pointer gap-2",
+              })}
+            >
+              <WhatsAppIcon className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span>হোয়াটসঅ্যাপে তথ্য ও সিরিয়াল নিন</span>
+            </a>
+          )}
 
           {/* Emergency 24/7 Call Button */}
           {partner.emergencyPhone && (

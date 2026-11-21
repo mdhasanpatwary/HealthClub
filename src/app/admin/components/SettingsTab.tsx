@@ -20,6 +20,7 @@ import { FeeSettingsCard } from "./settings/FeeSettingsCard";
 import { PaymentSettingsCard } from "./settings/PaymentSettingsCard";
 import { ContactSettingsCard } from "./settings/ContactSettingsCard";
 import { NoticeSettingsCard } from "./settings/NoticeSettingsCard";
+import { CallRoutingSettingsCard } from "./settings/CallRoutingSettingsCard";
 import { MemberTxSettingsCard } from "./settings/MemberTxSettingsCard";
 import { DatabaseBackupCard } from "./settings/DatabaseBackupCard";
 
@@ -56,12 +57,19 @@ export function SettingsTab() {
       notice_enabled: false,
       notice_text: "",
       allow_member_tx: false,
+      centralized_call_routing_enabled: false,
+      centralized_hotline_phone: "",
+      centralized_whatsapp_phone: "",
+      centralized_routing_notice: "হেলথ ক্লাব কনসিয়ার্জের মাধ্যমে সিরিয়াল ও সেবা নিশ্চিত করা হবে",
     },
   });
 
   const noticeEnabled = Boolean(useWatch({ control, name: "notice_enabled" }));
   const noticeText = useWatch({ control, name: "notice_text" }) || "";
   const allowMemberTx = Boolean(useWatch({ control, name: "allow_member_tx" }));
+  const routingEnabled = Boolean(useWatch({ control, name: "centralized_call_routing_enabled" }));
+  const hotlinePhone = useWatch({ control, name: "hotline_phone" });
+  const whatsappPhone = useWatch({ control, name: "whatsapp_phone" });
 
   const applySettingsData = useCallback(
     (data: Record<string, string | undefined>) => {
@@ -87,6 +95,11 @@ export function SettingsTab() {
         notice_enabled: data.notice_enabled === "true",
         notice_text: data.notice_text || "",
         allow_member_tx: data.allow_member_tx === "true",
+        centralized_call_routing_enabled: data.centralized_call_routing_enabled === "true",
+        centralized_hotline_phone: data.centralized_hotline_phone || "",
+        centralized_whatsapp_phone: data.centralized_whatsapp_phone || "",
+        centralized_routing_notice:
+          data.centralized_routing_notice || "হেলথ ক্লাব কনসিয়ার্জের মাধ্যমে সিরিয়াল ও সেবা নিশ্চিত করা হবে",
       });
     },
     [reset]
@@ -145,6 +158,10 @@ export function SettingsTab() {
         notice_enabled: formData.notice_enabled ? "true" : "false",
         notice_text: formData.notice_text || "",
         allow_member_tx: formData.allow_member_tx ? "true" : "false",
+        centralized_call_routing_enabled: formData.centralized_call_routing_enabled ? "true" : "false",
+        centralized_hotline_phone: formData.centralized_hotline_phone || "",
+        centralized_whatsapp_phone: formData.centralized_whatsapp_phone || "",
+        centralized_routing_notice: formData.centralized_routing_notice || "",
       };
 
       const res = await updateMultipleSystemSettingsAction(payload);
@@ -243,7 +260,19 @@ export function SettingsTab() {
           errors={errors}
         />
 
-        {/* 4. Announcements & Website Banner */}
+        {/* 5. Centralized Call & WhatsApp Concierge Routing */}
+        <CallRoutingSettingsCard
+          register={register}
+          errors={errors}
+          routingEnabled={routingEnabled}
+          setRoutingEnabled={(val) =>
+            setValue("centralized_call_routing_enabled", val, { shouldValidate: true })
+          }
+          hotlinePhone={hotlinePhone}
+          whatsappPhone={whatsappPhone}
+        />
+
+        {/* 6. Announcements & Website Banner */}
         <NoticeSettingsCard
           register={register}
           noticeEnabled={noticeEnabled}
@@ -251,13 +280,13 @@ export function SettingsTab() {
           noticeText={noticeText}
         />
 
-        {/* 5. Member Self-Transaction Entry */}
+        {/* 7. Member Self-Transaction Entry */}
         <MemberTxSettingsCard
           allowMemberTx={allowMemberTx}
           setAllowMemberTx={(val) => setValue("allow_member_tx", val, { shouldValidate: true })}
         />
 
-        {/* 6. Database Backup & Disaster Recovery */}
+        {/* 8. Database Backup & Disaster Recovery */}
         <DatabaseBackupCard />
       </div>
 

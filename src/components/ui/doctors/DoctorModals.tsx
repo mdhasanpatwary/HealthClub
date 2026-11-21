@@ -3,15 +3,17 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  Phone, PhoneCall, Calendar, Building2, X, Sparkles, ArrowRight, Layers, Copy, Check
+  Phone, PhoneCall, Calendar, Building2, X, Layers, Copy, Check
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
+import { DoctorModalMemberPrompt } from "./DoctorModalMemberPrompt";
 import { trackEvent } from "@/lib/analytics";
 import { trackCallClick, trackPhoneCopy } from "@/lib/callTracking";
 import { toast } from "sonner";
+import { useCallRouting } from "@/context/CallRoutingContext";
 import {
   getDoctorSerialWhatsAppUrl,
   openDoctorSerialWhatsApp,
@@ -28,6 +30,8 @@ interface DoctorSerialModalProps {
 }
 
 export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
+  const { isEnabled, hotline, whatsapp, resolveDialable, resolveCopy, getCopyMessage } =
+    useCallRouting();
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,9 +48,10 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
     e.preventDefault();
     e.stopPropagation();
     try {
-      await navigator.clipboard.writeText(phone);
+      const targetPhone = resolveCopy(phone);
+      await navigator.clipboard.writeText(targetPhone);
       setCopiedPhone(phone);
-      toast.success(`সিরিয়াল নাম্বার কপি করা হয়েছে: ${phone}`);
+      toast.success(getCopyMessage(doctor.name));
       setTimeout(() => setCopiedPhone(null), 2500);
 
       trackPhoneCopy({
@@ -54,7 +59,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
         entityId: doctor.id,
         entityName: doctor.name,
         entitySlug: doctor.slug,
-        phoneNumber: phone.trim(),
+        phoneNumber: targetPhone.trim(),
         phoneType: "serial",
         sourceComponent: "DoctorSerialModal:copy",
       });
@@ -74,6 +79,19 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
   const unifiedMultiPhones = allChambersSamePhone
     ? chamberPhoneSets[0] || []
     : [];
+
+  const conciergeOptions = {
+    doctorName: doctor.name,
+    doctorNameEn: doctor.nameEn,
+    specialty: doctor.specialty,
+    chamberName: doctor.chamberName,
+    chamberAddress: doctor.chamberAddress,
+    visitingDays: doctor.visitingDays,
+    visitingHours: doctor.visitingHours,
+    consultationFee: doctor.consultationFee,
+    isPartnerChamber: Boolean(doctor.partnerId),
+    includeMemberDiscount: true,
+  };
 
   return (
     <div
@@ -142,49 +160,67 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
           </div>
         )}
 
-        {/* In-Funnel Member Savings Smart Prompt (Presented BEFORE Dialing) */}
-        <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-primary/5 to-teal-500/10 p-3.5 space-y-2.5">
-          <div className="flex items-start gap-2.5">
-            <div className="h-7 w-7 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <div className="space-y-1 min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                  মেম্বারশিপ সুবিধা
+        {/* In-Funnel Member Savings Smart Prompt */}
+        <DoctorModalMemberPrompt doctorId={doctor.id} onClose={onClose} />
+
+        {/* Multi-Chamber List with Specific Calling Hotlines or Central Concierge */}
+        {isEnabled ? (
+          <div className="space-y-2.5">
+            <div className="p-3.5 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="font-heading font-bold text-xs text-emerald-800 dark:text-emerald-300">
+                  হেলথ ক্লাব সেন্ট্রাল সিরিয়াল হেল্পলাইন
                 </span>
-                <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full">
-                  ১০০% ফ্রি কার্ড
+                <span className="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-md">
+                  অফিসিয়াল কনসিয়ার্জ
                 </span>
               </div>
-              <h5 className="font-heading font-bold text-xs sm:text-sm text-foreground leading-snug">
-                ডাক্তারের টেস্টে ১০-৩০% মেম্বার ছাড় চান?
-              </h5>
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                ডাক্তার দেখানোর পর প্রেসক্রিপশনের টেস্টে ফেনী সদরের পার্টনার হাসপাতালে <strong className="text-foreground font-semibold">১০-৩০% নিশ্চিত ছাড়</strong> পেতে এখনই ফ্রি ডিজিটাল কার্ড সাথে রাখুন।
+              <p className="text-[11px] text-muted-foreground leading-snug">
+                কল বা হোয়াটসঅ্যাপ করুন। হেলথ ক্লাব টিম আপনার হয়ে ডাক্তারের চেম্বার সিরিয়াল নিশ্চিত করবে।
               </p>
             </div>
+            <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border-2 border-emerald-500/30 bg-card hover:bg-emerald-500/5 transition-colors">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <Phone className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span className="font-heading font-bold text-sm sm:text-base text-foreground font-mono truncate">
+                  {hotline}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={(e) => handleCopy(e, hotline)}
+                  className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  title="নাম্বার কপি করুন"
+                  aria-label="নাম্বার কপি করুন"
+                >
+                  {copiedPhone === hotline ? (
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
+                <a
+                  href={`tel:${resolveDialable(hotline)}`}
+                  onClick={() => {
+                    trackCallClick({
+                      entityType: "doctor",
+                      entityId: doctor.id,
+                      entityName: doctor.name,
+                      entitySlug: doctor.slug,
+                      phoneNumber: hotline,
+                      phoneType: "serial",
+                      sourceComponent: "DoctorSerialModal",
+                    });
+                  }}
+                  className="text-xs font-bold text-white bg-primary hover:bg-primary-dark px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                >
+                  কল দিন
+                </a>
+              </div>
+            </div>
           </div>
-
-          <Link
-            prefetch={false}
-            href="/membership"
-            onClick={() => {
-              trackEvent("membership_funnel", {
-                step: "serial_cta_click",
-                source: `doctor_serial_modal_${doctor.id}`,
-              });
-              onClose();
-            }}
-            className="flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30"
-          >
-            <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        {/* Multi-Chamber List with Specific Calling Hotlines */}
-        {isMultiChamber ? (
+        ) : isMultiChamber ? (
           allChambersSamePhone ? (
             <div className="space-y-2.5">
               <div className="p-3.5 rounded-2xl border border-border/80 bg-muted/20 space-y-2.5">
@@ -395,21 +431,10 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
           </div>
         )}
 
-        {/* Direct WhatsApp Concierge Button (TODO-392) */}
+        {/* Direct WhatsApp Concierge Button */}
         <div className="space-y-1.5 pt-1">
           <a
-            href={getDoctorSerialWhatsAppUrl({
-              doctorName: doctor.name,
-              doctorNameEn: doctor.nameEn,
-              specialty: doctor.specialty,
-              chamberName: doctor.chamberName,
-              chamberAddress: doctor.chamberAddress,
-              visitingDays: doctor.visitingDays,
-              visitingHours: doctor.visitingHours,
-              consultationFee: doctor.consultationFee,
-              isPartnerChamber: Boolean(doctor.partnerId),
-              includeMemberDiscount: true,
-            })}
+            href={getDoctorSerialWhatsAppUrl(conciergeOptions, isEnabled ? whatsapp : undefined)}
             onClick={(e) => {
               e.preventDefault();
               trackEvent("doctor_serial_click", {
@@ -417,20 +442,9 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
                 doctor_name: doctor.name,
                 specialty: doctor.specialty,
                 hospital: doctor.chamberName,
-                phone: "whatsapp_concierge",
+                phone: isEnabled ? whatsapp : "whatsapp_concierge",
               });
-              openDoctorSerialWhatsApp({
-                doctorName: doctor.name,
-                doctorNameEn: doctor.nameEn,
-                specialty: doctor.specialty,
-                chamberName: doctor.chamberName,
-                chamberAddress: doctor.chamberAddress,
-                visitingDays: doctor.visitingDays,
-                visitingHours: doctor.visitingHours,
-                consultationFee: doctor.consultationFee,
-                isPartnerChamber: Boolean(doctor.partnerId),
-                includeMemberDiscount: true,
-              });
+              openDoctorSerialWhatsApp(conciergeOptions, isEnabled ? whatsapp : undefined);
               onClose();
             }}
             target="_blank"
