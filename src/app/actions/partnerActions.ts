@@ -40,7 +40,9 @@ import {
   getPartnerByIdAction as _getPartnerByIdAction,
   getDoctorsByPartnerIdAction as _getDoctorsByPartnerIdAction,
   getRelatedPartnersAction as _getRelatedPartnersAction,
+  getPartnerLookupListAction as _getPartnerLookupListAction,
 } from "./partnerProfileQueryActions";
+export type { PartnerLookupItem } from "@/lib/partnerFormat";
 import { hasAdminPermission } from "@/lib/permissions";
 import { generatePartnerSlug, sanitizePartnerSlug, resolveUniquePartnerSlug } from "@/lib/slugify";
 import { ensureStorageUrl } from "@/services/storageService";
@@ -58,6 +60,7 @@ async function verifyPartnerAdmin(): Promise<boolean> {
 export async function getPartnerByIdAction(id: string) { return _getPartnerByIdAction(id); }
 export async function getDoctorsByPartnerIdAction(partnerId: string) { return _getDoctorsByPartnerIdAction(partnerId); }
 export async function getRelatedPartnersAction(category: string, currentId: string, limit?: number) { return _getRelatedPartnersAction(category, currentId, limit); }
+export async function getPartnerLookupListAction() { return _getPartnerLookupListAction(); }
 export async function addPartnerRequestAction(...args: Parameters<typeof _addPartnerRequestAction>) { return _addPartnerRequestAction(...args); }
 export async function getPartnerRequestsAction() { return _getPartnerRequestsAction(); }
 export async function getPaginatedPartnerRequestsAction(...args: Parameters<typeof _getPaginatedPartnerRequestsAction>) { return _getPaginatedPartnerRequestsAction(...args); }

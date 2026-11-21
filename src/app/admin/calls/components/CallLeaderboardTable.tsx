@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/ui/pagination";
 import { toBanglaNums } from "@/lib/utils";
 import { CallLeaderboardItem } from "@/app/actions/callTrackingActions";
 
@@ -31,22 +32,41 @@ function formatCalledDate(isoString: string) {
 
 interface CallLeaderboardTableProps {
   items: CallLeaderboardItem[];
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  pageSize: number;
+  maxCalls?: number;
   loading?: boolean;
   selectedPeriod: string;
   onPeriodChange: (period: string) => void;
   selectedType: string;
   onTypeChange: (type: string) => void;
+  onPageChange: (page: number) => void;
+  onPageSizeChange?: (size: number) => void;
 }
 
 export function CallLeaderboardTable({
   items,
+  totalItems,
+  totalPages,
+  currentPage,
+  pageSize,
+  maxCalls,
   loading,
   selectedPeriod,
   onPeriodChange,
   selectedType,
   onTypeChange,
+  onPageChange,
+  onPageSizeChange,
 }: CallLeaderboardTableProps) {
-  const maxCalls = items.length > 0 ? Math.max(...items.map((i) => i.callCount), 1) : 1;
+  const effectiveMaxCalls =
+    maxCalls && maxCalls > 0
+      ? maxCalls
+      : items.length > 0
+      ? Math.max(...items.map((i) => i.callCount), 1)
+      : 1;
 
   const periods = [
     { value: "all", label: "সর্বমোট" },
@@ -108,7 +128,7 @@ export function CallLeaderboardTable({
               </CardTitle>
             </div>
             <CardDescription className="text-xs sm:text-sm text-muted-foreground mt-1">
-              ওয়েবসাইট থেকে কে কতগুলো কল পেলেন তার বিস্তারিত তালিকা ও তুলনামূলক র‍্যাংকিং
+              ওয়েবসাইট থেকে কে কতগুলো কল পেলেন তার বিস্তারিত তালিকা ও তুলনামূলক র‍্যাংকিং{totalItems > 0 && ` (মোট ${toBanglaNums(totalItems)} টি)`}
             </CardDescription>
           </div>
 
@@ -188,8 +208,8 @@ export function CallLeaderboardTable({
               </thead>
               <tbody className="divide-y divide-border/60 font-sans">
                 {items.map((item, idx) => {
-                  const rank = idx + 1;
-                  const percent = Math.round((item.callCount / maxCalls) * 100);
+                  const rank = (currentPage - 1) * pageSize + idx + 1;
+                  const percent = Math.min(100, Math.round((item.callCount / effectiveMaxCalls) * 100));
 
                   const linkHref =
                     item.entityType === "doctor"
@@ -285,6 +305,21 @@ export function CallLeaderboardTable({
               </tbody>
             </table>
           </div>
+        )}
+
+        {/* Pagination Footer */}
+        {totalItems > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            onPageChange={onPageChange}
+            onPageSizeChange={onPageSizeChange}
+            pageSizeOptions={[10, 20, 50, 100]}
+            itemLabel="টি প্রতিষ্ঠান/ডাক্তার"
+            disabled={loading}
+          />
         )}
       </CardContent>
     </Card>

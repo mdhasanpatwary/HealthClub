@@ -5,7 +5,7 @@ import {
   getHospitalBillStatsAction,
   HospitalBillRecord,
 } from "@/app/actions/hospitalBillActions";
-import { getPartnersAction } from "@/app/actions/partnerActions";
+import { getPartnerLookupListAction } from "@/app/actions/partnerActions";
 
 export const dynamic = "force-dynamic";
 
@@ -21,14 +21,8 @@ export default async function AdminHospitalBillsPage() {
   const [billsRes, statsRes, partners] = await Promise.all([
     getHospitalBillsAction({ page: 1, pageSize: 20 }),
     getHospitalBillStatsAction(),
-    getPartnersAction(),
+    getPartnerLookupListAction(),
   ]);
-
-  const sanitizedPartners = partners.map((p) => ({
-    id: p.id,
-    name: p.name,
-    category: p.category,
-  }));
 
   return (
     <div className="space-y-6">
@@ -46,7 +40,7 @@ export default async function AdminHospitalBillsPage() {
             partnerBreakdown: [],
           }
         }
-        partners={sanitizedPartners}
+        partners={partners}
       />
     </div>
   );

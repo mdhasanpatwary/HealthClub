@@ -87,6 +87,16 @@ export async function getHospitalBillsAction(params?: GetHospitalBillsParams) {
         orderBy: { receivedAt: "desc" },
         skip,
         take: pageSize,
+        select: {
+          id: true,
+          partnerId: true,
+          partnerName: true,
+          amount: true,
+          receivedAt: true,
+          method: true,
+          notes: true,
+          createdAt: true,
+        },
       }),
       prisma.hospitalBill.count({ where }),
     ]);

@@ -23,7 +23,16 @@ import { toast } from "sonner";
 
 interface CallTrackingClientProps {
   initialStats: CallTrackingStats | null;
-  initialLeaderboard: CallLeaderboardItem[];
+  initialLeaderboard:
+    | {
+        data: CallLeaderboardItem[];
+        totalItems: number;
+        totalPages: number;
+        currentPage: number;
+        pageSize: number;
+        maxCalls?: number;
+      }
+    | CallLeaderboardItem[];
   initialLogs: {
     data: CallLogItem[];
     totalItems: number;
@@ -38,8 +47,27 @@ export function CallTrackingClient({
   initialLeaderboard,
   initialLogs,
 }: CallTrackingClientProps) {
+  const isLeaderboardObj = !Array.isArray(initialLeaderboard);
   const [stats, setStats] = useState<CallTrackingStats | null>(initialStats);
-  const [leaderboard, setLeaderboard] = useState<CallLeaderboardItem[]>(initialLeaderboard);
+  const [leaderboard, setLeaderboard] = useState<CallLeaderboardItem[]>(
+    isLeaderboardObj ? initialLeaderboard.data : initialLeaderboard
+  );
+  const [leaderboardTotalItems, setLeaderboardTotalItems] = useState(
+    isLeaderboardObj ? initialLeaderboard.totalItems : initialLeaderboard.length
+  );
+  const [leaderboardTotalPages, setLeaderboardTotalPages] = useState(
+    isLeaderboardObj ? initialLeaderboard.totalPages : 1
+  );
+  const [leaderboardCurrentPage, setLeaderboardCurrentPage] = useState(
+    isLeaderboardObj ? initialLeaderboard.currentPage : 1
+  );
+  const [leaderboardPageSize, setLeaderboardPageSize] = useState(
+    isLeaderboardObj ? initialLeaderboard.pageSize : 10
+  );
+  const [leaderboardMaxCalls, setLeaderboardMaxCalls] = useState(
+    isLeaderboardObj ? initialLeaderboard.maxCalls || 1 : 1
+  );
+
   const [logs, setLogs] = useState<CallLogItem[]>(initialLogs.data);
   const [totalItems, setTotalItems] = useState(initialLogs.totalItems);
   const [totalPages, setTotalPages] = useState(initialLogs.totalPages);
@@ -47,6 +75,7 @@ export function CallTrackingClient({
   const [pageSize, setPageSize] = useState(initialLogs.pageSize || 10);
 
   const [loading, setLoading] = useState(false);
+  const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   // Leaderboard filters
@@ -60,15 +89,40 @@ export function CallTrackingClient({
   const [logMemberFilter, setLogMemberFilter] = useState("all");
 
   // Fetch updated leaderboard
-  const fetchLeaderboard = useCallback(async () => {
-    const res = await getCallLeaderboardAction({
-      entityType: leaderboardType,
-      period: leaderboardPeriod,
-    });
-    if (res.success) {
-      setLeaderboard(res.data);
-    }
-  }, [leaderboardType, leaderboardPeriod]);
+  const fetchLeaderboard = useCallback(
+    async (page: number = 1, size: number = leaderboardPageSize) => {
+      setLeaderboardLoading(true);
+      try {
+        const res = await getCallLeaderboardAction({
+          page,
+          pageSize: size,
+          entityType: leaderboardType,
+          period: leaderboardPeriod,
+        });
+        if (res.success) {
+          setLeaderboard(res.data);
+          setLeaderboardTotalItems(res.totalItems);
+          setLeaderboardTotalPages(res.totalPages);
+          setLeaderboardCurrentPage(res.currentPage);
+          setLeaderboardMaxCalls(res.maxCalls);
+        }
+      } finally {
+        setLeaderboardLoading(false);
+      }
+    },
+    [leaderboardType, leaderboardPeriod, leaderboardPageSize]
+  );
+
+  const handleLeaderboardPageChange = (newPage: number) => {
+    setLeaderboardCurrentPage(newPage);
+    fetchLeaderboard(newPage, leaderboardPageSize);
+  };
+
+  const handleLeaderboardPageSizeChange = (newSize: number) => {
+    setLeaderboardPageSize(newSize);
+    setLeaderboardCurrentPage(1);
+    fetchLeaderboard(1, newSize);
+  };
 
   // Fetch updated logs
   const fetchLogs = useCallback(
@@ -114,7 +168,7 @@ export function CallTrackingClient({
     try {
       const [statsRes] = await Promise.all([
         getCallTrackingStatsAction(),
-        fetchLeaderboard(),
+        fetchLeaderboard(leaderboardCurrentPage, leaderboardPageSize),
         fetchLogs(currentPage, pageSize),
       ]);
 
@@ -137,8 +191,9 @@ export function CallTrackingClient({
       isLeaderboardMounted.current = true;
       return;
     }
-    fetchLeaderboard();
-  }, [fetchLeaderboard]);
+    setLeaderboardCurrentPage(1);
+    fetchLeaderboard(1, leaderboardPageSize);
+  }, [leaderboardType, leaderboardPeriod, fetchLeaderboard, leaderboardPageSize]);
 
   useEffect(() => {
     if (!isLogsMounted.current) {
@@ -211,11 +266,18 @@ export function CallTrackingClient({
       {/* Leaderboard Table (Primary Requirement: Who got how many calls) */}
       <CallLeaderboardTable
         items={leaderboard}
-        loading={refreshing}
+        totalItems={leaderboardTotalItems}
+        totalPages={leaderboardTotalPages}
+        currentPage={leaderboardCurrentPage}
+        pageSize={leaderboardPageSize}
+        maxCalls={leaderboardMaxCalls}
+        loading={leaderboardLoading || refreshing}
         selectedPeriod={leaderboardPeriod}
         onPeriodChange={setLeaderboardPeriod}
         selectedType={leaderboardType}
         onTypeChange={setLeaderboardType}
+        onPageChange={handleLeaderboardPageChange}
+        onPageSizeChange={handleLeaderboardPageSizeChange}
       />
 
       {/* Detailed Call Logs Table */}

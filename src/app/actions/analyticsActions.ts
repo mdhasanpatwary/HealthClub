@@ -13,6 +13,7 @@ import {
   TierBreakdownMetrics,
 } from "@/types/revenueAnalytics";
 import { resolveTransactionAddedBy } from "@/lib/transactionFormat";
+import { withMemoryCache } from "@/lib/memoryCache";
 
 const BN_MONTHS = [
   "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -68,21 +69,11 @@ interface PartnerPerformanceRow {
   unique_patients: bigint | number;
 }
 
-export async function getAdminRevenueAnalyticsAction(): Promise<{
-  success: boolean;
-  data?: AdminRevenueAnalyticsData;
-  error?: string;
-}> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin" || !hasAdminPermission(session.adminRole || "super_admin", "view_analytics")) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস। অ্যানালিটিক্স ডেটা দেখার অনুমতি আপনার নেই।" };
-  }
-
-  try {
-    const now = new Date();
-    const currentYear = now.getFullYear();
-    const currentMonth = now.getMonth(); // 0-indexed
-    const startOfCurrentMonth = new Date(currentYear, currentMonth, 1);
+const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyticsData> => {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth(); // 0-indexed
+  const startOfCurrentMonth = new Date(currentYear, currentMonth, 1);
 
     // 1. Execute SQL aggregations & pricing queries concurrently in parallel
     const [
@@ -433,6 +424,25 @@ export async function getAdminRevenueAnalyticsAction(): Promise<{
       tierBreakdown,
     };
 
+    return data;
+};
+
+export async function getAdminRevenueAnalyticsAction(): Promise<{
+  success: boolean;
+  data?: AdminRevenueAnalyticsData;
+  error?: string;
+}> {
+  const session = await getSessionUser();
+  if (!session || session.role !== "admin" || !hasAdminPermission(session.adminRole || "super_admin", "view_analytics")) {
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। অ্যানালিটিক্স ডেটা দেখার অনুমতি আপনার নেই।" };
+  }
+
+  try {
+    const data = await withMemoryCache(
+      "admin-revenue-analytics",
+      fetchAdminRevenueAnalyticsInternal,
+      { ttlMs: 60 * 1000, tags: ["admin-stats", "transactions"] }
+    );
     return { success: true, data };
   } catch (error) {
     logger.error("Error in getAdminRevenueAnalyticsAction:", error);

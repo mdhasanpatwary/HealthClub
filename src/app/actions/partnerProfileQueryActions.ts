@@ -10,6 +10,7 @@ import {
   PARTNER_FULL_SELECT_FIELDS,
   PARTNER_CARD_SELECT_FIELDS,
   formatPartner,
+  PartnerLookupItem,
 } from "@/lib/partnerFormat";
 import { DOCTOR_CARD_SELECT_FIELDS, formatDoctor } from "@/lib/doctorFormat";
 
@@ -229,4 +230,27 @@ export const getRelatedPartnersAction = async (
       }
     },
     { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
+  );
+
+/**
+ * Lightweight Partner Lookup list for dropdowns, selectors, and bill recording.
+ * Selects ONLY id, name, and category with in-memory caching to eliminate redundant payload transfer.
+ */
+export const getPartnerLookupListAction = async (): Promise<PartnerLookupItem[]> =>
+  withMemoryCache(
+    "partners-lookup-list",
+    async (): Promise<PartnerLookupItem[]> => {
+      try {
+        const partners = await prisma.partner.findMany({
+          where: { isPartner: true },
+          select: { id: true, name: true, category: true },
+          orderBy: { name: "asc" },
+        });
+        return partners;
+      } catch (error) {
+        logger.error("Error in getPartnerLookupListAction:", error);
+        return [];
+      }
+    },
+    { ttlMs: 15 * 60 * 1000, tags: [PARTNERS_TAG] }
   );

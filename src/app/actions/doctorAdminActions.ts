@@ -7,10 +7,12 @@ import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
 import { formatDoctor, DOCTOR_ADMIN_SELECT_FIELDS } from "@/lib/doctorFormat";
 import { stripInternalDoctorNotice } from "@/lib/doctorChamberUtils";
+import { withMemoryCache } from "@/lib/memoryCache";
 import {
   verifyDoctorAdmin,
   bustDoctorCaches,
   normalizeDoctorCleanKey,
+  DOCTORS_TAG,
 } from "@/lib/doctorAdminUtils";
 
 export interface GetPaginatedDoctorsAdminParams {
@@ -28,6 +30,50 @@ export interface PaginatedDoctorsAdminResult extends PaginatedResult<Doctor> {
   uniqueDoctorsCount: number;
   duplicateCount: number;
 }
+
+interface DoctorDuplicateStats {
+  uniqueDoctorsCount: number;
+  duplicateCount: number;
+  duplicateIds: string[];
+}
+
+/**
+ * Cached duplicate detection and unique doctor counts.
+ * Cached in active memory with DOCTORS_TAG so subsequent pagination/searches execute with 0 DB overhead.
+ */
+const getCachedDoctorDuplicateStats = async (): Promise<DoctorDuplicateStats> =>
+  withMemoryCache(
+    "admin-doctor-duplicate-stats",
+    async (): Promise<DoctorDuplicateStats> => {
+      const allActiveDocs = await prisma.doctor.findMany({
+        where: { isActive: true },
+        select: { id: true, name: true },
+      });
+
+      const duplicateMap = new Map<string, string[]>();
+      for (const doc of allActiveDocs) {
+        const key = normalizeDoctorCleanKey(doc.name);
+        if (!key) continue;
+        if (!duplicateMap.has(key)) duplicateMap.set(key, []);
+        duplicateMap.get(key)!.push(doc.id);
+      }
+
+      const uniqueDoctorsCount = duplicateMap.size;
+      const duplicateIds: string[] = [];
+      for (const ids of duplicateMap.values()) {
+        if (ids.length > 1) {
+          duplicateIds.push(...ids);
+        }
+      }
+
+      return {
+        uniqueDoctorsCount,
+        duplicateCount: duplicateIds.length,
+        duplicateIds,
+      };
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
+  );
 
 export async function getPaginatedDoctorsAdminAction(
   params?: GetPaginatedDoctorsAdminParams
@@ -78,28 +124,9 @@ export async function getPaginatedDoctorsAdminAction(
   }
 
   try {
-    // 1. Compute unique doctor counts and identify duplicates across active records
-    const allActiveDocs = await prisma.doctor.findMany({
-      where: { isActive: true },
-      select: { id: true, name: true },
-    });
-
-    const duplicateMap = new Map<string, string[]>();
-    for (const doc of allActiveDocs) {
-      const key = normalizeDoctorCleanKey(doc.name);
-      if (!key) continue;
-      if (!duplicateMap.has(key)) duplicateMap.set(key, []);
-      duplicateMap.get(key)!.push(doc.id);
-    }
-
-    const uniqueDoctorsCount = duplicateMap.size;
-    const duplicateIds: string[] = [];
-    for (const ids of duplicateMap.values()) {
-      if (ids.length > 1) {
-        duplicateIds.push(...ids);
-      }
-    }
-    const duplicateCount = duplicateIds.length;
+    // 1. Retrieve cached unique doctor counts and duplicate IDs (0 DB overhead on cache hit)
+    const { uniqueDoctorsCount, duplicateCount, duplicateIds } =
+      await getCachedDoctorDuplicateStats();
 
     // If duplicate filter is active, restrict query to duplicate doctor IDs
     if (statusFilter === "duplicate") {
@@ -121,28 +148,30 @@ export async function getPaginatedDoctorsAdminAction(
       prisma.doctor.count({ where: { isActive: false } }),
     ]);
 
-    // Non-blocking auto-cleanup of legacy partner notice tags in the database
-    prisma.doctor
-      .findMany({
-        where: { notice: { contains: "[পার্টনার আবেদন:" } },
-        select: { id: true, notice: true },
-        take: 20,
-      })
-      .then((legacyDocs) => {
-        for (const d of legacyDocs) {
-          prisma.doctor
-            .update({
-              where: { id: d.id },
-              data: {
-                notice: stripInternalDoctorNotice(d.notice),
-                isActive: true,
-                availableToday: true,
-              },
-            })
-            .catch(() => {});
-        }
-      })
-      .catch(() => {});
+    // Throttled cleanup only triggered on pristine first page load
+    if (page === 1 && !search && (!department || department === "all") && (!upazila || upazila === "all")) {
+      prisma.doctor
+        .findMany({
+          where: { notice: { contains: "[পার্টনার আবেদন:" } },
+          select: { id: true, notice: true },
+          take: 5,
+        })
+        .then((legacyDocs) => {
+          for (const d of legacyDocs) {
+            prisma.doctor
+              .update({
+                where: { id: d.id },
+                data: {
+                  notice: stripInternalDoctorNotice(d.notice),
+                  isActive: true,
+                  availableToday: true,
+                },
+              })
+              .catch(() => {});
+          }
+        })
+        .catch(() => {});
+    }
 
     return {
       data: data.map(formatDoctor),

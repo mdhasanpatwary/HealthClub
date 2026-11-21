@@ -3,6 +3,12 @@ import { generatePartnerSlug } from "@/lib/slugify";
 import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { initialPartners } from "@/data/initialPartnersData";
 
+export interface PartnerLookupItem {
+  id: string;
+  name: string;
+  category: string;
+}
+
 /**
  * Full selection projection for single partner profile view (/partner-hospitals/[slug]),
  * mutations, and full detail views.

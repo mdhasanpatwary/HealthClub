@@ -19,14 +19,21 @@ export default async function AdminCallTrackingPage() {
 
   const [statsRes, leaderboardRes, logsRes] = await Promise.all([
     getCallTrackingStatsAction(),
-    getCallLeaderboardAction({ entityType: "all", period: "all" }),
+    getCallLeaderboardAction({ page: 1, pageSize: 10, entityType: "all", period: "all" }),
     getCallLogsAction({ page: 1, pageSize: 10, entityType: "all", period: "all" }),
   ]);
 
   return (
     <CallTrackingClient
       initialStats={statsRes.data}
-      initialLeaderboard={leaderboardRes.data || []}
+      initialLeaderboard={{
+        data: leaderboardRes.data || [],
+        totalItems: leaderboardRes.totalItems || 0,
+        totalPages: leaderboardRes.totalPages || 1,
+        currentPage: leaderboardRes.currentPage || 1,
+        pageSize: leaderboardRes.pageSize || 10,
+        maxCalls: leaderboardRes.maxCalls || 1,
+      }}
       initialLogs={{
         data: logsRes.data || [],
         totalItems: logsRes.totalItems || 0,

@@ -16,7 +16,7 @@ export interface CallLogItem {
   phoneType: string | null;
   sourcePage: string | null;
   sourceComponent: string | null;
-  callerIp: string | null;
+  callerIp?: string | null;
   userAgent: string | null;
   isMember: boolean;
   memberId: string | null;
@@ -35,6 +35,25 @@ export interface CallLeaderboardItem {
   callCount: number;
   lastCalledAt: string;
   latestPhone: string;
+}
+
+export interface GetCallLeaderboardParams {
+  entityType?: string; // 'all' | 'doctor' | 'diagnostic' | 'hospital'
+  period?: string; // 'today' | 'week' | 'month' | 'all'
+  page?: number;
+  pageSize?: number;
+  limit?: number;
+}
+
+export interface GetCallLeaderboardResult {
+  success: boolean;
+  data: CallLeaderboardItem[];
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  pageSize: number;
+  maxCalls: number;
+  error?: string;
 }
 
 export interface CallTrackingStats {
@@ -162,14 +181,8 @@ export async function getCallTrackingStatsAction(): Promise<{
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
 
     const [
-      totalCalls,
-      doctorCalls,
-      diagnosticCalls,
-      hospitalCalls,
-      todayCalls,
-      weekCalls,
-      monthCalls,
-      memberCalls,
+      totalCalls, doctorCalls, diagnosticCalls, hospitalCalls,
+      todayCalls, weekCalls, monthCalls, memberCalls,
     ] = await withDbRetry(() =>
       Promise.all([
         prisma.callLog.count(),
@@ -187,17 +200,7 @@ export async function getCallTrackingStatsAction(): Promise<{
 
     return {
       success: true,
-      data: {
-        totalCalls,
-        doctorCalls,
-        diagnosticCalls,
-        hospitalCalls,
-        todayCalls,
-        weekCalls,
-        monthCalls,
-        memberCalls,
-        guestCalls,
-      },
+      data: { totalCalls, doctorCalls, diagnosticCalls, hospitalCalls, todayCalls, weekCalls, monthCalls, memberCalls, guestCalls },
     };
   } catch (error) {
     if ((error as { digest?: string })?.digest === "DYNAMIC_SERVER_USAGE") throw error;
@@ -209,21 +212,28 @@ export async function getCallTrackingStatsAction(): Promise<{
 /**
  * Get call leaderboards ranked by total call count for doctors, diagnostics, and hospitals.
  */
-export async function getCallLeaderboardAction(params?: {
-  entityType?: string;
-  period?: string;
-  limit?: number;
-}): Promise<{
-  success: boolean;
-  data: CallLeaderboardItem[];
-  error?: string;
-}> {
+export async function getCallLeaderboardAction(
+  params?: GetCallLeaderboardParams
+): Promise<GetCallLeaderboardResult> {
   const session = await getSessionUser();
   if (!session || session.role !== "admin") {
-    return { success: false, data: [], error: "অননুমোদিত অ্যাক্সেস।" };
+    return {
+      success: false,
+      data: [],
+      totalItems: 0,
+      totalPages: 1,
+      currentPage: 1,
+      pageSize: 10,
+      maxCalls: 1,
+      error: "অননুমোদিত অ্যাক্সেস।",
+    };
   }
 
   try {
+    const page = Math.max(1, params?.page || 1);
+    const pageSize = Math.max(1, Math.min(100, params?.pageSize || params?.limit || 10));
+    const skip = (page - 1) * pageSize;
+
     const where: Prisma.CallLogWhereInput = {};
     if (params?.entityType && params.entityType !== "all") {
       where.entityType = params.entityType;
@@ -234,27 +244,56 @@ export async function getCallLeaderboardAction(params?: {
       where.createdAt = { gte: startDate };
     }
 
-    // Group by entityName, entityType, entityId
-    const grouped = await withDbRetry(() =>
-      prisma.callLog.groupBy({
-        by: ["entityName", "entityType", "entityId", "entitySlug"],
-        where,
-        _count: {
-          id: true,
-        },
-        _max: {
-          createdAt: true,
-        },
-        orderBy: {
+    // Query distinct entity groups count and paginated slice in parallel
+    const [allGroups, grouped] = await withDbRetry(() =>
+      Promise.all([
+        prisma.callLog.groupBy({
+          by: ["entityName", "entityType", "entityId", "entitySlug"],
+          where,
+        }),
+        prisma.callLog.groupBy({
+          by: ["entityName", "entityType", "entityId", "entitySlug"],
+          where,
           _count: {
-            id: "desc",
+            id: true,
           },
-        },
-        take: params?.limit || 50,
-      })
+          _max: {
+            createdAt: true,
+          },
+          orderBy: {
+            _count: {
+              id: "desc",
+            },
+          },
+          skip,
+          take: pageSize,
+        }),
+      ])
     );
 
-    // Fetch latest phone number for top entities
+    const totalItems = allGroups.length;
+    const totalPages = Math.ceil(totalItems / pageSize) || 1;
+
+    // Determine maxCalls across the entire filtered dataset for accurate percentage bar calculations
+    let maxCalls = 1;
+    if (page === 1 && grouped.length > 0) {
+      maxCalls = grouped[0]._count.id;
+    } else if (page > 1 && totalItems > 0) {
+      const topOne = await withDbRetry(() =>
+        prisma.callLog.groupBy({
+          by: ["entityName", "entityType", "entityId", "entitySlug"],
+          where,
+          _count: { id: true },
+          orderBy: { _count: { id: "desc" } },
+          take: 1,
+        })
+      );
+      if (topOne.length > 0) {
+        maxCalls = topOne[0]._count.id;
+      }
+    }
+
+    // Fetch latest phone number for the paginated slice
     const items: CallLeaderboardItem[] = await Promise.all(
       grouped.map(async (g, idx) => {
         const latestLog = await prisma.callLog.findFirst({
@@ -267,7 +306,7 @@ export async function getCallLeaderboardAction(params?: {
         });
 
         return {
-          key: `${g.entityType}-${g.entityId || g.entityName}-${idx}`,
+          key: `${g.entityType}-${g.entityId || g.entityName}-${skip + idx}`,
           entityId: g.entityId,
           entityName: g.entityName,
           entityType: g.entityType,
@@ -279,11 +318,28 @@ export async function getCallLeaderboardAction(params?: {
       })
     );
 
-    return { success: true, data: items };
+    return {
+      success: true,
+      data: items,
+      totalItems,
+      totalPages,
+      currentPage: page,
+      pageSize,
+      maxCalls,
+    };
   } catch (error) {
     if ((error as { digest?: string })?.digest === "DYNAMIC_SERVER_USAGE") throw error;
     logger.warn("[CALL_TRACKING] Failed to fetch leaderboard:", error);
-    return { success: false, data: [], error: "লিডারবোর্ড লোড করা যায়নি।" };
+    return {
+      success: false,
+      data: [],
+      totalItems: 0,
+      totalPages: 1,
+      currentPage: 1,
+      pageSize: 10,
+      maxCalls: 1,
+      error: "লিডারবোর্ড লোড করা যায়নি।",
+    };
   }
 }
 
@@ -353,6 +409,24 @@ export async function getCallLogsAction(params?: GetCallLogsParams): Promise<{
           orderBy: { createdAt: "desc" },
           skip,
           take: pageSize,
+          select: {
+            id: true,
+            entityType: true,
+            entityId: true,
+            entityName: true,
+            entitySlug: true,
+            phoneNumber: true,
+            phoneType: true,
+            sourcePage: true,
+            sourceComponent: true,
+            userAgent: true,
+            isMember: true,
+            memberId: true,
+            memberName: true,
+            memberPhone: true,
+            memberTier: true,
+            createdAt: true,
+          },
         }),
         prisma.callLog.count({ where }),
       ])
