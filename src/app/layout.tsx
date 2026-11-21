@@ -301,24 +301,16 @@ export default async function RootLayout({
 
   return (
     <html lang="bn" data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
-        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
-          strategy="beforeInteractive"
-        />
-        <Script
-          id="google-tag-init"
-          strategy="beforeInteractive"
+      <head>
+        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 — raw <script> in <head> for server-rendered HTML detection */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7" />
+        <script
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-T3YQYKGPY7');
-            `,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T3YQYKGPY7');`,
           }}
         />
+      </head>
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Google AdSense */}
         <Script
           async
