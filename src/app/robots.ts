@@ -98,16 +98,36 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
+      // 1. Google AdSense & Ads Verification Bots
+      // Critical for AdSense site verification & review: must have full access with ZERO crawl delay.
+      {
+        userAgent: "Mediapartners-Google",
+        allow: "/",
+        disallow: DISALLOWED_PATHS,
+      },
+      {
+        userAgent: "AdsBot-Google",
+        allow: "/",
+        disallow: DISALLOWED_PATHS,
+      },
+      {
+        userAgent: "AdsBot-Google-Mobile",
+        allow: "/",
+        disallow: DISALLOWED_PATHS,
+      },
+      // 2. Default crawler policy for all other search and general user agents
+      // Zero crawl delay so search engines and verification bots index smoothly without timeout rejection.
       {
         userAgent: "*",
         allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
-        crawlDelay: 10,
       },
+      // 3. Block aggressive, non-search scraping bots to preserve server compute
       ...AGGRESSIVE_SCRAPERS.map((bot) => ({
         userAgent: bot,
         disallow: ["/"],
       })),
+      // 4. Authorized AI and verified search engines
       ...AI_AND_SEARCH_BOTS.map((bot) => ({
         userAgent: bot,
         allow: ALLOWED_PATHS,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Siren, ShieldCheck, ArrowRight } from "lucide-react";
 import { BlogTableOfContents, BlogTocItem, BlogTocDoctorGroup } from "./BlogTableOfContents";
 import { HospitalReviewItem, DoctorSpecialtyGroup, DiagnosticCenterReviewItem, DentalClinicReviewItem, PhysiotherapyCenterReviewItem } from "@/types/blog";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 interface BlogSidebarProps {
   currentSlug?: string;
@@ -156,6 +157,9 @@ export function BlogSidebar({
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
+
+        {/* Standard AdSense Unit in Sidebar (Aids Google AdSense review detection & ad delivery) */}
+        <AdSenseUnit />
     </aside>
   );
 }
