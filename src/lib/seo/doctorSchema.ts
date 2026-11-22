@@ -13,7 +13,7 @@ import {
 import { generateDoctorSeoAliases } from "./doctorTransliteration";
 import {
   formatBangladeshiPhoneIntl,
-  extractBmdcRegistrationNumber,
+  getDoctorBmdcRegistrationNumber,
   buildDoctorOpeningHoursSpecifications,
   buildDoctorSpecialOpeningHours,
 } from "./doctorSchemaHelpers";
@@ -105,9 +105,7 @@ export function generateDoctorJsonLd(
     },
   };
 
-  const bmdcRegNo =
-    extractBmdcRegistrationNumber(doctor.degrees) ||
-    extractBmdcRegistrationNumber(doctor.designation);
+  const bmdcRegNo = getDoctorBmdcRegistrationNumber(doctor);
 
   // 1. Breadcrumb Schema
   const breadcrumbsSchema = {
@@ -232,10 +230,22 @@ export function generateDoctorJsonLd(
       alternateName: "Health Club Feni",
       url: SITE_URL,
     },
-    // Educational Credentials
-    ...(doctor.degrees
-      ? {
-          hasCredential: [
+    // Educational & Official Clinical License Credentials (BMDC & DGHS)
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "license",
+        name: "Bangladesh Medical & Dental Council (BMDC) Registered Medical Practitioner",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Bangladesh Medical and Dental Council (BMDC)",
+          url: "https://www.bmdc.org.bd",
+          sameAs: "https://en.wikipedia.org/wiki/Bangladesh_Medical_and_Dental_Council",
+        },
+        ...(bmdcRegNo ? { identifier: bmdcRegNo } : {}),
+      },
+      ...(doctor.degrees
+        ? [
             {
               "@type": "EducationalOccupationalCredential",
               credentialCategory: "degree",
@@ -243,11 +253,26 @@ export function generateDoctorJsonLd(
               recognizedBy: {
                 "@type": "Organization",
                 name: "Bangladesh Medical and Dental Council (BMDC)",
+                url: "https://www.bmdc.org.bd",
               },
             },
-          ],
-        }
-      : {}),
+          ]
+        : []),
+    ],
+    permit: {
+      "@type": "GovernmentPermit",
+      name: "BMDC Clinical Practice Registration",
+      issuedBy: {
+        "@type": "Organization",
+        name: "Bangladesh Medical and Dental Council (BMDC)",
+        url: "https://www.bmdc.org.bd",
+      },
+      ...(bmdcRegNo ? { identifier: bmdcRegNo } : {}),
+      validIn: {
+        "@type": "AdministrativeArea",
+        name: "Bangladesh",
+      },
+    },
     // Opening Hours Specification synchronized across all chambers (TODO-337, TODO-617)
     openingHoursSpecification: openingHoursSpecs,
     ...(specialHoursSpec ? { specialOpeningHoursSpecification: specialHoursSpec } : {}),

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { withMemoryCache } from "@/lib/memoryCache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 import { serializeReview } from "./reviewHelpers";
 import { Review, ReviewStatus } from "@/services/db";
@@ -200,6 +200,9 @@ export async function submitDoctorReviewAction(
       // Non-blocking
     }
 
+    // Invalidate in-memory cached reviews for this doctor
+    invalidateMemoryCacheByTag(`doctor-reviews-${doctorId}`);
+
     // Revalidate doctor page
     if (doctor.slug) {
       revalidatePath(`/consultants/${encodeURIComponent(doctor.slug)}`);
@@ -233,10 +236,10 @@ export async function fetchCachedDoctorReviewsAction(
   };
   reviewStats: DoctorRatingStats | null;
 }> {
-  return withMemoryCache(
-    `doctor-reviews-v1-${doctorId}`,
-    async () => {
-      try {
+  try {
+    return await withMemoryCache(
+      `doctor-reviews-v2-${doctorId}`,
+      async () => {
         const approvedReviews = await prisma.review.findMany({
           where: { doctorId, status: "approved" },
           orderBy: { createdAt: "desc" },
@@ -275,16 +278,16 @@ export async function fetchCachedDoctorReviewsAction(
           stats: { averageRating, totalReviews: totalApproved, distribution },
           reviewStats,
         };
-      } catch (error) {
-        logger.error("Error fetching cached doctor reviews:", error);
-        return {
-          success: false,
-          reviews: [],
-          stats: { averageRating: 0, totalReviews: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } },
-          reviewStats: null,
-        };
-      }
-    },
-    { ttlMs: 10 * 60 * 1000 }
-  );
+      },
+      { ttlMs: 10 * 60 * 1000, tags: [`doctor-reviews-${doctorId}`] }
+    );
+  } catch (error) {
+    logger.error("Error fetching cached doctor reviews:", error);
+    return {
+      success: false,
+      reviews: [],
+      stats: { averageRating: 0, totalReviews: 0, distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } },
+      reviewStats: null,
+    };
+  }
 }

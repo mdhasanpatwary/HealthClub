@@ -13,6 +13,8 @@ import { DoctorAvatar } from "./DoctorAvatar";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { getUpazilaLabel } from "@/data/feniLocations";
 import { getDoctorClinicalScope } from "@/data/doctorSeoData";
+import { getDoctorBmdcRegistrationNumber } from "@/lib/seo/doctorSchemaHelpers";
+import { BmdcVerificationBadge } from "@/components/consultants/BmdcVerificationBadge";
 import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { toBanglaNums } from "@/lib/utils";
 
@@ -29,6 +31,7 @@ export function DoctorCard({
 }: DoctorCardProps) {
   const clinicalScopeTags = getDoctorClinicalScope(doc);
   const profileUrl = `/consultants/${encodeURIComponent(doc.slug || doc.id)}`;
+  const bmdcNumber = getDoctorBmdcRegistrationNumber(doc);
 
   return (
     <Card className="h-full flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card hover:border-primary/50 hover:shadow-md transition-all duration-200 group">
@@ -77,6 +80,11 @@ export function DoctorCard({
         <div className="flex items-center justify-between gap-1.5 flex-wrap pt-0.5">
           <div className="flex items-center gap-1.5 flex-wrap">
             <DoctorAvailabilityBadge doctor={doc} size="sm" />
+            <BmdcVerificationBadge
+              bmdcNumber={bmdcNumber}
+              doctorName={doc.name}
+              variant="compact"
+            />
             {doc.ratingStats && doc.ratingStats.reviewCount > 0 && (
               <span
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0"

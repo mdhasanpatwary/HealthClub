@@ -24,6 +24,11 @@ import { DoctorWhenToConsult } from "./DoctorWhenToConsult";
 import { DoctorPatientReviewsCard } from "./DoctorPatientReviewsCard";
 import { getDoctorClinicalScope, getDoctorSymptomKeywords } from "@/data/doctorSeoData";
 import { isDoctorFridaySpecialist } from "@/lib/doctorChamberUtils";
+import { getDoctorBmdcRegistrationNumber } from "@/lib/seo/doctorSchemaHelpers";
+import {
+  BmdcVerificationBadge,
+  BmdcDoctorCredentialCard,
+} from "./BmdcVerificationBadge";
 import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { BlogPostCardItem } from "@/types/blog";
 
@@ -48,6 +53,7 @@ export default function DoctorProfileView({
   const clinicalScopeTags = getDoctorClinicalScope(doctor);
   const symptomKeywords = getDoctorSymptomKeywords(doctor);
   const isFridaySpecialist = isDoctorFridaySpecialist(doctor);
+  const bmdcNumber = getDoctorBmdcRegistrationNumber(doctor);
 
   return (
     <div className="bg-background min-h-screen py-4 sm:py-10 pb-20 sm:pb-12">
@@ -114,10 +120,18 @@ export default function DoctorProfileView({
                     <span>শুক্রবার বিশেষজ্ঞ</span>
                   </Badge>
                 )}
-                <Badge variant="outline" className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 px-2.5 py-0.5 rounded-full gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>ভেরিফাইড বিশেষজ্ঞ</span>
-                </Badge>
+                {bmdcNumber ? (
+                  <BmdcVerificationBadge
+                    bmdcNumber={bmdcNumber}
+                    doctorName={doctor.name}
+                    variant="profile"
+                  />
+                ) : (
+                  <Badge variant="outline" className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 px-2.5 py-0.5 rounded-full gap-1">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    <span>ভেরিফাইড বিশেষজ্ঞ</span>
+                  </Badge>
+                )}
                 {reviewStats && reviewStats.reviewCount > 0 && (
                   <div
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-bold shadow-2xs"
@@ -311,6 +325,14 @@ export default function DoctorProfileView({
 
             {/* Chamber Visit Preparation, Serial Protocol & Emergency Warnings */}
             <DoctorClinicalGuidance doctor={doctor} />
+
+            {/* BMDC Live Verification & Official Medical Credential Card (TODO-619) */}
+            <BmdcDoctorCredentialCard
+              bmdcNumber={bmdcNumber}
+              doctorName={doctor.name}
+              degrees={doctor.degrees}
+              specialty={doctor.specialty}
+            />
 
             {/* Patient Satisfaction, Rating & Verified Reviews (TODO-616) */}
             <DoctorPatientReviewsCard doctor={doctor} reviewStats={reviewStats} />

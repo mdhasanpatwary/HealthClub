@@ -81,11 +81,25 @@ export function formatBangladeshiPhoneIntl(phone: string): string {
  */
 export function extractBmdcRegistrationNumber(text?: string | null): string | null {
   if (!text) return null;
-  const match = text.match(/(?:bmdc\s*(?:reg(?:istration)?\.?\s*(?:no\.?)?|রেজিস্ট্রেশন\s*(?:নং)?)\s*[:\-]?\s*([a-zA-Z]?\s*[-]?\s*\d{3,6}))/i);
+  const normalized = convertBnDigitsToEn(text);
+  const match = normalized.match(/(?:bmdc\s*(?:reg(?:istration)?[:.]?\s*(?:no\.?|নং\.?)?|রেজিস্ট্রেশন\s*(?:নং)?)\s*[:\-]?\s*([a-zA-Z]?\s*[-]?\s*\d{3,7}))/i);
   if (match && match[1]) {
     return match[1].replace(/\s+/g, "").toUpperCase();
   }
   return null;
+}
+
+/**
+ * Returns the extracted BMDC registration number for a doctor, checking both degrees and designation.
+ */
+export function getDoctorBmdcRegistrationNumber(doctor: {
+  degrees?: string | null;
+  designation?: string | null;
+}): string | null {
+  return (
+    extractBmdcRegistrationNumber(doctor.degrees) ||
+    extractBmdcRegistrationNumber(doctor.designation)
+  );
 }
 
 /**
