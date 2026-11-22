@@ -318,24 +318,28 @@ export default async function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
-        {/* Google News Reader Revenue Manager / Subscribe with Google Basic */}
+        {/* Google News Reader Revenue Manager / Subscribe with Google Basic (Deferred with lazyOnload to protect mobile LCP & main-thread execution) */}
         <Script
           src="https://news.google.com/swg/js/v1/swg-basic.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           id="swg-basic-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
-              (self.SWG_BASIC = self.SWG_BASIC || []).push(function(basicSubscriptions) {
-                basicSubscriptions.init({
-                  type: "NewsArticle",
-                  isPartOfType: ["Product"],
-                  isPartOfProductId: "${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",
-                  clientOptions: { theme: "light", lang: "bn" },
+              try {
+                (self.SWG_BASIC = self.SWG_BASIC || []).push(function(basicSubscriptions) {
+                  try {
+                    basicSubscriptions.init({
+                      type: "NewsArticle",
+                      isPartOfType: ["Product"],
+                      isPartOfProductId: "${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",
+                      clientOptions: { theme: "light", lang: "bn" },
+                    });
+                  } catch (e) {}
                 });
-              });
+              } catch (e) {}
             `,
           }}
         />

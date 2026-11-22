@@ -182,9 +182,9 @@
   - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`, `src/app/blog/components/BlogInArticleAd.tsx`
   - **Details**: Upgraded `<AdSenseUnit />` and `<BlogInArticleAd />` with adaptive min-height containers (`min-h-[250px] sm:min-h-[280px]` for in-article/auto units, `min-h-[100px] sm:min-h-[90px]` for horizontal banners, and `min-h-[250px] sm:min-h-[600px]` for vertical units) and applied CSS layout containment (`contain: layout;` on `.adsense-wrapper` in `globals.css`). Eliminates unexpected content jumps during async AdSense script hydration, strictly preserving zero Cumulative Layout Shift (CLS <= 0.01) for Google Core Web Vitals. Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and all files strictly <500 lines.
 
-- [ ] **TODO-628**: **Third-Party Script Loading Optimization & Conditional News Reader Deferral**
+- [x] **TODO-628**: **Third-Party Script Loading Optimization & Conditional News Reader Deferral**
   - **Files**: `src/app/layout.tsx`
-  - **Details**: Optimize third-party script loading order in `src/app/layout.tsx`. Defer or conditionally evaluate Google News Subscribe with Google (`swg-basic.js`) so it does not block main-thread initialization or compete with LCP assets on mobile devices.
+  - **Details**: Optimized third-party script execution order in `src/app/layout.tsx` by upgrading Google News Subscribe with Google (`swg-basic.js` and its initializer) from `afterInteractive` to `strategy="lazyOnload"`, wrapped in defensive error handling. Defers execution to browser idle time so non-critical subscription reader scripts never block main-thread hydration, compete with mobile Largest Contentful Paint (LCP), or inflate Total Blocking Time (TBT). Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and `src/app/layout.tsx` strictly at 416 lines (<500 lines).
 
 
 
