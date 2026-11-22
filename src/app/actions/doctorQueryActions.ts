@@ -16,6 +16,10 @@ import {
   type PrismaDoctorRecord,
 } from "@/lib/doctorFormat";
 import { DOCTOR_SLUG_ALIASES, resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
+import {
+  resolveCanonicalDepartment,
+  matchDoctorQuery,
+} from "@/data/doctorSearchSynonyms";
 
 const DOCTORS_TAG = "doctors";
 
@@ -84,9 +88,10 @@ const fetchDoctorsByDepartmentCached = async (department: string): Promise<Docto
         return getDoctorsAction();
       }
 
+      const canonicalDept = resolveCanonicalDepartment(normalizedDept) || normalizedDept;
       let whereClause: Prisma.DoctorWhereInput;
 
-      if (normalizedDept === "diabetes") {
+      if (canonicalDept === "diabetes" || normalizedDept === "diabetes") {
         whereClause = {
           isActive: true,
           OR: [
@@ -101,9 +106,17 @@ const fetchDoctorsByDepartmentCached = async (department: string): Promise<Docto
             { specialty: { contains: "endocrin", mode: "insensitive" } },
           ],
         };
+      } else if (canonicalDept !== normalizedDept) {
+        whereClause = {
+          isActive: true,
+          OR: [
+            { department: canonicalDept },
+            { department: normalizedDept },
+          ],
+        };
       } else {
         whereClause = {
-          department: normalizedDept,
+          department: canonicalDept,
           isActive: true,
         };
       }
@@ -396,4 +409,55 @@ const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> 
 export async function getDoctorSitemapEntriesAction(): Promise<DoctorSitemapEntry[]> {
   return fetchDoctorSitemapEntriesCached();
 }
+
+/**
+ * Server action to search doctors with typo-tolerant, phonetic Banglish, and cross-language medical synonym matching.
+ */
+export async function searchDoctorsAction(
+  query: string,
+  options?: {
+    department?: string;
+    upazila?: string;
+    limit?: number;
+  }
+): Promise<Doctor[]> {
+  const allDoctors = await getDoctorsAction();
+  if (!query?.trim() && !options?.department && !options?.upazila) {
+    return options?.limit ? allDoctors.slice(0, options.limit) : allDoctors;
+  }
+
+  const normalizedQuery = (query || "").trim();
+  const canonicalDept = options?.department && options.department !== "all"
+    ? resolveCanonicalDepartment(options.department) || options.department.toLowerCase()
+    : null;
+
+  const filtered = allDoctors.filter((doc) => {
+    if (canonicalDept) {
+      const docDept = (doc.department || "").toLowerCase();
+      if (docDept !== canonicalDept && docDept !== options?.department?.toLowerCase()) {
+        return false;
+      }
+    }
+
+    if (options?.upazila && options.upazila !== "all") {
+      const docUpazila = doc.upazila || "feni-sadar";
+      if (docUpazila !== options.upazila) {
+        return false;
+      }
+    }
+
+    if (normalizedQuery) {
+      const multiChambers = Array.isArray(doc.chambers)
+        ? doc.chambers.map((c) => `${c.chamberName || ""} ${c.chamberAddress || ""}`).join(" ")
+        : "";
+      const rawSearchable = `${doc.name} ${doc.nameEn || ""} ${doc.specialty || ""} ${doc.department || ""} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName || ""} ${doc.chamberAddress || ""} ${multiChambers}`;
+      return matchDoctorQuery(rawSearchable, normalizedQuery);
+    }
+
+    return true;
+  });
+
+  return options?.limit ? filtered.slice(0, options.limit) : filtered;
+}
+
 

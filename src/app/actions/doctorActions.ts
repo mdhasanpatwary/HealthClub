@@ -24,6 +24,7 @@ import {
   getDoctorImageAction as _getDoctorImageAction,
   getDoctorByIdAction as _getDoctorByIdAction,
   getRelatedDoctorsAction as _getRelatedDoctorsAction,
+  searchDoctorsAction as _searchDoctorsAction,
 } from "./doctorQueryActions";
 
 export async function getDoctorsAction(): Promise<Doctor[]> {
@@ -48,6 +49,13 @@ export async function getRelatedDoctorsAction(
   limit = 3
 ) {
   return _getRelatedDoctorsAction(department, excludeDoctorId, limit);
+}
+
+export async function searchDoctorsAction(
+  query: string,
+  options?: { department?: string; upazila?: string; limit?: number }
+) {
+  return _searchDoctorsAction(query, options);
 }
 
 /**

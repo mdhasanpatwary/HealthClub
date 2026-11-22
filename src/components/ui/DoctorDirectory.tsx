@@ -36,6 +36,10 @@ import {
   getSpecialtySearchAliases,
   transliterateBengaliToEnglish,
 } from "@/lib/transliteration";
+import {
+  getDoctorSearchSynonyms,
+  matchDoctorQuery,
+} from "@/data/doctorSearchSynonyms";
 
 const DepartmentSeoHero = dynamic(
   () => import("@/components/consultants/DepartmentSeoHero")
@@ -190,12 +194,13 @@ export default function DoctorDirectory({
         doc.upazila || (doc.chamberAddress ? detectUpazilaFromText(doc.chamberAddress) : "feni-sadar");
       const transliteratedName = transliterateBengaliToEnglish(doc.name);
       const specialtyAliases = getSpecialtySearchAliases(`${doc.specialty} ${doc.department}`);
+      const searchSynonyms = getDoctorSearchSynonyms(doc.specialty, doc.department);
       const chamberAliases = getChamberSearchAliases(doc);
       const diseaseKeywords = getDoctorDiseaseKeywords(doc);
       const multiChamberSearchText = Array.isArray(doc.chambers)
         ? doc.chambers.map((c) => `${c.chamberName || ""} ${c.chamberAddress || ""}`).join(" ")
         : "";
-      const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${multiChamberSearchText} ${chamberAliases} ${diseaseKeywords}`;
+      const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${searchSynonyms} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${multiChamberSearchText} ${chamberAliases} ${diseaseKeywords}`;
       const searchIndex = normalizeBengaliQuery(rawSearchable);
       const isAvailableToday =
         isDoctorAvailableToday(doc) ||
@@ -284,15 +289,7 @@ export default function DoctorDirectory({
       // 2. Search query check
       let matchesSearch = true;
       if (q) {
-        matchesSearch = doc.searchIndex.includes(q);
-
-        if (!matchesSearch) {
-          const cleaned = q.replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, " ").replace(/\s+/g, " ").trim();
-          const tokens = cleaned.split(" ").filter((t) => t.length > 1 && t !== "dr" && t !== "ডাঃ" && t !== "doctor");
-          if (tokens.length > 0) {
-            matchesSearch = tokens.every((token) => doc.searchIndex.includes(token));
-          }
-        }
+        matchesSearch = matchDoctorQuery(doc.searchIndex, q);
       }
 
       // 3. Department check
