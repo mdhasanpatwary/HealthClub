@@ -32,7 +32,8 @@ export const submitReviewSchema = z.object({
 export interface ReviewWithRelations {
   id: string;
   memberId: string;
-  partnerId: string;
+  partnerId?: string | null;
+  doctorId?: string | null;
   rating: number;
   comment: string | null;
   status: string;
@@ -41,6 +42,7 @@ export interface ReviewWithRelations {
   updatedAt: Date;
   member?: { id: string; name: string; tier: string; phone?: string; profilePictureUrl: string | null } | null;
   partner?: { id: string; name: string; category: string } | null;
+  doctor?: { id: string; name: string; specialty: string } | null;
 }
 
 export function serializeReview(r: ReviewWithRelations): Review {
@@ -48,6 +50,7 @@ export function serializeReview(r: ReviewWithRelations): Review {
     id: r.id,
     memberId: r.memberId,
     partnerId: r.partnerId,
+    doctorId: r.doctorId,
     rating: r.rating,
     comment: r.comment,
     status: r.status as ReviewStatus,
@@ -58,6 +61,7 @@ export function serializeReview(r: ReviewWithRelations): Review {
       ? { id: r.member.id, name: r.member.name, tier: r.member.tier, phone: r.member.phone, profilePictureUrl: r.member.profilePictureUrl }
       : undefined,
     partner: r.partner ? { id: r.partner.id, name: r.partner.name, category: r.partner.category } : undefined,
+    doctor: r.doctor ? { id: r.doctor.id, name: r.doctor.name, specialty: r.doctor.specialty } : undefined,
   };
 }
 

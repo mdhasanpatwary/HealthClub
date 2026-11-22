@@ -38,6 +38,7 @@ export type ReviewMinAggregateOutputType = {
   id: string | null
   memberId: string | null
   partnerId: string | null
+  doctorId: string | null
   rating: number | null
   comment: string | null
   status: string | null
@@ -50,6 +51,7 @@ export type ReviewMaxAggregateOutputType = {
   id: string | null
   memberId: string | null
   partnerId: string | null
+  doctorId: string | null
   rating: number | null
   comment: string | null
   status: string | null
@@ -62,6 +64,7 @@ export type ReviewCountAggregateOutputType = {
   id: number
   memberId: number
   partnerId: number
+  doctorId: number
   rating: number
   comment: number
   status: number
@@ -84,6 +87,7 @@ export type ReviewMinAggregateInputType = {
   id?: true
   memberId?: true
   partnerId?: true
+  doctorId?: true
   rating?: true
   comment?: true
   status?: true
@@ -96,6 +100,7 @@ export type ReviewMaxAggregateInputType = {
   id?: true
   memberId?: true
   partnerId?: true
+  doctorId?: true
   rating?: true
   comment?: true
   status?: true
@@ -108,6 +113,7 @@ export type ReviewCountAggregateInputType = {
   id?: true
   memberId?: true
   partnerId?: true
+  doctorId?: true
   rating?: true
   comment?: true
   status?: true
@@ -206,7 +212,8 @@ export type ReviewGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type ReviewGroupByOutputType = {
   id: string
   memberId: string
-  partnerId: string
+  partnerId: string | null
+  doctorId: string | null
   rating: number
   comment: string | null
   status: string
@@ -241,7 +248,8 @@ export type ReviewWhereInput = {
   NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
   id?: Prisma.StringFilter<"Review"> | string
   memberId?: Prisma.StringFilter<"Review"> | string
-  partnerId?: Prisma.StringFilter<"Review"> | string
+  partnerId?: Prisma.StringNullableFilter<"Review"> | string | null
+  doctorId?: Prisma.StringNullableFilter<"Review"> | string | null
   rating?: Prisma.IntFilter<"Review"> | number
   comment?: Prisma.StringNullableFilter<"Review"> | string | null
   status?: Prisma.StringFilter<"Review"> | string
@@ -249,13 +257,15 @@ export type ReviewWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
-  partner?: Prisma.XOR<Prisma.PartnerScalarRelationFilter, Prisma.PartnerWhereInput>
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
+  doctor?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
 }
 
 export type ReviewOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   memberId?: Prisma.SortOrder
-  partnerId?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  doctorId?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -264,6 +274,7 @@ export type ReviewOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   member?: Prisma.MemberOrderByWithRelationInput
   partner?: Prisma.PartnerOrderByWithRelationInput
+  doctor?: Prisma.DoctorOrderByWithRelationInput
 }
 
 export type ReviewWhereUniqueInput = Prisma.AtLeast<{
@@ -272,7 +283,8 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ReviewWhereInput[]
   NOT?: Prisma.ReviewWhereInput | Prisma.ReviewWhereInput[]
   memberId?: Prisma.StringFilter<"Review"> | string
-  partnerId?: Prisma.StringFilter<"Review"> | string
+  partnerId?: Prisma.StringNullableFilter<"Review"> | string | null
+  doctorId?: Prisma.StringNullableFilter<"Review"> | string | null
   rating?: Prisma.IntFilter<"Review"> | number
   comment?: Prisma.StringNullableFilter<"Review"> | string | null
   status?: Prisma.StringFilter<"Review"> | string
@@ -280,13 +292,15 @@ export type ReviewWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Review"> | Date | string
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
-  partner?: Prisma.XOR<Prisma.PartnerScalarRelationFilter, Prisma.PartnerWhereInput>
+  partner?: Prisma.XOR<Prisma.PartnerNullableScalarRelationFilter, Prisma.PartnerWhereInput> | null
+  doctor?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
 }, "id">
 
 export type ReviewOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   memberId?: Prisma.SortOrder
-  partnerId?: Prisma.SortOrder
+  partnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  doctorId?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -306,7 +320,8 @@ export type ReviewScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ReviewScalarWhereWithAggregatesInput | Prisma.ReviewScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Review"> | string
   memberId?: Prisma.StringWithAggregatesFilter<"Review"> | string
-  partnerId?: Prisma.StringWithAggregatesFilter<"Review"> | string
+  partnerId?: Prisma.StringNullableWithAggregatesFilter<"Review"> | string | null
+  doctorId?: Prisma.StringNullableWithAggregatesFilter<"Review"> | string | null
   rating?: Prisma.IntWithAggregatesFilter<"Review"> | number
   comment?: Prisma.StringNullableWithAggregatesFilter<"Review"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Review"> | string
@@ -324,13 +339,15 @@ export type ReviewCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   member: Prisma.MemberCreateNestedOneWithoutReviewsInput
-  partner: Prisma.PartnerCreateNestedOneWithoutReviewsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutReviewsInput
+  doctor?: Prisma.DoctorCreateNestedOneWithoutReviewsInput
 }
 
 export type ReviewUncheckedCreateInput = {
   id?: string
   memberId: string
-  partnerId: string
+  partnerId?: string | null
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -348,13 +365,15 @@ export type ReviewUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.MemberUpdateOneRequiredWithoutReviewsNestedInput
-  partner?: Prisma.PartnerUpdateOneRequiredWithoutReviewsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutReviewsNestedInput
+  doctor?: Prisma.DoctorUpdateOneWithoutReviewsNestedInput
 }
 
 export type ReviewUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
-  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -366,7 +385,8 @@ export type ReviewUncheckedUpdateInput = {
 export type ReviewCreateManyInput = {
   id?: string
   memberId: string
-  partnerId: string
+  partnerId?: string | null
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -388,7 +408,8 @@ export type ReviewUpdateManyMutationInput = {
 export type ReviewUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
-  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -411,6 +432,7 @@ export type ReviewCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   memberId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  doctorId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -427,6 +449,7 @@ export type ReviewMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   memberId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  doctorId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -439,6 +462,7 @@ export type ReviewMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   memberId?: Prisma.SortOrder
   partnerId?: Prisma.SortOrder
+  doctorId?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -535,6 +559,48 @@ export type ReviewUncheckedUpdateManyWithoutPartnerNestedInput = {
   deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
 }
 
+export type ReviewCreateNestedManyWithoutDoctorInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput> | Prisma.ReviewCreateWithoutDoctorInput[] | Prisma.ReviewUncheckedCreateWithoutDoctorInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutDoctorInput | Prisma.ReviewCreateOrConnectWithoutDoctorInput[]
+  createMany?: Prisma.ReviewCreateManyDoctorInputEnvelope
+  connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+}
+
+export type ReviewUncheckedCreateNestedManyWithoutDoctorInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput> | Prisma.ReviewCreateWithoutDoctorInput[] | Prisma.ReviewUncheckedCreateWithoutDoctorInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutDoctorInput | Prisma.ReviewCreateOrConnectWithoutDoctorInput[]
+  createMany?: Prisma.ReviewCreateManyDoctorInputEnvelope
+  connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+}
+
+export type ReviewUpdateManyWithoutDoctorNestedInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput> | Prisma.ReviewCreateWithoutDoctorInput[] | Prisma.ReviewUncheckedCreateWithoutDoctorInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutDoctorInput | Prisma.ReviewCreateOrConnectWithoutDoctorInput[]
+  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutDoctorInput | Prisma.ReviewUpsertWithWhereUniqueWithoutDoctorInput[]
+  createMany?: Prisma.ReviewCreateManyDoctorInputEnvelope
+  set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutDoctorInput | Prisma.ReviewUpdateWithWhereUniqueWithoutDoctorInput[]
+  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutDoctorInput | Prisma.ReviewUpdateManyWithWhereWithoutDoctorInput[]
+  deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
+}
+
+export type ReviewUncheckedUpdateManyWithoutDoctorNestedInput = {
+  create?: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput> | Prisma.ReviewCreateWithoutDoctorInput[] | Prisma.ReviewUncheckedCreateWithoutDoctorInput[]
+  connectOrCreate?: Prisma.ReviewCreateOrConnectWithoutDoctorInput | Prisma.ReviewCreateOrConnectWithoutDoctorInput[]
+  upsert?: Prisma.ReviewUpsertWithWhereUniqueWithoutDoctorInput | Prisma.ReviewUpsertWithWhereUniqueWithoutDoctorInput[]
+  createMany?: Prisma.ReviewCreateManyDoctorInputEnvelope
+  set?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  disconnect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  delete?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  connect?: Prisma.ReviewWhereUniqueInput | Prisma.ReviewWhereUniqueInput[]
+  update?: Prisma.ReviewUpdateWithWhereUniqueWithoutDoctorInput | Prisma.ReviewUpdateWithWhereUniqueWithoutDoctorInput[]
+  updateMany?: Prisma.ReviewUpdateManyWithWhereWithoutDoctorInput | Prisma.ReviewUpdateManyWithWhereWithoutDoctorInput[]
+  deleteMany?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
+}
+
 export type ReviewCreateWithoutMemberInput = {
   id?: string
   rating: number
@@ -543,12 +609,14 @@ export type ReviewCreateWithoutMemberInput = {
   adminFeedback?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  partner: Prisma.PartnerCreateNestedOneWithoutReviewsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutReviewsInput
+  doctor?: Prisma.DoctorCreateNestedOneWithoutReviewsInput
 }
 
 export type ReviewUncheckedCreateWithoutMemberInput = {
   id?: string
-  partnerId: string
+  partnerId?: string | null
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -589,7 +657,8 @@ export type ReviewScalarWhereInput = {
   NOT?: Prisma.ReviewScalarWhereInput | Prisma.ReviewScalarWhereInput[]
   id?: Prisma.StringFilter<"Review"> | string
   memberId?: Prisma.StringFilter<"Review"> | string
-  partnerId?: Prisma.StringFilter<"Review"> | string
+  partnerId?: Prisma.StringNullableFilter<"Review"> | string | null
+  doctorId?: Prisma.StringNullableFilter<"Review"> | string | null
   rating?: Prisma.IntFilter<"Review"> | number
   comment?: Prisma.StringNullableFilter<"Review"> | string | null
   status?: Prisma.StringFilter<"Review"> | string
@@ -607,11 +676,13 @@ export type ReviewCreateWithoutPartnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   member: Prisma.MemberCreateNestedOneWithoutReviewsInput
+  doctor?: Prisma.DoctorCreateNestedOneWithoutReviewsInput
 }
 
 export type ReviewUncheckedCreateWithoutPartnerInput = {
   id?: string
   memberId: string
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -646,9 +717,60 @@ export type ReviewUpdateManyWithWhereWithoutPartnerInput = {
   data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutPartnerInput>
 }
 
+export type ReviewCreateWithoutDoctorInput = {
+  id?: string
+  rating: number
+  comment?: string | null
+  status?: string
+  adminFeedback?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  member: Prisma.MemberCreateNestedOneWithoutReviewsInput
+  partner?: Prisma.PartnerCreateNestedOneWithoutReviewsInput
+}
+
+export type ReviewUncheckedCreateWithoutDoctorInput = {
+  id?: string
+  memberId: string
+  partnerId?: string | null
+  rating: number
+  comment?: string | null
+  status?: string
+  adminFeedback?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ReviewCreateOrConnectWithoutDoctorInput = {
+  where: Prisma.ReviewWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput>
+}
+
+export type ReviewCreateManyDoctorInputEnvelope = {
+  data: Prisma.ReviewCreateManyDoctorInput | Prisma.ReviewCreateManyDoctorInput[]
+  skipDuplicates?: boolean
+}
+
+export type ReviewUpsertWithWhereUniqueWithoutDoctorInput = {
+  where: Prisma.ReviewWhereUniqueInput
+  update: Prisma.XOR<Prisma.ReviewUpdateWithoutDoctorInput, Prisma.ReviewUncheckedUpdateWithoutDoctorInput>
+  create: Prisma.XOR<Prisma.ReviewCreateWithoutDoctorInput, Prisma.ReviewUncheckedCreateWithoutDoctorInput>
+}
+
+export type ReviewUpdateWithWhereUniqueWithoutDoctorInput = {
+  where: Prisma.ReviewWhereUniqueInput
+  data: Prisma.XOR<Prisma.ReviewUpdateWithoutDoctorInput, Prisma.ReviewUncheckedUpdateWithoutDoctorInput>
+}
+
+export type ReviewUpdateManyWithWhereWithoutDoctorInput = {
+  where: Prisma.ReviewScalarWhereInput
+  data: Prisma.XOR<Prisma.ReviewUpdateManyMutationInput, Prisma.ReviewUncheckedUpdateManyWithoutDoctorInput>
+}
+
 export type ReviewCreateManyMemberInput = {
   id?: string
-  partnerId: string
+  partnerId?: string | null
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -665,12 +787,14 @@ export type ReviewUpdateWithoutMemberInput = {
   adminFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  partner?: Prisma.PartnerUpdateOneRequiredWithoutReviewsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutReviewsNestedInput
+  doctor?: Prisma.DoctorUpdateOneWithoutReviewsNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -681,7 +805,8 @@ export type ReviewUncheckedUpdateWithoutMemberInput = {
 
 export type ReviewUncheckedUpdateManyWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -693,6 +818,7 @@ export type ReviewUncheckedUpdateManyWithoutMemberInput = {
 export type ReviewCreateManyPartnerInput = {
   id?: string
   memberId: string
+  doctorId?: string | null
   rating: number
   comment?: string | null
   status?: string
@@ -710,11 +836,13 @@ export type ReviewUpdateWithoutPartnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.MemberUpdateOneRequiredWithoutReviewsNestedInput
+  doctor?: Prisma.DoctorUpdateOneWithoutReviewsNestedInput
 }
 
 export type ReviewUncheckedUpdateWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -726,6 +854,55 @@ export type ReviewUncheckedUpdateWithoutPartnerInput = {
 export type ReviewUncheckedUpdateManyWithoutPartnerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  adminFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ReviewCreateManyDoctorInput = {
+  id?: string
+  memberId: string
+  partnerId?: string | null
+  rating: number
+  comment?: string | null
+  status?: string
+  adminFeedback?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ReviewUpdateWithoutDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  adminFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  member?: Prisma.MemberUpdateOneRequiredWithoutReviewsNestedInput
+  partner?: Prisma.PartnerUpdateOneWithoutReviewsNestedInput
+}
+
+export type ReviewUncheckedUpdateWithoutDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  adminFeedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ReviewUncheckedUpdateManyWithoutDoctorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -740,6 +917,7 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   memberId?: boolean
   partnerId?: boolean
+  doctorId?: boolean
   rating?: boolean
   comment?: boolean
   status?: boolean
@@ -747,13 +925,15 @@ export type ReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   memberId?: boolean
   partnerId?: boolean
+  doctorId?: boolean
   rating?: boolean
   comment?: boolean
   status?: boolean
@@ -761,13 +941,15 @@ export type ReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   memberId?: boolean
   partnerId?: boolean
+  doctorId?: boolean
   rating?: boolean
   comment?: boolean
   status?: boolean
@@ -775,13 +957,15 @@ export type ReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }, ExtArgs["result"]["review"]>
 
 export type ReviewSelectScalar = {
   id?: boolean
   memberId?: boolean
   partnerId?: boolean
+  doctorId?: boolean
   rating?: boolean
   comment?: boolean
   status?: boolean
@@ -790,30 +974,35 @@ export type ReviewSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "partnerId" | "rating" | "comment" | "status" | "adminFeedback" | "createdAt" | "updatedAt", ExtArgs["result"]["review"]>
+export type ReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "partnerId" | "doctorId" | "rating" | "comment" | "status" | "adminFeedback" | "createdAt" | "updatedAt", ExtArgs["result"]["review"]>
 export type ReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }
 export type ReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }
 export type ReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
-  partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
+  partner?: boolean | Prisma.Review$partnerArgs<ExtArgs>
+  doctor?: boolean | Prisma.Review$doctorArgs<ExtArgs>
 }
 
 export type $ReviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Review"
   objects: {
     member: Prisma.$MemberPayload<ExtArgs>
-    partner: Prisma.$PartnerPayload<ExtArgs>
+    partner: Prisma.$PartnerPayload<ExtArgs> | null
+    doctor: Prisma.$DoctorPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     memberId: string
-    partnerId: string
+    partnerId: string | null
+    doctorId: string | null
     rating: number
     comment: string | null
     status: string
@@ -1215,7 +1404,8 @@ readonly fields: ReviewFieldRefs;
 export interface Prisma__ReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   member<T extends Prisma.MemberDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MemberDefaultArgs<ExtArgs>>): Prisma.Prisma__MemberClient<runtime.Types.Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  partner<T extends Prisma.PartnerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerDefaultArgs<ExtArgs>>): Prisma.Prisma__PartnerClient<runtime.Types.Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  partner<T extends Prisma.Review$partnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Review$partnerArgs<ExtArgs>>): Prisma.Prisma__PartnerClient<runtime.Types.Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  doctor<T extends Prisma.Review$doctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Review$doctorArgs<ExtArgs>>): Prisma.Prisma__DoctorClient<runtime.Types.Result.GetResult<Prisma.$DoctorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1248,6 +1438,7 @@ export interface ReviewFieldRefs {
   readonly id: Prisma.FieldRef<"Review", 'String'>
   readonly memberId: Prisma.FieldRef<"Review", 'String'>
   readonly partnerId: Prisma.FieldRef<"Review", 'String'>
+  readonly doctorId: Prisma.FieldRef<"Review", 'String'>
   readonly rating: Prisma.FieldRef<"Review", 'Int'>
   readonly comment: Prisma.FieldRef<"Review", 'String'>
   readonly status: Prisma.FieldRef<"Review", 'String'>
@@ -1652,6 +1843,44 @@ export type ReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Reviews to delete.
    */
   limit?: number
+}
+
+/**
+ * Review.partner
+ */
+export type Review$partnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Partner
+   */
+  select?: Prisma.PartnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Partner
+   */
+  omit?: Prisma.PartnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerInclude<ExtArgs> | null
+  where?: Prisma.PartnerWhereInput
+}
+
+/**
+ * Review.doctor
+ */
+export type Review$doctorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Doctor
+   */
+  select?: Prisma.DoctorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Doctor
+   */
+  omit?: Prisma.DoctorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DoctorInclude<ExtArgs> | null
+  where?: Prisma.DoctorWhereInput
 }
 
 /**

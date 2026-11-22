@@ -11,6 +11,9 @@ import {
 import { SITE_URL } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { generateDoctorJsonLd } from "@/lib/seo/doctorSchema";
+import { fetchCachedInitialPartnerReviews } from "@/app/actions/reviewHelpers";
+import { fetchCachedDoctorReviewsAction } from "@/app/actions/doctorReviewActions";
+import { formatDoctorReviewStats } from "@/lib/seo/doctorRatingUtils";
 import {
   formatDoctorMetaTitle,
   formatDoctorMetaDescription,
@@ -172,13 +175,32 @@ export default async function DoctorDetailPage({ params }: PageProps) {
     permanentRedirect(`/consultants/${encodeURIComponent(doctor.slug)}`);
   }
 
-  const [relatedDoctors, relatedArticles, deptDoctorCount] = await Promise.all([
+  const [
+    relatedDoctors,
+    relatedArticles,
+    deptDoctorCount,
+    doctorReviewsResult,
+    partnerReviewsResult,
+  ] = await Promise.all([
     getRelatedDoctorsAction(doctor.department, doctor.id, 4),
     getRelatedArticlesForDoctorAction(doctor.department, doctor.specialty, 3),
     getDepartmentDoctorCountAction(doctor.department),
+    fetchCachedDoctorReviewsAction(doctor.id).catch(() => null),
+    doctor.partnerId
+      ? fetchCachedInitialPartnerReviews(doctor.partnerId).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
-  const jsonLdData = generateDoctorJsonLd(doctor);
+  const reviewStats =
+    doctorReviewsResult?.reviewStats ||
+    (partnerReviewsResult?.stats && partnerReviewsResult.stats.totalReviews > 0
+      ? formatDoctorReviewStats(
+          partnerReviewsResult.stats,
+          partnerReviewsResult.reviews
+        )
+      : null);
+
+  const jsonLdData = generateDoctorJsonLd(doctor, reviewStats);
 
   return (
     <>
@@ -188,6 +210,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
         relatedDoctors={relatedDoctors}
         relatedArticles={relatedArticles}
         deptDoctorCount={deptDoctorCount}
+        reviewStats={reviewStats}
       />
     </>
   );

@@ -196,6 +196,7 @@ model Doctor {
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
 
   partner         Partner?  @relation(fields: [partnerId], references: [id], onDelete: SetNull)
+  reviews         Review[]
 
   @@index([slug], map: "doctors_slug_idx")
   @@index([name], map: "doctors_name_idx")
@@ -329,7 +330,8 @@ model DatabaseSnapshot {
 model Review {
   id            String    @id @default(uuid())
   memberId      String    @map("member_id")
-  partnerId     String    @map("partner_id")
+  partnerId     String?   @map("partner_id")
+  doctorId      String?   @map("doctor_id")
   rating        Int       // 1 to 5
   comment       String?   @db.Text
   status        String    @default("pending") // 'pending' | 'approved' | 'rejected'
@@ -338,11 +340,14 @@ model Review {
   updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   member        Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  partner       Partner   @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  partner       Partner?  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  doctor        Doctor?   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([partnerId], map: "reviews_partner_id_idx")
+  @@index([doctorId], map: "reviews_doctor_id_idx")
   @@index([memberId], map: "reviews_member_id_idx")
   @@index([status], map: "reviews_status_idx")
+  @@index([doctorId, status], map: "reviews_doctor_id_status_idx")
   @@index([partnerId, status], map: "reviews_partner_id_status_idx")
   @@index([status, createdAt(sort: Desc)], map: "reviews_status_created_at_idx")
   @@index([partnerId, status, createdAt(sort: Desc)], map: "reviews_partner_status_created_at_idx")

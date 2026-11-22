@@ -33,7 +33,7 @@ interface AdSenseUnitProps {
  * Detectable by AdSense crawlers to verify live site code integration.
  */
 export default function AdSenseUnit({
-  slotId,
+  slotId = process.env.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID || "4274417695",
   format = "auto",
   responsive = true,
   style,
@@ -47,7 +47,11 @@ export default function AdSenseUnit({
     if (typeof window === "undefined" || pushedRef.current) return;
 
     try {
-      if (adRef.current && adRef.current.innerHTML === "") {
+      if (
+        adRef.current &&
+        !adRef.current.getAttribute("data-adsbygoogle-status") &&
+        adRef.current.innerHTML === ""
+      ) {
         const win = window as unknown as { adsbygoogle?: unknown[] };
         win.adsbygoogle = win.adsbygoogle || [];
         win.adsbygoogle.push({});

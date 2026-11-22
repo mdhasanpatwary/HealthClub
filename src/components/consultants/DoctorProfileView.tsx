@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   Building2, Stethoscope, CheckCircle2,
-  ArrowLeft, ShieldCheck, Activity
+  ArrowLeft, ShieldCheck, Activity, Star
 } from "lucide-react";
 import { Doctor, Partner } from "@/services/db";
 import { Card } from "@/components/ui/card";
@@ -21,7 +21,9 @@ import { DoctorProfileActions } from "./DoctorProfileActions";
 import { DoctorMemberBenefitHook } from "./DoctorMemberBenefitHook";
 import { DoctorPrescribedInvestigationCard } from "./DoctorPrescribedInvestigationCard";
 import { DoctorWhenToConsult } from "./DoctorWhenToConsult";
+import { DoctorPatientReviewsCard } from "./DoctorPatientReviewsCard";
 import { getDoctorClinicalScope, getDoctorSymptomKeywords } from "@/data/doctorSeoData";
+import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { BlogPostCardItem } from "@/types/blog";
 
 interface DoctorProfileViewProps {
@@ -29,6 +31,7 @@ interface DoctorProfileViewProps {
   relatedDoctors?: Doctor[];
   relatedArticles?: BlogPostCardItem[];
   deptDoctorCount?: number;
+  reviewStats?: DoctorRatingStats | null;
 }
 
 export default function DoctorProfileView({
@@ -36,6 +39,7 @@ export default function DoctorProfileView({
   relatedDoctors = [],
   relatedArticles = [],
   deptDoctorCount = 0,
+  reviewStats = null,
 }: DoctorProfileViewProps) {
   const DeptIcon = DEPT_ICONS[doctor.department] || Stethoscope;
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
@@ -106,6 +110,19 @@ export default function DoctorProfileView({
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>ভেরিফাইড বিশেষজ্ঞ</span>
                 </Badge>
+                {reviewStats && reviewStats.reviewCount > 0 && (
+                  <div
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-bold shadow-2xs"
+                    title={`রোগী সন্তুষ্টি রেটিং: ${reviewStats.ratingFormattedBn}/৫ (${reviewStats.reviewCountFormattedBn} জন রোগীর মতামত)`}
+                  >
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500 shrink-0" />
+                    <span>{reviewStats.ratingFormattedBn}</span>
+                    <span className="text-muted-foreground/85 font-normal text-[11px]">({reviewStats.reviewCountFormattedBn}+ রিভিউ)</span>
+                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold border-l border-amber-500/30 pl-1.5">
+                      {reviewStats.satisfactionRateBn} সন্তুষ্টি
+                    </span>
+                  </div>
+                )}
               </div>
 
               <h1 id="doctor-profile-header" className="font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-secondary dark:text-white tracking-tight leading-tight">
@@ -286,6 +303,9 @@ export default function DoctorProfileView({
 
             {/* Chamber Visit Preparation, Serial Protocol & Emergency Warnings */}
             <DoctorClinicalGuidance doctor={doctor} />
+
+            {/* Patient Satisfaction, Rating & Verified Reviews (TODO-616) */}
+            <DoctorPatientReviewsCard doctor={doctor} reviewStats={reviewStats} />
 
             {/* Prescribed Lab Investigations & 10-30% Health Club Member Discount Guide */}
             <DoctorPrescribedInvestigationCard doctor={doctor} />

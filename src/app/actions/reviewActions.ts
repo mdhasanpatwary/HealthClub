@@ -442,13 +442,19 @@ export async function moderateReviewAction(
         messageEn: status === "approved"
           ? `Your review for ${review.partner?.name || "partner"} has been approved and published.`
           : `Your review for ${review.partner?.name || "partner"} was not approved. ${adminFeedback ? `Note: ${adminFeedback}` : ""}`,
-        link: `/partner-hospitals/${encodeURIComponent(review.partner?.slug || review.partnerId)}`,
+        link: review.partnerId
+          ? `/partner-hospitals/${encodeURIComponent(review.partner?.slug || review.partnerId)}`
+          : "/consultants",
       });
     } catch (notifErr) {
       logger.warn("Could not create member notification for review moderation:", notifErr);
     }
 
-    revalidatePartnerReviewCache(review.partnerId);
+    if (review.partnerId) {
+      if (review.partnerId) {
+      revalidatePartnerReviewCache(review.partnerId);
+    }
+    }
 
     return {
       success: true,
@@ -474,7 +480,9 @@ export async function deleteReviewAction(
       select: { partnerId: true },
     });
 
-    revalidatePartnerReviewCache(review.partnerId);
+    if (review.partnerId) {
+      revalidatePartnerReviewCache(review.partnerId);
+    }
 
     return { success: true, message: "রিভিউটি সফলভাবে মুছে ফেলা হয়েছে।" };
   } catch (error) {

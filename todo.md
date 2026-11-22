@@ -9,7 +9,7 @@
 > 3. **SEO Excellence**: Single `h1`, strict semantic hierarchy, dynamic OpenGraph/Twitter cards, comprehensive JSON-LD schemas (`MedicalWebPage`, `Physician`, `Hospital`, `BreadcrumbList`), canonical indexing, and sub-second Core Web Vitals.
 > 4. **Strict Business Integrity**: Health Club benefits must strictly display **"১০-৩০% মেম্বার ছাড়"** text/badges (NEVER calculated or fixed discounted Taka amounts). Contracted partner claims are strictly restricted to **Feni Sadar**. Strict **500-line code limit** per file.
 
-> 📋 **Completed Tasks Archive**: All completed tasks (TODO-01 through TODO-474) have been moved to [todo-completed.md](todo-completed.md).
+> 📋 **Completed Tasks Archive**: All completed tasks (TODO-01 through TODO-615) have been moved to [todo-completed.md](todo-completed.md).
 > ⚡ **Workflow Rule**: When any task in this file is completed, mark it `[x]` and transfer it to `todo-completed.md` under its respective phase/cluster to keep this file concise and fast to parse.
 
 ---
@@ -131,6 +131,76 @@
 ## 🚀 Phase 64: Vercel Active Resource Leak Remediation & Edge Shielding (TODO-615)
 
 > ✅ **Phase 64 Complete**: Successfully applied 5 critical Vercel resource optimizations: pre-rendered metadata routes (`robots.ts`, `manifest.ts` with `force-static` & `revalidate = false`), extended Edge CDN cache on static feeds (`/llms-full.txt` 1MB shielded for 7 days with `s-maxage=604800` & `max-age=604800` at Cloudflare/Vercel edge), edge-cached 403s on aggressive scrapers with full 11-bot list in `src/proxy.ts`, lazy JWT session decryption in proxy for public routes, aligned Cloudflare public route cache to 7 days, and purged 3.65 MB of legacy uncompressed PNG placeholders. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors, 0 warnings). Transferred to [todo-completed.md](todo-completed.md).
+
+---
+
+## 🌟 Phase 65: SEO, AEO & GEO Search Optimization & Doctor Clinical Transparency (TODO-616 to TODO-619)
+
+- [x] **TODO-616**: **Doctor Profile Google Rich Snippet `AggregateRating` & Direct On-Page Review Engine**
+  - **Files**: `prisma/schema.prisma`, `src/app/actions/doctorReviewActions.ts` (289 lines), `src/components/consultants/DoctorReviewModal.tsx` (191 lines), `src/components/consultants/DoctorPatientReviewsCard.tsx` (239 lines), `src/app/consultants/[slug]/page.tsx` (217 lines), `src/lib/seo/doctorSchema.ts` (390 lines), `src/lib/seo/doctorSchemaHelpers.ts` (138 lines), `src/lib/seo/doctorRatingUtils.ts` (95 lines), `src/components/consultants/DoctorProfileView.tsx` (402 lines), `src/components/ui/doctors/DoctorCard.tsx` (199 lines)
+  - **Details**: Built a dedicated on-page doctor review system eliminating partner redirection. Added `doctorId` foreign key to `Review` model in Prisma, implemented `submitDoctorReviewAction` and `fetchCachedDoctorReviewsAction` Server Actions with real-time admin alerts and in-memory caching. Created interactive on-page `<DoctorReviewModal />` with 5-star rating picker and textarea. Updated `<DoctorPatientReviewsCard />` to open the doctor review dialog directly without navigating away. Strictly connected Schema.org `aggregateRating` and `review` to genuine approved reviews, eliminating fake reviews and ensuring 100% compliance with Google Spam Policies. Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors), all files strictly <500 lines, and offline SEO/AEO/GEO audit (100% passed).
+
+- [ ] **TODO-617**: **Real-Time Chamber Availability Engine ("Open Today / Friday Specialist" Filters & Schema)**
+  - **Files**: `src/components/ui/DoctorDirectory.tsx`, `src/lib/seo/doctorSchema.ts`, `src/components/consultants/DoctorProfileView.tsx`, `src/lib/doctorChamberUtils.ts`
+  - **Details**: Implement dynamic day-of-week chamber schedule parsing with "আজকে চেম্বার খোলা" (Open Today) and "শুক্রবার বিশেষজ্ঞ" (Friday Specialist) quick filter tabs in doctor directory. Synchronize Schema.org `openingHoursSpecification` with live day-matching algorithms for voice and conversational AI query extraction (e.g. "আজকে ফেনীতে কোন ডাক্তার বসবেন", "শুক্রবারে কোন বিশেষজ্ঞ আছেন").
+
+- [ ] **TODO-618**: **Typo-Tolerant & Bengali Phonetic Medical Search Engine**
+  - **Files**: `src/app/actions/doctorQueryActions.ts`, `src/components/ui/DoctorDirectory.tsx`, `src/data/doctorSearchSynonyms.ts`
+  - **Details**: Build a specialized medical synonym and typo-tolerant search mapper for doctor specialties and symptoms. Support common spelling mistakes, phonetic Banglish variations, and cross-language terms (e.g., `dermatalogist`, `skin`, `চর্ম`, `গাইনি`, `gynecology`, `কার্ডিওলজিস্ট`, `হার্ট`, `orthopedics`, `হাড়`).
+
+- [ ] **TODO-619**: **Doctor BMDC Live Verification Badge & Medical Clinical Transparency UI**
+  - **Files**: `src/components/consultants/BmdcVerificationBadge.tsx`, `src/components/consultants/DoctorProfileView.tsx`, `src/components/ui/doctors/DoctorCard.tsx`, `src/lib/seo/doctorSchema.ts`
+  - **Details**: Create a high-trust `<BmdcVerificationBadge />` component displaying BMDC registration number with direct verification guidance / link to the official BMDC portal (`bmdc.org.bd`). Incorporate official medical credential structured data (`MedicalCondition`, verified clinical license) to eliminate trust deficits against unverified practitioners and strengthen Medical E-E-A-T.
+
+---
+
+## 🗄️ Phase 66: Database Query Lean Projections & Serverless Connection Pool Safeguards (TODO-620 to TODO-621)
+
+- [ ] **TODO-620**: **Database Connection Pooling & Serverless Connection Exhaustion Safeguards**
+  - **Files**: `src/lib/prisma.ts`, `.env.example`, `src/services/db.ts`
+  - **Details**: Audit and tune Prisma connection pool settings for Next.js App Router serverless environments (`@prisma/adapter-pg` pool sizing, statement timeouts, idle reaper, and connection timeouts). Ensure strict adherence to PgBouncer transaction pooling (`port 6543`), verify zero connection leaks across high-frequency Server Actions and API endpoints, and safeguard Supabase PostgreSQL against connection pool exhaustion during search engine and AI crawler surges.
+
+- [ ] **TODO-621**: **Selective Prisma Projection Audit & Over-Fetching Elimination**
+  - **Files**: `src/app/actions/productAdminActions.ts`, `src/lib/productFormat.ts`
+  - **Details**: Audit all `prisma.*.findMany` calls across Server Actions to enforce strict `select: { ... }` projections (e.g. replacing unprojected queries in `productAdminActions.ts` line 53 with lean DTO mappings). Prevents excessive database egress, reduces JSON payload serialization time, and eliminates memory bloat inside serverless function containers.
+
+---
+
+## ⚡ Phase 67: Vercel Free-Tier Network & Fast Origin Transfer Safeguards (TODO-622 to TODO-625)
+
+- [ ] **TODO-622**: **Server-Side HTTP 307 Redirect for `/profile` & Route Registration Alignment**
+  - **Files**: `src/app/profile/page.tsx`, `next.config.ts`, `src/proxy.ts`
+  - **Details**: Replace client-side skeleton rendering and `useEffect` `router.replace` in `src/app/profile/page.tsx` with instant server-side HTTP 307 redirect (`redirect("/dashboard?tab=profile")`) or `redirects()` in `next.config.ts`. Eliminates client-side bundle download, saves HTML/RSC transfer bytes, and eliminates layout shifts on user navigation.
+
+- [ ] **TODO-623**: **Strict `<Link prefetch={false}>` Discipline Across Remaining Navigation Links**
+  - **Files**: `src/app/emergency/components/EmergencyTabsNav.tsx`, `src/app/emergency/page.tsx`, `src/app/admin/calls/components/CallLeaderboardTable.tsx`, `src/app/admin/calls/components/CallTrackingClient.tsx`
+  - **Details**: Audit and enforce `<Link href="..." prefetch={false}>` across the 4 identified components where prefetch was inadvertently omitted. Prevents Next.js default viewport prefetching from downloading unnecessary RSC flight payloads for all visible cards/tabs on scroll, conserving Vercel's 10GB Fast Origin Transfer quota.
+
+- [ ] **TODO-624**: **Dead Static Assets Purge & Legacy PNG Removal (~1.16 MB)**
+  - **Files**: `public/logo/v_logo_transparent.png`, `public/logo/v_logo_horizontal_transparent.png`, `public/logo/v_logo_icon_transparent.png`
+  - **Details**: Safely purge 1.16 MB of unreferenced legacy branding PNG files from `public/logo/`. Reduces the static build deployment package size, saves Git repository storage, and eliminates stale asset serving on CDN edges.
+
+- [ ] **TODO-625**: **Partner Images WebP Conversion & Asset Optimization**
+  - **Files**: `public/images/partners/ddlab.jpg`
+  - **Details**: Convert legacy 142KB uncompressed JPEG (`ddlab.jpg`) to a modern compressed WebP format (<=25KB), update references in database seed/code, and establish strict image size budgets for all partner hospital assets.
+
+---
+
+## 🚀 Phase 68: Core Web Vitals, Mobile AdSense Placements & CLS Shielding (TODO-626 to TODO-628)
+
+- [ ] **TODO-626**: **In-Article Responsive AdSense Placements for Medical Blog Guides**
+  - **Files**: `src/app/blog/[slug]/page.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/components/ads/AdSenseUnit.tsx`
+  - **Details**: Implement intelligent in-article responsive AdSense slot injection after the 2nd and 5th H2 question headings in long-form medical guides where 90%+ of mobile reading time occurs (moving beyond the currently hidden sidebar slot). Maintains strict non-intrusive spacing and respects reading flow while increasing ad viewability and monetization.
+
+- [ ] **TODO-627**: **AdSense Cumulative Layout Shift (CLS) Shielding & Adaptive Container Heights**
+  - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`
+  - **Details**: Upgrade `<AdSenseUnit />` wrapper with responsive, adaptive min-height containers (e.g. `min-h-[250px]` on mobile screens and `min-h-[90px]` / `min-h-[280px]` on desktop based on format prop). Prevents sudden content jumps when ads hydrate, preserving zero Cumulative Layout Shift (CLS <= 0.01) for Google Core Web Vitals.
+
+- [ ] **TODO-628**: **Third-Party Script Loading Optimization & Conditional News Reader Deferral**
+  - **Files**: `src/app/layout.tsx`
+  - **Details**: Optimize third-party script loading order in `src/app/layout.tsx`. Defer or conditionally evaluate Google News Subscribe with Google (`swg-basic.js`) so it does not block main-thread initialization or compete with LCP assets on mobile devices.
+
+
 
 
 

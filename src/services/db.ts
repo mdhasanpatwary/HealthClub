@@ -305,7 +305,8 @@ export type ReviewStatus = 'pending' | 'approved' | 'rejected';
 export interface Review {
   id: string;
   memberId: string;
-  partnerId: string;
+  partnerId?: string | null;
+  doctorId?: string | null;
   rating: number;
   comment?: string | null;
   status: ReviewStatus;
@@ -323,6 +324,11 @@ export interface Review {
     id: string;
     name: string;
     category: string;
+  };
+  doctor?: {
+    id: string;
+    name: string;
+    specialty: string;
   };
 }
 

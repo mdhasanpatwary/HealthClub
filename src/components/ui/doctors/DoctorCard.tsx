@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import {
   PhoneCall, Calendar, Clock, MapPin, Building2,
-  ShieldCheck, ChevronRight
+  ShieldCheck, ChevronRight, Star
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Card } from "@/components/ui/card";
@@ -13,10 +13,11 @@ import { DoctorAvatar } from "./DoctorAvatar";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { getUpazilaLabel } from "@/data/feniLocations";
 import { getDoctorClinicalScope } from "@/data/doctorSeoData";
+import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { toBanglaNums } from "@/lib/utils";
 
 interface DoctorCardProps {
-  doctor: Doctor & { resolvedUpazila?: string };
+  doctor: Doctor & { resolvedUpazila?: string; ratingStats?: DoctorRatingStats | null };
   variant?: "directory" | "partner-roster";
   onDetailsClick?: (doc: Doctor) => void;
   onSerialClick: (doc: Doctor) => void;
@@ -72,9 +73,21 @@ export function DoctorCard({
           </div>
         </div>
 
-        {/* Status, Room & Partner Badges */}
+        {/* Status, Rating, Room & Partner Badges */}
         <div className="flex items-center justify-between gap-1.5 flex-wrap pt-0.5">
-          <DoctorAvailabilityBadge doctor={doc} size="sm" />
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <DoctorAvailabilityBadge doctor={doc} size="sm" />
+            {doc.ratingStats && doc.ratingStats.reviewCount > 0 && (
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0"
+                title={`রোগী সন্তুষ্টি রেটিং: ${doc.ratingStats.ratingFormattedBn}/৫ (${doc.ratingStats.reviewCountFormattedBn}টি ভেরিফাইড রিভিউ)`}
+              >
+                <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-500" />
+                <span>{doc.ratingStats.ratingFormattedBn}</span>
+                <span className="text-[9px] text-muted-foreground/80 font-normal">({doc.ratingStats.reviewCountFormattedBn})</span>
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1.5 shrink-0">
             {doc.roomNo && (
               <span className="inline-flex items-center text-[10px] font-semibold text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-md border border-border/60">

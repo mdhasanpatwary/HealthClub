@@ -858,10 +858,12 @@ export type PartnerCreateNestedOneWithoutReviewsInput = {
   connect?: Prisma.PartnerWhereUniqueInput
 }
 
-export type PartnerUpdateOneRequiredWithoutReviewsNestedInput = {
+export type PartnerUpdateOneWithoutReviewsNestedInput = {
   create?: Prisma.XOR<Prisma.PartnerCreateWithoutReviewsInput, Prisma.PartnerUncheckedCreateWithoutReviewsInput>
   connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutReviewsInput
   upsert?: Prisma.PartnerUpsertWithoutReviewsInput
+  disconnect?: Prisma.PartnerWhereInput | boolean
+  delete?: Prisma.PartnerWhereInput | boolean
   connect?: Prisma.PartnerWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutReviewsInput, Prisma.PartnerUpdateWithoutReviewsInput>, Prisma.PartnerUncheckedUpdateWithoutReviewsInput>
 }

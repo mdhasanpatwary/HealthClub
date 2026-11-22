@@ -158,8 +158,8 @@ export function BlogSidebar({
           </Link>
         </div>
 
-        {/* Standard AdSense Unit in Sidebar (Aids Google AdSense review detection & ad delivery) */}
-        <AdSenseUnit />
+        {/* Standard AdSense Unit in Sidebar (Slot: 4274417695 - Blog Sidebar Unit) */}
+        <AdSenseUnit slotId="4274417695" />
     </aside>
   );
 }

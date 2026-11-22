@@ -346,6 +346,7 @@ export const ReviewScalarFieldEnum = {
   id: 'id',
   memberId: 'memberId',
   partnerId: 'partnerId',
+  doctorId: 'doctorId',
   rating: 'rating',
   comment: 'comment',
   status: 'status',
