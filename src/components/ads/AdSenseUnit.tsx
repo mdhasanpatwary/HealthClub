@@ -13,6 +13,14 @@ interface AdSenseUnitProps {
    */
   format?: "auto" | "fluid" | "rectangle" | "horizontal" | "vertical";
   /**
+   * Optional AdSense layout (e.g. "in-article" for native in-article responsive units)
+   */
+  layout?: string;
+  /**
+   * Optional AdSense layout key (e.g. for In-feed units)
+   */
+  layoutKey?: string;
+  /**
    * Full-width responsive setting. Defaults to true.
    */
   responsive?: boolean;
@@ -24,6 +32,10 @@ interface AdSenseUnitProps {
    * Optional CSS classes for container wrapper.
    */
   className?: string;
+  /**
+   * Screen reader / accessibility label. Defaults to "বিজ্ঞাপন".
+   */
+  label?: string;
 }
 
 /**
@@ -33,14 +45,24 @@ interface AdSenseUnitProps {
  * Detectable by AdSense crawlers to verify live site code integration.
  */
 export default function AdSenseUnit({
-  slotId = process.env.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID || "4274417695",
+  slotId,
   format = "auto",
+  layout,
+  layoutKey,
   responsive = true,
   style,
   className = "",
+  label = "বিজ্ঞাপন",
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
+
+  const defaultSlotId =
+    format === "horizontal"
+      ? process.env.NEXT_PUBLIC_ADSENSE_HORIZONTAL_SLOT_ID || "1832835614"
+      : process.env.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID || "4274417695";
+
+  const resolvedSlotId = slotId || defaultSlotId;
 
   useEffect(() => {
     // Only execute on client once per component mount
@@ -67,9 +89,14 @@ export default function AdSenseUnit({
 
   return (
     <aside
-      aria-label="বিজ্ঞাপন"
-      className={`adsense-wrapper my-6 flex justify-center overflow-hidden ${className}`}
+      aria-label={label}
+      className={`adsense-wrapper my-6 flex flex-col items-center justify-center overflow-hidden w-full ${className}`}
     >
+      <div className="w-full text-center mb-1">
+        <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60 select-none">
+          {label}
+        </span>
+      </div>
       <ins
         ref={adRef}
         className="adsbygoogle"
@@ -77,11 +104,14 @@ export default function AdSenseUnit({
           display: "block",
           minHeight: "90px",
           width: "100%",
+          textAlign: "center",
           ...style,
         }}
         data-ad-client={clientId}
-        {...(slotId ? { "data-ad-slot": slotId } : {})}
+        {...(resolvedSlotId ? { "data-ad-slot": resolvedSlotId } : {})}
         data-ad-format={format}
+        {...(layout ? { "data-ad-layout": layout } : {})}
+        {...(layoutKey ? { "data-ad-layout-key": layoutKey } : {})}
         data-full-width-responsive={responsive ? "true" : "false"}
       />
     </aside>

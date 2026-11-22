@@ -174,9 +174,9 @@
 
 ## 🚀 Phase 68: Core Web Vitals, Mobile AdSense Placements & CLS Shielding (TODO-626 to TODO-628)
 
-- [ ] **TODO-626**: **In-Article Responsive AdSense Placements for Medical Blog Guides**
-  - **Files**: `src/app/blog/[slug]/page.tsx`, `src/app/blog/components/BlogPostDetailView.tsx`, `src/components/ads/AdSenseUnit.tsx`
-  - **Details**: Implement intelligent in-article responsive AdSense slot injection after the 2nd and 5th H2 question headings in long-form medical guides where 90%+ of mobile reading time occurs (moving beyond the currently hidden sidebar slot). Maintains strict non-intrusive spacing and respects reading flow while increasing ad viewability and monetization.
+- [x] **TODO-626**: **In-Article Responsive AdSense Placements for Medical Blog Guides**
+  - **Files**: `src/app/blog/components/BlogPostDetailView.tsx`, `src/app/blog/components/BlogInArticleAd.tsx`, `src/app/blog/components/BlogMedicalDisclaimer.tsx`, `src/components/ads/AdSenseUnit.tsx`
+  - **Details**: Implemented intelligent in-article responsive AdSense slot injection across all long-form medical blog guides where 90%+ of mobile reading time occurs. Created `<BlogInArticleAd />` embedding fluid in-article AdSense units (`data-ad-layout="in-article"`, `format="fluid"`, "বিজ্ঞাপন" disclosure label). Injected Slot 1 immediately following the 2nd H2 question heading (after Chamber Hubs in doctor guides, and after In-Depth Reviews in diagnostic/hospital guides) and Slot 2 following the 5th H2 question heading (after the Selection Guide & Overview context). Extracted `<BlogMedicalDisclaimer />` keeping `BlogPostDetailView.tsx` strictly at 481 lines (<500 limit). Verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
 
 - [ ] **TODO-627**: **AdSense Cumulative Layout Shift (CLS) Shielding & Adaptive Container Heights**
   - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`
