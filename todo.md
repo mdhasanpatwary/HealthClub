@@ -162,9 +162,9 @@
   - **Files**: `src/app/emergency/components/EmergencyTabsNav.tsx`, `src/app/emergency/page.tsx`, `src/app/admin/calls/components/CallLeaderboardTable.tsx`, `src/app/admin/calls/components/CallTrackingClient.tsx`
   - **Details**: Enforced `<Link href="..." prefetch={false}>` across all 4 identified components (`EmergencyTabsNav` tab bar, `EmergencyPage` 4 quick action pathway cards, `CallLeaderboardTable` entity link, and `CallTrackingClient` breadcrumb and dashboard navigation buttons). Replaced legacy `prefetch={true}` and missing prefetch flags, resulting in 0 remaining `prefetch={true}` occurrences across the entire codebase. Prevents Next.js default viewport prefetching from downloading unnecessary RSC flight payloads for visible cards/tabs on scroll, protecting Vercel's 10GB Fast Origin Transfer quota. Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and all files strictly <500 lines.
 
-- [ ] **TODO-624**: **Dead Static Assets Purge & Legacy PNG Removal (~1.16 MB)**
-  - **Files**: `public/logo/v_logo_transparent.png`, `public/logo/v_logo_horizontal_transparent.png`, `public/logo/v_logo_icon_transparent.png`
-  - **Details**: Safely purge 1.16 MB of unreferenced legacy branding PNG files from `public/logo/`. Reduces the static build deployment package size, saves Git repository storage, and eliminates stale asset serving on CDN edges.
+- [x] **TODO-624**: **Dead Static Assets Purge & Legacy PNG Removal (~1.16 MB)**
+  - **Files**: `public/logo/v_logo_transparent.png`, `public/logo/v_logo_horizontal_transparent.png`, `public/logo/v_logo_icon_transparent.png`, `scripts/compress_og.js`, `scripts/og_template.html`
+  - **Details**: Safely purged 1.16 MB of unreferenced legacy branding PNG files from `public/logo/` (`v_logo_transparent.png` [536KB], `v_logo_horizontal_transparent.png` [364KB], `v_logo_icon_transparent.png` [265KB]). Updated generator scripts (`compress_og.js` and `og_template.html`) to reference the modern, standard 11KB WebP branding assets (`public/images/member-card-logo.webp` and `public/images/health-club-logo.webp`). Reduces static deployment size, saves Git repository storage, eliminates stale CDN asset serving, and verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
 
 - [ ] **TODO-625**: **Partner Images WebP Conversion & Asset Optimization**
   - **Files**: `public/images/partners/ddlab.jpg`

@@ -7,7 +7,7 @@ async function generateAndCompressOgImage() {
   const rootDir = path.join(__dirname, '..');
   const publicDir = path.join(rootDir, 'public');
   const appDir = path.join(rootDir, 'src', 'app');
-  const logoPath = path.join(publicDir, 'logo', 'v_logo_transparent.png');
+  const logoPath = path.join(publicDir, 'images', 'health-club-logo.webp');
 
   if (!fs.existsSync(logoPath)) {
     console.error('❌ Logo source not found at:', logoPath);
