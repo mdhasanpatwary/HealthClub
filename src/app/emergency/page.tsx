@@ -348,7 +348,7 @@ export default async function EmergencyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <Link
             href="/emergency/blood-donors"
-            prefetch={true}
+            prefetch={false}
             className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-rose-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
           >
             <div className="space-y-2">
@@ -375,7 +375,7 @@ export default async function EmergencyPage() {
 
           <Link
             href="/emergency/ambulances"
-            prefetch={true}
+            prefetch={false}
             className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-primary/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
           >
             <div className="space-y-2">
@@ -402,7 +402,7 @@ export default async function EmergencyPage() {
 
           <Link
             href="/emergency/hotlines"
-            prefetch={true}
+            prefetch={false}
             className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-amber-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
           >
             <div className="space-y-2">
@@ -429,7 +429,7 @@ export default async function EmergencyPage() {
 
           <Link
             href="/emergency/first-aid"
-            prefetch={true}
+            prefetch={false}
             className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-emerald-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
           >
             <div className="space-y-2">

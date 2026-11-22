@@ -213,7 +213,7 @@ export function CallTrackingClient({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Link href="/admin" className="hover:text-foreground transition-colors">
+            <Link href="/admin" prefetch={false} className="hover:text-foreground transition-colors">
               অ্যাডমিন পোর্টাল
             </Link>
             <span>/</span>
@@ -236,7 +236,7 @@ export function CallTrackingClient({
         </div>
 
         <div className="flex items-center gap-2">
-          <Link href="/admin">
+          <Link href="/admin" prefetch={false}>
             <Button
               variant="outline"
               size="sm"

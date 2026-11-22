@@ -63,7 +63,7 @@ export function EmergencyTabsNav({ activeTab }: EmergencyTabsNavProps) {
             <Link
               key={tab.id}
               href={tab.href}
-              prefetch={true}
+              prefetch={false}
               aria-current={isActive ? "page" : undefined}
               className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-center ${
                 isActive

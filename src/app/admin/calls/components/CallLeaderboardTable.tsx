@@ -249,6 +249,7 @@ export function CallLeaderboardTable({
                         <div className="flex items-center gap-2">
                           <Link
                             href={linkHref}
+                            prefetch={false}
                             target="_blank"
                             className="font-bold text-foreground hover:text-primary transition-colors flex items-center gap-1 group-hover:underline"
                           >
