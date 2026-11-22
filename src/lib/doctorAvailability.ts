@@ -144,7 +144,10 @@ export function isAvailableOnDay(visitingDays?: string | null, targetDayIndex?: 
  * Checks whether doctor is available today taking into account onLeaveUntil, availableToday, and day schedule.
  */
 export function isDoctorAvailableToday(
-  doctor: Pick<Doctor, "availableToday" | "onLeaveUntil"> & { visitingDays?: string | null },
+  doctor: Pick<Doctor, "availableToday" | "onLeaveUntil"> & {
+    visitingDays?: string | null;
+    chambers?: unknown;
+  },
   targetDate?: Date
 ): boolean {
   const bdDate = targetDate ? getBangladeshDate(targetDate) : getBangladeshDate();
@@ -163,15 +166,28 @@ export function isDoctorAvailableToday(
     return false;
   }
 
-  // 3. Check day-of-week schedule
-  return isAvailableOnDay(doctor.visitingDays, bdDate.getDay());
+  // 3. Check day-of-week schedule (root visitingDays OR multi-chambers)
+  if (isAvailableOnDay(doctor.visitingDays, bdDate.getDay())) {
+    return true;
+  }
+
+  if (Array.isArray(doctor.chambers) && doctor.chambers.length > 0) {
+    return doctor.chambers.some(
+      (c: { visitingDays?: string | null }) => isAvailableOnDay(c?.visitingDays, bdDate.getDay())
+    );
+  }
+
+  return false;
 }
 
 /**
  * Resolves complete doctor availability status, badges, styling, and labels.
  */
 export function getDoctorAvailabilityInfo(
-  doctor: Pick<Doctor, "availableToday" | "onLeaveUntil"> & { visitingDays?: string | null },
+  doctor: Pick<Doctor, "availableToday" | "onLeaveUntil"> & {
+    visitingDays?: string | null;
+    chambers?: unknown;
+  },
   targetDate?: Date
 ): DoctorAvailabilityInfo {
   const bdDate = targetDate ? getBangladeshDate(targetDate) : getBangladeshDate();
@@ -205,7 +221,13 @@ export function getDoctorAvailabilityInfo(
     };
   }
 
-  const isScheduledToday = isAvailableOnDay(doctor.visitingDays, bdDate.getDay());
+  const isScheduledToday =
+    isAvailableOnDay(doctor.visitingDays, bdDate.getDay()) ||
+    (Array.isArray(doctor.chambers) &&
+      doctor.chambers.some(
+        (c: { visitingDays?: string | null }) => isAvailableOnDay(c?.visitingDays, bdDate.getDay())
+      ));
+
   if (!isScheduledToday) {
     return {
       status: "closed_today",

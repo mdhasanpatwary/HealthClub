@@ -21,6 +21,7 @@ interface UnifiedFilterTabsProps {
   onSelectDay?: (day: DoctorDayFilter) => void;
   dayCounts?: Record<string, number>;
   todayDayIndex?: number;
+  isFridayPage?: boolean;
   onOpenDeptModal: () => void;
 }
 
@@ -47,6 +48,7 @@ export function UnifiedFilterTabs({
   onSelectDay,
   dayCounts,
   todayDayIndex,
+  isFridayPage = false,
   onOpenDeptModal,
 }: UnifiedFilterTabsProps) {
   const nonFridayDays = BD_WEEK_DAYS.filter((d) => d.index !== 5);
@@ -239,30 +241,44 @@ export function UnifiedFilterTabs({
       {/* Tab 3: Chamber Days */}
       {activeFilterTab === "day" && selectedDay !== undefined && onSelectDay && dayCounts && (
         <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none sm:flex-wrap">
-          <button
-            type="button"
-            onClick={() => onSelectDay("all")}
-            aria-pressed={selectedDay === "all"}
-            className={`flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${selectedDay === "all"
-              ? "bg-secondary text-white shadow-xs ring-2 ring-secondary/20"
-              : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60"
-              }`}
-          >
-            <span>সকল দিন</span>
-            {dayCounts["all"] > 0 && (
-              <span
-                className={`text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full font-bold ${selectedDay === "all" ? "bg-white/20 text-white" : "bg-background text-muted-foreground"
-                  }`}
-              >
-                {toBanglaNums(dayCounts["all"])}
-              </span>
-            )}
-          </button>
+          {isFridayPage ? (
+            <Link
+              href="/consultants"
+              prefetch={false}
+              className={`flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60`}
+            >
+              <span>সকল দিন</span>
+              {dayCounts["all"] > 0 && (
+                <span className="text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full font-bold bg-background text-muted-foreground">
+                  {toBanglaNums(dayCounts["all"])}
+                </span>
+              )}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onSelectDay("all")}
+              aria-pressed={selectedDay === "all"}
+              className={`flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${selectedDay === "all"
+                ? "bg-secondary text-white shadow-xs ring-2 ring-secondary/20"
+                : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60"
+                }`}
+            >
+              <span>সকল দিন</span>
+              {dayCounts["all"] > 0 && (
+                <span
+                  className={`text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full font-bold ${selectedDay === "all" ? "bg-white/20 text-white" : "bg-background text-muted-foreground"
+                    }`}
+                >
+                  {toBanglaNums(dayCounts["all"])}
+                </span>
+              )}
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={() => onSelectDay(5)}
-            aria-pressed={selectedDay === 5}
+          <Link
+            href={isFridayPage || selectedDay === 5 ? "/consultants" : "/consultants/friday"}
+            prefetch={false}
             title="ফেনীতে শুক্রবার চেম্বারে বসা চিকিৎসক ও ঢাকা-চট্টগ্রামের ভিজিটিং প্রফেসর তালিকা"
             className={`flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${selectedDay === 5
               ? "bg-primary text-white shadow-xs ring-2 ring-primary/20"
@@ -279,7 +295,7 @@ export function UnifiedFilterTabs({
                 {toBanglaNums(dayCounts["5"])}
               </span>
             )}
-          </button>
+          </Link>
 
           {nonFridayDays.map((day) => {
             const isSelected = selectedDay === day.index;

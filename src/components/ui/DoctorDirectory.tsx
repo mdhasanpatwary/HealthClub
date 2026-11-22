@@ -50,8 +50,10 @@ interface DoctorDirectoryProps {
   initialDept?: string;
   initialUpazila?: string;
   initialChamber?: string;
+  initialDay?: DoctorDayFilter;
   isDepartmentPage?: boolean;
   isLocationPage?: boolean;
+  isFridayPage?: boolean;
 }
 
 const INITIAL_VISIBLE_COUNT = 9;
@@ -79,22 +81,29 @@ export default function DoctorDirectory({
   initialDept = "all",
   initialUpazila = "all",
   initialChamber = "all",
+  initialDay,
   isDepartmentPage = false,
   isLocationPage = false,
+  isFridayPage = false,
 }: DoctorDirectoryProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const chamberQueryParam =
-    searchParams?.get("chamber") ||
-    searchParams?.get("hospital") ||
-    initialChamber ||
-    "all";
+    searchParams?.get("chamber") || searchParams?.get("hospital") || initialChamber || "all";
   const dayQueryParam = parseDoctorDayFilterParam(searchParams?.get("day"));
   const todayQueryParam =
-    searchParams?.get("today") === "true" ||
-    searchParams?.get("available") === "today";
+    searchParams?.get("today") === "true" || searchParams?.get("available") === "today";
+  const fridayQueryParam =
+    searchParams?.get("friday") === "true" ||
+    searchParams?.get("specialist") === "friday" ||
+    searchParams?.get("filter") === "friday" ||
+    isFridayPage;
   const initialDayFilter: DoctorDayFilter = todayQueryParam
     ? "today"
+    : fridayQueryParam
+    ? 5
+    : initialDay !== undefined
+    ? initialDay
     : dayQueryParam !== "all"
     ? dayQueryParam
     : "all";
@@ -155,7 +164,7 @@ export default function DoctorDirectory({
   };
 
   const handleResetFilters = () => {
-    setSelectedDay("all");
+    setSelectedDay(isFridayPage ? 5 : "all");
     if (isDepartmentPage) {
       setSelectedUpazila("all");
       setSelectedChamber("all");
@@ -194,12 +203,16 @@ export default function DoctorDirectory({
           doc.availableToday !== false &&
             doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, todayInfo.index))
         );
+      const isFridaySpecialist =
+        isAvailableOnDay(doc.visitingDays, 5) ||
+        Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, 5)));
 
       return {
         ...doc,
         resolvedUpazila,
         searchIndex,
         isAvailableToday,
+        isFridaySpecialist,
       };
     });
   }, [doctors, todayInfo.index]);
@@ -261,8 +274,10 @@ export default function DoctorDirectory({
         if (!doc.isAvailableToday) return false;
       } else if (typeof activeDayFilter === "number") {
         const matchesDay =
-          isAvailableOnDay(doc.visitingDays, activeDayFilter) ||
-          Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, activeDayFilter)));
+          activeDayFilter === 5
+            ? doc.isFridaySpecialist
+            : isAvailableOnDay(doc.visitingDays, activeDayFilter) ||
+              Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, activeDayFilter)));
         if (!matchesDay) return false;
       }
 
@@ -329,6 +344,10 @@ export default function DoctorDirectory({
         }}
         isAvailableTodayOnly={selectedDay === "today"}
         onToggleAvailableToday={() => {
+          if (isFridayPage) {
+            router.push("/consultants");
+            return;
+          }
           setSelectedDay((prev) => (prev === "today" ? "all" : "today"));
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
@@ -336,6 +355,14 @@ export default function DoctorDirectory({
         todayNameBn={todayInfo.nameBn}
         selectedDay={selectedDay}
         onSelectDay={(day) => {
+          if (day === 5) {
+            router.push(isFridayPage ? "/consultants" : "/consultants/friday");
+            return;
+          }
+          if (isFridayPage) {
+            router.push("/consultants");
+            return;
+          }
           setSelectedDay(day);
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
@@ -357,6 +384,7 @@ export default function DoctorDirectory({
         onResetAll={handleResetFilters}
         isDepartmentPage={isDepartmentPage}
         isLocationPage={isLocationPage}
+        isFridayPage={isFridayPage}
       />
 
       {/* Friday Doctor Roster Concierge & Member Benefit Banner (TODO-392) */}

@@ -356,3 +356,96 @@ export function generateConsultantLocationJsonLd(options: {
     },
   ];
 }
+
+/**
+ * Standard conversational Q&As for the Friday Specialist Directory (/consultants/friday)
+ */
+export const DEFAULT_FRIDAY_CONSULTANTS_FAQS: ConsultantFaqItem[] = [
+  {
+    question: "ফেনীতে শুক্রবার কোন কোন বিশেষজ্ঞ ডাক্তার বসেন এবং ঢাকা-চট্টগ্রাম থেকে কারা আসেন?",
+    answer: "ফেনী সদরের প্রধান হাসপাতাল ও ডায়াগনস্টিক সেন্টারগুলোতে প্রতি শুক্রবার ঢাকা (BSMMU, DMC, NICVD, BIRDEM, NITOR) ও চট্টগ্রামের শীর্ষ সরকারি হাসপাতালের সহযোগী অধ্যাপক, সহকারী অধ্যাপক এবং অভিজ্ঞ কনসালট্যান্টরা চেম্বার পরিচালনা করেন। বিশেষ করে মেডিসিন, হৃদরোগ (কার্ডিওলজি), গ্যাস্ট্রোএন্টারোলজি, বাত-ব্যথা, নিউরোলজি ও শিশু বিশেষজ্ঞরা শুক্রবারেই নিয়মিত ভিজিট করেন।",
+  },
+  {
+    question: "শুক্রবার ডাক্তার চেম্বারে সিরিয়াল কীভাবে নিতে হয়?",
+    answer: "শুক্রবার ভিজিটিং চিকিৎসকদের চেম্বারে প্রচুর ভিড় থাকে, তাই বৃহস্পতিবার বা শুক্রবার সকালের মধ্যে হেলথ ক্লাবের সিরিয়াল হটলাইনে সরাসরি কল দিয়ে অগ্রিম বুকিং নিশ্চিত করার পরামর্শ দেওয়া হচ্ছে। সরাসরি চেম্বার কাউন্টারে যোগাযোগ করে কোনো দালাল ছাড়াই সিরিয়াল নেওয়া যায়।",
+  },
+  {
+    question: "শুক্রবার ডাক্তার দেখানোর পর ডায়াগনস্টিক টেস্টে হেলথ ক্লাব মেম্বাররা কী সুবিধা পান?",
+    answer: "শুক্রবার ডাক্তারের প্রেসক্রিপশন অনুযায়ী প্রয়োজনীয় রক্ত পরীক্ষা, ডিজিটাল এক্স-রে, আল্ট্রাসনোগ্রাম বা ইসিজি টেস্টে ফেনী সদরের পার্টনার ডায়াগনস্টিক সেন্টারগুলোতে হেলথ ক্লাব মেম্বাররা ১০% থেকে ৩০% পর্যন্ত তাৎক্ষণিক ছাড় সুবিধা পান।",
+  },
+  {
+    question: "শুক্রবার ডাক্তার দেখাতে আসার সময় রোগীর কী কী প্রস্তুতি থাকা দরকার?",
+    answer: "রোগীর পূর্বের প্রেসক্রিপশন, নিয়মিত সেবন করা ওষুধের তালিকা এবং পূর্ববর্তী সকল মেডিকেল রিপোর্ট সাথে নিয়ে আসতে হবে। চেম্বার শুরু হওয়ার অন্তত ২০-৩০ মিনিট পূর্বে উপস্থিত হয়ে টোকেন সংগ্রহ করার পরামর্শ দেওয়া হচ্ছে।",
+  },
+  {
+    question: "ছুটির দিনে জরুরি পরিস্থিতিতে কি শুক্রবারের আউটডোর চেম্বারের অপেক্ষা করা যাবে?",
+    answer: "না, তীব্র শ্বাসকষ্ট, হঠাৎ বুক ব্যথা, স্ট্রোক বা আশঙ্কাজনক অবস্থায় আউটডোর চেম্বারের অপেক্ষা না করে রোগীকে তাৎক্ষণিকভাবে ২৫০ শয্যা বিশিষ্ট জেনারেল হাসপাতাল, ফেনী (সদর হাসপাতাল)-এর জরুরি বিভাগ অথবা নিকটস্থ হাসপাতালের জরুরি ইউনিটে নিয়ে যেতে হবে।",
+  },
+];
+
+/**
+ * Builds Schema.org JSON-LD for the Friday Specialist Consultants Directory (/consultants/friday)
+ */
+export function generateFridayConsultantsJsonLd(options: {
+  pageUrl: string;
+  doctors: Doctor[];
+  faqItems?: ConsultantFaqItem[];
+}): Record<string, unknown>[] {
+  const { pageUrl, doctors, faqItems = DEFAULT_FRIDAY_CONSULTANTS_FAQS } = options;
+
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalWebPage", "CollectionPage"],
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "ফেনী শুক্রবার বিশেষজ্ঞ ডাক্তার তালিকা ও চেম্বার শিডিউল ২০২৬",
+      description: "ফেনী সদর ও ঢাকা-চট্টগ্রামের শীর্ষ ভিজিটিং প্রফেসর এবং বিশেষজ্ঞ চিকিৎসকদের শুক্রবারের চেম্বার শিডিউল, ভিজিট ফি ও সরাসরি সিরিয়াল হটলাইন।",
+      inLanguage: ["bn-BD", "en-US"],
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: [
+          "#friday-intro-bluf",
+          ".geo-answer-capsule",
+          ".faq-answer",
+          "#friday-heading",
+        ],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "হোম (Home)", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "বিশেষজ্ঞ ডাক্তার (Specialist Doctors)", item: `${SITE_URL}/consultants` },
+        { "@type": "ListItem", position: 3, name: "শুক্রবার বিশেষজ্ঞ ডাক্তার (Friday Specialists)", item: pageUrl },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Friday Specialist Doctors in Feni",
+      itemListElement: doctors.slice(0, 25).map((doc, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
+        url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
+      })),
+    },
+  ];
+}

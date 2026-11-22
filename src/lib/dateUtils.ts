@@ -236,6 +236,19 @@ export function getDoctorDayFilterLabel(filter: DoctorDayFilter, todayNameBn?: s
   return found ? found.nameBn : "সকল দিন";
 }
 
+const CONVERSATIONAL_DAY_STOPWORDS_REGEX =
+  /(?:^|\s)(?:কোন|কে|কারা|কোনো|ডাক্তার(?:গণ|দের|রা)?|doctor[s]?|বিশেষজ্ঞ(?:গণ)?|স্পেশালিস্ট|specialist[s]?|তালিকা|list|বসেন|বসবেন|বসে|বসা|আছেন|থাকেন|পাব|পাওয়া\s*যাবে|খোলা|খোলা\s*আছে|চেম্বার|chamber[s]?|ফেনী(?:তে)?|feni)(?:\s|$)/gi;
+
+function cleanConversationalDayQuery(raw: string): string {
+  let cleaned = raw;
+  let prev = "";
+  while (cleaned !== prev) {
+    prev = cleaned;
+    cleaned = cleaned.replace(CONVERSATIONAL_DAY_STOPWORDS_REGEX, " ").replace(/\s+/g, " ").trim();
+  }
+  return cleaned;
+}
+
 /**
  * Detects if a search query contains day-of-week or today intent (e.g. "শুক্রবার ডাক্তার", "আজকের মেডিসিন")
  * and extracts the detected DoctorDayFilter along with the stripped query string.
@@ -252,14 +265,16 @@ export function extractDoctorDayIntent(query: string): {
   // 1. Check today intent
   const todayRegex = /(?:^|\s)(আজকের|আজকে|আজ|today)(?:\s|$)/gi;
   if (todayRegex.test(trimmed)) {
-    const cleaned = trimmed.replace(todayRegex, " ").replace(/\s+/g, " ").trim();
+    const rawCleaned = trimmed.replace(todayRegex, " ").replace(/\s+/g, " ").trim();
+    const cleaned = cleanConversationalDayQuery(rawCleaned);
     return { detectedDay: "today", cleanedQuery: cleaned };
   }
 
   // 2. Check Friday intent (high local search volume: "শুক্রবার", "শুক্রবারের", "শুক্রবার বসা", "friday")
   const fridayRegex = /(?:^|\s)(শুক্রবার(?:ের)?|শুক্র|friday|fri)(?:\s|$)/gi;
   if (fridayRegex.test(trimmed)) {
-    const cleaned = trimmed.replace(fridayRegex, " ").replace(/\s+/g, " ").trim();
+    const rawCleaned = trimmed.replace(fridayRegex, " ").replace(/\s+/g, " ").trim();
+    const cleaned = cleanConversationalDayQuery(rawCleaned);
     return { detectedDay: 5, cleanedQuery: cleaned };
   }
 
@@ -269,7 +284,8 @@ export function extractDoctorDayIntent(query: string): {
     for (const alias of day.aliases) {
       const dayRegex = new RegExp(`(?:^|\\s)(${alias}(?:ের)?)(?:\\s|$)`, "gi");
       if (dayRegex.test(trimmed)) {
-        const cleaned = trimmed.replace(dayRegex, " ").replace(/\s+/g, " ").trim();
+        const rawCleaned = trimmed.replace(dayRegex, " ").replace(/\s+/g, " ").trim();
+        const cleaned = cleanConversationalDayQuery(rawCleaned);
         return { detectedDay: day.index as 0 | 1 | 2 | 3 | 4 | 5 | 6, cleanedQuery: cleaned };
       }
     }

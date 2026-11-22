@@ -1,5 +1,7 @@
 import { Doctor } from "@/services/db";
 import { CLINICAL_FOCUS_MAP, DEPT_LABEL_MAP } from "@/components/consultants/consultantData";
+import { isDoctorFridaySpecialist } from "@/lib/doctorChamberUtils";
+import { isDoctorAvailableToday, getBangladeshDayInfo } from "@/lib/doctorAvailability";
 
 export interface DoctorFaqItem {
   question: string;
@@ -50,11 +52,26 @@ export function generateDoctorProfileFaqs(doctor: Doctor): DoctorFaqItem[] {
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
   const roomText = doctor.roomNo ? ` (রুম নং: ${doctor.roomNo.trim()})` : "";
   const symptomGuidance = DEPT_SYMPTOM_MAP[doctor.department] || clinicalFocus.bn;
+  const todayInfo = getBangladeshDayInfo();
+  const sitsOnFriday = isDoctorFridaySpecialist(doctor);
+  const isOpenToday = isDoctorAvailableToday(doctor);
 
   return [
     {
       question: `ফেনীতে ${cleanName}-এর চেম্বার কোথায় এবং রোগী দেখার সময় কখন?`,
       answer: `${cleanName}-এর নিয়মিত চেম্বার হলো ${doctor.chamberName}, ${doctor.chamberAddress}${roomText}। রোগী দেখার সময়সূচী: ${doctor.visitingDays} (${doctor.visitingHours})। চেম্বারে সরাসরি সিরিয়াল নিতে কল করুন: ${doctor.serialPhone}।`,
+    },
+    {
+      question: `${cleanName} কি শুক্রবার বা ছুটির দিনে ফেনীতে চেম্বার করেন?`,
+      answer: sitsOnFriday
+        ? `হ্যাঁ, ${cleanName} শুক্রবার ও সরকারি ছুটির দিনে ফেনীতে বিশেষজ্ঞ চেম্বার পরিচালনা করেন। চেম্বার: ${doctor.chamberName}। শুক্রবারের সিরিয়াল ও বিস্তারিত শিডিউলের জন্য কল করুন: ${doctor.serialPhone}।`
+        : `না, সাধারণত শুক্রবারে ${cleanName}-এর নিয়মিত চেম্বার বন্ধ থাকে। তিনি সপ্তাহে অন্যান্য নির্ধারিত দিনে রোগী দেখেন (${doctor.visitingDays || "যোগাযোগ সাপেক্ষে"})। পরবর্তী সিরিয়ালের জন্য যোগাযোগ করুন: ${doctor.serialPhone}।`,
+    },
+    {
+      question: `আজকে কি ফেনীতে ${cleanName}-এর চেম্বার খোলা আছে?`,
+      answer: isOpenToday
+        ? `হ্যাঁ, সাপ্তাহিক শিডিউল অনুযায়ী আজকে (${todayInfo.nameBn}) ফেনীতে ${cleanName}-এর চেম্বার খোলা রয়েছে। চেম্বার: ${doctor.chamberName}, ${doctor.chamberAddress}। রোগী দেখার সময়: ${doctor.visitingHours}। সিরিয়ালের জন্য সরাসরি কল করুন: ${doctor.serialPhone}।`
+        : `আজকে (${todayInfo.nameBn}) ${cleanName}-এর নিয়মিত চেম্বার নেই বা বন্ধ থাকতে পারে। তাঁর নিয়মিত রোগী দেখার দিনসমূহ: ${doctor.visitingDays || "যোগাযোগ সাপেক্ষে"} (${doctor.visitingHours})। পরবর্তী কার্যদিবসের সিরিয়াল নিতে সরাসরি কল করুন: ${doctor.serialPhone}।`,
     },
     {
       question: `${cleanName}-এর সিরিয়াল বা অ্যাপয়েন্টমেন্ট কীভাবে বুক করবেন?`,

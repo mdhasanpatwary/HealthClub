@@ -172,6 +172,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/emergency/blood-donors",
     "/emergency/blood-donors/register",
     "/consultants",
+    "/consultants/friday",
     "/symptoms",
     "/tests",
     "/tools/test-calculator",

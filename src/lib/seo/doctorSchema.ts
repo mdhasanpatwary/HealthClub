@@ -12,10 +12,10 @@ import {
 } from "./medicalEntityGraph";
 import { generateDoctorSeoAliases } from "./doctorTransliteration";
 import {
-  parseDaysToSchemaDays,
   formatBangladeshiPhoneIntl,
   extractBmdcRegistrationNumber,
-  parseVisitingHoursToTimes,
+  buildDoctorOpeningHoursSpecifications,
+  buildDoctorSpecialOpeningHours,
 } from "./doctorSchemaHelpers";
 import type { DoctorRatingStats } from "./doctorRatingUtils";
 
@@ -67,9 +67,9 @@ export function generateDoctorJsonLd(
   const numericFeeMatch = doctor.consultationFee?.match(/(\d+[\d,]*)/);
   const numericFee = numericFeeMatch ? numericFeeMatch[1].replace(/,/g, "") : undefined;
 
-  // Parse opening hours specification
-  const schemaDays = parseDaysToSchemaDays(doctor.visitingDays);
-  const { opens, closes } = parseVisitingHoursToTimes(doctor.visitingHours);
+  // Parse opening hours specification across all chambers (TODO-617)
+  const openingHoursSpecs = buildDoctorOpeningHoursSpecifications(doctor);
+  const specialHoursSpec = buildDoctorSpecialOpeningHours(doctor);
 
   // Format rich street address with room number and chamber building
   const chamberBuilding = doctor.chamberName ? doctor.chamberName.trim() : "";
@@ -248,16 +248,9 @@ export function generateDoctorJsonLd(
           ],
         }
       : {}),
-    // Opening Hours Specification (TODO-337)
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: schemaDays,
-        opens,
-        closes,
-        description: `${doctor.visitingDays} (${doctor.visitingHours})`,
-      },
-    ],
+    // Opening Hours Specification synchronized across all chambers (TODO-337, TODO-617)
+    openingHoursSpecification: openingHoursSpecs,
+    ...(specialHoursSpec ? { specialOpeningHoursSpecification: specialHoursSpec } : {}),
     // Available Medical Consultation Service & Pricing Offer
     availableService: [
       {

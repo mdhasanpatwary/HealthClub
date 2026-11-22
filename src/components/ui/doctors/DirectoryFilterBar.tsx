@@ -41,6 +41,7 @@ interface DirectoryFilterBarProps {
   onResetAll: () => void;
   isDepartmentPage?: boolean;
   isLocationPage?: boolean;
+  isFridayPage?: boolean;
 }
 
 export function DirectoryFilterBar({
@@ -65,6 +66,7 @@ export function DirectoryFilterBar({
   totalFilteredCount,
   onResetAll,
   isDepartmentPage = false,
+  isFridayPage = false,
 }: DirectoryFilterBarProps) {
   const [isDeptModalOpen, setIsDeptModalOpen] = useState(false);
   const [activeFilterTab, setActiveFilterTab] = useState<"dept" | "upazila" | "day">(
@@ -117,38 +119,71 @@ export function DirectoryFilterBar({
             )}
           </div>
 
-          {/* Real-time "Available Today" Switch Button */}
-          <button
-            type="button"
-            onClick={onToggleAvailableToday}
-            aria-pressed={isAvailableTodayOnly}
-            className={`flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
-              isAvailableTodayOnly
-                ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-500/30"
-                : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
-            }`}
-          >
-            {isAvailableTodayOnly ? (
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-              </span>
-            ) : (
-              <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
-            )}
-            <span>আজ ({todayNameBn}) চেম্বার খোলা</span>
-            {availableTodayCount > 0 && (
-              <span
-                className={`text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold ${
-                  isAvailableTodayOnly
-                    ? "bg-white/20 text-white"
-                    : "bg-background text-muted-foreground border border-border/60"
+          {/* Quick Real-Time Chamber Availability Action Group (TODO-617) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none shrink-0">
+            {/* Real-time "Available Today" Switch Button */}
+            <button
+              type="button"
+              onClick={onToggleAvailableToday}
+              aria-pressed={isAvailableTodayOnly}
+              title={`আজ (${todayNameBn}) ফেনীতে চেম্বার খোলা রয়েছে এমন ডাক্তারগণ`}
+              className={`flex items-center justify-center gap-2 px-3.5 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+                isAvailableTodayOnly
+                  ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-500/30"
+                  : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
+              }`}
+            >
+              {isAvailableTodayOnly ? (
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                </span>
+              ) : (
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              )}
+              <span>আজকে চেম্বার খোলা</span>
+              {availableTodayCount > 0 && (
+                <span
+                  className={`text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold ${
+                    isAvailableTodayOnly
+                      ? "bg-white/20 text-white"
+                      : "bg-background text-muted-foreground border border-border/60"
+                  }`}
+                >
+                  {toBanglaNums(availableTodayCount)}
+                </span>
+              )}
+            </button>
+
+            {/* Friday Specialist Quick Filter Tab (TODO-617) */}
+            {onSelectDay && (
+              <Link
+                href={isFridayPage || selectedDay === 5 ? "/consultants" : "/consultants/friday"}
+                prefetch={false}
+                aria-pressed={selectedDay === 5}
+                title="ফেনীতে শুক্রবার চেম্বারে বসা চিকিৎসক ও ঢাকা-চট্টগ্রামের ভিজিটিং প্রফেসর তালিকা"
+                className={`flex items-center justify-center gap-1.5 px-3.5 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+                  selectedDay === 5
+                    ? "bg-primary text-white shadow-md ring-2 ring-primary/30"
+                    : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
                 }`}
               >
-                {toBanglaNums(availableTodayCount)}
-              </span>
+                <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                <span>শুক্রবার বিশেষজ্ঞ</span>
+                {dayCounts && (dayCounts["5"] || 0) > 0 && (
+                  <span
+                    className={`text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold ${
+                      selectedDay === 5
+                        ? "bg-white/20 text-white"
+                        : "bg-background text-muted-foreground border border-border/60"
+                    }`}
+                  >
+                    {toBanglaNums(dayCounts["5"])}
+                  </span>
+                )}
+              </Link>
             )}
-          </button>
+          </div>
         </div>
 
         {/* Quick Symptom Suggestion Chips */}
@@ -191,6 +226,7 @@ export function DirectoryFilterBar({
         onSelectDay={onSelectDay}
         dayCounts={dayCounts}
         todayDayIndex={todayDayIndex}
+        isFridayPage={isFridayPage}
         onOpenDeptModal={() => setIsDeptModalOpen(true)}
       />
 
@@ -219,14 +255,25 @@ export function DirectoryFilterBar({
           {selectedDay !== undefined && onSelectDay && selectedDay !== "all" ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold">
               <span>{`দিন: ${getDoctorDayFilterLabel(selectedDay, todayNameBn)}`}</span>
-              <button
-                type="button"
-                onClick={() => onSelectDay("all")}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear day filter"
-              >
-                <X className="h-3 w-3" />
-              </button>
+              {isFridayPage ? (
+                <Link
+                  href="/consultants"
+                  prefetch={false}
+                  className="hover:text-foreground cursor-pointer"
+                  aria-label="Clear day filter"
+                >
+                  <X className="h-3 w-3" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSelectDay("all")}
+                  className="hover:text-foreground cursor-pointer"
+                  aria-label="Clear day filter"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
             </span>
           ) : isAvailableTodayOnly ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold">

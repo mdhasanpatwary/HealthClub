@@ -1,3 +1,5 @@
+import { isAvailableOnDay } from "./doctorAvailability";
+
 export interface DoctorChamberItem {
   id?: string;
   chamberName: string;
@@ -219,3 +221,66 @@ export function parseChamberPhones(phoneStr?: string | null): string[] {
 
   return uniquePhones;
 }
+
+/**
+ * Checks whether a single chamber item is open on a given Bangladesh day index (0=Sun, 6=Sat).
+ */
+export function isChamberOpenOnDay(
+  chamber: DoctorChamberItem,
+  dayIndex: number
+): boolean {
+  if (!chamber.visitingDays || !chamber.visitingDays.trim()) return true;
+  // Dynamic import-free inline check using day matching logic
+  return isAvailableOnDay(chamber.visitingDays, dayIndex);
+}
+
+/**
+ * Checks whether a doctor has any chamber open on Friday (day index 5).
+ * Inspects all chambers from getDoctorChambers(doctor) as well as root visitingDays.
+ */
+export function isDoctorFridaySpecialist(
+  doctor?: DoctorChamberSource | null
+): boolean {
+  if (!doctor) return false;
+  const chambers = getDoctorChambers(doctor);
+  if (chambers.length > 0) {
+    return chambers.some((c) => isAvailableOnDay(c.visitingDays, 5));
+  }
+  return isAvailableOnDay(doctor.visitingDays, 5);
+}
+
+/**
+ * Returns all active chamber day-of-week indices (0-6) where the doctor has at least one scheduled chamber.
+ */
+export function getDoctorChamberDayIndices(
+  doctor?: DoctorChamberSource | null
+): number[] {
+  if (!doctor) return [];
+  const chambers = getDoctorChambers(doctor);
+  const activeDays = new Set<number>();
+
+  for (let d = 0; d < 7; d++) {
+    if (chambers.length > 0) {
+      if (chambers.some((c) => isAvailableOnDay(c.visitingDays, d))) {
+        activeDays.add(d);
+      }
+    } else if (isAvailableOnDay(doctor.visitingDays, d)) {
+      activeDays.add(d);
+    }
+  }
+
+  return Array.from(activeDays).sort((a, b) => a - b);
+}
+
+/**
+ * Returns all chambers of a doctor that are open on a specific day-of-week index.
+ */
+export function getDoctorOpenChambersOnDay(
+  doctor: DoctorChamberSource | null | undefined,
+  dayIndex: number
+): DoctorChamberItem[] {
+  if (!doctor) return [];
+  const chambers = getDoctorChambers(doctor);
+  return chambers.filter((c) => isAvailableOnDay(c.visitingDays, dayIndex));
+}
+

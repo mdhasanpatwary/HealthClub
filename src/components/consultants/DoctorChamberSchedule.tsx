@@ -20,6 +20,7 @@ import {
   type DoctorChamberItem,
 } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
+import { isAvailableOnDay } from "@/lib/doctorAvailability";
 import { trackCallClick } from "@/lib/callTracking";
 import { useCallRouting } from "@/context/CallRoutingContext";
 
@@ -128,6 +129,8 @@ function ChamberScheduleItem({
   const { isEnabled, hotline, resolveDialable } = useCallRouting();
   const phoneNumbers = parseChamberPhones(chamber.serialPhone);
   const displayPhones = isEnabled ? [hotline] : phoneNumbers;
+  const isChamberToday = isAvailableOnDay(chamber.visitingDays);
+  const isChamberFriday = isAvailableOnDay(chamber.visitingDays, 5);
 
   return (
     <div
@@ -149,6 +152,17 @@ function ChamberScheduleItem({
               {isMultiChamber && (
                 <span className="text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-lg">
                   চেম্বার {toBanglaNums(index + 1)}
+                </span>
+              )}
+              {isChamberToday && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>আজ রোগী দেখেন</span>
+                </span>
+              )}
+              {isChamberFriday && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary dark:text-emerald-400 bg-primary/10 border border-primary/25 px-2 py-0.5 rounded-full">
+                  <span>শুক্রবার চেম্বার</span>
                 </span>
               )}
             </div>

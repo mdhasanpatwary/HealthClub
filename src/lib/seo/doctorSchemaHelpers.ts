@@ -1,3 +1,6 @@
+import { Doctor } from "@/services/db";
+import { getDoctorChambers } from "@/lib/doctorChamberUtils";
+
 export type SchemaDayOfWeek =
   | "Monday"
   | "Tuesday"
@@ -136,3 +139,75 @@ export function parseVisitingHoursToTimes(visitingHours?: string): { opens: stri
 
   return { opens: "16:00", closes: "20:00" };
 }
+
+export interface DoctorOpeningHoursNode {
+  "@type": "OpeningHoursSpecification";
+  dayOfWeek: SchemaDayOfWeek[];
+  opens: string;
+  closes: string;
+  description: string;
+}
+
+/**
+ * Builds synchronized Schema.org OpeningHoursSpecification nodes across ALL chambers of a doctor.
+ * Accurately extracts Friday availability, everyday schedules, and multi-chamber visiting hours
+ * for voice assistant and conversational AI engine citations.
+ */
+export function buildDoctorOpeningHoursSpecifications(
+  doctor: Pick<Doctor, "chamberName" | "visitingDays" | "visitingHours" | "roomNo"> & {
+    chambers?: unknown;
+    notice?: string | null;
+  }
+): DoctorOpeningHoursNode[] {
+  const chambers = getDoctorChambers(doctor);
+
+  if (chambers.length === 0) {
+    const schemaDays = parseDaysToSchemaDays(doctor.visitingDays);
+    const { opens, closes } = parseVisitingHoursToTimes(doctor.visitingHours);
+    return [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: schemaDays,
+        opens,
+        closes,
+        description: `${doctor.chamberName || "চেম্বার"}: ${doctor.visitingDays || "শনিবার থেকে বৃহস্পতিবার"} (${doctor.visitingHours || "বিকাল ৪টা - রাত ৮টা"})`,
+      },
+    ];
+  }
+
+  return chambers.map((ch, idx) => {
+    const schemaDays = parseDaysToSchemaDays(ch.visitingDays);
+    const { opens, closes } = parseVisitingHoursToTimes(ch.visitingHours);
+    const title = chambers.length > 1 ? `চেম্বার ${idx + 1} (${ch.chamberName})` : ch.chamberName;
+    const roomStr = ch.roomNo ? ` - রুম: ${ch.roomNo}` : "";
+    return {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: schemaDays,
+      opens,
+      closes,
+      description: `${title}: ${ch.visitingDays || "যোগাযোগ সাপেক্ষে"} (${ch.visitingHours || "সিরিয়ালে জানানো হবে"})${roomStr}`,
+    };
+  });
+}
+
+/**
+ * Builds Schema.org SpecialOpeningHoursSpecification if doctor is on leave.
+ */
+export function buildDoctorSpecialOpeningHours(
+  doctor: Pick<Doctor, "onLeaveUntil">
+): Record<string, unknown> | null {
+  if (!doctor.onLeaveUntil) return null;
+  const rawDate = typeof doctor.onLeaveUntil === "string"
+    ? doctor.onLeaveUntil.slice(0, 10)
+    : "";
+  if (!rawDate) return null;
+
+  return {
+    "@type": "OpeningHoursSpecification",
+    validThrough: rawDate,
+    opens: "00:00",
+    closes: "00:00",
+    description: `ছুটিতে আছেন (${rawDate} পর্যন্ত চেম্বার বন্ধ)`,
+  };
+}
+
