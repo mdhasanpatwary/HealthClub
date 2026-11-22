@@ -405,6 +405,11 @@ html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
   contain-intrinsic-size: auto 600px;
 }
 
+/* AdSense CLS Shielding & Layout Containment */
+.adsense-wrapper {
+  contain: layout;
+}
+
 /* Custom Range Slider */
 .range-slider {
   -webkit-appearance: none;

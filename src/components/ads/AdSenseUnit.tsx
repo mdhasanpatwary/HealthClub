@@ -64,6 +64,23 @@ export default function AdSenseUnit({
 
   const resolvedSlotId = slotId || defaultSlotId;
 
+  // Adaptive CLS-shielding min-height based on format prop & viewport
+  const getAdaptiveHeightClass = () => {
+    switch (format) {
+      case "horizontal":
+        return "min-h-[100px] sm:min-h-[90px]";
+      case "rectangle":
+        return "min-h-[250px] sm:min-h-[280px]";
+      case "vertical":
+        return "min-h-[250px] sm:min-h-[600px]";
+      case "fluid":
+      case "auto":
+      default:
+        // In-article and auto responsive units reserve 250px on mobile and 280px on desktop
+        return "min-h-[250px] sm:min-h-[280px]";
+    }
+  };
+
   useEffect(() => {
     // Only execute on client once per component mount
     if (typeof window === "undefined" || pushedRef.current) return;
@@ -90,7 +107,7 @@ export default function AdSenseUnit({
   return (
     <aside
       aria-label={label}
-      className={`adsense-wrapper my-6 flex flex-col items-center justify-center overflow-hidden w-full ${className}`}
+      className={`adsense-wrapper my-6 flex flex-col items-center justify-center overflow-hidden w-full ${getAdaptiveHeightClass()} ${className}`}
     >
       <div className="w-full text-center mb-1">
         <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60 select-none">
@@ -102,7 +119,7 @@ export default function AdSenseUnit({
         className="adsbygoogle"
         style={{
           display: "block",
-          minHeight: "90px",
+          minHeight: format === "horizontal" ? "90px" : "250px",
           width: "100%",
           textAlign: "center",
           ...style,

@@ -178,9 +178,9 @@
   - **Files**: `src/app/blog/components/BlogPostDetailView.tsx`, `src/app/blog/components/BlogInArticleAd.tsx`, `src/app/blog/components/BlogMedicalDisclaimer.tsx`, `src/components/ads/AdSenseUnit.tsx`
   - **Details**: Implemented intelligent in-article responsive AdSense slot injection across all long-form medical blog guides where 90%+ of mobile reading time occurs. Created `<BlogInArticleAd />` embedding fluid in-article AdSense units (`data-ad-layout="in-article"`, `format="fluid"`, "বিজ্ঞাপন" disclosure label). Injected Slot 1 immediately following the 2nd H2 question heading (after Chamber Hubs in doctor guides, and after In-Depth Reviews in diagnostic/hospital guides) and Slot 2 following the 5th H2 question heading (after the Selection Guide & Overview context). Extracted `<BlogMedicalDisclaimer />` keeping `BlogPostDetailView.tsx` strictly at 481 lines (<500 limit). Verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
 
-- [ ] **TODO-627**: **AdSense Cumulative Layout Shift (CLS) Shielding & Adaptive Container Heights**
-  - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`
-  - **Details**: Upgrade `<AdSenseUnit />` wrapper with responsive, adaptive min-height containers (e.g. `min-h-[250px]` on mobile screens and `min-h-[90px]` / `min-h-[280px]` on desktop based on format prop). Prevents sudden content jumps when ads hydrate, preserving zero Cumulative Layout Shift (CLS <= 0.01) for Google Core Web Vitals.
+- [x] **TODO-627**: **AdSense Cumulative Layout Shift (CLS) Shielding & Adaptive Container Heights**
+  - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`, `src/app/blog/components/BlogInArticleAd.tsx`
+  - **Details**: Upgraded `<AdSenseUnit />` and `<BlogInArticleAd />` with adaptive min-height containers (`min-h-[250px] sm:min-h-[280px]` for in-article/auto units, `min-h-[100px] sm:min-h-[90px]` for horizontal banners, and `min-h-[250px] sm:min-h-[600px]` for vertical units) and applied CSS layout containment (`contain: layout;` on `.adsense-wrapper` in `globals.css`). Eliminates unexpected content jumps during async AdSense script hydration, strictly preserving zero Cumulative Layout Shift (CLS <= 0.01) for Google Core Web Vitals. Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and all files strictly <500 lines.
 
 - [ ] **TODO-628**: **Third-Party Script Loading Optimization & Conditional News Reader Deferral**
   - **Files**: `src/app/layout.tsx`
