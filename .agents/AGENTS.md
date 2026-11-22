@@ -94,6 +94,7 @@ All agents and developers MUST strictly enforce these four resource pillars in E
 - **Zero Vercel Image Transformation (`images.unoptimized: true`)**:
   - Keep `images.unoptimized: true` in `next.config.ts`. Remote images must load directly from external CDNs (Supabase Storage, Unsplash) using compressed WebP/AVIF formats.
   - Never serve binary files, large base64 strings, or PDFs through Next.js Server Components or serverless function responses.
+  - **Strict Partner Asset Size Budgets**: All static partner hospital and facility images in `public/images/partners/` must be 100% compressed WebP format (<=30KB for logos/cards, <=60KB for full facility banners). Strictly 0 uncompressed JPEG or PNG files allowed.
 - **Service Worker (PWA) Fetch Boundaries**:
   - Keep `cacheOnNavigation: false` in Serwist/PWA config. Precache patterns (`globPublicPatterns`) must strictly include only essential branding shell assets (favicons, logos). Never precache full HTML routes or remote CDN media in SW.
 

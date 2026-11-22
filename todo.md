@@ -166,9 +166,9 @@
   - **Files**: `public/logo/v_logo_transparent.png`, `public/logo/v_logo_horizontal_transparent.png`, `public/logo/v_logo_icon_transparent.png`, `scripts/compress_og.js`, `scripts/og_template.html`
   - **Details**: Safely purged 1.16 MB of unreferenced legacy branding PNG files from `public/logo/` (`v_logo_transparent.png` [536KB], `v_logo_horizontal_transparent.png` [364KB], `v_logo_icon_transparent.png` [265KB]). Updated generator scripts (`compress_og.js` and `og_template.html`) to reference the modern, standard 11KB WebP branding assets (`public/images/member-card-logo.webp` and `public/images/health-club-logo.webp`). Reduces static deployment size, saves Git repository storage, eliminates stale CDN asset serving, and verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
 
-- [ ] **TODO-625**: **Partner Images WebP Conversion & Asset Optimization**
-  - **Files**: `public/images/partners/ddlab.jpg`
-  - **Details**: Convert legacy 142KB uncompressed JPEG (`ddlab.jpg`) to a modern compressed WebP format (<=25KB), update references in database seed/code, and establish strict image size budgets for all partner hospital assets.
+- [x] **TODO-625**: **Partner Images WebP Conversion & Asset Optimization**
+  - **Files**: `public/images/partners/ddlab.jpg`, `public/images/partners/ddlab.webp`, `public/images/partners/dd-lab.webp`, `AGENTS.md`, `.agents/AGENTS.md`
+  - **Details**: Converted legacy 142KB uncompressed JPEG (`ddlab.jpg`) to a high-efficiency 6.9KB WebP format (<=25KB budget, 95% byte reduction) resized cleanly to 800x800. Synchronized both `ddlab.webp` and `dd-lab.webp` aliases, purged the 142KB legacy JPEG from disk, and codified a strict local asset size budget across `AGENTS.md` and `.agents/AGENTS.md` requiring all static partner images in `public/images/partners/` to be 100% WebP with <=30KB logo and <=60KB banner limits. Verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
 
 ---
 
