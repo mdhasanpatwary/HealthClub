@@ -340,6 +340,16 @@ const rawStaticRedirects: NextRedirectList = [
   },
   // Consolidated admin & partner dashboard routes
   {
+    source: "/profile",
+    destination: "/dashboard?tab=profile",
+    permanent: false,
+  },
+  {
+    source: "/profile/:path*",
+    destination: "/dashboard?tab=profile",
+    permanent: false,
+  },
+  {
     source: "/admin/blog",
     destination: "/admin/blogs",
     permanent: true,

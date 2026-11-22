@@ -75,6 +75,11 @@ export async function proxy(req: NextRequest) {
         return NextResponse.redirect(new URL("/partner/dashboard", req.nextUrl));
       }
 
+      // Direct profile access to dashboard profile tab
+      if (matchRoute(path, "/profile")) {
+        return NextResponse.redirect(new URL("/dashboard?tab=profile", req.nextUrl));
+      }
+
       // 2. Only partners and partner staff can access partner routes
       const isPartnerRoute = partnerRoutes.some((r) => matchRoute(path, r));
       if (isPartnerRoute && session.role !== "partner" && session.role !== "partner_staff") {

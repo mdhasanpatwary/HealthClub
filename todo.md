@@ -154,9 +154,9 @@
 
 ## ⚡ Phase 67: Vercel Free-Tier Network & Fast Origin Transfer Safeguards (TODO-622 to TODO-625)
 
-- [ ] **TODO-622**: **Server-Side HTTP 307 Redirect for `/profile` & Route Registration Alignment**
-  - **Files**: `src/app/profile/page.tsx`, `next.config.ts`, `src/proxy.ts`
-  - **Details**: Replace client-side skeleton rendering and `useEffect` `router.replace` in `src/app/profile/page.tsx` with instant server-side HTTP 307 redirect (`redirect("/dashboard?tab=profile")`) or `redirects()` in `next.config.ts`. Eliminates client-side bundle download, saves HTML/RSC transfer bytes, and eliminates layout shifts on user navigation.
+- [x] **TODO-622**: **Server-Side HTTP 307 Redirect for `/profile` & Route Registration Alignment**
+  - **Files**: `src/app/profile/page.tsx`, `next.config.ts`, `src/lib/redirectRules.ts`, `src/proxy.ts`
+  - **Details**: Replaced client-side skeleton rendering and `useEffect` `router.replace` in `src/app/profile/page.tsx` with instant server-side HTTP 307 redirect (`redirect("/dashboard?tab=profile")`). Added `/profile` and `/profile/:path*` to `staticRedirects` in `src/lib/redirectRules.ts` and registered them under `privateNoStoreSources` in `next.config.ts` with `no-store` and `noindex, nofollow` headers. Updated `src/proxy.ts` to instantly route authenticated user requests for `/profile` to `/dashboard?tab=profile`. Eliminates client-side bundle download, saves HTML/RSC transfer bytes, eliminates layout shifts on user navigation, and verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and 100% successful production build (`npm run build`).
 
 - [ ] **TODO-623**: **Strict `<Link prefetch={false}>` Discipline Across Remaining Navigation Links**
   - **Files**: `src/app/emergency/components/EmergencyTabsNav.tsx`, `src/app/emergency/page.tsx`, `src/app/admin/calls/components/CallLeaderboardTable.tsx`, `src/app/admin/calls/components/CallTrackingClient.tsx`

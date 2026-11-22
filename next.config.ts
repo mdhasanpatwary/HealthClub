@@ -199,6 +199,8 @@ const nextConfig: NextConfig = {
       "/partner/:path*",
       "/dashboard",
       "/dashboard/:path*",
+      "/profile",
+      "/profile/:path*",
       "/login",
       "/login/:path*",
       "/register",
