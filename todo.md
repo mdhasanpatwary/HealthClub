@@ -142,13 +142,13 @@
 
 ## 🗄️ Phase 66: Database Query Lean Projections & Serverless Connection Pool Safeguards (TODO-620 to TODO-621)
 
-- [ ] **TODO-620**: **Database Connection Pooling & Serverless Connection Exhaustion Safeguards**
+- [x] **TODO-620**: **Database Connection Pooling & Serverless Connection Exhaustion Safeguards**
   - **Files**: `src/lib/prisma.ts`, `.env.example`, `src/services/db.ts`
-  - **Details**: Audit and tune Prisma connection pool settings for Next.js App Router serverless environments (`@prisma/adapter-pg` pool sizing, statement timeouts, idle reaper, and connection timeouts). Ensure strict adherence to PgBouncer transaction pooling (`port 6543`), verify zero connection leaks across high-frequency Server Actions and API endpoints, and safeguard Supabase PostgreSQL against connection pool exhaustion during search engine and AI crawler surges.
+  - **Details**: Audited and tuned Prisma connection pool settings for Next.js App Router serverless environments (`@prisma/adapter-pg` pool sizing with `min: 0`, `max: 2` in prod, `allowExitOnIdle: true`, statement and client query timeouts at 5s runtime / 60s build, lock timeout at 3s, idle in transaction timeout at 4s, idle timeout at 10s, max connection recycling `maxUses: 7500`, application name tagging, Supavisor auto-`pgbouncer=true` normalization, pool diagnostics `getDbPoolStatus()`, ping check `checkDbConnection()`, and retry pattern expansion). Verified strict PgBouncer transaction pooling (`port 6543`), updated `.env.example`, re-exported diagnostics through `src/services/db.ts`, and verified 0 TypeScript & ESLint errors.
 
-- [ ] **TODO-621**: **Selective Prisma Projection Audit & Over-Fetching Elimination**
-  - **Files**: `src/app/actions/productAdminActions.ts`, `src/lib/productFormat.ts`
-  - **Details**: Audit all `prisma.*.findMany` calls across Server Actions to enforce strict `select: { ... }` projections (e.g. replacing unprojected queries in `productAdminActions.ts` line 53 with lean DTO mappings). Prevents excessive database egress, reduces JSON payload serialization time, and eliminates memory bloat inside serverless function containers.
+- [x] **TODO-621**: **Selective Prisma Projection Audit & Over-Fetching Elimination**
+  - **Files**: `src/lib/productFormat.ts`, `src/app/actions/productAdminActions.ts`, `src/app/actions/productActions.ts`, `src/app/actions/medicineActions.ts`, `src/app/actions/blogAdminActions.ts`, `src/app/actions/blogAdminMappers.ts`
+  - **Details**: Audited all `prisma.*.findMany` calls across Server Actions to eliminate over-fetching and enforce strict `select: { ... }` projections. Created `src/lib/productFormat.ts` defining `PRODUCT_FULL_SELECT_FIELDS`, `PRODUCT_CARD_SELECT_FIELDS`, `PRODUCT_SLUG_SELECT_FIELDS`, and type-safe `formatProductRecord` / `formatProductCardItem` mappers. Replaced unprojected queries in `productAdminActions.ts` and `productActions.ts`, applied `MEDICINE_FULL_SELECT_FIELDS` to related medicines and single slug lookups in `medicineActions.ts`, and applied `BLOG_FULL_SELECT_FIELDS` to admin blog queries in `blogAdminActions.ts`. Verified 0 unprojected `findMany` calls remaining across all Server Actions, all files strictly <500 lines, 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and successful production build (`npm run build`).
 
 ---
 

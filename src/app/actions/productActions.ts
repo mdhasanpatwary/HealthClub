@@ -5,62 +5,13 @@ import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import { withMemoryCache } from "@/lib/memoryCache";
 import { ProductItem, PRODUCTS_CACHE_TAG } from "@/lib/validations/product";
-
-function mapProductRow(p: {
-  id: string;
-  slug: string;
-  nameBn: string;
-  nameEn: string;
-  price: number;
-  regularPrice: number | null;
-  discountBadge: string | null;
-  category: string;
-  categoryBn: string | null;
-  descriptionBn: string;
-  descriptionEn: string | null;
-  featuresBn: unknown;
-  imageUrl: string;
-  inStock: boolean;
-  featured: boolean;
-  isActive: boolean;
-  order: number;
-  createdAt: Date;
-  updatedAt: Date;
-}): ProductItem {
-  let features: string[] | null = null;
-  if (Array.isArray(p.featuresBn)) {
-    features = p.featuresBn.map((f) => String(f));
-  } else if (typeof p.featuresBn === "string") {
-    try {
-      const parsed = JSON.parse(p.featuresBn);
-      if (Array.isArray(parsed)) features = parsed.map(String);
-    } catch {
-      features = null;
-    }
-  }
-
-  return {
-    id: p.id,
-    slug: p.slug,
-    nameBn: p.nameBn,
-    nameEn: p.nameEn,
-    price: p.price,
-    regularPrice: p.regularPrice,
-    discountBadge: p.discountBadge,
-    category: p.category,
-    categoryBn: p.categoryBn,
-    descriptionBn: p.descriptionBn,
-    descriptionEn: p.descriptionEn,
-    featuresBn: features,
-    imageUrl: p.imageUrl,
-    inStock: p.inStock,
-    featured: p.featured,
-    isActive: p.isActive ?? true,
-    order: p.order,
-    createdAt: p.createdAt.toISOString(),
-    updatedAt: p.updatedAt.toISOString(),
-  };
-}
+import {
+  PRODUCT_CARD_SELECT_FIELDS,
+  PRODUCT_FULL_SELECT_FIELDS,
+  PRODUCT_SLUG_SELECT_FIELDS,
+  formatProductRecord,
+  formatProductCardItem,
+} from "@/lib/productFormat";
 
 /**
  * Fallback helper to load local product backup data if DB is temporarily unreachable during build or cold starts.
@@ -116,26 +67,6 @@ async function getFallbackProductData(): Promise<ProductItem[]> {
   }
 }
 
-const PRODUCT_CARD_SELECT_FIELDS = {
-  id: true,
-  slug: true,
-  nameBn: true,
-  nameEn: true,
-  price: true,
-  regularPrice: true,
-  discountBadge: true,
-  category: true,
-  categoryBn: true,
-  descriptionBn: true,
-  imageUrl: true,
-  inStock: true,
-  featured: true,
-  isActive: true,
-  order: true,
-  createdAt: true,
-  updatedAt: true,
-} as const;
-
 const fetchCachedProducts = async () =>
   withMemoryCache(
     "all-shop-products-v7",
@@ -147,27 +78,7 @@ const fetchCachedProducts = async () =>
           orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
         });
         if (rows && rows.length > 0) {
-          return rows.map((p) => ({
-            id: p.id,
-            slug: p.slug,
-            nameBn: p.nameBn,
-            nameEn: p.nameEn,
-            price: p.price,
-            regularPrice: p.regularPrice,
-            discountBadge: p.discountBadge,
-            category: p.category,
-            categoryBn: p.categoryBn,
-            descriptionBn: p.descriptionBn || "",
-            descriptionEn: "",
-            featuresBn: [],
-            imageUrl: p.imageUrl,
-            inStock: p.inStock,
-            featured: p.featured,
-            isActive: p.isActive ?? true,
-            order: p.order,
-            createdAt: p.createdAt.toISOString(),
-            updatedAt: p.updatedAt.toISOString(),
-          }));
+          return rows.map(formatProductCardItem);
         }
       } catch (error) {
         logger.warn("[ProductActions] Failed to fetch products from DB, using backup JSON fallback:", error);
@@ -185,8 +96,9 @@ const fetchCachedProductBySlug = async (itemSlug: string) =>
       try {
         const row = await prisma.product.findFirst({
           where: { slug: itemSlug, isActive: true },
+          select: PRODUCT_FULL_SELECT_FIELDS,
         });
-        if (row) return mapProductRow(row);
+        if (row) return formatProductRecord(row);
       } catch (error) {
         logger.warn(`[ProductActions] Failed to fetch product with slug ${itemSlug} from DB, checking backup:`, error);
       }
@@ -251,7 +163,7 @@ export async function getAllProductSlugsAction(): Promise<{ slug: string; update
   try {
     const rows = await prisma.product.findMany({
       where: { isActive: true },
-      select: { slug: true, updatedAt: true, imageUrl: true },
+      select: PRODUCT_SLUG_SELECT_FIELDS,
       orderBy: { createdAt: "desc" },
     });
     if (rows && rows.length > 0) {

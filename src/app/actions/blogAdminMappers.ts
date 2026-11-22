@@ -24,6 +24,42 @@ export const BLOG_CARD_SELECT_FIELDS = {
   facilityLabelEn: true,
 } as const;
 
+export const BLOG_FULL_SELECT_FIELDS = {
+  id: true,
+  slug: true,
+  titleBn: true,
+  titleEn: true,
+  excerptBn: true,
+  excerptEn: true,
+  category: true,
+  categoryNameBn: true,
+  categoryNameEn: true,
+  publishedDate: true,
+  modifiedDate: true,
+  readTimeBn: true,
+  readTimeEn: true,
+  coverImage: true,
+  coverImageAlt: true,
+  author: true,
+  hospitalCount: true,
+  facilityCount: true,
+  facilityLabelBn: true,
+  facilityLabelEn: true,
+  keyHighlightsBn: true,
+  introParagraphsBn: true,
+  diagnosticComparisonTable: true,
+  diagnosticCenters: true,
+  diagnosticTestPricingBn: true,
+  bookingGuideBn: true,
+  selectionGuideBn: true,
+  faqs: true,
+  relatedSlugs: true,
+  metaKeywords: true,
+  tags: true,
+  contentPayload: true,
+  createdAt: true,
+} as const;
+
 export type DbCardRow = {
   slug: string;
   titleBn: string;

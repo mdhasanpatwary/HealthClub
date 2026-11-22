@@ -12,6 +12,10 @@ import {
   ProductItem,
   PRODUCTS_CACHE_TAG,
 } from "@/lib/validations/product";
+import {
+  PRODUCT_FULL_SELECT_FIELDS,
+  formatProductRecord,
+} from "@/lib/productFormat";
 
 async function verifyProductAdmin(): Promise<boolean> {
   const session = await getSessionUser();
@@ -51,46 +55,11 @@ export async function getAdminProductsAction(): Promise<ProductItem[]> {
 
   try {
     const rows = await prisma.product.findMany({
+      select: PRODUCT_FULL_SELECT_FIELDS,
       orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
     });
 
-    return rows.map((p) => {
-      let features: string[] | null = null;
-      if (Array.isArray(p.featuresBn)) {
-        features = p.featuresBn.map((f) => String(f));
-      } else if (typeof p.featuresBn === "string") {
-        try {
-          const parsed = JSON.parse(p.featuresBn);
-          if (Array.isArray(parsed)) {
-            features = parsed.map((f) => String(f));
-          }
-        } catch {
-          features = null;
-        }
-      }
-
-      return {
-        id: p.id,
-        slug: p.slug,
-        nameBn: p.nameBn,
-        nameEn: p.nameEn,
-        price: p.price,
-        regularPrice: p.regularPrice,
-        discountBadge: p.discountBadge,
-        category: p.category,
-        categoryBn: p.categoryBn,
-        descriptionBn: p.descriptionBn,
-        descriptionEn: p.descriptionEn,
-        featuresBn: features,
-        imageUrl: p.imageUrl,
-        inStock: p.inStock,
-        featured: p.featured,
-        isActive: p.isActive ?? true,
-        order: p.order,
-        createdAt: p.createdAt.toISOString(),
-        updatedAt: p.updatedAt.toISOString(),
-      };
-    });
+    return rows.map(formatProductRecord);
   } catch (error) {
     logger.error("Failed to fetch admin products:", error);
     return [];
@@ -144,33 +113,14 @@ export async function createProductAction(
         isActive: valid.isActive ?? true,
         order: valid.order,
       },
+      select: PRODUCT_FULL_SELECT_FIELDS,
     });
 
     revalidateProductCaches(created.slug);
 
     return {
       success: true,
-      product: {
-        id: created.id,
-        slug: created.slug,
-        nameBn: created.nameBn,
-        nameEn: created.nameEn,
-        price: created.price,
-        regularPrice: created.regularPrice,
-        discountBadge: created.discountBadge,
-        category: created.category,
-        categoryBn: created.categoryBn,
-        descriptionBn: created.descriptionBn,
-        descriptionEn: created.descriptionEn,
-        featuresBn: Array.isArray(created.featuresBn) ? created.featuresBn.map(String) : null,
-        imageUrl: created.imageUrl,
-        inStock: created.inStock,
-        featured: created.featured,
-        isActive: created.isActive,
-        order: created.order,
-        createdAt: created.createdAt.toISOString(),
-        updatedAt: created.updatedAt.toISOString(),
-      },
+      product: formatProductRecord(created),
     };
   } catch (error) {
     logger.error("Failed to create product:", error);
@@ -235,6 +185,7 @@ export async function updateProductAction(
         isActive: valid.isActive ?? true,
         order: valid.order,
       },
+      select: { slug: true },
     });
 
     revalidateProductCaches(updated.slug);
@@ -267,6 +218,7 @@ export async function deleteProductAction(
 
     await prisma.product.delete({
       where: { id },
+      select: { id: true },
     });
 
     revalidateProductCaches(existing?.slug);

@@ -10,7 +10,7 @@ const globalForPrisma = global as unknown as {
 
 // Prefer DATABASE_URL (pgbouncer transaction-mode pooler, port 6543) for faster
 // connections. Fall back to DIRECT_URL (session-mode, port 5432) for migrations.
-const connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
+let connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
 
 const isProduction = process.env.NODE_ENV === "production";
 const isBuild =
@@ -21,14 +21,14 @@ const isBuild =
 
 // Connection pool sizing:
 // - Build phase (Next.js static site generation): 6 connections per worker prevents pending queue timeouts.
-// - Production serverless runtime (Vercel/Node): 3 connections per container to stay within pooler limits.
+// - Production serverless runtime (Vercel/Node): 2 connections per container (min: 0) to prevent Supavisor connection exhaustion during concurrent crawler bursts.
 // - Local development: 10 connections for snappy hot-reload.
 const maxPoolSize = process.env.PG_MAX_POOL_SIZE
   ? parseInt(process.env.PG_MAX_POOL_SIZE, 10)
   : isBuild
   ? 6
   : isProduction
-  ? 3
+  ? 2
   : 10;
 
 // Connection timeout:
@@ -41,11 +41,33 @@ const connectionTimeoutMillis = process.env.PG_CONNECTION_TIMEOUT_MS
   : 8_000;
 
 // Idle timeout:
-// 60s during build preserves warm TLS connections across static page generations; 20s in runtime.
-const idleTimeoutMillis = isBuild ? 60_000 : 20_000;
+// 60s during build preserves warm TLS connections across static page generations; 10s in runtime
+// so idle connection slots are aggressively returned to Supavisor/PgBouncer.
+const idleTimeoutMillis = process.env.PG_IDLE_TIMEOUT_MS
+  ? parseInt(process.env.PG_IDLE_TIMEOUT_MS, 10)
+  : isBuild
+  ? 60_000
+  : 10_000;
 
-// Statement timeout: cancels queries running longer than 5s in production runtime to prevent hung functions
-const statementTimeoutMillis = isBuild ? 60_000 : 5_000;
+// Statement & Query timeout:
+// Cancels queries running longer than 5s in production runtime to prevent hung functions.
+// statement_timeout runs on PostgreSQL server; query_timeout runs on the client driver to prevent hung sockets.
+const statementTimeoutMillis = process.env.PG_STATEMENT_TIMEOUT_MS
+  ? parseInt(process.env.PG_STATEMENT_TIMEOUT_MS, 10)
+  : isBuild
+  ? 60_000
+  : 5_000;
+
+// Lock timeout: abort statements that wait longer than 3s to acquire a lock in production runtime
+const lockTimeoutMillis = isBuild ? 30_000 : 3_000;
+
+// Idle in transaction timeout: terminates transactions left idle/uncommitted after 4s
+const idleInTransactionTimeoutMillis = isBuild ? 60_000 : 4_000;
+
+// Max connection recycling: recycle socket after 7,500 operations to prevent memory leaks in warm lambdas
+const maxUses = process.env.PG_MAX_USES
+  ? parseInt(process.env.PG_MAX_USES, 10)
+  : 7_500;
 
 const isLocalDb = Boolean(
   connectionString &&
@@ -55,10 +77,21 @@ const isLocalDb = Boolean(
       connectionString.includes("sslmode=disable"))
 );
 
+// If using Supabase pooler on port 6543 (transaction mode), ensure ?pgbouncer=true is present
+if (
+  connectionString &&
+  !isLocalDb &&
+  connectionString.includes("pooler.supabase.com:6543") &&
+  !connectionString.includes("pgbouncer=true")
+) {
+  const separator = connectionString.includes("?") ? "&" : "?";
+  connectionString = `${connectionString}${separator}pgbouncer=true`;
+}
+
 // Log diagnostic warning if remote production database is configured with direct port 5432 instead of transaction pooler
 if (isProduction && !isLocalDb && connectionString && connectionString.includes(":5432")) {
   logger.warn(
-    "[Prisma:pg.Pool] DATABASE_URL is pointing to direct port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
+    "[Prisma:pg.Pool] DATABASE_URL is pointing to direct/session port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
   );
 }
 
@@ -78,12 +111,24 @@ if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
   globalWithKey.currentPoolKey = poolKey;
   globalWithKey.pool = new pg.Pool({
     connectionString,
+    min: 0,                         // Scale down to 0 connections when container is idle
     max: maxPoolSize,
     idleTimeoutMillis,
     connectionTimeoutMillis,
     statement_timeout: statementTimeoutMillis,
-    keepAlive: true,             // Send TCP keep-alive packets to prevent Supabase/AWS dropping idle connections
+    query_timeout: statementTimeoutMillis,
+    lock_timeout: lockTimeoutMillis,
+    idle_in_transaction_session_timeout: idleInTransactionTimeoutMillis,
+    allowExitOnIdle: true,          // Allow Node.js event loop to exit cleanly in serverless
+    maxUses,                        // Recycle connections to prevent memory accumulation in warm lambdas
+    maxLifetimeSeconds: 1800,       // 30-minute max lifetime per connection
+    keepAlive: true,                // Send TCP keep-alive packets to prevent cloud firewalls dropping idle sockets
     keepAliveInitialDelayMillis: 10_000,
+    application_name: isBuild
+      ? "healthclub-build"
+      : isProduction
+      ? "healthclub-serverless"
+      : "healthclub-dev",
     ssl: isLocalDb ? false : { rejectUnauthorized: false },
   });
 
@@ -96,7 +141,15 @@ if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
 }
 
 const createPrismaClient = () => {
-  const adapter = new PrismaPg(globalWithKey.pool!);
+  const adapter = new PrismaPg(globalWithKey.pool!, {
+    disposeExternalPool: false,
+    onPoolError: (err) => {
+      logger.error("[PrismaPg:Adapter] Pool error:", err);
+    },
+    onConnectionError: (err) => {
+      logger.error("[PrismaPg:Adapter] Connection error:", err);
+    },
+  });
   return new PrismaClient({
     adapter,
     log: isProduction ? ["error"] : ["error", "warn"],
@@ -113,6 +166,50 @@ export const prisma =
 
 if (isProduction) {
   globalWithKey.prisma = prisma;
+}
+
+/**
+ * Diagnostics & Pool State Information
+ */
+export interface DbPoolStatus {
+  totalCount: number;
+  idleCount: number;
+  waitingCount: number;
+  maxPoolSize: number;
+  isPoolerPort: boolean;
+  isProduction: boolean;
+}
+
+export function getDbPoolStatus(): DbPoolStatus | null {
+  if (!globalWithKey.pool) return null;
+  const cs = connectionString || "";
+  return {
+    totalCount: globalWithKey.pool.totalCount,
+    idleCount: globalWithKey.pool.idleCount,
+    waitingCount: globalWithKey.pool.waitingCount,
+    maxPoolSize,
+    isPoolerPort: cs.includes(":6543"),
+    isProduction,
+  };
+}
+
+/**
+ * Validates database connectivity with a lightweight ping query.
+ */
+export async function checkDbConnection(): Promise<{ ok: boolean; latencyMs: number; error?: string }> {
+  const start = Date.now();
+  try {
+    await withDbRetry(async () => {
+      await prisma.$queryRaw`SELECT 1 as ping`;
+    }, 1, 150);
+    return { ok: true, latencyMs: Date.now() - start };
+  } catch (err: unknown) {
+    return {
+      ok: false,
+      latencyMs: Date.now() - start,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
 }
 
 /**
@@ -137,7 +234,11 @@ export async function withDbRetry<T>(
           err.message.includes("connection timeout") ||
           err.message.includes("Connection terminated") ||
           err.message.includes("ETIMEDOUT") ||
-          err.message.includes("ECONNRESET"));
+          err.message.includes("ECONNRESET") ||
+          err.message.includes("Connection terminated unexpectedly") ||
+          err.message.includes("remaining connection slots are reserved") ||
+          err.message.includes("sorry, too many clients already") ||
+          err.message.includes("canceling statement due to statement timeout"));
 
       if (attempt >= retries || !isTimeout) {
         throw err;
@@ -150,5 +251,3 @@ export async function withDbRetry<T>(
     }
   }
 }
-
-

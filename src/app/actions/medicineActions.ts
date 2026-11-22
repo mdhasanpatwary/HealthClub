@@ -180,6 +180,42 @@ export async function getMedicineSitemapEntriesAction(): Promise<
   return fetchCachedMedicineSitemapEntries();
 }
 
+const MEDICINE_FULL_SELECT_FIELDS = {
+  slug: true,
+  genericNameBn: true,
+  genericNameEn: true,
+  brandNamesBn: true,
+  brandNamesEn: true,
+  category: true,
+  categoryNameBn: true,
+  foodTimingBn: true,
+  therapeuticClassBn: true,
+  therapeuticClassEn: true,
+  availableFormsBn: true,
+  prescriptionRequired: true,
+  otcStatusBn: true,
+  pregnancyCategory: true,
+  pregnancyLactationSafetyBn: true,
+  readTimeBn: true,
+  publishedDate: true,
+  lastUpdatedDate: true,
+  blufAnswerBn: true,
+  indicationsBn: true,
+  dosageGuidelines: true,
+  administrationRulesBn: true,
+  missedDoseGuidanceBn: true,
+  overdoseWarningBn: true,
+  sideEffects: true,
+  safetyWarningsBn: true,
+  mandatoryMedicalWarningBn: true,
+  contraindicationsBn: true,
+  drugInteractionsBn: true,
+  storageInstructionsBn: true,
+  faqs: true,
+  reviewerBn: true,
+  reviewerRoleBn: true,
+} as const;
+
 const MEDICINE_CARD_SELECT_FIELDS = {
   slug: true,
   genericNameBn: true,
@@ -278,6 +314,7 @@ const fetchCachedMedicineBySlug = async (targetSlug: string): Promise<MedicineGu
       try {
         const record = await prisma.medicine.findUnique({
           where: { slug: targetSlug, isActive: true },
+          select: MEDICINE_FULL_SELECT_FIELDS,
         });
         if (record) return formatMedicineFromDb(record);
       } catch (error) {
@@ -324,6 +361,7 @@ const fetchCachedRelatedMedicines = async (
             slug: { not: currentSlug },
             ...(category ? { category } : {}),
           },
+          select: MEDICINE_FULL_SELECT_FIELDS,
           take: count,
           orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
         });
@@ -336,6 +374,7 @@ const fetchCachedRelatedMedicines = async (
               isActive: true,
               slug: { notIn: existingSlugs },
             },
+            select: MEDICINE_FULL_SELECT_FIELDS,
             take: needed,
             orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
           });

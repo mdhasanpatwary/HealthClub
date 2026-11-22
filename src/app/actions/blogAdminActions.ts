@@ -26,7 +26,8 @@ async function verifyAdmin(): Promise<boolean> {
 
 import {
   mapStaticPostsToCards, mapSingleStaticPostToCard, mapDbRowToBlogPost,
-  mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs, BLOG_CARD_SELECT_FIELDS,
+  mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs,
+  BLOG_CARD_SELECT_FIELDS, BLOG_FULL_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
@@ -102,6 +103,7 @@ const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
         const dbPost = await withDbRetry(() =>
           prisma.blogPost.findUnique({
             where: { slug: normalizedSlug },
+            select: BLOG_FULL_SELECT_FIELDS,
           })
         );
 
@@ -158,6 +160,7 @@ export async function getAllBlogPostsAction(): Promise<BlogPost[]> {
   try {
     const dbPosts = await withDbRetry(() =>
       prisma.blogPost.findMany({
+        select: BLOG_FULL_SELECT_FIELDS,
         orderBy: { publishedDate: "desc" },
       })
     );
@@ -269,6 +272,7 @@ export async function getPaginatedBlogPostsAdminAction(
         prisma.blogPost.count({ where }),
         prisma.blogPost.findMany({
           where,
+          select: BLOG_FULL_SELECT_FIELDS,
           orderBy: { publishedDate: "desc" },
           skip: (page - 1) * pageSize,
           take: pageSize,
