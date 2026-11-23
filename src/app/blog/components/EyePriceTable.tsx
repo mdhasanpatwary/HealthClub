@@ -15,11 +15,17 @@ export function EyePriceTable({
   pricingData,
   pricingNum,
 }: EyePriceTableProps) {
-  const items = pricingData.packages.map((item) => ({
-    name: item.procedureOrTestNameBn,
-    category: item.categoryBn,
-    regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.durationOrTurnaroundBn,
+  const packages =
+    pricingData?.packages ||
+    (pricingData as unknown as { tests?: EyeCarePackageItem[] })?.tests ||
+    (pricingData as unknown as { items?: EyeCarePackageItem[] })?.items ||
+    [];
+
+  const items = packages.map((item) => ({
+    name: item.procedureOrTestNameBn || (item as unknown as { nameBn?: string })?.nameBn || "",
+    category: item.categoryBn || "",
+    regularPriceRange: item.regularPriceRangeBn || "",
+    durationOrTurnaround: item.durationOrTurnaroundBn || "",
     discountText: "১০-৩০% মেম্বার ছাড়",
   }));
 

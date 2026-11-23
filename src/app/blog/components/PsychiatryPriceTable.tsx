@@ -3,10 +3,10 @@ import { BlogPriceTable } from "./BlogPriceTable";
 import { formatNumberedTitle } from "@/app/blog/utils/blogAeoHeadingUtils";
 
 interface PsychiatryPriceTableProps {
-  pricingData: {
+  pricingData?: {
     titleBn: string;
     subtitleBn: string;
-    packages: PsychiatryCarePackageItem[];
+    packages?: PsychiatryCarePackageItem[];
   };
   pricingNum?: number;
 }
@@ -15,8 +15,9 @@ export function PsychiatryPriceTable({
   pricingData,
   pricingNum,
 }: PsychiatryPriceTableProps) {
+  if (!pricingData) return null;
 
-  const items = pricingData.packages.map((item) => ({
+  const items = (pricingData.packages || []).map((item) => ({
     name: item.procedureOrTestNameBn,
     category: item.categoryBn,
     regularPriceRange: item.regularPriceRangeBn,
@@ -28,8 +29,7 @@ export function PsychiatryPriceTable({
     <BlogPriceTable
       id="psychiatry-price-guide"
       title={formatNumberedTitle(pricingData.titleBn, pricingNum)}
-      subtitle={pricingData.subtitleBn
-      }
+      subtitle={pricingData.subtitleBn}
       items={items}
       columnHeaders={{
         item: "কনসালটেশন, থেরাপি বা টেস্টের নাম",

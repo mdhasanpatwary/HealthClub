@@ -420,6 +420,13 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "best-pulmonologists-chest-specialists-in-bangladesh": "medicine",
   "best-endocrinologists-diabetes-doctors-in-bangladesh": "diabetes",
   "best-dermatologists-in-bangladesh": "dermatology",
+  "best-ent-specialists-in-bangladesh": "ent",
+  "best-eye-specialists-in-bangladesh": "eye",
+  "best-urologists-in-bangladesh": "surgery",
+  "best-oncologists-cancer-specialists-in-bangladesh": "medicine",
+  "best-psychiatrists-in-bangladesh": "psychiatry",
+  "best-general-surgeons-in-bangladesh": "surgery",
+  "best-neurosurgeons-in-bangladesh": "neurology",
 };
 
 /**

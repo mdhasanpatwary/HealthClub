@@ -17,12 +17,17 @@ export function SurgeryPriceTable({
   pricingData,
   pricingNum,
 }: SurgeryPriceTableProps) {
+  const packages =
+    pricingData?.packages ||
+    (pricingData as unknown as { tests?: SurgicalCarePackageItem[] })?.tests ||
+    (pricingData as unknown as { items?: SurgicalCarePackageItem[] })?.items ||
+    [];
 
-  const items = pricingData.packages.map((item) => ({
-    name: item.procedureOrTestNameBn,
-    category: item.categoryBn,
-    regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.durationOrTurnaroundBn,
+  const items = packages.map((item) => ({
+    name: item.procedureOrTestNameBn || (item as unknown as { nameBn?: string })?.nameBn || "",
+    category: item.categoryBn || "",
+    regularPriceRange: item.regularPriceRangeBn || "",
+    durationOrTurnaround: item.durationOrTurnaroundBn || "",
     discountText: "১০-৩০% মেম্বার ছাড়",
   }));
 

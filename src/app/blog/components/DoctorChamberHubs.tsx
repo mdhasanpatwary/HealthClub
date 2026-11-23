@@ -31,14 +31,38 @@ export function DoctorChamberHubs({ hubs, titleBn, subtitleBn }: DoctorChamberHu
         {hubs.map((hub, idx) => {
           const h = hub as unknown as {
             hubName?: string;
+            hubNameBn?: string;
+            hubNameEn?: string;
+            areaNameBn?: string;
+            areaNameEn?: string;
+            descriptionBn?: string;
             areaDescription?: string;
+            areaDescriptionBn?: string;
+            popularHospitalsChambersBn?: string[];
             keyFacilities?: string[];
+            featuredSpecialtiesBn?: string[];
             navigationTip?: string;
+            tipsBn?: string;
           };
-          const areaName = hub.areaNameBn || h.hubName || hub.areaNameEn || "চেম্বার হাব";
-          const description = hub.descriptionBn || h.areaDescription || "";
-          const popularChambers = hub.popularHospitalsChambersBn || h.keyFacilities || [];
-          const tipText = hub.tipsBn || h.navigationTip || "";
+          const areaName =
+            hub.areaNameBn ||
+            h.hubNameBn ||
+            h.hubName ||
+            hub.areaNameEn ||
+            h.hubNameEn ||
+            "চেম্বার হাব";
+          const description =
+            hub.descriptionBn ||
+            h.areaDescriptionBn ||
+            h.areaDescription ||
+            "";
+          const popularChambers =
+            hub.popularHospitalsChambersBn ||
+            h.popularHospitalsChambersBn ||
+            h.keyFacilities ||
+            h.featuredSpecialtiesBn ||
+            [];
+          const tipText = hub.tipsBn || h.tipsBn || h.navigationTip || "";
 
           return (
             <div
@@ -61,22 +85,24 @@ export function DoctorChamberHubs({ hubs, titleBn, subtitleBn }: DoctorChamberHu
                 </div>
 
                 {/* Popular Chambers */}
-                <div className="space-y-1.5 pt-1">
-                  <span className="text-[11px] font-semibold text-foreground/80 flex items-center gap-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-primary" />
-                    <span>উল্লেখযোগ্য চেম্বার ও প্রতিষ্ঠান:</span>
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {popularChambers.map((item, cIdx) => (
-                      <span
-                        key={cIdx}
-                        className="px-2.5 py-1 rounded-lg bg-muted/60 text-foreground/90 text-[11px] font-medium border border-border/60"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                {popularChambers.length > 0 && (
+                  <div className="space-y-1.5 pt-1">
+                    <span className="text-[11px] font-semibold text-foreground/80 flex items-center gap-1.5">
+                      <Building2 className="h-3.5 w-3.5 text-primary" />
+                      <span>উল্লেখযোগ্য চেম্বার ও প্রতিষ্ঠান:</span>
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {popularChambers.map((item, cIdx) => (
+                        <span
+                          key={cIdx}
+                          className="px-2.5 py-1 rounded-lg bg-muted/60 text-foreground/90 text-[11px] font-medium border border-border/60"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Practical Tip */}

@@ -300,19 +300,28 @@ export default async function RootLayout({
   ];
 
   return (
-    <html lang="bn" data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      <head>
+    <html lang="bn" suppressHydrationWarning data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
+      <head suppressHydrationWarning>
         {/* Google Tag (gtag.js) - G-T3YQYKGPY7 — raw <script> in <head> for server-rendered HTML detection */}
         {/* eslint-disable-next-line @next/next/next-script-for-ga -- intentional: raw <script> required so the tag appears in server-rendered HTML for Google's tag detection crawler */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7" />
         <script
+          id="google-tag-manager"
+          async
+          suppressHydrationWarning
+          src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
+        />
+        <script
+          id="google-tag-manager-init"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T3YQYKGPY7');`,
           }}
         />
         {/* Google AdSense — raw <script> in <head> prevents the Next.js `data-nscript` attribute warning and ensures proper crawler detection */}
         <script
+          id="google-adsense"
           async
+          suppressHydrationWarning
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178"}`}
           crossOrigin="anonymous"
         />
