@@ -15,11 +15,25 @@ export function KidneyPriceTable({
   pricingData,
   pricingNum,
 }: KidneyPriceTableProps) {
-  const items = pricingData.packages.map((item) => ({
-    name: item.testOrPackageNameBn,
+  const rawPackages =
+    pricingData.packages ||
+    (pricingData as unknown as { tests?: KidneyPackagePriceItem[] }).tests ||
+    (pricingData as unknown as { items?: KidneyPackagePriceItem[] }).items ||
+    [];
+
+  const items = rawPackages.map((item) => ({
+    name:
+      item.testOrPackageNameBn ||
+      (item as unknown as { testNameBn?: string }).testNameBn ||
+      (item as unknown as { nameBn?: string }).nameBn ||
+      "",
     category: item.categoryBn,
     regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.turnaroundOrDurationBn,
+    durationOrTurnaround:
+      item.turnaroundOrDurationBn ||
+      (item as unknown as { turnaroundTimeBn?: string }).turnaroundTimeBn ||
+      (item as unknown as { durationBn?: string }).durationBn ||
+      "",
     discountText: "১০-৩০% মেম্বার ছাড়",
   }));
 

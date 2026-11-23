@@ -32,60 +32,19 @@ interface DoctorSpecialtySectionProps {
 }
 
 const DEPARTMENT_ICONS: Record<string, React.ElementType> = {
-  medicine: Stethoscope,
-  pulmonology: Activity,
-  respiratory: Activity,
-  "chest-medicine": Activity,
-  cardiology: HeartPulse,
-  surgery: Activity,
-  gynecology: UserCheck,
-  "high-risk-pregnancy": Baby,
-  "infertility-laparoscopy": Sparkles,
-  "maternal-fetal-care": UserCheck,
-  "clinical-cardiology": HeartPulse,
-  "hypertension-vascular": Activity,
-  "echo-preventive": Sparkles,
-  pediatrics: Baby,
-  "general-pediatrics": Baby,
-  "neonatology-nicu": ShieldCheck,
-  "pediatric-subspecialties": Sparkles,
-  orthopedics: Bone,
-  rheumatology: Bone,
-  "trauma-fracture": Bone,
-  "spine-arthroscopy": Activity,
-  "arthritis-joint-care": Sparkles,
-  dermatology: Sparkles,
-  "general-dermatology": Sparkles,
-  "dermatosurgery-cosmetology": ShieldCheck,
-  "vd-sexology": Activity,
-  "skin-allergy": Sparkles,
-  ophthalmology: Eye,
-  "cataract-phaco": Eye,
-  "glaucoma-retina": ShieldCheck,
-  "pediatric-cornea": Sparkles,
-  ent: Ear,
-  "ear-hearing": Ear,
-  "nose-sinus": Activity,
-  "throat-head-neck": ShieldCheck,
-  "general-laparoscopy": Activity,
-  "colorectal-proctology": ShieldCheck,
-  "pediatric-breast-urology": Sparkles,
-  neurology: Brain,
-  "stroke-paralysis": Activity,
-  "headache-epilepsy": Sparkles,
-  "neuropathy-neuro-rehab": ShieldCheck,
-  diabetes: Activity,
-  "endocrinology-diabetes": Activity,
-  "thyroid-gestational": Sparkles,
-  "diabetic-complications-diet": ShieldCheck,
-  psychiatry: Brain,
-  "general-psychiatry": Brain,
-  "child-adolescent-psychiatry": Sparkles,
-  "addiction-counseling-psychiatry": ShieldCheck,
-  "gynae-obs-opd": UserCheck,
-  "pediatrics-opd": Baby,
-  "medicine-cardiology-opd": Stethoscope,
-  "surgery-ortho-ent-eye-opd": Activity,
+  medicine: Stethoscope, pulmonology: Activity, respiratory: Activity, "chest-medicine": Activity,
+  cardiology: HeartPulse, "clinical-cardiology": HeartPulse, "hypertension-vascular": Activity, "echo-preventive": Sparkles,
+  surgery: Activity, "general-laparoscopy": Activity, "colorectal-proctology": ShieldCheck, "pediatric-breast-urology": Sparkles,
+  gynecology: UserCheck, "high-risk-pregnancy": Baby, "infertility-laparoscopy": Sparkles, "maternal-fetal-care": UserCheck,
+  pediatrics: Baby, "general-pediatrics": Baby, "neonatology-nicu": ShieldCheck, "pediatric-subspecialties": Sparkles,
+  orthopedics: Bone, rheumatology: Bone, "trauma-fracture": Bone, "spine-arthroscopy": Activity, "arthritis-joint-care": Sparkles,
+  dermatology: Sparkles, "general-dermatology": Sparkles, "dermatosurgery-cosmetology": ShieldCheck, "vd-sexology": Activity, "skin-allergy": Sparkles,
+  ophthalmology: Eye, "cataract-phaco": Eye, "glaucoma-retina": ShieldCheck, "pediatric-cornea": Sparkles,
+  ent: Ear, "ear-hearing": Ear, "nose-sinus": Activity, "throat-head-neck": ShieldCheck,
+  neurology: Brain, "stroke-paralysis": Activity, "headache-epilepsy": Sparkles, "neuropathy-neuro-rehab": ShieldCheck,
+  diabetes: Activity, "endocrinology-diabetes": Activity, "thyroid-gestational": Sparkles, "diabetic-complications-diet": ShieldCheck,
+  psychiatry: Brain, "general-psychiatry": Brain, "child-adolescent-psychiatry": Sparkles, "addiction-counseling-psychiatry": ShieldCheck,
+  "gynae-obs-opd": UserCheck, "pediatrics-opd": Baby, "medicine-cardiology-opd": Stethoscope, "surgery-ortho-ent-eye-opd": Activity,
 };
 
 export function DoctorSpecialtySection({
@@ -155,7 +114,8 @@ export function DoctorSpecialtySection({
           const isSelected = selectedDept === tabKey || (selectedDept === dept && !hasMultiple);
           const label =
             group.departmentNameBn ||
-            (group as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+            (group as unknown as { specialtyNameBn?: string; groupName?: string }).specialtyNameBn ||
+            (group as unknown as { groupName?: string }).groupName ||
             group.departmentNameEn ||
             (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
             "বিশেষজ্ঞ তালিকা";
@@ -187,13 +147,15 @@ export function DoctorSpecialtySection({
           const groupKey = hasMultiple ? `group-${dept}-${idx}` : `group-${dept}`;
           const title =
             group.departmentNameBn ||
-            (group as unknown as { specialtyNameBn?: string }).specialtyNameBn ||
+            (group as unknown as { specialtyNameBn?: string; groupName?: string }).specialtyNameBn ||
+            (group as unknown as { groupName?: string }).groupName ||
             group.departmentNameEn ||
             (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
             "বিশেষজ্ঞ তালিকা";
           const desc =
             group.descriptionBn ||
-            `ফেনীর অভিজ্ঞ ${title} চিকিৎসকদের চেম্বার ও বিস্তারিত তালিকা।`;
+            (group as unknown as { groupSubtitle?: string }).groupSubtitle ||
+            `অভিজ্ঞ ${title} চিকিৎসকদের চেম্বার ও বিস্তারিত তালিকা।`;
           return (
             <div
               key={groupKey}
@@ -237,57 +199,60 @@ export function DoctorSpecialtySection({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {(group.doctors || []).map((doc, docIdx) => (
-                      <tr key={`table-${doc.id || docIdx}`} className="hover:bg-muted/30 transition-colors">
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
-                          {doc.consultantProfileUrl ? (
-                            <Link
-                              href={doc.consultantProfileUrl}
-                              prefetch={false}
-                              className="font-semibold text-foreground hover:text-primary transition-colors block"
-                            >
-                              {doc.nameBn}
-                            </Link>
-                          ) : (
-                            <span className="font-semibold text-foreground block">
-                              {doc.nameBn}
+                    {(group.doctors || []).map((doc, docIdx) => {
+                      const d = getDoctorFields(doc);
+                      return (
+                        <tr key={`table-${doc.id || docIdx}`} className="hover:bg-muted/30 transition-colors">
+                          <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
+                            {doc.consultantProfileUrl ? (
+                              <Link
+                                href={doc.consultantProfileUrl}
+                                prefetch={false}
+                                className="font-semibold text-foreground hover:text-primary transition-colors block"
+                              >
+                                {d.name}
+                              </Link>
+                            ) : (
+                              <span className="font-semibold text-foreground block">
+                                {d.name}
+                              </span>
+                            )}
+                            <span className="text-[11px] text-primary font-medium block leading-snug mt-0.5">
+                              {d.designation}
                             </span>
-                          )}
-                          <span className="text-[11px] text-primary font-medium block leading-snug mt-0.5">
-                            {doc.designationBn}
-                          </span>
-                        </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
-                          <span className="text-foreground block font-medium leading-snug">
-                            {doc.specialtyBn}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground block line-clamp-2 leading-relaxed mt-0.5">
-                            {doc.degreesBn}
-                          </span>
-                        </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
-                          <span className="font-medium text-foreground block">
-                            {doc.chamberNameBn || (doc.chamberAddressBn ? doc.chamberAddressBn.split(",")[0] : "")}
-                          </span>
-                          {doc.chamberNameBn && doc.chamberAddressBn && (
-                            <span className="text-[11px] text-muted-foreground block">
-                              {doc.chamberAddressBn.split(",")[0]}
+                          </td>
+                          <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 align-top">
+                            <span className="text-foreground block font-medium leading-snug">
+                              {d.specialty}
                             </span>
-                          )}
-                        </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
-                          <span className="block">{doc.visitingHoursBn}</span>
-                          {doc.visitingDaysBn && (
-                            <span className="text-[11px] text-primary block mt-0.5 font-medium">
-                              {doc.visitingDaysBn}
+                            <span className="text-[11px] text-muted-foreground block line-clamp-2 leading-relaxed mt-0.5">
+                              {d.degrees}
                             </span>
-                          )}
-                        </td>
-                        <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap align-top">
-                          {doc.consultationFeeBn}
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                          <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
+                            <span className="font-medium text-foreground block">
+                              {d.chamberName || (d.chamberAddress ? d.chamberAddress.split(",")[0] : "")}
+                            </span>
+                            {d.chamberName && d.chamberAddress && (
+                              <span className="text-[11px] text-muted-foreground block">
+                                {d.chamberAddress.split(",")[0]}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-muted-foreground align-top">
+                            <span className="block">{d.visitingHours}</span>
+                            {d.visitingDays && (
+                              <span className="text-[11px] text-primary block mt-0.5 font-medium">
+                                {d.visitingDays}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-3.5 py-2.5 sm:px-4 sm:py-3 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap align-top">
+                            {d.fee}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -310,6 +275,33 @@ export function DoctorSpecialtySection({
   );
 }
 
+function getDoctorFields(doc: DoctorSpecialistItem) {
+  const d = doc as unknown as {
+    name?: string;
+    designation?: string;
+    degrees?: string;
+    specialtyFocus?: string;
+    chamberName?: string;
+    chamberAddress?: string;
+    visitingHours?: string;
+    visitingDays?: string;
+    consultationFee?: string;
+    directCallPhone?: string;
+  };
+  return {
+    name: doc.nameBn || d.name || doc.nameEn || "",
+    designation: doc.designationBn || d.designation || "",
+    degrees: doc.degreesBn || d.degrees || "",
+    specialty: doc.specialtyBn || d.specialtyFocus || doc.specialtyEn || "",
+    chamberName: doc.chamberNameBn || d.chamberName || "",
+    chamberAddress: doc.chamberAddressBn || d.chamberAddress || "",
+    visitingHours: doc.visitingHoursBn || d.visitingHours || "",
+    visitingDays: doc.visitingDaysBn || d.visitingDays || "",
+    fee: doc.consultationFeeBn || d.consultationFee || "",
+    cleanPhone: (doc.serialPhone || d.directCallPhone || "").split(",")[0].trim().replace(/[^0-9]/g, ""),
+  };
+}
+
 function DoctorCard({
   doctor,
   rank,
@@ -317,8 +309,7 @@ function DoctorCard({
   doctor: DoctorSpecialistItem;
   rank: number;
 }) {
-  const primaryPhone = doctor.serialPhone ? doctor.serialPhone.split(",")[0].trim() : "";
-  const cleanPhone = primaryPhone.replace(/[^0-9]/g, "");
+  const d = getDoctorFields(doctor);
 
   return (
     <BlogReviewCardWrapper
@@ -346,7 +337,7 @@ function DoctorCard({
             variant="outline"
             className="text-[11px] font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors cursor-default"
           >
-            {doctor.specialtyBn || doctor.specialtyEn}
+            {d.specialty}
           </Badge>
         </div>
 
@@ -358,17 +349,17 @@ function DoctorCard({
                 href={doctor.consultantProfileUrl}
                 prefetch={false}
               >
-                {doctor.nameBn || doctor.nameEn}
+                {d.name}
               </Link>
             ) : (
-              <span>{doctor.nameBn || doctor.nameEn}</span>
+              <span>{d.name}</span>
             )}
           </h4>
           <p className="text-xs text-primary font-medium mt-0.5">
-            {doctor.designationBn}
+            {d.designation}
           </p>
           <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
-            {doctor.degreesBn}
+            {d.degrees}
           </p>
         </div>
 
@@ -377,21 +368,21 @@ function DoctorCard({
           <div className="flex items-start gap-2 text-foreground/90">
             <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold">{doctor.chamberNameBn}</span>
+              <span className="font-semibold">{d.chamberName}</span>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                {doctor.chamberAddressBn}
+                {d.chamberAddress}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-muted-foreground">
             <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
-            <span className="text-[11px] truncate">{doctor.visitingDaysBn}</span>
+            <span className="text-[11px] truncate">{d.visitingDays || "শনি থেকে বৃহস্পতিবার"}</span>
           </div>
 
           <div className="flex items-center gap-2 text-muted-foreground">
             <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
-            <span className="text-[11px] truncate">{doctor.visitingHoursBn}</span>
+            <span className="text-[11px] truncate">{d.visitingHours}</span>
           </div>
 
           <div className="pt-1 flex items-center justify-between border-t border-border/50 text-[11px]">
@@ -399,7 +390,7 @@ function DoctorCard({
               ভিজিট ফি:
             </span>
             <span className="font-bold text-primary">
-              {doctor.consultationFeeBn}
+              {d.fee}
             </span>
           </div>
 
@@ -415,10 +406,10 @@ function DoctorCard({
       </div>
 
       {/* Action Buttons: Serial Call & Consultant Link */}
-      <div className={`pt-1 ${doctor.consultantProfileUrl && cleanPhone ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}`}>
-        {cleanPhone && (
+      <div className={`pt-1 ${doctor.consultantProfileUrl && d.cleanPhone ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}`}>
+        {d.cleanPhone && (
           <a
-            href={`tel:${cleanPhone}`}
+            href={`tel:${d.cleanPhone}`}
             className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors w-full"
           >
             <Phone className="h-3.5 w-3.5" />
@@ -435,7 +426,7 @@ function DoctorCard({
             <span>প্রোফাইল</span>
             <ExternalLink className="h-3 w-3" />
           </Link>
-        ) : !cleanPhone ? (
+        ) : !d.cleanPhone ? (
           <Link
             href="/consultants"
             prefetch={false}

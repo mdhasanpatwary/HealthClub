@@ -8,29 +8,33 @@ import { formatNum } from "@/lib/utils";
 import {
   BarChart3,
   TrendingUp,
-  Coins,
-  HeartHandshake,
+  Wallet,
   Building2,
+  CreditCard,
+  HeartHandshake,
   Receipt,
   Sparkles,
-  Users,
 } from "lucide-react";
 
 interface RevenueFinancialChartsProps {
   monthlyFinancials: MonthlyFinancialPoint[];
 }
 
-type ChartMetric = "revenue" | "savings" | "billed" | "transactions" | "members";
+type ChartMetric = "totalIncome" | "hospitalBills" | "subscription" | "savings" | "billed" | "transactions";
 
 export function RevenueFinancialCharts({
   monthlyFinancials,
 }: RevenueFinancialChartsProps) {
-  const [metric, setMetric] = useState<ChartMetric>("revenue");
+  const [metric, setMetric] = useState<ChartMetric>("totalIncome");
 
   // Determine active metric values
   const getMetricValue = (m: MonthlyFinancialPoint): number => {
     switch (metric) {
-      case "revenue":
+      case "totalIncome":
+        return m.totalIncome;
+      case "hospitalBills":
+        return m.hospitalBillsRevenue;
+      case "subscription":
         return m.subscriptionRevenue;
       case "savings":
         return m.memberSavings;
@@ -38,38 +42,40 @@ export function RevenueFinancialCharts({
         return m.medicalBilled;
       case "transactions":
         return m.transactionCount;
-      case "members":
-        return m.newMembersCount;
     }
   };
 
   const getMetricLabel = (): string => {
     switch (metric) {
-      case "revenue":
-        return "সাবস্ক্রিপশন রাজস্ব (৳)";
+      case "totalIncome":
+        return "ক্লাবের মোট আয় (হাসপাতাল বিল + সাবস্ক্রিপশন) (৳)";
+      case "hospitalBills":
+        return "হাসপাতাল থেকে প্রাপ্ত বিল (৳)";
+      case "subscription":
+        return "পেইড মেম্বার সাবস্ক্রিপশন (৳)";
       case "savings":
         return "সদস্য ডিসকাউন্ট সাশ্রয় (৳)";
       case "billed":
-        return "গ্রস মেডিকেল বিলিং (৳)";
+        return "গ্রস মেডিকেল বিলিং (হাসপাতাল টার্নওভার) (৳)";
       case "transactions":
         return "রোগী লেনদেন সংখ্যা";
-      case "members":
-        return "নতুন সদস্য সংখ্যা";
     }
   };
 
   const getMetricGradient = (): string => {
     switch (metric) {
-      case "revenue":
+      case "totalIncome":
         return "bg-gradient-to-t from-emerald-600 via-emerald-500 to-teal-400";
+      case "hospitalBills":
+        return "bg-gradient-to-t from-blue-600 via-blue-500 to-indigo-400";
+      case "subscription":
+        return "bg-gradient-to-t from-indigo-600 via-indigo-500 to-purple-400";
       case "savings":
         return "bg-gradient-to-t from-teal-600 via-teal-500 to-emerald-400";
       case "billed":
-        return "bg-gradient-to-t from-blue-600 via-blue-500 to-indigo-400";
+        return "bg-gradient-to-t from-slate-600 via-slate-500 to-zinc-400";
       case "transactions":
         return "bg-gradient-to-t from-purple-600 via-purple-500 to-pink-400";
-      case "members":
-        return "bg-gradient-to-t from-indigo-600 via-indigo-500 to-purple-400";
     }
   };
 
@@ -96,7 +102,7 @@ export function RevenueFinancialCharts({
             </CardTitle>
           </div>
           <CardDescription className="text-xs text-muted-foreground">
-            মাসভিত্তিক রাজস্ব আয়, সদস্য ডিসকাউন্ট বিতরণ ও ক্লিনিক্যাল বিলিং ভলিউমের সামগ্রিক পরিসংখ্যান
+            হাসপাতাল বিল কালেকশন, মেম্বার সাবস্ক্রিপশন ও রোগীর চিকিৎসা সাশ্রয়ের মাসভিত্তিক পূর্ণাঙ্গ চিত্র
           </CardDescription>
         </div>
 
@@ -104,17 +110,47 @@ export function RevenueFinancialCharts({
         <div className="flex flex-wrap items-center gap-1.5 bg-muted/60 dark:bg-slate-900/80 p-1.5 rounded-2xl border border-border/60">
           <Button
             type="button"
-            variant={metric === "revenue" ? "default" : "ghost"}
+            variant={metric === "totalIncome" ? "default" : "ghost"}
             size="sm"
-            onClick={() => setMetric("revenue")}
+            onClick={() => setMetric("totalIncome")}
             className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
-              metric === "revenue"
-                ? "bg-primary text-white shadow-xs"
+              metric === "totalIncome"
+                ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Coins className="h-3 w-3 mr-1.5" />
-            রাজস্ব
+            <Wallet className="h-3 w-3 mr-1.5" />
+            মোট আয়
+          </Button>
+
+          <Button
+            type="button"
+            variant={metric === "hospitalBills" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setMetric("hospitalBills")}
+            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
+              metric === "hospitalBills"
+                ? "bg-blue-600 text-white shadow-xs hover:bg-blue-700"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Building2 className="h-3 w-3 mr-1.5" />
+            হাসপাতাল বিল
+          </Button>
+
+          <Button
+            type="button"
+            variant={metric === "subscription" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setMetric("subscription")}
+            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
+              metric === "subscription"
+                ? "bg-indigo-600 text-white shadow-xs hover:bg-indigo-700"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <CreditCard className="h-3 w-3 mr-1.5" />
+            সাবস্ক্রিপশন
           </Button>
 
           <Button
@@ -139,42 +175,12 @@ export function RevenueFinancialCharts({
             onClick={() => setMetric("billed")}
             className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
               metric === "billed"
-                ? "bg-blue-600 text-white shadow-xs hover:bg-blue-700"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Building2 className="h-3 w-3 mr-1.5" />
-            বিলিং
-          </Button>
-
-          <Button
-            type="button"
-            variant={metric === "transactions" ? "default" : "ghost"}
-            size="sm"
-            onClick={() => setMetric("transactions")}
-            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
-              metric === "transactions"
-                ? "bg-purple-600 text-white shadow-xs hover:bg-purple-700"
+                ? "bg-slate-700 text-white shadow-xs hover:bg-slate-800"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Receipt className="h-3 w-3 mr-1.5" />
-            লেনদেন
-          </Button>
-
-          <Button
-            type="button"
-            variant={metric === "members" ? "default" : "ghost"}
-            size="sm"
-            onClick={() => setMetric("members")}
-            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
-              metric === "members"
-                ? "bg-indigo-600 text-white shadow-xs hover:bg-indigo-700"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Users className="h-3 w-3 mr-1.5" />
-            সদস্য
+            বিলিং ভলিউম
           </Button>
         </div>
       </CardHeader>
@@ -199,27 +205,25 @@ export function RevenueFinancialCharts({
                     className="flex-1 flex flex-col items-center h-full justify-end group relative cursor-pointer"
                   >
                     {/* Tooltip on Hover */}
-                    <div className="absolute -top-16 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] py-1.5 px-3 rounded-xl shadow-xl pointer-events-none whitespace-nowrap z-20 border border-slate-700">
-                      <p className="font-bold">{point.monthLabelBn}</p>
-                      <p className="text-emerald-400 font-mono">
-                        {metric === "transactions"
-                          ? `${formatNum(val)} টি ভিজিট`
-                          : metric === "members"
-                          ? `${formatNum(val)} জন নতুন`
-                          : `৳${formatNum(val)}`}
+                    <div className="absolute -top-24 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[11px] py-2 px-3 rounded-xl shadow-xl pointer-events-none whitespace-nowrap z-20 border border-slate-700">
+                      <p className="font-bold border-b border-slate-700 pb-1 mb-1">{point.monthLabelBn}</p>
+                      <p className="text-emerald-400 font-mono font-semibold">
+                        মোট আয়: ৳{formatNum(point.totalIncome)}
                       </p>
-                      <p className="text-[10px] text-slate-400">
-                        নতুন সদস্য: {formatNum(point.newMembersCount)} জন
+                      <p className="text-blue-300 font-mono text-[10px]">
+                        • হাসপাতাল বিল: ৳{formatNum(point.hospitalBillsRevenue)}
+                      </p>
+                      <p className="text-indigo-300 font-mono text-[10px]">
+                        • সাবস্ক্রিপশন: ৳{formatNum(point.subscriptionRevenue)}
+                      </p>
+                      <p className="text-slate-400 text-[10px] pt-0.5">
+                        নতুন সদস্য: {formatNum(point.newMembersCount)} জন | লেনদেন: {formatNum(point.transactionCount)} টি
                       </p>
                     </div>
 
                     {/* Value above Bar */}
                     <span className="text-[10px] sm:text-xs font-mono font-bold text-muted-foreground group-hover:text-primary transition-colors mb-2 truncate max-w-full">
-                      {metric === "transactions"
-                        ? formatNum(val)
-                        : metric === "members"
-                        ? formatNum(val)
-                        : `৳${formatNum(val)}`}
+                      {metric === "transactions" ? formatNum(val) : `৳${formatNum(val)}`}
                     </span>
 
                     {/* Bar Pillar */}
@@ -251,12 +255,10 @@ export function RevenueFinancialCharts({
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 <span>
-                  সর্বমোট {getMetricLabel()}: 
+                  সর্বমোট {getMetricLabel()}:{" "}
                   <strong className="text-foreground font-mono">
                     {metric === "transactions"
                       ? `${formatNum(totalMetricSum)} টি`
-                      : metric === "members"
-                      ? `${formatNum(totalMetricSum)} জন`
                       : `৳${formatNum(totalMetricSum)}`}
                   </strong>
                 </span>
@@ -269,8 +271,6 @@ export function RevenueFinancialCharts({
                     {`শীর্ষ মাস: ${peakMonth.monthLabelBn} (${
                       metric === "transactions"
                         ? formatNum(getMetricValue(peakMonth)) + " টি"
-                        : metric === "members"
-                        ? formatNum(getMetricValue(peakMonth)) + " জন"
                         : "৳" + formatNum(getMetricValue(peakMonth))
                     })`}
                   </span>

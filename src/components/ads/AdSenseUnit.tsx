@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 interface AdSenseUnitProps {
   /**
@@ -56,6 +58,7 @@ export default function AdSenseUnit({
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   const defaultSlotId =
     format === "horizontal"
@@ -81,9 +84,10 @@ export default function AdSenseUnit({
     }
   };
 
+
   useEffect(() => {
-    // Only execute on client once per component mount
-    if (typeof window === "undefined" || pushedRef.current) return;
+    // Only execute on client once per component mount after mounted is true
+    if (typeof window === "undefined" || !mounted || pushedRef.current) return;
 
     try {
       if (
@@ -99,7 +103,7 @@ export default function AdSenseUnit({
     } catch {
       // Ignore adsbygoogle errors (e.g. ad blockers or duplicate requests)
     }
-  }, []);
+  }, [mounted]);
 
   const clientId =
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178";
@@ -114,23 +118,35 @@ export default function AdSenseUnit({
           {label}
         </span>
       </div>
-      <ins
-        ref={adRef}
-        className="adsbygoogle"
-        style={{
-          display: "block",
-          minHeight: format === "horizontal" ? "90px" : "250px",
-          width: "100%",
-          textAlign: "center",
-          ...style,
-        }}
-        data-ad-client={clientId}
-        {...(resolvedSlotId ? { "data-ad-slot": resolvedSlotId } : {})}
-        data-ad-format={format}
-        {...(layout ? { "data-ad-layout": layout } : {})}
-        {...(layoutKey ? { "data-ad-layout-key": layoutKey } : {})}
-        data-full-width-responsive={responsive ? "true" : "false"}
-      />
+      {mounted ? (
+        <ins
+          ref={adRef}
+          className="adsbygoogle"
+          style={{
+            display: "block",
+            minHeight: format === "horizontal" ? "90px" : "250px",
+            width: "100%",
+            textAlign: "center",
+            ...style,
+          }}
+          data-ad-client={clientId}
+          {...(resolvedSlotId ? { "data-ad-slot": resolvedSlotId } : {})}
+          data-ad-format={format}
+          {...(layout ? { "data-ad-layout": layout } : {})}
+          {...(layoutKey ? { "data-ad-layout-key": layoutKey } : {})}
+          data-full-width-responsive={responsive ? "true" : "false"}
+          suppressHydrationWarning
+        />
+      ) : (
+        <div
+          className="w-full"
+          style={{
+            minHeight: format === "horizontal" ? "90px" : "250px",
+            ...style,
+          }}
+          aria-hidden="true"
+        />
+      )}
     </aside>
   );
 }

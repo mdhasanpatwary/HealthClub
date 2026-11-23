@@ -66,6 +66,45 @@ export default function AdminDashboardPage() {
 
   const quickLinks = [
     {
+      title: "হাসপাতাল বিল কালেকশন",
+      description: "অংশীদার হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত কমিশন ও বিল ট্র্যাকিং",
+      href: "/admin/hospital-bills",
+      icon: Wallet,
+      count: stats.hospitalBillsCount ?? 0,
+      countLabel: "টি বিল এন্ট্রি",
+      badge:
+        (stats.hospitalBillsTotalAmount ?? 0) > 0
+          ? `৳${toBanglaNums(stats.hospitalBillsTotalAmount?.toLocaleString("en-US"))}`
+          : null,
+      badgeColor: "emerald",
+      color: "emerald",
+    },
+    {
+      title: "কল ট্র্যাকিং ও লিড অ্যানালিটিক্স",
+      description: "ডাক্তার, ডায়াগনস্টিক ও হাসপাতাল ওয়েবসাইট থেকে কতগুলো কল পেলেন তার হিসাব",
+      href: "/admin/calls",
+      icon: PhoneCall,
+      count: stats.callLogsCount ?? 0,
+      countLabel: "টি কল ট্র্যাকড",
+      badge:
+        (stats.todayCallsCount ?? 0) > 0
+          ? `${toBanglaNums(stats.todayCallsCount ?? 0)}টি আজ`
+          : null,
+      badgeColor: "indigo",
+      color: "indigo",
+    },
+    {
+      title: "আর্থিক ও রাজস্ব অ্যানালিটিক্স",
+      description: "হাসপাতাল বিল, মেম্বারশিপ রাজস্ব ও সর্বমোট প্রকৃত আয়ের রিপোর্ট",
+      href: "/admin/analytics",
+      icon: TrendingUp,
+      count: (stats.hospitalBillsTotalAmount ?? 0) + stats.revenue,
+      countLabel: "টাকা প্রকৃত আয়",
+      badge: (stats.hospitalBillsTotalAmount ?? 0) > 0 ? "বিল + মেম্বার" : null,
+      badgeColor: "emerald",
+      color: "emerald",
+    },
+    {
       title: "সদস্য তালিকা",
       description: "নিবন্ধিত সদস্যদের তথ্য, স্ট্যাটাস ও কার্ড ম্যানেজমেন্ট",
       href: "/admin/members",
@@ -132,44 +171,6 @@ export default function AdminDashboardPage() {
       countLabel: "টি এন্ট্রি",
       badge: null,
       color: "teal",
-    },
-    {
-      title: "হাসপাতাল বিল কালেকশন",
-      description: "অংশীদার হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত কমিশন ও বিল ট্র্যাকিং",
-      href: "/admin/hospital-bills",
-      icon: Wallet,
-      count: stats.hospitalBillsCount ?? 0,
-      countLabel: "টি বিল এন্ট্রি",
-      badge:
-        (stats.hospitalBillsTotalAmount ?? 0) > 0
-          ? `৳${toBanglaNums(stats.hospitalBillsTotalAmount?.toLocaleString("en-US"))}`
-          : null,
-      badgeColor: "emerald",
-      color: "emerald",
-    },
-    {
-      title: "কল ট্র্যাকিং ও লিড অ্যানালিটিক্স",
-      description: "ডাক্তার, ডায়াগনস্টিক ও হাসপাতাল ওয়েবসাইট থেকে কতগুলো কল পেলেন তার হিসাব",
-      href: "/admin/calls",
-      icon: PhoneCall,
-      count: stats.callLogsCount ?? 0,
-      countLabel: "টি কল ট্র্যাকড",
-      badge:
-        (stats.todayCallsCount ?? 0) > 0
-          ? `${toBanglaNums(stats.todayCallsCount ?? 0)}টি আজ`
-          : null,
-      badgeColor: "indigo",
-      color: "indigo",
-    },
-    {
-      title: "আর্থিক ও রাজস্ব অ্যানালিটিক্স",
-      description: "সাবস্ক্রিপশন রাজস্ব, নবায়ন রিটেনশন রেট ও পার্টনার সেভিংস রিপোর্ট",
-      href: "/admin/analytics",
-      icon: TrendingUp,
-      count: stats.revenue,
-      countLabel: "টাকা রাজস্ব",
-      badge: null,
-      color: "emerald",
     },
     {
       title: "অংশীদার আবেদন",

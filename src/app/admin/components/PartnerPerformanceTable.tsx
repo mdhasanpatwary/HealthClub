@@ -180,10 +180,17 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
                               <p className="font-bold text-foreground group-hover:text-primary transition-colors">
                                 {partner.partnerName}
                               </p>
-                              <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-normal">
-                                <Users className="h-3 w-3" />
-                                {formatNum(partner.uniquePatients)} জন স্বতন্ত্র সদস্য
-                              </p>
+                              <div className="text-[11px] text-muted-foreground flex items-center gap-2 font-normal flex-wrap">
+                                <span className="flex items-center gap-1">
+                                  <Users className="h-3 w-3" />
+                                  {formatNum(partner.uniquePatients)} জন স্বতন্ত্র সদস্য
+                                </span>
+                                {partner.hospitalBillsReceived > 0 && (
+                                  <span className="text-blue-600 dark:text-blue-400 font-semibold font-mono">
+                                    • আদায়কৃত বিল: ৳{formatNum(partner.hospitalBillsReceived)}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </td>
@@ -261,6 +268,11 @@ export function PartnerPerformanceTable({ partners }: PartnerPerformanceTablePro
                           <h4 className="font-bold text-sm text-foreground">{partner.partnerName}</h4>
                           <p className="text-[11px] text-muted-foreground">
                             {formatNum(partner.uniquePatients)} জন সদস্য সেবা নিয়েছেন
+                            {partner.hospitalBillsReceived > 0 && (
+                              <span className="text-blue-600 dark:text-blue-400 font-semibold font-mono ml-1.5">
+                                (আদায়: ৳{formatNum(partner.hospitalBillsReceived)})
+                              </span>
+                            )}
                           </p>
                         </div>
                       </div>

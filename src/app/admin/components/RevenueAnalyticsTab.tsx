@@ -69,6 +69,8 @@ export function RevenueAnalyticsTab() {
 
     interface RevenueExportRow {
       month: string;
+      totalIncome: number;
+      hospitalBillsRevenue: number;
       subscriptionRevenue: number;
       medicalBilled: number;
       memberSavings: number;
@@ -78,6 +80,8 @@ export function RevenueAnalyticsTab() {
 
     const rows: RevenueExportRow[] = data.monthlyFinancials.map((m) => ({
       month: m.monthLabelEn,
+      totalIncome: m.totalIncome,
+      hospitalBillsRevenue: m.hospitalBillsRevenue,
       subscriptionRevenue: m.subscriptionRevenue,
       medicalBilled: m.medicalBilled,
       memberSavings: m.memberSavings,
@@ -87,6 +91,8 @@ export function RevenueAnalyticsTab() {
 
     const exported = exportToCsv<RevenueExportRow>(rows, "healthclub_revenue_report", [
       { header: "Month", accessor: "month" },
+      { header: "Total Net Income (BDT)", accessor: "totalIncome" },
+      { header: "Hospital Bills Received (BDT)", accessor: "hospitalBillsRevenue" },
       { header: "Subscription Revenue (BDT)", accessor: "subscriptionRevenue" },
       { header: "Gross Medical Billed (BDT)", accessor: "medicalBilled" },
       { header: "Member Savings (BDT)", accessor: "memberSavings" },
@@ -111,7 +117,7 @@ export function RevenueAnalyticsTab() {
             </h2>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed max-w-3xl">
-            সদস্যপদ সাবস্ক্রিপশন রাজস্ব, বাৎসরিক নবায়ন রিটেনশন রেট, মাসিক ট্রানজ্যাকশন ভলিউম ও পার্টনার হাসপাতালের সেভিংস পারফরম্যান্স রিপোর্ট।
+            হাসপাতাল বিল কালেকশন, মেম্বার সাবস্ক্রিপশন, সর্বমোট প্রকৃত আয় ও পার্টনার হাসপাতালের পারফরম্যান্স রিপোর্ট।
           </p>
         </div>
 

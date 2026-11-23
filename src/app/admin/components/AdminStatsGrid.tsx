@@ -9,24 +9,18 @@ import {
   Users,
   Building,
   Heart,
-  DollarSign,
   UserCheck,
-  UserX,
-  Crown,
-  Sparkles,
-  CalendarCheck,
-  AlertCircle,
   Building2,
   TrendingUp,
-  Receipt,
-  Award,
   Clock,
   ArrowRight,
-  Smartphone,
-  CheckCircle2,
   Stethoscope,
+  Sparkles,
+  Wallet,
+  PhoneCall,
 } from "lucide-react";
 import { AdminEcosystemGrid } from "./AdminEcosystemGrid";
+import { AdminSubAnalyticsGrid } from "./AdminSubAnalyticsGrid";
 
 export interface AdminStatsData {
   totalMembers: number;
@@ -166,38 +160,97 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
       )}
 
       {/* 2. Main High-Level Overview Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Total Registered Members */}
-        <Link prefetch={false} href="/admin/members" className="block group">
-          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-indigo-300 dark:group-hover:border-indigo-800 transition-all h-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5">
+        {/* Total Net Income */}
+        <Link prefetch={false} href="/admin/analytics" className="block group">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-400 dark:group-hover:border-emerald-700 transition-all h-full bg-card">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
-                  মোট সদস্য
+                  সর্বমোট প্রকৃত মোট আয়
+                </p>
+                <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+                  ৳{toBanglaNums((stats.hospitalBillsTotalAmount ?? 0) + stats.revenue)}
+                </p>
+                <p className="text-[11px] text-muted-foreground pt-1 flex items-center gap-1 font-mono truncate">
+                  হাসপাতাল: ৳{toBanglaNums(stats.hospitalBillsTotalAmount ?? 0)} + মেম্বার: ৳{toBanglaNums(stats.revenue)}
+                </p>
+              </div>
+              <div className="h-12 w-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20 group-hover:scale-105 transition-transform shrink-0">
+                <Wallet className="h-6 w-6" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Hospital Bills Collection */}
+        <Link prefetch={false} href="/admin/hospital-bills" className="block group">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-blue-400 dark:group-hover:border-blue-700 transition-all h-full bg-card">
+            <CardContent className="p-5 flex items-center justify-between">
+              <div className="space-y-1">
+                <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
+                  হাসপাতাল বিল কালেকশন
+                </p>
+                <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-mono">
+                  ৳{toBanglaNums(stats.hospitalBillsTotalAmount ?? 0)}
+                </p>
+                <p className="text-[11px] text-muted-foreground pt-1 flex items-center gap-1">
+                  <Building2 className="h-3 w-3 text-blue-500" />
+                  {toBanglaNums(stats.hospitalBillsCount ?? 0)} টি বিল এন্ট্রি সংগৃহীত
+                </p>
+              </div>
+              <div className="h-12 w-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20 group-hover:scale-105 transition-transform shrink-0">
+                <Building2 className="h-6 w-6" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Call Tracking & Leads */}
+        <Link prefetch={false} href="/admin/calls" className="block group">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-indigo-400 dark:group-hover:border-indigo-700 transition-all h-full bg-card">
+            <CardContent className="p-5 flex items-center justify-between">
+              <div className="space-y-1">
+                <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
+                  কল ট্র্যাকিং ও লিড
+                </p>
+                <p className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">
+                  {toBanglaNums(stats.callLogsCount ?? 0)} টি
+                </p>
+                <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium pt-1 flex items-center gap-1">
+                  <PhoneCall className="h-3 w-3" />
+                  আজকের কল: +{toBanglaNums(stats.todayCallsCount ?? 0)} টি
+                </p>
+              </div>
+              <div className="h-12 w-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
+                <PhoneCall className="h-6 w-6" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* Total Registered Members */}
+        <Link prefetch={false} href="/admin/members" className="block group">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-indigo-300 dark:group-hover:border-indigo-800 transition-all h-full bg-card">
+            <CardContent className="p-5 flex items-center justify-between">
+              <div className="space-y-1">
+                <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
+                  মোট নিবন্ধিত সদস্য
                 </p>
                 <p className="text-3xl font-extrabold text-secondary dark:text-white font-mono">
                   {toBanglaNums(stats.totalMembers)}
                 </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+                  <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-0.5">
                     <UserCheck className="h-3 w-3" />
                     {toBanglaNums(stats.activeMembers)} সচল
                   </span>
-                  {stats.inactiveMembers > 0 && (
-                    <span className="text-[11px] text-slate-500 font-medium flex items-center gap-0.5">
-                      <UserX className="h-3 w-3" />
-                      {toBanglaNums(stats.inactiveMembers)} অচল
-                    </span>
-                  )}
-                  {(stats.pendingMembers ?? 0) > 0 && (
-                    <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium flex items-center gap-0.5">
-                      <Clock className="h-3 w-3" />
-                      {toBanglaNums(stats.pendingMembers ?? 0)} অপেক্ষমাণ
-                    </span>
-                  )}
+                  <span className="text-muted-foreground">
+                    ({toBanglaNums(stats.premiumMembers)} পেইড • {toBanglaNums(stats.foundingMembers)} ফ্রি)
+                  </span>
                 </div>
               </div>
-              <div className="h-12 w-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-100 dark:border-indigo-900 group-hover:scale-105 transition-transform">
+              <div className="h-12 w-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-100 dark:border-indigo-900 group-hover:scale-105 transition-transform shrink-0">
                 <Users className="h-6 w-6" />
               </div>
             </CardContent>
@@ -206,7 +259,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
 
         {/* Total Partner Facilities */}
         <Link prefetch={false} href="/admin/partners" className="block group">
-          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all h-full">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all h-full bg-card">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
@@ -216,14 +269,11 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
                   {toBanglaNums(stats.partnerCount)}
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
+                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
                     {toBanglaNums(stats.partnerHospitals)} হাসপাতাল
                   </span>
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold">
+                  <span className="px-1.5 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold">
                     {toBanglaNums(stats.partnerDiagnostics)} ডায়াগনস্টিক
-                  </span>
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 font-semibold">
-                    {toBanglaNums(stats.partnerPharmacies)} ফার্মেসি
                   </span>
                 </div>
               </div>
@@ -236,7 +286,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
 
         {/* Total Medical Savings */}
         <Link prefetch={false} href="/admin/transactions" className="block group">
-          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-emerald-300 dark:group-hover:border-emerald-800 transition-all h-full">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-teal-300 dark:group-hover:border-teal-800 transition-all h-full bg-card">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
@@ -245,35 +295,13 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
                 <p className="text-3xl font-extrabold text-primary font-mono">
                   ৳{toBanglaNums(stats.totalSaved)}
                 </p>
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1 pt-1">
+                <p className="text-[11px] text-teal-600 dark:text-teal-400 font-medium flex items-center gap-1 pt-1">
                   <TrendingUp className="h-3 w-3" />
                   এই মাসে সেভ: ৳{toBanglaNums(stats.thisMonthSaved)}
                 </p>
               </div>
-              <div className="h-12 w-12 rounded-xl bg-emerald-100/60 dark:bg-emerald-950/60 text-primary flex items-center justify-center border border-primary/20 group-hover:scale-105 transition-transform">
-                <Heart className="h-6 w-6 fill-primary/10" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Estimated Revenue */}
-        <Link prefetch={false} href="/admin/analytics" className="block group">
-          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-amber-300 dark:group-hover:border-amber-800 transition-all h-full">
-            <CardContent className="p-5 flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
-                  মেম্বারশিপ রাজস্ব
-                </p>
-                <p className="text-3xl font-extrabold text-secondary dark:text-white font-mono">
-                  ৳{toBanglaNums(stats.revenue)}
-                </p>
-                <p className="text-[11px] text-muted-foreground pt-1">
-                  সক্রিয় সাবস্ক্রিপশন ও নবায়ন ফি
-                </p>
-              </div>
-              <div className="h-12 w-12 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900 group-hover:scale-105 transition-transform">
-                <DollarSign className="h-6 w-6" />
+              <div className="h-12 w-12 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20 group-hover:scale-105 transition-transform shrink-0">
+                <Heart className="h-6 w-6 fill-teal-500/10" />
               </div>
             </CardContent>
           </Card>
@@ -281,199 +309,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
       </div>
 
       {/* 3. Deep-Dive Sub-Analytics Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Tier & Membership Growth Analytics */}
-        <Link prefetch={false} href="/admin/members" className="block group">
-          <Card className="border-border shadow-sm bg-card group-hover:border-amber-400 dark:group-hover:border-amber-700 transition-all h-full">
-            <CardContent className="p-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-heading text-sm font-bold text-foreground flex items-center gap-2">
-                  <Crown className="h-4 w-4 text-amber-500" />
-                  মেম্বারশিপ টিয়ার
-                </h3>
-                <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold group-hover:underline flex items-center gap-0.5">
-                  ডিটেইলস
-                  <ArrowRight className="h-2.5 w-2.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
-                    ফ্রি মেম্বার:
-                  </span>
-                  <span className="font-bold font-mono text-foreground">{toBanglaNums(stats.foundingMembers)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground flex items-center gap-1.5">
-                    <Crown className="h-3.5 w-3.5 text-indigo-500" />
-                    প্রিমিয়াম মেম্বার:
-                  </span>
-                  <span className="font-bold font-mono text-foreground">{toBanglaNums(stats.premiumMembers)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground flex items-center gap-1.5">
-                    <CalendarCheck className="h-3.5 w-3.5 text-emerald-500" />
-                    চলতি মাসে নতুন:
-                  </span>
-                  <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">+{toBanglaNums(stats.newMembersThisMonth)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-muted-foreground flex items-center gap-1.5">
-                    <AlertCircle className="h-3.5 w-3.5 text-rose-500" />
-                    মেয়াদ শেষ হবে:
-                  </span>
-                  <span className={`font-bold font-mono ${stats.expiringMembers > 0 ? "text-rose-600 dark:text-rose-400" : "text-foreground"}`}>
-                    {toBanglaNums(stats.expiringMembers)}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Transaction Volume Analytics */}
-        <Link prefetch={false} href="/admin/transactions" className="block group">
-          <Card className="border-border shadow-sm bg-card group-hover:border-blue-400 dark:group-hover:border-blue-700 transition-all h-full">
-            <CardContent className="p-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-heading text-sm font-bold text-foreground flex items-center gap-2">
-                  <Receipt className="h-4 w-4 text-blue-500" />
-                  ট্রানজেকশন হিসাব
-                </h3>
-                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold group-hover:underline flex items-center gap-0.5">
-                  ডিটেইলস
-                  <ArrowRight className="h-2.5 w-2.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground">মোট লেনদেন:</span>
-                  <span className="font-bold font-mono text-foreground">{toBanglaNums(stats.totalTransactions)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground">চলতি মাসের:</span>
-                  <span className="font-bold font-mono text-blue-600 dark:text-blue-400">{toBanglaNums(stats.thisMonthTransactions)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground">চলতি মাসের ছাড়:</span>
-                  <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">৳{toBanglaNums(stats.thisMonthSaved)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-muted-foreground">গড় ছাড়/এন্ট্রি:</span>
-                  <span className="font-bold font-mono text-foreground">
-                    ৳{toBanglaNums(stats.totalTransactions > 0 ? Math.round(stats.totalSaved / stats.totalTransactions) : 0)}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* PWA App Install Analytics Card */}
-        <Link prefetch={false} href="/admin/pwa" className="block group">
-          <Card className="border-border shadow-sm bg-card group-hover:border-emerald-400 dark:group-hover:border-emerald-700 transition-all h-full">
-            <CardContent className="p-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-heading text-sm font-bold text-foreground flex items-center gap-2">
-                  <Smartphone className="h-4 w-4 text-emerald-500" />
-                  PWA অ্যাপ ইনস্টল
-                </h3>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold group-hover:underline flex items-center gap-0.5">
-                  ডিটেইলস
-                  <ArrowRight className="h-2.5 w-2.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground">সর্বমোট PWA ইনস্টল:</span>
-                  <span className="font-bold font-mono text-foreground">{toBanglaNums(stats.pwaInstalls ?? 0)}</span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground flex items-center gap-1">
-                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
-                    সক্রিয় PWA (৩০ দিন):
-                  </span>
-                  <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                    {toBanglaNums(stats.pwaActive ?? 0)}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between py-1 border-b border-border/40">
-                  <span className="text-muted-foreground">নিষ্ক্রিয়/আনইনস্টল:</span>
-                  <span className="font-bold font-mono text-slate-500">
-                    {toBanglaNums(Math.max(0, (stats.pwaInstalls ?? 0) - (stats.pwaActive ?? 0)))}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between py-1">
-                  <span className="text-muted-foreground">সক্রিয় রিটেনশন:</span>
-                  <span className="font-bold font-mono text-foreground">
-                    {(stats.pwaInstalls ?? 0) > 0
-                      ? `${toBanglaNums(Math.round(((stats.pwaActive ?? 0) / (stats.pwaInstalls ?? 1)) * 100))}%`
-                      : "০%"}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Top Performing Partners by Savings */}
-        <Link prefetch={false} href="/admin/analytics#partner-performance" className="block group">
-          <Card className="border-border shadow-sm bg-card group-hover:border-purple-400 dark:group-hover:border-purple-700 transition-all h-full">
-            <CardContent className="p-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-heading text-sm font-bold text-foreground flex items-center gap-2">
-                  <Award className="h-4 w-4 text-purple-500" />
-                  শীর্ষ পার্টনার হাসপাতাল
-                </h3>
-                <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold group-hover:underline flex items-center gap-0.5">
-                  ডিটেইলস
-                  <ArrowRight className="h-2.5 w-2.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </div>
-
-              {stats.topPartners && stats.topPartners.length > 0 ? (
-                <div className="space-y-2 text-xs">
-                  {stats.topPartners.map((partner, index) => (
-                    <div key={partner.id || index} className="flex items-center justify-between py-1 border-b border-border/40 last:border-0">
-                      <div className="flex items-center gap-2 truncate max-w-[130px]">
-                        <span className="h-4 w-4 rounded-full bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold text-[10px] flex items-center justify-center shrink-0">
-                          {toBanglaNums(index + 1)}
-                        </span>
-                        <span className="font-medium text-foreground truncate">{partner.name}</span>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400 block">
-                          ৳{toBanglaNums(partner.totalSaved)}
-                        </span>
-                        <span className="text-[10px] text-muted-foreground">
-                          {toBanglaNums(partner.transactionCount)} ট্রানজেকশন
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs text-muted-foreground text-center py-4">
-                  এখনো ট্রানজেকশন এন্ট্রি হয়নি
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        </Link>
-      </div>
+      <AdminSubAnalyticsGrid stats={stats} />
 
       {/* 4. Ecosystem Quick Stats (Doctors, Blood Donors, Ambulances, Health Tips) */}
       <AdminEcosystemGrid stats={stats} />

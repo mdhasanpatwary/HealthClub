@@ -15,12 +15,25 @@ export function MaternityPriceTable({
   pricingData,
   pricingNum,
 }: MaternityPriceTableProps) {
+  const rawPackages =
+    pricingData.packages ||
+    (pricingData as unknown as { tests?: MaternityCarePackageItem[] }).tests ||
+    (pricingData as unknown as { items?: MaternityCarePackageItem[] }).items ||
+    [];
 
-  const items = pricingData.packages.map((item) => ({
-    name: item.packageNameBn,
+  const items = rawPackages.map((item) => ({
+    name:
+      item.packageNameBn ||
+      (item as unknown as { testNameBn?: string }).testNameBn ||
+      (item as unknown as { nameBn?: string }).nameBn ||
+      "",
     category: item.categoryBn,
     regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.stayOrDurationBn,
+    durationOrTurnaround:
+      item.stayOrDurationBn ||
+      (item as unknown as { turnaroundTimeBn?: string }).turnaroundTimeBn ||
+      (item as unknown as { durationBn?: string }).durationBn ||
+      "",
     discountText: "মেম্বার হলে ১০-৩০% ডিসকাউন্ট",
   }));
 

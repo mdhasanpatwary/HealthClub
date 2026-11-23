@@ -186,6 +186,78 @@
   - **Files**: `src/app/layout.tsx`
   - **Details**: Optimized third-party script execution order in `src/app/layout.tsx` by upgrading Google News Subscribe with Google (`swg-basic.js` and its initializer) from `afterInteractive` to `strategy="lazyOnload"`, wrapped in defensive error handling. Defers execution to browser idle time so non-critical subscription reader scripts never block main-thread hydration, compete with mobile Largest Contentful Paint (LCP), or inflate Total Blocking Time (TBT). Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and `src/app/layout.tsx` strictly at 416 lines (<500 lines).
 
+---
+
+## 🩺 Phase 69: Nationwide Specialist Doctor Directory Guides — "Best Doctor in BD" Series (TODO-629 to TODO-633)
+
+> ⚡ **Directive Alignment**: Author and publish high-authority, nationwide specialist doctor directory guides covering all major clinical departments across Bangladesh. 100% database-driven architecture (`prisma.blogPost.upsert`), synchronized with `backups/blog_posts_backup_2026-10-18.json`, zero new `.ts` files in `src/data/blog/posts/`, bilingual 3-part titles, GEO Direct Answer Capsules (BLUF 40–60 words), verified professor/consultant rosters (BMDC, degrees, institutional affiliations: BSMMU, NICVD, NIKDU, DMCH, Evercare, Square, United, Popular, Labaid, Ibn Sina), visiting schedules, serial hotlines, chamber hubs, consultation fees, and high-density AEO FAQPage schemas. Reviewer attribution strictly set to **"হেলথ ক্লাব এডিটোরিয়াল টিম"**. Geographic integrity preserved (Feni partner discounts clearly separated from national tertiary referrals).
+
+- [x] **TODO-629**: **Author & Publish National Primary Pillars (Kidney, Cardiology, Gynecology)**
+  - **Files**: `scripts/data/national-kidney-doctors-post.json`, `scripts/data/national-cardiologists-post.json`, `scripts/data/national-gynecologists-post.json`, `scripts/sync-national-doctor-pillars.ts`, `backups/blog_posts_backup_2026-10-18.json`, `src/app/blog/utils/blogHubHeaders.ts`, `src/data/blog/departmentBlogMapping.ts`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**: Implemented and published the top 3 nationwide specialist doctor directory pillar guides (`best-kidney-doctors-in-bangladesh`, `best-cardiologists-in-bangladesh`, `best-gynecologists-in-bangladesh`) using a 100% database-driven architecture (`prisma.blogPost.upsert`) synchronized with `backups/blog_posts_backup_2026-10-18.json` (zero new `.ts` files in `src/data/blog/posts/`). Features 36 verified senior professors and clinicians across BSMMU, NIKDU, NICVD, DMCH, Evercare, Square, United, and Labaid with BMDC registrations, visiting schedules, direct serial hotlines, consultation fees, and procedural costs. Added bilingual 3-part titles, 40-60 word GEO BLUF capsules, medical corridor chamber hubs (Panthapath, Mirpur, Green Road, Dhanmondi, Gulshan, Shahbagh), specialized care pricing tables with 10-30% member savings badges, high-density AEO FAQPage schemas (8 questions each), and clinical sources (WHO, KDIGO, ESC, ACOG, OGSB). Preserved strict geographic boundary (Feni partner discounts clearly demarcated from national tertiary referrals) and medical review attribution strictly set to "হেলথ ক্লাব এডিটোরিয়াল টিম". Regenerated LLM knowledge bases (`llms.txt` and `llms-full.txt`), passing `node scripts/audit-seo-aeo-geo.mjs --offline` with 100% compliance across all 257 guides, and verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
+
+- [x] **TODO-630**: **Author & Publish National Core Medical & Vital Organs Pillars (Medicine, Child, Orthopedics, Neurology)**
+  - **Files**: `scripts/data/national-medicine-doctors-post.json`, `scripts/data/national-child-specialists-post.json`, `scripts/data/national-orthopedic-doctors-post.json`, `scripts/data/national-neurologists-post.json`, `scripts/sync-national-doctor-pillars.ts`, `backups/blog_posts_backup_2026-10-18.json`, `src/app/blog/utils/blogHubHeaders.ts`, `src/data/blog/departmentBlogMapping.ts`, `src/app/blog/components/PediatricPriceTable.tsx`, `src/app/blog/components/OrthopedicPriceTable.tsx`, `src/app/blog/components/NeurologyPriceTable.tsx`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**: Authored and published the 4 national core medical and vital organs directory pillars (`best-medicine-doctors-in-bangladesh`, `best-child-specialists-in-bangladesh`, `best-orthopedic-doctors-in-bangladesh`, `best-neurologists-in-bangladesh`) using a 100% database-driven architecture (`prisma.blogPost.upsert`) synchronized with `backups/blog_posts_backup_2026-10-18.json` (zero new `.ts` files under `src/data/blog/`). Features 48 verified senior professors and clinicians across BSMMU, NINS, NITOR, Bangladesh Shishu Hospital & Institute, DMCH, BIRDEM, Square, Evercare, and Labaid with BMDC registrations, visiting schedules, direct serial hotlines, and consultation fees. Added bilingual 3-part titles, 40-60 word GEO BLUF capsules, medical corridor hubs (Shahbagh, Shyamoli, Agargaon, Panthapath, Green Road, Dhanmondi, Shantinagar, Mirpur), specialized test/care pricing tables with "১০-৩০% মেম্বার ছাড়" badges, high-density AEO FAQPage schemas (8 questions each), and clinical sources (WHO, APB, BPA, BOS, NINS, WSO). Added defensive fallbacks to `PediatricPriceTable`, `OrthopedicPriceTable`, and `NeurologyPriceTable`. Preserved strict geographic boundary (Feni partner discounts clearly separated from national tertiary referrals) and reviewer attribution strictly set to "হেলথ ক্লাব এডিটোরিয়াল টিম". Regenerated LLM knowledge bases (`llms.txt` and `llms-full.txt`), passing `node scripts/audit-seo-aeo-geo.mjs --offline` with 100% compliance across all 261 guides, and verified with 0 TypeScript errors (`npm run typecheck`) and 0 ESLint errors (`npm run lint`).
+
+- [ ] **TODO-631**: **Author & Publish National Digestive, Endocrine, Respiratory & Skin Pillars (Gastroenterology, Pulmonology, Diabetes, Dermatology)**
+  - **Slugs**:
+    1) `best-gastroenterologists-hepatologists-in-bangladesh` (বাংলাদেশে সেরা গ্যাস্ট্রোএন্টারোলজি ও লিভার বিশেষজ্ঞ ২০২৬ | Best Gastroenterologist in BD)
+    2) `best-pulmonologists-chest-specialists-in-bangladesh` (বাংলাদেশে সেরা বক্ষব্যাধি ও অ্যাজমা বিশেষজ্ঞ গাইড ২০২৬ | Best Chest Specialist in BD)
+    3) `best-endocrinologists-diabetes-doctors-in-bangladesh` (বাংলাদেশে সেরা ডায়াবেটিস ও হরমোন বিশেষজ্ঞ তালিকা ২০২৬ | Best Diabetes Doctor in BD [BIRDEM])
+    4) `best-dermatologists-in-bangladesh` (বাংলাদেশে সেরা চর্ম, এলার্জি ও যৌনরোগ বিশেষজ্ঞ ২০২৬ | Best Dermatologist in BD [Skin & VD])
+  - **Details**: Curate leading specialists from BIRDEM, NIDCH, BSMMU, and national liver/endocrinology faculties with specialized chamber schedules and consultation guidance.
+
+- [ ] **TODO-632**: **Author & Publish National Sensory, Surgical & Specialized Oncology Pillars (ENT, Eye, Urology, Cancer)**
+  - **Slugs**:
+    1) `best-ent-specialists-in-bangladesh` (বাংলাদেশে সেরা নাক কান গলা বিশেষজ্ঞ ডাক্তার ২০২৬ | Best ENT Specialist in BD [Head-Neck])
+    2) `best-eye-specialists-in-bangladesh` (বাংলাদেশে সেরা চক্ষু বিশেষজ্ঞ ও সার্জন তালিকা ২০২৬ | Best Eye Specialist in BD [NIO, Phaco])
+    3) `best-urologists-in-bangladesh` (বাংলাদেশে সেরা ইউরোলজি ও কিডনি পাথর সার্জন ২০২৬ | Best Urologist in BD [Endo & Laser])
+    4) `best-oncologists-cancer-specialists-in-bangladesh` (বাংলাদেশে সেরা ক্যান্সার বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | Best Oncologist in BD [Cancer Care])
+  - **Details**: Cover apex sensory, surgical, and oncology specialists from National Institute of ENT, NIO/Islamia, NIKDU, and NICRH with cancer screening, laser urology, and microsurgery facilities.
+
+- [ ] **TODO-633**: **Author & Publish National Mental Health & Advanced Surgical Pillars (Psychiatry, General Surgery, Neurosurgery)**
+  - **Slugs**:
+    1) `best-psychiatrists-in-bangladesh` (বাংলাদেশে সেরা মানসিক রোগ বিশেষজ্ঞ ডাক্তার তালিকা ২০২৬ | Best Psychiatrist in BD [NIMH])
+    2) `best-general-surgeons-in-bangladesh` (বাংলাদেশে সেরা জেনারেল ও ল্যাপারোস্কোপিক সার্জন ২০২৬ | Best General Surgeon in BD)
+    3) `best-neurosurgeons-in-bangladesh` (বাংলাদেশে সেরা নিউরোসার্জন ও ব্রেন-স্পাইন সার্জন ২০২৬ | Best Neurosurgeon in BD [NINS])
+  - **Details**: Structure comprehensive national guides for mental health, general/laparoscopic procedures, and advanced neurosurgical interventions with referral hotlines and admission guidance.
+
+---
+
+## 🏥 Phase 70: National Healthcare Infrastructure & Emergency Medicine Guides (TODO-634 to TODO-637)
+
+> ⚡ **Directive Alignment**: Deliver comprehensive, nationwide healthcare authority guides covering essential emergency medicines, top multi-specialty hospitals, all apex specialized government institutes, and category-wise government healthcare delivery systems across Bangladesh.
+
+- [ ] **TODO-634**: **Author & Publish 10 Emergency Life-Saving Drugs Name, Uses & First-Aid Guide**
+  - **Slug**: `10-emergency-drugs-name-and-uses-bangladesh-guide`
+  - **Title**: ১০টি জরুরি জীবনরক্ষাকারী ওষুধের নাম ও ব্যবহার গাইড ২০২৬ | 10 Emergency Drugs Name and Uses in BD
+  - **Details**: Curate authoritative clinical guide for 10 critical life-saving emergency drugs (Nitroglycerin, Adrenaline/Epinephrine, Atropine, Aspirin/Clopidogrel, Salbutamol/Ipratropium, Hydrocortisone/Dexamethasone, Diazepam/Midazolam, Furosemide, Tranexamic Acid, IV Fluids / Dextrose 25%). Include indications, emergency administration route, contraindications, red flag warnings, hospital casualty protocol, and emergency hotline.
+
+- [ ] **TODO-635**: **Author & Publish Top 10 Best Hospitals in Bangladesh Guide**
+  - **Slug**: `top-10-best-hospitals-in-bangladesh-guide`
+  - **Title**: দেশের সেরা ১০টি হাসপাতাল তালিকা ও পূর্ণাঙ্গ গাইড ২০২৬ | Top 10 Best Hospitals in Bangladesh
+  - **Details**: Comprehensive ranking and comparative analysis of top 10 multidisciplinary private & public tertiary hospitals (Evercare Hospital Dhaka & Chattogram, Square Hospitals, United Hospital, BSMMU / PG Hospital, Dhaka Medical College Hospital, National Heart Foundation & NICVD, BIRDEM General Hospital, Labaid Specialized Hospital, Asgar Ali Hospital, Popular Medical College Hospital). Include bed capacity, 24/7 ICU/CCU readiness, center of excellence specialties, emergency hotlines, and admission fee tiers.
+
+- [ ] **TODO-636**: **Author & Publish All Apex Specialized Government Institutes & Hospitals Directory Guide**
+  - **Slug**: `specialized-hospitals-list-and-guide-bangladesh`
+  - **Title**: বাংলাদেশের সব বিশেষায়িত সরকারি হাসপাতালের তালিকা ও সেবা গাইড ২০২৬ | Specialized Hospitals in Bangladesh
+  - **Details**: Full directory of national apex specialized institutes categorized by organ/disease: NICVD (Heart), NIKDU (Kidney), NICRH (Cancer), NITOR / Pangu (Orthopedics), NIO (Eye), NINS (Neurology), NIMH (Mental Health), NIDCH (Chest/TB), Dhaka Shishu Hospital (Child Health), SHNIBPS (Burn & Plastic Surgery), National Institute of ENT, and Dhaka Dental College. Include outdoor ticket fees (৳১০-৳৩০), morning counter timing, emergency unit numbers, and bed allocation workflow.
+
+- [ ] **TODO-637**: **Author & Publish Bangladesh Government Hospitals Category-Wise Directory & Outdoor Ticket Guide**
+  - **Slug**: `bangladesh-government-hospitals-category-wise-guide`
+  - **Title**: সরকারি হাসপাতাল ক্যাটাগরি অনুযায়ী পূর্ণাঙ্গ গাইড ২০২৬ | Bangladesh Govt Hospitals Category Wise List
+  - **Details**: Systematic guide breaking down the 5 tiers of Bangladesh public healthcare infrastructure (Tier 1: Apex National Institutes & University Hospitals; Tier 2: Government Medical College Hospitals; Tier 3: District 250-Bed General/Sadar Hospitals; Tier 4: Upazila Health Complexes - 31/50 Bed; Tier 5: Union Health Centers & Community Clinics). Explain ticket booking (সকালের টিকিট পদ্ধতি), subsidized diagnostic charges, free medicine supply policy, emergency admission procedure, and patient rights.
+
+---
+
+## 🌐 Phase 71: LLM Knowledge Base Sync, Full Site Verification & Technical SEO Audit (TODO-638)
+
+- [ ] **TODO-638**: **Knowledge Base Synchronization, XML Sitemap Update, TypeScript Verification & SEO/AEO/GEO Audit**
+  - **Files**: `public/llms.txt`, `public/llms-full.txt`, `backups/blog_posts_backup_2026-10-18.json`, `src/app/sitemap.ts`
+  - **Details**: Synchronize all new national doctor and healthcare infrastructure guides with `llms.txt` and `llms-full.txt`. Verify XML sitemap registration, run TypeScript compilation (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors), automated SEO/AEO/GEO audit (`npm run audit:geo`), and confirm strict adherence to the 500-line code limit.
+
+
 
 
 

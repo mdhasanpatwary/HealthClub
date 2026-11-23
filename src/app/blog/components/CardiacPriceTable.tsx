@@ -15,12 +15,25 @@ export function CardiacPriceTable({
   pricingData,
   pricingNum,
 }: CardiacPriceTableProps) {
+  const rawPackages =
+    pricingData.packages ||
+    (pricingData as unknown as { tests?: CardiacPackagePriceItem[] }).tests ||
+    (pricingData as unknown as { items?: CardiacPackagePriceItem[] }).items ||
+    [];
 
-  const items = pricingData.packages.map((item) => ({
-    name: item.testOrPackageNameBn,
+  const items = rawPackages.map((item) => ({
+    name:
+      item.testOrPackageNameBn ||
+      (item as unknown as { testNameBn?: string }).testNameBn ||
+      (item as unknown as { nameBn?: string }).nameBn ||
+      "",
     category: item.categoryBn,
     regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.reportTimeBn,
+    durationOrTurnaround:
+      item.reportTimeBn ||
+      (item as unknown as { turnaroundTimeBn?: string }).turnaroundTimeBn ||
+      (item as unknown as { turnaroundOrDurationBn?: string }).turnaroundOrDurationBn ||
+      "",
     discountText: "মেম্বার হলে ১০-৩০% ডিসকাউন্ট",
   }));
 

@@ -123,7 +123,7 @@ const fetchAdminStatsInternal = async () => {
               COUNT(*) FILTER (WHERE renewal_status = 'pending') AS pending_renewals,
               COUNT(*) FILTER (WHERE tier = 'premium' AND status = 'active' AND expiry_date >= ${now}) AS active_premium_count,
               COUNT(*) FILTER (WHERE tier IN ('founding', 'free') AND status = 'active' AND expiry_date >= ${now}) AS active_founding_count,
-              COUNT(*) FILTER (WHERE expiry_date > (joined_date + INTERVAL '1 year') OR renewal_status = 'approved') AS total_renewed_count
+              COUNT(*) FILTER (WHERE tier = 'premium' AND (expiry_date > (joined_date + INTERVAL '1 year') OR renewal_status = 'approved')) AS total_renewed_count
             FROM members
           ),
           p_stats AS (
@@ -242,12 +242,10 @@ const fetchAdminStatsInternal = async () => {
 
     const activePremiumCount = Number(row?.active_premium_count ?? 0);
     const activeFoundingCount = Number(row?.active_founding_count ?? 0);
-    const totalRenewedCount = Number(row?.total_renewed_count ?? 0);
 
     const revenue =
       activePremiumCount * premiumFee +
-      activeFoundingCount * foundingFee +
-      totalRenewedCount * premiumFee;
+      activeFoundingCount * foundingFee;
 
     // Blog posts count fallback to static registry if DB has no records yet
     let blogPostsCount = Number(row?.blog_posts_count ?? 0);

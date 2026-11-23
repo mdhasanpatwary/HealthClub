@@ -409,6 +409,13 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "tonsil-surgery-tonsillectomy-adult-child-guide": "ent",
   "cesarean-section-c-section-wound-care-recovery-guide": "gynecology",
   "coronary-angiogram-angioplasty-heart-stent-guide": "cardiology",
+  "best-kidney-doctors-in-bangladesh": "nephrology",
+  "best-cardiologists-in-bangladesh": "cardiology",
+  "best-gynecologists-in-bangladesh": "gynecology",
+  "best-medicine-doctors-in-bangladesh": "medicine",
+  "best-child-specialists-in-bangladesh": "pediatrics",
+  "best-orthopedic-doctors-in-bangladesh": "orthopedics",
+  "best-neurologists-in-bangladesh": "neurology",
 };
 
 /**

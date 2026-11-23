@@ -15,12 +15,17 @@ export function PediatricPriceTable({
   pricingData,
   pricingNum,
 }: PediatricPriceTableProps) {
+  const packages =
+    pricingData?.packages ||
+    (pricingData as unknown as { tests?: PediatricCarePackageItem[] })?.tests ||
+    (pricingData as unknown as { items?: PediatricCarePackageItem[] })?.items ||
+    [];
 
-  const items = pricingData.packages.map((item) => ({
-    name: item.serviceOrVaccineNameBn,
-    category: item.categoryBn,
-    regularPriceRange: item.regularPriceRangeBn,
-    durationOrTurnaround: item.ageOrDurationBn,
+  const items = packages.map((item) => ({
+    name: item.serviceOrVaccineNameBn || (item as unknown as { nameBn?: string })?.nameBn || "",
+    category: item.categoryBn || "",
+    regularPriceRange: item.regularPriceRangeBn || "",
+    durationOrTurnaround: item.ageOrDurationBn || "",
     discountText: "১০-৩০% মেম্বার ছাড়",
   }));
 
