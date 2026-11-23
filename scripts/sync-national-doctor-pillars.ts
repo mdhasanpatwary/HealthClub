@@ -13,6 +13,10 @@ const DATA_FILES = [
   "scripts/data/national-child-specialists-post.json",
   "scripts/data/national-orthopedic-doctors-post.json",
   "scripts/data/national-neurologists-post.json",
+  "scripts/data/national-gastroenterologists-post.json",
+  "scripts/data/national-pulmonologists-post.json",
+  "scripts/data/national-endocrinologists-post.json",
+  "scripts/data/national-dermatologists-post.json",
 ];
 
 const ALLOWED_PRISMA_FIELDS = new Set([
@@ -147,6 +151,12 @@ async function main() {
           : {}),
         ...(post.neurologyCarePricingBn
           ? { neurologyCarePricingBn: post.neurologyCarePricingBn }
+          : {}),
+        ...(post.skinCarePricingBn
+          ? { skinCarePricingBn: post.skinCarePricingBn }
+          : {}),
+        ...(post.diabetesCarePricingBn
+          ? { diabetesCarePricingBn: post.diabetesCarePricingBn }
           : {}),
         ...(post.diagnosticTestPricingBn
           ? { diagnosticTestPricingBn: post.diagnosticTestPricingBn }

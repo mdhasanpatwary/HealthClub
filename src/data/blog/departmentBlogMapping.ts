@@ -416,6 +416,10 @@ export const BLOG_SLUG_TO_DEPARTMENT_MAP: Record<string, string> = {
   "best-child-specialists-in-bangladesh": "pediatrics",
   "best-orthopedic-doctors-in-bangladesh": "orthopedics",
   "best-neurologists-in-bangladesh": "neurology",
+  "best-gastroenterologists-hepatologists-in-bangladesh": "medicine",
+  "best-pulmonologists-chest-specialists-in-bangladesh": "medicine",
+  "best-endocrinologists-diabetes-doctors-in-bangladesh": "diabetes",
+  "best-dermatologists-in-bangladesh": "dermatology",
 };
 
 /**
