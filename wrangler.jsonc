@@ -7,6 +7,16 @@
     "nodejs_compat",
     "nodejs_compat_populate_process_env"
   ],
+  "keep_vars": true,
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://www.healthclubfeni.com",
+    "ADMIN_EMAIL": "healthclubfeni@gmail.com",
+    "SMTP_USER": "healthclubfeni@gmail.com",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://uqtodphwiwzikmhsyiyc.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_h6fjJmp8xfuzj7qoOZE1TQ_rm41TUTd",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_h6fjJmp8xfuzj7qoOZE1TQ_rm41TUTd",
+    "GOOGLE_CLIENT_ID": "1084803954698-f07mrkhugjf9lf1qtel3k8bsg748gs3t.apps.googleusercontent.com"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
