@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "public/sw.js",
     "scratch/**",
     "scratch_*",
+    "open-next.config.ts",
   ]),
 ]);
 

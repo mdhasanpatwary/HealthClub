@@ -22,6 +22,8 @@ const withSerwist = withSerwistInit({
 import { staticRedirects } from "./src/lib/redirectRules";
 
 const nextConfig: NextConfig = {
+  // Externalize database drivers and Prisma client for serverless and Cloudflare workerd compatibility
+  serverExternalPackages: ["@prisma/client", ".prisma/client", "pg"],
   compiler: {
     // Automatically strip unnecessary console.log / console.info / console.debug in production builds
     removeConsole:
