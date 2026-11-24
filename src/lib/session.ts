@@ -8,6 +8,14 @@ import { AdminRole } from "@/services/db";
 export function getSessionSecret(): Uint8Array {
   const secret = process.env.SESSION_SECRET;
   if (!secret) {
+    const isBuild =
+      process.env.NEXT_PHASE === "phase-production-build" ||
+      process.env.npm_lifecycle_event === "build" ||
+      Boolean(process.env.NEXT_IS_BUILD) ||
+      process.argv.some((arg) => typeof arg === "string" && arg.includes("build"));
+    if (isBuild) {
+      return new TextEncoder().encode("health-club-build-phase-fallback-secret-32-chars");
+    }
     if (process.env.NODE_ENV === "production") {
       throw new Error("CRITICAL SECURITY ERROR: SESSION_SECRET is not configured in production environment variables.");
     }
