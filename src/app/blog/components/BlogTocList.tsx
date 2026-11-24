@@ -193,6 +193,9 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
   const isOxygen = currentSlug === "feni-oxygen-cylinder-refill-and-home-rent-guide";
   const isDengueTyphoid = currentSlug === "dengue-and-typhoid-test-cost-management-guide-feni";
   const isMasterList = currentSlug === "feni-hospital-and-clinic-list";
+  const isTopNational = currentSlug === "top-10-best-hospitals-in-bangladesh-guide";
+  const isSpecializedGovt = currentSlug === "specialized-hospitals-list-and-guide-bangladesh";
+  const isCategoryWise = currentSlug === "bangladesh-government-hospitals-category-wise-guide";
   return {
     overviewTitle: isIcu
       ? "কী ও কেন: ফেনীতে আইসিইউ ও লাইফ সাপোর্ট কী এবং কেন প্রয়োজন?"
@@ -204,6 +207,12 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কী ও কেন: ফেনীতে জরুরি অক্সিজেন ও হোম ভেন্টিলেটর কী এবং কেন প্রয়োজন?"
       : isDengueTyphoid
       ? "কী ও কেন: ফেনীতে ডেঙ্গু ও টাইফয়েড কী এবং কেন দ্রুত পরীক্ষা প্রয়োজন?"
+      : isTopNational
+      ? "কী ও কেন: বাংলাদেশে টারশিয়ারি স্বাস্থ্যসেবা কী এবং কেন সেরা হাসপাতাল নির্বাচন গুরুত্বপূর্ণ?"
+      : isSpecializedGovt
+      ? "কী ও কেন: বিশেষায়িত সরকারি স্বাস্থ্য ইনস্টিটিউট কী এবং কেন এদের চিকিৎসা পরিকাঠামো অনন্য?"
+      : isCategoryWise
+      ? "কী ও কেন: সরকারি ৫-স্তরের স্বাস্থ্য পরিকাঠামো কী এবং কেন সঠিক হাসপাতাল নির্বাচন জরুরি?"
       : isMasterList
       ? "কী ও কেন: ফেনীর স্বাস্থ্য পরিকাঠামো ও হাসপাতাল ডিরেক্টরি প্রেক্ষাপট"
       : "কী ও কেন: ফেনী জেলার স্বাস্থ্যসেবা ও পটভূমি কী এবং কেন গুরুত্বপূর্ণ?",
@@ -217,6 +226,12 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় পাবেন: একনজরে শীর্ষ অক্সিজেন ও ভেন্টিলেটর সুবিধা তুলনা"
       : isDengueTyphoid
       ? "কোথায় করাবেন: একনজরে শীর্ষ জ্বর চিকিৎসা সুবিধা তুলনা"
+      : isTopNational
+      ? "কোথায় চিকিৎসা নেবেন: একনজরে দেশের সেরা ১০টি হাসপাতালের সুবিধা ও র‍্যাংকিং তুলনা"
+      : isSpecializedGovt
+      ? "কোথায় চিকিৎসা নেবেন: একনজরে দেশের সব বিশেষায়িত সরকারি হাসপাতালের তুলনামূলক তালিকা (১২টি শীর্ষ প্রতিষ্ঠান)"
+      : isCategoryWise
+      ? "কোথায় চিকিৎসা নেবেন: একনজরে সরকারি হাসপাতালের ৫টি প্রধান ক্যাটাগরির তুলনামূলক তালিকা"
       : isMasterList
       ? "কোথায় চিকিৎসা নেবেন: একনজরে ফেনীর সকল হাসপাতাল ও ক্লিনিকের তালিকা (৫০+ প্রতিষ্ঠান)"
       : "কোথায় করাবেন: একনজরে সেরা ১০ হাসপাতালের সুবিধা তুলনা",
@@ -230,6 +245,12 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় সেবা পাবেন: শীর্ষ অক্সিজেন ও হোম ভেন্টিলেটর প্রদানকারী প্রতিষ্ঠানের পর্যালোচনা"
       : isDengueTyphoid
       ? "কোথায় সেবা পাবেন: শীর্ষ ডেঙ্গু ও টাইফয়েড চিকিৎসাকেন্দ্রের পর্যালোচনা"
+      : isTopNational
+      ? "কোথায় সেবা পাবেন: দেশের সেরা ১০টি টারশিয়ারি হাসপাতালের বিস্তারিত পর্যালোচনা ও ভর্তি গাইড"
+      : isSpecializedGovt
+      ? "কোথায় সেবা পাবেন: অঙ্গ ও রোগভিত্তিক ১২টি শীর্ষ জাতীয় বিশেষায়িত ইনস্টিটিউটের পূর্ণাঙ্গ পর্যালোচনা"
+      : isCategoryWise
+      ? "কোথায় সেবা পাবেন: ৫টি সরকারি স্বাস্থ্য টিয়ারের বিস্তারিত পর্যালোচনা ও আউটডোর সেবা গাইড"
       : isMasterList
       ? "কোথায় সেবা পাবেন: ফেনীর প্রধান হাসপাতাল ও চিকিৎসাকেন্দ্রের বিস্তারিত পর্যালোচনা"
       : "কোথায় সেবা পাবেন: সেরা ১০ হাসপাতালের বিস্তারিত পর্যালোচনা",
@@ -265,6 +286,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কীভাবে নির্বাচন করবেন: নিরাপদ অক্সিজেন সিলিন্ডার ও ভেন্টিলেটর নির্বাচনের উপায়"
       : isDengueTyphoid
       ? "কীভাবে নির্বাচন করবেন: সঠিক ডেঙ্গু ও টাইফয়েড চিকিৎসাকেন্দ্র নির্বাচনের উপায়"
+      : isTopNational
+      ? "কীভাবে নির্বাচন করবেন: জটিল রোগে সেরা টারশিয়ারি হাসপাতাল নির্বাচনের ৪টি মানদণ্ড"
       : "কীভাবে নির্বাচন করবেন: সঠিক হাসপাতাল নির্বাচনের উপায়",
     emergencyTitle: "কখন জরুরি বিভাগে যাবেন: জরুরি যোগাযোগ ও অ্যাম্বুলেন্স হটলাইন",
   };

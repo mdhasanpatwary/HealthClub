@@ -49,6 +49,18 @@ export function formatAeoOverviewHeading(slug: string, rawTitle?: string): strin
   if (slug === "feni-ambulance-and-oxygen-service-guide") {
     return "ফেনীতে জরুরি অ্যাম্বুলেন্স ও অক্সিজেন সিলিন্ডার সেবা কী এবং কেন প্রয়োজন?";
   }
+  if (slug === "10-emergency-drugs-name-and-uses-bangladesh-guide") {
+    return "জরুরি জীবনরক্ষাকারী ওষুধ কী এবং কেন এগুলোর সঠিক ব্যবহার জানা জীবন-মরণ বিষয়?";
+  }
+  if (slug === "top-10-best-hospitals-in-bangladesh-guide") {
+    return "বাংলাদেশে টারশিয়ারি স্বাস্থ্যসেবা কী এবং কেন সেরা হাসপাতাল নির্বাচন গুরুত্বপূর্ণ?";
+  }
+  if (slug === "specialized-hospitals-list-and-guide-bangladesh") {
+    return "বিশেষায়িত সরকারি স্বাস্থ্য ইনস্টিটিউট কী এবং কেন এদের চিকিৎসা পরিকাঠামো অনন্য?";
+  }
+  if (slug === "bangladesh-government-hospitals-category-wise-guide") {
+    return "সরকারি ৫-স্তরের স্বাস্থ্য পরিকাঠামো কী এবং কেন সঠিক হাসপাতাল নির্বাচন জরুরি?";
+  }
   if (slug === "feni-blood-bank-and-donors-guide" || slug.includes("blood")) {
     return "ফেনীতে জরুরি রক্ত পরিসঞ্চালন ও নিরাপদ রক্তদাতা নেটওয়ার্ক কী এবং কেন প্রয়োজন?";
   }
@@ -172,6 +184,15 @@ export function getOverviewDirectAnswer(post: BlogPost): string {
  * Self-contained 1-2 sentence direct answer for Comparison Matrix
  */
 export function getMatrixDirectAnswer(post?: BlogPost): string {
+  if (post?.slug === "top-10-best-hospitals-in-bangladesh-guide") {
+    return "বাংলাদেশে জটিল ও বিশেষায়িত চিকিৎসার জন্য জেসিআই অ্যাক্রিডিটেড প্রাইভেট টারশিয়ারি হাসপাতাল এবং জাতীয় পর্যায়ের শীর্ষ সরকারি মেডিকেল বিশ্ববিদ্যালয় ও ইনস্টিটিউটগুলো প্রধান ভরসাস্থল। শয্যা সংখ্যা, আইসিইউ সক্ষমতা ও জরুরি সেবার ভিত্তিতে শীর্ষ ১০টি হাসপাতালের তুলনামূলক বিশ্লেষণ নিচে দেওয়া হলো।";
+  }
+  if (post?.slug === "specialized-hospitals-list-and-guide-bangladesh") {
+    return "বাংলাদেশে অঙ্গ ও জটিল রোগভিত্তিক চিকিৎসার জন্য ১২টি জাতীয় শীর্ষ সরকারি ইনস্টিটিউট রয়েছে, যেখানে ১০ থেকে ৩০ টাকার টিকিটে দেশের সর্বোচ্চ অধ্যাপক পর্যায়ের চিকিৎসা ও বিনামূল্যে/ভর্তুকিযুক্ত ওষুধ-অস্ত্রোপচার সেবা পাওয়া যায়। একনজরে ১২টি বিশেষায়িত ইনস্টিটিউটের তুলনামূলক তালিকা নিচে বিশ্লেষণ করা হলো।";
+  }
+  if (post?.slug === "bangladesh-government-hospitals-category-wise-guide") {
+    return "বাংলাদেশের সরকারি চিকিৎসাব্যবস্থা গ্রামীণ কমিউনিটি ক্লিনিক থেকে শুরু করে জাতীয় বিশেষায়িত ইনস্টিটিউট পর্যন্ত ৫টি স্তরে বিভক্ত। টিকিট ফি, শয্যা সক্ষমতা, জরুরি ক্যাজুয়ালটি ও রেফারেল সুবিধার ভিত্তিতে ৫টি ক্যাটাগরির তুলনামূলক বিশ্লেষণ নিচে দেওয়া হলো।";
+  }
   const topic = post?.titleBn ? ` ${post.titleBn}-এর জন্য` : "";
   return `ফেনী সদর ও পার্শ্ববর্তী উপজেলার রোগীদের জন্য${topic} আধুনিক প্রযুক্তি, সার্বক্ষণিক ইমার্জেন্সি সাপোর্ট ও হেলথ ক্লাব মেম্বার সুবিধার ভিত্তিতে শীর্ষ প্রতিষ্ঠানগুলোর তুলনামূলক বিবরণ নিচে বিশ্লেষণ করা হলো।`;
 }
@@ -180,6 +201,15 @@ export function getMatrixDirectAnswer(post?: BlogPost): string {
  * Self-contained 1-2 sentence direct answer for Facility Reviews
  */
 export function getReviewsDirectAnswer(post?: BlogPost): string {
+  if (post?.slug === "top-10-best-hospitals-in-bangladesh-guide") {
+    return "সঠিক হাসপাতাল বাছাইয়ে প্রতিটি প্রতিষ্ঠানের সেন্টার অব এক্সিলেন্স বিভাগ, ২৪/৭ আইসিইউ/সিসিইউ ও ক্যাথল্যাব প্রস্তুতি, কেবিন ও বেড সুবিধা এবং জরুরি ভর্তির হটলাইন নিচে বিস্তারিত তুলে ধরা হলো।";
+  }
+  if (post?.slug === "specialized-hospitals-list-and-guide-bangladesh") {
+    return "প্রতিটি জাতীয় ইনস্টিটিউটের আউটডোর টিকিট কাউন্টার খোলার সময়, শয্যা সক্ষমতা, সার্বক্ষণিক জরুরি ইউনিট, জটিল সার্জারি সুবিধা ও যোগাযোগের ফোন নম্বর নিচে বিস্তারিত পর্যালোচনা করা হলো।";
+  }
+  if (post?.slug === "bangladesh-government-hospitals-category-wise-guide") {
+    return "প্রতিটি সরকারি স্বাস্থ্য টিয়ারের শয্যা সংখ্যা, আউটডোর টিকিটের নিয়ম (০-৩০ টাকা), জরুরি ইনডোর ভর্তি, বিনামূল্যে ওষুধ সরবরাহ ও রেফারেল প্রোটোকল নিচে বিস্তারিত তুলে ধরা হলো।";
+  }
   const topic = post?.titleBn ? `${post.titleBn} সংক্রান্ত ` : "";
   return `নির্ভরযোগ্য সেবা নিশ্চিত করতে প্রতিটি প্রতিষ্ঠানের উন্নত মেশিনের সক্ষমতা, অভিজ্ঞ চিকিৎসক ও টেকনোলজিস্ট প্যানেল, সঠিক অবস্থান এবং ${topic}হেলথ ক্লাব মেম্বারদের জন্য প্রযোজ্য ১০-৩০% ছাড়ের বিস্তারিত তথ্য নিচে তুলে ধরা হলো।`;
 }

@@ -412,7 +412,7 @@ function loadBackupPostsMap(): Map<string, BlogPost> {
 }
 
 export function getAllBackupBlogSlugs(): string[] {
-  if (!_cachedBackupMap) {
+  if (!_cachedBackupMap || process.env.NODE_ENV === "development") {
     _cachedBackupMap = loadBackupPostsMap();
   }
   return Array.from(_cachedBackupMap.keys());
@@ -420,7 +420,7 @@ export function getAllBackupBlogSlugs(): string[] {
 
 export function getBackupBlogPostBySlug(slug: string): BlogPost | null {
   const normalized = slug.toLowerCase().trim();
-  if (!_cachedBackupMap) {
+  if (!_cachedBackupMap || process.env.NODE_ENV === "development") {
     _cachedBackupMap = loadBackupPostsMap();
   }
 

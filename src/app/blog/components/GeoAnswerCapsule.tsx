@@ -347,6 +347,30 @@ export function GeoAnswerCapsule({
       </div>
 
       {/* 40-60 Word Direct Factual Answer Capsule (BLUF) */}
+      {post?.slug === "top-10-best-hospitals-in-bangladesh-guide" && (
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 sm:p-3.5 text-xs sm:text-[13px] text-foreground flex items-start gap-2.5">
+          <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 mt-0.5">ℹ</span>
+          <p className="leading-relaxed text-muted-foreground">
+            <strong className="text-foreground font-semibold">মেম্বারশিপ স্পষ্টীকরণ:</strong> এই গাইডে পর্যালোচিত দেশের শীর্ষ ১০টি জাতীয় টারশিয়ারি হাসপাতালের কোনোটিতেই হেলথ ক্লাবের কোনো পার্টনারশিপ বা মেম্বার ডিসকাউন্ট সুবিধা প্রযোজ্য নয়। হেলথ ক্লাব মেম্বার ছাড় (১০-৩০%) কঠোরভাবে শুধুমাত্র ফেনী সদরস্থ পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে কার্যকর।
+          </p>
+        </div>
+      )}
+      {post?.slug === "specialized-hospitals-list-and-guide-bangladesh" && (
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 sm:p-3.5 text-xs sm:text-[13px] text-foreground flex items-start gap-2.5">
+          <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 mt-0.5">ℹ</span>
+          <p className="leading-relaxed text-muted-foreground">
+            <strong className="text-foreground font-semibold">সরকারি ভর্তুকি ও ফি স্পষ্টীকরণ:</strong> এই গাইডে পর্যালোচিত ১২টি শীর্ষ জাতীয় বিশেষায়িত ইনস্টিটিউট সরকারি প্রতিষ্ঠান, যেখানে মাত্র ১০ থেকে ৩০ টাকার টিকিটে চিকিৎসাসেবা প্রদান করা হয়। এসব সরকারি হাসপাতালে হেলথ ক্লাবের কোনো বেসরকারি মেম্বার ছাড় প্রযোজ্য নয়।
+          </p>
+        </div>
+      )}
+      {post?.slug === "bangladesh-government-hospitals-category-wise-guide" && (
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 sm:p-3.5 text-xs sm:text-[13px] text-foreground flex items-start gap-2.5">
+          <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 mt-0.5">ℹ</span>
+          <p className="leading-relaxed text-muted-foreground">
+            <strong className="text-foreground font-semibold">সরকারি স্বাস্থ্যসেবা ও ফি স্পষ্টীকরণ:</strong> এই গাইডে পর্যালোচিত ৫টি স্তরের সরকারি স্বাস্থ্যসেবা ব্যবস্থা (কমিউনিটি ক্লিনিক থেকে জাতীয় বিশেষায়িত ইনস্টিটিউট) বাংলাদেশ সরকারের স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়ের অর্থায়নে পরিচালিত। এগুলোতে বহির্বিভাগ টিকিট ফি শূন্য থেকে সর্বোচ্চ ৩০ টাকা এবং সেবা রাষ্ট্রীয় ভর্তুকিযুক্ত। এসব সরকারি প্রতিষ্ঠানে হেলথ ক্লাবের কোনো বেসরকারি মেম্বার ছাড় প্রযোজ্য নয়।
+          </p>
+        </div>
+      )}
       <div
         id="article-quick-summary"
         className="rounded-2xl bg-card/90 border border-primary/20 p-4 sm:p-5 text-sm sm:text-base text-foreground font-medium leading-relaxed shadow-2xs"
@@ -383,7 +407,13 @@ export function GeoAnswerCapsule({
               <Coins className="h-3.5 w-3.5 text-primary" />
               <span>প্রমিত ফি রেঞ্জ ও মেম্বার ডিসকাউন্ট সূচক</span>
             </h3>
-            <span className="text-[11px] text-muted-foreground font-medium">ফেনী সদর রেট</span>
+            <span className="text-[11px] text-muted-foreground font-medium">
+              {post?.slug === "top-10-best-hospitals-in-bangladesh-guide" ||
+              post?.slug === "specialized-hospitals-list-and-guide-bangladesh" ||
+              post?.slug === "bangladesh-government-hospitals-category-wise-guide"
+                ? "জাতীয় রেফারেন্স রেট"
+                : "ফেনী সদর রেট"}
+            </span>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-2xs">
@@ -392,7 +422,13 @@ export function GeoAnswerCapsule({
                 <tr className="border-b border-border/80 bg-muted/60 text-muted-foreground font-semibold">
                   <th scope="col" className="py-2.5 px-3.5 sm:px-4 min-w-[180px] sm:min-w-[200px]">সেবা বা পরীক্ষার নাম</th>
                   <th scope="col" className="py-2.5 px-3.5 sm:px-4 whitespace-nowrap">নিয়মিত ফি রেঞ্জ</th>
-                  <th scope="col" className="py-2.5 px-3.5 sm:px-4 text-right whitespace-nowrap">হেলথ ক্লাব সুবিধা</th>
+                  <th scope="col" className="py-2.5 px-3.5 sm:px-4 text-right whitespace-nowrap">
+                    {post?.slug === "top-10-best-hospitals-in-bangladesh-guide" ||
+                    post?.slug === "specialized-hospitals-list-and-guide-bangladesh" ||
+                    post?.slug === "bangladesh-government-hospitals-category-wise-guide"
+                      ? "ফি ও ভর্তুকি ধরন"
+                      : "হেলথ ক্লাব সুবিধা"}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
@@ -410,10 +446,18 @@ export function GeoAnswerCapsule({
                       {fee.regularPriceRangeBn}
                     </td>
                     <td className="py-2.5 px-3.5 sm:px-4 text-right whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                        <BadgePercent className="h-3 w-3" />
-                        {fee.discountBadgeBn || "১০-৩০% মেম্বার ছাড়"}
-                      </span>
+                      {post?.slug === "top-10-best-hospitals-in-bangladesh-guide" ||
+                      post?.slug === "specialized-hospitals-list-and-guide-bangladesh" ||
+                      post?.slug === "bangladesh-government-hospitals-category-wise-guide" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-muted text-muted-foreground border border-border whitespace-nowrap">
+                          {fee.discountBadgeBn}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                          <BadgePercent className="h-3 w-3" />
+                          {fee.discountBadgeBn || "১০-৩০% মেম্বার ছাড়"}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}

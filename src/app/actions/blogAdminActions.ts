@@ -13,17 +13,6 @@ import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { blogPostSchema } from "@/lib/validations/blog";
 import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
-
-const BLOG_POSTS_TAG = "blog-posts-data";
-const BLOG_CARDS_TAG = "blog-cards-data";
-
-async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_blogs");
-}
-
 import {
   mapStaticPostsToCards, mapSingleStaticPostToCard, mapDbRowToBlogPost,
   mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs,
@@ -32,6 +21,17 @@ import {
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
 import { SITE_URL } from "@/lib/siteConfig";
+
+const BLOG_POSTS_TAG = "blog-posts-data";
+const BLOG_CARDS_TAG = "blog-cards-data";
+const BLOG_CACHE_TTL_MS = process.env.NODE_ENV === "development" ? 0 : 10 * 60 * 1000;
+
+async function verifyAdmin(): Promise<boolean> {
+  const session = await getSessionUser();
+  if (!session || session.role !== "admin") return false;
+  const role = session.adminRole || "super_admin";
+  return hasAdminPermission(role, "manage_blogs");
+}
 
 /**
  * Lightweight Card Querying for `/blog` Listing & Home Page.
@@ -63,7 +63,7 @@ export const getAllBlogPostCardsAction = async (): Promise<BlogPostCardItem[]> =
         return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
       }
     },
-    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
+    { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
   );
 
 /**
@@ -92,7 +92,7 @@ export const getAllBlogSlugsAction = async (): Promise<string[]> =>
         return Array.from(new Set([...BLOG_POSTS.map((p) => p.slug), ...getAllBackupBlogSlugs()]));
       }
     },
-    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG] }
+    { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG] }
   );
 
 const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
@@ -116,7 +116,7 @@ const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
 
       return null;
     },
-    { ttlMs: 10 * 60 * 1000, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
+    { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG, `blog-post-${normalizedSlug}`] }
   );
 
 /**

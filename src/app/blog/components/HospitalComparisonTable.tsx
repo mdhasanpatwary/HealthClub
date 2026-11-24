@@ -5,11 +5,15 @@ import { ShieldCheck } from "lucide-react";
 interface HospitalComparisonTableProps {
   items: HospitalComparisonItem[];
   titleBn?: string;
+  benefitColumnTitle?: string;
+  showBenefitColumn?: boolean;
 }
 
 export function HospitalComparisonTable({
   items,
   titleBn,
+  benefitColumnTitle,
+  showBenefitColumn = true,
 }: HospitalComparisonTableProps) {
   return (
     <div className="space-y-3">
@@ -47,9 +51,11 @@ export function HospitalComparisonTable({
               <th className="py-3.5 px-3 sm:px-4 whitespace-nowrap text-center">
                 জরুরি বিভাগ
               </th>
-              <th className="py-3.5 px-3 sm:px-4 min-w-[160px]">
-                হেলথ ক্লাব সুবিধা
-              </th>
+              {showBenefitColumn && (
+                <th className="py-3.5 px-3 sm:px-4 min-w-[160px]">
+                  {benefitColumnTitle || "হেলথ ক্লাব সুবিধা"}
+                </th>
+              )}
               <th className="py-3.5 px-3 sm:px-4 min-w-[140px]">
                 ঠিকানা / এলাকা
               </th>
@@ -106,17 +112,19 @@ export function HospitalComparisonTable({
                       ✓ {item.emergency}
                     </span>
                   </td>
-                  <td className="py-3 px-3 sm:px-4 text-xs">
-                    {isPartner ? (
-                      <span className="font-bold text-primary bg-primary/10 px-2 py-1 rounded-md inline-block">
-                        {item.discountBn}
-                      </span>
-                    ) : (
-                      <span className="text-muted-foreground">
-                        {item.discountBn}
-                      </span>
-                    )}
-                  </td>
+                  {showBenefitColumn && (
+                    <td className="py-3 px-3 sm:px-4 text-xs">
+                      {isPartner ? (
+                        <span className="font-bold text-primary bg-primary/10 px-2 py-1 rounded-md inline-block">
+                          {item.discountBn}
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">
+                          {item.discountBn}
+                        </span>
+                      )}
+                    </td>
+                  )}
                   <td className="py-3 px-3 sm:px-4 text-xs text-muted-foreground">
                     {item.locationBn}
                   </td>

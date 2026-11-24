@@ -102,6 +102,10 @@ export async function withMemoryCache<T>(
   fetcher: () => Promise<T>,
   options?: MemoryCacheOptions
 ): Promise<T> {
+  if (options?.ttlMs === 0) {
+    return fetcher();
+  }
+
   const cached = getMemoryCache<T>(key);
   if (cached !== null) {
     return cached;

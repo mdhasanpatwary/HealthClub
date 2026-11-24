@@ -327,10 +327,13 @@ export function BlogPostDetailView({
               {/* In-Article Ad Slot 2 (After 5th H2: Selection Guide / Overview Context) */}
               <BlogInArticleAd slot="slot-2" />
 
-              {/* Health Club Member Discount Banner & Probashi Concierge (Hidden for pure emergency public directory guides) */}
-              {post.slug !== "feni-ambulance-and-oxygen-service-guide" && (
-                <BlogMembershipBanner sourceSlug={post.slug} sourceTitle={title} />
-              )}
+              {/* Health Club Member Discount Banner & Probashi Concierge (Hidden for pure emergency public directory guides & national hospital guides) */}
+              {post.slug !== "feni-ambulance-and-oxygen-service-guide" &&
+                post.slug !== "top-10-best-hospitals-in-bangladesh-guide" &&
+                post.slug !== "specialized-hospitals-list-and-guide-bangladesh" &&
+                post.slug !== "bangladesh-government-hospitals-category-wise-guide" && (
+                  <BlogMembershipBanner sourceSlug={post.slug} sourceTitle={title} />
+                )}
 
               {/* Emergency Hotline Directory */}
               {emergencyDirectory && (
