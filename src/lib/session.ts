@@ -25,7 +25,13 @@ export function getSessionSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-const encodedKey = getSessionSecret();
+let _cachedKey: Uint8Array | null = null;
+function getEncodedKey(): Uint8Array {
+  if (!_cachedKey) {
+    _cachedKey = getSessionSecret();
+  }
+  return _cachedKey;
+}
 
 export interface SessionPayload {
   userId: string;
@@ -53,7 +59,7 @@ export async function encrypt(payload: SessionPayload): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(encodedKey);
+    .sign(getEncodedKey());
 }
 
 /**
@@ -62,7 +68,7 @@ export async function encrypt(payload: SessionPayload): Promise<string> {
 export async function decrypt(session: string | undefined = ""): Promise<SessionPayload | null> {
   if (!session) return null;
   try {
-    const { payload } = await jwtVerify(session, encodedKey, {
+    const { payload } = await jwtVerify(session, getEncodedKey(), {
       algorithms: ["HS256"],
     });
     return {

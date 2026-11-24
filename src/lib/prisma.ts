@@ -8,9 +8,8 @@ const globalForPrisma = global as unknown as {
   pool?: pg.Pool;
 };
 
-// Prefer DATABASE_URL (pgbouncer transaction-mode pooler, port 6543) for faster
-// connections. Fall back to DIRECT_URL (session-mode, port 5432) for migrations.
-let connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
+// Database connection string is resolved dynamically inside getPrismaClient() to support
+// edge environments where process.env is injected per-request.
 
 const isProduction = process.env.NODE_ENV === "production";
 const isBuild =
@@ -69,78 +68,85 @@ const maxUses = process.env.PG_MAX_USES
   ? parseInt(process.env.PG_MAX_USES, 10)
   : 7_500;
 
-const isLocalDb = Boolean(
-  connectionString &&
-    (connectionString.includes("localhost") ||
-      connectionString.includes("127.0.0.1") ||
-      connectionString.includes(".local") ||
-      connectionString.includes("sslmode=disable"))
-);
-
-// If using Supabase pooler on port 6543 (transaction mode), ensure ?pgbouncer=true is present
-if (
-  connectionString &&
-  !isLocalDb &&
-  connectionString.includes("pooler.supabase.com:6543") &&
-  !connectionString.includes("pgbouncer=true")
-) {
-  const separator = connectionString.includes("?") ? "&" : "?";
-  connectionString = `${connectionString}${separator}pgbouncer=true`;
-}
-
-// Log diagnostic warning if remote production database is configured with direct port 5432 instead of transaction pooler
-if (isProduction && !isLocalDb && connectionString && connectionString.includes(":5432")) {
-  logger.warn(
-    "[Prisma:pg.Pool] DATABASE_URL is pointing to direct/session port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
-  );
-}
-
-const poolKey = `${connectionString}_ssl:${!isLocalDb}`;
 const globalWithKey = globalForPrisma as {
   prisma?: PrismaClient;
   pool?: pg.Pool;
   currentPoolKey?: string;
 };
 
-// Reuse pool across hot-reloads (dev) AND serverless cold starts (prod),
-// but recreate if connectionString or local SSL mode changes
-if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
-  if (globalWithKey.pool) {
-    globalWithKey.pool.end().catch(() => {});
+function getPrismaClient(): PrismaClient {
+  if (globalWithKey.prisma) {
+    return globalWithKey.prisma;
   }
-  globalWithKey.currentPoolKey = poolKey;
-  globalWithKey.pool = new pg.Pool({
-    connectionString,
-    min: 0,                         // Scale down to 0 connections when container is idle
-    max: maxPoolSize,
-    idleTimeoutMillis,
-    connectionTimeoutMillis,
-    statement_timeout: statementTimeoutMillis,
-    query_timeout: statementTimeoutMillis,
-    lock_timeout: lockTimeoutMillis,
-    idle_in_transaction_session_timeout: idleInTransactionTimeoutMillis,
-    allowExitOnIdle: true,          // Allow Node.js event loop to exit cleanly in serverless
-    maxUses,                        // Recycle connections to prevent memory accumulation in warm lambdas
-    maxLifetimeSeconds: 1800,       // 30-minute max lifetime per connection
-    keepAlive: true,                // Send TCP keep-alive packets to prevent cloud firewalls dropping idle sockets
-    keepAliveInitialDelayMillis: 10_000,
-    application_name: isBuild
-      ? "healthclub-build"
-      : isProduction
-      ? "healthclub-serverless"
-      : "healthclub-dev",
-    ssl: isLocalDb ? false : { rejectUnauthorized: false },
-  });
 
-  // Catch unhandled errors on idle clients to prevent Node process termination
-  globalWithKey.pool.on("error", (err) => {
-    logger.error("[Prisma:pg.Pool] Unexpected idle client error:", err);
-  });
+  let connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
 
-  globalWithKey.prisma = undefined;
-}
+  const isLocalDb = Boolean(
+    connectionString &&
+      (connectionString.includes("localhost") ||
+        connectionString.includes("127.0.0.1") ||
+        connectionString.includes(".local") ||
+        connectionString.includes("sslmode=disable"))
+  );
 
-const createPrismaClient = () => {
+  // If using Supabase pooler on port 6543 (transaction mode), ensure ?pgbouncer=true is present
+  if (
+    connectionString &&
+    !isLocalDb &&
+    connectionString.includes("pooler.supabase.com:6543") &&
+    !connectionString.includes("pgbouncer=true")
+  ) {
+    const separator = connectionString.includes("?") ? "&" : "?";
+    connectionString = `${connectionString}${separator}pgbouncer=true`;
+  }
+
+  // Log diagnostic warning if remote production database is configured with direct port 5432 instead of transaction pooler
+  if (isProduction && !isLocalDb && connectionString && connectionString.includes(":5432")) {
+    logger.warn(
+      "[Prisma:pg.Pool] DATABASE_URL is pointing to direct/session port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
+    );
+  }
+
+  const poolKey = `${connectionString}_ssl:${!isLocalDb}`;
+
+  // Reuse pool across hot-reloads (dev) AND serverless cold starts (prod),
+  // but recreate if connectionString or local SSL mode changes
+  if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
+    if (globalWithKey.pool) {
+      globalWithKey.pool.end().catch(() => {});
+    }
+    globalWithKey.currentPoolKey = poolKey;
+    globalWithKey.pool = new pg.Pool({
+      connectionString,
+      min: 0,                         // Scale down to 0 connections when container is idle
+      max: maxPoolSize,
+      idleTimeoutMillis,
+      connectionTimeoutMillis,
+      statement_timeout: statementTimeoutMillis,
+      query_timeout: statementTimeoutMillis,
+      lock_timeout: lockTimeoutMillis,
+      idle_in_transaction_session_timeout: idleInTransactionTimeoutMillis,
+      allowExitOnIdle: true,          // Allow Node.js event loop to exit cleanly in serverless
+      maxUses,                        // Recycle connections to prevent memory accumulation in warm lambdas
+      maxLifetimeSeconds: 1800,       // 30-minute max lifetime per connection
+      keepAlive: true,                // Send TCP keep-alive packets to prevent cloud firewalls dropping idle sockets
+      keepAliveInitialDelayMillis: 10_000,
+      application_name: isBuild
+        ? "healthclub-build"
+        : isProduction
+        ? "healthclub-serverless"
+        : "healthclub-dev",
+      ssl: isLocalDb ? false : { rejectUnauthorized: false },
+    });
+
+    // Catch unhandled errors on idle clients to prevent Node process termination
+    globalWithKey.pool.on("error", (err) => {
+      logger.error("[Prisma:pg.Pool] Unexpected idle client error:", err);
+    });
+
+    globalWithKey.prisma = undefined;
+  }
+
   const adapter = new PrismaPg(globalWithKey.pool!, {
     disposeExternalPool: false,
     onPoolError: (err) => {
@@ -150,23 +156,28 @@ const createPrismaClient = () => {
       logger.error("[PrismaPg:Adapter] Connection error:", err);
     },
   });
-  return new PrismaClient({
+
+  const client = new PrismaClient({
     adapter,
     log: isProduction ? ["error"] : ["error", "warn"],
   });
-};
 
-// In development, always instantiate fresh PrismaClient wrapper on hot-reload so schema changes
-// (prisma generate) are picked up immediately without restarting the dev server.
-// Database connection pooling is managed safely via the persistent globalWithKey.pool.
-export const prisma =
-  isProduction && globalWithKey.prisma
-    ? globalWithKey.prisma
-    : createPrismaClient();
+  if (isProduction) {
+    globalWithKey.prisma = client;
+  }
 
-if (isProduction) {
-  globalWithKey.prisma = prisma;
+  return client;
 }
+
+// Lazy proxy so that PrismaClient and pg.Pool are only instantiated when first accessed inside a request handler,
+// avoiding connection crashes during Cloudflare Worker script evaluation before process.env is injected.
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getPrismaClient();
+    const val = Reflect.get(client, prop);
+    return typeof val === "function" ? val.bind(client) : val;
+  },
+});
 
 /**
  * Diagnostics & Pool State Information
@@ -182,7 +193,7 @@ export interface DbPoolStatus {
 
 export function getDbPoolStatus(): DbPoolStatus | null {
   if (!globalWithKey.pool) return null;
-  const cs = connectionString || "";
+  const cs = process.env.DATABASE_URL || process.env.DIRECT_URL || "";
   return {
     totalCount: globalWithKey.pool.totalCount,
     idleCount: globalWithKey.pool.idleCount,
