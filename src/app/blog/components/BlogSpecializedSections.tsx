@@ -44,6 +44,10 @@ export function BlogSpecializedSections({
   const isHomeCare = post.slug === "home-sample-collection-and-nursing-service-in-feni";
   const isOxygen = post.slug === "feni-oxygen-cylinder-refill-and-home-rent-guide";
   const isDengueTyphoid = post.slug === "dengue-and-typhoid-test-cost-management-guide-feni";
+  const isSingleGovtHospital =
+    /^(dhaka-medical|shaheed-suhrawardy|sir-salimullah|mugda-medical|national-|chittagong-|sylhet-|rajshahi-|mymensingh-|sher-e-bangla-|rangpur-|bangladesh-shishu|sheikh-hasina|bsmmu|nitor|birdem)/i.test(
+      post.slug || ""
+    );
 
   const isHospitalArticle =
     post.category === "hospital-guide" ||
@@ -109,6 +113,7 @@ export function BlogSpecializedSections({
           <DiagnosticPriceTable
             pricingData={post.diagnosticTestPricingBn}
             pricingNum={pricingNum}
+            slug={post.slug}
           />
         ))}
 
@@ -206,6 +211,8 @@ export function BlogSpecializedSections({
               ? "কোথায় চিকিৎসা নেবেন: একনজরে দেশের সব বিশেষায়িত সরকারি হাসপাতালের তুলনামূলক তালিকা (১২টি শীর্ষ প্রতিষ্ঠান)"
               : post.slug === "bangladesh-government-hospitals-category-wise-guide"
               ? "কোথায় চিকিৎসা নেবেন: একনজরে সরকারি হাসপাতালের ৫টি প্রধান ক্যাটাগরির তুলনামূলক তালিকা"
+              : isSingleGovtHospital
+              ? `কোথায় সেবা নেবেন: একনজরে ${post.facilityLabelBn || "প্রধান ক্লিনিক্যাল উইং ও জরুরি ব্লক"}-এর সুবিধা ও ফি তুলনা`
               : post.slug === "feni-hospital-and-clinic-list"
               ? "কোথায় চিকিৎসা নেবেন: একনজরে ফেনীর সকল হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক সেন্টারের তুলনামূলক তালিকা (৫০+ প্রতিষ্ঠান)"
               : "কোথায় করাবেন: একনজরে ফেনীর সেরা ১০ হাসপাতালের তুলনামূলক তালিকা"}`}
@@ -261,14 +268,19 @@ export function BlogSpecializedSections({
                 ? "একনজরে দেশের সব বিশেষায়িত সরকারি হাসপাতালের তুলনামূলক তালিকা (১২টি শীর্ষ প্রতিষ্ঠান)"
                 : post.slug === "bangladesh-government-hospitals-category-wise-guide"
                 ? "একনজরে সরকারি হাসপাতালের ৫টি প্রধান ক্যাটাগরির তুলনামূলক তালিকা"
+                : isSingleGovtHospital && post.facilityLabelBn
+                ? `একনজরে ${post.facilityLabelBn}-এর তুলনামূলক তালিকা`
+                : isSingleGovtHospital
+                ? "একনজরে প্রধান ক্লিনিক্যাল উইং ও জরুরি ব্লকের তুলনামূলক তালিকা"
                 : undefined
             }
             benefitColumnTitle={
               post.slug === "top-10-best-hospitals-in-bangladesh-guide"
                 ? "ভর্তি ও পেমেন্ট টিয়ার"
                 : post.slug === "specialized-hospitals-list-and-guide-bangladesh" ||
-                  post.slug === "bangladesh-government-hospitals-category-wise-guide"
-                ? "সরকারি টিকিট ও ভর্তুকি"
+                  post.slug === "bangladesh-government-hospitals-category-wise-guide" ||
+                  isSingleGovtHospital
+                ? "সরকারি টিকিট ও ফি"
                 : undefined
             }
           />
@@ -298,6 +310,8 @@ export function BlogSpecializedSections({
                 ? "কোথায় সেবা পাবেন: অঙ্গ ও রোগভিত্তিক ১২টি শীর্ষ জাতীয় বিশেষায়িত ইনস্টিটিউটের পূর্ণাঙ্গ পর্যালোচনা"
                 : post.slug === "bangladesh-government-hospitals-category-wise-guide"
                 ? "কোথায় সেবা পাবেন: ৫টি সরকারি স্বাস্থ্য টিয়ারের বিস্তারিত পর্যালোচনা ও আউটডোর সেবা গাইড"
+                : isSingleGovtHospital
+                ? `কোথায় সেবা পাবেন: ${post.facilityLabelBn ? `${post.facilityLabelBn}-এর পূর্ণাঙ্গ পর্যালোচনা ও ওয়ার্ড গাইড` : `হাসপাতালের ${toBanglaNums(post.hospitals.length)}টি প্রধান ক্লিনিক্যাল উইং ও ইউনিটের পর্যালোচনা`}`
                 : post.slug === "feni-hospital-and-clinic-list"
                 ? `কোথায় সেবা পাবেন: ফেনীর প্রধান ${toBanglaNums(post.hospitals.length)}টি হাসপাতাল ও চিকিৎসাকেন্দ্রের বিস্তারিত পর্যালোচনা`
                 : "কোথায় সেবা পাবেন: ফেনীর সেরা ১০টি হাসপাতালের পূর্ণাঙ্গ পর্যালোচনা"}`}
@@ -317,6 +331,8 @@ export function BlogSpecializedSections({
                 ? "প্রতিটি জাতীয় ইনস্টিটিউটের শয্যা সংখ্যা, বহির্বিভাগ টিকিটের সময় ও ফি (৳১০-৳৩০), বিশেষায়িত ল্যাব ও অপারেশন থিয়েটার, ইনডোর ভর্তি ও জরুরি হটলাইনের তথ্য।"
                 : post.slug === "bangladesh-government-hospitals-category-wise-guide"
                 ? "প্রতিটি সরকারি স্বাস্থ্য টিয়ারের শয্যা সংখ্যা, আউটডোর টিকিটের নিয়ম (০-৩০ টাকা), জরুরি ইনডোর ভর্তি, বিনামূল্যে ওষুধ সরবরাহ ও রেফারেল প্রোটোকলের তথ্য।"
+                : isSingleGovtHospital
+                ? "প্রতিটি ক্লিনিক্যাল উইংয়ের বহির্বিভাগ সময়সূচি, সরকারি টিকিট ফি (৳১০), জরুরি সেবা কার্যক্রম ও ইনডোর ওয়ার্ডের বিস্তারিত তথ্য।"
                 : post.slug === "feni-hospital-and-clinic-list"
                 ? "ফেনী শহরের প্রধান সরকারি ও বেসরকারি হাসপাতাল, অফিসিয়াল পার্টনার চিকিৎসাকেন্দ্র এবং ডায়াগনস্টিক কমপ্লেক্সের সুযোগ-সুবিধা ও মেম্বার ছাড়ের তথ্য।"
                 : isDengueTyphoid

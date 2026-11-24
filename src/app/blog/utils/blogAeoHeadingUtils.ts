@@ -193,6 +193,10 @@ export function getMatrixDirectAnswer(post?: BlogPost): string {
   if (post?.slug === "bangladesh-government-hospitals-category-wise-guide") {
     return "বাংলাদেশের সরকারি চিকিৎসাব্যবস্থা গ্রামীণ কমিউনিটি ক্লিনিক থেকে শুরু করে জাতীয় বিশেষায়িত ইনস্টিটিউট পর্যন্ত ৫টি স্তরে বিভক্ত। টিকিট ফি, শয্যা সক্ষমতা, জরুরি ক্যাজুয়ালটি ও রেফারেল সুবিধার ভিত্তিতে ৫টি ক্যাটাগরির তুলনামূলক বিশ্লেষণ নিচে দেওয়া হলো।";
   }
+  const isGovtHospital = /^(dhaka-medical|shaheed-suhrawardy|sir-salimullah|mugda-medical|national-|chittagong-|sylhet-|rajshahi-|mymensingh-|sher-e-bangla-|rangpur-|bangladesh-shishu|sheikh-hasina|bsmmu|nitor|birdem)/i.test(post?.slug || "");
+  if (isGovtHospital) {
+    return "হাসপাতালের বহির্বিভাগ (OPD), ২৪/৭ জরুরি ক্যাজুয়ালটি, সাধারণ ফ্রি ওয়ার্ড এবং ক্রিটিক্যাল কেয়ার ইউনিটের শয্যা সক্ষমতা, সরকারি টিকিট ফি ও ইনডোর সুবিধা একনজরে বিশ্লেষণ করা হলো।";
+  }
   const topic = post?.titleBn ? ` ${post.titleBn}-এর জন্য` : "";
   return `ফেনী সদর ও পার্শ্ববর্তী উপজেলার রোগীদের জন্য${topic} আধুনিক প্রযুক্তি, সার্বক্ষণিক ইমার্জেন্সি সাপোর্ট ও হেলথ ক্লাব মেম্বার সুবিধার ভিত্তিতে শীর্ষ প্রতিষ্ঠানগুলোর তুলনামূলক বিবরণ নিচে বিশ্লেষণ করা হলো।`;
 }
@@ -209,6 +213,10 @@ export function getReviewsDirectAnswer(post?: BlogPost): string {
   }
   if (post?.slug === "bangladesh-government-hospitals-category-wise-guide") {
     return "প্রতিটি সরকারি স্বাস্থ্য টিয়ারের শয্যা সংখ্যা, আউটডোর টিকিটের নিয়ম (০-৩০ টাকা), জরুরি ইনডোর ভর্তি, বিনামূল্যে ওষুধ সরবরাহ ও রেফারেল প্রোটোকল নিচে বিস্তারিত তুলে ধরা হলো।";
+  }
+  const isGovtHospital = /^(dhaka-medical|shaheed-suhrawardy|sir-salimullah|mugda-medical|national-|chittagong-|sylhet-|rajshahi-|mymensingh-|sher-e-bangla-|rangpur-|bangladesh-shishu|sheikh-hasina|bsmmu|nitor|birdem)/i.test(post?.slug || "");
+  if (isGovtHospital) {
+    return "প্রতিটি ক্লিনিক্যাল উইংয়ের বহির্বিভাগ সময়সূচি, সরকারি টিকিট ফি (৳১০), জরুরি সেবা কার্যক্রম ও ইনডোর ওয়ার্ডের বিস্তারিত তথ্য নিচে তুলে ধরা হলো।";
   }
   const topic = post?.titleBn ? `${post.titleBn} সংক্রান্ত ` : "";
   return `নির্ভরযোগ্য সেবা নিশ্চিত করতে প্রতিটি প্রতিষ্ঠানের উন্নত মেশিনের সক্ষমতা, অভিজ্ঞ চিকিৎসক ও টেকনোলজিস্ট প্যানেল, সঠিক অবস্থান এবং ${topic}হেলথ ক্লাব মেম্বারদের জন্য প্রযোজ্য ১০-৩০% ছাড়ের বিস্তারিত তথ্য নিচে তুলে ধরা হলো।`;

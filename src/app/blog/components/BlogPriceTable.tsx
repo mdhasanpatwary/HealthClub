@@ -15,6 +15,7 @@ export interface BlogPriceTableProps {
   subtitle: string;
   items: BlogPriceTableItem[];
   showBenefitColumn?: boolean;
+  showConversionBanner?: boolean;
   columnHeaders?: {
     item?: string;
     regularPrice?: string;
@@ -36,6 +37,7 @@ export function BlogPriceTable({
   subtitle,
   items,
   showBenefitColumn = true,
+  showConversionBanner = true,
   columnHeaders,
   conversionBanner,
 }: BlogPriceTableProps) {
@@ -58,10 +60,12 @@ export function BlogPriceTable({
   const prefixMatch = title.match(/^([০-৯১-৯\d]+[\.\s]*)/);
   const numberPrefix = prefixMatch ? prefixMatch[1] : "";
   const rawCleanTitle = title.replace(/^[০-৯১-৯\d]+[\.\s]*/, "");
-  const formattedTitle = title.includes("খরচ কত")
+  const formattedTitle = title.includes("খরচ কত") || !showBenefitColumn
     ? title
     : `${numberPrefix}${rawCleanTitle.startsWith("খরচ কত") ? rawCleanTitle : `খরচ কত: ${rawCleanTitle}`}`;
-  const directAnswerSubtitle = subtitle || "ফেনী সদরের অনুমোদিত ডায়াগনস্টিক ল্যাব ও ক্লিনিকে প্রমিত সাধারণ বাজার ফি প্রযোজ্য হলেও হেলথ ক্লাব মেম্বারশিপ কার্ড দেখালে নিশ্চিত ১০-৩০% বিশেষ ছাড় পাওয়া যায়।";
+  const directAnswerSubtitle = subtitle || (showBenefitColumn
+    ? "ফেনী সদরের অনুমোদিত ডায়াগনস্টিক ল্যাব ও ক্লিনিকে প্রমিত সাধারণ বাজার ফি প্রযোজ্য হলেও হেলথ ক্লাব মেম্বারশিপ কার্ড দেখালে নিশ্চিত ১০-৩০% বিশেষ ছাড় পাওয়া যায়।"
+    : "হাসপাতালে সরকার কর্তৃক নির্ধারিত নামমাত্র সরকারি ইউজার ফি অনুযায়ী স্বাস্থ্যসেবা ও পরীক্ষা সম্পন্ন হয়।");
 
   return (
     <section id={id} className="scroll-mt-24 space-y-5">
@@ -139,31 +143,33 @@ export function BlogPriceTable({
         </table>
       </div>
 
-      {/* Prominent Standardized Health Club Member Discount Banner */}
-      <div className="rounded-2xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-card p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-500/30">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>১০-৩০% মেম্বার ছাড় পেতে আজই কার্ড সংগ্রহ করুন</span>
+      {/* Prominent Standardized Health Club Member Discount Banner (Only shown when showConversionBanner is true) */}
+      {showConversionBanner && (
+        <div className="rounded-2xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-card p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-500/30">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>১০-৩০% মেম্বার ছাড় পেতে আজই কার্ড সংগ্রহ করুন</span>
+            </div>
+            <h3 className="font-heading text-base sm:text-lg font-bold text-foreground">
+              {banner.title || defaultBannerTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {banner.text || defaultBannerText}
+            </p>
           </div>
-          <h3 className="font-heading text-base sm:text-lg font-bold text-foreground">
-            {banner.title || defaultBannerTitle}
-          </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            {banner.text || defaultBannerText}
-          </p>
-        </div>
 
-        <Link
-          href={banner.href || "/membership"}
-          prefetch={false}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm font-bold shadow-xs transition-all hover:gap-3 shrink-0 w-full sm:w-auto self-start sm:self-auto"
-        >
-          <ShieldCheck className="h-4 w-4" />
-          <span>{banner.buttonText || defaultButtonText}</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+          <Link
+            href={banner.href || "/membership"}
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm font-bold shadow-xs transition-all hover:gap-3 shrink-0 w-full sm:w-auto self-start sm:self-auto"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            <span>{banner.buttonText || defaultButtonText}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

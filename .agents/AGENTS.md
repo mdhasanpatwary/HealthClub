@@ -171,6 +171,14 @@ Before completing any task or committing changes:
 ### Partner Facility Verification & Geographic Scope Rules
 - **Contract Verification Mandatory**: When writing articles, guides, or UI content mentioning Health Club partner hospitals, clinics, diagnostic centers, or doctor chambers, you MUST verify the actual contracted partner organizations (`partners` database/directory) before making any partnership or discount claims. Never invent or assume partnerships.
 - **Geographic Scope (Feni Sadar Only)**: Health Club currently maintains contracted partner healthcare facilities strictly within **Feni Sadar**. Health Club has **NO** active contracts with hospitals, clinics, or diagnostic centers outside Feni Sadar (such as in Daganbhuiyan, Chhagalnaiya, Sonagazi, Parshuram, Fulgazi, etc.).
+- **Strict Non-Partner & Government Hospital Zero-Confusion Mandate**:
+  - **Zero Health Club Benefit Mentions in Non-Partner Hospitals**: Except for our verified contracted partner hospitals (which are strictly within Feni Sadar), NEVER mention Health Club benefits, member discounts, savings, or promo banners in guides for government hospitals, national specialized institutes, divisional medical colleges, or non-partner private hospitals.
+  - **Do NOT Confuse Patients**: Patients reading guides for government hospitals (e.g., DMCH, BSMMU, Suhrawardy, Mitford, NITOR, NICVD, CMCH) or non-partner private hospitals must NEVER be confused into believing that Health Club membership grants discounts, perks, or priority at these institutions.
+  - **Pricing Tables in Non-Partner / Govt Guides**:
+    - NEVER display "হেলথ ক্লাব সুবিধা" (Health Club Benefit) or "১০-৩০% মেম্বার ছাড়" in fee tables for non-partner/govt hospitals.
+    - Set `showBenefitColumn={false}` so the table only displays standard/government fees and report delivery times.
+    - NEVER render conversion banners promising partner discounts on non-partner hospital guides.
+  - **Content & Guides (Booking, Selection & Emergency)**: Focus 100% on objective public healthcare guidance (e.g., government ৳১০ ticket counter, morning OPD hours, 24/7 casualty emergency admission, official hospital hotlines, and citizen charter rights). Never inject Health Club membership pitches, discount claims, or partner desk numbers into non-partner hospital guides.
 - **No False Partner Badges or Claims**:
   - Never mark facilities or doctor profiles outside Feni Sadar as `partnerStatus: true` or display "অফিসিয়াল পার্টনার চেম্বার" / "Health Club Partner" badges for them.
   - In sub-district / upazila blog guides outside Feni Sadar, do NOT show "হেলথ ক্লাব সুবিধা" (Health Club Benefit) columns in local test fee tables (`showBenefitColumn={false}`).

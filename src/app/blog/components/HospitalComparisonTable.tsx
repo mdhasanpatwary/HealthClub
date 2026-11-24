@@ -20,7 +20,9 @@ export function HospitalComparisonTable({
       <div className="flex items-center justify-between">
         <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
           {titleBn ||
-            (items.length > 10
+            (benefitColumnTitle
+              ? `একনজরে প্রধান ক্লিনিক্যাল উইং ও সেবাসমূহের তুলনামূলক তালিকা (${toBanglaNums(items.length)}টি বিভাগ)`
+              : items.length > 10
               ? `একনজরে ফেনীর সকল হাসপাতাল ও ক্লিনিকের তুলনামূলক তালিকা (${toBanglaNums(items.length)}টি প্রতিষ্ঠান)`
               : "একনজরে ফেনীর সেরা ১০টি হাসপাতালের তুলনামূলক তালিকা")}
         </h3>

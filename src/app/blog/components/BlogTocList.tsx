@@ -196,6 +196,10 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
   const isTopNational = currentSlug === "top-10-best-hospitals-in-bangladesh-guide";
   const isSpecializedGovt = currentSlug === "specialized-hospitals-list-and-guide-bangladesh";
   const isCategoryWise = currentSlug === "bangladesh-government-hospitals-category-wise-guide";
+  const isSingleGovtHospital =
+    /^(dhaka-medical|shaheed-suhrawardy|sir-salimullah|mugda-medical|national-|chittagong-|sylhet-|rajshahi-|mymensingh-|sher-e-bangla-|rangpur-|bangladesh-shishu|sheikh-hasina|bsmmu|nitor|birdem)/i.test(
+      currentSlug || ""
+    );
   return {
     overviewTitle: isIcu
       ? "কী ও কেন: ফেনীতে আইসিইউ ও লাইফ সাপোর্ট কী এবং কেন প্রয়োজন?"
@@ -213,6 +217,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কী ও কেন: বিশেষায়িত সরকারি স্বাস্থ্য ইনস্টিটিউট কী এবং কেন এদের চিকিৎসা পরিকাঠামো অনন্য?"
       : isCategoryWise
       ? "কী ও কেন: সরকারি ৫-স্তরের স্বাস্থ্য পরিকাঠামো কী এবং কেন সঠিক হাসপাতাল নির্বাচন জরুরি?"
+      : isSingleGovtHospital
+      ? "কী ও কেন: হাসপাতালের চিকিৎসা সেবা পরিকাঠামো ও বহির্বিভাগ"
       : isMasterList
       ? "কী ও কেন: ফেনীর স্বাস্থ্য পরিকাঠামো ও হাসপাতাল ডিরেক্টরি প্রেক্ষাপট"
       : "কী ও কেন: ফেনী জেলার স্বাস্থ্যসেবা ও পটভূমি কী এবং কেন গুরুত্বপূর্ণ?",
@@ -232,6 +238,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় চিকিৎসা নেবেন: একনজরে দেশের সব বিশেষায়িত সরকারি হাসপাতালের তুলনামূলক তালিকা (১২টি শীর্ষ প্রতিষ্ঠান)"
       : isCategoryWise
       ? "কোথায় চিকিৎসা নেবেন: একনজরে সরকারি হাসপাতালের ৫টি প্রধান ক্যাটাগরির তুলনামূলক তালিকা"
+      : isSingleGovtHospital
+      ? "কোথায় সেবা নেবেন: একনজরে প্রধান ক্লিনিক্যাল উইং ও ভর্তি সুবিধার তুলনা"
       : isMasterList
       ? "কোথায় চিকিৎসা নেবেন: একনজরে ফেনীর সকল হাসপাতাল ও ক্লিনিকের তালিকা (৫০+ প্রতিষ্ঠান)"
       : "কোথায় করাবেন: একনজরে সেরা ১০ হাসপাতালের সুবিধা তুলনা",
@@ -251,6 +259,8 @@ export function getHospitalTocTitles(currentSlug: string | undefined) {
       ? "কোথায় সেবা পাবেন: অঙ্গ ও রোগভিত্তিক ১২টি শীর্ষ জাতীয় বিশেষায়িত ইনস্টিটিউটের পূর্ণাঙ্গ পর্যালোচনা"
       : isCategoryWise
       ? "কোথায় সেবা পাবেন: ৫টি সরকারি স্বাস্থ্য টিয়ারের বিস্তারিত পর্যালোচনা ও আউটডোর সেবা গাইড"
+      : isSingleGovtHospital
+      ? "কোথায় সেবা পাবেন: প্রধান ক্লিনিক্যাল উইং ও বিশেষায়িত ব্লকের পর্যালোচনা"
       : isMasterList
       ? "কোথায় সেবা পাবেন: ফেনীর প্রধান হাসপাতাল ও চিকিৎসাকেন্দ্রের বিস্তারিত পর্যালোচনা"
       : "কোথায় সেবা পাবেন: সেরা ১০ হাসপাতালের বিস্তারিত পর্যালোচনা",
