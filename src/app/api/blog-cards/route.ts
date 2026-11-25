@@ -16,7 +16,7 @@ export async function GET() {
       slug: p.slug,
       titleBn: p.titleBn,
       titleEn: p.titleEn,
-      excerptBn: p.excerptBn.length > 160 ? `${p.excerptBn.slice(0, 157)}...` : p.excerptBn,
+      excerptBn: p.excerptBn.length > 100 ? `${p.excerptBn.slice(0, 97)}...` : p.excerptBn,
       excerptEn: "",
       category: p.category,
       categoryNameBn: p.categoryNameBn,

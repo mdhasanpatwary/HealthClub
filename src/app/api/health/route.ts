@@ -14,10 +14,6 @@ export async function GET() {
     process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim()
   );
 
-  const isCloudflareWorker =
-    (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") ||
-    typeof (globalThis as { WebSocketPair?: unknown }).WebSocketPair !== "undefined";
-
   const db = hasDatabaseUrl
     ? await checkDbConnection()
     : { ok: false, latencyMs: 0, error: "DATABASE_URL is not configured" };
@@ -27,7 +23,7 @@ export async function GET() {
   return NextResponse.json(
     {
       ok,
-      runtime: isCloudflareWorker ? "cloudflare-worker" : "nodejs",
+      runtime: "nodejs",
       env: {
         hasDatabaseUrl,
         hasSessionSecret,

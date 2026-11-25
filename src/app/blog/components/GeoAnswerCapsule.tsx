@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { BlogPost, GeoAnswerCapsuleData, GeoFeeReferenceItem } from "@/types/blog";
 import {

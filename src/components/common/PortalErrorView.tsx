@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ElementType, useEffect } from "react";
+import { ElementType, useEffect } from "react";
 import Link from "next/link";
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";

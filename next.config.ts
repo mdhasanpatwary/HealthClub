@@ -22,7 +22,7 @@ const withSerwist = withSerwistInit({
 import { staticRedirects } from "./src/lib/redirectRules";
 
 const nextConfig: NextConfig = {
-  // Externalize database drivers and Prisma client for serverless and Cloudflare workerd compatibility
+  // Externalize database drivers and Prisma client for serverless compatibility
   serverExternalPackages: ["@prisma/client", ".prisma/client", "pg"],
   compiler: {
     // Automatically strip unnecessary console.log / console.info / console.debug in production builds
@@ -195,6 +195,7 @@ const nextConfig: NextConfig = {
       { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
       { key: "CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
       { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" },
+      { key: "Vary", value: "Accept-Encoding" },
     ];
 
     // Administrative, partner portal, and dynamic authenticated routes:

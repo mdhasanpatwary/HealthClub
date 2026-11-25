@@ -23,7 +23,8 @@ export async function getRelatedArticlesForDoctorAction(
   limit = 3
 ): Promise<BlogPostCardItem[]> {
   const normalizedDept = (department || "medicine").trim().toLowerCase();
-  const cacheKey = `doctor-related-articles-${normalizedDept}-${limit}`;
+  const normalizedSpec = (specialty || "").trim().toLowerCase();
+  const cacheKey = `doctor-related-articles-${normalizedDept}-${normalizedSpec}-${limit}`;
 
   return withMemoryCache(
     cacheKey,
@@ -65,9 +66,15 @@ export async function getRelatedArticlesForDoctorAction(
             if (seenSlugs.has(card.slug)) continue;
 
             const cardCategory = card.category.toLowerCase();
+            const matchesSpecialty = Boolean(
+              normalizedSpec &&
+                (card.titleBn.toLowerCase().includes(normalizedSpec) ||
+                  card.titleEn?.toLowerCase().includes(normalizedSpec))
+            );
             if (
               cardCategory.includes(deptCategoryPrefix) ||
-              card.titleBn.toLowerCase().includes(deptCategoryPrefix)
+              card.titleBn.toLowerCase().includes(deptCategoryPrefix) ||
+              matchesSpecialty
             ) {
               selected.push(card);
               seenSlugs.add(card.slug);

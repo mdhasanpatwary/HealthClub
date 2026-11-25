@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { Building2, ChevronRight, Star } from "lucide-react";
 import { SpriteIcon } from "@/components/ui/IconSprite";

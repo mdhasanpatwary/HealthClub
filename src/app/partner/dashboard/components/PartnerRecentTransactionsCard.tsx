@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { History, Download } from "lucide-react";
 import { Transaction } from "@/services/db";
 import { Button } from "@/components/ui/button";

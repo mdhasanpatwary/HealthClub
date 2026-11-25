@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { Stethoscope, X, ChevronRight } from "lucide-react";
 import { DEPARTMENTS } from "@/components/consultants/consultantData";

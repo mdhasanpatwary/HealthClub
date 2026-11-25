@@ -48,12 +48,32 @@ export function BlogSearchFilter({
 
   const ensureFullIndexLoaded = useCallback(() => {
     if (effectiveAllPosts || isFetchingRef.current || typeof window === "undefined") return;
+
+    // Check sessionStorage to eliminate duplicate Fast Origin Transfer across tab navigation
+    try {
+      const cached = sessionStorage.getItem("hc_blog_cards_v1");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setFetchedPosts(parsed);
+          return;
+        }
+      }
+    } catch {
+      // sessionStorage unavailable or restricted
+    }
+
     isFetchingRef.current = true;
     fetch("/api/blog-cards")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: BlogPostCardItem[] | null) => {
         if (Array.isArray(data) && data.length > 0) {
           setFetchedPosts(data);
+          try {
+            sessionStorage.setItem("hc_blog_cards_v1", JSON.stringify(data));
+          } catch {
+            // quota limit or disabled
+          }
         }
       })
       .catch(() => {})

@@ -1,4 +1,3 @@
-import { cache } from "react";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
@@ -23,20 +22,6 @@ function isBuildPhase(): boolean {
   );
 }
 
-/**
- * Detects Cloudflare Workers (workerd) runtime.
- * In workerd, TCP sockets in pg.Pool are bound to the originating request's I/O context
- * and cannot be shared across requests via globalThis.
- */
-function isCloudflareWorker(): boolean {
-  if (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") {
-    return true;
-  }
-  if (typeof (globalThis as { WebSocketPair?: unknown }).WebSocketPair !== "undefined") {
-    return true;
-  }
-  return false;
-}
 
 function getPoolSettings() {
   const isProd = isProductionRuntime();
@@ -88,47 +73,10 @@ function getPoolSettings() {
 function resolveConnectionConfig(preferDirect = false): {
   connectionString: string;
   isLocalDb: boolean;
-  isHyperdrive: boolean;
 } {
-  // Check for Cloudflare Hyperdrive binding first if available in the Worker environment
-  let hyperdriveConnectionString = "";
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const opennext = require("@opennextjs/cloudflare");
-    if (typeof opennext.getCloudflareContext === "function") {
-      const ctx = opennext.getCloudflareContext();
-      if (ctx?.env?.HYPERDRIVE?.connectionString) {
-        hyperdriveConnectionString = ctx.env.HYPERDRIVE.connectionString;
-      }
-    }
-  } catch {}
-
-  if (!hyperdriveConnectionString) {
-    try {
-      const globalAny = globalThis as {
-        __CF_PAGES_CTX__?: { env?: { HYPERDRIVE?: { connectionString?: string } } };
-        process?: { env?: Record<string, string | undefined> };
-      };
-      if (globalAny.__CF_PAGES_CTX__?.env?.HYPERDRIVE?.connectionString) {
-        hyperdriveConnectionString = globalAny.__CF_PAGES_CTX__.env.HYPERDRIVE.connectionString;
-      } else if (globalAny.process?.env?.HYPERDRIVE_URL) {
-        hyperdriveConnectionString = globalAny.process.env.HYPERDRIVE_URL;
-      }
-    } catch {}
-  }
-
-  const isHyperdrive = Boolean(hyperdriveConnectionString);
-  let connectionString = hyperdriveConnectionString;
-  if (!connectionString) {
-    // In Cloudflare Worker runtime without Hyperdrive, prefer DIRECT_URL (port 5432 session pooler)
-    // over transaction pooler (port 6543) because PgBouncer on 6543 rejects Prisma extended query protocol / prepared statements
-    // and terminates TCP connections abruptly with "Connection terminated unexpectedly".
-    if (preferDirect || (isCloudflareWorker() && Boolean(process.env.DIRECT_URL))) {
-      connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL || "";
-    } else {
-      connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL || "";
-    }
-  }
+  let connectionString = preferDirect
+    ? process.env.DIRECT_URL || process.env.DATABASE_URL || ""
+    : process.env.DATABASE_URL || process.env.DIRECT_URL || "";
 
   if (!connectionString) {
     throw new Error(
@@ -145,7 +93,6 @@ function resolveConnectionConfig(preferDirect = false): {
   // If using Supabase pooler on port 6543 (transaction mode), ensure ?pgbouncer=true is present
   if (
     !isLocalDb &&
-    !isHyperdrive &&
     connectionString.includes("pooler.supabase.com:6543") &&
     !connectionString.includes("pgbouncer=true")
   ) {
@@ -153,7 +100,7 @@ function resolveConnectionConfig(preferDirect = false): {
     connectionString = `${connectionString}${separator}pgbouncer=true`;
   }
 
-  return { connectionString, isLocalDb, isHyperdrive };
+  return { connectionString, isLocalDb };
 }
 
 function createPrismaFromPool(pool: pg.Pool, isProd: boolean): PrismaClient {
@@ -173,40 +120,7 @@ function createPrismaFromPool(pool: pg.Pool, isProd: boolean): PrismaClient {
   });
 }
 
-// Per-request PrismaClient for Cloudflare Workers (workerd) so TCP sockets are never shared across requests.
-const getWorkerRequestPrisma = cache((): PrismaClient => {
-  const { connectionString, isLocalDb, isHyperdrive } = resolveConnectionConfig();
-  const settings = getPoolSettings();
-
-  const pool = new pg.Pool({
-    connectionString,
-    min: 0,
-    max: 2,
-    idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: settings.connectionTimeoutMillis,
-    statement_timeout: settings.statementTimeoutMillis,
-    query_timeout: settings.statementTimeoutMillis,
-    lock_timeout: settings.lockTimeoutMillis,
-    idle_in_transaction_session_timeout: settings.idleInTransactionTimeoutMillis,
-    allowExitOnIdle: true,
-    keepAlive: true,
-    keepAliveInitialDelayMillis: 10_000,
-    application_name: "healthclub-cf-worker",
-    ssl: isLocalDb || isHyperdrive ? false : { rejectUnauthorized: false },
-  });
-
-  pool.on("error", (err) => {
-    logger.error("[Prisma:CFWorkerPool] Pool client error:", err);
-  });
-
-  return createPrismaFromPool(pool, settings.isProd);
-});
-
 function getPrismaClient(): PrismaClient {
-  if (isCloudflareWorker() && !isBuildPhase()) {
-    return getWorkerRequestPrisma();
-  }
-
   if (globalForPrisma.prisma) {
     return globalForPrisma.prisma;
   }
@@ -262,7 +176,7 @@ function getPrismaClient(): PrismaClient {
 }
 
 // Lazy proxy so that PrismaClient and pg.Pool are only instantiated when first accessed inside a request handler,
-// avoiding connection crashes during Cloudflare Worker script evaluation before process.env is injected.
+// avoiding connection crashes during cold start or build phase before process.env is injected.
 export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
   get(_target, prop) {
     const client = getPrismaClient();

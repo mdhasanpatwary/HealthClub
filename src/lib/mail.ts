@@ -11,12 +11,6 @@ export function getSmtpCredentials(): { user: string | undefined; pass: string |
   };
 }
 
-function isCloudflareWorkerRuntime(): boolean {
-  return (
-    (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") ||
-    typeof (globalThis as { WebSocketPair?: unknown }).WebSocketPair !== "undefined"
-  );
-}
 
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 1500;
@@ -41,11 +35,6 @@ function createTransporter(): Transporter {
 }
 
 async function getVerifiedTransporter(): Promise<Transporter> {
-  // In Cloudflare Workers, never reuse TCP sockets across requests via module-level globals
-  if (isCloudflareWorkerRuntime()) {
-    return createTransporter();
-  }
-
   const now = Date.now();
   const isStale = !_transporter || now - _transporterCreatedAt > TRANSPORTER_MAX_AGE_MS;
 

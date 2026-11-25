@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { formatNum } from "@/lib/utils";
 import { Building2 } from "lucide-react";

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { CreditCard, PhoneCall, X, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";

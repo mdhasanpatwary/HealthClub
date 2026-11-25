@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Camera, Sparkles, Keyboard, ShieldAlert } from "lucide-react";
 import {
   Dialog,

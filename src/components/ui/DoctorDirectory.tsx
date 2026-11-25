@@ -2,44 +2,29 @@
 
 import { useState, useMemo, useDeferredValue, useEffect, useRef, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Stethoscope, Sparkles } from "lucide-react";
 import { Doctor } from "@/services/db";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
-import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
+import { FridayDoctorConciergeBanner } from "./doctors/FridayDoctorConciergeBanner";
+import { DoctorDirectoryEmptyState } from "./doctors/DoctorDirectoryEmptyState";
 import {
-  generateFridayDoctorConciergeMessage,
-  getWhatsAppUniversalUrl,
-  openWhatsApp,
-} from "@/lib/utils/whatsappHelper";
+  enrichDoctorForDirectory,
+  computeDoctorDirectoryCounts,
+  normalizeBengaliQuery,
+  EnrichedDoctor,
+} from "./doctors/doctorDirectoryUtils";
 import { DoctorCard } from "./doctors/DoctorCard";
 import { DirectoryFilterBar } from "./doctors/DirectoryFilterBar";
 import { getDepartmentSeoConfig } from "@/data/doctorSeoData";
-import { detectUpazilaFromText } from "@/data/feniLocations";
-import { getDoctorDiseaseKeywords } from "@/components/consultants/consultantData";
 import { matchesHospitalDoctor } from "@/data/feniHospitalsData";
 import { toBanglaNums } from "@/lib/utils";
-import {
-  isDoctorAvailableToday,
-  isAvailableOnDay,
-  getBangladeshDayInfo,
-} from "@/lib/doctorAvailability";
+import { getBangladeshDayInfo, isAvailableOnDay } from "@/lib/doctorAvailability";
 import {
   DoctorDayFilter,
   parseDoctorDayFilterParam,
-  getDoctorDayFilterLabel,
   extractDoctorDayIntent,
 } from "@/lib/dateUtils";
-import {
-  getChamberSearchAliases,
-  getSpecialtySearchAliases,
-  transliterateBengaliToEnglish,
-} from "@/lib/transliteration";
-import {
-  getDoctorSearchSynonyms,
-  matchDoctorQuery,
-} from "@/data/doctorSearchSynonyms";
+import { matchDoctorQuery } from "@/data/doctorSearchSynonyms";
 
 const DepartmentSeoHero = dynamic(
   () => import("@/components/consultants/DepartmentSeoHero")
@@ -74,15 +59,6 @@ function isDiabetesDoctor(doc: Doctor): boolean {
   return ["ডায়াবেটিস", "diabetes", "হরমোন", "hormone", "থাইরয়েড", "thyroid", "endocrin"].some((k) =>
     spec.includes(k)
   );
-}
-
-function normalizeBengaliQuery(str: string): string {
-  return str
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/\u09AF\u09BC/g, "য়")
-    .replace(/\u09A1\u09BC/g, "ড়")
-    .replace(/\u09A2\u09BC/g, "ঢ়");
 }
 
 export default function DoctorDirectory({
@@ -164,6 +140,21 @@ export default function DoctorDirectory({
     if (hasLoadedAll || !lazyFetchUrl) return;
     if (fetchPromiseRef.current) return fetchPromiseRef.current;
 
+    // Check client sessionStorage to eliminate repeat Fast Origin Transfer across views
+    try {
+      const cached = sessionStorage.getItem("hc_doctors_cards_v1");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setLoadedDoctors(parsed);
+          setHasLoadedAll(true);
+          return;
+        }
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+
     setIsLoadingAll(true);
     const promise = fetch(lazyFetchUrl)
       .then((res) => (res.ok ? res.json() : null))
@@ -171,6 +162,11 @@ export default function DoctorDirectory({
         if (Array.isArray(data) && data.length > 0) {
           setLoadedDoctors(data);
           setHasLoadedAll(true);
+          try {
+            sessionStorage.setItem("hc_doctors_cards_v1", JSON.stringify(data));
+          } catch {
+            // storage quota
+          }
         }
       })
       .catch(() => {})
@@ -189,7 +185,9 @@ export default function DoctorDirectory({
       !hasLoadedAll &&
       (chamberQueryParam !== "all" || initialDayFilter !== "all" || searchQuery.trim() !== "")
     ) {
-      void ensureAllDoctorsLoaded();
+      queueMicrotask(() => {
+        void ensureAllDoctorsLoaded();
+      });
     }
   }, [lazyFetchUrl, hasLoadedAll, chamberQueryParam, initialDayFilter, searchQuery, ensureAllDoctorsLoaded]);
 
@@ -239,80 +237,13 @@ export default function DoctorDirectory({
   };
 
   // Precompute upazila, search index, and real-time today availability for each doctor
-  const doctorsWithUpazila = useMemo(() => {
-    return effectiveDoctors.map((doc) => {
-      const resolvedUpazila =
-        doc.upazila || (doc.chamberAddress ? detectUpazilaFromText(doc.chamberAddress) : "feni-sadar");
-      const transliteratedName = transliterateBengaliToEnglish(doc.name);
-      const specialtyAliases = getSpecialtySearchAliases(`${doc.specialty} ${doc.department}`);
-      const searchSynonyms = getDoctorSearchSynonyms(doc.specialty, doc.department);
-      const chamberAliases = getChamberSearchAliases(doc);
-      const diseaseKeywords = getDoctorDiseaseKeywords(doc);
-      const multiChamberSearchText = Array.isArray(doc.chambers)
-        ? doc.chambers.map((c) => `${c.chamberName || ""} ${c.chamberAddress || ""}`).join(" ")
-        : "";
-      const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${searchSynonyms} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${multiChamberSearchText} ${chamberAliases} ${diseaseKeywords}`;
-      const searchIndex = normalizeBengaliQuery(rawSearchable);
-      const isAvailableToday =
-        isDoctorAvailableToday(doc) ||
-        Boolean(
-          doc.availableToday !== false &&
-            doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, todayInfo.index))
-        );
-      const isFridaySpecialist =
-        isAvailableOnDay(doc.visitingDays, 5) ||
-        Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, 5)));
-
-      return {
-        ...doc,
-        resolvedUpazila,
-        searchIndex,
-        isAvailableToday,
-        isFridaySpecialist,
-      };
-    });
+  const doctorsWithUpazila: EnrichedDoctor[] = useMemo(() => {
+    return effectiveDoctors.map((doc) => enrichDoctorForDirectory(doc, todayInfo.index));
   }, [effectiveDoctors, todayInfo.index]);
 
   // Single-pass computation of department, upazila, available-today, and weekly day counts
   const { departmentCounts, upazilaCounts, availableTodayCount, dayCounts } = useMemo(() => {
-    const deptMap: Record<string, number> = { all: doctorsWithUpazila.length };
-    const upzMap: Record<string, number> = { all: doctorsWithUpazila.length };
-    const dayMap: Record<string, number> = {
-      all: doctorsWithUpazila.length,
-      today: 0,
-      "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0,
-    };
-    let availableCount = 0;
-
-    for (let i = 0; i < doctorsWithUpazila.length; i++) {
-      const doc = doctorsWithUpazila[i];
-      if (doc.isAvailableToday) {
-        availableCount++;
-        dayMap.today++;
-      }
-      for (let d = 0; d < 7; d++) {
-        if (
-          isAvailableOnDay(doc.visitingDays, d) ||
-          Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, d)))
-        ) {
-          dayMap[String(d)]++;
-        }
-      }
-      const dept = doc.department || "other";
-      deptMap[dept] = (deptMap[dept] || 0) + 1;
-      if (isDiabetesDoctor(doc)) {
-        deptMap["diabetes"] = (deptMap["diabetes"] || 0) + 1;
-      }
-      const upz = doc.resolvedUpazila || "feni-sadar";
-      upzMap[upz] = (upzMap[upz] || 0) + 1;
-    }
-
-    return {
-      departmentCounts: deptMap,
-      upazilaCounts: upzMap,
-      availableTodayCount: availableCount,
-      dayCounts: dayMap,
-    };
+    return computeDoctorDirectoryCounts(doctorsWithUpazila);
   }, [doctorsWithUpazila]);
 
   const filteredDoctors = useMemo(() => {
@@ -454,43 +385,7 @@ export default function DoctorDirectory({
       />
 
       {/* Friday Doctor Roster Concierge & Member Benefit Banner (TODO-392) */}
-      {selectedDay === 5 && (
-        <div className="rounded-3xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-card to-card p-4 sm:p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1.5 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-500/30">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span>শুক্রবার স্পেশাল রোস্টার • ফেনী সদর</span>
-              </span>
-              <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-500/30">
-                ১০-৩০% মেম্বার ছাড়
-              </span>
-            </div>
-            <h3 className="font-heading font-extrabold text-base sm:text-lg text-foreground">
-              শুক্রবার ও ছুটির দিনে বিশেষজ্ঞ ডাক্তার সিরিয়াল সহায়তা
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              ঢাকা ও চট্টগ্রামের ভিজিটিং প্রফেসর এবং স্থানীয় বিশেষজ্ঞদের শুক্রবারের সিরিয়াল ও ফেনী সদরের পার্টনার ল্যাবে টেস্টে ১০-৩০% মেম্বার ডিসকাউন্টের জন্য হেলথ ক্লাব কনসিয়ার্জে মেসেজ দিন।
-            </p>
-          </div>
-          <a
-            href={getWhatsAppUniversalUrl("01886763849", generateFridayDoctorConciergeMessage())}
-            onClick={(e) => {
-              e.preventDefault();
-              openWhatsApp({
-                phone: "01886763849",
-                message: generateFridayDoctorConciergeMessage(),
-              });
-            }}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all shrink-0 w-full md:w-auto cursor-pointer"
-          >
-            <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span>শুক্রবারের সিরিয়ালে হোয়াটসঅ্যাপ সহায়তা</span>
-          </a>
-        </div>
-      )}
+      {selectedDay === 5 && <FridayDoctorConciergeBanner />}
 
       {/* Doctors Grid */}
       {displayedDoctors.length > 0 ? (
@@ -537,27 +432,11 @@ export default function DoctorDirectory({
             )}
         </div>
       ) : (
-        <Card className="p-8 sm:p-12 text-center rounded-3xl border-dashed border-2 border-border/80 bg-muted/10">
-          <Stethoscope className="h-12 w-12 mx-auto text-muted-foreground/50 mb-3" />
-          <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white mb-1">
-            কোনো ডাক্তার পাওয়া যায়নি
-          </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-4">
-            {selectedDay === "today"
-              ? `আজ (${todayInfo.nameBn}) আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার মুছুন।`
-              : selectedDay !== "all"
-              ? `${getDoctorDayFilterLabel(selectedDay, todayInfo.nameBn)} আপনার ফিল্টারের সাথে মিলে এমন কোনো ডাক্তারের চেম্বার পাওয়া যায়নি। অন্যান্য দিন বা বিভাগে দেখতে ফিল্টার মুছুন।`
-              : "অনুগ্রহ করে অন্য কোনো কি-ওয়ার্ড, বিভাগ বা চেম্বার দিয়ে পুনরায় চেষ্টা করুন।"}
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleResetFilters}
-            className="rounded-xl cursor-pointer"
-          >
-            ফিল্টার রিসেট করুন
-          </Button>
-        </Card>
+        <DoctorDirectoryEmptyState
+          selectedDay={selectedDay}
+          todayNameBn={todayInfo.nameBn}
+          onReset={handleResetFilters}
+        />
       )}
 
       {/* Serial Dialing Modal */}

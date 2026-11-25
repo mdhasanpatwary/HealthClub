@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { Building2, Sparkles, ShieldCheck, CheckCircle2, Phone, ArrowUpRight } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

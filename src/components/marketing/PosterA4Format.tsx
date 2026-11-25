@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import { Partner } from "@/services/db";
 import { PosterThemeConfig, PosterCustomOptions, PosterQrTarget } from "@/types/poster";

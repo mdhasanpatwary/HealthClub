@@ -59,7 +59,4 @@ next-env.d.ts
 /backups/
 /scratch/
 
-# Cloudflare / OpenNext
-/.open-next/
-/.worker-next/
 
