@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 import { Doctor, Partner } from "@/services/db";
 import { initialDoctors } from "@/services/initialDoctors";
 import fallbackDoctors from "@/data/feniUniqueDoctors.json";

@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma, withDbRetry } from "@/lib/prisma";
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 import { Partner } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";

@@ -1,4 +1,4 @@
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 import { Member } from "@/services/db";
 
 export const MEMBER_SELECT_FIELDS = {

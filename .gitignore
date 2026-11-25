@@ -45,7 +45,7 @@ next-env.d.ts
 .npm-cache/
 .npmrc
 
-/src/generated/prisma
+/src/generated/
 
 # PWA / Serwist generated files (built at deploy time)
 /public/sw.js

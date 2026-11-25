@@ -13,7 +13,7 @@ import {
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
 import { getHotlinesList } from "./emergencyHotlineActions";
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 
 const EMERGENCY_TAG = "emergency-data";
 

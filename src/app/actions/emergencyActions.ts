@@ -8,7 +8,7 @@ import {
   bloodDonorRegistrationSchema,
   ambulanceRegistrationSchema,
 } from "@/lib/validations/emergency";
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 
 const EMERGENCY_TAG = "emergency-data";

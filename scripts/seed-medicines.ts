@@ -7,7 +7,7 @@ if (process.env.TARGET_ENV !== "remote" && process.env.REMOTE !== "true") {
 import fs from "fs";
 import path from "path";
 import { MedicineGuideItem } from "../src/types/medicineGuide";
-import type { Prisma } from "../src/generated/client/client";
+import type { Prisma } from "@prisma/client";
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma");

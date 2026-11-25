@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { Prisma } from "@/generated/client/client";
+import { Prisma } from "@prisma/client";
 import { Doctor } from "@/services/db";
 import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
