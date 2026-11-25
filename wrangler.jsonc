@@ -17,6 +17,12 @@
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_h6fjJmp8xfuzj7qoOZE1TQ_rm41TUTd",
     "GOOGLE_CLIENT_ID": "1084803954698-f07mrkhugjf9lf1qtel3k8bsg748gs3t.apps.googleusercontent.com"
   },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "900ca39da5e840338a85913d9fc258b4"
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

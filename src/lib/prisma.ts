@@ -85,21 +85,39 @@ function getPoolSettings() {
   };
 }
 
-function resolveConnectionConfig(preferDirect = false): { connectionString: string; isLocalDb: boolean } {
+function resolveConnectionConfig(preferDirect = false): {
+  connectionString: string;
+  isLocalDb: boolean;
+  isHyperdrive: boolean;
+} {
   // Check for Cloudflare Hyperdrive binding first if available in the Worker environment
   let hyperdriveConnectionString = "";
   try {
-    const globalAny = globalThis as {
-      process?: { env?: Record<string, string | undefined> };
-      __CF_PAGES_CTX__?: { env?: { HYPERDRIVE?: { connectionString?: string } } };
-    };
-    if (globalAny.__CF_PAGES_CTX__?.env?.HYPERDRIVE?.connectionString) {
-      hyperdriveConnectionString = globalAny.__CF_PAGES_CTX__.env.HYPERDRIVE.connectionString;
-    } else if (globalAny.process?.env?.HYPERDRIVE_URL) {
-      hyperdriveConnectionString = globalAny.process.env.HYPERDRIVE_URL;
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const opennext = require("@opennextjs/cloudflare");
+    if (typeof opennext.getCloudflareContext === "function") {
+      const ctx = opennext.getCloudflareContext();
+      if (ctx?.env?.HYPERDRIVE?.connectionString) {
+        hyperdriveConnectionString = ctx.env.HYPERDRIVE.connectionString;
+      }
     }
   } catch {}
 
+  if (!hyperdriveConnectionString) {
+    try {
+      const globalAny = globalThis as {
+        __CF_PAGES_CTX__?: { env?: { HYPERDRIVE?: { connectionString?: string } } };
+        process?: { env?: Record<string, string | undefined> };
+      };
+      if (globalAny.__CF_PAGES_CTX__?.env?.HYPERDRIVE?.connectionString) {
+        hyperdriveConnectionString = globalAny.__CF_PAGES_CTX__.env.HYPERDRIVE.connectionString;
+      } else if (globalAny.process?.env?.HYPERDRIVE_URL) {
+        hyperdriveConnectionString = globalAny.process.env.HYPERDRIVE_URL;
+      }
+    } catch {}
+  }
+
+  const isHyperdrive = Boolean(hyperdriveConnectionString);
   let connectionString = hyperdriveConnectionString;
   if (!connectionString) {
     // In Cloudflare Worker runtime without Hyperdrive, prefer DIRECT_URL (port 5432 session pooler)
@@ -127,6 +145,7 @@ function resolveConnectionConfig(preferDirect = false): { connectionString: stri
   // If using Supabase pooler on port 6543 (transaction mode), ensure ?pgbouncer=true is present
   if (
     !isLocalDb &&
+    !isHyperdrive &&
     connectionString.includes("pooler.supabase.com:6543") &&
     !connectionString.includes("pgbouncer=true")
   ) {
@@ -134,7 +153,7 @@ function resolveConnectionConfig(preferDirect = false): { connectionString: stri
     connectionString = `${connectionString}${separator}pgbouncer=true`;
   }
 
-  return { connectionString, isLocalDb };
+  return { connectionString, isLocalDb, isHyperdrive };
 }
 
 function createPrismaFromPool(pool: pg.Pool, isProd: boolean): PrismaClient {
@@ -156,7 +175,7 @@ function createPrismaFromPool(pool: pg.Pool, isProd: boolean): PrismaClient {
 
 // Per-request PrismaClient for Cloudflare Workers (workerd) so TCP sockets are never shared across requests.
 const getWorkerRequestPrisma = cache((): PrismaClient => {
-  const { connectionString, isLocalDb } = resolveConnectionConfig();
+  const { connectionString, isLocalDb, isHyperdrive } = resolveConnectionConfig();
   const settings = getPoolSettings();
 
   const pool = new pg.Pool({
@@ -173,7 +192,7 @@ const getWorkerRequestPrisma = cache((): PrismaClient => {
     keepAlive: true,
     keepAliveInitialDelayMillis: 10_000,
     application_name: "healthclub-cf-worker",
-    ssl: isLocalDb ? false : { rejectUnauthorized: false },
+    ssl: isLocalDb || isHyperdrive ? false : { rejectUnauthorized: false },
   });
 
   pool.on("error", (err) => {
