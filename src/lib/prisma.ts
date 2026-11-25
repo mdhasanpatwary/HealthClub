@@ -145,17 +145,18 @@ const getWorkerRequestPrisma = cache((): PrismaClient => {
   const pool = new pg.Pool({
     connectionString,
     min: 0,
-    max: 3,
-    idleTimeoutMillis: 100,
+    max: 2,
+    idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: settings.connectionTimeoutMillis,
     statement_timeout: settings.statementTimeoutMillis,
     query_timeout: settings.statementTimeoutMillis,
     lock_timeout: settings.lockTimeoutMillis,
     idle_in_transaction_session_timeout: settings.idleInTransactionTimeoutMillis,
-    maxUses: 1, // Release socket immediately after query/transaction so no I/O leaks across requests
-    keepAlive: false,
+    allowExitOnIdle: true,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10_000,
     application_name: "healthclub-cf-worker",
-    ssl: isLocalDb ? false : true,
+    ssl: isLocalDb ? false : { rejectUnauthorized: false },
   });
 
   pool.on("error", (err) => {
