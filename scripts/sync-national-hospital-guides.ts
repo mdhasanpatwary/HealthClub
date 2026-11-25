@@ -20,6 +20,12 @@ const DATA_FILES = [
   "scripts/data/national-nidch-post.json",
   "scripts/data/national-nimh-post.json",
   "scripts/data/national-ent-institute-post.json",
+  "scripts/data/national-cmch-post.json",
+  "scripts/data/national-somch-post.json",
+  "scripts/data/national-rmch-post.json",
+  "scripts/data/national-mmch-post.json",
+  "scripts/data/national-sbmch-post.json",
+  "scripts/data/national-rpmch-post.json",
 ];
 
 const ALLOWED_PRISMA_FIELDS = new Set([
