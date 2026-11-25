@@ -1,17 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const emptySubscribe = () => () => {};
 
-interface AdSenseUnitProps {
+export interface AdSenseUnitProps {
   /**
    * AdSense ad unit slot ID (from your Google AdSense account > By ad unit).
-   * If omitted, Auto Ads will still recognize the presence of the ad unit.
+   * If omitted, falls back to environment variables or pre-configured slot IDs.
    */
   slotId?: string;
   /**
-   * Ad format: "auto", "fluid", "rectangle", "horizontal", "vertical". Defaults to "auto".
+   * Visual preset variant:
+   * - "banner": Wide horizontal container (desktop 728x90 / responsive mobile 320x50).
+   * - "sidebar": Rectangle unit (300x250) designed for sidebars.
+   * - "in-article": Native responsive fluid layout for articles & reading flows.
+   * - "minimal": Compact layout with tight margins.
+   */
+  variant?: "banner" | "sidebar" | "in-article" | "minimal";
+  /**
+   * Ad format: "auto", "fluid", "rectangle", "horizontal", "vertical".
    */
   format?: "auto" | "fluid" | "rectangle" | "horizontal" | "vertical";
   /**
@@ -27,7 +35,7 @@ interface AdSenseUnitProps {
    */
   responsive?: boolean;
   /**
-   * Optional custom layout styling.
+   * Optional custom layout styling for the <ins> tag.
    */
   style?: React.CSSProperties;
   /**
@@ -41,14 +49,18 @@ interface AdSenseUnitProps {
 }
 
 /**
- * Standard Google AdSense Ad Unit Component
+ * Intelligent Single-Layer Google AdSense Ad Unit Component
  *
- * Safe for React / Next.js SSR hydration with guarded client-side push.
- * Detectable by AdSense crawlers to verify live site code integration.
+ * Designed to prevent "double carding" and eliminate empty space gaps:
+ * - Reduced compact heights: mobile banners 50px, desktop 90px (no huge 280px voids).
+ * - Automatic collapse: if ad is unfilled or blocked by adblock, container shrinks to 0px height.
+ * - Dynamic label: "বিজ্ঞাপন" only displays when an ad is confirmed to be rendered.
+ * - Safe Next.js SSR hydration with guarded client-side push.
  */
 export default function AdSenseUnit({
   slotId,
-  format = "auto",
+  variant,
+  format,
   layout,
   layoutKey,
   responsive = true,
@@ -58,35 +70,47 @@ export default function AdSenseUnit({
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isAdFilled, setIsAdFilled] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
+  // Derive resolved format from variant if not explicitly passed
+  const resolvedFormat =
+    format ||
+    (variant === "banner"
+      ? "horizontal"
+      : variant === "sidebar"
+      ? "rectangle"
+      : variant === "in-article"
+      ? "fluid"
+      : "auto");
+
+  // Slot ID resolution with environment variable fallbacks
   const defaultSlotId =
-    format === "horizontal"
+    resolvedFormat === "horizontal"
       ? process.env.NEXT_PUBLIC_ADSENSE_HORIZONTAL_SLOT_ID || "1832835614"
       : process.env.NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT_ID || "4274417695";
 
   const resolvedSlotId = slotId || defaultSlotId;
 
-  // Adaptive CLS-shielding min-height based on format prop & viewport
+  // Reduced, sleek height defaults to prevent awkward layout voids
   const getAdaptiveHeightClass = () => {
-    switch (format) {
+    switch (resolvedFormat) {
       case "horizontal":
-        return "min-h-[100px] sm:min-h-[90px]";
+        return "min-h-[50px] sm:min-h-[90px]";
       case "rectangle":
-        return "min-h-[250px] sm:min-h-[280px]";
+        return "min-h-[250px]";
       case "vertical":
         return "min-h-[250px] sm:min-h-[600px]";
       case "fluid":
       case "auto":
       default:
-        // In-article and auto responsive units reserve 250px on mobile and 280px on desktop
-        return "min-h-[250px] sm:min-h-[280px]";
+        return "min-h-[60px] sm:min-h-[90px]";
     }
   };
 
-
+  // Push ad to Google AdSense client queue once mounted
   useEffect(() => {
-    // Only execute on client once per component mount after mounted is true
     if (typeof window === "undefined" || !mounted || pushedRef.current) return;
 
     try {
@@ -105,33 +129,104 @@ export default function AdSenseUnit({
     }
   }, [mounted]);
 
+  // Monitor ad status & auto-collapse if no ad fills
+  useEffect(() => {
+    if (!adRef.current || typeof window === "undefined" || !mounted) return;
+
+    const checkStatus = () => {
+      const el = adRef.current;
+      if (!el) return;
+
+      // 1. If AdSense explicitly flags unfilled, collapse immediately
+      if (el.getAttribute("data-ad-status") === "unfilled") {
+        setIsCollapsed(true);
+        return;
+      }
+
+      // 2. If AdSense successfully rendered an iframe with content
+      const iframe = el.querySelector("iframe");
+      if (iframe && (el.clientHeight > 20 || iframe.clientHeight > 20)) {
+        setIsAdFilled(true);
+      }
+    };
+
+    const observer = new MutationObserver(() => {
+      checkStatus();
+    });
+
+    observer.observe(adRef.current, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ["data-ad-status", "data-adsbygoogle-status"],
+    });
+
+    // Safety timeout: if after 2.5 seconds no ad is filled or displayed, collapse cleanly
+    const timer = setTimeout(() => {
+      const el = adRef.current;
+      if (!el) return;
+
+      const hasIframe = !!el.querySelector("iframe");
+      const isUnfilled = el.getAttribute("data-ad-status") === "unfilled";
+
+      if (isUnfilled || !hasIframe) {
+        setIsCollapsed(true);
+      } else {
+        setIsAdFilled(true);
+      }
+    }, 2500);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
+  }, [mounted]);
+
+  // If ad is unfilled or collapsed, render nothing (zero space gap)
+  if (isCollapsed) {
+    return null;
+  }
+
   const clientId =
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178";
+
+  const isBanner = variant === "banner";
 
   return (
     <aside
       aria-label={label}
-      className={`adsense-wrapper my-6 flex flex-col items-center justify-center overflow-hidden w-full ${getAdaptiveHeightClass()} ${className}`}
+      className={`adsense-wrapper my-2 sm:my-3 flex flex-col items-center justify-center w-full transition-all duration-300 ${
+        isBanner ? "max-w-5xl mx-auto" : ""
+      } ${getAdaptiveHeightClass()} ${className}`}
     >
-      <div className="w-full text-center mb-1">
-        <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60 select-none">
-          {label}
-        </span>
-      </div>
+      {/* Clean Single Label (Only displayed when ad is confirmed loaded) */}
+      {isAdFilled && (
+        <div className="w-full text-center mb-1 select-none animate-in fade-in duration-200">
+          <span className="text-[10px] tracking-widest text-muted-foreground/60 uppercase">
+            {label}
+          </span>
+        </div>
+      )}
+
       {mounted ? (
         <ins
           ref={adRef}
           className="adsbygoogle"
           style={{
             display: "block",
-            minHeight: format === "horizontal" ? "90px" : "250px",
+            minHeight:
+              resolvedFormat === "horizontal"
+                ? "50px"
+                : resolvedFormat === "rectangle"
+                ? "250px"
+                : "60px",
             width: "100%",
             textAlign: "center",
             ...style,
           }}
           data-ad-client={clientId}
           {...(resolvedSlotId ? { "data-ad-slot": resolvedSlotId } : {})}
-          data-ad-format={format}
+          data-ad-format={resolvedFormat}
           {...(layout ? { "data-ad-layout": layout } : {})}
           {...(layoutKey ? { "data-ad-layout-key": layoutKey } : {})}
           data-full-width-responsive={responsive ? "true" : "false"}
@@ -141,7 +236,12 @@ export default function AdSenseUnit({
         <div
           className="w-full"
           style={{
-            minHeight: format === "horizontal" ? "90px" : "250px",
+            minHeight:
+              resolvedFormat === "horizontal"
+                ? "50px"
+                : resolvedFormat === "rectangle"
+                ? "250px"
+                : "60px",
             ...style,
           }}
           aria-hidden="true"

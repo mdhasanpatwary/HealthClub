@@ -5,6 +5,7 @@ import { MedicineDirectoryClient } from "./components/MedicineDirectoryClient";
 import { PediatricDoseCalculator } from "./components/PediatricDoseCalculator";
 import { MedicineSafeUsageRules } from "./components/MedicineSafeUsageRules";
 import { MedicineHomeBoxGuide } from "./components/MedicineHomeBoxGuide";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { Pill, ShieldAlert, BookOpen, ChevronRight, HelpCircle, Sparkles, CheckCircle2 } from "lucide-react";
@@ -281,6 +282,9 @@ export default async function MedicinesDirectoryPage() {
 
         {/* Essential Home Medicine Box Guide */}
         <MedicineHomeBoxGuide />
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Frequent Asked Questions Section (AEO / FAQPage) */}
         <section className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6">

@@ -31,6 +31,7 @@ import {
 } from "./BmdcVerificationBadge";
 import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { BlogPostCardItem } from "@/types/blog";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 interface DoctorProfileViewProps {
   doctor: Doctor & { partner?: Partner | null };
@@ -412,6 +413,9 @@ export default function DoctorProfileView({
                 </div>
               </Card>
             )}
+
+            {/* Sponsored Sidebar Ad Unit */}
+            <AdSenseUnit variant="sidebar" format="rectangle" className="my-4" />
 
             {/* Back to Directory Button */}
             <div className="pt-2">

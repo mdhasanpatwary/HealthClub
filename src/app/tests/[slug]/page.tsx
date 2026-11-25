@@ -13,6 +13,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
   ALL_DIAGNOSTIC_TESTS,
@@ -343,6 +344,9 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
               </ul>
             </section>
           )}
+
+          {/* Sponsored Ad Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* FAQs Accordion */}
           {((report?.faqs && report.faqs.length > 0) || (catalogItem?.faqs && catalogItem.faqs.length > 0)) && (

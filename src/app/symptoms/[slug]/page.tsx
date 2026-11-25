@@ -19,6 +19,7 @@ import {
   Activity,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -446,6 +447,9 @@ export default async function SingleSymptomPage({ params }: PageProps) {
               </div>
             </section>
           )}
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* Medical Review Attribution (Strictly Health Club Editorial Team) */}
           <section className="rounded-2xl border border-border/70 bg-muted/30 p-5 space-y-2.5 text-xs text-muted-foreground">

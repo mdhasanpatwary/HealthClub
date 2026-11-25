@@ -4,6 +4,7 @@ import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { BlogSearchFilter } from "./components/BlogSearchFilter";
 import { DEFAULT_BLOG_PAGE_SIZE } from "./utils/blogPagination";
 import { AllBlogsCrawlableIndex } from "./components/AllBlogsCrawlableIndex";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 import {
   BookOpen,
@@ -171,6 +172,9 @@ export default async function BlogPage() {
             pageSize={DEFAULT_BLOG_PAGE_SIZE}
             filterPills={BLOG_FILTER_PILLS}
           />
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           <AllBlogsCrawlableIndex posts={allCardPosts} />
         </section>

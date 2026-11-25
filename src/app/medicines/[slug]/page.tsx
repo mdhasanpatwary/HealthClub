@@ -12,6 +12,7 @@ import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
 import { MedicineDosageTable } from "../components/MedicineDosageTable";
 import { MedicineSideEffectsSection } from "../components/MedicineSideEffectsSection";
 import { MedicineQuickFacts } from "../components/MedicineQuickFacts";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import {
@@ -416,6 +417,9 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
                 </Link>
               </div>
             </div>
+
+            {/* Sponsored Sidebar Ad Unit */}
+            <AdSenseUnit variant="sidebar" format="rectangle" />
           </div>
         </div>
 

@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -86,6 +87,9 @@ export default async function ContactPage() {
         <div className="bg-muted/30 border border-border/80 rounded-3xl p-6 sm:p-8">
           <ContactForm initialSettings={contactSettings} />
         </div>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Help Center CTA */}
         <div className="max-w-2xl mx-auto text-center space-y-4 pt-6">

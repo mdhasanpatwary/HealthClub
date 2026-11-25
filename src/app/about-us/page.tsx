@@ -2,6 +2,7 @@ import { Heart, ShieldCheck, Users, Award, Target, Zap } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -210,6 +211,9 @@ export default async function AboutUsPage() {
             ))}
           </div>
         </div>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
       </div>
     </div>

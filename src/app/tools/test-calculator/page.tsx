@@ -20,6 +20,7 @@ import {
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
 import DiagnosticCostCalculator from "@/components/tools/DiagnosticCostCalculator";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import {
   generateTestCalculatorJsonLd,
   TEST_CALCULATOR_FAQS,
@@ -217,6 +218,9 @@ export default function TestCalculatorPage() {
               </Link>
             </div>
           </section>
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* Conversational FAQs */}
           <section className="space-y-4">

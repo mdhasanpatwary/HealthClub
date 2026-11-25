@@ -9,6 +9,7 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { Sparkles, ShieldCheck, Tag, Pill, MapPin, PlusCircle, ArrowRight } from "lucide-react";
 import { generatePartnerHospitalsHubJsonLd } from "./utils/hospitalJsonLd";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on partner updates)
@@ -173,6 +174,9 @@ export default async function PartnerHospitalsPage() {
           </h2>
           <PartnerDirectory partners={allPartners} />
         </section>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Informational SEO Guide Component (4 Pillars, Popular Test Pricing & 3-Step Redemption) */}
         <PartnerHospitalsGuide />

@@ -410,6 +410,16 @@ html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
   contain: layout;
 }
 
+/* Auto-collapse unfilled or blocked ad containers so no empty gap remains */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.adsense-wrapper:has(ins[data-ad-status="unfilled"]) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 /* Custom Range Slider */
 .range-slider {
   -webkit-appearance: none;

@@ -15,6 +15,7 @@ import {
 } from "@/lib/seo/productSchema";
 import { MembershipPlanCards } from "@/components/membership/MembershipPlanCards";
 import { MembershipRoiBreakdown } from "@/components/membership/MembershipRoiBreakdown";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -301,6 +302,9 @@ export default async function MembershipPage() {
         <div className="border-t border-border/60 pt-12 sm:pt-16">
           <LazySavingsCalculatorSection />
         </div>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Member Reviews & Testimonials Section */}
         <div className="space-y-6 sm:space-y-8 border-t border-border/60 pt-12 sm:pt-16">

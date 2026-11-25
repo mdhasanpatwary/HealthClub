@@ -21,6 +21,7 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 import { generateConsultantsDirectoryJsonLd } from "./utils/consultantJsonLd";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on doctor updates)
@@ -236,6 +237,9 @@ export default async function ConsultantsPage() {
             />
           </Suspense>
         </section>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Complete Crawlable A-Z Accordion Index for All Doctors (Prevents Orphan Pages & Preserves Sleek UX) */}
         <AllDoctorsCrawlableIndex doctors={doctors} />

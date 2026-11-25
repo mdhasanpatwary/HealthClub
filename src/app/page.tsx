@@ -21,6 +21,7 @@ import { LandingBlogSection } from "@/components/landing/LandingBlogSection";
 import { getHomepageStats, getHomepagePartners, getHomepageBlogPosts } from "@/lib/homepageData";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on admin updates)
@@ -204,6 +205,11 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* SPONSORED AD SLOT 1 — High-viewability clean horizontal unit between directory & member stories */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2">
+        <AdSenseUnit variant="banner" format="horizontal" />
+      </div>
+
       {/* 7. TESTIMONIALS SECTION */}
       <section className="content-auto py-10 sm:py-20 lg:py-28 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-8">
@@ -250,6 +256,11 @@ export default async function Home() {
 
       {/* 9. HEALTHCARE BLOG & HOSPITAL GUIDES */}
       <LandingBlogSection posts={blogPosts} />
+
+      {/* SPONSORED AD SLOT 2 — Clean horizontal unit above FAQ */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2">
+        <AdSenseUnit variant="banner" format="horizontal" />
+      </div>
 
       {/* 10. FAQ SECTION */}
       <section id="faq" className="content-auto py-10 sm:py-20 lg:py-28 bg-background">

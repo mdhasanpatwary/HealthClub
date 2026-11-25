@@ -22,14 +22,14 @@ export function BlogInArticleAd({ slot, className = "" }: BlogInArticleAdProps) 
 
   return (
     <div
-      className={`blog-in-article-ad my-8 sm:my-10 px-2 py-1 rounded-2xl bg-muted/20 border border-border/40 min-h-[260px] sm:min-h-[290px] flex items-center justify-center ${className}`}
+      className={`blog-in-article-ad my-6 sm:my-8 w-full flex items-center justify-center ${className}`}
       data-ad-placement={slot}
     >
       <AdSenseUnit
         slotId={slotId}
         format="auto"
         responsive={true}
-        className="my-1"
+        className="my-0"
       />
     </div>
   );

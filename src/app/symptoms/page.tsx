@@ -19,6 +19,7 @@ import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { toSymptomCardItem } from "@/data/symptomsData";
 import { generateSymptomsHubJsonLd } from "./symptomSeo";
 import { SymptomNavigator } from "./components/SymptomNavigator";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -177,6 +178,9 @@ export default async function SymptomsHubPage() {
               </Link>
             </div>
           </section>
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* Medical E-E-A-T Reviewer Badge & Editorial Policy */}
           <section className="rounded-2xl border border-border/80 bg-muted/30 p-5 sm:p-6 space-y-3">

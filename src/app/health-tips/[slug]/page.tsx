@@ -23,6 +23,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { ArticleShareBar } from "./components/ArticleShareBar";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { ArticleReactions } from "@/components/health-tips/ArticleReactions";
 import { MedicalDisclaimer } from "../components/MedicalDisclaimer";
 import { getArticleReadingTime } from "@/lib/readingTime";
@@ -361,6 +362,9 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
           </div>
         )}
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Specialist Doctor Call to Action */}
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-primary/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">

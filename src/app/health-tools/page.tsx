@@ -7,6 +7,7 @@ import { Calculator, Stethoscope, ArrowRight, FlaskConical } from "lucide-react"
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -279,6 +280,9 @@ export default function HealthToolsPage() {
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </div>
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Doctor Consultation Banner */}
         <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br sm:bg-gradient-to-r from-primary/10 via-emerald-500/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xs">

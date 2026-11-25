@@ -20,6 +20,7 @@ import {
 import { generateTestsHubJsonLd } from "./testsSeo";
 import { TestDirectory } from "./components/TestDirectory";
 import { TestsFaqSection } from "./components/TestsFaqSection";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (zero ISR writes)
@@ -304,6 +305,9 @@ export default function TestsHubPage() {
               </div>
             </div>
           </section>
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* Conversational FAQ Section for Voice / AEO & GEO */}
           <TestsFaqSection />

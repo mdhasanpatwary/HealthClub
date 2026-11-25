@@ -5,6 +5,7 @@ import { HealthTipsQuickMatrix } from "./components/HealthTipsQuickMatrix";
 import { HealthTipsFAQ } from "./components/HealthTipsFAQ";
 import { HEALTH_TIPS_FAQS } from "@/data/health-tips/healthTipsFaqs";
 import { MedicalDisclaimer } from "./components/MedicalDisclaimer";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { BookOpen, Stethoscope, ArrowRight, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
@@ -197,6 +198,9 @@ export default async function HealthTipsPage() {
 
         {/* AEO / Voice Search Direct Answers FAQ Section */}
         <HealthTipsFAQ />
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* Doctor Consultation CTA Card */}
         <div className="rounded-3xl bg-gradient-to-r from-emerald-500/15 via-primary/10 to-transparent border border-primary/25 p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">

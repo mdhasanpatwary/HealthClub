@@ -30,6 +30,7 @@ import HospitalGalleryModal from "./HospitalGalleryModal";
 import HospitalSocialLinks from "./HospitalSocialLinks";
 import HospitalFaqSection from "./HospitalFaqSection";
 import ReviewSection from "@/components/reviews/ReviewSection";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 interface HospitalProfileViewProps {
   partner: Partner;
@@ -250,11 +251,13 @@ export default function HospitalProfileView({
           </div>
 
           {/* Sidebar Right Column (1 Col) */}
-          <div className="lg:col-span-1 sticky top-24">
+          <div className="lg:col-span-1 sticky top-24 space-y-6">
             <HospitalContactSidebar
               partner={partner}
               relatedPartners={relatedPartners}
             />
+            {/* Sponsored Sidebar Ad Unit */}
+            <AdSenseUnit variant="sidebar" format="rectangle" />
           </div>
 
         </div>

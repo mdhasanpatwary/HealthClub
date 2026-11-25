@@ -6,6 +6,7 @@ import EmergencyGuide from "@/components/emergency/EmergencyGuide";
 import EmergencyProtocol from "@/components/emergency/EmergencyProtocol";
 import EmergencyFAQ from "@/components/emergency/EmergencyFAQ";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import Link from "next/link";
 import {
   Siren,
@@ -466,6 +467,9 @@ export default async function EmergencyPage() {
 
         {/* 4. How It Works & Purpose Section */}
         <EmergencyHubHowItWorks />
+
+        {/* High-Viewability Sponsored Banner Unit */}
+        <AdSenseUnit variant="banner" format="horizontal" />
 
         {/* 5. Answer Engine Optimization (AEO) FAQ Section */}
         <EmergencyFAQ hotline={contactSettings.hotline} />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import {
   Baby,
   Scale,
@@ -165,6 +166,11 @@ export function HealthToolsNavGrid({
 
   return (
     <section className="space-y-4 pt-6">
+      {/* High-Viewability Sponsored Banner Unit on Individual Tool Pages */}
+      {currentSlug && (
+        <AdSenseUnit variant="banner" format="horizontal" className="mb-6" />
+      )}
+
       <div className="space-y-1 text-center sm:text-left">
         <h2 className="font-heading font-bold text-lg sm:text-2xl text-secondary dark:text-white">
           {title}
