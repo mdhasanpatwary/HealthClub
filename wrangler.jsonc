@@ -20,7 +20,8 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "900ca39da5e840338a85913d9fc258b4"
+      "id": "900ca39da5e840338a85913d9fc258b4",
+      "localConnectionString": "postgresql://postgres.uqtodphwiwzikmhsyiyc:P%40tw%40ry%23111@aws-1-ap-south-1.pooler.supabase.com:5432/postgres"
     }
   ],
   "assets": {
