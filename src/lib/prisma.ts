@@ -85,8 +85,32 @@ function getPoolSettings() {
   };
 }
 
-function resolveConnectionConfig(): { connectionString: string; isLocalDb: boolean } {
-  let connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL || "";
+function resolveConnectionConfig(preferDirect = false): { connectionString: string; isLocalDb: boolean } {
+  // Check for Cloudflare Hyperdrive binding first if available in the Worker environment
+  let hyperdriveConnectionString = "";
+  try {
+    const globalAny = globalThis as {
+      process?: { env?: Record<string, string | undefined> };
+      __CF_PAGES_CTX__?: { env?: { HYPERDRIVE?: { connectionString?: string } } };
+    };
+    if (globalAny.__CF_PAGES_CTX__?.env?.HYPERDRIVE?.connectionString) {
+      hyperdriveConnectionString = globalAny.__CF_PAGES_CTX__.env.HYPERDRIVE.connectionString;
+    } else if (globalAny.process?.env?.HYPERDRIVE_URL) {
+      hyperdriveConnectionString = globalAny.process.env.HYPERDRIVE_URL;
+    }
+  } catch {}
+
+  let connectionString = hyperdriveConnectionString;
+  if (!connectionString) {
+    // In Cloudflare Worker runtime without Hyperdrive, prefer DIRECT_URL (port 5432 session pooler)
+    // over transaction pooler (port 6543) because PgBouncer on 6543 rejects Prisma extended query protocol / prepared statements
+    // and terminates TCP connections abruptly with "Connection terminated unexpectedly".
+    if (preferDirect || (isCloudflareWorker() && Boolean(process.env.DIRECT_URL))) {
+      connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL || "";
+    } else {
+      connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL || "";
+    }
+  }
 
   if (!connectionString) {
     throw new Error(
@@ -108,13 +132,6 @@ function resolveConnectionConfig(): { connectionString: string; isLocalDb: boole
   ) {
     const separator = connectionString.includes("?") ? "&" : "?";
     connectionString = `${connectionString}${separator}pgbouncer=true`;
-  }
-
-  // Log diagnostic warning if remote production database is configured with direct port 5432 instead of transaction pooler
-  if (isProductionRuntime() && !isLocalDb && connectionString.includes(":5432")) {
-    logger.warn(
-      "[Prisma:pg.Pool] DATABASE_URL is pointing to direct/session port 5432 instead of Supavisor connection pooler (port 6543 with ?pgbouncer=true). This may risk connection exhaustion under load."
-    );
   }
 
   return { connectionString, isLocalDb };
@@ -264,13 +281,15 @@ export function getDbPoolStatus(): DbPoolStatus | null {
 /**
  * Validates database connectivity with a lightweight ping query.
  */
-export async function checkDbConnection(): Promise<{ ok: boolean; latencyMs: number; error?: string }> {
+export async function checkDbConnection(): Promise<{ ok: boolean; latencyMs: number; error?: string; host?: string }> {
   const start = Date.now();
   try {
     await withDbRetry(async () => {
       await prisma.$queryRaw`SELECT 1 as ping`;
-    }, 1, 150);
-    return { ok: true, latencyMs: Date.now() - start };
+    }, 2, 200);
+    const { connectionString } = resolveConnectionConfig();
+    const host = connectionString.includes("@") ? connectionString.split("@")[1].split("/")[0] : undefined;
+    return { ok: true, latencyMs: Date.now() - start, host };
   } catch (err: unknown) {
     return {
       ok: false,

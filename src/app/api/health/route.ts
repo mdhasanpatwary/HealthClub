@@ -36,6 +36,7 @@ export async function GET() {
       db: {
         ok: db.ok,
         latencyMs: db.latencyMs,
+        ...(db.host ? { host: db.host } : {}),
         ...(db.ok ? {} : { error: db.error }),
       },
     },
