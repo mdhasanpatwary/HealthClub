@@ -14,7 +14,9 @@ async function backfillDoctorSlugs() {
     orderBy: { createdAt: "asc" },
   });
 
-  const needingSlugs = doctors.filter((doc) => !doc.slug || !/^[a-z0-9-]+$/.test(doc.slug));
+  const needingSlugs = (doctors as Array<{ id: string; name: string; nameEn: string | null; slug: string | null }>).filter(
+    (doc) => !doc.slug || !/^[a-z0-9-]+$/.test(doc.slug)
+  );
   console.log(`Found ${needingSlugs.length} doctors needing slugs.`);
 
   let updatedCount = 0;
