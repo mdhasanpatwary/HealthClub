@@ -14,6 +14,7 @@ const CommunityNetworkCTA = dynamic(
   { ssr: true }
 );
 import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
+import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { getSymptomsByDepartmentAction } from "@/app/actions/symptomActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
@@ -239,7 +240,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
         <div className="sm:bg-muted/30 sm:border sm:border-border/80 sm:rounded-3xl sm:p-8">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted/20 rounded-3xl" />}>
             <DoctorDirectory
-              doctors={deptDoctors}
+              doctors={deptDoctors.map(toDoctorCardItem)}
               initialDept={slug}
               initialUpazila="all"
               isDepartmentPage={true}

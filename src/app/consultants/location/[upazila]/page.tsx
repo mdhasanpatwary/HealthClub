@@ -12,6 +12,7 @@ import DoctorDirectory from "@/components/ui/DoctorDirectory";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import {
@@ -159,7 +160,7 @@ export default async function UpazilaDoctorLandingPage({ params }: PageProps) {
         <div className="sm:bg-muted/30 sm:border sm:border-border/80 sm:rounded-3xl sm:p-8">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted/20 rounded-3xl" />}>
             <DoctorDirectory
-              doctors={allDoctors}
+              doctors={locationDoctors.map(toDoctorCardItem)}
               initialDept="all"
               initialUpazila={seo.id}
               isLocationPage={true}

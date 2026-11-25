@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useDeferredValue } from "react";
+import { useState, useMemo, useDeferredValue, useEffect, useRef, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Stethoscope, Sparkles } from "lucide-react";
 import { Doctor } from "@/services/db";
@@ -51,6 +51,12 @@ const DoctorSerialModal = dynamic(
 interface DoctorDirectoryProps {
   doctors?: Doctor[];
   limit?: number;
+  lazyFetchUrl?: string;
+  initialTotalDoctorsCount?: number;
+  initialDepartmentCounts?: Record<string, number>;
+  initialUpazilaCounts?: Record<string, number>;
+  initialDayCounts?: Record<string, number>;
+  initialAvailableTodayCount?: number;
   initialDept?: string;
   initialUpazila?: string;
   initialChamber?: string;
@@ -82,6 +88,12 @@ function normalizeBengaliQuery(str: string): string {
 export default function DoctorDirectory({
   doctors = [],
   limit,
+  lazyFetchUrl,
+  initialTotalDoctorsCount,
+  initialDepartmentCounts,
+  initialUpazilaCounts,
+  initialDayCounts,
+  initialAvailableTodayCount,
   initialDept = "all",
   initialUpazila = "all",
   initialChamber = "all",
@@ -143,6 +155,45 @@ export default function DoctorDirectory({
 
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [activeSerialDoctor, setActiveSerialDoctor] = useState<Doctor | null>(null);
+  const [loadedDoctors, setLoadedDoctors] = useState<Doctor[]>(doctors);
+  const [hasLoadedAll, setHasLoadedAll] = useState(!lazyFetchUrl);
+  const [isLoadingAll, setIsLoadingAll] = useState(false);
+  const fetchPromiseRef = useRef<Promise<void> | null>(null);
+
+  const ensureAllDoctorsLoaded = useCallback(async () => {
+    if (hasLoadedAll || !lazyFetchUrl) return;
+    if (fetchPromiseRef.current) return fetchPromiseRef.current;
+
+    setIsLoadingAll(true);
+    const promise = fetch(lazyFetchUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Doctor[] | null) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setLoadedDoctors(data);
+          setHasLoadedAll(true);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        setIsLoadingAll(false);
+        fetchPromiseRef.current = null;
+      });
+
+    fetchPromiseRef.current = promise;
+    return promise;
+  }, [hasLoadedAll, lazyFetchUrl]);
+
+  useEffect(() => {
+    if (
+      lazyFetchUrl &&
+      !hasLoadedAll &&
+      (chamberQueryParam !== "all" || initialDayFilter !== "all" || searchQuery.trim() !== "")
+    ) {
+      void ensureAllDoctorsLoaded();
+    }
+  }, [lazyFetchUrl, hasLoadedAll, chamberQueryParam, initialDayFilter, searchQuery, ensureAllDoctorsLoaded]);
+
+  const effectiveDoctors = lazyFetchUrl && hasLoadedAll ? loadedDoctors : doctors;
 
   const todayInfo = useMemo(() => getBangladeshDayInfo(), []);
 
@@ -189,7 +240,7 @@ export default function DoctorDirectory({
 
   // Precompute upazila, search index, and real-time today availability for each doctor
   const doctorsWithUpazila = useMemo(() => {
-    return doctors.map((doc) => {
+    return effectiveDoctors.map((doc) => {
       const resolvedUpazila =
         doc.upazila || (doc.chamberAddress ? detectUpazilaFromText(doc.chamberAddress) : "feni-sadar");
       const transliteratedName = transliterateBengaliToEnglish(doc.name);
@@ -220,7 +271,7 @@ export default function DoctorDirectory({
         isFridaySpecialist,
       };
     });
-  }, [doctors, todayInfo.index]);
+  }, [effectiveDoctors, todayInfo.index]);
 
   // Single-pass computation of department, upazila, available-today, and weekly day counts
   const { departmentCounts, upazilaCounts, availableTodayCount, dayCounts } = useMemo(() => {
@@ -334,6 +385,7 @@ export default function DoctorDirectory({
         onSearchChange={(val) => {
           setSearchQuery(val);
           setVisibleCount(INITIAL_VISIBLE_COUNT);
+          if (val.trim()) void ensureAllDoctorsLoaded();
         }}
         onClearSearch={() => {
           setSearchQuery("");
@@ -345,10 +397,15 @@ export default function DoctorDirectory({
             router.push("/consultants");
             return;
           }
+          void ensureAllDoctorsLoaded();
           setSelectedDay((prev) => (prev === "today" ? "all" : "today"));
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
-        availableTodayCount={availableTodayCount}
+        availableTodayCount={
+          hasLoadedAll || initialAvailableTodayCount === undefined
+            ? availableTodayCount
+            : initialAvailableTodayCount
+        }
         todayNameBn={todayInfo.nameBn}
         selectedDay={selectedDay}
         onSelectDay={(day) => {
@@ -360,24 +417,36 @@ export default function DoctorDirectory({
             router.push("/consultants");
             return;
           }
+          if (day !== "all") void ensureAllDoctorsLoaded();
           setSelectedDay(day);
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
-        dayCounts={dayCounts}
+        dayCounts={hasLoadedAll || !initialDayCounts ? dayCounts : initialDayCounts}
         todayDayIndex={todayInfo.index}
         selectedDept={selectedDept}
         onDeptChange={handleDeptChange}
-        departmentCounts={departmentCounts}
+        departmentCounts={
+          hasLoadedAll || !initialDepartmentCounts ? departmentCounts : initialDepartmentCounts
+        }
         selectedUpazila={selectedUpazila}
         onUpazilaChange={handleUpazilaChange}
-        upazilaCounts={upazilaCounts}
+        upazilaCounts={hasLoadedAll || !initialUpazilaCounts ? upazilaCounts : initialUpazilaCounts}
         selectedChamber={selectedChamber}
         onSelectChamber={(chamberId) => {
+          if (chamberId !== "all") void ensureAllDoctorsLoaded();
           setSelectedChamber(chamberId);
           setVisibleCount(INITIAL_VISIBLE_COUNT);
         }}
-        totalFilteredCount={filteredDoctors.length}
-        totalDoctorsCount={doctorsWithUpazila.length}
+        totalFilteredCount={
+          hasLoadedAll
+            ? filteredDoctors.length
+            : (initialTotalDoctorsCount ?? filteredDoctors.length)
+        }
+        totalDoctorsCount={
+          hasLoadedAll
+            ? doctorsWithUpazila.length
+            : (initialTotalDoctorsCount ?? doctorsWithUpazila.length)
+        }
         onResetAll={handleResetFilters}
         isDepartmentPage={isDepartmentPage}
         isLocationPage={isLocationPage}
@@ -437,17 +506,35 @@ export default function DoctorDirectory({
           </div>
 
           {/* Load More Button */}
-          {!limit && displayedDoctors.length < filteredDoctors.length && (
-            <div className="text-center pt-4">
-              <Button
-                variant="outline"
-                onClick={() => setVisibleCount((prev) => prev + 9)}
-                className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer shadow-xs"
-              >
-                আরও ডাক্তার দেখুন ({toBanglaNums(filteredDoctors.length - displayedDoctors.length)} জন বাকি)
-              </Button>
-            </div>
-          )}
+          {!limit &&
+            (displayedDoctors.length < filteredDoctors.length ||
+              (!hasLoadedAll && (initialTotalDoctorsCount ?? 0) > displayedDoctors.length)) && (
+              <div className="text-center pt-4">
+                <Button
+                  variant="outline"
+                  disabled={isLoadingAll}
+                  onClick={async () => {
+                    if (!hasLoadedAll) {
+                      await ensureAllDoctorsLoaded();
+                    }
+                    setVisibleCount((prev) => prev + 9);
+                  }}
+                  className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer shadow-xs"
+                >
+                  {isLoadingAll
+                    ? "ডাক্তার তালিকা লোড হচ্ছে..."
+                    : `আরও ডাক্তার দেখুন (${toBanglaNums(
+                        Math.max(
+                          0,
+                          (hasLoadedAll
+                            ? filteredDoctors.length
+                            : (initialTotalDoctorsCount ?? filteredDoctors.length)) -
+                            displayedDoctors.length
+                        )
+                      )} জন বাকি)`}
+                </Button>
+              </div>
+            )}
         </div>
       ) : (
         <Card className="p-8 sm:p-12 text-center rounded-3xl border-dashed border-2 border-border/80 bg-muted/10">

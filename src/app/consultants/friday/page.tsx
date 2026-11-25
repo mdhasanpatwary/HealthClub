@@ -66,7 +66,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function FridayConsultantsPage() {
   const allDoctors = await getDoctorsAction();
-  const doctorCards = allDoctors.map(toDoctorCardItem);
 
   // Precompute Friday specialist count
   const fridayDoctors = allDoctors.filter(isDoctorFridaySpecialist);
@@ -149,7 +148,7 @@ export default async function FridayConsultantsPage() {
 
         {/* Doctor Directory Component Filtered to Friday Specialists */}
         <DoctorDirectory
-          doctors={doctorCards}
+          doctors={fridayDoctors.map(toDoctorCardItem)}
           initialDay={5}
           isFridayPage={true}
         />

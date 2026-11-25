@@ -100,6 +100,7 @@ export async function bulkImportDoctorsAction(
     updateTag("admin-stats");
     revalidateTag(DOCTORS_TAG, "max");
     revalidatePath("/consultants");
+    revalidatePath("/api/doctors-cards");
     revalidatePath("/admin");
     revalidatePath("/admin/doctors");
 

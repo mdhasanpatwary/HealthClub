@@ -115,15 +115,24 @@ export default function InstallAppBanner() {
       setIsVisible(true);
       if (!hasLoggedShown.current) {
         hasLoggedShown.current = true;
-        const info = getClientDeviceInfo();
-        if (info.deviceId) {
-          recordPwaPromptAction({
-            deviceId: info.deviceId,
-            outcome: "shown",
-            platform: info.platform,
-            browser: info.browser,
-            deviceType: info.deviceType,
-          }).catch(() => {});
+        let alreadyLogged = false;
+        try {
+          alreadyLogged = localStorage.getItem("hc_pwa_prompt_shown_logged") === "true";
+        } catch {}
+        if (!alreadyLogged) {
+          const info = getClientDeviceInfo();
+          if (info.deviceId) {
+            try {
+              localStorage.setItem("hc_pwa_prompt_shown_logged", "true");
+            } catch {}
+            recordPwaPromptAction({
+              deviceId: info.deviceId,
+              outcome: "shown",
+              platform: info.platform,
+              browser: info.browser,
+              deviceType: info.deviceType,
+            }).catch(() => {});
+          }
         }
       }
     };

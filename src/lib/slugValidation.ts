@@ -15,12 +15,26 @@ export function isMalformedSlug(slug: string): boolean {
     return true;
   }
 
-  if (decoded.length > 200) {
+  if (decoded.length < 2 || decoded.length > 200) {
     return true;
   }
 
-  // Reject file extensions, traversal, and script injection characters
+  const lower = decoded.toLowerCase().trim();
+  if (
+    lower === "null" ||
+    lower === "undefined" ||
+    lower === "nan" ||
+    lower.startsWith("[object") ||
+    lower.startsWith("wp-") ||
+    lower === "xmlrpc" ||
+    lower === "autodiscover"
+  ) {
+    return true;
+  }
+
+  // Reject file extensions, whitespace, traversal, and script injection characters
   return (
+    /\s/.test(decoded) ||
     decoded.includes(".") ||
     decoded.includes(";") ||
     decoded.includes(":") ||
@@ -30,6 +44,7 @@ export function isMalformedSlug(slug: string): boolean {
     decoded.includes("'") ||
     decoded.includes("\\") ||
     decoded.includes("/") ||
-    decoded.includes("?")
+    decoded.includes("?") ||
+    decoded.includes("%")
   );
 }

@@ -252,6 +252,13 @@ function formatMedicineCardFromDb(record: {
   blufAnswerBn: string;
   indicationsBn: unknown;
 }): MedicineCardItem {
+  const rawBluf = record.blufAnswerBn || "";
+  const trimmedBluf =
+    rawBluf.length > 180 ? `${rawBluf.slice(0, 177).trimEnd()}...` : rawBluf;
+  const rawIndications = Array.isArray(record.indicationsBn)
+    ? (record.indicationsBn as string[])
+    : [];
+
   return {
     slug: record.slug,
     genericNameBn: record.genericNameBn,
@@ -266,8 +273,8 @@ function formatMedicineCardFromDb(record: {
     prescriptionRequired: record.prescriptionRequired,
     pregnancyCategory: record.pregnancyCategory as MedicineGuideItem["pregnancyCategory"],
     readTimeBn: record.readTimeBn,
-    blufAnswerBn: record.blufAnswerBn,
-    indicationsBn: Array.isArray(record.indicationsBn) ? (record.indicationsBn as string[]) : [],
+    blufAnswerBn: trimmedBluf,
+    indicationsBn: rawIndications.slice(0, 5),
   };
 }
 

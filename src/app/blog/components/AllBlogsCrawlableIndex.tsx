@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChevronDown, ChevronRight, FileText } from "lucide-react";
+import { BookOpen, ChevronDown, FileText } from "lucide-react";
 import { BlogPostCardItem } from "@/types/blog";
 import { toBanglaNums } from "@/lib/utils";
 
@@ -72,15 +72,15 @@ export function AllBlogsCrawlableIndex({ posts }: AllBlogsCrawlableIndexProps) {
                   prefetch={false}
                   className="group/item p-2.5 rounded-xl bg-muted/30 hover:bg-muted/70 border border-border/60 hover:border-primary/40 transition-all shadow-2xs hover:shadow-xs flex items-center justify-between gap-2"
                 >
-                  <div className="min-w-0 flex-1">
+                  <span className="min-w-0 flex-1 block">
                     <span className="font-semibold text-xs text-foreground group-hover/item:text-primary transition-colors block truncate">
                       {post.titleBn}
                     </span>
                     <span className="text-[11px] text-muted-foreground block truncate">
                       {categoryLabel} • {post.readTimeBn || "৫ মিনিট"}
                     </span>
-                  </div>
-                  <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 group-hover/item:text-primary shrink-0 transition-transform group-hover/item:translate-x-0.5" />
+                  </span>
+                  <span aria-hidden="true" className="text-muted-foreground/60 group-hover/item:text-primary shrink-0 text-sm leading-none transition-transform group-hover/item:translate-x-0.5">›</span>
                 </Link>
               );
             })}

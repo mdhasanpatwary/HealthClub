@@ -76,7 +76,10 @@ export function toSymptomCardItem(item: SymptomItem): SymptomCardItem {
     popularQueryBn: item.popularQueryBn,
     bodyPartBn: item.bodyPartBn,
     bodyPartCategory: item.bodyPartCategory,
-    blufAnswerBn: item.blufAnswerBn,
+    blufAnswerBn:
+      item.blufAnswerBn.length > 180
+        ? `${item.blufAnswerBn.slice(0, 177).trimEnd()}...`
+        : item.blufAnswerBn,
     specialtyNameBn: item.specialtyNameBn,
   };
 }

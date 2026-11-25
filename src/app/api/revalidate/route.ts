@@ -75,6 +75,7 @@ async function handleRevalidation(request: NextRequest, params: RevalidateParams
     revalidateTag("shop-products", "max");
     revalidatePath("/partner-hospitals");
     revalidatePath("/consultants");
+    revalidatePath("/api/doctors-cards");
     revalidatePath("/shop");
     results["default_purge"] = true;
   }

@@ -1,14 +1,9 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import {
   Clock,
   Sparkles,
-  HelpCircle,
   Stethoscope,
   Building2,
-  ChevronDown,
   AlertCircle,
   CheckCircle2,
   BookOpen,
@@ -22,8 +17,6 @@ interface TestCardProps {
 }
 
 export function TestCard({ test }: TestCardProps) {
-  const [isFaqOpen, setIsFaqOpen] = useState(false);
-
   return (
     <article
       id={`test-${test.slug}`}
@@ -177,40 +170,6 @@ export function TestCard({ test }: TestCardProps) {
             <span className="truncate">পার্টনার ল্যাব</span>
           </Link>
         </div>
-
-        {/* Optional Collapsible FAQ */}
-        {test.faqs && test.faqs.length > 0 && (
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={() => setIsFaqOpen(!isFaqOpen)}
-              className="w-full flex items-center justify-between py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-1">
-                <HelpCircle className="h-3 w-3 text-primary" />
-                <span>প্রয়োজনীয় প্রশ্নোত্তর ({test.faqs.length})</span>
-              </span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${
-                  isFaqOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {isFaqOpen && (
-              <div className="mt-1.5 p-2.5 rounded-xl bg-muted/50 border border-border/60 text-[11px] space-y-1.5">
-                {test.faqs.map((faq, idx) => (
-                  <div key={idx} className="space-y-0.5">
-                    <p className="font-bold text-foreground">প্রশ্ন: {faq.qBn}</p>
-                    <p className="text-muted-foreground leading-normal">
-                      উত্তর: {faq.aBn}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </article>
   );

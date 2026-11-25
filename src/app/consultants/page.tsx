@@ -10,6 +10,11 @@ import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getDoctorsAction } from "@/app/actions/doctorActions";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { detectUpazilaFromText } from "@/data/feniLocations";
+import {
+  isDoctorAvailableToday,
+  isAvailableOnDay,
+  getBangladeshDayInfo,
+} from "@/lib/doctorAvailability";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight, Sparkles } from "lucide-react";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -87,14 +92,51 @@ export default async function ConsultantsPage() {
   const doctors = await getDoctorsAction();
   const doctorCards = doctors.map(toDoctorCardItem);
 
-  // Precompute department and upazila counts server-side for SEO directory links
-  const departmentCounts: Record<string, number> = {};
-  const upazilaCounts: Record<string, number> = {};
-  for (const doc of doctors) {
+  // Precompute department, upazila, today, and weekly day counts server-side
+  const todayInfo = getBangladeshDayInfo();
+  const departmentCounts: Record<string, number> = { all: doctorCards.length };
+  const upazilaCounts: Record<string, number> = { all: doctorCards.length };
+  const dayCounts: Record<string, number> = {
+    all: doctorCards.length,
+    today: 0,
+    "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0,
+  };
+  let availableTodayCount = 0;
+
+  for (const doc of doctorCards) {
     const dept = doc.department || "other";
     departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
+    if (
+      dept === "diabetes" ||
+      ["ডায়াবেটিস", "diabetes", "হরমোন", "hormone", "থাইরয়েড", "thyroid", "endocrin"].some((k) =>
+        (doc.specialty || "").toLowerCase().includes(k)
+      )
+    ) {
+      if (dept !== "diabetes") {
+        departmentCounts["diabetes"] = (departmentCounts["diabetes"] || 0) + 1;
+      }
+    }
     const upz = doc.upazila || (doc.chamberAddress ? detectUpazilaFromText(doc.chamberAddress) : "feni-sadar");
     upazilaCounts[upz] = (upazilaCounts[upz] || 0) + 1;
+
+    const availToday =
+      isDoctorAvailableToday(doc) ||
+      Boolean(
+        doc.availableToday !== false &&
+          doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, todayInfo.index))
+      );
+    if (availToday) {
+      availableTodayCount++;
+      dayCounts.today++;
+    }
+    for (let d = 0; d < 7; d++) {
+      if (
+        isAvailableOnDay(doc.visitingDays, d) ||
+        Boolean(doc.chambers?.some((c) => isAvailableOnDay(c.visitingDays, d)))
+      ) {
+        dayCounts[String(d)]++;
+      }
+    }
   }
 
   // Structured Data for Google Rich Snippets & AI Search Engines (AEO & Speakable Specification)
@@ -182,7 +224,13 @@ export default async function ConsultantsPage() {
         <section aria-label="ডাক্তার ডিরেক্টরি ও অনুসন্ধান">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted/20 rounded-3xl" />}>
             <DoctorDirectory
-              doctors={doctorCards}
+              doctors={doctorCards.slice(0, 12)}
+              lazyFetchUrl="/api/doctors-cards"
+              initialTotalDoctorsCount={doctorCards.length}
+              initialDepartmentCounts={departmentCounts}
+              initialUpazilaCounts={upazilaCounts}
+              initialDayCounts={dayCounts}
+              initialAvailableTodayCount={availableTodayCount}
               initialDept="all"
               initialUpazila="all"
             />

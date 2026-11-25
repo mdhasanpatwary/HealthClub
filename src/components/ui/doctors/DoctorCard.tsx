@@ -2,10 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  PhoneCall, Calendar, Clock, MapPin, Building2,
-  ShieldCheck, ChevronRight, Star
-} from "lucide-react";
+import { Building2, ChevronRight, Star } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/IconSprite";
 import { Doctor } from "@/services/db";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -104,7 +102,7 @@ export function DoctorCard({
             )}
             {doc.partnerId && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                <SpriteIcon name="shield-check" className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <span>পার্টনার চেম্বার</span>
               </span>
             )}
@@ -152,7 +150,7 @@ export function DoctorCard({
             </div>
             {doc.resolvedUpazila && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
-                <MapPin className="h-2.5 w-2.5" />
+                <SpriteIcon name="map-pin" className="h-2.5 w-2.5" />
                 {getUpazilaLabel(doc.resolvedUpazila)}
               </span>
             )}
@@ -160,7 +158,7 @@ export function DoctorCard({
 
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40 text-[11px]">
             <div className="flex items-center gap-1.5 text-foreground/85 min-w-0 flex-1 truncate">
-              <Calendar className="h-3 w-3 text-primary shrink-0" />
+              <SpriteIcon name="calendar" className="h-3 w-3 text-primary shrink-0" />
               <span className="truncate" title={doc.visitingDays}>
                 {doc.visitingDays}
               </span>
@@ -173,7 +171,7 @@ export function DoctorCard({
           </div>
 
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
-            <Clock className="h-3 w-3 text-muted-foreground/70 shrink-0" />
+            <SpriteIcon name="clock" className="h-3 w-3 text-muted-foreground/70 shrink-0" />
             <span className="truncate" title={doc.visitingHours}>
               {doc.visitingHours}
             </span>
@@ -198,7 +196,7 @@ export function DoctorCard({
           aria-label={`সিরিয়াল কল - ${doc.name}`}
           className="h-9 text-xs font-bold rounded-xl bg-primary hover:bg-primary-dark text-white shadow-xs cursor-pointer"
         >
-          <PhoneCall className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+          <SpriteIcon name="phone" className="h-3.5 w-3.5 mr-1" />
           সিরিয়াল কল
         </Button>
       </div>

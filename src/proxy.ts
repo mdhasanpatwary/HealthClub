@@ -14,7 +14,7 @@ const matchRoute = (path: string, route: string) => {
 
 // Fast regex identifying scanner probes, sensitive environment files, and common exploit paths
 const SCANNER_PROBE_REGEX =
-  /(^\/(\.env|\.git|\.azure|\.aws|\.vscode|wp-admin|wp-includes|wp-content|wp-login\.php|backup|\.?htpasswd|\.htaccess|phpmyadmin|adminer))|(\.(env|git|bak|sql|config|credentials|asp|aspx|jsp|php|cgi)$)|(:9200)/i;
+  /(^\/(\.env|\.git|\.azure|\.aws|\.vscode|wp-admin|wp-includes|wp-content|wp-login\.php|wp-json|xmlrpc|cgi-bin|vendor|actuator|telescope|swagger|api-docs|backup|\.?htpasswd|\.htaccess|phpmyadmin|adminer))|(\.(env|git|bak|sql|config|credentials|asp|aspx|jsp|php|cgi)$)|(:9200)/i;
 
 const PROBE_BLOCK_HEADERS = {
   "Content-Type": "text/plain",
@@ -162,6 +162,14 @@ export const config = {
     "/wp-includes/:path*",
     "/wp-content/:path*",
     "/wp-login.php",
+    "/wp-json/:path*",
+    "/xmlrpc/:path*",
+    "/xmlrpc.php",
+    "/cgi-bin/:path*",
+    "/vendor/:path*",
+    "/actuator/:path*",
+    "/telescope/:path*",
+    "/swagger/:path*",
     "/backup/:path*",
     "/(.*:9200.*)",
     "/(.*\\.php$)",

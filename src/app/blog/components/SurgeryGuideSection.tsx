@@ -1,12 +1,8 @@
-"use client";
-
-import React, { useRef } from "react";
 import Link from "next/link";
 import { SurgeryGuideData } from "@/types/surgery";
 import {
   Stethoscope,
   Clock,
-  Printer,
   ShieldCheck,
   AlertTriangle,
   CheckCircle2,
@@ -16,26 +12,16 @@ import {
   Activity,
   AlertCircle,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { BlogPrintButton } from "./BlogPrintButton";
 
 interface SurgeryGuideSectionProps {
   data: SurgeryGuideData;
 }
 
 export function SurgeryGuideSection({ data }: SurgeryGuideSectionProps) {
-  const printAreaRef = useRef<HTMLDivElement>(null);
-
   if (!data || !data.procedures || data.procedures.length === 0) {
     return null;
   }
-
-  const handlePrint = () => {
-    toast.success("সার্জারি ও ওটি প্রস্তুতি গাইডের প্রিন্ট ভিউ খোলা হচ্ছে...");
-    setTimeout(() => {
-      window.print();
-    }, 150);
-  };
 
   return (
     <section id="surgery-procedures-hub" className="scroll-mt-24 space-y-8">
@@ -47,16 +33,11 @@ export function SurgeryGuideSection({ data }: SurgeryGuideSectionProps) {
             <span>সার্জিক্যাল প্রসিডিউর, ওটি প্যাকেজ ও প্রস্তুতি হাব ২০২৬</span>
           </div>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handlePrint}
-            className="print:hidden text-xs gap-1.5 h-8 font-semibold rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-colors"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span>প্রিন্ট / PDF গাইড</span>
-          </Button>
+          <BlogPrintButton
+            label="প্রিন্ট / PDF গাইড"
+            toastMessage="সার্জারি ও ওটি প্রস্তুতি গাইডের প্রিন্ট ভিউ খোলা হচ্ছে..."
+            className="print:hidden inline-flex items-center justify-center rounded-full border border-primary/30 bg-background px-3 h-8 text-xs gap-1.5 font-semibold hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer"
+          />
         </div>
 
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
@@ -81,7 +62,7 @@ export function SurgeryGuideSection({ data }: SurgeryGuideSectionProps) {
       )}
 
       {/* Printable Area */}
-      <div ref={printAreaRef} id="surgery-guide-print-area" className="space-y-8">
+      <div id="surgery-guide-print-area" className="space-y-8">
         {/* Core High-Demand Procedures Cards */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">

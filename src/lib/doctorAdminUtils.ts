@@ -13,6 +13,7 @@ export function bustDoctorCaches(slugOrId?: string, department?: string) {
   updateTag(DOCTORS_TAG);
   updateTag("admin-stats");
   revalidatePath("/consultants");
+  revalidatePath("/api/doctors-cards");
   revalidatePath("/admin/doctors");
   if (slugOrId) {
     revalidatePath(`/consultants/${slugOrId}`);

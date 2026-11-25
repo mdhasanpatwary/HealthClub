@@ -2,11 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import {
-  HEALTH_TIPS_ARTICLES,
-  HEALTH_CATEGORIES,
-  HealthTipArticle,
-} from "@/data/healthTipsData";
+import { HEALTH_CATEGORIES, HealthTipCardItem } from "@/data/healthTipsMeta";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -24,11 +20,11 @@ import {
 } from "lucide-react";
 
 interface HealthTipsDirectoryProps {
-  initialArticles?: HealthTipArticle[];
+  initialArticles?: HealthTipCardItem[];
 }
 
 export function HealthTipsDirectory({
-  initialArticles = HEALTH_TIPS_ARTICLES,
+  initialArticles = [],
 }: HealthTipsDirectoryProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -68,7 +64,7 @@ export function HealthTipsDirectory({
   }, [initialArticles]);
 
   const filteredArticles = useMemo(() => {
-    return initialArticles.filter((article: HealthTipArticle) => {
+    return initialArticles.filter((article: HealthTipCardItem) => {
       const matchCat =
         selectedCategory === "all" || article.category === selectedCategory;
       const query = searchQuery.toLowerCase().trim();

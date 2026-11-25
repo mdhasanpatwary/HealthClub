@@ -2,6 +2,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { BLOG_FILTER_PILLS } from "@/data/blog/blogCategories";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { BlogSearchFilter } from "./components/BlogSearchFilter";
+import { DEFAULT_BLOG_PAGE_SIZE } from "./utils/blogPagination";
 import { AllBlogsCrawlableIndex } from "./components/AllBlogsCrawlableIndex";
 import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 import {
@@ -164,7 +165,10 @@ export default async function BlogPage() {
           </div>
 
           <BlogSearchFilter
-            allPosts={allCardPosts}
+            initialPosts={allCardPosts.slice(0, DEFAULT_BLOG_PAGE_SIZE)}
+            totalItems={allCardPosts.length}
+            totalPages={Math.max(1, Math.ceil(allCardPosts.length / DEFAULT_BLOG_PAGE_SIZE))}
+            pageSize={DEFAULT_BLOG_PAGE_SIZE}
             filterPills={BLOG_FILTER_PILLS}
           />
 

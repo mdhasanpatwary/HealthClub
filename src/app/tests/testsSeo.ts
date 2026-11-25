@@ -32,20 +32,23 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     ],
   };
 
-  // 2. MedicalTest schemas for investigations
-  const medicalTests = tests.slice(0, 30).map((test) => ({
+  // 2. Concise ItemList of MedicalTests (avoids bloating JSON-LD across all 60+ items)
+  const medicalTestList = {
     "@context": "https://schema.org",
-    "@type": "MedicalTest",
-    name: test.nameBn,
-    alternateName: test.nameEn,
-    description: test.indicationBn,
-    preparation: test.preparationBn,
-    usedToDiagnose: {
-      "@type": "MedicalCondition",
-      name: test.indicationBn,
-    },
-    sampleType: test.specimenTypeBn,
-  }));
+    "@type": "ItemList",
+    name: "ফেনীতে প্রচলিত ডায়াগনস্টিক টেস্ট ও পরীক্ষার তালিকা",
+    numberOfItems: tests.length,
+    itemListElement: tests.slice(0, 15).map((test, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "MedicalTest",
+        name: test.nameBn,
+        alternateName: test.nameEn,
+        url: `${SITE_URL}/tests/${test.slug}`,
+      },
+    })),
+  };
 
   // 3. Verified Feni Sadar Partner Diagnostic Labs (Schema.org DiagnosticLab)
   const diagnosticLabs = [
@@ -166,7 +169,7 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
         text: f.aBn,
       },
     })),
-    ...testItemFaqs.slice(0, 15).map((f) => ({
+    ...testItemFaqs.slice(0, 6).map((f) => ({
       "@type": "Question",
       name: f.qBn,
       acceptedAnswer: {
@@ -226,5 +229,5 @@ export function generateTestsHubJsonLd(tests: DiagnosticTestItem[] = ALL_DIAGNOS
     },
   };
 
-  return [breadcrumbList, medicalWebPage, faqPage, ...diagnosticLabs, ...medicalTests];
+  return [breadcrumbList, medicalWebPage, faqPage, ...diagnosticLabs, medicalTestList];
 }

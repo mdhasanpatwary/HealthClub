@@ -204,8 +204,31 @@ export default function TestsHubPage() {
           </section>
 
           {/* Interactive Search & Filter Catalog Component */}
-          <section aria-label="ডায়াগনস্টিক টেস্ট ক্যাটালগ ও অনুসন্ধান">
+          <section aria-label="ডায়াগনস্টিক টেস্ট ক্যাটালগ ও অনুসন্ধান" className="space-y-4">
             <TestDirectory tests={testCards} />
+
+            {/* Crawlable SEO Link Index for All Diagnostic Tests (avoids extra client card bloat) */}
+            <details className="rounded-2xl border border-border/70 bg-card p-4">
+              <summary className="cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-foreground">
+                <span>সকল ডায়াগনস্টিক টেস্ট ও নরমাল রেঞ্জ সূচিপত্র ({testCards.length}টি পরীক্ষা)</span>
+                <span className="text-xs font-semibold text-primary">সবগুলো দেখুন ▾</span>
+              </summary>
+              <nav aria-label="সকল ডায়াগনস্টিক টেস্ট তালিকা" className="mt-3 pt-3 border-t border-border/60">
+                <ul className="flex flex-wrap gap-2">
+                  {testCards.map((test) => (
+                    <li key={test.id}>
+                      <Link
+                        href={`/tests/${test.slug}`}
+                        prefetch={false}
+                        className="inline-block rounded-lg border border-border/70 bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                      >
+                        {test.nameBn}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
           </section>
 
           {/* High Information Density Structured Comparison Table for AI Search Engines (GEO) */}

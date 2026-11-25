@@ -109,10 +109,11 @@ function getPrismaClient(): PrismaClient {
 
   const poolKey = `${connectionString}_ssl:${!isLocalDb}`;
 
-  // Reuse pool across hot-reloads (dev) AND serverless cold starts (prod),
-  // but recreate if connectionString or local SSL mode changes
+  // Reuse pool, adapter, and PrismaClient across hot-reloads (dev) AND serverless cold starts (prod),
+  // recreating only when connectionString or local SSL mode changes so error listeners never accumulate.
   if (!globalWithKey.pool || globalWithKey.currentPoolKey !== poolKey) {
     if (globalWithKey.pool) {
+      globalWithKey.pool.removeAllListeners("error");
       globalWithKey.pool.end().catch(() => {});
     }
     globalWithKey.currentPoolKey = poolKey;
@@ -147,6 +148,10 @@ function getPrismaClient(): PrismaClient {
     globalWithKey.prisma = undefined;
   }
 
+  if (globalWithKey.prisma) {
+    return globalWithKey.prisma;
+  }
+
   const adapter = new PrismaPg(globalWithKey.pool!, {
     disposeExternalPool: false,
     onPoolError: (err) => {
@@ -162,9 +167,7 @@ function getPrismaClient(): PrismaClient {
     log: isProduction ? ["error"] : ["error", "warn"],
   });
 
-  if (isProduction) {
-    globalWithKey.prisma = client;
-  }
+  globalWithKey.prisma = client;
 
   return client;
 }

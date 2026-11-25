@@ -12,6 +12,7 @@ import { BlogCard } from "./BlogCard";
 
 interface BlogSearchFilterProps {
   allPosts?: BlogPostCardItem[];
+  initialPosts?: BlogPostCardItem[];
   children?: React.ReactNode;
   totalItems?: number;
   totalPages?: number;
@@ -24,6 +25,7 @@ interface BlogSearchFilterProps {
 
 export function BlogSearchFilter({
   allPosts,
+  initialPosts,
   children,
   totalItems: initialTotalItems,
   totalPages: initialTotalPages,
@@ -39,6 +41,26 @@ export function BlogSearchFilter({
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState(currentCategory);
   const [currentPage, setCurrentPage] = useState(initialCurrentPage);
+  const [fetchedPosts, setFetchedPosts] = useState<BlogPostCardItem[] | null>(null);
+  const isFetchingRef = useRef(false);
+
+  const effectiveAllPosts = allPosts ?? fetchedPosts;
+
+  const ensureFullIndexLoaded = useCallback(() => {
+    if (effectiveAllPosts || isFetchingRef.current || typeof window === "undefined") return;
+    isFetchingRef.current = true;
+    fetch("/api/blog-cards")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BlogPostCardItem[] | null) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setFetchedPosts(data);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        isFetchingRef.current = false;
+      });
+  }, [effectiveAllPosts]);
 
   // Sync state with URL query parameters on initial client mount & browser back/forward navigation
   useEffect(() => {
@@ -64,6 +86,10 @@ export function BlogSearchFilter({
       if (q) setSearchQuery(q);
       if (p > 0) setCurrentPage(p);
 
+      if ((cat && cat !== "all") || (q && q.trim()) || p > 1) {
+        ensureFullIndexLoaded();
+      }
+
       // Clean up legacy #page-* hash from URL if present in address bar
       if (window.location.hash && window.location.hash.startsWith("#page-")) {
         const cleanParams = new URLSearchParams(window.location.search);
@@ -78,23 +104,23 @@ export function BlogSearchFilter({
     queueMicrotask(syncFromUrl);
     window.addEventListener("popstate", syncFromUrl);
     return () => window.removeEventListener("popstate", syncFromUrl);
-  }, []);
+  }, [ensureFullIndexLoaded]);
 
-  // In-memory pagination result when allPosts is provided
+  // In-memory pagination result when full index is available
   const clientResult = useMemo(() => {
-    if (!allPosts) return null;
-    return paginateBlogPosts(allPosts, {
+    if (!effectiveAllPosts) return null;
+    return paginateBlogPosts(effectiveAllPosts, {
       page: currentPage,
       pageSize,
       category: selectedCategory,
       search: deferredSearchQuery,
       filterPills,
     });
-  }, [allPosts, currentPage, pageSize, selectedCategory, deferredSearchQuery, filterPills]);
+  }, [effectiveAllPosts, currentPage, pageSize, selectedCategory, deferredSearchQuery, filterPills]);
 
   const totalItems = clientResult ? clientResult.totalItems : initialTotalItems ?? 0;
   const totalPages = clientResult ? clientResult.totalPages : initialTotalPages ?? 1;
-  const cardPosts = clientResult ? clientResult.posts : [];
+  const cardPosts = clientResult ? clientResult.posts : initialPosts ?? [];
 
   // Sync URL in address bar without triggering Next.js server actions / RSC
   const updateUrlParams = useCallback((p: number, cat: string, q: string, replace = true) => {
@@ -130,12 +156,14 @@ export function BlogSearchFilter({
 
   const handleCategorySelect = (categoryId: string) => {
     if (categoryId === selectedCategory) return;
+    ensureFullIndexLoaded();
     setSelectedCategory(categoryId);
     setCurrentPage(1);
     updateUrlParams(1, categoryId, searchQuery);
   };
 
   const handleSearchChange = (val: string) => {
+    ensureFullIndexLoaded();
     setSearchQuery(val);
     setCurrentPage(1);
     updateUrlParams(1, selectedCategory, val);
@@ -155,6 +183,7 @@ export function BlogSearchFilter({
   };
 
   const handlePageChange = (page: number) => {
+    ensureFullIndexLoaded();
     setCurrentPage(page);
     updateUrlParams(page, selectedCategory, searchQuery, false);
     if (containerRef.current) {
@@ -233,7 +262,7 @@ export function BlogSearchFilter({
 
       {/* Grid of Articles */}
       <div>
-        {allPosts ? (
+        {effectiveAllPosts || initialPosts ? (
           cardPosts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {cardPosts.map((post, idx) => (

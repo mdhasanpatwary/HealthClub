@@ -29,34 +29,20 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
     ],
   };
 
-  // 2. MedicalConditions schemas for top conditions
-  const medicalConditions = symptoms.map((item: SymptomItem) => ({
+  // 2. Compact MedicalConditions ItemList (keeps JSON-LD concise for Edge/ISR limits)
+  const topSymptoms = symptoms.slice(0, 15);
+  const symptomDirectoryList = {
     "@context": "https://schema.org",
-    "@type": "MedicalCondition",
-    name: item.titleBn,
-    alternateName: item.titleEn,
-    description: item.blufAnswerBn,
-    signOrSymptom: [
-      {
-        "@type": "MedicalSymptom",
-        name: item.popularQueryBn,
-      },
-      ...item.queryAliases.map((alias) => ({
-        "@type": "MedicalSymptom",
-        name: alias,
-      })),
-    ],
-    possibleTreatment: [
-      {
-        "@type": "MedicalTherapy",
-        name: `${item.specialtyNameBn} পরামর্শ`,
-      },
-    ],
-    riskFactor: item.redFlagsBn.map((rf) => ({
-      "@type": "MedicalRiskFactor",
-      name: rf,
+    "@type": "ItemList",
+    name: "লক্ষণ অনুযায়ী বিশেষজ্ঞ ডাক্তার তালিকা",
+    numberOfItems: symptoms.length,
+    itemListElement: topSymptoms.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.titleBn,
+      url: `${SITE_URL}/symptoms/${item.slug}`,
     })),
-  }));
+  };
 
   // 3. Consolidated FAQPage schema
   const allFaqs = symptoms.flatMap((item) => item.faqs);
@@ -90,7 +76,7 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
         text: f.aBn,
       },
     })),
-    ...allFaqs.slice(0, 15).map((f) => ({
+    ...allFaqs.slice(0, 5).map((f) => ({
       "@type": "Question",
       name: f.qBn,
       acceptedAnswer: {
@@ -120,7 +106,7 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
       name: "হেলথ ক্লাব (Health Club)",
       url: SITE_URL,
     },
-    about: symptoms.map((item) => ({
+    about: topSymptoms.map((item) => ({
       "@type": "MedicalCondition",
       name: item.titleBn,
     })),
@@ -148,7 +134,7 @@ export function generateSymptomsHubJsonLd(symptoms: SymptomItem[] = SYMPTOMS_DAT
     },
   };
 
-  return [breadcrumbList, medicalWebPage, faqPage, ...medicalConditions];
+  return [breadcrumbList, medicalWebPage, faqPage, symptomDirectoryList];
 }
 
 /**

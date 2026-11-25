@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
   // Production builds still use `--webpack` (see package.json) so the SW is generated.
   turbopack: {},
   experimental: {
+    staleTimes: {
+      dynamic: 30,
+      static: 1800,
+    },
     serverActions: {
       bodySizeLimit: "4mb",
     },
@@ -98,11 +102,11 @@ const nextConfig: NextConfig = {
     //   completely free, preventing runaway Fast Origin Transfer and durable ISR read counts on Vercel.
     // - Vary header: Ensures browsers, CDNs, and proxies cleanly separate HTML document requests from Next.js RSC flight data payloads.
     const publicEdgeCacheHeaders = [
-      { key: "Cache-Control", value: "public, max-age=900, stale-while-revalidate=86400" },
-      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
-      { key: "Vary", value: "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding" },
+      { key: "Cache-Control", value: "public, max-age=1800, stale-while-revalidate=86400" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" },
+      { key: "Vary", value: "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding" },
     ];
 
     // Immutable caching headers for static content-hashed chunks, images, icons, and logos.
@@ -182,13 +186,15 @@ const nextConfig: NextConfig = {
       "/robots.txt",
       "/manifest.webmanifest",
       "/feed.xml",
+      "/api/blog-cards",
+      "/api/doctors-cards",
     ];
 
     const staticFeedCacheHeaders = [
       { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
-      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=2592000" },
-      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+      { key: "Vercel-CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
+      { key: "CDN-Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=31536000" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" },
     ];
 
     // Administrative, partner portal, and dynamic authenticated routes:

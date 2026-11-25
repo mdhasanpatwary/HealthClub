@@ -37,6 +37,7 @@ function revalidateDoctorCaches(doctorSlug?: string) {
     revalidateTag(DOCTORS_TAG, "max");
     revalidateTag("admin-stats", "max");
     revalidatePath("/consultants");
+    revalidatePath("/api/doctors-cards");
     // Removed: updateTag(PARTNERS_TAG) / revalidatePath("/partner-hospitals") — doctor updates must not bust partner hospital caches
     revalidatePath("/partner/dashboard");
     revalidatePath("/admin/doctors");

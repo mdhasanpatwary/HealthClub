@@ -58,9 +58,20 @@ export default function PwaTracker() {
 
       navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
 
-      // Check for Service Worker updates when app becomes visible or gains focus
+      // Check for Service Worker updates at most once every 6 hours to avoid hammering /sw.js origin
+      const SW_CHECK_KEY = "hc_sw_last_update_check";
+      const SW_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
       const checkForUpdates = () => {
         if (typeof document !== "undefined" && document.visibilityState === "visible") {
+          try {
+            const lastCheck = parseInt(localStorage.getItem(SW_CHECK_KEY) || "0", 10);
+            if (!isNaN(lastCheck) && Date.now() - lastCheck < SW_CHECK_INTERVAL_MS) {
+              return;
+            }
+            localStorage.setItem(SW_CHECK_KEY, String(Date.now()));
+          } catch {
+            // ignore storage errors
+          }
           navigator.serviceWorker.getRegistration().then((reg) => {
             if (reg) {
               reg.update().catch(() => {});
@@ -70,12 +81,10 @@ export default function PwaTracker() {
       };
 
       document.addEventListener("visibilitychange", checkForUpdates);
-      window.addEventListener("focus", checkForUpdates);
 
       removeSwListeners = () => {
         navigator.serviceWorker.removeEventListener("controllerchange", handleControllerChange);
         document.removeEventListener("visibilitychange", checkForUpdates);
-        window.removeEventListener("focus", checkForUpdates);
       };
     }
 

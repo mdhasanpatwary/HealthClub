@@ -61,6 +61,18 @@ export async function generateMetadata() {
 
 export default async function HealthTipsPage() {
   const articles = await getAllHealthTipsAction();
+  const articleCards = articles.map((a) => ({
+    slug: a.slug,
+    titleBn: a.titleBn,
+    titleEn: a.titleEn,
+    excerptBn: a.excerptBn.length > 170 ? `${a.excerptBn.slice(0, 167).trimEnd()}...` : a.excerptBn,
+    excerptEn: a.excerptEn.length > 150 ? `${a.excerptEn.slice(0, 147).trimEnd()}...` : a.excerptEn,
+    category: a.category,
+    categoryNameBn: a.categoryNameBn,
+    readTimeBn: a.readTimeBn,
+    authorBn: a.authorBn,
+    authorEn: a.authorEn,
+  }));
 
   const jsonLdData = [
     {
@@ -157,7 +169,30 @@ export default async function HealthTipsPage() {
               সকল স্বাস্থ্য আর্টিকেল ও গাইডসমূহ
             </h2>
           </div>
-          <HealthTipsDirectory initialArticles={articles} />
+          <HealthTipsDirectory initialArticles={articleCards} />
+
+          {/* Crawlable SEO Link Index for All Health Tips Guides */}
+          <details className="rounded-2xl border border-border/70 bg-card p-4">
+            <summary className="cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-foreground">
+              <span>সকল স্বাস্থ্য গাইড সূচিপত্র ({articleCards.length}টি আর্টিকেল)</span>
+              <span className="text-xs font-semibold text-primary">সবগুলো দেখুন ▾</span>
+            </summary>
+            <nav aria-label="সকল স্বাস্থ্য টিপস তালিকা" className="mt-3 pt-3 border-t border-border/60">
+              <ul className="flex flex-wrap gap-2">
+                {articleCards.map((article) => (
+                  <li key={article.slug}>
+                    <Link
+                      href={`/health-tips/${article.slug}`}
+                      prefetch={false}
+                      className="inline-block rounded-lg border border-border/70 bg-muted/40 px-2.5 py-1 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                    >
+                      {article.titleBn}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
         </div>
 
         {/* AEO / Voice Search Direct Answers FAQ Section */}

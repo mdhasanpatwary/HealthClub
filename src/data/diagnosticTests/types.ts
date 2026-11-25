@@ -76,11 +76,10 @@ export interface DiagnosticTestCardItem {
   popular: boolean;
   guideSlug?: string;
   guideTitleBn?: string;
-  faqs: {
-    qBn: string;
-    aBn: string;
-  }[];
 }
+
+const clampCardText = (text: string, maxLen = 170) =>
+  text.length > maxLen ? `${text.slice(0, maxLen - 3).trimEnd()}...` : text;
 
 export function toDiagnosticTestCardItem(test: DiagnosticTestItem): DiagnosticTestCardItem {
   return {
@@ -91,8 +90,8 @@ export function toDiagnosticTestCardItem(test: DiagnosticTestItem): DiagnosticTe
     aliases: test.aliases,
     category: test.category,
     categoryNameBn: test.categoryNameBn,
-    indicationBn: test.indicationBn,
-    preparationBn: test.preparationBn,
+    indicationBn: clampCardText(test.indicationBn, 170),
+    preparationBn: clampCardText(test.preparationBn, 170),
     fastingRequired: test.fastingRequired,
     fastingDurationBn: test.fastingDurationBn,
     specimenTypeBn: test.specimenTypeBn,
@@ -105,7 +104,6 @@ export function toDiagnosticTestCardItem(test: DiagnosticTestItem): DiagnosticTe
     popular: test.popular,
     guideSlug: test.guideSlug,
     guideTitleBn: test.guideTitleBn,
-    faqs: test.faqs?.map((f) => ({ qBn: f.qBn, aBn: f.aBn })) || [],
   };
 }
 

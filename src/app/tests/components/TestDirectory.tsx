@@ -22,12 +22,15 @@ interface TestDirectoryProps {
   tests: DiagnosticTestCardItem[];
 }
 
+const INITIAL_VISIBLE_TESTS = 18;
+
 export function TestDirectory({ tests }: TestDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [activeCategory, setActiveCategory] = useState("all");
   const [onlyFasting, setOnlyFasting] = useState(false);
   const [onlyPopular, setOnlyPopular] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_TESTS);
 
   // Compute category counts
   const categoryCounts = useMemo(() => {
@@ -88,6 +91,7 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
     setActiveCategory("all");
     setOnlyFasting(false);
     setOnlyPopular(false);
+    setVisibleCount(INITIAL_VISIBLE_TESTS);
   };
 
   const hasActiveFilters =
@@ -95,6 +99,11 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
     activeCategory !== "all" ||
     onlyFasting ||
     onlyPopular;
+
+  const displayedTests = filteredTests.slice(
+    0,
+    hasActiveFilters ? Math.max(visibleCount, INITIAL_VISIBLE_TESTS) : visibleCount
+  );
 
   return (
     <div className="space-y-6">
@@ -188,10 +197,27 @@ export function TestDirectory({ tests }: TestDirectoryProps) {
 
       {/* Test Cards Grid */}
       {filteredTests.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {filteredTests.map((test) => (
-            <TestCard key={test.id} test={test} />
-          ))}
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {displayedTests.map((test) => (
+              <TestCard key={test.id} test={test} />
+            ))}
+          </div>
+
+          {filteredTests.length > displayedTests.length && (
+            <div className="flex flex-col items-center justify-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_TESTS)}
+                className="inline-flex items-center gap-2 rounded-2xl border border-primary/30 bg-card px-6 py-2.5 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors shadow-2xs cursor-pointer"
+              >
+                আরও পরীক্ষা দেখুন (বাকি {filteredTests.length - displayedTests.length}টি)
+              </button>
+              <p className="text-xs text-muted-foreground">
+                {displayedTests.length} / {filteredTests.length}টি পরীক্ষা প্রদর্শিত হচ্ছে
+              </p>
+            </div>
+          )}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-border p-8 text-center space-y-3 bg-card">

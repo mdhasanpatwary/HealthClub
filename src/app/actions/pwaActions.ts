@@ -4,8 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { getClientIp, checkRateLimit, RATE_LIMIT_RULES } from "@/lib/rateLimit";
-import { updateTag } from "next/cache";
-import { withMemoryCache } from "@/lib/memoryCache";
+import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { hasAdminPermission } from "@/lib/permissions";
 
 const PWA_STATS_TAG = "admin-pwa-stats";
@@ -139,7 +138,7 @@ export async function recordPwaSessionAction(payload: PwaTelemetryPayload): Prom
       },
     });
 
-    updateTag(PWA_STATS_TAG);
+    invalidateMemoryCacheByTag(PWA_STATS_TAG);
     return { success: true };
   } catch (error) {
     logger.error("[pwaActions] recordPwaSessionAction error:", error);
@@ -211,8 +210,8 @@ export async function recordPwaInstallAction(
       },
     });
 
-    updateTag(PWA_STATS_TAG);
-    updateTag("admin-stats");
+    invalidateMemoryCacheByTag(PWA_STATS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     return { success: true };
   } catch (error) {
     logger.error("[pwaActions] recordPwaInstallAction error:", error);
@@ -274,8 +273,8 @@ export async function recordPwaPromptAction(payload: PwaPromptPayload): Promise<
       },
     });
 
-    updateTag(PWA_STATS_TAG);
-    updateTag("admin-stats");
+    invalidateMemoryCacheByTag(PWA_STATS_TAG);
+    invalidateMemoryCacheByTag("admin-stats");
     return { success: true };
   } catch (error) {
     logger.error("[pwaActions] recordPwaPromptAction error:", error);

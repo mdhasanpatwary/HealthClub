@@ -75,70 +75,37 @@ export function BlogTableOfContents({
   defaultOpen = false,
 }: BlogTableOfContentsProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
-
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    // Only run scroll spy on desktop viewports where sticky sidebar TOC is in view
     if (typeof window === "undefined" || window.innerWidth < 1024) return;
-
     const sectionIds = [
-      "overview",
-      "specialist-doctors",
-      "chamber-hubs",
-      "serial-guide",
-      "comparison-matrix",
-      "diagnostic-reviews",
-      "hospital-reviews",
-      "dental-reviews",
-      "physiotherapy-reviews",
-      "pharmacy-reviews",
-      "blood-bank-reviews",
-      "ambulance-reviews",
-      "price-guide",
-      "surgery-price-guide",
-      "maternity-price-guide",
-      "critical-care-price-guide",
-      "stroke-cardiac-price-guide",
-      "home-care-price-guide",
-      "oxygen-price-guide",
-      "dengue-typhoid-price-guide",
-      "cardiac-price-guide",
-      "kidney-price-guide",
-      "pediatric-price-guide",
-      "skin-price-guide",
-      "eye-price-guide",
-      "orthopedic-price-guide",
-      "ent-price-guide",
-      "neurology-price-guide",
-      "diabetes-price-guide",
-      "psychiatry-price-guide",
-      "sadar-hospital-price-guide",
-      "diabetic-hospital-price-guide",
-      "pharmacy-price-guide",
-      "blood-price-guide",
-      "ambulance-price-guide",
-      "upazila-price-guide",
-      "selection-guide",
-      "emergency-directory",
-      "faq-section",
+      "overview", "specialist-doctors", "chamber-hubs", "serial-guide",
+      "comparison-matrix", "diagnostic-reviews", "hospital-reviews",
+      "dental-reviews", "physiotherapy-reviews", "pharmacy-reviews",
+      "blood-bank-reviews", "ambulance-reviews", "price-guide",
+      "surgery-price-guide", "maternity-price-guide", "critical-care-price-guide",
+      "stroke-cardiac-price-guide", "home-care-price-guide", "oxygen-price-guide",
+      "dengue-typhoid-price-guide", "cardiac-price-guide", "kidney-price-guide",
+      "pediatric-price-guide", "skin-price-guide", "eye-price-guide",
+      "orthopedic-price-guide", "ent-price-guide", "neurology-price-guide",
+      "diabetes-price-guide", "psychiatry-price-guide", "sadar-hospital-price-guide",
+      "diabetic-hospital-price-guide", "pharmacy-price-guide", "blood-price-guide",
+      "ambulance-price-guide", "upazila-price-guide", "selection-guide",
+      "emergency-directory", "faq-section",
     ];
-
     let ticking = false;
     let sectionPositions: { id: string; top: number }[] = [];
-
     const computePositions = () => {
       sectionPositions = sectionIds
-        .map((id) => {
-          const el = document.getElementById(id);
-          return el ? { id, top: el.offsetTop } : null;
+        .map((sid) => {
+          const el = document.getElementById(sid);
+          return el ? { id: sid, top: el.offsetTop } : null;
         })
         .filter((item): item is { id: string; top: number } => item !== null)
         .sort((a, b) => a.top - b.top);
     };
-
     computePositions();
-
     const handleScrollSpy = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
@@ -156,11 +123,9 @@ export function BlogTableOfContents({
         ticking = true;
       }
     };
-
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
     window.addEventListener("resize", computePositions, { passive: true });
     handleScrollSpy();
-
     return () => {
       window.removeEventListener("scroll", handleScrollSpy);
       window.removeEventListener("resize", computePositions);

@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import type { ElementType } from "react";
 import Link from "next/link";
 import { DoctorSpecialtyGroup, DoctorSpecialistItem } from "@/types/blog";
 import {
@@ -10,20 +8,16 @@ import {
   UserCheck,
   Baby,
   Bone,
-  Phone,
-  MapPin,
-  Clock,
-  Calendar,
-  ExternalLink,
   Sparkles,
-  CheckCircle2,
   ShieldCheck,
   Eye,
   Ear,
   Brain,
 } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/IconSprite";
 import { Badge } from "@/components/ui/badge";
 import { BlogReviewCardWrapper } from "./BlogReviewCardWrapper";
+import { DoctorDeptFilterBar, DoctorDeptTab } from "./DoctorDeptFilterBar";
 
 interface DoctorSpecialtySectionProps {
   doctorGroups: DoctorSpecialtyGroup[];
@@ -31,7 +25,7 @@ interface DoctorSpecialtySectionProps {
   subtitleBn?: string;
 }
 
-const DEPARTMENT_ICONS: Record<string, React.ElementType> = {
+const DEPARTMENT_ICONS: Record<string, ElementType> = {
   medicine: Stethoscope, pulmonology: Activity, respiratory: Activity, "chest-medicine": Activity,
   cardiology: HeartPulse, "clinical-cardiology": HeartPulse, "hypertension-vascular": Activity, "echo-preventive": Sparkles,
   surgery: Activity, "general-laparoscopy": Activity, "colorectal-proctology": ShieldCheck, "pediatric-breast-urology": Sparkles,
@@ -52,8 +46,6 @@ export function DoctorSpecialtySection({
   titleBn,
   subtitleBn,
 }: DoctorSpecialtySectionProps) {
-  const [selectedDept, setSelectedDept] = useState<string>("all");
-
   const validGroups = (doctorGroups || []).filter(
     (group) => Array.isArray(group.doctors) && group.doctors.length > 0
   );
@@ -66,13 +58,19 @@ export function DoctorSpecialtySection({
     return group.department || (group as unknown as { specialtyId?: string }).specialtyId || `dept-group-${idx}`;
   };
 
-  const filteredGroups =
-    selectedDept === "all"
-      ? validGroups
-      : validGroups.filter((group, idx) => {
-          const dept = getGroupKey(group, idx);
-          return selectedDept === dept || selectedDept === `${dept}-${idx}`;
-        });
+  const deptTabs: DoctorDeptTab[] = validGroups.map((group, idx) => {
+    const dept = getGroupKey(group, idx);
+    const hasMultiple = validGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
+    const panelKey = hasMultiple ? `${dept}-${idx}` : dept;
+    const label =
+      group.departmentNameBn ||
+      (group as unknown as { specialtyNameBn?: string; groupName?: string }).specialtyNameBn ||
+      (group as unknown as { groupName?: string }).groupName ||
+      group.departmentNameEn ||
+      (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
+      "বিশেষজ্ঞ তালিকা";
+    return { key: panelKey, label };
+  });
 
   return (
     <section id="specialist-doctors" className="scroll-mt-24 space-y-8">
@@ -93,56 +91,19 @@ export function DoctorSpecialtySection({
         </p>
       </div>
 
-      {/* Department Quick Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        <button
-          type="button"
-          onClick={() => setSelectedDept("all")}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            selectedDept === "all"
-              ? "bg-primary text-primary-foreground shadow-xs"
-              : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-          }`}
-        >
-          সকল বিশেষজ্ঞ
-        </button>
+      {/* Department Quick Filter Tabs (tiny client tab controller — zero doctor payload in __next_f) */}
+      <DoctorDeptFilterBar
+        containerId="doctor-specialty-groups"
+        tabs={deptTabs}
+      />
+
+      {/* Specialty Groups */}
+      <div id="doctor-specialty-groups" className="space-y-10 sm:space-y-12">
         {validGroups.map((group, idx) => {
           const dept = getGroupKey(group, idx);
           const Icon = DEPARTMENT_ICONS[dept] || DEPARTMENT_ICONS[group.department] || Stethoscope;
           const hasMultiple = validGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
-          const tabKey = hasMultiple ? `tab-${dept}-${idx}` : `tab-${dept}`;
-          const isSelected = selectedDept === tabKey || (selectedDept === dept && !hasMultiple);
-          const label =
-            group.departmentNameBn ||
-            (group as unknown as { specialtyNameBn?: string; groupName?: string }).specialtyNameBn ||
-            (group as unknown as { groupName?: string }).groupName ||
-            group.departmentNameEn ||
-            (group as unknown as { specialtyNameEn?: string }).specialtyNameEn ||
-            "বিশেষজ্ঞ তালিকা";
-          return (
-            <button
-              key={tabKey}
-              type="button"
-              onClick={() => setSelectedDept(hasMultiple ? tabKey : dept)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                isSelected
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Specialty Groups */}
-      <div className="space-y-10 sm:space-y-12">
-        {filteredGroups.map((group, idx) => {
-          const dept = getGroupKey(group, idx);
-          const Icon = DEPARTMENT_ICONS[dept] || DEPARTMENT_ICONS[group.department] || Stethoscope;
-          const hasMultiple = doctorGroups.filter((g, i) => getGroupKey(g, i) === dept).length > 1;
+          const panelKey = hasMultiple ? `${dept}-${idx}` : dept;
           const sectionId = hasMultiple ? `dept-${dept}-${idx + 1}` : `dept-${dept}`;
           const groupKey = hasMultiple ? `group-${dept}-${idx}` : `group-${dept}`;
           const title =
@@ -160,6 +121,7 @@ export function DoctorSpecialtySection({
             <div
               key={groupKey}
               id={sectionId}
+              data-dept-group={panelKey}
               className="scroll-mt-24 space-y-5"
             >
               <div className="flex items-center gap-3 border-b border-border/70 pb-3">
@@ -329,7 +291,7 @@ function DoctorCard({
               variant="outline"
               className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/20 hover:text-emerald-950 dark:hover:bg-emerald-500/25 dark:hover:text-emerald-100 transition-colors cursor-default"
             >
-              <CheckCircle2 className="h-3 w-3 mr-1" />
+              <SpriteIcon name="check-circle" className="h-3 w-3 mr-1" />
               {doctor.featuredBadgeBn}
             </Badge>
           )}
@@ -366,7 +328,7 @@ function DoctorCard({
         {/* Chamber Details */}
         <div className="rounded-xl bg-muted/40 p-3 space-y-2 text-xs border border-border/50">
           <div className="flex items-start gap-2 text-foreground/90">
-            <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+            <SpriteIcon name="map-pin" className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold">{d.chamberName}</span>
               <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -376,12 +338,12 @@ function DoctorCard({
           </div>
 
           <div className="flex items-center gap-2 text-muted-foreground">
-            <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
+            <SpriteIcon name="calendar" className="h-3.5 w-3.5 text-primary shrink-0" />
             <span className="text-[11px] truncate">{d.visitingDays || "শনি থেকে বৃহস্পতিবার"}</span>
           </div>
 
           <div className="flex items-center gap-2 text-muted-foreground">
-            <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
+            <SpriteIcon name="clock" className="h-3.5 w-3.5 text-primary shrink-0" />
             <span className="text-[11px] truncate">{d.visitingHours}</span>
           </div>
 
@@ -396,7 +358,7 @@ function DoctorCard({
 
           {doctor.partnerStatus && (
             <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 p-2 rounded-lg">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <SpriteIcon name="sparkles" className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>
                 হেলথ ক্লাব কার্ডধারীদের জন্য হাসপাতালে ১০-৩০% বিশেষ ছাড়
               </span>
@@ -412,7 +374,7 @@ function DoctorCard({
             href={`tel:${d.cleanPhone}`}
             className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors w-full"
           >
-            <Phone className="h-3.5 w-3.5" />
+            <SpriteIcon name="phone" className="h-3.5 w-3.5" />
             <span>সিরিয়াল কল</span>
           </a>
         )}
@@ -424,7 +386,7 @@ function DoctorCard({
             className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors w-full"
           >
             <span>প্রোফাইল</span>
-            <ExternalLink className="h-3 w-3" />
+            <SpriteIcon name="external-link" className="h-3 w-3" />
           </Link>
         ) : !d.cleanPhone ? (
           <Link
@@ -433,7 +395,7 @@ function DoctorCard({
             className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl border border-border bg-muted/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors w-full"
           >
             <span>ডাক্তার তালিকা</span>
-            <ExternalLink className="h-3 w-3" />
+            <SpriteIcon name="external-link" className="h-3 w-3" />
           </Link>
         ) : null}
       </div>
