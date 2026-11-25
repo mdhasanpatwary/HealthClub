@@ -7,7 +7,9 @@ import { setSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
+function getAdminEmail(): string {
+  return (process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com").trim().toLowerCase();
+}
 
 function formatDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -66,7 +68,7 @@ export async function loginAdminAction(
     // 2. Auto-seed initial root super_admin ONLY if admin_users table is empty and credentials match configured setup secret
     if (!adminUser) {
       const totalAdminUsers = await prisma.adminUser.count();
-      const rootAdminEmail = ADMIN_EMAIL.trim().toLowerCase();
+      const rootAdminEmail = getAdminEmail();
       if (
         totalAdminUsers === 0 &&
         (normalizedIdentifier === rootAdminEmail || identifier.trim() === "01711112222")

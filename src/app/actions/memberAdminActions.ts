@@ -268,7 +268,9 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
   }
 }
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
+function getAdminEmail(): string {
+  return (process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com").trim().toLowerCase();
+}
 
 export async function updateMemberProfileAction(
   id: string,
@@ -287,8 +289,8 @@ export async function updateMemberProfileAction(
     ? nameOrUpdates
     : { name: nameOrUpdates, phone, email, address, birthDate, profession, profilePictureUrl };
 
-  if (updates.email && updates.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() && session.role !== "admin") {
-    logger.warn(`[SECURITY] Prevented non-admin user ${id} from claiming ADMIN_EMAIL ${ADMIN_EMAIL}`);
+  if (updates.email && updates.email.trim().toLowerCase() === getAdminEmail() && session.role !== "admin") {
+    logger.warn(`[SECURITY] Prevented non-admin user ${id} from claiming ADMIN_EMAIL ${getAdminEmail()}`);
     return false;
   }
 

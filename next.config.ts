@@ -215,6 +215,7 @@ const nextConfig: NextConfig = {
       "/register/:path*",
       "/forgot-password",
       "/forgot-password/:path*",
+      "/api/health",
     ];
 
     const privateNoStoreHeaders = [

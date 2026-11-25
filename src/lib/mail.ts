@@ -4,8 +4,19 @@ import SMTPTransport from "nodemailer/lib/smtp-transport";
 import { logger } from "@/lib/logger";
 import { SITE_URL } from "@/lib/siteConfig";
 
-export const smtpUser = process.env.SMTP_USER;
-export const smtpPassword = process.env.SMTP_PASSWORD;
+export function getSmtpCredentials(): { user: string | undefined; pass: string | undefined } {
+  return {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD,
+  };
+}
+
+function isCloudflareWorkerRuntime(): boolean {
+  return (
+    (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") ||
+    typeof (globalThis as { WebSocketPair?: unknown }).WebSocketPair !== "undefined"
+  );
+}
 
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 1500;
@@ -15,11 +26,12 @@ let _transporterCreatedAt = 0;
 const TRANSPORTER_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 
 function createTransporter(): Transporter {
+  const { user, pass } = getSmtpCredentials();
   const options: SMTPTransport.Options = {
     service: "gmail",
     auth: {
-      user: smtpUser,
-      pass: smtpPassword ? smtpPassword.replace(/\s+/g, "") : "",
+      user,
+      pass: pass ? pass.replace(/\s+/g, "") : "",
     },
     connectionTimeout: 15000,
     greetingTimeout: 10000,
@@ -29,6 +41,11 @@ function createTransporter(): Transporter {
 }
 
 async function getVerifiedTransporter(): Promise<Transporter> {
+  // In Cloudflare Workers, never reuse TCP sockets across requests via module-level globals
+  if (isCloudflareWorkerRuntime()) {
+    return createTransporter();
+  }
+
   const now = Date.now();
   const isStale = !_transporter || now - _transporterCreatedAt > TRANSPORTER_MAX_AGE_MS;
 
@@ -87,6 +104,7 @@ export async function sendWithRetry(
 }
 
 export async function sendPasswordResetEmail(email: string, otp: string, name: string): Promise<boolean> {
+  const { user: smtpUser, pass: smtpPassword } = getSmtpCredentials();
   // If SMTP credentials are not configured or are placeholder values, fall back to console logging
   if (!smtpUser || !smtpPassword || smtpPassword.includes("placeholder") || smtpPassword.includes("your-16-char")) {
     logger.info(`[EMAIL SIMULATOR] (SMTP Credentials Not Set) Password reset email to ${email}`);
@@ -168,6 +186,7 @@ export interface BroadcastEmailOptions {
 
 export async function sendBroadcastEmail(options: BroadcastEmailOptions): Promise<boolean> {
   const { to, recipientName, subject, title, message, badge, actionUrl, actionText } = options;
+  const { user: smtpUser, pass: smtpPassword } = getSmtpCredentials();
 
   if (!smtpUser || !smtpPassword || smtpPassword.includes("placeholder") || smtpPassword.includes("your-16-char")) {
     logger.info(`[EMAIL SIMULATOR] Broadcast email to ${to} | Subject: ${subject}`);
@@ -294,6 +313,7 @@ export async function sendWelcomeEmail(
   memberId: string,
   tier: string
 ): Promise<boolean> {
+  const { user: smtpUser, pass: smtpPassword } = getSmtpCredentials();
   if (!smtpUser || !smtpPassword || smtpPassword.includes("placeholder") || smtpPassword.includes("your-16-char")) {
     logger.info(`[EMAIL SIMULATOR] Welcome email to ${email} (ID: ${memberId})`);
     return true;

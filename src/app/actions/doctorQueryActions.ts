@@ -40,13 +40,13 @@ for (const raw of fallbackDoctors as unknown as PrismaDoctorRecord[]) {
   registerFallbackDoctor(formatted);
 }
 
-const fetchDoctorsCached = async (): Promise<Doctor[]> =>
-  withMemoryCache(
-    "doctors-list",
-    async (): Promise<Doctor[]> => {
-      try {
+const fetchDoctorsCached = async (): Promise<Doctor[]> => {
+  try {
+    return await withMemoryCache(
+      "doctors-list",
+      async (): Promise<Doctor[]> => {
         if (!prisma?.doctor) {
-          return [];
+          throw new Error("Prisma doctor delegate unavailable");
         }
 
         const data = await prisma.doctor.findMany({
@@ -57,13 +57,14 @@ const fetchDoctorsCached = async (): Promise<Doctor[]> =>
 
         const formatted = data.map(formatDoctor);
         return distributeDoctorsFairly(formatted);
-      } catch (error) {
-        logger.error("Error in getDoctorsAction:", error);
-        return [];
-      }
-    },
-    { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
-  );
+      },
+      { ttlMs: 10 * 60 * 1000, tags: [DOCTORS_TAG] }
+    );
+  } catch (error) {
+    logger.error("Error in getDoctorsAction:", error);
+    return [];
+  }
+};
 
 export async function getDoctorsAction(): Promise<Doctor[]> {
   return fetchDoctorsCached();

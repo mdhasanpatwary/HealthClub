@@ -182,11 +182,11 @@ function revalidatePartnerCaches(slugOrId?: string, category?: string) {
 
 // --- PARTNERS ACTIONS ---
 
-export const getPartnersAction = async (): Promise<Partner[]> =>
-  withMemoryCache(
-    "partners-list",
-    async (): Promise<Partner[]> => {
-      try {
+export const getPartnersAction = async (): Promise<Partner[]> => {
+  try {
+    return await withMemoryCache(
+      "partners-list",
+      async (): Promise<Partner[]> => {
         const data = await withDbRetry(() =>
           prisma.partner.findMany({
             where: { isPartner: true },
@@ -196,13 +196,14 @@ export const getPartnersAction = async (): Promise<Partner[]> =>
         );
 
         return data.map(formatPartner);
-      } catch (error) {
-        logger.error("Error in getPartnersAction:", error);
-        return [];
-      }
-    },
-    { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
-  );
+      },
+      { ttlMs: 10 * 60 * 1000, tags: [PARTNERS_TAG] }
+    );
+  } catch (error) {
+    logger.error("Error in getPartnersAction:", error);
+    return [];
+  }
+};
 
 export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Partner | { error: string }> {
   if (!await verifyPartnerAdmin()) return { error: "অননুমোদিত অ্যাক্সেস।" };

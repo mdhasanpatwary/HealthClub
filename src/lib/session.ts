@@ -26,11 +26,17 @@ export function getSessionSecret(): Uint8Array {
 }
 
 let _cachedKey: Uint8Array | null = null;
+let _cachedSecretValue: string | null = null;
 function getEncodedKey(): Uint8Array {
-  if (!_cachedKey) {
-    _cachedKey = getSessionSecret();
+  const envSecret = process.env.SESSION_SECRET;
+  if (envSecret) {
+    if (!_cachedKey || _cachedSecretValue !== envSecret) {
+      _cachedKey = new TextEncoder().encode(envSecret);
+      _cachedSecretValue = envSecret;
+    }
+    return _cachedKey;
   }
-  return _cachedKey;
+  return getSessionSecret();
 }
 
 export interface SessionPayload {

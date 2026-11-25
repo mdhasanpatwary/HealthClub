@@ -93,13 +93,17 @@ export async function loginMemberAction(
       return { success: false, error: "RATE_LIMITED", message: idLimit.message };
     }
 
-    const isEmail = identifier.includes("@");
+    const trimmedId = identifier.trim();
+    const isEmail = trimmedId.includes("@");
     let m = isEmail
-      ? await prisma.member.findUnique({ where: { email: identifier }, select: MEMBER_AUTH_SELECT })
-      : await prisma.member.findUnique({ where: { phone: identifier }, select: MEMBER_AUTH_SELECT });
+      ? await prisma.member.findFirst({
+          where: { email: { equals: cleanId, mode: "insensitive" } },
+          select: MEMBER_AUTH_SELECT,
+        })
+      : await prisma.member.findUnique({ where: { phone: trimmedId }, select: MEMBER_AUTH_SELECT });
 
     if (!m && !isEmail) {
-      m = await prisma.member.findUnique({ where: { id: identifier }, select: MEMBER_AUTH_SELECT });
+      m = await prisma.member.findUnique({ where: { id: trimmedId }, select: MEMBER_AUTH_SELECT });
     }
 
     if (!m) {

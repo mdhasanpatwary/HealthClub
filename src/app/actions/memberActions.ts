@@ -23,7 +23,9 @@ import {
 import { ensureStorageUrl } from "@/services/storageService";
 import { MEMBER_DETAIL_SELECT_FIELDS, mapPrismaMember } from "@/lib/memberFormat";
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com";
+function getAdminEmail(): string {
+  return (process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com").trim().toLowerCase();
+}
 
 function formatDate(date: Date): string {
   const y = date.getFullYear();
@@ -65,7 +67,7 @@ export async function addMemberAction(
 
   const normalizedEmail = member.email ? member.email.trim().toLowerCase() : null;
   const normalizedPhone = member.phone ? member.phone.trim() : "";
-  const rootAdminEmail = ADMIN_EMAIL.trim().toLowerCase();
+  const rootAdminEmail = getAdminEmail();
 
   if (normalizedEmail && normalizedEmail === rootAdminEmail) {
     return { error: "এই ইমেইল অ্যাড্রেসটি দিয়ে সাধারণ অ্যাকাউন্ট তৈরি করা যাবে না।" };

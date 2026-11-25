@@ -1,4 +1,4 @@
-import { sendWithRetry, smtpUser, smtpPassword } from "@/lib/mail";
+import { sendWithRetry, getSmtpCredentials } from "@/lib/mail";
 import { logger } from "@/lib/logger";
 import { SITE_URL } from "@/lib/siteConfig";
 
@@ -17,6 +17,7 @@ export async function sendPartnerApplicationConfirmationEmail(
   options: PartnerApplicationConfirmationEmailOptions
 ): Promise<boolean> {
   const { to, orgName, category, contactName, phone, address, discount, requestId } = options;
+  const { user: smtpUser, pass: smtpPassword } = getSmtpCredentials();
 
   if (!smtpUser || !smtpPassword || smtpPassword.includes("placeholder") || smtpPassword.includes("your-16-char")) {
     logger.info(`[EMAIL SIMULATOR] Partner application confirmation email to ${to} for org ${orgName}`);
@@ -188,6 +189,7 @@ export async function sendPartnerApprovalEmail(
   options: PartnerApprovalEmailOptions
 ): Promise<boolean> {
   const { to, orgName, phone } = options;
+  const { user: smtpUser, pass: smtpPassword } = getSmtpCredentials();
 
   if (!smtpUser || !smtpPassword || smtpPassword.includes("placeholder") || smtpPassword.includes("your-16-char")) {
     logger.info(`[EMAIL SIMULATOR] Partner approval email to ${to} for org ${orgName}`);
