@@ -22,7 +22,7 @@ import {
 
 // Pure static SSG: busted on-demand via updateTag("partners") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = true; // Allow newly added partners from admin to render on demand without rebuild
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR reads & writes. New partners render after deploy or revalidate API call.
 
 
 // Pre-render all active canonical partner hospital pages at build time

@@ -23,7 +23,7 @@ import { resolveCanonicalDoctorSlug, DOCTOR_SLUG_ALIASES } from "@/data/doctorSl
 
 // Pre-rendered static pages; busted on-demand via updateTag("doctors") or revalidatePath
 export const revalidate = false;
-export const dynamicParams = true; // Allow newly added doctors from admin to render on demand without rebuild
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR reads & writes. New doctors render after deploy or revalidate API call.
 
 
 // Pre-render all active doctor pages & known aliases at build time so zero CPU is spent on visit

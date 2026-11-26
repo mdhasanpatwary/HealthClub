@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
   turbopack: {},
   experimental: {
     staleTimes: {
-      dynamic: 30,
+      dynamic: 300, // 5 minutes — reduces RSC refetch frequency on client-side navigation (saves ISR reads & origin transfer)
       static: 1800,
     },
     serverActions: {

@@ -33,7 +33,7 @@ interface BlogPostPageProps {
 }
 
 export const revalidate = false; // Pure static SSG (zero ISR writes)
-export const dynamicParams = true; // Allow newly published blog posts from admin to render on demand
+export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR reads & writes. New posts render after deploy or revalidate API call.
 
 
 export async function generateStaticParams() {
