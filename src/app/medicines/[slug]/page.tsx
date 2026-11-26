@@ -68,20 +68,27 @@ export async function generateMetadata({ params }: MedicinePageProps) {
     ? cleanGenericEn
     : `${primaryBrandEn} (${cleanGenericEn})`;
 
-  // Concise 3-Part Bilingual Title Formula strictly <= 60 characters:
-  const candidate1 = `${primaryBrandBn} খাওয়ার নিয়ম ও ডোজ | ${primaryBrandEn}`;
-  const candidate2 = `${primaryBrandBn} কিসের ওষুধ ও নিয়ম | ${primaryBrandEn}`;
-  const candidate3 = `${primaryBrandBn} খাওয়ার সঠিক নিয়ম | ${primaryBrandEn}`;
+  // High-CTR 3-Part Bilingual Title Formula strictly <= 60 characters:
+  // Catches high-intent queries: "এর কাজ কি", "খাওয়ার নিয়ম", "ডোজ", "কিসের ওষুধ"
+  const candidate0 = `${primaryBrandBn} এর কাজ কি ও খাওয়ার নিয়ম | ${primaryBrandEn}`;
+  const candidate1 = `${primaryBrandBn} খাওয়ার নিয়ম ও ডোজ ২০২৬ | ${primaryBrandEn}`;
+  const candidate2 = `${primaryBrandBn} কিসের ওষুধ ও খাওয়ার নিয়ম | ${primaryBrandEn}`;
+  const candidate3 = `${primaryBrandBn} খাওয়ার সঠিক নিয়ম ও ডোজ | ${primaryBrandEn}`;
+  const candidate4 = `${primaryBrandBn} খাওয়ার নিয়ম ও ডোজ | ${primaryBrandEn}`;
 
-  const metaTitle = candidate1.length <= 60
+  const metaTitle = candidate0.length <= 60
+    ? candidate0
+    : candidate1.length <= 60
     ? candidate1
     : candidate2.length <= 60
     ? candidate2
     : candidate3.length <= 60
     ? candidate3
+    : candidate4.length <= 60
+    ? candidate4
     : fitMetaTitle(`${primaryBrandBn} খাওয়ার নিয়ম | ${primaryBrandEn}`, 60);
 
-  const rawDesc = `${primaryBrandBn} (${titleEnPart}) কিসের ওষুধ, খাওয়ার নিয়ম, বয়স ভিত্তিক সঠিক ডোজ, পার্শ্বপ্রতিক্রিয়া ও গর্ভকালীন সতর্কতা গাইড। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।`;
+  const rawDesc = `${primaryBrandBn} (${titleEnPart}) এর কাজ কি, খাওয়ার সঠিক নিয়ম, বয়স ভিত্তিক ডোজ, পার্শ্বপ্রতিক্রিয়া ও গর্ভকালীন সতর্কতা। ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।`;
   const metaDesc = fitMetaDescription(rawDesc, 140, 155);
 
   return {
