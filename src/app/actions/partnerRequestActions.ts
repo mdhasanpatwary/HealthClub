@@ -302,13 +302,15 @@ export async function updatePartnerRequestStatusAction(
         }
 
         const partnerEmail = req.email?.trim().toLowerCase() || null;
-        let existingPartner = null;
-        if (partnerEmail) {
-          existingPartner = await tx.partner.findFirst({
-            where: { OR: [{ email: partnerEmail }, { phone: req.phone }] },
-            select: { id: true },
-          });
-        }
+        const existingPartner = await tx.partner.findFirst({
+          where: {
+            OR: [
+              ...(partnerEmail ? [{ email: partnerEmail }] : []),
+              { phone: req.phone },
+            ],
+          },
+          select: { id: true },
+        });
 
         if (!existingPartner) {
           const partnerSlug = await resolveUniquePartnerSlug(
@@ -337,6 +339,7 @@ export async function updatePartnerRequestStatusAction(
             data: {
               password: defaultPassword,
               isPartner: true,
+              ...(partnerEmail ? { email: partnerEmail } : {}),
             },
           });
         }

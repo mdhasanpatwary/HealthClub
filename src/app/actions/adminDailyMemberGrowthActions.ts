@@ -86,19 +86,19 @@ const fetchDailyGrowthDataInternal = async (
   const [rows, availableMonthsRows] = await Promise.all([
     prisma.$queryRaw<DailyMemberQueryRow[]>`
       SELECT
-        TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM-DD') AS day_key,
+        TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM-DD') AS day_key,
         COUNT(*) AS total_count,
         COUNT(*) FILTER (WHERE tier = 'premium') AS premium_count,
         COUNT(*) FILTER (WHERE tier != 'premium' OR tier IS NULL) AS free_count
       FROM members
       WHERE COALESCE(created_at, joined_date) IS NOT NULL
-        AND TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM') = ${monthKey}
-      GROUP BY TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM-DD')
+        AND TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM') = ${monthKey}
+      GROUP BY TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM-DD')
       ORDER BY day_key ASC
     `,
     prisma.$queryRaw<Array<{ month_key: string }>>`
       SELECT DISTINCT
-        TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM') AS month_key
+        TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM') AS month_key
       FROM members
       WHERE COALESCE(created_at, joined_date) IS NOT NULL
       ORDER BY month_key DESC

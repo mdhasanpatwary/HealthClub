@@ -212,13 +212,13 @@ function AdminPartnersContent() {
   const handleDeletePartner = async (id: string, name: string) => {
     if (confirm(`আপনি কি "${name}" পার্টনারকে নিশ্চিতভাবে মুছে ফেলতে চান?`)) {
       try {
-        const success = await deletePartnerAction(id);
-        if (success) {
+        const res = await deletePartnerAction(id);
+        if (res.success) {
           toast.success("পার্টনার সফলভাবে মুছে ফেলা হয়েছে।");
           await loadData();
           notifyChange();
         } else {
-          toast.error("পার্টনার মুছে ফেলতে ব্যর্থ হয়েছে।");
+          toast.error(res.error || "পার্টনার মুছে ফেলতে ব্যর্থ হয়েছে।");
         }
       } catch {
         toast.error("পার্টনার মুছে ফেলতে ব্যর্থ হয়েছে।");

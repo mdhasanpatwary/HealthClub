@@ -402,6 +402,48 @@
   - **Files**: `public/llms.txt`, `public/llms-full.txt`, `backups/blog_posts_backup_2026-10-18.json`, `src/app/sitemap.ts`
   - **Details**: Synchronized all newly published government hospital guides and updated topic-specific cover images with `public/llms.txt` and `public/llms-full.txt` (519,840 chars) for Generative Engine Optimization (GEO). Verified dynamic XML sitemap generation in `src/app/sitemap.ts` (470 lines, under 500-line limit) covering all 296 blog guides, verified doctor profiles, partner hospitals, and emergency services. Ran full TypeScript check (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors), and automated SEO/AEO/GEO audit (`node scripts/audit-seo-aeo-geo.mjs --offline`) ensuring 100% compliance across all 296 guides, Schema.org JSON-LD graphs, conversational FAQ capsules, zero fixed Taka member pricing violations, and strict 500-line limit across all 1,001 repository source files.
 
+---
+
+## 🛠️ Phase 77: Platform Logical Integrity, Auth Safeguards & Analytics Edge-Case Remediation (TODO-660 to TODO-664)
+
+> ⚡ **Directive Alignment**: Remediate identified architectural edge cases, transaction duplicate bypasses, session revocation gaps, timezone skews, and cascading data deletion risks across server actions, authentication handlers, analytics aggregations, and edge middleware. Preserve strict 500-line file limits, pure static SSG, and zero regression across the platform.
+
+- [x] **TODO-660**: **Financial & Payment Integrity Guardrails**
+  - **Files**: `src/app/actions/memberPaymentActions.ts`, `src/app/actions/partnerRequestActions.ts`, `src/app/actions/memberAdminActions.ts`
+  - **Details**: 
+    1. Fix duplicate bKash Txn ID acceptance in `requestRenewalAction` (`memberPaymentActions.ts`) by returning `{ success: false, message: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে ব্যবহার করা হয়েছে।" }` when `duplicateTxn` is detected, matching `submitBkashPaymentAction` and `requestTierUpgradeAction`.
+    2. Safeguard `switchToFreeCardAction` against accidental downgrades by active paying premium members, restricting execution strictly to members with `status === "pending_approval"` or `status === "inactive"`.
+    3. Prevent duplicate partner account creation in `updatePartnerRequestStatusAction` (`partnerRequestActions.ts`) when applicant email is missing, ensuring phone-based deduplication is executed before calling `tx.partner.create`.
+    4. Standardize non-pending renewal status representation across `memberAdminActions.ts` to `"none"` instead of `null` to match `schema.prisma` `@default("none")` and payment actions.
+
+- [x] **TODO-661**: **Account Lifecycle & Member Expiration Preservation**
+  - **Files**: `src/app/actions/memberAdminActions.ts`, `src/app/actions/partnerActions.ts`
+  - **Details**:
+    1. Prevent unconditional `expiryDate` overwrite in `updateMemberStatusAction` (`memberAdminActions.ts`) when setting `status = "active"`. Only recalculate expiration if `member.status !== "active"` or if current `expiryDate < now`, preserving existing active members' remaining plan duration.
+    2. Add protective financial existence checks in `deleteMemberAction` and `deletePartnerAction` preventing hard deletion of accounts with recorded transactions or hospital bills, protecting against cascading loss of historical audit trails.
+
+- [x] **TODO-662**: **Partner Portal & Multi-Role Authentication Hardening**
+  - **Files**: `src/lib/session.ts`, `src/app/actions/partnerAuthActions.ts`, `src/app/api/auth/google/callback/route.ts`, `src/app/actions/memberPasswordResetActions.ts`, `src/app/actions/partnerPasswordResetActions.ts`
+  - **Details**:
+    1. Implement live `verifyActivePartner` check in `getSessionUser` (`session.ts`) ensuring deactivated or contract-terminated partners cannot retain dashboard access with existing JWT session cookies.
+    2. Enforce `isPartner === true` verification in `loginPartnerAction` (`partnerAuthActions.ts`) for both primary partner login and partner staff login, rejecting deactivated facilities.
+    3. Block inactive, suspended, or banned members from bypassing account restrictions via Google OAuth callback (`/api/auth/google/callback/route.ts`).
+    4. Enforce minimum password length ($\ge 6$ characters) in `resetPasswordAction` and `resetPartnerPasswordAction` before password hashing.
+
+- [x] **TODO-663**: **Date Math, Timezone & Analytics Runtime Shielding**
+  - **Files**: `src/app/actions/callTrackingActions.ts`, `src/app/actions/adminDailyMemberGrowthActions.ts`, `src/app/actions/adminMemberGrowthActions.ts`, `src/app/partner/dashboard/components/PartnerAnalyticsCharts.tsx`
+  - **Details**:
+    1. Fix broken rolling week math in `callTrackingActions.ts` (`getPeriodStartDate("week")`) by setting date to current week Monday and resetting time to midnight (`setHours(0, 0, 0, 0)`).
+    2. Add `AT TIME ZONE 'Asia/Dhaka'` conversion to raw SQL `TO_CHAR(COALESCE(created_at, joined_date), ...)` queries in `adminDailyMemberGrowthActions.ts` and `adminMemberGrowthActions.ts` to eliminate midnight-to-6:00 AM UTC date skew.
+    3. Add defensive empty array fallback for `peakDay` calculation in `PartnerAnalyticsCharts.tsx` to prevent runtime `TypeError: Cannot read properties of undefined` if `dayDistributions` is empty.
+
+- [x] **TODO-664**: **Edge Scraper Alignment & Full Site Verification Audit**
+  - **Files**: `src/proxy.ts`, `todo.md`
+  - **Details**:
+    1. Review edge scraper filtering in `src/proxy.ts` and document Cloudflare WAF alignment for public crawler management.
+    2. Run full verification suite (`npm run typecheck`, `npm run lint`, `node scripts/audit-seo-aeo-geo.mjs --offline`) ensuring 0 errors, 0 warnings, and 100% compliance across all 1,001+ repository source files.
+
+
 
 
 

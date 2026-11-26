@@ -85,10 +85,11 @@ function getPeriodStartDate(period?: string): Date | null {
     return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
   }
   if (period === "week") {
-    const d = new Date(now);
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
     const day = d.getDay();
-    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // Monday or 7 days
-    return new Date(d.setDate(diff - 6));
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // Monday of current week
+    d.setDate(diff);
+    return d;
   }
   if (period === "month") {
     return new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);

@@ -236,7 +236,7 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
   try {
     const member = await prisma.member.findUnique({
       where: { id },
-      select: { id: true, joinedDate: true, status: true, tier: true },
+      select: { id: true, joinedDate: true, status: true, tier: true, expiryDate: true },
     });
     if (!member) return false;
 
@@ -247,13 +247,19 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
       if (!member.joinedDate || isNaN(new Date(member.joinedDate).getTime())) {
         updateData.joinedDate = now;
       }
-      const isFreeTier = member.tier === "free" || member.tier === "founding";
-      const expiry = new Date(now);
-      expiry.setFullYear(now.getFullYear() + (isFreeTier ? 50 : 1));
-      updateData.expiryDate = expiry;
-      updateData.renewalStatus = null;
-      updateData.renewalBkashSender = null;
-      updateData.renewalBkashTxnId = null;
+      const currentExpiry = member.expiryDate ? new Date(member.expiryDate) : null;
+      const isExpired = !currentExpiry || isNaN(currentExpiry.getTime()) || currentExpiry < now;
+
+      // Only calculate new expiration date if member was not previously active or was already expired
+      if (member.status !== "active" || isExpired) {
+        const isFreeTier = member.tier === "free" || member.tier === "founding";
+        const expiry = new Date(now);
+        expiry.setFullYear(now.getFullYear() + (isFreeTier ? 50 : 1));
+        updateData.expiryDate = expiry;
+        updateData.renewalStatus = "none";
+        updateData.renewalBkashSender = null;
+        updateData.renewalBkashTxnId = null;
+      }
     }
 
     await prisma.member.update({
@@ -356,7 +362,7 @@ export async function updateMemberAction(
         const expiry = new Date(now);
         expiry.setFullYear(now.getFullYear() + 1);
         updateData.expiryDate = expiry;
-        updateData.renewalStatus = null;
+        updateData.renewalStatus = "none";
       } else if (member.tier === "free") {
         if (existing.status === "inactive" || existing.status === "pending_approval") {
           updateData.status = "active";
@@ -408,7 +414,7 @@ export async function updateMemberTierAction(
       const expiry = new Date(now);
       expiry.setFullYear(now.getFullYear() + 1);
       updateData.expiryDate = expiry;
-      updateData.renewalStatus = null;
+      updateData.renewalStatus = "none";
     } else {
       if (member.status === "inactive" || member.status === "pending_approval") {
         updateData.status = "active";
@@ -435,21 +441,33 @@ export async function updateMemberTierAction(
   }
 }
 
-export async function deleteMemberAction(id: string): Promise<boolean> {
+export async function deleteMemberAction(id: string): Promise<{ success: boolean; error?: string }> {
   if (!await verifyMemberAdmin("manage_members")) {
     logger.warn("Unauthorized attempt to delete member");
-    return false;
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
   }
   try {
+    const txCount = await prisma.transaction.count({
+      where: { memberId: id },
+    });
+
+    if (txCount > 0) {
+      logger.warn(`Cannot delete member ${id}: has ${txCount} recorded financial transactions`);
+      return {
+        success: false,
+        error: "এই মেম্বারের আর্থিক লেনদেনের রেকর্ড থাকায় অ্যাকাউন্টটি স্থায়ীভাবে মুছে ফেলা যাবে না। প্রয়োজনে স্ট্যাটাস নিষ্ক্রিয় করুন।",
+      };
+    }
+
     await prisma.member.delete({
       where: { id },
     });
     broadcastAccountStatus({ memberId: id, status: "deleted" });
     updateTag("admin-stats");
-    return true;
+    return { success: true };
   } catch (error) {
     logger.error("Error in deleteMemberAction:", error);
-    return false;
+    return { success: false, error: "মেম্বার মুছতে সমস্যা হয়েছে।" };
   }
 }
 

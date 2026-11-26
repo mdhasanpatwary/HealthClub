@@ -47,6 +47,8 @@ function LoginForm() {
       toast.error("নিরাপত্তা যাচাই ব্যর্থ হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।");
     } else if (error === "token_exchange_failed" || error === "user_info_failed") {
       toast.error("গুগল থেকে প্রোফাইল তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
+    } else if (error === "account_suspended") {
+      toast.error("আপনার অ্যাকাউন্টটি স্থগিত বা নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে হেলথ ক্লাব সাপোর্টে যোগাযোগ করুন।");
     }
   }, [searchParams]);
 

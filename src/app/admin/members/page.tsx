@@ -190,13 +190,13 @@ export default function AdminMembersPage() {
   const handleDeleteMember = async (id: string, name: string) => {
     if (confirm(`আপনি কি নিশ্চিত যে "${name}" মেম্বারকে মুছে ফেলতে চান?`)) {
       try {
-        const success = await deleteMemberAction(id);
-        if (success) {
+        const res = await deleteMemberAction(id);
+        if (res.success) {
           toast.success("মেম্বার সফলভাবে মুছে ফেলা হয়েছে।");
           await loadData();
           notifyChange();
         } else {
-          toast.error("মেম্বার মুছতে সমস্যা হয়েছে।");
+          toast.error(res.error || "মেম্বার মুছতে সমস্যা হয়েছে।");
         }
       } catch {
         toast.error("মেম্বার মুছতে সমস্যা হয়েছে।");

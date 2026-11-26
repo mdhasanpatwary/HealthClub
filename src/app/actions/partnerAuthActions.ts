@@ -94,6 +94,7 @@ export async function loginPartnerAction(
       workingHours: true,
       departmentDiscounts: true,
       password: true,
+      isPartner: true,
     } as const;
     const partnerData = await prisma.partner.findFirst({
       where: { OR: [{ phone: cleanIdentifier }, { email: cleanIdentifier }] },
@@ -101,6 +102,13 @@ export async function loginPartnerAction(
     });
 
     if (partnerData) {
+      if (partnerData.isPartner === false) {
+        return {
+          success: false,
+          error: "এই পার্টনার অ্যাকাউন্টটি নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে হেলথ ক্লাব অ্যাডমিনের সাথে যোগাযোগ করুন।",
+        };
+      }
+
       if (!partnerData.password) {
         return {
           success: false,
@@ -146,6 +154,7 @@ export async function loginPartnerAction(
             workingHours: true,
             departmentDiscounts: true,
             password: true,
+            isPartner: true,
           },
         },
       },
@@ -156,6 +165,13 @@ export async function loginPartnerAction(
         return {
           success: false,
           error: "এই স্টাফ অ্যাকাউন্টটি নিষ্ক্রিয় করা হয়েছে। আপনার হাসপাতাল অ্যাডমিনের সাথে যোগাযোগ করুন।",
+        };
+      }
+
+      if (staffData.partner && staffData.partner.isPartner === false) {
+        return {
+          success: false,
+          error: "এই পার্টনার প্রতিষ্ঠানের চুক্তি নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে হেলথ ক্লাব অ্যাডমিনের সাথে যোগাযোগ করুন।",
         };
       }
 

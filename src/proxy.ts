@@ -35,8 +35,13 @@ export async function proxy(req: NextRequest) {
       });
     }
 
-    // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU quota
-    // Edge-cache the 403 response for 7 days so Cloudflare drops subsequent bot requests at edge
+    // Reject aggressive, non-search scraping bots to preserve Vercel Active CPU & bandwidth quotas.
+    // Cloudflare WAF Alignment Directive:
+    // 1. Cloudflare Custom Firewall Rules mirror this regex to drop these scrapers at the outer CDN edge.
+    // 2. Verified AI search crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended, OAI-SearchBot)
+    //    and primary search engines (Googlebot, Bingbot) are explicitly preserved for SEO, AEO, and GEO.
+    // 3. The 403 response is edge-cached for 7 days via Cloudflare-CDN-Cache-Control so repeat requests
+    //    terminate instantly at the Cloudflare POP with 0 origin serverless invocation.
     const userAgent = req.headers.get("user-agent") || "";
     if (/(Bytespider|MJ12bot|DotBot|PetalBot|DataForSeoBot|Barkrowler|Seekport|BLEXBot|SEOkicks|ZoominfoBot)/i.test(userAgent)) {
       return new NextResponse("Access restricted for automated scrapers", {

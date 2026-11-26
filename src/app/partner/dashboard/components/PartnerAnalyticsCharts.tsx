@@ -24,11 +24,24 @@ export function PartnerAnalyticsCharts({
   const maxDiscountAmount = Math.max(...monthlyTrends.map((m) => m.totalDiscount), 1);
   const maxDayCount = Math.max(...dayDistributions.map((d) => d.count), 1);
 
-  // Peak day
-  const peakDay = dayDistributions.reduce((prev, curr) =>
-    curr.count > prev.count ? curr : prev,
-    dayDistributions[0]
-  );
+  // Peak day with defensive fallback for empty arrays
+  const defaultPeakDay: DayDistribution = {
+    dayIndex: 0,
+    dayNameBn: "রবিবার",
+    dayNameEn: "Sunday",
+    count: 0,
+    percentage: 0,
+    totalAmount: 0,
+    totalDiscount: 0,
+  };
+
+  const peakDay =
+    dayDistributions.length > 0
+      ? dayDistributions.reduce(
+          (prev, curr) => (curr.count > prev.count ? curr : prev),
+          dayDistributions[0]
+        )
+      : defaultPeakDay;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -181,44 +194,50 @@ export function PartnerAnalyticsCharts({
 
         <CardContent className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            {dayDistributions.map((day) => {
-              const isPeak = day.dayIndex === peakDay.dayIndex && day.count > 0;
-              const barPercent = maxDayCount > 0 ? (day.count / maxDayCount) * 100 : 0;
+            {dayDistributions.length === 0 ? (
+              <div className="py-8 text-center text-xs text-muted-foreground">
+                কোনো সাপ্তাহিক ভিজিটিং তথ্য নেই
+              </div>
+            ) : (
+              dayDistributions.map((day) => {
+                const isPeak = day.dayIndex === peakDay.dayIndex && day.count > 0;
+                const barPercent = maxDayCount > 0 ? (day.count / maxDayCount) * 100 : 0;
 
-              return (
-                <div key={day.dayIndex} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <div className="flex items-center gap-1.5">
-                      <span className={isPeak ? "text-amber-600 dark:text-amber-400 font-bold" : "text-secondary dark:text-slate-200"}>
-                        {day.dayNameBn}
-                      </span>
-                      {isPeak && (
-                        <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] px-1.5 py-0 font-bold">
-                          <Sparkles className="h-2 w-2 mr-0.5 inline" />
-                          পিক ডে
-                        </Badge>
-                      )}
+                return (
+                  <div key={day.dayIndex} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-semibold">
+                      <div className="flex items-center gap-1.5">
+                        <span className={isPeak ? "text-amber-600 dark:text-amber-400 font-bold" : "text-secondary dark:text-slate-200"}>
+                          {day.dayNameBn}
+                        </span>
+                        {isPeak && (
+                          <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] px-1.5 py-0 font-bold">
+                            <Sparkles className="h-2 w-2 mr-0.5 inline" />
+                            পিক ডে
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 text-muted-foreground font-mono">
+                        <span>{toBanglaNums(day.count)} জন</span>
+                        <span className="text-[11px] text-slate-400">({toBanglaNums(day.percentage)}%)</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground font-mono">
-                      <span>{toBanglaNums(day.count)} জন</span>
-                      <span className="text-[11px] text-slate-400">({toBanglaNums(day.percentage)}%)</span>
+
+                    {/* Progress Bar */}
+                    <div className="h-2 w-full bg-muted/60 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div
+                        style={{ width: `${barPercent}%` }}
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          isPeak
+                            ? "bg-gradient-to-r from-amber-500 to-amber-400"
+                            : "bg-gradient-to-r from-emerald-600 to-teal-500"
+                        }`}
+                      />
                     </div>
                   </div>
-
-                  {/* Progress Bar */}
-                  <div className="h-2 w-full bg-muted/60 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                      style={{ width: `${barPercent}%` }}
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        isPeak
-                          ? "bg-gradient-to-r from-amber-500 to-amber-400"
-                          : "bg-gradient-to-r from-emerald-600 to-teal-500"
-                      }`}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })
+            )}
           </div>
 
           {/* Peak Day Card Highlight */}
@@ -226,10 +245,14 @@ export function PartnerAnalyticsCharts({
             <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">
-                {`সর্বাধিক ভিজিটের দিন: ${peakDay.dayNameBn}`}
+                {peakDay.count > 0
+                  ? `সর্বাধিক ভিজিটের দিন: ${peakDay.dayNameBn}`
+                  : "কোনো ভিজিটিং তথ্য নেই"}
               </p>
               <p className="text-[11px] text-amber-700/80 dark:text-amber-400/80">
-                {`মোট সেবাগ্রহীতার ${toBanglaNums(peakDay.percentage)}% রোগী ${peakDay.dayNameBn} সেবা গ্রহণ করেছেন।`}
+                {peakDay.count > 0
+                  ? `মোট সেবাগ্রহীতার ${toBanglaNums(peakDay.percentage)}% রোগী ${peakDay.dayNameBn} সেবা গ্রহণ করেছেন।`
+                  : "পর্যাপ্ত ডাটা সংগৃহীত হলে পিক ডে এখানে প্রদর্শিত হবে।"}
               </p>
             </div>
           </div>

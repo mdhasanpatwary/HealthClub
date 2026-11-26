@@ -101,7 +101,8 @@ export async function decrypt(session: string | undefined = ""): Promise<Session
 
 /**
  * Validates that an active partner staff account is still enabled, exists, and
- * has not had their status deactivated or password reset after token issuance.
+ * has not had their status deactivated, their organization contract revoked,
+ * or password reset after token issuance.
  */
 const verifyActivePartnerStaff = cache(
   async (
@@ -112,10 +113,15 @@ const verifyActivePartnerStaff = cache(
       const { prisma } = await import("@/lib/prisma");
       const staff = await prisma.partnerStaff.findUnique({
         where: { id: staffId },
-        select: { id: true, isActive: true, updatedAt: true },
+        select: {
+          id: true,
+          isActive: true,
+          updatedAt: true,
+          partner: { select: { id: true, isPartner: true } },
+        },
       });
 
-      if (!staff || !staff.isActive) {
+      if (!staff || !staff.isActive || staff.partner?.isPartner === false) {
         return false;
       }
 
@@ -130,6 +136,32 @@ const verifyActivePartnerStaff = cache(
       return true;
     } catch (error) {
       logger.error("[AUTH] Error verifying active partner staff session:", error);
+      return false;
+    }
+  }
+);
+
+/**
+ * Validates that an active primary partner organization is still enabled, exists,
+ * and has not had their partnership agreement revoked (isPartner !== false).
+ * Memoized with React cache() to prevent redundant DB roundtrips in a single request.
+ */
+export const verifyActivePartner = cache(
+  async (partnerId: string): Promise<boolean> => {
+    try {
+      const { prisma } = await import("@/lib/prisma");
+      const partner = await prisma.partner.findUnique({
+        where: { id: partnerId },
+        select: { id: true, isPartner: true },
+      });
+
+      if (!partner || partner.isPartner === false) {
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      logger.error("[AUTH] Error verifying active partner session:", error);
       return false;
     }
   }
@@ -267,6 +299,20 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
     const isValid = await verifyActiveMemberUser(session.userId);
     if (!isValid) {
       logger.warn(`[AUTH] Revoking invalid/suspended member session for userId: ${session.userId}`);
+      try {
+        cookieStore.delete("session");
+      } catch {
+        // Readonly in RSC render pass
+      }
+      return null;
+    }
+  }
+
+  // Immediate session invalidation for primary partner if contract revoked, deactivated, or deleted
+  if (session.role === "partner" && session.userId) {
+    const isValid = await verifyActivePartner(session.userId);
+    if (!isValid) {
+      logger.warn(`[AUTH] Revoking invalid/deactivated partner session for userId: ${session.userId}`);
       try {
         cookieStore.delete("session");
       } catch {

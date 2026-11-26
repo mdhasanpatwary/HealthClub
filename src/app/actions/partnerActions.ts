@@ -294,19 +294,29 @@ export async function updatePartnerAction(id: string, partner: Omit<Partner, "id
   }
 }
 
-export async function deletePartnerAction(id: string): Promise<boolean> {
-  if (!await verifyPartnerAdmin()) return false;
+export async function deletePartnerAction(id: string): Promise<{ success: boolean; error?: string }> {
+  if (!await verifyPartnerAdmin()) return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
 
   try {
-    await prisma.partner.delete({
-      where: { id },
-    });
+    const [txCount, billCount] = await Promise.all([
+      prisma.transaction.count({ where: { partnerId: id } }),
+      prisma.hospitalBill.count({ where: { partnerId: id } }),
+    ]);
 
+    if (txCount > 0 || billCount > 0) {
+      logger.warn(`Cannot delete partner ${id}: has ${txCount} transactions and ${billCount} hospital bills`);
+      return {
+        success: false,
+        error: "এই প্রতিষ্ঠানের আর্থিক লেনদেন বা বিল রেকর্ড থাকায় মুছে ফেলা সম্ভব নয়। প্রয়োজনবোধে নিষ্ক্রিয় করতে পার্টনার স্ট্যাটাস বন্ধ করুন।",
+      };
+    }
+
+    await prisma.partner.delete({ where: { id } });
     revalidatePartnerCaches(id);
-    return true;
+    return { success: true };
   } catch (error) {
     logger.error("Error in deletePartnerAction:", error);
-    return false;
+    return { success: false, error: "পার্টনার মুছে ফেলতে সমস্যা হয়েছে।" };
   }
 }
 

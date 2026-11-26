@@ -269,6 +269,10 @@ export async function requestRenewalAction(
         "warn",
         { userId: session.userId, route: "requestRenewalAction" }
       );
+      return {
+        success: false,
+        message: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।",
+      };
     }
 
     const updateData: Prisma.MemberUpdateInput = {
@@ -437,6 +441,22 @@ export async function switchToFreeCardAction(targetMemberId?: string): Promise<{
     const isAuthorized = session.role === "admin" || session.userId === cleanId;
     if (!isAuthorized) {
       return { success: false, message: "অননুমোদিত অনুরোধ।" };
+    }
+
+    const targetMember = await prisma.member.findUnique({
+      where: { id: cleanId },
+      select: { id: true, tier: true, status: true },
+    });
+    if (!targetMember) {
+      return { success: false, message: "মেম্বার অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।" };
+    }
+
+    // Safeguard: Active paying premium members should not be downgraded to free
+    if (targetMember.tier === "premium" && targetMember.status === "active") {
+      return {
+        success: false,
+        message: "আপনার প্রিমিয়াম মেম্বারশিপ ইতিমধ্যে সক্রিয় রয়েছে। ফ্রি কার্ডে রূপান্তর করার প্রয়োজন নেই।",
+      };
     }
 
     const now = new Date();

@@ -73,6 +73,7 @@ export async function resetPartnerPasswordAction(
 ): Promise<{ success: boolean; message: string }> {
   try {
     if (!email || !code || !rawNewPassword) return { success: false, message: "সব তথ্য প্রদান করুন।" };
+    if (rawNewPassword.length < 6) return { success: false, message: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।" };
 
     const ip = await getClientIp();
     const cleanEmail = email.trim().toLowerCase();

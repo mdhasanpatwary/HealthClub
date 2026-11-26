@@ -70,13 +70,13 @@ const fetchMonthlyGrowthDataInternal = async (
     const [rows, totalMembersRow] = await Promise.all([
       prisma.$queryRaw<MonthlyMemberQueryRow[]>`
         SELECT
-          TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM') AS month_key,
+          TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM') AS month_key,
           COUNT(*) AS total_count,
           COUNT(*) FILTER (WHERE tier = 'premium') AS premium_count,
           COUNT(*) FILTER (WHERE tier != 'premium' OR tier IS NULL) AS free_count
         FROM members
         WHERE COALESCE(created_at, joined_date) IS NOT NULL
-        GROUP BY TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM')
+        GROUP BY TO_CHAR((COALESCE(created_at, joined_date) AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM')
         ORDER BY month_key ASC
       `,
       prisma.$queryRaw<Array<{ total: bigint | number }>>`

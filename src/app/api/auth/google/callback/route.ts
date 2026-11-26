@@ -94,6 +94,13 @@ export async function GET(req: NextRequest) {
     });
 
     if (existingMember) {
+      if (existingMember.status === "suspended" || existingMember.status === "banned" || existingMember.status === "deleted") {
+        logger.warn(`[Google OAuth Callback] Blocked login for ${existingMember.status} member: ${existingMember.id}`);
+        const res = NextResponse.redirect(`${errorRedirectBase}?error=account_suspended`);
+        res.cookies.delete("hc_oauth_state");
+        return res;
+      }
+
       // Existing member found -> Update login timestamps and optional photo
       await prisma.member.update({
         where: { id: existingMember.id },
