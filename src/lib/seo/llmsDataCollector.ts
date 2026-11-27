@@ -15,9 +15,7 @@ import {
 import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
 import { SYMPTOMS_DATA } from "@/data/symptomsData";
 import { FIRST_AID_PROTOCOLS } from "@/data/firstAidData";
-import SUPPLEMENTARY_DIAGNOSTIC_PRICING from "@/data/diagnosticTests/supplementaryPricingData.json";
 import { INITIAL_AMBULANCES, INITIAL_BLOOD_DONORS } from "@/data/emergencyData";
-import fallbackDoctors from "@/data/feniUniqueDoctors.json";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { generateDoctorSlug } from "@/lib/slugify";
 
@@ -26,7 +24,7 @@ import { generateDoctorSlug } from "@/lib/slugify";
  * Prioritizes the dedicated /tests catalog with preparation rules and turnaround times.
  * Strict pricing rule: Always display 10-30% discount badge. Never show direct discounted Taka amounts.
  */
-export function collectDiagnosticTests(): LlmsTestItem[] {
+export async function collectDiagnosticTests(): Promise<LlmsTestItem[]> {
   const seen = new Set<string>();
   const tests: LlmsTestItem[] = [];
 
@@ -53,8 +51,18 @@ export function collectDiagnosticTests(): LlmsTestItem[] {
     });
   }
 
-  // 2. Complement with any legacy lab and radiology pricing items
-  const rawList = SUPPLEMENTARY_DIAGNOSTIC_PRICING;
+  // 2. Complement with any legacy lab and radiology pricing items (lazy-loaded on demand)
+  const supplementaryModule = await import("@/data/diagnosticTests/supplementaryPricingData.json");
+  const rawList = (supplementaryModule.default || supplementaryModule) as Array<{
+    testNameEn?: string;
+    testNameBn?: string;
+    categoryBn?: string;
+    regularPriceRangeBn?: string;
+    turnaroundTimeBn?: string;
+    preparationBn?: string;
+    clinicalSignificanceBn?: string;
+    popular?: boolean;
+  }>;
 
   for (const item of rawList) {
     const key = (item.testNameEn || item.testNameBn || "").trim().toLowerCase();
@@ -62,13 +70,13 @@ export function collectDiagnosticTests(): LlmsTestItem[] {
     seen.add(key);
 
     tests.push({
-      testNameBn: item.testNameBn,
-      testNameEn: item.testNameEn,
+      testNameBn: item.testNameBn || item.testNameEn || "",
+      testNameEn: item.testNameEn || item.testNameBn || "",
       categoryBn: item.categoryBn || "ডায়াগনস্টিক পরীক্ষা",
-      regularPriceRangeBn: item.regularPriceRangeBn,
+      regularPriceRangeBn: item.regularPriceRangeBn || "প্রমিত ফি",
       memberBenefitBn: "১০-৩০% মেম্বার ছাড়",
       turnaroundTimeBn: item.turnaroundTimeBn,
-      preparationBn: (item as unknown as { preparationBn?: string }).preparationBn,
+      preparationBn: item.preparationBn,
     });
   }
 
@@ -118,8 +126,10 @@ export async function collectDoctors(): Promise<LlmsDoctorItem[]> {
     logger.warn("[LLMS] Error fetching doctors from DB, using fallback dataset:", error);
   }
 
-  // Fallback to static verified doctors
-  return (fallbackDoctors as LlmsDoctorItem[]).map((doc) => ({
+  // Fallback to static verified doctors (lazy-loaded on demand only if DB query fails)
+  const fallbackModule = await import("@/data/feniUniqueDoctors.json");
+  const fallbackDoctors = (fallbackModule.default || fallbackModule) as LlmsDoctorItem[];
+  return fallbackDoctors.map((doc) => ({
     id: doc.id,
     slug:
       doc.slug && /^[a-z0-9-]+$/.test(doc.slug)
@@ -404,15 +414,15 @@ export function collectFirstAidProtocols(): LlmsFirstAidItem[] {
  * Master aggregator for all platform data needed by llms.txt & llms-full.txt.
  */
 export async function collectLlmsKnowledgeData(): Promise<LlmsKnowledgeData> {
-  const [doctors, partners, ambulances, bloodDonors, blogPosts] = await Promise.all([
+  const [doctors, partners, ambulances, bloodDonors, blogPosts, tests] = await Promise.all([
     collectDoctors(),
     collectPartners(),
     collectAmbulances(),
     collectBloodDonors(),
     collectBlogPosts(),
+    collectDiagnosticTests(),
   ]);
 
-  const tests = collectDiagnosticTests();
   const symptoms = collectSymptoms();
   const firstAidProtocols = collectFirstAidProtocols();
 

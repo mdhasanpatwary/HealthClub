@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { changePartnerPasswordAction } from "@/app/actions/partnerActions";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import { toast } from "sonner";
 
 export function ChangePartnerPasswordDialog() {
@@ -15,10 +15,10 @@ export function ChangePartnerPasswordDialog() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loadingChange, setLoadingChange] = useState(false);
+  const { staff } = useSession();
 
   // If logged in as staff, hide password change dialog (only main partner admin can change partner password)
-  const isStaff = typeof window !== "undefined" && Boolean(authStore.getCurrentStaff());
-  if (isStaff) {
+  if (staff) {
     return null;
   }
 

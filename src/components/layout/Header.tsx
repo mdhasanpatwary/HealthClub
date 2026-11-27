@@ -5,13 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Globe, Sun, Moon } from "lucide-react";
 import Image from "next/image";
-import { authStore } from "@/services/authStore";
-import { Member, Partner } from "@/services/db";
+import { useSession } from "@/components/auth/SessionProvider";
 import dynamic from "next/dynamic";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { isAdminUser } from "@/lib/permissions";
-import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 
 import PublicHeaderNav from "./PublicHeaderNav";
 const UserDropdown = dynamic(() => import("./UserDropdown"), { ssr: false });
@@ -32,8 +30,7 @@ const MemberNotificationBell = dynamic(
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [user, setUser] = useState<Member | null>(null);
-  const [partner, setPartner] = useState<Partner | null>(null);
+  const { user, partner, logout } = useSession();
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -50,41 +47,7 @@ export default function Header() {
   const isAdminMode = pathname.startsWith("/admin");
   const isAdmin = isAdminUser(user);
 
-  // 1. Auth sync on mount and route change, plus recovery from server session if missing in local storage
-  useEffect(() => {
-    let isMounted = true;
-    const syncUser = () => {
-      const currentUser = authStore.getCurrentUser();
-      const currentPartner = authStore.getCurrentPartner();
-      if (isMounted) {
-        setUser(currentUser);
-        setPartner(currentPartner);
-      }
-
-      // If user is not yet in client safe storage, attempt session recovery only if a session cookie exists
-      if (!currentUser && !currentPartner && typeof document !== "undefined" && document.cookie.includes("session=")) {
-        getCurrentSessionMemberAction()
-          .then((sessionMember) => {
-            if (isMounted && sessionMember) {
-              authStore.setCurrentUser(sessionMember);
-              setUser(sessionMember);
-            }
-          })
-          .catch(() => {});
-      }
-    };
-
-    syncUser();
-
-    window.addEventListener("auth-change", syncUser);
-
-    return () => {
-      isMounted = false;
-      window.removeEventListener("auth-change", syncUser);
-    };
-  }, [pathname]);
-
-  // 2. Global UI event listeners (scroll detection, mobile menu, account termination)
+  // Global UI event listeners (scroll detection, mobile menu, account termination)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -102,9 +65,8 @@ export default function Header() {
 
     const handleAccountTerminated = async (e: Event) => {
       const customEvent = e as CustomEvent<{ memberId: string; status: string }>;
-      const current = authStore.getCurrentUser();
-      if (customEvent.detail?.memberId && current && customEvent.detail.memberId === current.id) {
-        await authStore.logout();
+      if (customEvent.detail?.memberId && user && customEvent.detail.memberId === user.id) {
+        await logout();
         const { toast } = await import("sonner");
         toast.error("আপনার অ্যাকাউন্টটি আর সক্রিয় নেই অথবা মুছে ফেলা হয়েছে।");
         window.location.href = "/login";
@@ -120,7 +82,7 @@ export default function Header() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("open-mobile-menu", handleOpenMenu);
     };
-  }, []);
+  }, [user, logout]);
 
   // 3. Body scroll lock effect when mobile drawer is open
   useEffect(() => {

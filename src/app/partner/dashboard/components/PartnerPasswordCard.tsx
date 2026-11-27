@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { changePartnerPasswordAction } from "@/app/actions/partnerActions";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import { toast } from "sonner";
 
 export function PartnerPasswordCard() {
@@ -14,10 +14,10 @@ export function PartnerPasswordCard() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const { staff } = useSession();
 
   // If logged in as staff, hide password change card
-  const isStaff = typeof window !== "undefined" && Boolean(authStore.getCurrentStaff());
-  if (isStaff) {
+  if (staff) {
     return null;
   }
 

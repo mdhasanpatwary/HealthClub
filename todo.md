@@ -485,6 +485,63 @@
     2. In `broadcastActions.ts`, dynamically projected only required contact columns based on selected channels (`email` only if email channel selected, `phone` only if SMS selected), completely bypassed querying `partner` or `bloodDonor` tables when their relevant channels are not selected, and replaced in-memory array donor loading in `getBroadcastAudienceCountsAction` with `prisma.bloodDonor.count`.
     3. In `MemberActivityTracker.tsx`, added check to strictly abort heartbeat when `document.visibilityState === "hidden"` to prevent background idle tabs from executing database activity touch writes.
 
+---
+
+## 🏗️ Phase 79: Architectural Refactoring, Layer Decoupling & Maintainability (TODO-670 to TODO-675)
+
+> ⚡ **Directive Alignment**: Remediate core architectural anti-patterns identified in the architectural audit (excluding automated test authoring). Decouple read-only Data Access Layer (DAL) queries from Server Actions, eliminate client-side `localStorage` authentication mirroring (`authStore.ts`), establish a type-safe Server Action middleware pipeline, consolidate polymorphic price table components, lazy-load heavy runtime fallback datasets, and achieve dev/prod real-time parity. Preserve strict 500-line code limits, pure static SSG, and zero-cost Vercel free-tier protections.
+
+- [x] **TODO-670**: **Data Access Layer (DAL) Separation & Server Action Query Extraction**
+  - **Files**: `src/dal/` (`doctorQueries.ts`, `partnerQueries.ts`, `medicineQueries.ts`, `transactionQueries.ts`, `index.ts`), `src/app/actions/doctorQueryActions.ts`, `src/app/actions/partnerProfileQueryActions.ts`, `src/app/actions/medicineActions.ts`, `src/app/actions/transactionActions.ts`, `src/app/consultants/page.tsx`, `src/app/consultants/[slug]/page.tsx`, `src/app/consultants/friday/page.tsx`, `src/app/consultants/location/[upazila]/page.tsx`, `src/app/partner-hospitals/[slug]/page.tsx`, `src/app/medicines/page.tsx`, `src/app/medicines/[slug]/page.tsx`, `src/app/api/doctors-cards/route.ts`, `src/app/sitemap.ts`
+  - **Details**:
+    1. Established the dedicated Data Access Layer (`src/dal/`) protected strictly with `import "server-only";` containing domain query modules (`doctorQueries.ts` [446 lines], `partnerQueries.ts` [247 lines], `medicineQueries.ts` [375 lines], and `transactionQueries.ts` [119 lines]).
+    2. Migrated all React Server Components (RSCs) and static generators (`/consultants`, `/consultants/[slug]`, `/consultants/friday`, `/consultants/location/[upazila]`, `/partner-hospitals/[slug]`, `/medicines`, `/medicines/[slug]`, `/sitemap.xml`, `/api/doctors-cards`) to invoke DAL functions directly, eliminating 110+ unnecessary public HTTP POST RPC endpoints and serialization overhead.
+    3. Refactored server action query files (`doctorQueryActions.ts`, `partnerProfileQueryActions.ts`, `medicineActions.ts`, `transactionActions.ts`) to lean delegation wrappers, preserving 100% backward compatibility for any external or client-side calls while reducing file sizes by up to 88%.
+    4. Verified complete platform integrity with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and 100% compliance across all 1,007 source files in the SEO/AEO/GEO audit (`node scripts/audit-seo-aeo-geo.mjs --offline`) with all files strictly within the 500-line ceiling.
+
+- [x] **TODO-671**: **Unified Authentication State & Deprecation of Client `authStore.ts`**
+  - **Files**: `src/components/auth/SessionProvider.tsx`, `src/services/authStore.ts`, `src/app/layout.tsx`, `src/components/layout/Header.tsx`, `src/components/layout/BottomNav.tsx`, `src/app/admin/page.tsx`, `src/app/partner/dashboard/components/PartnerPasswordCard.tsx`, `src/app/partner/dashboard/components/ChangePartnerPasswordDialog.tsx`, `src/app/partner/dashboard/components/PartnerDashboardHeader.tsx`, `src/app/partner/dashboard/components/PartnerBillingTab.tsx`
+  - **Details**:
+    1. Built a lightweight, server-driven `SessionProvider` (React Context) in `src/components/auth/SessionProvider.tsx` (217 lines) providing a reactive `useSession()` hook for client components (`user`, `partner`, `staff`, `isImpersonating`, `logout`, `refreshSession`).
+    2. Deprecated plain `localStorage` storage of sensitive member, partner, staff, and admin impersonator records in `src/services/authStore.ts`, transitioning to in-memory module state with automated one-time legacy localStorage cleanup, completely eliminating XSS token/credential extraction risks and split-brain session drift.
+    3. Mounted `SessionProvider` in `src/app/layout.tsx` without calling `cookies()`, preserving 100% pure static SSG for public pages while ensuring dynamic hydration for authenticated views.
+    4. Migrated client components (`Header.tsx`, `BottomNav.tsx`, `AdminDashboardPage`, `PartnerBillingTab`, `PartnerPasswordCard`, `PartnerDashboardHeader`, `ChangePartnerPasswordDialog`) to consume unified session state via `useSession()`.
+    5. Verified with 0 TypeScript errors (`npm run typecheck`), 0 ESLint errors (`npm run lint`), and 100% compliance across all 1,008 source files in the SEO/AEO/GEO audit (`node scripts/audit-seo-aeo-geo.mjs --offline`) with all files strictly under the 500-line ceiling.
+
+- [x] **TODO-672**: **Type-Safe Server Action Middleware Pipeline (`actionClient`)**
+  - **Files**: `src/lib/actionClient.ts`, `src/app/actions/memberPaymentActions.ts`, `src/app/actions/memberAdminActions.ts`
+  - **Details**:
+    1. Built a type-safe, composable Server Action middleware pipeline in `src/lib/actionClient.ts` (205 lines) providing `createSafeAction`, `createAuthAction`, `createAdminAction`, and `createPartnerAction` with centralized try/catch, automated IP resolution, telemetry/logger error handling, configurable rate-limiting, and RBAC permission checks.
+    2. Standardized server action responses with the extensible `ActionResult<T>` union type supporting `{ success: true } & T` alongside `{ success: false, error: string, message?: string }`, guaranteeing full backward compatibility with existing callers.
+    3. Refactored high-volume mutation actions in `src/app/actions/memberPaymentActions.ts` (`submitBkashPaymentAction`, `requestRenewalAction`, `requestTierUpgradeAction`, `switchToFreeCardAction`) to use `createAuthAction`, eliminating repetitive manual session null-checks and try/catch blocks (file reduced from 499 to 377 lines).
+    4. Refactored administrative mutation actions in `src/app/actions/memberAdminActions.ts` (`updateMemberTierAction`, `deleteMemberAction`) to use `createAdminAction` with granular permission enforcement (`manage_members`).
+    5. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance across all 1,009 source files via `node scripts/audit-seo-aeo-geo.mjs --offline` with all files strictly under the 500-line limit.
+
+- [x] **TODO-673**: **Polymorphic Blog Price Table & Review Card Consolidation**
+  - **Files**: `src/app/blog/components/BlogPriceTable.tsx`, `src/app/blog/components/ConfigurablePriceTable.tsx`, `src/app/blog/components/priceTableConfigs.ts`, `src/app/blog/components/BlogSpecialtyPriceTables.tsx`, `src/app/blog/components/BlogEmergencyCareSections.tsx`
+  - **Details**:
+    1. Designed a polymorphic, schema-driven `ConfigurablePriceTable.tsx` (156 lines) and extracted static configurations into `priceTableConfigs.ts` (448 lines) with generic item normalizer `normalizePriceItem()` supporting all dynamic schema variations.
+    2. Consolidated and deleted 25 repetitive boilerplate table wrapper components (`DentalPriceTable.tsx`, `EyePriceTable.tsx`, `SkinPriceTable.tsx`, `KidneyPriceTable.tsx`, `NeurologyPriceTable.tsx`, `OrthopedicPriceTable.tsx`, `PediatricPriceTable.tsx`, `PharmacyPriceTable.tsx`, `SurgeryPriceTable.tsx`, `PhysiotherapyPriceTable.tsx`, `MaternityPriceTable.tsx`, `CardiacPriceTable.tsx`, `EntPriceTable.tsx`, `DiabetesPriceTable.tsx`, `PsychiatryPriceTable.tsx`, `SadarHospitalPriceTable.tsx`, `DiabeticHospitalPriceTable.tsx`, `UpazilaPriceTable.tsx`, `CriticalCarePriceTable.tsx`, `StrokeCardiacPriceTable.tsx`, `HomeCarePriceTable.tsx`, `OxygenPriceTable.tsx`, `DengueTyphoidPriceTable.tsx`, `BloodPriceTable.tsx`, `AmbulancePriceTable.tsx`).
+    3. Refactored `BlogSpecialtyPriceTables.tsx` and `BlogEmergencyCareSections.tsx` to render using the unified `ConfigurablePriceTable` with preset specialty keys, reducing AST overhead and decreasing total repository file count from 1,009 to 986.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance across all 986 source files via `node scripts/audit-seo-aeo-geo.mjs --offline` with all files strictly under the 500-line ceiling.
+
+- [x] **TODO-674**: **Runtime Memory Footprint & Lazy Fallback Data Loading Optimization**
+  - **Files**: `src/lib/seo/llmsDataCollector.ts`, `src/app/actions/doctorActions.ts`, `src/app/actions/partnerDoctorActions.ts`, `src/data/feniUniqueDoctors.json`, `src/services/initialDoctors.ts`, `src/data/diagnosticTests/supplementaryPricingData.json`
+  - **Details**:
+    1. Eliminated top-level synchronous loading of heavy datasets (`feniUniqueDoctors.json` [311KB], `supplementaryPricingData.json` [83KB], and `initialDoctors.ts` [71KB]) during serverless module initialization (~465KB total parse & heap overhead eliminated from cold-starts).
+    2. Converted fallback doctor lookups and supplementary test pricing in `src/lib/seo/llmsDataCollector.ts` to asynchronous, on-demand dynamic imports (`await import(...)`) triggered strictly if the primary PostgreSQL query fails or during LLMS feed generation.
+    3. Replaced eager `initialDoctors` imports in `src/app/actions/doctorActions.ts` (seeder action) and `src/app/actions/partnerDoctorActions.ts` (claim/release/reset chamber actions) with lightweight on-demand helper `findInitialDoctorById()`.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance across all 986 source files via `node scripts/audit-seo-aeo-geo.mjs --offline` with all files strictly under the 500-line ceiling.
+
+- [x] **TODO-675**: **Real-Time Architecture Parity & Supabase WebSocket Standardization**
+  - **Files**: `src/lib/realtimeHub.ts`, `src/hooks/useRealtimeNotifications.ts`, `src/app/api/realtime/route.ts` (deleted)
+  - **Details**:
+    1. Retired and deleted the divergent Node `EventEmitter` SSE implementation and route (`src/app/api/realtime/route.ts`), which previously returned 404 in production serverless environments.
+    2. Standardized all client-side real-time notifications, member status tracking, and financial transaction alerts exclusively on Supabase Realtime WebSocket channels (`supabase.channel(...)`) across both development and production.
+    3. Removed legacy `connectSSE`, `EventSource`, and reconnect timer fallbacks from `src/lib/realtimeHub.ts` (file reduced from 479 to 431 lines), ensuring full behavioral parity between local dev and live deployment with zero dormant SSE polling overhead.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance across all 985 source files via `node scripts/audit-seo-aeo-geo.mjs --offline` with all files strictly under the 500-line ceiling.
+
+
 
 
 

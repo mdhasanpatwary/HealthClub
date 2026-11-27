@@ -10,6 +10,7 @@ import DeferredClientComponents from "@/components/layout/DeferredClientComponen
 import { getCachedLayoutSettings } from "@/app/actions/systemSettingsActions";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { CallRoutingProvider } from "@/context/CallRoutingContext";
+import { SessionProvider } from "@/components/auth/SessionProvider";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
@@ -409,14 +410,16 @@ export default async function RootLayout({
         <JsonLd data={globalJsonLd} />
         <ThemeProvider initialTheme={theme}>
           <CallRoutingProvider initialRouting={callRouting}>
-            <GlobalNoticeBanner notice={notice} />
-            <Header />
-            <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
-              {children}
-            </main>
-            <Footer />
-            <BottomNav />
-            <DeferredClientComponents />
+            <SessionProvider>
+              <GlobalNoticeBanner notice={notice} />
+              <Header />
+              <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
+                {children}
+              </main>
+              <Footer />
+              <BottomNav />
+              <DeferredClientComponents />
+            </SessionProvider>
           </CallRoutingProvider>
         </ThemeProvider>
       </body>

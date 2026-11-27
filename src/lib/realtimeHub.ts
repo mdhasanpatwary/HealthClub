@@ -27,15 +27,13 @@ export interface SubscriptionEntry {
   partnerId?: string;
   listeners: Map<string, ListenerCallbacks>;
   channel: ChannelType | null;
-  eventSource: EventSource | null;
   teardownTimeout: ReturnType<typeof setTimeout> | null;
-  reconnectTimeout: ReturnType<typeof setTimeout> | null;
   isConnected: boolean;
 }
 
 // Module-level multiplexer to prevent duplicate channel creation,
 // race condition errors on `channel.on(...)` after subscribe(),
-// and excessive WebSocket connections when multiple bells mount.
+// and excessive WebSocket connections when multiple listeners mount.
 const activeSubscriptions = new Map<string, SubscriptionEntry>();
 const recentEventIds = new Set<string>();
 
@@ -168,7 +166,6 @@ function reconnectAllDormantSubscriptions() {
     if (
       entry.listeners.size > 0 &&
       !entry.channel &&
-      !entry.eventSource &&
       isSubscriptionAuthenticated(entry.role, entry.memberId, entry.partnerId)
     ) {
       initSubscription(entry);
@@ -196,7 +193,9 @@ function dispatchToListeners(
     }
   }
 
-  window.dispatchEvent(new CustomEvent(eventName, { detail: payload }));
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(eventName, { detail: payload }));
+  }
 }
 
 function dispatchNotification(entry: SubscriptionEntry, payload: RealtimeMemberNotificationPayload) {
@@ -208,11 +207,6 @@ function dispatchTransaction(entry: SubscriptionEntry, payload: RealtimeTransact
   dispatchToListeners(entry, eventId, "hc-realtime-transaction", payload, (l) => l.onTransaction?.(payload));
 }
 
-function dispatchAdminAlert(entry: SubscriptionEntry, payload: RealtimeAdminAlertPayload) {
-  const eventId = `alert_${payload.id || payload.category}_${payload.timestamp || ""}`;
-  dispatchToListeners(entry, eventId, "hc-realtime-admin-alert", payload, (l) => l.onAdminAlert?.(payload));
-}
-
 function dispatchAccountTerminated(entry: SubscriptionEntry, payload: { memberId: string; status: string }) {
   for (const listener of entry.listeners.values()) {
     try {
@@ -221,40 +215,8 @@ function dispatchAccountTerminated(entry: SubscriptionEntry, payload: { memberId
       logger.warn("[Realtime] Error in onAccountTerminated:", err);
     }
   }
-  window.dispatchEvent(new CustomEvent("hc-account-terminated", { detail: payload }));
-}
-
-function connectSSE(entry: SubscriptionEntry) {
-  // In production serverless environments (Vercel), holding open SSE streams in Node.js lambdas
-  // exhausts active CPU time and memory duration. Rely purely on Supabase WebSockets in production.
-  if (process.env.NODE_ENV === "production") return;
-  if (entry.eventSource || typeof window === "undefined" || isTabDormant) return;
-
-  try {
-    const eventSource = new EventSource("/api/realtime");
-    entry.eventSource = eventSource;
-
-    eventSource.onopen = () => setEntryConnectionStatus(entry, true);
-    eventSource.addEventListener("notification", (e) => { try { dispatchNotification(entry, JSON.parse(e.data)); } catch {} });
-    eventSource.addEventListener("transaction", (e) => { try { dispatchTransaction(entry, JSON.parse(e.data)); } catch {} });
-    eventSource.addEventListener("admin_alert", (e) => { try { dispatchAdminAlert(entry, JSON.parse(e.data)); } catch {} });
-    eventSource.addEventListener("account_status", (e) => { try { dispatchAccountTerminated(entry, JSON.parse(e.data)); } catch {} });
-
-    eventSource.onerror = () => {
-      if (entry.eventSource) {
-        entry.eventSource.close();
-        entry.eventSource = null;
-      }
-      setEntryConnectionStatus(entry, false);
-      if (entry.listeners.size > 0 && !entry.reconnectTimeout && !isTabDormant) {
-        entry.reconnectTimeout = setTimeout(() => {
-          entry.reconnectTimeout = null;
-          if (entry.listeners.size > 0 && !isTabDormant) connectSSE(entry);
-        }, 5000);
-      }
-    };
-  } catch {
-    setEntryConnectionStatus(entry, false);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("hc-account-terminated", { detail: payload }));
   }
 }
 
@@ -262,138 +224,126 @@ function initSubscription(entry: SubscriptionEntry) {
   if (isTabDormant) return;
   const supabase = getSupabaseClient();
 
-  if (supabase) {
-    try {
-      const safeKey = entry.key.replace(/[^a-zA-Z0-9_-]/g, "_");
-      const uniqueTopic = `hc_rt_${safeKey}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-      const channel = supabase.channel(uniqueTopic);
+  if (!supabase) {
+    setEntryConnectionStatus(entry, false);
+    return;
+  }
 
-      // 1. Listen on member_notifications table - strictly tenant-scoped (never global anon)
-      if (entry.memberId && entry.memberId !== "all") {
-        channel.on(
-          "postgres_changes",
-          {
-            event: "INSERT",
-            schema: "public",
-            table: "member_notifications",
-            filter: `member_id=eq.${entry.memberId}`,
-          },
-          (payload) => {
-            const row = payload.new as Record<string, unknown>;
-            if (row && typeof row.id === "string") {
-              dispatchNotification(entry, {
-                memberId: String(row.member_id || ""),
-                notification: {
-                  id: String(row.id),
-                  type: String(row.type || "system_announcement"),
-                  titleBn: String(row.title_bn || ""),
-                  titleEn: String(row.title_en || ""),
-                  messageBn: String(row.message_bn || ""),
-                  messageEn: String(row.message_en || ""),
-                  link: row.link ? String(row.link) : undefined,
-                  createdAt: String(row.created_at || new Date().toISOString()),
-                },
-              });
-            }
+  try {
+    const safeKey = entry.key.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const uniqueTopic = `hc_rt_${safeKey}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const channel = supabase.channel(uniqueTopic);
+
+    // 1. Listen on member_notifications table - strictly tenant-scoped
+    if (entry.memberId && entry.memberId !== "all") {
+      channel.on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "member_notifications",
+          filter: `member_id=eq.${entry.memberId}`,
+        },
+        (payload) => {
+          const row = payload.new as Record<string, unknown>;
+          if (row && typeof row.id === "string") {
+            dispatchNotification(entry, {
+              memberId: String(row.member_id || ""),
+              notification: {
+                id: String(row.id),
+                type: String(row.type || "system_announcement"),
+                titleBn: String(row.title_bn || ""),
+                titleEn: String(row.title_en || ""),
+                messageBn: String(row.message_bn || ""),
+                messageEn: String(row.message_en || ""),
+                link: row.link ? String(row.link) : undefined,
+                createdAt: String(row.created_at || new Date().toISOString()),
+              },
+            });
           }
-        );
-      }
-
-      // 2. Listen on members table for deletion or suspension of the active user
-      if (entry.role === "user" && entry.memberId && entry.memberId !== "all") {
-        channel.on(
-          "postgres_changes",
-          { event: "DELETE", schema: "public", table: "members", filter: `id=eq.${entry.memberId}` },
-          () => dispatchAccountTerminated(entry, { memberId: entry.memberId || "", status: "deleted" })
-        );
-        channel.on(
-          "postgres_changes",
-          { event: "UPDATE", schema: "public", table: "members", filter: `id=eq.${entry.memberId}` },
-          (payload) => {
-            const row = payload.new as Record<string, unknown>;
-            if (row && row.status && (row.status === "suspended" || row.status === "banned" || row.status === "deleted")) {
-              dispatchAccountTerminated(entry, { memberId: entry.memberId || "", status: "deactivated" });
-            }
-          }
-        );
-      }
-
-      // 3. Listen on transactions table - strictly tenant-scoped (never global anon across all tenants)
-      const isPartnerRole = entry.role === "partner" || entry.role === "partner_staff";
-      const txFilter =
-        isPartnerRole && entry.partnerId && entry.partnerId !== "all"
-          ? `partner_id=eq.${entry.partnerId}`
-          : entry.role === "user" && entry.memberId && entry.memberId !== "all"
-          ? `member_id=eq.${entry.memberId}`
-          : null;
-
-      if (txFilter) {
-        channel.on(
-          "postgres_changes",
-          {
-            event: "INSERT",
-            schema: "public",
-            table: "transactions",
-            filter: txFilter,
-          },
-          (payload) => {
-            const row = payload.new as Record<string, unknown>;
-            if (row && typeof row.id === "string") {
-              dispatchTransaction(entry, {
-                partnerId: String(row.partner_id || ""),
-                memberId: String(row.member_id || ""),
-                transaction: {
-                  id: String(row.id),
-                  amount: Number(row.amount || 0),
-                  saved: Number(row.saved || 0),
-                  partnerName: String(row.partner_name || ""),
-                  memberName: String(row.member_name || ""),
-                  date: String(row.date || ""),
-                },
-              });
-            }
-          }
-        );
-      } else if (entry.role === "admin") {
-        // Multi-tenant security guard: Admin alerts are delivered via server session SSE or polling;
-        // Suppress unauthenticated public anon WebSocket from subscribing to global transactions.
-        logger.info("[Realtime] Public anon WebSocket: suppressed global transactions postgres_changes for admin (handled via server SSE).");
-      }
-
-      channel.subscribe((status, err) => {
-        if (status === "SUBSCRIBED") {
-          setEntryConnectionStatus(entry, true);
-        } else if (err || status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-          logger.warn(`[Realtime] Supabase subscription status: ${status}`, err || undefined);
-          if (!entry.eventSource || entry.eventSource.readyState !== EventSource.OPEN) {
-            setEntryConnectionStatus(entry, false);
-          }
-          connectSSE(entry);
         }
-      });
-
-      entry.channel = channel;
-    } catch (err) {
-      logger.warn("[Realtime] Error initializing Supabase channel:", err);
-      connectSSE(entry);
+      );
     }
-  } else {
-    connectSSE(entry);
+
+    // 2. Listen on members table for deletion or suspension of the active user
+    if (entry.role === "user" && entry.memberId && entry.memberId !== "all") {
+      channel.on(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "members", filter: `id=eq.${entry.memberId}` },
+        () => dispatchAccountTerminated(entry, { memberId: entry.memberId || "", status: "deleted" })
+      );
+      channel.on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "members", filter: `id=eq.${entry.memberId}` },
+        (payload) => {
+          const row = payload.new as Record<string, unknown>;
+          if (row && row.status && (row.status === "suspended" || row.status === "banned" || row.status === "deleted")) {
+            dispatchAccountTerminated(entry, { memberId: entry.memberId || "", status: "deactivated" });
+          }
+        }
+      );
+    }
+
+    // 3. Listen on transactions table - strictly tenant-scoped
+    const isPartnerRole = entry.role === "partner" || entry.role === "partner_staff";
+    const txFilter =
+      isPartnerRole && entry.partnerId && entry.partnerId !== "all"
+        ? `partner_id=eq.${entry.partnerId}`
+        : entry.role === "user" && entry.memberId && entry.memberId !== "all"
+        ? `member_id=eq.${entry.memberId}`
+        : null;
+
+    if (txFilter) {
+      channel.on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "transactions",
+          filter: txFilter,
+        },
+        (payload) => {
+          const row = payload.new as Record<string, unknown>;
+          if (row && typeof row.id === "string") {
+            dispatchTransaction(entry, {
+              partnerId: String(row.partner_id || ""),
+              memberId: String(row.member_id || ""),
+              transaction: {
+                id: String(row.id),
+                amount: Number(row.amount || 0),
+                saved: Number(row.saved || 0),
+                partnerName: String(row.partner_name || ""),
+                memberName: String(row.member_name || ""),
+                date: String(row.date || ""),
+              },
+            });
+          }
+        }
+      );
+    }
+
+    channel.subscribe((status, err) => {
+      if (status === "SUBSCRIBED") {
+        setEntryConnectionStatus(entry, true);
+      } else if (err || status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+        logger.warn(`[Realtime] Supabase subscription status: ${status}`, err || undefined);
+        setEntryConnectionStatus(entry, false);
+      }
+    });
+
+    entry.channel = channel;
+  } catch (err) {
+    logger.warn("[Realtime] Error initializing Supabase channel:", err);
+    setEntryConnectionStatus(entry, false);
   }
 }
 
 function teardownEntryConnection(entry: SubscriptionEntry) {
-  if (entry.reconnectTimeout) {
-    clearTimeout(entry.reconnectTimeout);
-    entry.reconnectTimeout = null;
-  }
   if (entry.channel) {
-    try { getSupabaseClient()?.removeChannel(entry.channel); } catch {}
+    try {
+      getSupabaseClient()?.removeChannel(entry.channel);
+    } catch {}
     entry.channel = null;
-  }
-  if (entry.eventSource) {
-    try { entry.eventSource.close(); } catch {}
-    entry.eventSource = null;
   }
   setEntryConnectionStatus(entry, false);
 }
@@ -407,9 +357,11 @@ function teardownEntry(entry: SubscriptionEntry) {
 }
 
 function checkAndDisconnectIdleSocket() {
-  const hasActive = Array.from(activeSubscriptions.values()).some((e) => e.channel || e.eventSource);
+  const hasActive = Array.from(activeSubscriptions.values()).some((e) => e.channel);
   if (!hasActive) {
-    try { getSupabaseClient()?.realtime?.disconnect?.(); } catch {}
+    try {
+      getSupabaseClient()?.realtime?.disconnect?.();
+    } catch {}
   }
 }
 
@@ -438,9 +390,7 @@ export function subscribeToRealtimeHub(
       partnerId: options.partnerId,
       listeners: new Map([[listener.id, listener]]),
       channel: null,
-      eventSource: null,
       teardownTimeout: null,
-      reconnectTimeout: null,
       isConnected: false,
     };
     activeSubscriptions.set(key, entry);
@@ -452,9 +402,11 @@ export function subscribeToRealtimeHub(
     }
     entry.listeners.set(listener.id, listener);
     if (entry.isConnected) {
-      try { listener.onConnectionChange?.(true); } catch {}
+      try {
+        listener.onConnectionChange?.(true);
+      } catch {}
     }
-    if (!entry.channel && !entry.eventSource && !isTabDormant) {
+    if (!entry.channel && !isTabDormant) {
       initSubscription(entry);
     }
   }

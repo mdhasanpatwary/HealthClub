@@ -4,8 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Building2, CreditCard, User, Menu, X, ArrowUpRight } from "lucide-react";
-import { authStore } from "@/services/authStore";
-import { Member, Partner } from "@/services/db";
+import { useSession } from "@/components/auth/SessionProvider";
 import dynamic from "next/dynamic";
 import { Button, buttonVariants } from "@/components/ui/button";
 
@@ -13,22 +12,8 @@ const MemberCard = dynamic(() => import("@/components/ui/MemberCard"), { ssr: fa
 
 export default function BottomNav() {
   const pathname = usePathname();
-  const [user, setUser] = useState<Member | null>(null);
-  const [partner, setPartner] = useState<Partner | null>(null);
+  const { user, partner } = useSession();
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
-
-  useEffect(() => {
-    const syncUser = () => {
-      setUser(authStore.getCurrentUser());
-      setPartner(authStore.getCurrentPartner());
-    };
-    syncUser();
-
-    window.addEventListener("auth-change", syncUser);
-    return () => {
-      window.removeEventListener("auth-change", syncUser);
-    };
-  }, [pathname]);
 
   // Handle ESC key for modal
   useEffect(() => {

@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 
 // Cache sitemap statically at build time; on-demand revalidation via revalidatePath("/sitemap.xml")
 export const revalidate = false;
-import { getDoctorSitemapEntriesAction } from "@/app/actions/doctorQueryActions";
+import { getDoctorSitemapEntries } from "@/dal/doctorQueries";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { HEALTH_TIPS_ARTICLES, HealthTipArticle } from "@/data/healthTipsData";
@@ -12,7 +12,7 @@ import { getAllUpazilaSlugs } from "@/data/feniLocations";
 import { getAllPartnerCategorySlugs } from "@/data/partnerCategorySeoData";
 import { getAllBlogPostCardsAction } from "@/app/actions/blogAdminActions";
 import { getAllProductSlugsAction } from "@/app/actions/productActions";
-import { getMedicineSitemapEntriesAction } from "@/app/actions/medicineActions";
+import { getMedicineSitemapEntries } from "@/dal/medicineQueries";
 import { getAllProtocolSlugs } from "@/data/firstAidData";
 import { getAllSymptomsAction } from "@/app/actions/symptomActions";
 import { ALL_DIAGNOSTIC_TESTS } from "@/data/diagnosticTestsCatalog";
@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     healthTips,
     symptoms,
   ] = await Promise.all([
-    getDoctorSitemapEntriesAction().catch((err) => {
+    getDoctorSitemapEntries().catch((err) => {
       logger.error("Error fetching doctors in sitemap:", err);
       return [];
     }),
@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       logger.error("Error fetching products in sitemap:", err);
       return [];
     }),
-    getMedicineSitemapEntriesAction().catch((err) => {
+    getMedicineSitemapEntries().catch((err) => {
       logger.error("Error fetching medicines in sitemap:", err);
       return [];
     }),

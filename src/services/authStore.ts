@@ -19,110 +19,133 @@ export interface StaffSessionUser {
   username: string;
 }
 
+// In-memory session store (Deprecating persistent localStorage for sensitive auth data to prevent XSS & state drift)
+let _currentUser: Member | null = null;
+let _currentPartner: Partner | null = null;
+let _currentStaff: StaffSessionUser | null = null;
+let _impersonatorAdmin: Member | null = null;
+let _hasPurgedLegacyStorage = false;
+
+function purgeLegacyStorageOnce(): void {
+  if (!isClient || _hasPurgedLegacyStorage) return;
+  _hasPurgedLegacyStorage = true;
+  try {
+    // Purge plain localStorage objects to eliminate XSS surface area and sync drift
+    safeStorage.removeItem(KEYS.CURRENT_USER);
+    safeStorage.removeItem(KEYS.CURRENT_PARTNER);
+    safeStorage.removeItem(KEYS.CURRENT_STAFF);
+    safeStorage.removeItem(KEYS.IMPERSONATOR_ADMIN);
+  } catch {
+    // Ignore storage clearance errors
+  }
+}
+
 export const authStore = {
   getCurrentUser(): Member | null {
-    return safeStorage.getItem<Member | null>(KEYS.CURRENT_USER, null);
+    purgeLegacyStorageOnce();
+    return _currentUser;
   },
 
   setCurrentUser(user: Member): void {
+    _currentUser = user;
+    _currentPartner = null;
+    _currentStaff = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_PARTNER);
-      safeStorage.removeItem(KEYS.CURRENT_STAFF);
-      safeStorage.setItem(KEYS.CURRENT_USER, user);
+      purgeLegacyStorageOnce();
       window.dispatchEvent(new Event("auth-change"));
     }
   },
 
   clearCurrentUser(): void {
+    _currentUser = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_USER);
+      purgeLegacyStorageOnce();
       safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
       window.dispatchEvent(new Event("auth-change"));
     }
   },
 
   async logout(): Promise<void> {
+    _currentUser = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_USER);
+      purgeLegacyStorageOnce();
       safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
       const admin = this.getImpersonatorAdmin();
       if (admin) {
         this.clearImpersonatorAdmin();
-        safeStorage.setItem(KEYS.CURRENT_USER, admin);
+        _currentUser = admin;
       }
       window.dispatchEvent(new Event("auth-change"));
     }
     try {
-      await logoutMemberAction(); // Clear server cookie session (or revert if impersonating)
+      await logoutMemberAction(); // Clear server cookie session
     } catch {
       // Ignore client-side cookie clearance errors
     }
   },
 
   getCurrentPartner(): Partner | null {
-    return safeStorage.getItem<Partner | null>(KEYS.CURRENT_PARTNER, null);
+    purgeLegacyStorageOnce();
+    return _currentPartner;
   },
 
   saveImpersonatorAdmin(admin: Member): void {
-    if (isClient) {
-      safeStorage.setItem(KEYS.IMPERSONATOR_ADMIN, admin);
-    }
+    _impersonatorAdmin = admin;
   },
 
   getImpersonatorAdmin(): Member | null {
-    return safeStorage.getItem<Member | null>(KEYS.IMPERSONATOR_ADMIN, null);
+    return _impersonatorAdmin;
   },
 
   clearImpersonatorAdmin(): void {
-    if (isClient) {
-      safeStorage.removeItem(KEYS.IMPERSONATOR_ADMIN);
-    }
+    _impersonatorAdmin = null;
   },
 
   clearCurrentPartner(): void {
+    _currentPartner = null;
+    _currentStaff = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_PARTNER);
-      safeStorage.removeItem(KEYS.CURRENT_STAFF);
+      purgeLegacyStorageOnce();
       window.dispatchEvent(new Event("auth-change"));
     }
   },
 
   setCurrentPartner(partner: Partner): void {
+    _currentPartner = partner;
+    _currentUser = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_USER);
-      safeStorage.setItem(KEYS.CURRENT_PARTNER, partner);
+      purgeLegacyStorageOnce();
       window.dispatchEvent(new Event("auth-change"));
     }
   },
 
   getCurrentStaff(): StaffSessionUser | null {
-    return safeStorage.getItem<StaffSessionUser | null>(KEYS.CURRENT_STAFF, null);
+    purgeLegacyStorageOnce();
+    return _currentStaff;
   },
 
   setCurrentStaff(staff: StaffSessionUser | null): void {
+    _currentStaff = staff;
     if (isClient) {
-      if (staff) {
-        safeStorage.setItem(KEYS.CURRENT_STAFF, staff);
-      } else {
-        safeStorage.removeItem(KEYS.CURRENT_STAFF);
-      }
+      purgeLegacyStorageOnce();
       window.dispatchEvent(new Event("auth-change"));
     }
   },
 
   async logoutPartner(): Promise<void> {
+    _currentPartner = null;
+    _currentStaff = null;
     if (isClient) {
-      safeStorage.removeItem(KEYS.CURRENT_PARTNER);
-      safeStorage.removeItem(KEYS.CURRENT_STAFF);
+      purgeLegacyStorageOnce();
       const admin = this.getImpersonatorAdmin();
       if (admin) {
         this.clearImpersonatorAdmin();
-        safeStorage.setItem(KEYS.CURRENT_USER, admin);
+        _currentUser = admin;
       }
       window.dispatchEvent(new Event("auth-change"));
     }
     try {
-      await logoutMemberAction(); // Clear server cookie session (or revert if impersonating)
+      await logoutMemberAction(); // Clear server cookie session
     } catch {
       // Ignore client-side cookie clearance errors
     }

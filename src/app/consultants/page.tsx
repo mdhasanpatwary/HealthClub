@@ -7,7 +7,7 @@ import ConsultantsFAQ from "@/components/consultants/ConsultantsFAQ";
 import HospitalDoctorQuickLinks from "@/components/consultants/HospitalDoctorQuickLinks";
 import AllDoctorsCrawlableIndex from "@/components/consultants/AllDoctorsCrawlableIndex";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
-import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctors } from "@/dal/doctorQueries";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { detectUpazilaFromText } from "@/data/feniLocations";
 import {
@@ -89,8 +89,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ConsultantsPage() {
-  // Fetch doctors server-side (cached with ISR)
-  const doctors = await getDoctorsAction();
+  // Fetch doctors server-side via Data Access Layer
+  const doctors = await getDoctors();
   const doctorCards = doctors.map(toDoctorCardItem);
 
   // Precompute department, upazila, today, and weekly day counts server-side

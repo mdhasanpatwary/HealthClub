@@ -90,7 +90,7 @@ const SYMPTOM_CARD_SELECT_FIELDS = {
   possibleCausesBn: true,
 } as const;
 
-export const SYMPTOM_FULL_SELECT_FIELDS = {
+const SYMPTOM_FULL_SELECT_FIELDS = {
   id: true,
   slug: true,
   titleBn: true,

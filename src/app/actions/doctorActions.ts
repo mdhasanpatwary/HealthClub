@@ -3,7 +3,6 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Doctor } from "@/services/db";
-import { initialDoctors } from "@/services/initialDoctors";
 import { logger } from "@/lib/logger";
 import { updateTag } from "next/cache";
 import { ensureStorageUrl } from "@/services/storageService";
@@ -326,6 +325,7 @@ export async function seedDoctorsAction(): Promise<{ success: boolean; count?: n
   }
 
   try {
+    const { initialDoctors } = await import("@/services/initialDoctors");
     const dataWithSlugs = await Promise.all(
       initialDoctors.map(async (doc) => {
         const baseSlug = doc.slug || generateDoctorSlug(doc.name, doc.nameEn) || `doc-${doc.id.replace(/^doc_/, "")}`;

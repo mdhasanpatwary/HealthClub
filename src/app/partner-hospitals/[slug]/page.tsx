@@ -4,11 +4,11 @@ import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import HospitalProfileView from "@/components/partner-hospitals/HospitalProfileView";
 import {
-  getPartnerByIdAction,
-  getDoctorsByPartnerIdAction,
-  getRelatedPartnersAction,
-  getPartnersAction,
-} from "@/app/actions/partnerActions";
+  getPartnerById,
+  getDoctorsByPartnerId,
+  getRelatedPartners,
+} from "@/dal/partnerQueries";
+import { getPartnersAction } from "@/app/actions/partnerActions";
 import { getPartnerReviewsAction } from "@/app/actions/reviewActions";
 import { SITE_URL } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     permanentRedirect(cleanPath);
   }
 
-  const partner = await getPartnerByIdAction(slug);
+  const partner = await getPartnerById(slug);
 
   if (!partner) {
     permanentRedirect("/partner-hospitals");
@@ -226,7 +226,7 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
     permanentRedirect(cleanPath);
   }
 
-  const partner = await getPartnerByIdAction(slug);
+  const partner = await getPartnerById(slug);
 
   if (!partner) {
     permanentRedirect("/partner-hospitals");
@@ -239,8 +239,8 @@ export default async function PartnerHospitalDetailPage({ params }: PageProps) {
   }
 
   const [doctors, relatedPartners, reviewData] = await Promise.all([
-    getDoctorsByPartnerIdAction(partner.id),
-    getRelatedPartnersAction(partner.category, partner.id, 3),
+    getDoctorsByPartnerId(partner.id),
+    getRelatedPartners(partner.category, partner.id, 3),
     getPartnerReviewsAction(partner.id),
   ]);
 

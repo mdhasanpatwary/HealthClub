@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
 import DoctorProfileView from "@/components/consultants/DoctorProfileView";
-import { getDoctorByIdAction, getDoctorsAction, getRelatedDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctorById, getDoctors, getRelatedDoctors } from "@/dal/doctorQueries";
 import {
   getRelatedArticlesForDoctorAction,
   getDepartmentDoctorCountAction,
@@ -28,7 +28,7 @@ export const dynamicParams = false; // Unknown slugs get instant 404; saves ISR 
 
 // Pre-render all active doctor pages & known aliases at build time so zero CPU is spent on visit
 export async function generateStaticParams() {
-  const doctors = await getDoctorsAction();
+  const doctors = await getDoctors();
   const slugSet = new Set<string>();
 
   for (const doc of doctors) {
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     permanentRedirect(targetUrl);
   }
 
-  const doctor = await getDoctorByIdAction(slug);
+  const doctor = await getDoctorById(slug);
   // Public pages are always served in Bengali ("bn") — same as all list pages.
   if (!doctor) {
     permanentRedirect("/consultants");
@@ -156,7 +156,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
     permanentRedirect(targetUrl);
   }
 
-  const doctor = await getDoctorByIdAction(slug);
+  const doctor = await getDoctorById(slug);
 
   if (!doctor) {
     permanentRedirect("/consultants");
@@ -182,7 +182,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
     doctorReviewsResult,
     partnerReviewsResult,
   ] = await Promise.all([
-    getRelatedDoctorsAction(doctor.department, doctor.id, 4),
+    getRelatedDoctors(doctor.department, doctor.id, 4),
     getRelatedArticlesForDoctorAction(doctor.department, doctor.specialty, 3),
     getDepartmentDoctorCountAction(doctor.department),
     fetchCachedDoctorReviewsAction(doctor.id).catch(() => null),

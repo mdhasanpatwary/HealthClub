@@ -7,6 +7,7 @@ import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
+import { createAdminAction, ActionResult } from "@/lib/actionClient";
 import { updateTag } from "next/cache";
 import { ensureStorageUrl } from "@/services/storageService";
 import { broadcastAccountStatus } from "@/lib/realtimeEmitter";
@@ -383,16 +384,9 @@ export async function updateMemberAction(
   }
 }
 
-export async function updateMemberTierAction(
-  id: string,
-  targetTier: "free" | "premium"
-): Promise<{ success: boolean; error?: string }> {
-  if (!await verifyMemberAdmin("manage_members")) {
-    logger.warn("Unauthorized attempt to update member tier");
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
-  }
-
-  try {
+export const updateMemberTierAction = createAdminAction(
+  "updateMemberTierAction",
+  async (_ctx, id: string, targetTier: "free" | "premium"): Promise<ActionResult<{ success: true }>> => {
     const member = await prisma.member.findUnique({
       where: { id },
       select: { id: true, joinedDate: true, status: true, tier: true },
@@ -435,18 +429,13 @@ export async function updateMemberTierAction(
 
     updateTag("admin-stats");
     return { success: true };
-  } catch (error) {
-    logger.error("Error in updateMemberTierAction:", error);
-    return { success: false, error: "মেম্বারশিপ প্ল্যান আপডেট করতে সমস্যা হয়েছে।" };
-  }
-}
+  },
+  { permission: "manage_members" }
+);
 
-export async function deleteMemberAction(id: string): Promise<{ success: boolean; error?: string }> {
-  if (!await verifyMemberAdmin("manage_members")) {
-    logger.warn("Unauthorized attempt to delete member");
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
-  }
-  try {
+export const deleteMemberAction = createAdminAction(
+  "deleteMemberAction",
+  async (_ctx, id: string): Promise<ActionResult<{ success: true }>> => {
     const txCount = await prisma.transaction.count({
       where: { memberId: id },
     });
@@ -465,11 +454,9 @@ export async function deleteMemberAction(id: string): Promise<{ success: boolean
     broadcastAccountStatus({ memberId: id, status: "deleted" });
     updateTag("admin-stats");
     return { success: true };
-  } catch (error) {
-    logger.error("Error in deleteMemberAction:", error);
-    return { success: false, error: "মেম্বার মুছতে সমস্যা হয়েছে।" };
-  }
-}
+  },
+  { permission: "manage_members" }
+);
 
 
 

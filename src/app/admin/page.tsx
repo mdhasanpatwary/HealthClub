@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import {
   PlusCircle,
   Users,
@@ -42,13 +42,13 @@ import { useAdminNotifications } from "./hooks/useAdminNotifications";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
+  const { user } = useSession();
 
   useEffect(() => {
-    const user = authStore.getCurrentUser();
     if (user?.adminRole === "shop_owner") {
       router.replace("/admin/products");
     }
-  }, [router]);
+  }, [router, user]);
 
   const adminData = useAdminData();
   const notificationData = useAdminNotifications();

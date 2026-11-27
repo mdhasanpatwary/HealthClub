@@ -3,9 +3,13 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Doctor } from "@/services/db";
-import { initialDoctors } from "@/services/initialDoctors";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
+
+async function findInitialDoctorById(doctorId: string) {
+  const { initialDoctors } = await import("@/services/initialDoctors");
+  return initialDoctors.find((d) => d.id === doctorId);
+}
 import { updateTag, revalidateTag, revalidatePath } from "next/cache";
 import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { ensureStorageUrl } from "@/services/storageService";
@@ -198,7 +202,7 @@ export async function linkDoctorToPartnerAction(
     });
 
     if (!existingDoctor) {
-      const initDoc = initialDoctors.find((d) => d.id === doctorId);
+      const initDoc = await findInitialDoctorById(doctorId);
       if (initDoc) {
         await prisma.doctor.create({
           data: {
@@ -274,7 +278,7 @@ export async function unlinkDoctorFromPartnerAction(
       return { success: false, error: "এই ডাক্তার আপনার চেম্বারের অন্তর্ভুক্ত নয়।" };
     }
 
-    const initDoc = initialDoctors.find((d) => d.id === doctorId);
+    const initDoc = await findInitialDoctorById(doctorId);
 
     await prisma.doctor.update({
       where: { id: doctorId },
@@ -459,7 +463,7 @@ export async function deletePartnerDoctorAction(
       return { success: false, error: "এই ডাক্তার আপনার চেম্বারের অন্তর্ভুক্ত নয়।" };
     }
 
-    const initDoc = initialDoctors.find((d) => d.id === doctorId);
+    const initDoc = await findInitialDoctorById(doctorId);
 
     if (initDoc) {
       await prisma.doctor.update({

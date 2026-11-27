@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctors } from "@/dal/doctorQueries";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { logger } from "@/lib/logger";
 
@@ -12,7 +12,7 @@ export const revalidate = false;
  */
 export async function GET() {
   try {
-    const doctors = await getDoctorsAction();
+    const doctors = await getDoctors();
     const doctorCards = doctors.map(toDoctorCardItem);
 
     return NextResponse.json(doctorCards, {

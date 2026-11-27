@@ -1,6 +1,6 @@
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAllMedicinesAction } from "@/app/actions/medicineActions";
+import { getAllMedicines } from "@/dal/medicineQueries";
 import { MedicineDirectoryClient } from "./components/MedicineDirectoryClient";
 import { PediatricDoseCalculator } from "./components/PediatricDoseCalculator";
 import { MedicineSafeUsageRules } from "./components/MedicineSafeUsageRules";
@@ -112,7 +112,7 @@ const HIGH_SEARCH_TOPICS = [
 ];
 
 export default async function MedicinesDirectoryPage() {
-  const medicines = await getAllMedicinesAction();
+  const medicines = await getAllMedicines();
   const jsonLdData = [
     {
       "@context": "https://schema.org",

@@ -1,0 +1,222 @@
+"use client";
+
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from "react";
+import { Member, Partner } from "@/services/db";
+import { authStore, StaffSessionUser } from "@/services/authStore";
+import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
+import { getPartnerProfileAction } from "@/app/actions/partnerActions";
+import { getCurrentPartnerStaffSessionAction } from "@/app/actions/partnerStaffActions";
+
+export interface SessionContextValue {
+  user: Member | null;
+  partner: Partner | null;
+  staff: StaffSessionUser | null;
+  isImpersonating: boolean;
+  impersonatorAdmin: Member | null;
+  isLoading: boolean;
+  refreshSession: () => Promise<void>;
+  logout: () => Promise<void>;
+  logoutPartner: () => Promise<void>;
+  setUser: (user: Member | null) => void;
+  setPartner: (partner: Partner | null) => void;
+  setStaff: (staff: StaffSessionUser | null) => void;
+}
+
+const SessionContext = createContext<SessionContextValue>({
+  user: null,
+  partner: null,
+  staff: null,
+  isImpersonating: false,
+  impersonatorAdmin: null,
+  isLoading: true,
+  refreshSession: async () => {},
+  logout: async () => {},
+  logoutPartner: async () => {},
+  setUser: () => {},
+  setPartner: () => {},
+  setStaff: () => {},
+});
+
+export interface SessionProviderProps {
+  children: React.ReactNode;
+  initialUser?: Member | null;
+  initialPartner?: Partner | null;
+  initialStaff?: StaffSessionUser | null;
+}
+
+export function SessionProvider({
+  children,
+  initialUser = null,
+  initialPartner = null,
+  initialStaff = null,
+}: SessionProviderProps) {
+  const [user, setUserState] = useState<Member | null>(() => initialUser || authStore.getCurrentUser());
+  const [partner, setPartnerState] = useState<Partner | null>(() => initialPartner || authStore.getCurrentPartner());
+  const [staff, setStaffState] = useState<StaffSessionUser | null>(() => initialStaff || authStore.getCurrentStaff());
+  const [impersonatorAdmin, setImpersonatorAdmin] = useState<Member | null>(() => authStore.getImpersonatorAdmin());
+  const [isImpersonating, setIsImpersonating] = useState<boolean>(() => Boolean(authStore.getImpersonatorAdmin()));
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const setUser = useCallback((newUser: Member | null) => {
+    if (newUser) {
+      authStore.setCurrentUser(newUser);
+    } else {
+      authStore.clearCurrentUser();
+    }
+    setUserState(newUser);
+  }, []);
+
+  const setPartner = useCallback((newPartner: Partner | null) => {
+    if (newPartner) {
+      authStore.setCurrentPartner(newPartner);
+    } else {
+      authStore.clearCurrentPartner();
+    }
+    setPartnerState(newPartner);
+  }, []);
+
+  const setStaff = useCallback((newStaff: StaffSessionUser | null) => {
+    authStore.setCurrentStaff(newStaff);
+    setStaffState(newStaff);
+  }, []);
+
+  const refreshSession = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const [memberRes, partnerRes, staffRes] = await Promise.all([
+        getCurrentSessionMemberAction().catch(() => null),
+        getPartnerProfileAction().catch(() => null),
+        getCurrentPartnerStaffSessionAction().catch(() => null),
+      ]);
+
+      if (memberRes) {
+        setUserState(memberRes);
+        authStore.setCurrentUser(memberRes);
+      } else {
+        setUserState(null);
+      }
+
+      if (partnerRes?.success && partnerRes.partner) {
+        setPartnerState(partnerRes.partner);
+        authStore.setCurrentPartner(partnerRes.partner);
+        if (partnerRes.isImpersonating) {
+          setIsImpersonating(true);
+        }
+      } else {
+        setPartnerState(null);
+      }
+
+      if (staffRes?.isStaff && staffRes.staff) {
+        const staffObj: StaffSessionUser = {
+          id: staffRes.staff.id,
+          name: staffRes.staff.name,
+          deskName: staffRes.staff.deskName,
+          role: staffRes.staff.role || "cashier",
+          username: staffRes.staff.username || "",
+        };
+        setStaffState(staffObj);
+        authStore.setCurrentStaff(staffObj);
+      } else {
+        setStaffState(null);
+      }
+
+      const admin = authStore.getImpersonatorAdmin();
+      setImpersonatorAdmin(admin);
+      setIsImpersonating(Boolean(admin) || Boolean(partnerRes?.isImpersonating));
+    } catch {
+      // Ignore background hydration failures
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    setUserState(null);
+    setPartnerState(null);
+    setStaffState(null);
+    setIsImpersonating(false);
+    setImpersonatorAdmin(null);
+    await authStore.logout();
+  }, []);
+
+  const logoutPartner = useCallback(async () => {
+    setPartnerState(null);
+    setStaffState(null);
+    setIsImpersonating(false);
+    await authStore.logoutPartner();
+  }, []);
+
+  // Listen to external auth-change events
+  useEffect(() => {
+    let isMounted = true;
+    const handleAuthChange = () => {
+      if (!isMounted) return;
+      setUserState(authStore.getCurrentUser());
+      setPartnerState(authStore.getCurrentPartner());
+      setStaffState(authStore.getCurrentStaff());
+      const admin = authStore.getImpersonatorAdmin();
+      setImpersonatorAdmin(admin);
+      setIsImpersonating(Boolean(admin));
+    };
+
+    window.addEventListener("auth-change", handleAuthChange);
+
+    // Initial hydration if session cookie is present
+    if (typeof document !== "undefined" && document.cookie.includes("session=")) {
+      void Promise.resolve().then(() => {
+        if (isMounted) {
+          void refreshSession();
+        }
+      });
+    }
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener("auth-change", handleAuthChange);
+    };
+  }, [refreshSession]);
+
+  const value = useMemo<SessionContextValue>(
+    () => ({
+      user,
+      partner,
+      staff,
+      isImpersonating,
+      impersonatorAdmin,
+      isLoading,
+      refreshSession,
+      logout,
+      logoutPartner,
+      setUser,
+      setPartner,
+      setStaff,
+    }),
+    [
+      user,
+      partner,
+      staff,
+      isImpersonating,
+      impersonatorAdmin,
+      isLoading,
+      refreshSession,
+      logout,
+      logoutPartner,
+      setUser,
+      setPartner,
+      setStaff,
+    ]
+  );
+
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+}
+
+export function useSession(): SessionContextValue {
+  return useContext(SessionContext);
+}

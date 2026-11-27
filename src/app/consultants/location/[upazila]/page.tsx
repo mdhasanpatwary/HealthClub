@@ -11,7 +11,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import DoctorDirectory from "@/components/ui/DoctorDirectory";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctors } from "@/dal/doctorQueries";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
@@ -74,7 +74,7 @@ export default async function UpazilaDoctorLandingPage({ params }: PageProps) {
     notFound();
   }
 
-  const allDoctors = await getDoctorsAction();
+  const allDoctors = await getDoctors();
   const filteredDoctors = allDoctors.filter((doctor) => {
     const resolvedUpazila = doctor.upazila || detectUpazilaFromText(doctor.chamberAddress);
     return resolvedUpazila === seo.id;

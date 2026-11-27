@@ -6,7 +6,7 @@ import DoctorDirectory from "@/components/ui/DoctorDirectory";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
-import { getDoctorsAction } from "@/app/actions/doctorActions";
+import { getDoctors } from "@/dal/doctorQueries";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { isDoctorFridaySpecialist } from "@/lib/doctorChamberUtils";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FridayConsultantsPage() {
-  const allDoctors = await getDoctorsAction();
+  const allDoctors = await getDoctors();
 
   // Precompute Friday specialist count
   const fridayDoctors = allDoctors.filter(isDoctorFridaySpecialist);

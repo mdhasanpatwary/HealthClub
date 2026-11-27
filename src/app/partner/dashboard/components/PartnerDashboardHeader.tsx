@@ -5,7 +5,7 @@ import { Partner } from "@/services/db";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChangePartnerPasswordDialog } from "./ChangePartnerPasswordDialog";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 
 interface PartnerDashboardHeaderProps {
   partner: Partner;
@@ -15,7 +15,8 @@ interface PartnerDashboardHeaderProps {
 }
 
 export function PartnerDashboardHeader({ partner, currentStaff: propStaff, isImpersonating = false, onLogout }: PartnerDashboardHeaderProps) {
-  const currentStaff = propStaff !== undefined ? propStaff : authStore.getCurrentStaff();
+  const { staff } = useSession();
+  const currentStaff = propStaff !== undefined ? propStaff : staff;
 
   const getCategoryLabel = (category: Partner["category"]) => {
     switch (category) {

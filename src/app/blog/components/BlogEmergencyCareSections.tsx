@@ -1,13 +1,11 @@
 import { BlogPost } from "@/types/blog";
 import { PharmacyComparisonTable } from "./PharmacyComparisonTable";
 import { PharmacyReviewCard } from "./PharmacyReviewCard";
-import { PharmacyPriceTable } from "./PharmacyPriceTable";
 import { BloodBankComparisonTable } from "./BloodBankComparisonTable";
 import { BloodBankReviewCard } from "./BloodBankReviewCard";
-import { BloodPriceTable } from "./BloodPriceTable";
 import { AmbulanceComparisonTable } from "./AmbulanceComparisonTable";
 import { AmbulanceReviewCard } from "./AmbulanceReviewCard";
-import { AmbulancePriceTable } from "./AmbulancePriceTable";
+import { ConfigurablePriceTable } from "./ConfigurablePriceTable";
 import { toBanglaNums } from "@/lib/utils";
 
 interface BlogEmergencyCareSectionsProps {
@@ -66,8 +64,11 @@ export function BlogEmergencyCareSections({
 
       {/* Emergency Medicine & Delivery Fee Benchmark Table */}
       {post.pharmacyCarePricingBn && (
-        <PharmacyPriceTable
-          pricingData={post.pharmacyCarePricingBn}
+        <ConfigurablePriceTable
+          specialtyKey="pharmacy"
+          title={post.pharmacyCarePricingBn.titleBn}
+          subtitle={post.pharmacyCarePricingBn.subtitleBn}
+          items={post.pharmacyCarePricingBn.packages}
           pricingNum={pricingNum}
         />
       )}
@@ -110,8 +111,11 @@ export function BlogEmergencyCareSections({
 
       {/* Blood Transfusion & Screening Pricing Benchmark Table */}
       {post.bloodCarePricingBn && (
-        <BloodPriceTable
-          pricingData={post.bloodCarePricingBn}
+        <ConfigurablePriceTable
+          specialtyKey="blood"
+          title={post.bloodCarePricingBn.titleBn}
+          subtitle={post.bloodCarePricingBn.subtitleBn}
+          items={post.bloodCarePricingBn.packages}
           pricingNum={pricingNum}
         />
       )}
@@ -154,8 +158,11 @@ export function BlogEmergencyCareSections({
 
       {/* Ambulance Fares & Oxygen Cylinder Price Benchmark Table */}
       {post.ambulanceCarePricingBn && (
-        <AmbulancePriceTable
-          pricingData={post.ambulanceCarePricingBn}
+        <ConfigurablePriceTable
+          specialtyKey="ambulance"
+          title={post.ambulanceCarePricingBn.titleBn}
+          subtitle={post.ambulanceCarePricingBn.subtitleBn}
+          items={post.ambulanceCarePricingBn.packages}
           pricingNum={pricingNum}
         />
       )}

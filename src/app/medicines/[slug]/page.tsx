@@ -2,10 +2,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import {
-  getAllMedicineSlugsAction,
-  getMedicineBySlugAction,
-  getRelatedMedicinesAction,
-} from "@/app/actions/medicineActions";
+  getAllMedicineSlugs,
+  getMedicineBySlug,
+  getRelatedMedicines,
+} from "@/dal/medicineQueries";
 import { resolveCanonicalMedicineSlug, MEDICINE_SLUG_ALIASES } from "@/data/medicineSlugAliases";
 import { fitMetaDescription, fitMetaTitle } from "@/lib/seo/serpSnippetsHelper";
 import { MedicineSafetyAlert } from "../components/MedicineSafetyAlert";
@@ -34,7 +34,7 @@ export const revalidate = false;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const slugs = await getAllMedicineSlugsAction();
+  const slugs = await getAllMedicineSlugs();
   const slugSet = new Set<string>(slugs);
 
   for (const [alias, target] of Object.entries(MEDICINE_SLUG_ALIASES)) {
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: MedicinePageProps) {
   const { slug } = await params;
   const canonicalSlug = resolveCanonicalMedicineSlug(slug);
   const targetSlug = canonicalSlug || slug;
-  const medicine = await getMedicineBySlugAction(targetSlug);
+  const medicine = await getMedicineBySlug(targetSlug);
   if (!medicine) notFound();
 
   const primaryBrandBn = medicine.brandNamesBn[0]?.split("(")[0]?.trim() || medicine.genericNameBn.split("(")[0]?.trim();
@@ -134,10 +134,10 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
     permanentRedirect(`/medicines/${canonicalSlug}`);
   }
 
-  const medicine = await getMedicineBySlugAction(slug);
+  const medicine = await getMedicineBySlug(slug);
   if (!medicine) notFound();
 
-  const relatedMedicines = await getRelatedMedicinesAction(medicine.slug, medicine.category, 3);
+  const relatedMedicines = await getRelatedMedicines(medicine.slug, medicine.category, 3);
 
   const jsonLdData = [
     {

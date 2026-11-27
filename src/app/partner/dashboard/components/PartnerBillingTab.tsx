@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Camera, Search } from "lucide-react";
 import { Partner, Transaction } from "@/services/db";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
@@ -233,7 +233,8 @@ export function PartnerBillingTab({
     handleVerifyDirect(memberId);
   };
 
-  const currentStaff = typeof window !== "undefined" ? authStore.getCurrentStaff() : null;
+  const { staff } = useSession();
+  const currentStaff = staff;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
