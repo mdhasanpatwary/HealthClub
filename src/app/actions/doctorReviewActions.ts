@@ -151,6 +151,7 @@ export async function submitDoctorReviewAction(
 
     const existingReview = await prisma.review.findFirst({
       where: { memberId: memberIdToUse, doctorId },
+      select: { id: true },
     });
 
     const status: ReviewStatus = isAdmin ? "approved" : "pending";

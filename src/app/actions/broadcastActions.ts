@@ -6,7 +6,6 @@ import { logger } from "@/lib/logger";
 import { revalidatePath } from "next/cache";
 import { sendBroadcastEmail, sendBulkBroadcastEmails } from "@/lib/mail";
 import { sendSms, sendBulkSms } from "@/lib/sms";
-import { BloodDonor } from "@/data/emergencyData";
 import { hasAdminPermission } from "@/lib/permissions";
 
 export type BroadcastAudienceType =
@@ -71,34 +70,13 @@ async function verifyAdmin(): Promise<boolean> {
 /**
  * Loads emergency donors from relational table or falls back to initial list.
  */
-async function getBloodDonorsList(): Promise<BloodDonor[]> {
+async function getBloodDonorsList(): Promise<Array<{ id: string; name: string; phone: string }>> {
   try {
-    const rows = await prisma.bloodDonor.findMany({
+    return await prisma.bloodDonor.findMany({
       where: { status: "approved" },
       orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        name: true,
-        bloodGroup: true,
-        upazila: true,
-        phone: true,
-        lastDonated: true,
-        isAvailable: true,
-        status: true,
-        createdAt: true,
-      },
+      select: { id: true, name: true, phone: true },
     });
-    return rows.map((r) => ({
-      id: r.id,
-      name: r.name,
-      bloodGroup: r.bloodGroup as BloodDonor["bloodGroup"],
-      upazila: r.upazila,
-      phone: r.phone,
-      lastDonated: r.lastDonated,
-      isAvailable: r.isAvailable,
-      status: r.status as BloodDonor["status"],
-      createdAt: r.createdAt.toISOString(),
-    }));
   } catch (err) {
     logger.error("Error reading emergency donors for broadcast:", err);
     return [];
@@ -122,21 +100,21 @@ export async function getBroadcastAudienceCountsAction(): Promise<BroadcastAudie
   }
 
   try {
-    const [allMembersCount, activeMembersCount, partnersCount] = await Promise.all([
+    const [allMembersCount, activeMembersCount, partnersCount, bloodDonorsCount] = await Promise.all([
       prisma.member.count(),
       prisma.member.count({ where: { status: "active" } }),
       prisma.partner.count(),
+      prisma.bloodDonor.count({ where: { status: "approved" } }),
     ]);
 
-    const donors = await getBloodDonorsList();
     const inactiveMembersCount = Math.max(0, allMembersCount - activeMembersCount);
-    const totalUniqueUsers = allMembersCount + partnersCount + donors.length;
+    const totalUniqueUsers = allMembersCount + partnersCount + bloodDonorsCount;
 
     return {
       allMembers: allMembersCount,
       activeMembers: activeMembersCount,
       inactiveMembers: inactiveMembersCount,
-      bloodDonors: donors.length,
+      bloodDonors: bloodDonorsCount,
       partners: partnersCount,
       totalUniqueUsers,
     };
@@ -243,11 +221,13 @@ export async function sendBroadcastCampaignAction(
     id: string;
     name: string;
     email?: string | null;
-    phone: string;
+    phone?: string;
     type: "member" | "partner" | "donor";
   }
 
   const recipients: Recipient[] = [];
+  const needEmail = input.channels.includes("email");
+  const needSms = input.channels.includes("sms");
 
   try {
     if (
@@ -263,39 +243,53 @@ export async function sendBroadcastCampaignAction(
           ? { status: { not: "active" } }
           : {};
 
+      const memberSelect: { id: true; name: true; email?: true; phone?: true } = {
+        id: true,
+        name: true,
+      };
+      if (needEmail) memberSelect.email = true;
+      if (needSms) memberSelect.phone = true;
+
       const members = await prisma.member.findMany({
         where: whereClause,
-        select: { id: true, name: true, email: true, phone: true },
+        select: memberSelect,
       });
 
       members.forEach((m) => {
         recipients.push({
           id: m.id,
           name: m.name,
-          email: m.email,
+          email: m.email || null,
           phone: m.phone,
           type: "member",
         });
       });
     }
 
-    if (input.audience === "partners" || input.audience === "all_users") {
+    if ((input.audience === "partners" || input.audience === "all_users") && (needEmail || needSms)) {
+      const partnerSelect: { id: true; name: true; email?: true; phone?: true } = {
+        id: true,
+        name: true,
+      };
+      if (needEmail) partnerSelect.email = true;
+      if (needSms) partnerSelect.phone = true;
+
       const partners = await prisma.partner.findMany({
-        select: { id: true, name: true, email: true, phone: true },
+        select: partnerSelect,
       });
 
       partners.forEach((p) => {
         recipients.push({
           id: p.id,
           name: p.name,
-          email: p.email,
+          email: p.email || null,
           phone: p.phone,
           type: "partner",
         });
       });
     }
 
-    if (input.audience === "blood_donors" || input.audience === "all_users") {
+    if ((input.audience === "blood_donors" || input.audience === "all_users") && needSms) {
       const donors = await getBloodDonorsList();
       donors.forEach((d) => {
         recipients.push({
@@ -308,12 +302,13 @@ export async function sendBroadcastCampaignAction(
       });
     }
 
-    // Deduplicate by phone
-    const seenPhones = new Set<string>();
+    // Deduplicate recipients
+    const seen = new Set<string>();
     const uniqueRecipients: Recipient[] = [];
     for (const r of recipients) {
-      if (!seenPhones.has(r.phone)) {
-        seenPhones.add(r.phone);
+      const dedupeKey = needSms ? r.phone : (r.email || r.id);
+      if (dedupeKey && !seen.has(dedupeKey)) {
+        seen.add(dedupeKey);
         uniqueRecipients.push(r);
       }
     }
@@ -343,7 +338,7 @@ export async function sendBroadcastCampaignAction(
 
     // 4. Dispatch SMS Channel
     if (input.channels.includes("sms")) {
-      const phones = uniqueRecipients.map((r) => r.phone).filter(Boolean);
+      const phones = uniqueRecipients.map((r) => r.phone).filter((p): p is string => Boolean(p));
       if (phones.length > 0) {
         const smsText = `${input.title}\n\n${input.message}${input.actionUrl ? `\nবিস্তারিত: ${input.actionUrl}` : ""}`;
         const smsResult = await sendBulkSms(phones, smsText);

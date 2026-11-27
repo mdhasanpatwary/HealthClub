@@ -27,6 +27,28 @@ const DAYS_META = [
   { dayIndex: 6, dayNameBn: "শনিবার", dayNameEn: "Saturday" },
 ];
 
+interface OverallSummaryRow {
+  total_patients_served: bigint | number;
+  unique_patients_count: bigint | number;
+  total_gross_billed: bigint | number;
+  total_discount_dispensed: bigint | number;
+}
+
+interface MonthlyAggRow {
+  month_key: string;
+  patient_count: bigint | number;
+  unique_patients: bigint | number;
+  total_amount: bigint | number;
+  total_discount: bigint | number;
+}
+
+interface DayAggRow {
+  day_index: number;
+  tx_count: bigint | number;
+  total_amount: bigint | number;
+  total_discount: bigint | number;
+}
+
 export async function getPartnerAnalyticsAction(): Promise<{
   success: boolean;
   data?: PartnerAnalyticsData;
@@ -46,56 +68,6 @@ export async function getPartnerAnalyticsAction(): Promise<{
     const currentMonth = now.getMonth(); // 0-indexed
     const twelveMonthsAgo = new Date(currentYear, currentMonth - 11, 1, 0, 0, 0, 0);
 
-    const [overallAgg, uniqueMembers, rawTransactions] = await Promise.all([
-      prisma.transaction.aggregate({
-        where: { partnerId },
-        _sum: { amount: true, saved: true },
-        _count: { id: true },
-      }),
-      prisma.transaction.groupBy({
-        by: ["memberId"],
-        where: { partnerId },
-      }),
-      prisma.transaction.findMany({
-        where: {
-          partnerId,
-          date: { gte: twelveMonthsAgo },
-        },
-        orderBy: { date: "desc" },
-        select: TRANSACTION_SELECT_FIELDS,
-      }),
-    ]);
-
-    const transactions = rawTransactions.map(mapPrismaTransaction);
-
-    const totalPatientsServed = overallAgg._count.id;
-    const uniquePatientsCount = uniqueMembers.length;
-    const totalGrossBilled = overallAgg._sum.amount || 0;
-    const totalDiscountDispensed = overallAgg._sum.saved || 0;
-
-    // Day of week buckets (0-6)
-    const dayBuckets: { [key: number]: { count: number; totalAmount: number; totalDiscount: number } } = {
-      0: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      1: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      2: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      3: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      4: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      5: { count: 0, totalAmount: 0, totalDiscount: 0 },
-      6: { count: 0, totalAmount: 0, totalDiscount: 0 },
-    };
-
-    // Monthly groups
-    const monthGroups: {
-      [key: string]: {
-        year: number;
-        month: number;
-        transactions: typeof transactions;
-        members: Set<string>;
-        gross: number;
-        saved: number;
-      };
-    } = {};
-
     const prevMonthDate = new Date(currentYear, currentMonth - 1, 1);
     const prevYear = prevMonthDate.getFullYear();
     const prevMonth = prevMonthDate.getMonth();
@@ -103,43 +75,66 @@ export async function getPartnerAnalyticsAction(): Promise<{
     const currentMonthKey = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}`;
     const prevMonthKey = `${prevYear}-${String(prevMonth + 1).padStart(2, "0")}`;
 
-    for (const tx of transactions) {
-      const txDate = new Date(tx.date);
-      const dayIdx = txDate.getDay();
-      if (dayBuckets[dayIdx]) {
-        dayBuckets[dayIdx].count += 1;
-        dayBuckets[dayIdx].totalAmount += tx.amount;
-        dayBuckets[dayIdx].totalDiscount += tx.saved;
-      }
+    // Concurrently execute lean SQL pushdown aggregations to eliminate full-table data transfer
+    const [overallSummaryRows, monthlyAggRows, dayAggRows] = await Promise.all([
+      prisma.$queryRaw<OverallSummaryRow[]>`
+        SELECT
+          COUNT(*)::bigint AS total_patients_served,
+          COUNT(DISTINCT member_id)::bigint AS unique_patients_count,
+          COALESCE(SUM(amount), 0)::bigint AS total_gross_billed,
+          COALESCE(SUM(saved), 0)::bigint AS total_discount_dispensed
+        FROM transactions
+        WHERE partner_id = ${partnerId}
+      `,
+      prisma.$queryRaw<MonthlyAggRow[]>`
+        SELECT
+          TO_CHAR(date AT TIME ZONE 'Asia/Dhaka', 'YYYY-MM') AS month_key,
+          COUNT(*)::bigint AS patient_count,
+          COUNT(DISTINCT member_id)::bigint AS unique_patients,
+          COALESCE(SUM(amount), 0)::bigint AS total_amount,
+          COALESCE(SUM(saved), 0)::bigint AS total_discount
+        FROM transactions
+        WHERE partner_id = ${partnerId}
+          AND date >= ${twelveMonthsAgo}
+        GROUP BY TO_CHAR(date AT TIME ZONE 'Asia/Dhaka', 'YYYY-MM')
+        ORDER BY month_key ASC
+      `,
+      prisma.$queryRaw<DayAggRow[]>`
+        SELECT
+          EXTRACT(DOW FROM date AT TIME ZONE 'Asia/Dhaka')::int AS day_index,
+          COUNT(*)::bigint AS tx_count,
+          COALESCE(SUM(amount), 0)::bigint AS total_amount,
+          COALESCE(SUM(saved), 0)::bigint AS total_discount
+        FROM transactions
+        WHERE partner_id = ${partnerId}
+          AND date >= ${twelveMonthsAgo}
+        GROUP BY EXTRACT(DOW FROM date AT TIME ZONE 'Asia/Dhaka')
+        ORDER BY day_index ASC
+      `,
+    ]);
 
-      const txYear = txDate.getFullYear();
-      const txMonth = txDate.getMonth();
-      const monthKey = `${txYear}-${String(txMonth + 1).padStart(2, "0")}`;
-
-      if (!monthGroups[monthKey]) {
-        monthGroups[monthKey] = {
-          year: txYear,
-          month: txMonth,
-          transactions: [],
-          members: new Set(),
-          gross: 0,
-          saved: 0,
-        };
-      }
-
-      monthGroups[monthKey].transactions.push(tx);
-      monthGroups[monthKey].members.add(tx.memberId);
-      monthGroups[monthKey].gross += tx.amount;
-      monthGroups[monthKey].saved += tx.saved;
-    }
+    const summary = overallSummaryRows[0];
+    const totalPatientsServed = Number(summary?.total_patients_served ?? 0);
+    const uniquePatientsCount = Number(summary?.unique_patients_count ?? 0);
+    const totalGrossBilled = Number(summary?.total_gross_billed ?? 0);
+    const totalDiscountDispensed = Number(summary?.total_discount_dispensed ?? 0);
 
     const netPatientPaid = totalGrossBilled - totalDiscountDispensed;
     const averageDiscountPerPatient =
       totalPatientsServed > 0 ? Math.round(totalDiscountDispensed / totalPatientsServed) : 0;
 
-    // Day distributions
+    // Day of week buckets (0-6)
+    const dayMap = new Map<number, { count: number; totalAmount: number; totalDiscount: number }>();
+    for (const row of dayAggRows) {
+      dayMap.set(Number(row.day_index), {
+        count: Number(row.tx_count ?? 0),
+        totalAmount: Number(row.total_amount ?? 0),
+        totalDiscount: Number(row.total_discount ?? 0),
+      });
+    }
+
     const dayDistributions: DayDistribution[] = DAYS_META.map((meta) => {
-      const bucket = dayBuckets[meta.dayIndex];
+      const bucket = dayMap.get(meta.dayIndex) || { count: 0, totalAmount: 0, totalDiscount: 0 };
       const percentage =
         totalPatientsServed > 0 ? Math.round((bucket.count / totalPatientsServed) * 100) : 0;
       return {
@@ -161,10 +156,34 @@ export async function getPartnerAnalyticsAction(): Promise<{
       }
     }
 
-    // Monthly trends (Last 6 to 12 months in chronological order)
+    // Monthly groups from SQL aggregate rows
+    const monthGroups: Record<
+      string,
+      {
+        year: number;
+        month: number;
+        patientCount: number;
+        uniquePatients: number;
+        gross: number;
+        saved: number;
+      }
+    > = {};
+
+    for (const row of monthlyAggRows) {
+      const parts = row.month_key.split("-");
+      const txYear = parseInt(parts[0], 10);
+      const txMonth = parseInt(parts[1], 10) - 1;
+      monthGroups[row.month_key] = {
+        year: txYear,
+        month: txMonth,
+        patientCount: Number(row.patient_count ?? 0),
+        uniquePatients: Number(row.unique_patients ?? 0),
+        gross: Number(row.total_amount ?? 0),
+        saved: Number(row.total_discount ?? 0),
+      };
+    }
+
     const sortedMonthKeys = Object.keys(monthGroups).sort();
-    
-    // Ensure at least current and recent months exist even if 0 transactions
     const trendKeys = [...sortedMonthKeys];
     if (!trendKeys.includes(currentMonthKey)) {
       trendKeys.push(currentMonthKey);
@@ -177,8 +196,8 @@ export async function getPartnerAnalyticsAction(): Promise<{
       const m = parseInt(parts[1], 10) - 1;
       const group = monthGroups[key];
 
-      const patientCount = group ? group.transactions.length : 0;
-      const uniquePatients = group ? group.members.size : 0;
+      const patientCount = group ? group.patientCount : 0;
+      const uniquePatients = group ? group.uniquePatients : 0;
       const totalAmount = group ? group.gross : 0;
       const totalDiscount = group ? group.saved : 0;
 
@@ -194,8 +213,8 @@ export async function getPartnerAnalyticsAction(): Promise<{
       };
     });
 
-    // Settlement statements (Descending order - most recent first)
-    const settlementStatements: MonthlySettlementStatement[] = sortedMonthKeys
+    // Settlement statements (Descending order - most recent first; transactions loaded on-demand)
+    const settlementStatements: MonthlySettlementStatement[] = [...sortedMonthKeys]
       .reverse()
       .map((key) => {
         const group = monthGroups[key];
@@ -208,13 +227,13 @@ export async function getPartnerAnalyticsAction(): Promise<{
           monthLabelEn: `${EN_MONTHS[m]} ${y}`,
           year: y,
           month: m + 1,
-          totalTransactions: group.transactions.length,
-          uniquePatients: group.members.size,
+          totalTransactions: group.patientCount,
+          uniquePatients: group.uniquePatients,
           grossAmount: group.gross,
           totalDiscountDispensed: group.saved,
           netPatientPaid: group.gross - group.saved,
           status: "settled",
-          transactions: group.transactions,
+          transactions: [],
         };
       });
 
@@ -228,9 +247,9 @@ export async function getPartnerAnalyticsAction(): Promise<{
       totalDiscountDispensed,
       netPatientPaid,
       averageDiscountPerPatient,
-      currentMonthPatients: currentMonthGroup ? currentMonthGroup.transactions.length : 0,
+      currentMonthPatients: currentMonthGroup ? currentMonthGroup.patientCount : 0,
       currentMonthDiscount: currentMonthGroup ? currentMonthGroup.saved : 0,
-      lastMonthPatients: prevMonthGroup ? prevMonthGroup.transactions.length : 0,
+      lastMonthPatients: prevMonthGroup ? prevMonthGroup.patientCount : 0,
       lastMonthDiscount: prevMonthGroup ? prevMonthGroup.saved : 0,
       peakVisitingDay: {
         dayNameBn: peakDay.count > 0 ? peakDay.dayNameBn : "তথ্য নেই",

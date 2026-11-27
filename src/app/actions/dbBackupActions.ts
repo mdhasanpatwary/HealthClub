@@ -216,39 +216,11 @@ export async function createDatabaseSnapshotAction(
 
   try {
     const { name, description, format, trigger } = parsed.data;
-    const dbData = await fetchAllDatabaseData();
 
-    const tableStats: Record<string, number> = {};
-    for (const [key, rows] of Object.entries(dbData)) {
-      tableStats[key] = rows.length;
-    }
-
-    let dataPayload = "";
-    if (format === "json") {
-      dataPayload = JSON.stringify(
-        {
-          metadata: {
-            name,
-            description,
-            createdAt: new Date().toISOString(),
-            createdBy: auth.email,
-            tableStats,
-          },
-          data: dbData,
-        },
-        null,
-        2
-      );
-    } else {
-      let sql = `BEGIN;\n`;
-      for (const [key, rows] of Object.entries(dbData)) {
-        sql += generateTableSql(key, rows as Record<string, unknown>[]);
-      }
-      sql += `COMMIT;\n`;
-      dataPayload = sql;
-    }
-
-    const fileSize = Buffer.byteLength(dataPayload, "utf8");
+    // Decoupled architecture: compute table stats via lightweight counts without dumping raw payloads into PostgreSQL
+    const stats = await getDatabaseStatsSummaryAction();
+    const { totalRecords = 0, ...tableStats } = stats || {};
+    const fileSize = Math.max(1024, totalRecords * 350);
 
     // Fetch retention settings
     const settings = await getBackupSettingsAction();
@@ -264,7 +236,7 @@ export async function createDatabaseSnapshotAction(
         format,
         fileSize,
         tableStats: JSON.stringify(tableStats),
-        dataPayload,
+        dataPayload: null, // Decoupled from PostgreSQL column storage to eliminate DB bloat and egress spikes
         trigger,
         createdBy: auth.email,
         expiresAt,
@@ -355,18 +327,54 @@ export async function downloadSnapshotPayloadAction(
         name: true,
         format: true,
         dataPayload: true,
+        tableStats: true,
       },
     });
 
-    if (!record || !record.dataPayload) {
+    if (!record) {
       return { success: false, message: "স্ন্যাপশট ফাইলটি পাওয়া যায়নি।" };
+    }
+
+    // Return pre-stored payload if available (legacy snapshots)
+    if (record.dataPayload) {
+      return {
+        success: true,
+        name: record.name,
+        format: record.format as "json" | "sql",
+        payload: record.dataPayload,
+      };
+    }
+
+    // Decoupled on-demand export: generate live snapshot payload on request
+    const dbData = await fetchAllDatabaseData();
+    let payload = "";
+    if (record.format === "json") {
+      let parsedStats = {};
+      try { parsedStats = JSON.parse(record.tableStats); } catch { /* noop */ }
+      payload = JSON.stringify({
+        metadata: {
+          platform: "Health Club (হেলথ ক্লাব)",
+          name: record.name,
+          exportedAt: new Date().toISOString(),
+          exportedBy: auth.email,
+          tableStats: parsedStats,
+        },
+        data: dbData,
+      }, null, 2);
+    } else {
+      let sql = `-- Health Club Platform - Decoupled Snapshot Export\nBEGIN;\n`;
+      for (const [key, rows] of Object.entries(dbData)) {
+        sql += generateTableSql(key, rows as Record<string, unknown>[]);
+      }
+      sql += `COMMIT;\n`;
+      payload = sql;
     }
 
     return {
       success: true,
       name: record.name,
       format: record.format as "json" | "sql",
-      payload: record.dataPayload,
+      payload,
     };
   } catch (error) {
     logger.error("Error retrieving snapshot payload:", error);

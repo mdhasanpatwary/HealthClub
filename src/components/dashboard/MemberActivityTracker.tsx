@@ -12,6 +12,10 @@ export function MemberActivityTracker() {
 
   useEffect(() => {
     const triggerTouch = () => {
+      // Abort heartbeat when tab is hidden to prevent unnecessary background DB writes
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+        return;
+      }
       const now = Date.now();
       // Client-side debounce to prevent redundant network invocations (minimum 60s)
       if (now - lastTouchRef.current < 60_000) {

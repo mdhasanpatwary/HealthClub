@@ -351,16 +351,16 @@ export async function getMedicineBySlugAction(
 }
 
 /**
- * Internal cached helper for related medicine items.
+ * Internal cached helper for related medicine items (lean card projection).
  */
 const fetchCachedRelatedMedicines = async (
   currentSlug: string,
   category?: string,
   count: number = 3
-): Promise<MedicineGuideItem[]> =>
+): Promise<MedicineCardItem[]> =>
   withMemoryCache(
-    `related-medicines-v3-${currentSlug}-${category || "all"}-${count}`,
-    async (): Promise<MedicineGuideItem[]> => {
+    `related-medicines-v4-${currentSlug}-${category || "all"}-${count}`,
+    async (): Promise<MedicineCardItem[]> => {
       try {
         const records = await prisma.medicine.findMany({
           where: {
@@ -368,7 +368,7 @@ const fetchCachedRelatedMedicines = async (
             slug: { not: currentSlug },
             ...(category ? { category } : {}),
           },
-          select: MEDICINE_FULL_SELECT_FIELDS,
+          select: MEDICINE_CARD_SELECT_FIELDS,
           take: count,
           orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
         });
@@ -381,7 +381,7 @@ const fetchCachedRelatedMedicines = async (
               isActive: true,
               slug: { notIn: existingSlugs },
             },
-            select: MEDICINE_FULL_SELECT_FIELDS,
+            select: MEDICINE_CARD_SELECT_FIELDS,
             take: needed,
             orderBy: [{ order: "asc" }, { genericNameEn: "asc" }],
           });
@@ -389,7 +389,7 @@ const fetchCachedRelatedMedicines = async (
         }
 
         if (records.length > 0) {
-          return records.map(formatMedicineFromDb);
+          return records.map(formatMedicineCardFromDb);
         }
       } catch (error) {
         logger.error("[MedicineActions] Failed to fetch related medicines:", error);
@@ -405,7 +405,7 @@ const fetchCachedRelatedMedicines = async (
         const remaining = fallback.filter((m) => !existingSlugs.has(m.slug)).slice(0, needed);
         related.push(...remaining);
       }
-      return related;
+      return related.map(formatMedicineCardFromDb);
     },
     { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
   );
@@ -417,6 +417,6 @@ export async function getRelatedMedicinesAction(
   currentSlug: string,
   category?: string,
   count: number = 3
-): Promise<MedicineGuideItem[]> {
+): Promise<MedicineCardItem[]> {
   return fetchCachedRelatedMedicines(currentSlug, category, count);
 }

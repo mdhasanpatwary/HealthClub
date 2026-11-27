@@ -9,6 +9,7 @@ import { MonthlySettlementStatement } from "@/types/partnerAnalytics";
 import { Partner } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
 import { exportPartnerSettlementCsv } from "@/lib/exportUtils";
+import { getPartnerMonthlyTransactionsAction } from "@/app/actions/partnerAnalyticsActions";
 import { PartnerSettlementPrintModal } from "./PartnerSettlementPrintModal";
 import {
   FileText,
@@ -18,6 +19,7 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -32,6 +34,7 @@ export function PartnerSettlementStatementsTable({
 }: PartnerSettlementStatementsTableProps) {
   const [selectedStatement, setSelectedStatement] = useState<MonthlySettlementStatement | null>(null);
   const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [loadingMonthKey, setLoadingMonthKey] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 6;
 
@@ -41,14 +44,45 @@ export function PartnerSettlementStatementsTable({
     currentPage * pageSize
   );
 
-  const handleOpenPrint = (statement: MonthlySettlementStatement) => {
-    setSelectedStatement(statement);
+  const ensureStatementTransactions = async (
+    statement: MonthlySettlementStatement
+  ): Promise<MonthlySettlementStatement> => {
+    if (statement.transactions && statement.transactions.length > 0) {
+      return statement;
+    }
+
+    setLoadingMonthKey(statement.monthKey);
+    try {
+      const res = await getPartnerMonthlyTransactionsAction({
+        monthKey: statement.monthKey,
+        pageSize: 1000,
+      });
+
+      if (res.success && res.transactions) {
+        return {
+          ...statement,
+          transactions: res.transactions,
+        };
+      }
+    } catch {
+      toast.error("মাসিক ট্রানজেকশন তালিকা লোড করতে সমস্যা হয়েছে।");
+    } finally {
+      setLoadingMonthKey(null);
+    }
+
+    return statement;
+  };
+
+  const handleOpenPrint = async (statement: MonthlySettlementStatement) => {
+    const fullStatement = await ensureStatementTransactions(statement);
+    setSelectedStatement(fullStatement);
     setPrintModalOpen(true);
   };
 
-  const handleExportCsv = (statement: MonthlySettlementStatement) => {
+  const handleExportCsv = async (statement: MonthlySettlementStatement) => {
     try {
-      const exported = exportPartnerSettlementCsv(statement, partner.name);
+      const fullStatement = await ensureStatementTransactions(statement);
+      const exported = exportPartnerSettlementCsv(fullStatement, partner.name);
       if (!exported) return;
       toast.success(
         `${statement.monthLabelBn} এর সেটেলমেন্ট CSV ডাউনলোড সফল হয়েছে!`
@@ -163,22 +197,32 @@ export function PartnerSettlementStatementsTable({
                           <Button
                             variant="outline"
                             size="sm"
+                            disabled={loadingMonthKey === st.monthKey}
                             onClick={() => handleExportCsv(st)}
                             title="CSV ডাউনলোড করুন"
                             className="h-8 px-2.5 text-xs font-semibold rounded-xl border-border/80 text-muted-foreground hover:text-foreground cursor-pointer gap-1"
                           >
-                            <Download className="h-3.5 w-3.5" />
+                            {loadingMonthKey === st.monthKey ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Download className="h-3.5 w-3.5" />
+                            )}
                             <span className="hidden md:inline">CSV</span>
                           </Button>
 
                           <Button
                             variant="default"
                             size="sm"
+                            disabled={loadingMonthKey === st.monthKey}
                             onClick={() => handleOpenPrint(st)}
                             title="স্টেটমেন্ট প্রিন্ট বা PDF হিসেবে সেভ করুন"
                             className="h-8 px-2.5 text-xs font-semibold rounded-xl bg-primary hover:bg-primary/90 text-white cursor-pointer gap-1 shadow-xs"
                           >
-                            <Printer className="h-3.5 w-3.5" />
+                            {loadingMonthKey === st.monthKey ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Printer className="h-3.5 w-3.5" />
+                            )}
                             <span className="hidden md:inline">স্টেটমেন্ট</span>
                           </Button>
                         </div>

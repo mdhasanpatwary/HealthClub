@@ -20,6 +20,25 @@ import { KNOWN_PARTNER_ALIASES } from "@/data/partnerSlugAliases";
 import { generatePartnerSlug } from "@/lib/slugify";
 
 
+const getCachedActivePartnersSlugLookup = async (): Promise<
+  Array<{ id: string; slug: string | null; name: string; category: string }>
+> =>
+  withMemoryCache(
+    "active-partners-slug-map-v1",
+    async () => {
+      try {
+        return await prisma.partner.findMany({
+          where: { isPartner: true },
+          select: { id: true, slug: true, name: true, category: true },
+        });
+      } catch (err) {
+        logger.error("Error fetching active partners lookup:", err);
+        return [];
+      }
+    },
+    { ttlMs: 15 * 60 * 1000, tags: [PARTNERS_TAG] }
+  );
+
 /**
  * Cached single partner query at the Edge / Next.js Data Cache.
  * Prevents repeat PostgreSQL queries on partner profile routes.
@@ -80,12 +99,9 @@ const fetchDbPartnerByIdOrSlug = (idOrSlug: string) =>
         select: PARTNER_FULL_SELECT_FIELDS,
       });
 
-      // 2. Fallback: if not found by stored slug/id, scan active partners with lean projection and match on formatted slug
+      // 2. Fallback: if not found by stored slug/id, scan cached active partners with lean projection and match on formatted slug
       if (!p) {
-        const allPartners = await prisma.partner.findMany({
-          where: { isPartner: true },
-          select: { id: true, slug: true, name: true, category: true },
-        });
+        const allPartners = await getCachedActivePartnersSlugLookup();
 
         const matched = allPartners.find((item) => {
           const generatedSlug = generatePartnerSlug(item.name, item.category);

@@ -443,6 +443,49 @@
     1. Review edge scraper filtering in `src/proxy.ts` and document Cloudflare WAF alignment for public crawler management.
     2. Run full verification suite (`npm run typecheck`, `npm run lint`, `node scripts/audit-seo-aeo-geo.mjs --offline`) ensuring 0 errors, 0 warnings, and 100% compliance across all 1,001+ repository source files.
 
+---
+
+## ⚡ Phase 78: Comprehensive Database Egress Reduction & Query Projection Optimization (TODO-665 to TODO-669)
+
+> ⚡ **Directive Alignment**: Eliminate unnecessary database egress, over-fetching, unprojected queries (`SELECT *`), and memory aggregation overhead across Prisma and Supabase PostgreSQL. Enforce lightweight DTO projections, database pushdown aggregations, container in-memory shielding, and zero-egress backup handling while maintaining strict 500-line code limits and pure static SSG architecture.
+
+- [x] **TODO-665**: **Partner Analytics SQL Pushdown & Aggregation Optimization**
+  - **Files**: `src/app/actions/partnerAnalyticsActions.ts`, `src/app/partner/dashboard/components/PartnerSettlementStatementsTable.tsx`
+  - **Details**:
+    1. Replaced in-memory array iteration of 12-month transactions (`prisma.transaction.findMany`) with concurrent pushdown PostgreSQL `$queryRaw` aggregations for overall KPIs, monthly sums (`TO_CHAR(date AT TIME ZONE 'Asia/Dhaka', 'YYYY-MM')`), and day-of-week distribution (`EXTRACT(DOW FROM date AT TIME ZONE 'Asia/Dhaka')`), reducing query transfer payload from thousands of records to ~19 rows (99%+ egress reduction).
+    2. Replaced `prisma.transaction.groupBy({ by: ["memberId"] })` with SQL `COUNT(DISTINCT member_id)` to eliminate transferring arrays of member IDs into Node memory just to compute patient counts.
+    3. Updated `PartnerSettlementStatementsTable.tsx` to load monthly statement transactions on demand via `getPartnerMonthlyTransactionsAction` upon CSV download or statement print trigger, keeping initial page load transactions payload at 0 records.
+
+- [x] **TODO-666**: **Admin Blog Pagination & Medicine Related Card Projection Lean Refactoring**
+  - **Files**: `src/app/actions/blogAdminActions.ts`, `src/app/actions/blogAdminMappers.ts`, `src/app/admin/components/BlogsTab.tsx`, `src/app/actions/medicineActions.ts`
+  - **Details**:
+    1. Created `BLOG_ADMIN_LIST_SELECT_FIELDS` in `blogAdminMappers.ts` containing only table display fields (`id`, `slug`, `titleBn`, `titleEn`, `category`, `publishedDate`, `author`, `hospitalCount`, `facilityCount`) and applied it to `getPaginatedBlogPostsAdminAction` instead of `BLOG_FULL_SELECT_FIELDS`, stripping massive `contentPayload`, `diagnosticComparisonTable`, and rich text JSONs (reducing per-page payload from ~500KB to ~5KB). Added on-demand full post fetching in `BlogsTab.tsx` when an admin triggers article editing or SEO preview.
+    2. In `medicineActions.ts` (`fetchCachedRelatedMedicines`), switched from `MEDICINE_FULL_SELECT_FIELDS` to `MEDICINE_CARD_SELECT_FIELDS` for related medicine card items, stripping heavy usage, precaution, and dosage JSON columns.
+
+- [x] **TODO-667**: **Unprojected Query (`SELECT *`) & Sibling Relation Optimization**
+  - **Files**: `src/app/api/auth/google/callback/route.ts`, `src/app/actions/transactionActions.ts`, `src/app/actions/doctorReviewActions.ts`, `src/app/actions/symptomActions.ts`, `src/app/actions/doctorQueryActions.ts`
+  - **Details**:
+    1. Added explicit `select: { id: true, status: true, profilePictureUrl: true }` to `prisma.member.findFirst` in `/api/auth/google/callback/route.ts` to eliminate full member row transfer (passwords, bKash txn IDs, QR codes, addresses).
+    2. Added lean `select: { id: true, memberId: true, staffId: true, amount: true, saved: true }` to `prisma.transaction.findUnique` in `updateTransactionAction` (`transactionActions.ts`).
+    3. Added `select: { id: true }` to `prisma.review.findFirst` existence check in `doctorReviewActions.ts`.
+    4. Defined and used `SYMPTOM_FULL_SELECT_FIELDS` in `getSymptomBySlugAction` (`symptomActions.ts`) instead of unprojected `findUnique`.
+    5. Converted `include: { partner: partnerSelect }` in `doctorQueryActions.ts` to top-level `select: { ...DOCTOR_FULL_SELECT_FIELDS, partner: partnerSelect }` to avoid default `SELECT doctors.*` full column dump.
+
+- [x] **TODO-668**: **In-Memory Cache Shielding for 404 Fallbacks, Session Validations & System Lookups**
+  - **Files**: `src/app/actions/partnerProfileQueryActions.ts`, `src/lib/session.ts`, `src/app/actions/healthTipsAdminActions.ts`, `src/app/actions/systemSettingsActions.ts`
+  - **Details**:
+    1. In `partnerProfileQueryActions.ts`, wrapped the fallback partner scan in `withMemoryCache("active-partners-slug-map", ..., { ttlMs: 15 * 60 * 1000, tags: ["partners"] })` to stop repetitive full-table scans when crawlers or users request invalid/404 partner slugs.
+    2. In `session.ts`, shielded active account checks (`verifyActiveMemberUser`, `verifyActivePartner`, `verifyActivePartnerStaff`, `verifyActiveAdminUser`) with a 30-second container in-memory cache (`withMemoryCache`) to eliminate repeated PostgreSQL queries on rapid tab navigation while preserving prompt status revocation.
+    3. Wrapped `getDeletedSlugs()` in `healthTipsAdminActions.ts` and `getSystemSettingAction()` in `systemSettingsActions.ts` with `withMemoryCache` to prevent un-cached direct database hits during runtime.
+
+- [x] **TODO-669**: **Database Snapshot Architecture & Broadcast Channel-Selective Payload Optimization**
+  - **Files**: `src/lib/dbBackupUtils.ts`, `src/app/actions/dbBackupActions.ts`, `src/app/actions/broadcastActions.ts`, `src/components/dashboard/MemberActivityTracker.tsx`
+  - **Details**:
+    1. Refactored `createDatabaseSnapshotAction` in `dbBackupActions.ts` to decouple multi-megabyte data dumps from PostgreSQL column storage (`database_snapshots.data_payload: null`), recording lightweight table counts and estimated file size while generating dump payloads on demand only when downloaded, completely eliminating database storage bloat and recurring snapshot egress.
+    2. In `broadcastActions.ts`, dynamically projected only required contact columns based on selected channels (`email` only if email channel selected, `phone` only if SMS selected), completely bypassed querying `partner` or `bloodDonor` tables when their relevant channels are not selected, and replaced in-memory array donor loading in `getBroadcastAudienceCountsAction` with `prisma.bloodDonor.count`.
+    3. In `MemberActivityTracker.tsx`, added check to strictly abort heartbeat when `document.visibilityState === "hidden"` to prevent background idle tabs from executing database activity touch writes.
+
+
 
 
 

@@ -344,6 +344,13 @@ export async function updateTransactionAction(
   try {
     const existingTx = await prisma.transaction.findUnique({
       where: { id: params.id },
+      select: {
+        id: true,
+        memberId: true,
+        staffId: true,
+        amount: true,
+        saved: true,
+      },
     });
 
     if (!existingTx) {

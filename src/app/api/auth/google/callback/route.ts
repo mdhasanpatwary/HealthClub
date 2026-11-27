@@ -91,6 +91,11 @@ export async function GET(req: NextRequest) {
     // 2. Check if a member with this email already exists
     const existingMember = await prisma.member.findFirst({
       where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+      select: {
+        id: true,
+        status: true,
+        profilePictureUrl: true,
+      },
     });
 
     if (existingMember) {

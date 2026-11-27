@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { logger } from "@/lib/logger";
 import { AdminRole } from "@/services/db";
+import { withMemoryCache } from "@/lib/memoryCache";
 
 export function getSessionSecret(): Uint8Array {
   const secret = process.env.SESSION_SECRET;
@@ -109,105 +110,123 @@ const verifyActivePartnerStaff = cache(
     staffId: string,
     tokenStaffUpdatedAt?: number
   ): Promise<boolean> => {
-    try {
-      const { prisma } = await import("@/lib/prisma");
-      const staff = await prisma.partnerStaff.findUnique({
-        where: { id: staffId },
-        select: {
-          id: true,
-          isActive: true,
-          updatedAt: true,
-          partner: { select: { id: true, isPartner: true } },
-        },
-      });
+    return withMemoryCache(
+      `auth:staff:${staffId}:${tokenStaffUpdatedAt ?? 0}`,
+      async () => {
+        try {
+          const { prisma } = await import("@/lib/prisma");
+          const staff = await prisma.partnerStaff.findUnique({
+            where: { id: staffId },
+            select: {
+              id: true,
+              isActive: true,
+              updatedAt: true,
+              partner: { select: { id: true, isPartner: true } },
+            },
+          });
 
-      if (!staff || !staff.isActive || staff.partner?.isPartner === false) {
-        return false;
-      }
+          if (!staff || !staff.isActive || staff.partner?.isPartner === false) {
+            return false;
+          }
 
-      if (tokenStaffUpdatedAt) {
-        const dbUpdatedAt = staff.updatedAt.getTime();
-        // Allow 1000ms clock skew / tolerance for token generation precision
-        if (dbUpdatedAt > tokenStaffUpdatedAt + 1000) {
+          if (tokenStaffUpdatedAt) {
+            const dbUpdatedAt = staff.updatedAt.getTime();
+            // Allow 1000ms clock skew / tolerance for token generation precision
+            if (dbUpdatedAt > tokenStaffUpdatedAt + 1000) {
+              return false;
+            }
+          }
+
+          return true;
+        } catch (error) {
+          logger.error("[AUTH] Error verifying active partner staff session:", error);
           return false;
         }
-      }
-
-      return true;
-    } catch (error) {
-      logger.error("[AUTH] Error verifying active partner staff session:", error);
-      return false;
-    }
+      },
+      { ttlMs: 30_000 }
+    );
   }
 );
 
 /**
  * Validates that an active primary partner organization is still enabled, exists,
  * and has not had their partnership agreement revoked (isPartner !== false).
- * Memoized with React cache() to prevent redundant DB roundtrips in a single request.
+ * Memoized with React cache() and withMemoryCache to prevent redundant DB roundtrips.
  */
 export const verifyActivePartner = cache(
   async (partnerId: string): Promise<boolean> => {
-    try {
-      const { prisma } = await import("@/lib/prisma");
-      const partner = await prisma.partner.findUnique({
-        where: { id: partnerId },
-        select: { id: true, isPartner: true },
-      });
+    return withMemoryCache(
+      `auth:partner:${partnerId}`,
+      async () => {
+        try {
+          const { prisma } = await import("@/lib/prisma");
+          const partner = await prisma.partner.findUnique({
+            where: { id: partnerId },
+            select: { id: true, isPartner: true },
+          });
 
-      if (!partner || partner.isPartner === false) {
-        return false;
-      }
+          if (!partner || partner.isPartner === false) {
+            return false;
+          }
 
-      return true;
-    } catch (error) {
-      logger.error("[AUTH] Error verifying active partner session:", error);
-      return false;
-    }
+          return true;
+        } catch (error) {
+          logger.error("[AUTH] Error verifying active partner session:", error);
+          return false;
+        }
+      },
+      { ttlMs: 30_000 }
+    );
   }
 );
 
 /**
  * Validates that an active admin account is still enabled, exists, and
  * has not been deactivated, demoted, or deleted.
- * Memoized with React cache() to prevent redundant DB roundtrips within the same render pass.
+ * Memoized with React cache() and withMemoryCache to prevent redundant DB roundtrips.
  */
 export const verifyActiveAdminUser = cache(
   async (
     userId: string,
     sessionAdminRole?: AdminRole
   ): Promise<{ id: string; role: AdminRole; name: string; email: string } | null> => {
-    try {
-      const { prisma } = await import("@/lib/prisma");
-      const admin = await prisma.adminUser.findUnique({
-        where: { id: userId },
-        select: { id: true, isActive: true, role: true, name: true, email: true },
-      });
+    return withMemoryCache(
+      `auth:admin:${userId}:${sessionAdminRole ?? ""}`,
+      async () => {
+        try {
+          const { prisma } = await import("@/lib/prisma");
+          const admin = await prisma.adminUser.findUnique({
+            where: { id: userId },
+            select: { id: true, isActive: true, role: true, name: true, email: true },
+          });
 
-      if (!admin || !admin.isActive) {
-        return null;
-      }
+          if (!admin || !admin.isActive) {
+            return null;
+          }
 
-      const validRoles: AdminRole[] = ["super_admin", "content_moderator", "support_staff", "shop_owner"];
-      if (!validRoles.includes(admin.role as AdminRole)) {
-        return null;
-      }
+          const validRoles: AdminRole[] = ["super_admin", "content_moderator", "support_staff", "shop_owner"];
+          if (!validRoles.includes(admin.role as AdminRole)) {
+            return null;
+          }
 
-      // Role verification: If the admin was demoted or their role in DB no longer matches sessionAdminRole
-      if (sessionAdminRole && admin.role !== sessionAdminRole) {
-        return null;
-      }
+          // Role verification: If the admin was demoted or their role in DB no longer matches sessionAdminRole
+          if (sessionAdminRole && admin.role !== sessionAdminRole) {
+            return null;
+          }
 
-      return {
-        id: admin.id,
-        role: admin.role as AdminRole,
-        name: admin.name,
-        email: admin.email,
-      };
-    } catch (error) {
-      logger.error("[AUTH] Error verifying active admin user session:", error);
-      return null;
-    }
+          return {
+            id: admin.id,
+            role: admin.role as AdminRole,
+            name: admin.name,
+            email: admin.email,
+          };
+        } catch (error) {
+          logger.error("[AUTH] Error verifying active admin user session:", error);
+          return null;
+        }
+      },
+      { ttlMs: 30_000 }
+    );
   }
 );
 
@@ -215,30 +234,36 @@ export const verifyActiveAdminUser = cache(
  * Validates that a member account exists in the database and has not been
  * suspended, banned, or deleted. Members in 'active', 'inactive' (awaiting payment),
  * 'pending_approval', or 'pending_payment' are valid account holders.
- * Memoized with React cache() to eliminate repeat DB queries in a single request.
+ * Memoized with React cache() and withMemoryCache to eliminate repeat DB queries.
  */
 export const verifyActiveMemberUser = cache(
   async (userId: string): Promise<boolean> => {
-    try {
-      const { prisma } = await import("@/lib/prisma");
-      const member = await prisma.member.findUnique({
-        where: { id: userId },
-        select: { id: true, status: true },
-      });
+    return withMemoryCache(
+      `auth:member:${userId}`,
+      async () => {
+        try {
+          const { prisma } = await import("@/lib/prisma");
+          const member = await prisma.member.findUnique({
+            where: { id: userId },
+            select: { id: true, status: true },
+          });
 
-      if (!member) {
-        return false;
-      }
+          if (!member) {
+            return false;
+          }
 
-      if (member.status === "suspended" || member.status === "banned" || member.status === "deleted") {
-        return false;
-      }
+          if (member.status === "suspended" || member.status === "banned" || member.status === "deleted") {
+            return false;
+          }
 
-      return true;
-    } catch (error) {
-      logger.error("[AUTH] Error verifying active member user session:", error);
-      return false;
-    }
+          return true;
+        } catch (error) {
+          logger.error("[AUTH] Error verifying active member user session:", error);
+          return false;
+        }
+      },
+      { ttlMs: 30_000 }
+    );
   }
 );
 

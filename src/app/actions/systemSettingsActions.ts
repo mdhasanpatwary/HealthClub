@@ -29,16 +29,22 @@ export interface PublicLayoutSettings {
 }
 
 export async function getSystemSettingAction(key: string, defaultValue: string = "false"): Promise<string> {
-  try {
-    const setting = await prisma.systemSetting.findUnique({
-      where: { key },
-      select: { value: true },
-    });
-    return setting ? setting.value : defaultValue;
-  } catch (error) {
-    logger.error(`Error fetching system setting '${key}':`, error);
-    return defaultValue;
-  }
+  return withMemoryCache(
+    `system-setting-${key}`,
+    async (): Promise<string> => {
+      try {
+        const setting = await prisma.systemSetting.findUnique({
+          where: { key },
+          select: { value: true },
+        });
+        return setting ? setting.value : defaultValue;
+      } catch (error) {
+        logger.error(`Error fetching system setting '${key}':`, error);
+        return defaultValue;
+      }
+    },
+    { ttlMs: 5 * 60 * 1000, tags: [SYSTEM_SETTINGS_TAG, key] }
+  );
 }
 
 export async function updateSystemSettingAction(key: string, value: string): Promise<boolean> {

@@ -24,6 +24,32 @@ export const BLOG_CARD_SELECT_FIELDS = {
   facilityLabelEn: true,
 } as const;
 
+export const BLOG_ADMIN_LIST_SELECT_FIELDS = {
+  id: true,
+  slug: true,
+  titleBn: true,
+  titleEn: true,
+  excerptBn: true,
+  excerptEn: true,
+  category: true,
+  categoryNameBn: true,
+  categoryNameEn: true,
+  publishedDate: true,
+  modifiedDate: true,
+  readTimeBn: true,
+  readTimeEn: true,
+  coverImage: true,
+  coverImageAlt: true,
+  author: true,
+  hospitalCount: true,
+  facilityCount: true,
+  facilityLabelBn: true,
+  facilityLabelEn: true,
+  tags: true,
+  metaKeywords: true,
+  createdAt: true,
+} as const;
+
 export const BLOG_FULL_SELECT_FIELDS = {
   id: true,
   slug: true,

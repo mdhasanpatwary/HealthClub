@@ -23,30 +23,31 @@ const DB_TIMEOUT_MS = isBuild ? 25_000 : 3_000;
 
 async function verifyAdmin(): Promise<boolean> {
   const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_health_tips");
+  return Boolean(
+    session &&
+      session.role === "admin" &&
+      hasAdminPermission(session.adminRole || "super_admin", "manage_health_tips")
+  );
 }
 
 async function getDeletedSlugs(): Promise<string[]> {
-  try {
-    const setting = await Promise.race([
-      prisma.systemSetting.findUnique({
-        where: { key: DELETED_SLUGS_SETTING_KEY },
-        select: { value: true },
-      }),
-      new Promise<null>((_, reject) =>
-        setTimeout(() => reject(new Error("Deleted slugs DB timeout")), DB_TIMEOUT_MS)
-      ),
-    ]).catch(() => null);
-
-    if (!setting?.value) return [];
-    const parsed = JSON.parse(setting.value);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    logger.error("Failed to parse health tips deleted slugs:", err);
-    return [];
-  }
+  return withMemoryCache(
+    "health-tips-deleted-slugs-cache",
+    async () => {
+      try {
+        const timeout = new Promise<null>((_, rej) => setTimeout(() => rej(new Error("Timeout")), DB_TIMEOUT_MS));
+        const query = prisma.systemSetting.findUnique({ where: { key: DELETED_SLUGS_SETTING_KEY }, select: { value: true } });
+        const setting = await Promise.race([query, timeout]).catch(() => null);
+        if (!setting?.value) return [];
+        const parsed = JSON.parse(setting.value);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        logger.error("Failed to parse health tips deleted slugs:", err);
+        return [];
+      }
+    },
+    { ttlMs: 10 * 60 * 1000, tags: [HEALTH_TIPS_TAG] }
+  );
 }
 
 async function markSlugAsDeleted(slug: string): Promise<void> {
@@ -56,12 +57,10 @@ async function markSlugAsDeleted(slug: string): Promise<void> {
       const updated = [...current, slug];
       await prisma.systemSetting.upsert({
         where: { key: DELETED_SLUGS_SETTING_KEY },
-        create: {
-          key: DELETED_SLUGS_SETTING_KEY,
-          value: JSON.stringify(updated),
-        },
+        create: { key: DELETED_SLUGS_SETTING_KEY, value: JSON.stringify(updated) },
         update: { value: JSON.stringify(updated) },
       });
+      invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
     }
   } catch (err) {
     logger.error(`Failed to mark slug as deleted: ${slug}`, err);
@@ -75,12 +74,10 @@ async function unmarkSlugAsDeleted(slug: string): Promise<void> {
       const updated = current.filter((s) => s !== slug);
       await prisma.systemSetting.upsert({
         where: { key: DELETED_SLUGS_SETTING_KEY },
-        create: {
-          key: DELETED_SLUGS_SETTING_KEY,
-          value: JSON.stringify(updated),
-        },
+        create: { key: DELETED_SLUGS_SETTING_KEY, value: JSON.stringify(updated) },
         update: { value: JSON.stringify(updated) },
       });
+      invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
     }
   } catch (err) {
     logger.error(`Failed to unmark slug as deleted: ${slug}`, err);

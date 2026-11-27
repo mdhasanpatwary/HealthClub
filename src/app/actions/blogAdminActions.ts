@@ -16,7 +16,7 @@ import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
 import {
   mapStaticPostsToCards, mapSingleStaticPostToCard, mapDbRowToBlogPost,
   mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs,
-  BLOG_CARD_SELECT_FIELDS, BLOG_FULL_SELECT_FIELDS,
+  BLOG_CARD_SELECT_FIELDS, BLOG_FULL_SELECT_FIELDS, BLOG_ADMIN_LIST_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
@@ -272,7 +272,7 @@ export async function getPaginatedBlogPostsAdminAction(
         prisma.blogPost.count({ where }),
         prisma.blogPost.findMany({
           where,
-          select: BLOG_FULL_SELECT_FIELDS,
+          select: BLOG_ADMIN_LIST_SELECT_FIELDS,
           orderBy: { publishedDate: "desc" },
           skip: (page - 1) * pageSize,
           take: pageSize,
@@ -469,13 +469,8 @@ export async function pingIndexNowForBlogAction(slug?: string) {
     }
 
     if (slug) {
-      const result = await notifyBlogUpdatedToIndexNow(slug);
-      return {
-        success: result.success,
-        submittedCount: result.submittedCount,
-        results: result.results,
-        error: result.error,
-      };
+      const res = await notifyBlogUpdatedToIndexNow(slug);
+      return { success: res.success, submittedCount: res.submittedCount, results: res.results, error: res.error };
     }
 
     // Ping all published articles
@@ -488,12 +483,7 @@ export async function pingIndexNowForBlogAction(slug?: string) {
     ];
 
     const result = await notifyBatchUrlsToIndexNow(urls);
-    return {
-      success: result.success,
-      submittedCount: result.submittedCount,
-      results: result.results,
-      error: result.error,
-    };
+    return { success: result.success, submittedCount: result.submittedCount, results: result.results, error: result.error };
   } catch (err: unknown) {
     logger.error("Error running IndexNow ping action:", err);
     return { success: false, error: "IndexNow সিঙ্ক ব্যর্থ হয়েছে।" };

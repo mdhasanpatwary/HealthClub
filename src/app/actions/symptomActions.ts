@@ -90,6 +90,29 @@ const SYMPTOM_CARD_SELECT_FIELDS = {
   possibleCausesBn: true,
 } as const;
 
+export const SYMPTOM_FULL_SELECT_FIELDS = {
+  id: true,
+  slug: true,
+  titleBn: true,
+  titleEn: true,
+  popularQueryBn: true,
+  queryAliases: true,
+  bodyPartBn: true,
+  bodyPartCategory: true,
+  blufAnswerBn: true,
+  specialtySlug: true,
+  specialtyNameBn: true,
+  specialtyNameEn: true,
+  alternativeSpecialtySlug: true,
+  alternativeSpecialtyNameBn: true,
+  possibleCausesBn: true,
+  initialActionsBn: true,
+  redFlagsBn: true,
+  emergencyActionTextBn: true,
+  relatedTests: true,
+  faqs: true,
+} as const;
+
 function formatSymptomCardFromDb(record: {
   id: string;
   slug: string;
@@ -205,6 +228,7 @@ export async function getSymptomBySlugAction(slug: string): Promise<SymptomItem 
       try {
         const record = await prisma.symptom.findUnique({
           where: { slug: normalizedSlug },
+          select: SYMPTOM_FULL_SELECT_FIELDS,
         });
 
         if (record) {

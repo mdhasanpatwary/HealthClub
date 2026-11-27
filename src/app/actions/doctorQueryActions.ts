@@ -13,6 +13,7 @@ import { distributeDoctorsFairly } from "@/lib/doctorDistribution";
 import {
   formatDoctor,
   DOCTOR_CARD_SELECT_FIELDS,
+  DOCTOR_FULL_SELECT_FIELDS,
   type PrismaDoctorRecord,
 } from "@/lib/doctorFormat";
 import { DOCTOR_SLUG_ALIASES, resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
@@ -215,6 +216,11 @@ const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
         },
       };
 
+      const doctorWithPartnerSelect = {
+        ...DOCTOR_FULL_SELECT_FIELDS,
+        partner: partnerSelect,
+      };
+
       let d = await prisma.doctor.findFirst({
         where: {
           OR: [
@@ -222,9 +228,7 @@ const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
             { id: { in: candidateKeys } },
           ],
         },
-        include: {
-          partner: partnerSelect,
-        },
+        select: doctorWithPartnerSelect,
       });
 
       // Fallback: only if slug/id didn't match, search by name or case-insensitive nameEn
@@ -236,9 +240,7 @@ const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
               { nameEn: { equals: decoded, mode: "insensitive" } },
             ],
           },
-          include: {
-            partner: partnerSelect,
-          },
+          select: doctorWithPartnerSelect,
         });
       }
 

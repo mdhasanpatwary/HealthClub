@@ -36,6 +36,7 @@ import {
   getPaginatedBlogPostsAdminAction,
   deleteBlogPostAction,
   pingIndexNowForBlogAction,
+  getBlogPostBySlugAction,
 } from "@/app/actions/blogAdminActions";
 import { exportToCsv } from "@/lib/exportUtils";
 import { toast } from "sonner";
@@ -125,12 +126,36 @@ export function BlogsTab() {
     setDialogOpen(true);
   };
 
-  const handleEdit = (post: BlogPost) => {
+  const handleEdit = async (post: BlogPost) => {
+    if (!post.introParagraphsBn?.length) {
+      try {
+        const full = await getBlogPostBySlugAction(post.slug);
+        if (full) {
+          setEditingPost(full);
+          setDialogOpen(true);
+          return;
+        }
+      } catch {
+        // fallback to list item
+      }
+    }
     setEditingPost(post);
     setDialogOpen(true);
   };
 
-  const handlePreviewSeo = (post: BlogPost) => {
+  const handlePreviewSeo = async (post: BlogPost) => {
+    if (!post.introParagraphsBn?.length) {
+      try {
+        const full = await getBlogPostBySlugAction(post.slug);
+        if (full) {
+          setSeoPreviewPost(full);
+          setSeoModalOpen(true);
+          return;
+        }
+      } catch {
+        // fallback to list item
+      }
+    }
     setSeoPreviewPost(post);
     setSeoModalOpen(true);
   };
