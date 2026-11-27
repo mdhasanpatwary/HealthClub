@@ -56,8 +56,8 @@ export default function AllDoctorsCrawlableIndex({ doctors }: AllDoctorsCrawlabl
             নিচের তালিকায় ফেনী সদরের সকল হাসপাতালের নিবন্ধিত বিশেষজ্ঞ চিকিৎসকদের বর্ণানুক্রমিক ডিরেক্টরি দেওয়া হলো। ডাক্তারের নাম বা স্পেশালিটিতে ক্লিক করে সরাসরি ভিজিট ফি, চেম্বার শিডিউল এবং সিরিয়াল নেওয়ার হটলাইন নাম্বার জেনে নিন।
           </p>
 
-          {/* Crawlable Semantic Link Grid for 100% Internal Link Equity */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          {/* Crawlable Semantic Link Grid for 100% Internal Link Equity (Skipped by layout engine when closed via content-visibility) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 [content-visibility:auto] [contain-intrinsic-size:auto_500px]">
             {sortedDoctors.map((doc) => {
               const slug = doc.slug || doc.id;
               const url = `/consultants/${encodeURIComponent(slug)}`;

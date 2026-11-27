@@ -190,6 +190,7 @@ const customOfflineCache: RuntimeCaching[] = [
     matcher: ({ url: { pathname }, sameOrigin }) =>
       sameOrigin &&
       (pathname.startsWith("/images/member-card-") ||
+        pathname === "/images/sample-member-qr.webp" ||
         pathname.startsWith("/icons/") ||
         pathname.startsWith("/images/logo") ||
         pathname === "/favicon.ico"),

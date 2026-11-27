@@ -408,6 +408,8 @@ html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
 /* AdSense CLS Shielding & Layout Containment */
 .adsense-wrapper {
   contain: layout;
+  content-visibility: auto;
+  contain-intrinsic-size: 50px;
 }
 
 /* Auto-collapse unfilled or blocked ad containers so no empty gap remains */

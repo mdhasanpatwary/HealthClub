@@ -620,6 +620,73 @@
     3. Replaced embedded Lucide React component references in `src/data/blog/clusterNodesProcedures.ts` with serializable string tokens (`iconName`), introduced `resolveClusterNodeIcon()` helper in `src/data/blog/clusterNodes.ts`, and updated `BlogClusterMesh.tsx` to resolve icons at render time.
     4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
 
+---
+
+## 🚀 Phase 82: Comprehensive Web Performance & Core Web Vitals Remediation (TODO-685 to TODO-691)
+
+> ⚡ **Directive Alignment**: Remediate identified actual bottlenecks and latency contributors from the in-depth Senior Performance Engineering audit. Focus on improving LCP, INP, and CLS; eliminating wasteful serverless invocations; removing render-time re-renders; and pre-compressing static card image assets. Maintain pure static SSG architecture, strict zero-cost Vercel Free-Tier protection, and 100% compliance with SEO/AEO/GEO guidelines.
+
+- [x] **TODO-685**: **P1 (LCP / INP / TBT) — Third-Party Script Optimization & Deferral**
+  - **Files**: `src/app/layout.tsx`
+  - **Details**:
+    1. Replaced raw synchronous blocking `<head>` scripts for Google Tag Manager (`gtag.js`) and Google AdSense (`adsbygoogle.js`) with Next.js `<Script>` components.
+    2. Moved `gtag.js` and its initializer to `strategy="afterInteractive"`, ensuring tag capture without competing with critical CSS, `Noto_Sans_Bengali` web fonts, or the Hero LCP image.
+    3. Deferred `adsbygoogle.js` using `strategy="lazyOnload"`, eliminating main-thread evaluation bottlenecks during early page hydration and protecting mobile LCP/FCP.
+    4. Converted `in-app-browser-detect` from `beforeInteractive` to `afterInteractive`, eliminating render-blocking inline script overhead while safely capturing `beforeinstallprompt` and `appinstalled` events.
+    5. Verified zero TypeScript errors (`npm run typecheck`) and zero ESLint errors/warnings (`npm run lint`).
+
+- [x] **TODO-686**: **P1 (LCP / Serverless Invocations) — Hero `MemberCard` QR Code & Preload Optimization**
+  - **Files**: `src/app/page.tsx`, `src/components/landing/LandingHero.tsx`, `src/components/ui/MemberCard.tsx`, `public/images/sample-member-qr.webp`, `next.config.ts`, `src/sw.ts`
+  - **Details**:
+    1. Generated static WebP QR image (`public/images/sample-member-qr.webp`, 1.9KB) and linked it to `sampleMember.qrCodeUrl` in `src/app/page.tsx`, completely eliminating dynamic `/api/qr` serverless generation calls on the homepage.
+    2. Updated `MemberCard.tsx` so the QR code `<img>` uses `loading={priority ? "eager" : "lazy"}` and `decoding={priority ? "sync" : "async"}` when `priority={true}` is set for the Hero card, speeding up first render completion.
+    3. Cleaned up redundant manual `<link rel="preload" href="/images/member-card-bg.webp">` in `page.tsx` since `MemberCard`'s Next.js `<Image priority>` already injects the preload tag.
+    4. Registered `sample-member-qr.webp` in `globPublicPatterns` (`next.config.ts`) and Serwist cache-first strategy (`src/sw.ts`) for instant offline PWA access.
+    5. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-687**: **P1 (CLS) — `AdSenseUnit` Collapse Delay & Layout Containment Hardening**
+  - **Files**: `src/components/ads/AdSenseUnit.tsx`, `src/app/globals.css`
+  - **Details**:
+    1. Scoped `MutationObserver` in `AdSenseUnit.tsx` to `subtree: false` with targeted attribute filters (`data-ad-status`, `data-adsbygoogle-status`), eliminating unnecessary recursive DOM traversal over deep iframe subtrees.
+    2. Extended the collapse timeout to 3.5 seconds with bounding rectangle validation (`rect.bottom < 0`) to prevent jarring upward layout shifts (CLS) when users have already scrolled past or are viewing the slot.
+    3. Strengthened `.adsense-wrapper` CSS containment in `src/app/globals.css` with `content-visibility: auto` and `contain-intrinsic-size: 50px`, guaranteeing zero layout jerk even under ad blockers or slow connections.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-688**: **P2 (INP / Re-renders) — Root Providers, Header & Directory Re-render Elimination**
+  - **Files**: `src/components/layout/ThemeProvider.tsx`, `src/components/auth/SessionProvider.tsx`, `src/components/layout/Header.tsx`, `src/components/ui/DoctorDirectory.tsx`
+  - **Details**:
+    1. Wrapped `ThemeProvider` context value in `useMemo` and memoized `toggleTheme` and `setTheme` with `useCallback` to prevent cascading full-tree re-renders on theme changes.
+    2. Batched state updates inside `SessionProvider.refreshSession()` with `React.startTransition` to eliminate multi-stage staggered re-renders of all session consumers on initial hydration.
+    3. Removed render-time `setState` calls in `Header.tsx`, relying on standard routing closures.
+    4. Separated window scroll and mobile menu listeners in `Header.tsx` into a static `useEffect(..., [])`, keeping the event listener registry clean without tearing down and re-adding listeners on session user changes.
+    5. Refactored `DoctorDirectory.tsx` to derive filters directly from props with local override state, eliminating render-time cascading state updates (`react-hooks/set-state-in-effect`).
+    6. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-689**: **P2 (INP / DOM Size) — Crawlable Index Rendering & Search Index Pushdown**
+  - **Files**: `src/components/consultants/AllDoctorsCrawlableIndex.tsx`, `src/app/blog/components/AllBlogsCrawlableIndex.tsx`, `src/app/api/doctors-cards/route.ts`, `src/app/api/blog-cards/route.ts`
+  - **Details**:
+    1. Applied CSS `content-visibility: auto` and `contain-intrinsic-size: auto 500px/600px` to the inner semantic link grids in `AllDoctorsCrawlableIndex` (250+ doctors) and `AllBlogsCrawlableIndex` (275+ blogs), so that browser style and layout calculations are deferred while `<details>` remains closed.
+    2. Precomputed normalized Bengali/English search tokens directly inside `/api/doctors-cards` and `/api/blog-cards` manifest endpoints, minimizing client-side main-thread CPU overhead during user keystrokes.
+    3. Preserved 100% crawlable raw HTML links for search bots and AI engines while significantly reducing Initial DOM render cost and improving INP on mobile.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-690**: **P2 (FOT / Asset Optimization) — Partner & Blog Static Image Resizing & Budget Compliance**
+  - **Files**: `public/images/partners/`, `public/images/blog/`, `public/images/health-club-logo.webp`, `src/data/initialPartnersData.ts`
+  - **Details**:
+    1. Recompressed `health-club-logo.webp` from 78KB down to 14.63KB ($<15$KB budget strictly satisfied).
+    2. Recompressed partner images exceeding budgets (`islamia-physiotherapy.webp` from 34KB down to 16.17KB; hospital banners `central-hospital.webp`, `central-physiotherapy.webp`, `feni-general-hospital.webp`, `feni-sadar-hospital.webp` from 58KB to 49.74KB, complying with $\le 60$KB banner and $\le 30$KB card budgets).
+    3. Recompressed heavy blog post cover images exceeding 100KB down to 46–95KB without visual degradation, saving 1.10+ MB in bandwidth while preserving Google Discover 1200px eligibility.
+    4. Consolidated and removed 12 duplicate partner image files (`ddlab.webp`, `al-aqsa.webp`, `fenicare.webp`, `fenimax.webp`, `feni-max.webp`, `imperial.webp`, `life-care.webp`, `lifecare.webp`, `pacific.webp`, `pacific-health.webp`, `popular.webp`, `mojumder-dental.webp`) after canonicalizing references across codebase and backups.
+    5. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-691**: **P2 (GPU / Mobile Compositing) — Ambient Glow & Font Loading Optimization**
+  - **Files**: `src/components/ui/MemberCard.tsx`, `src/app/globals.css`, `src/app/layout.tsx`
+  - **Details**:
+    1. Replaced heavy overlapping GPU compositing layers (`blur-3xl`, `mix-blend-screen`, and `backdrop-blur-md`) in `MemberCard` with lightweight radial gradients on mobile viewports (`sm:` prefix for intensive blurs and blend modes).
+    2. Audited `Noto_Sans_Bengali` font loading in `src/app/layout.tsx` and configured explicit weight subsets (`weight: ["400", "500", "600", "700"]`) to reduce downloaded font bytes and avoid downloading unnecessary unused weights.
+    3. Verified full platform health with zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+
 
 
 

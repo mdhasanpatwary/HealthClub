@@ -97,40 +97,43 @@ export function SessionProvider({
         getCurrentPartnerStaffSessionAction().catch(() => null),
       ]);
 
-      if (memberRes) {
-        setUserState(memberRes);
-        authStore.setCurrentUser(memberRes);
-      } else {
-        setUserState(null);
-      }
-
-      if (partnerRes?.success && partnerRes.partner) {
-        setPartnerState(partnerRes.partner);
-        authStore.setCurrentPartner(partnerRes.partner);
-        if (partnerRes.isImpersonating) {
-          setIsImpersonating(true);
+      // Batch and apply state updates synchronously
+      React.startTransition(() => {
+        if (memberRes) {
+          setUserState(memberRes);
+          authStore.setCurrentUser(memberRes);
+        } else {
+          setUserState(null);
         }
-      } else {
-        setPartnerState(null);
-      }
 
-      if (staffRes?.isStaff && staffRes.staff) {
-        const staffObj: StaffSessionUser = {
-          id: staffRes.staff.id,
-          name: staffRes.staff.name,
-          deskName: staffRes.staff.deskName,
-          role: staffRes.staff.role || "cashier",
-          username: staffRes.staff.username || "",
-        };
-        setStaffState(staffObj);
-        authStore.setCurrentStaff(staffObj);
-      } else {
-        setStaffState(null);
-      }
+        if (partnerRes?.success && partnerRes.partner) {
+          setPartnerState(partnerRes.partner);
+          authStore.setCurrentPartner(partnerRes.partner);
+          if (partnerRes.isImpersonating) {
+            setIsImpersonating(true);
+          }
+        } else {
+          setPartnerState(null);
+        }
 
-      const admin = authStore.getImpersonatorAdmin();
-      setImpersonatorAdmin(admin);
-      setIsImpersonating(Boolean(admin) || Boolean(partnerRes?.isImpersonating));
+        if (staffRes?.isStaff && staffRes.staff) {
+          const staffObj: StaffSessionUser = {
+            id: staffRes.staff.id,
+            name: staffRes.staff.name,
+            deskName: staffRes.staff.deskName,
+            role: staffRes.staff.role || "cashier",
+            username: staffRes.staff.username || "",
+          };
+          setStaffState(staffObj);
+          authStore.setCurrentStaff(staffObj);
+        } else {
+          setStaffState(null);
+        }
+
+        const admin = authStore.getImpersonatorAdmin();
+        setImpersonatorAdmin(admin);
+        setIsImpersonating(Boolean(admin) || Boolean(partnerRes?.isImpersonating));
+      });
 
       // Synchronize client-readable session indicator
       if (!memberRes && !partnerRes?.partner && !staffRes?.staff) {

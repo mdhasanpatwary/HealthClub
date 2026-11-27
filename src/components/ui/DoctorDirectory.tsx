@@ -102,32 +102,27 @@ export default function DoctorDirectory({
 
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
-  const [selectedDept, setSelectedDept] = useState(initialDept || "all");
-  const [selectedUpazila, setSelectedUpazila] = useState(initialUpazila || "all");
-  const [selectedChamber, setSelectedChamber] = useState(chamberQueryParam);
-  const [selectedDay, setSelectedDay] = useState<DoctorDayFilter>(initialDayFilter);
+  const [selectedDeptOverride, setSelectedDeptOverride] = useState<string | null>(null);
+  const [selectedUpazilaOverride, setSelectedUpazilaOverride] = useState<string | null>(null);
+  const [selectedChamberOverride, setSelectedChamberOverride] = useState<string | null>(null);
+  const [selectedDayOverride, setSelectedDayOverride] = useState<DoctorDayFilter | null>(null);
 
-  const [prevInitialDept, setPrevInitialDept] = useState(initialDept);
-  const [prevInitialUpazila, setPrevInitialUpazila] = useState(initialUpazila);
-  const [prevChamberParam, setPrevChamberParam] = useState(chamberQueryParam);
-  const [prevDayParam, setPrevDayParam] = useState(initialDayFilter);
+  const selectedDept = selectedDeptOverride ?? (initialDept || "all");
+  const selectedUpazila = selectedUpazilaOverride ?? (initialUpazila || "all");
+  const selectedChamber = selectedChamberOverride ?? chamberQueryParam;
+  const selectedDay = selectedDayOverride ?? initialDayFilter;
 
-  if (initialDept !== prevInitialDept) {
-    setPrevInitialDept(initialDept);
-    setSelectedDept(initialDept || "all");
-  }
-  if (initialUpazila !== prevInitialUpazila) {
-    setPrevInitialUpazila(initialUpazila);
-    setSelectedUpazila(initialUpazila || "all");
-  }
-  if (chamberQueryParam !== prevChamberParam) {
-    setPrevChamberParam(chamberQueryParam);
-    setSelectedChamber(chamberQueryParam);
-  }
-  if (initialDayFilter !== prevDayParam) {
-    setPrevDayParam(initialDayFilter);
-    setSelectedDay(initialDayFilter);
-  }
+  const setSelectedDept = (dept: string | ((prev: string) => string)) =>
+    setSelectedDeptOverride((prev) => (typeof dept === "function" ? dept(prev ?? (initialDept || "all")) : dept));
+
+  const setSelectedUpazila = (upz: string | ((prev: string) => string)) =>
+    setSelectedUpazilaOverride((prev) => (typeof upz === "function" ? upz(prev ?? (initialUpazila || "all")) : upz));
+
+  const setSelectedChamber = (chamber: string | ((prev: string) => string)) =>
+    setSelectedChamberOverride((prev) => (typeof chamber === "function" ? chamber(prev ?? chamberQueryParam) : chamber));
+
+  const setSelectedDay = (day: DoctorDayFilter | ((prev: DoctorDayFilter) => DoctorDayFilter)) =>
+    setSelectedDayOverride((prev) => (typeof day === "function" ? day(prev ?? initialDayFilter) : day));
 
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [activeSerialDoctor, setActiveSerialDoctor] = useState<Doctor | null>(null);

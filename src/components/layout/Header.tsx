@@ -33,21 +33,12 @@ export default function Header() {
   const { user, partner, logout } = useSession();
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const [prevPathname, setPrevPathname] = useState(pathname);
   const { theme, toggleTheme } = useTheme();
-
-  // Close mobile drawer on navigation during render to avoid cascading effect
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    if (isOpen) {
-      setIsOpen(false);
-    }
-  }
 
   const isAdminMode = pathname.startsWith("/admin");
   const isAdmin = isAdminUser(user);
 
-  // Global UI event listeners (scroll detection, mobile menu, account termination)
+  // Global UI event listeners (scroll detection, mobile menu drawer trigger)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -63,6 +54,17 @@ export default function Header() {
 
     const handleOpenMenu = () => setIsOpen(true);
 
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("open-mobile-menu", handleOpenMenu);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("open-mobile-menu", handleOpenMenu);
+    };
+  }, []);
+
+  // Account termination listener (strictly scoped to active user)
+  useEffect(() => {
     const handleAccountTerminated = async (e: Event) => {
       const customEvent = e as CustomEvent<{ memberId: string; status: string }>;
       if (customEvent.detail?.memberId && user && customEvent.detail.memberId === user.id) {
@@ -74,13 +76,8 @@ export default function Header() {
     };
 
     window.addEventListener("hc-account-terminated", handleAccountTerminated);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("open-mobile-menu", handleOpenMenu);
-
     return () => {
       window.removeEventListener("hc-account-terminated", handleAccountTerminated);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("open-mobile-menu", handleOpenMenu);
     };
   }, [user, logout]);
 

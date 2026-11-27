@@ -118,7 +118,7 @@ export const initialPartners: Partner[] = [
     discount: "১০-৩০% মেম্বার ছাড়",
     phone: "01912887888",
     logoText: "মজুমদার ডেন্টাল",
-    imageUrl: "/images/partners/mojumder-dental.webp",
+    imageUrl: "/images/partners/mazumder-dental.webp",
     upazila: "feni-sadar",
     isPartner: true,
   },

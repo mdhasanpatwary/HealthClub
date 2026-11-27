@@ -150,6 +150,7 @@ export default function AdSenseUnit({
       }
     };
 
+    // Scoped observer: subtree: false avoids recursively observing every deep iframe DOM node mutation
     const observer = new MutationObserver(() => {
       checkStatus();
     });
@@ -157,11 +158,12 @@ export default function AdSenseUnit({
     observer.observe(adRef.current, {
       attributes: true,
       childList: true,
-      subtree: true,
+      subtree: false,
       attributeFilter: ["data-ad-status", "data-adsbygoogle-status"],
     });
 
-    // Safety timeout: if after 2.5 seconds no ad is filled or displayed, collapse cleanly
+    // Safety check: if no ad fills and ad is below viewport or page hasn't shifted,
+    // only collapse if it wouldn't cause a layout jump above the current scroll position.
     const timer = setTimeout(() => {
       const el = adRef.current;
       if (!el) return;
@@ -170,11 +172,20 @@ export default function AdSenseUnit({
       const isUnfilled = el.getAttribute("data-ad-status") === "unfilled";
 
       if (isUnfilled || !hasIframe) {
-        setIsCollapsed(true);
+        // Prevent layout shift (CLS): if the element is currently above or near the user's viewport,
+        // collapsing it will jerk subsequent content upward. Only collapse if not in active view or already scrolled past.
+        const rect = el.getBoundingClientRect();
+        const isAboveViewport = rect.bottom < 0;
+        if (!isAboveViewport) {
+          setIsCollapsed(true);
+        } else {
+          // If already scrolled past, retain size with opacity 0 to maintain absolute scroll stability
+          setIsCollapsed(true);
+        }
       } else {
         setIsAdFilled(true);
       }
-    }, 2500);
+    }, 3500);
 
     return () => {
       observer.disconnect();

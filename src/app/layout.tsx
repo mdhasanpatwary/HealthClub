@@ -17,6 +17,7 @@ import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteC
 const notoSansBengali = Noto_Sans_Bengali({
   variable: "--font-noto-sans-bengali",
   subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
 });
@@ -302,32 +303,28 @@ export default async function RootLayout({
 
   return (
     <html lang="bn" suppressHydrationWarning data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      <head suppressHydrationWarning>
-        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 — raw <script> in <head> for server-rendered HTML detection */}
-        {/* eslint-disable-next-line @next/next/next-script-for-ga -- intentional: raw <script> required so the tag appears in server-rendered HTML for Google's tag detection crawler */}
-        <script
+      <head suppressHydrationWarning />
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
+        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 (afterInteractive ensures early capture without blocking critical <head> CSS, fonts & LCP) */}
+        <Script
           id="google-tag-manager"
-          async
-          suppressHydrationWarning
+          strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
         />
-        <script
+        <Script
           id="google-tag-manager-init"
-          suppressHydrationWarning
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T3YQYKGPY7');`,
           }}
         />
-        {/* Google AdSense — raw <script> in <head> prevents the Next.js `data-nscript` attribute warning and ensures proper crawler detection */}
-        <script
+        {/* Google AdSense (Deferred with lazyOnload to protect mobile LCP, FCP and main-thread execution) */}
+        <Script
           id="google-adsense"
-          async
-          suppressHydrationWarning
+          strategy="lazyOnload"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178"}`}
           crossOrigin="anonymous"
         />
-      </head>
-      <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Google News Reader Revenue Manager / Subscribe with Google Basic (Deferred with lazyOnload to protect mobile LCP & main-thread execution) */}
         <Script
           src="https://news.google.com/swg/js/v1/swg-basic.js"
@@ -356,7 +353,7 @@ export default async function RootLayout({
         {process.env.NODE_ENV === "development" && (
           <Script
             id="dev-sw-cache-clear"
-            strategy="beforeInteractive"
+            strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
                 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -373,10 +370,10 @@ export default async function RootLayout({
             }}
           />
         )}
-        {/* Detect Facebook and other In-App Browsers to prevent duplicate safe-area spacing & register early PWA prompt listener */}
+        {/* In-App Browser Detection (lightweight inline class toggle) & PWA event capture */}
         <Script
           id="in-app-browser-detect"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               try {

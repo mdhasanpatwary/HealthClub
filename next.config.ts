@@ -14,6 +14,7 @@ const withSerwist = withSerwistInit({
   globPublicPatterns: [
     "icons/**/*.{png,svg,webp}",
     "images/member-card-*.webp",
+    "images/sample-member-qr.webp",
     "images/health-club-logo.webp",
     "favicon.ico",
   ],

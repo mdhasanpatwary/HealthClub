@@ -56,10 +56,10 @@ export function AllBlogsCrawlableIndex({ posts }: AllBlogsCrawlableIndexProps) {
             নিচে হেলথ ক্লাব এডিটোরিয়াল টিমের প্রস্তুতকৃত সকল স্বাস্থ্যসেবা নির্দেশিকা, হাসপাতাল ও ডায়াগনস্টিক ল্যাব রিভিউ, সার্জারি খরচ এবং সাধারণ রোগব্যাধি বিষয়ক আর্টিকেলের সম্পূর্ণ বর্ণানুক্রমিক তালিকা দেওয়া হলো। সরাসরি বিস্তারিত পড়তে যেকোনো টাইটেলে ক্লিক করুন।
           </p>
 
-          {/* Crawlable Semantic Link Grid for 100% Internal Link Equity */}
+          {/* Crawlable Semantic Link Grid for 100% Internal Link Equity (Skipped by layout engine when closed via content-visibility) */}
           <nav
             aria-label="সকল প্রকাশিত স্বাস্থ্য আর্টিকেলের লিংক সূচি"
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_600px]"
           >
             {sortedPosts.map((post) => {
               const url = `/blog/${encodeURIComponent(post.slug)}`;

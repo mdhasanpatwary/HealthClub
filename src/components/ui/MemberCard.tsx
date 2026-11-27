@@ -57,17 +57,17 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
         fill
         unoptimized
         sizes="(max-width: 640px) 100vw, 448px"
-        className="object-cover opacity-60 mix-blend-screen pointer-events-none rounded-2xl print:rounded-[3.18mm] print:opacity-80"
+        className="object-cover opacity-60 sm:mix-blend-screen pointer-events-none rounded-2xl print:rounded-[3.18mm] print:opacity-80"
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
       />
 
-      {/* Radial ambient glow & glass overlay */}
+      {/* Radial ambient glow & glass overlay — uses lightweight radial gradients on mobile, sm:blur-3xl for desktop compositing */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-slate-900/60 to-emerald-950/80 pointer-events-none" />
-      <div className="absolute -right-10 -top-10 w-36 h-36 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none print:opacity-50" />
-      <div className="absolute -left-10 -bottom-10 w-36 h-36 bg-blue-600/15 rounded-full blur-3xl pointer-events-none print:opacity-50" />
+      <div className="absolute -right-10 -top-10 w-36 h-36 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-500/20 via-emerald-500/5 to-transparent sm:bg-emerald-500/15 sm:blur-3xl rounded-full pointer-events-none print:opacity-50" />
+      <div className="absolute -left-10 -bottom-10 w-36 h-36 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-600/20 via-blue-600/5 to-transparent sm:bg-blue-600/15 sm:blur-3xl rounded-full pointer-events-none print:opacity-50" />
 
       {/* Shimmer overlay effect - hidden in print */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl print:hidden" aria-hidden="true">
@@ -99,7 +99,7 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
 
         {/* Tier Badge */}
         <div
-          className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-xs font-bold shrink-0 ${badgeBg} backdrop-blur-md print:px-[1.8mm] print:py-[0.6mm] print:text-[5.5pt] print:border`}
+          className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-xs font-bold shrink-0 ${badgeBg} sm:backdrop-blur-md print:px-[1.8mm] print:py-[0.6mm] print:text-[5.5pt] print:border`}
         >
           {badgeIcon}
           <span className="whitespace-nowrap">{badgeText}</span>
@@ -175,7 +175,8 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
             className={`w-[52px] h-[52px] sm:w-[70px] sm:h-[70px] select-none rounded-sm transition-all duration-300 print:w-[11.5mm] print:h-[11.5mm] ${
               isExpired ? "blur-md select-none pointer-events-none opacity-40" : ""
             }`}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            decoding={priority ? "sync" : "async"}
             crossOrigin="anonymous"
           />
           <span
