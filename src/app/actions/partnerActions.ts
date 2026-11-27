@@ -3,11 +3,12 @@
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Partner } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, assertAdminPermission } from "@/lib/session";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
-import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
+import { withMemoryCache, surgicallyRevalidateCache } from "@/lib/memoryCache";
+import { ActionResult, successResult, failureResult } from "@/lib/actionClient";
+import { partnerMutationSchema } from "@/lib/validations/partnerRequest";
 import { PaginatedResult } from "@/types/pagination";
 import {
   addPartnerRequestAction as _addPartnerRequestAction,
@@ -37,13 +38,12 @@ import {
   getImpersonationStatusAction as _getImpersonationStatusAction,
 } from "./partnerImpersonationActions";
 import {
-  getPartnerByIdAction as _getPartnerByIdAction,
-  getDoctorsByPartnerIdAction as _getDoctorsByPartnerIdAction,
-  getRelatedPartnersAction as _getRelatedPartnersAction,
-  getPartnerLookupListAction as _getPartnerLookupListAction,
-} from "./partnerProfileQueryActions";
+  getPartnerById,
+  getDoctorsByPartnerId,
+  getRelatedPartners,
+  getPartnerLookupList,
+} from "@/dal/partnerQueries";
 export type { PartnerLookupItem } from "@/lib/partnerFormat";
-import { hasAdminPermission } from "@/lib/permissions";
 import { generatePartnerSlug, sanitizePartnerSlug, resolveUniquePartnerSlug } from "@/lib/slugify";
 import { ensureStorageUrl } from "@/services/storageService";
 import { notifyPartnerUpdatedToIndexNow } from "@/lib/seo/indexNowHelper";
@@ -51,16 +51,13 @@ import { notifyPartnerUpdatedToIndexNow } from "@/lib/seo/indexNowHelper";
 const PARTNERS_TAG = "partners";
 
 async function verifyPartnerAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_partners");
+  return Boolean(await assertAdminPermission("manage_partners"));
 }
 
-export async function getPartnerByIdAction(id: string) { return _getPartnerByIdAction(id); }
-export async function getDoctorsByPartnerIdAction(partnerId: string) { return _getDoctorsByPartnerIdAction(partnerId); }
-export async function getRelatedPartnersAction(category: string, currentId: string, limit?: number) { return _getRelatedPartnersAction(category, currentId, limit); }
-export async function getPartnerLookupListAction() { return _getPartnerLookupListAction(); }
+export async function getPartnerByIdAction(id: string) { return getPartnerById(id); }
+export async function getDoctorsByPartnerIdAction(partnerId: string) { return getDoctorsByPartnerId(partnerId); }
+export async function getRelatedPartnersAction(category: string, currentId: string, limit?: number) { return getRelatedPartners(category, currentId, limit); }
+export async function getPartnerLookupListAction() { return getPartnerLookupList(); }
 export async function addPartnerRequestAction(...args: Parameters<typeof _addPartnerRequestAction>) { return _addPartnerRequestAction(...args); }
 export async function getPartnerRequestsAction() { return _getPartnerRequestsAction(); }
 export async function getPaginatedPartnerRequestsAction(...args: Parameters<typeof _getPaginatedPartnerRequestsAction>) { return _getPaginatedPartnerRequestsAction(...args); }
@@ -155,26 +152,23 @@ export async function getPaginatedPartnersAdminAction(
 
 function revalidatePartnerCaches(slugOrId?: string, category?: string) {
   try {
-    invalidateMemoryCacheByTag(PARTNERS_TAG);
-    invalidateMemoryCacheByTag("homepage-partners");
-    invalidateMemoryCacheByTag("admin-stats");
-    updateTag(PARTNERS_TAG);
-    updateTag("homepage-partners");
-    updateTag("admin-stats");
-    revalidateTag(PARTNERS_TAG, "max");
-    revalidateTag("homepage-partners", "max");
-    revalidateTag("admin-stats", "max");
-
-    revalidatePath("/partner-hospitals");
-    revalidatePath("/admin/partners");
-    revalidatePath("/dashboard");
-    revalidatePath("/partner/dashboard");
+    const paths = [
+      "/partner-hospitals",
+      "/admin/partners",
+      "/dashboard",
+      "/partner/dashboard",
+    ];
     if (slugOrId) {
-      revalidatePath(`/partner-hospitals/${slugOrId}`);
+      paths.push(`/partner-hospitals/${slugOrId}`);
       notifyPartnerUpdatedToIndexNow(slugOrId, category).catch((err) => {
         logger.warn(`[IndexNow] Partner ping failed for ${slugOrId}:`, err);
       });
     }
+
+    surgicallyRevalidateCache({
+      tags: [PARTNERS_TAG, "homepage-partners", "admin-stats"],
+      paths,
+    });
   } catch (err) {
     logger.warn("[partnerActions] Revalidation error:", err);
   }
@@ -205,9 +199,18 @@ export const getPartnersAction = async (): Promise<Partner[]> => {
   }
 };
 
-export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Partner | { error: string }> {
-  if (!await verifyPartnerAdmin()) return { error: "অননুমোদিত অ্যাক্সেস।" };
+export async function addPartnerAction(
+  rawPartner: unknown
+): Promise<ActionResult<{ partner: Partner }>> {
+  if (!await verifyPartnerAdmin()) return failureResult("অননুমোদিত অ্যাক্সেস।");
 
+  const parsed = partnerMutationSchema.safeParse(rawPartner);
+  if (!parsed.success) {
+    const errorMsg = parsed.error.issues[0]?.message || "ইনপুট ডাটা সঠিক নয়।";
+    return failureResult(errorMsg);
+  }
+
+  const partner = parsed.data;
   const newPartnerId = `p_${crypto.randomUUID()}`;
   try {
     const rawSlug = partner.slug ? sanitizePartnerSlug(partner.slug) : generatePartnerSlug(partner.name);
@@ -224,9 +227,9 @@ export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Pa
         phone: partner.phone,
         email: partner.email || null,
         password: hashPassword(generateSecurePassword(10)),
-        logoText: partner.logoText,
+        logoText: partner.logoText || partner.name.substring(0, 15),
         mapLink: partner.mapLink || null,
-        imageUrl: (await ensureStorageUrl(partner.imageUrl, "partners")) || null,
+        imageUrl: (await ensureStorageUrl(partner.imageUrl || undefined, "partners")) || null,
         emergencyPhone: partner.emergencyPhone || null,
         workingHours: partner.workingHours || null,
         departmentDiscounts: partner.departmentDiscounts || null,
@@ -236,16 +239,26 @@ export async function addPartnerAction(partner: Omit<Partner, "id">): Promise<Pa
     });
 
     revalidatePartnerCaches(p.slug || p.id, p.category);
-    return formatPartner(p);
+    return successResult({ partner: formatPartner(p) });
   } catch (error) {
     logger.error("Error in addPartnerAction:", error);
-    return { error: "পার্টনার যোগ করতে সমস্যা হয়েছে।" };
+    return failureResult("পার্টনার যোগ করতে সমস্যা হয়েছে।");
   }
 }
 
-export async function updatePartnerAction(id: string, partner: Omit<Partner, "id">): Promise<boolean> {
-  if (!await verifyPartnerAdmin()) return false;
+export async function updatePartnerAction(
+  id: string,
+  rawPartner: unknown
+): Promise<ActionResult> {
+  if (!await verifyPartnerAdmin()) return failureResult("অননুমোদিত অ্যাক্সেস।");
 
+  const parsed = partnerMutationSchema.safeParse(rawPartner);
+  if (!parsed.success) {
+    const errorMsg = parsed.error.issues[0]?.message || "ইনপুট ডাটা সঠিক নয়।";
+    return failureResult(errorMsg);
+  }
+
+  const partner = parsed.data;
   try {
     let finalSlug: string | undefined = undefined;
     if (partner.slug && partner.slug.trim()) {
@@ -275,9 +288,9 @@ export async function updatePartnerAction(id: string, partner: Omit<Partner, "id
         discount: partner.discount,
         phone: partner.phone,
         email: partner.email || null,
-        logoText: partner.logoText,
+        logoText: partner.logoText || partner.name.substring(0, 15),
         mapLink: partner.mapLink || null,
-        imageUrl: (await ensureStorageUrl(partner.imageUrl, "partners", id)) || null,
+        imageUrl: (await ensureStorageUrl(partner.imageUrl || undefined, "partners", id)) || null,
         emergencyPhone: partner.emergencyPhone || null,
         workingHours: partner.workingHours || null,
         departmentDiscounts: partner.departmentDiscounts || null,
@@ -287,10 +300,10 @@ export async function updatePartnerAction(id: string, partner: Omit<Partner, "id
     });
 
     revalidatePartnerCaches(finalSlug || id, partner.category);
-    return true;
+    return successResult();
   } catch (error) {
     logger.error("Error in updatePartnerAction:", error);
-    return false;
+    return failureResult("পার্টনার তথ্য আপডেট করতে সমস্যা হয়েছে।");
   }
 }
 

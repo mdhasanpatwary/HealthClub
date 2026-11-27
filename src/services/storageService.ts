@@ -1,7 +1,6 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { logger } from "@/lib/logger";
 
-const DEFAULT_SUPABASE_URL = "https://uqtodphwiwzikmhsyiyc.supabase.co";
 export const STORAGE_BUCKET = process.env.SUPABASE_STORAGE_BUCKET || "healthclub-public";
 
 let storageClientInstance: SupabaseClient | null = null;
@@ -17,8 +16,7 @@ export function getStorageSupabaseClient(): SupabaseClient | null {
 
   const supabaseUrl =
     process.env.SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    DEFAULT_SUPABASE_URL;
+    process.env.NEXT_PUBLIC_SUPABASE_URL;
 
   const supabaseKey =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -48,13 +46,17 @@ export function getStorageSupabaseClient(): SupabaseClient | null {
  * Checks if Supabase Storage is configured with required credentials.
  */
 export function isStorageConfigured(): boolean {
-  return Boolean(
-    (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE_URL) &&
-    (process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-      process.env.SUPABASE_ANON_KEY)
-  );
+  const supabaseUrl =
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.SUPABASE_ANON_KEY;
+
+  return Boolean(supabaseUrl && supabaseKey);
 }
 
 export type StorageFolder = "members" | "partners" | "doctors" | "products";

@@ -12,7 +12,7 @@ import { generateBlogJsonLd } from "../utils/blogJsonLd";
 import { SITE_URL } from "@/lib/siteConfig";
 import { getArticleIsoDate } from "@/lib/dateUtils";
 import { getBlogDoctorDepartment } from "@/data/blog/departmentBlogMapping";
-import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
+import { getDoctorsByDepartment } from "@/dal/doctorQueries";
 import { resolveBlogReviewer } from "../utils/blogReviewerUtils";
 import { computeBlogDateModified } from "../utils/blogDateFreshnessUtils";
 import { BlogStickyActionBar } from "../components/BlogStickyActionBar";
@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       post.relatedSlugs,
       3
     ),
-    getDoctorsByDepartmentAction(targetDepartment),
+    getDoctorsByDepartment(targetDepartment),
     getCachedContactSettings(),
   ]);
 

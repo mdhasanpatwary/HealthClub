@@ -1,10 +1,10 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { updateTag, revalidatePath } from "next/cache";
-import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
+import { withMemoryCache, invalidateMemoryCacheByTag, surgicallyRevalidateCache } from "@/lib/memoryCache";
 import { HealthTipArticle, HEALTH_TIPS_ARTICLES } from "@/data/healthTipsData";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
@@ -22,12 +22,7 @@ const isBuild =
 const DB_TIMEOUT_MS = isBuild ? 25_000 : 3_000;
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  return Boolean(
-    session &&
-      session.role === "admin" &&
-      hasAdminPermission(session.adminRole || "super_admin", "manage_health_tips")
-  );
+  return Boolean(await assertAdminPermission("manage_health_tips"));
 }
 
 async function getDeletedSlugs(): Promise<string[]> {
@@ -266,12 +261,10 @@ export async function saveHealthTipAction(article: HealthTipArticle) {
     // If re-creating or editing an article that was previously recorded as deleted, unmark it
     await unmarkSlugAsDeleted(article.slug);
 
-    invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
-    invalidateMemoryCacheByTag("admin-stats");
-    updateTag(HEALTH_TIPS_TAG);
-    updateTag("admin-stats");
-    revalidatePath("/health-tips");
-    revalidatePath(`/health-tips/${article.slug}`);
+    surgicallyRevalidateCache({
+      tags: [HEALTH_TIPS_TAG, "admin-stats"],
+      paths: ["/health-tips", `/health-tips/${article.slug}`],
+    });
     return { success: true };
   } catch (err: unknown) {
     logger.error("Error saving health tip article:", err);
@@ -300,12 +293,10 @@ export async function deleteHealthTipAction(slug: string) {
     // Permanently record deleted slug so it won't be resurrected
     await markSlugAsDeleted(slug);
 
-    invalidateMemoryCacheByTag(HEALTH_TIPS_TAG);
-    invalidateMemoryCacheByTag("admin-stats");
-    updateTag(HEALTH_TIPS_TAG);
-    updateTag("admin-stats");
-    revalidatePath("/health-tips");
-    revalidatePath(`/health-tips/${slug}`);
+    surgicallyRevalidateCache({
+      tags: [HEALTH_TIPS_TAG, "admin-stats"],
+      paths: ["/health-tips", `/health-tips/${slug}`],
+    });
     return { success: true };
   } catch (err: unknown) {
     logger.error("Error deleting health tip article:", err);

@@ -1,10 +1,9 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
-import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
+import { withMemoryCache, surgicallyRevalidateCache } from "@/lib/memoryCache";
 import {
   BloodDonor,
   AmbulanceService,
@@ -18,19 +17,21 @@ import { Prisma } from "@prisma/client";
 const EMERGENCY_TAG = "emergency-data";
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_emergency");
+  return Boolean(await assertAdminPermission("manage_emergency"));
 }
 
 function revalidateEmergencyCaches() {
-  invalidateMemoryCacheByTag(EMERGENCY_TAG);
-  invalidateMemoryCacheByTag("admin-stats");
-  updateTag(EMERGENCY_TAG);
-  updateTag("admin-stats");
-  revalidateTag(EMERGENCY_TAG, "max");
-  ["/emergency", "/emergency/hotlines", "/emergency/ambulances", "/emergency/blood-donors", "/admin", "/admin/emergency"].forEach((p) => revalidatePath(p));
+  surgicallyRevalidateCache({
+    tags: [EMERGENCY_TAG, "admin-stats"],
+    paths: [
+      "/emergency",
+      "/emergency/hotlines",
+      "/emergency/ambulances",
+      "/emergency/blood-donors",
+      "/admin",
+      "/admin/emergency",
+    ],
+  });
 }
 
 const DONOR_SELECT_FIELDS = {

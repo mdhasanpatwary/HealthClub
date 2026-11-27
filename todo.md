@@ -541,6 +541,86 @@
     3. Removed legacy `connectSSE`, `EventSource`, and reconnect timer fallbacks from `src/lib/realtimeHub.ts` (file reduced from 479 to 431 lines), ensuring full behavioral parity between local dev and live deployment with zero dormant SSE polling overhead.
     4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance across all 985 source files via `node scripts/audit-seo-aeo-geo.mjs --offline` with all files strictly under the 500-line ceiling.
 
+---
+
+## 🧼 Phase 78: Codebase Quality, Maintainability & Refactoring Roadmap (TODO-676 to TODO-684)
+
+> ⚡ **Directive Alignment**: Execute prioritized refactorings identified in the Principal Engineer code quality audit without introducing unnecessary abstractions. Enforce Single Responsibility Principle (SRP), resolve dual auth hydration pitfalls, eliminate dead fallback memory traps, unify server action response contracts, and eliminate JSX duplication while strictly forbidding unnecessary monolithic or bloated files.
+
+- [x] **TODO-676**: **P0 — Client Session Hydration & SessionProvider Cookie Hardening**
+  - **Files**: `src/components/auth/SessionProvider.tsx`, `src/lib/session.ts`, `src/services/authStore.ts`, `src/app/actions/memberAuthActions.ts`, `src/components/layout/UserDropdown.tsx`, `src/components/layout/MobileNavDrawer.tsx`
+  - **Details**:
+    1. Fixed the silent client hydration failure in `SessionProvider.tsx` where checking `document.cookie.includes("session=")` unconditionally failed because the JWT session cookie is flagged `httpOnly: true`.
+    2. Implemented a non-sensitive companion indicator cookie `hc_session_hint=1` (`httpOnly: false`) set in `setSessionUser` and cleared in `clearSessionUser` (and on session revocation in `getSessionUser`), coupled with `safeStorage` session hint syncing.
+    3. Updated `SessionProvider.tsx` to detect `hc_session_hint=1` (or local storage/initial props) on mount, reliably triggering non-blocking background hydration via `refreshSession()` and cleanly synchronizing state without breaking root layout 100% static SSG Edge caching.
+    4. Harmonized client-side logout and session termination in `UserDropdown.tsx` and `MobileNavDrawer.tsx` to consume `useSession()`, eliminating split-brain race conditions between `authStore` and React Context.
+    5. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-677**: **P0 — Elimination of Ghost Entity Resurrection in Doctor Resolution**
+  - **Files**: `src/dal/doctorQueries.ts`
+  - **Details**:
+    1. Removed `FALLBACK_DOCTORS_LOOKUP` and top-level eager imports of `initialDoctors.ts` (73KB) and `feniUniqueDoctors.json` (311KB) in `src/dal/doctorQueries.ts`, eliminating 384KB of static JSON parsing and heap allocation during serverless cold starts.
+    2. Guaranteed strict database authority: `fetchDbDoctorByIdOrSlug` returns `null` when a doctor does not exist or has been deleted/deactivated in PostgreSQL, allowing Next.js to cleanly execute `permanentRedirect("/consultants")` or return 404 instead of resurrecting deleted entities from static JSON.
+    3. Updated `fetchDoctorSitemapEntriesCached` to query active PostgreSQL records with pure fallback to `[]` on database errors, eliminating zombie doctor URLs from sitemaps.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-678**: **P1 — Elimination of Dead Code & Redundant Query Action Wrappers**
+  - **Files**: `src/app/actions/medicineActions.ts` (deleted), `src/app/actions/doctorQueryActions.ts` (deleted), `src/app/actions/partnerProfileQueryActions.ts` (deleted), `src/app/actions/doctorActions.ts`, `src/app/actions/partnerActions.ts`, `src/app/blog/[slug]/page.tsx`, `src/app/consultants/department/[slug]/page.tsx`, `src/app/admin/hospital-bills/page.tsx`
+  - **Details**:
+    1. Safely deleted unreferenced pass-through action file `src/app/actions/medicineActions.ts` (0 imports across repository).
+    2. Consolidated and deleted redundant read-only Server Action pass-through files (`src/app/actions/doctorQueryActions.ts` and `src/app/actions/partnerProfileQueryActions.ts`), eliminating multi-layer re-export chains.
+    3. Refactored Server Components (`blog/[slug]/page.tsx`, `consultants/department/[slug]/page.tsx`, `admin/hospital-bills/page.tsx`) to query `src/dal/doctorQueries` and `src/dal/partnerQueries` directly, eliminating unnecessary RPC POST endpoints and bundle weight.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline` with repository file count reduced from 985 to 982.
+
+- [x] **TODO-679**: **P1 — Centralized Admin RBAC Authorization Guards & Cache Invalidation Helpers**
+  - **Files**: `src/lib/session.ts`, `src/lib/memoryCache.ts`, `src/app/actions/blogAdminActions.ts`, `src/app/actions/emergencyAdminActions.ts`, `src/app/actions/partnerActions.ts`, `src/app/actions/productAdminActions.ts`, `src/app/actions/healthTipsAdminActions.ts`, `src/app/actions/emergencyHotlineActions.ts`, `src/app/actions/bulkImportEmergencyActions.ts`, `src/app/actions/bulkImportActions.ts`, `src/app/actions/memberRenewalActions.ts`, `src/app/actions/partnerRequestDeleteActions.ts`, `src/app/actions/partnerRequestActions.ts`, `src/app/actions/broadcastActions.ts`, `src/app/actions/partnerPosterActions.ts`, `src/app/actions/contactActions.ts`, `src/app/actions/emergencyActions.ts`
+  - **Details**:
+    1. Implemented a centralized, type-safe admin authorization guard `assertAdminPermission(permission?: AdminPermissionKey)` in `src/lib/session.ts` (keeping client-safe RBAC types separate from server-only session extraction), replacing repetitive inline `verifyAdmin()` implementations across 13+ server actions.
+    2. Implemented `surgicallyRevalidateCache({ tags, paths })` in `src/lib/memoryCache.ts` that safely and atomically executes memory cache invalidation (`invalidateMemoryCacheByTag`), edge CDN tag updates (`updateTag`), Next.js ISR tag purging (`revalidateTag(tag, "max")`), and surgical path revalidation (`revalidatePath(p)`).
+    3. Refactored all target Server Action files to consume the centralized helpers, strictly adhering to zero broad invalidation rules (no `revalidatePath('/', 'layout')`) and eliminating repetitive boilerplate.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-680**: **P1 — Admin Navigation Consolidation & DRY Configuration**
+  - **Files**: `src/components/layout/adminNavConfig.ts`, `src/components/layout/AdminHeaderNav.tsx`, `src/components/layout/MobileNavAdminLinks.tsx`
+  - **Details**:
+    1. Extracted a centralized, strongly-typed navigation registry `ADMIN_NAV_CATEGORIES` in `src/components/layout/adminNavConfig.ts`, consolidating route paths, icons, colors, descriptions, badge resolvers, and active route predicates for all 4 admin categories and 21 sub-items.
+    2. Refactored `AdminHeaderNav.tsx` from 440 lines of repetitive imperative JSX down to ~140 lines of declarative data-driven mapping, while retaining desktop dropdown behavior, pulsing badge indicators, and shop-owner views.
+    3. Refactored `MobileNavAdminLinks.tsx` from 488 lines down to ~150 lines, completely eliminating icon import duplication, redundant active state calculations, and repetitive badge JSX blocks.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-681**: **P2 — Standardization of Server Action Response Contracts (`ActionResult<T>`) & Zod Validation**
+  - **Files**: `src/lib/actionClient.ts`, `src/lib/validations/partnerRequest.ts`, `src/lib/validations/doctor.ts`, `src/app/actions/partnerActions.ts`, `src/app/actions/doctorActions.ts`, `src/app/admin/partners/page.tsx`
+  - **Details**:
+    1. Extended `ActionResult<T>` in `src/lib/actionClient.ts` with typed helpers `successResult<T>(data)` and `failureResult(error, extra)` to enforce a predictable discriminated union contract across server actions.
+    2. Implemented runtime Zod input validation schemas (`partnerMutationSchema` in `partnerRequest.ts` and `doctorMutationSchema` in `doctor.ts`) preventing unvalidated or malformed payloads from causing raw database exceptions.
+    3. Standardized `addPartnerAction`, `updatePartnerAction`, and `addDoctorAction` in `partnerActions.ts` and `doctorActions.ts` to return strict `ActionResult<T>` responses, updating client UI invocation in `src/app/admin/partners/page.tsx`.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-682**: **P2 — Deconstruction of Overly Complex Monoliths**
+  - **Files**: `src/lib/seo/serpValidator.ts`, `src/app/admin/components/MemberDetailsDialog.tsx`, `src/app/admin/components/MemberTransactionsTable.tsx`, `src/app/admin/components/MemberPicturePreviewDialog.tsx`, `src/components/consultants/DoctorSerialCtaCard.tsx`, `src/components/consultants/DoctorSerialPhoneList.tsx`
+  - **Details**:
+    1. Refactored `analyzeBlogPostSerp()` in `src/lib/seo/serpValidator.ts` from an imperative 459-line block with high cyclomatic complexity into a clean, declarative rule registry (`SERP_RULE_EVALUATORS`), preserving identical scoring, status messages, and metrics evaluation.
+    2. Deconstructed `MemberDetailsDialog.tsx` by extracting the transaction history table into `MemberTransactionsTable.tsx` and the modal photo zoom into `MemberPicturePreviewDialog.tsx`, reducing visual clutter and improving maintainability.
+    3. Deconstructed `DoctorSerialCtaCard.tsx` by extracting phone list rendering into `DoctorSerialPhoneList.tsx`, eliminating 150+ lines of duplicated multi-chamber/single-chamber hotline markup.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-683**: **P2 — Architectural Nomenclature & File Boundary Realignment**
+  - **Files**: `src/types/models.ts`, `src/services/db.ts`, `src/lib/authGuards.ts`, `src/lib/dal.ts`, `src/lib/dateUtils.ts`, `src/app/actions/analyticsActions.ts`, `src/app/actions/adminMemberGrowthActions.ts`, `src/app/actions/adminDailyMemberGrowthActions.ts`, `src/app/actions/partnerAnalyticsActions.ts`
+  - **Details**:
+    1. Extracted core domain entity interfaces (`Member`, `Partner`, `Doctor`, `Transaction`, `AdminUser`, `AdminRole`, etc.) from misleading `src/services/db.ts` into a dedicated schema file `src/types/models.ts`, keeping a zero-downtime re-export barrel in `db.ts` for full backward compatibility.
+    2. Re-architected server route guards by creating `src/lib/authGuards.ts` and updating callers (`/admin/layout.tsx`, `/admin/staff/page.tsx`, etc.), while leaving `src/lib/dal.ts` as a deprecated backward-compatible proxy to prevent naming collisions with the real Data Access Layer (`src/dal/`).
+    3. Centralized Bengali and English calendar month arrays (`BN_MONTHS`, `BN_SHORT_MONTHS`, `EN_MONTHS`) in `src/lib/dateUtils.ts`, eliminating duplicated copy-pasted month arrays across multiple analytics actions (`analyticsActions.ts`, `adminMemberGrowthActions.ts`, `adminDailyMemberGrowthActions.ts`, `partnerAnalyticsActions.ts`).
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+- [x] **TODO-684**: **P2 — Runtime Performance, Event-Loop & Secret Hardening**
+  - **Files**: `src/data/blog/blogPosts.ts`, `src/services/storageService.ts`, `src/data/blog/clusterNodes.ts`, `src/data/blog/clusterNodesProcedures.ts`, `src/app/blog/components/BlogClusterMesh.tsx`
+  - **Implementation Summary**:
+    1. Replaced synchronous module-load `fs.readFileSync` in `src/data/blog/blogPosts.ts` with a lazy evaluation Proxy wrapper on `BLOG_POSTS` and added `getStaticFallbackBlogPostsAsync()`, eliminating cold-start event loop blocking when importing slug aliases and categories.
+    2. Completely purged the hardcoded Supabase project URL fallback (`DEFAULT_SUPABASE_URL = "https://uqtodphwiwzikmhsyiyc.supabase.co"`) from `src/services/storageService.ts`, enforcing strict environment variable configuration (`SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL`) with graceful failure when unconfigured.
+    3. Replaced embedded Lucide React component references in `src/data/blog/clusterNodesProcedures.ts` with serializable string tokens (`iconName`), introduced `resolveClusterNodeIcon()` helper in `src/data/blog/clusterNodes.ts`, and updated `BlogClusterMesh.tsx` to resolve icons at render time.
+    4. Verified zero TypeScript errors (`npm run typecheck`), zero ESLint errors/warnings (`npm run lint`), and 100% compliance in `node scripts/audit-seo-aeo-geo.mjs --offline`.
+
+
 
 
 

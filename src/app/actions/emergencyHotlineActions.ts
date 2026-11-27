@@ -1,20 +1,16 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { assertAdminPermission } from "@/lib/session";
+import { surgicallyRevalidateCache } from "@/lib/memoryCache";
 import { EmergencyHotline, INITIAL_EMERGENCY_HOTLINES } from "@/data/emergencyData";
 import { PaginatedResult } from "@/types/pagination";
-import { hasAdminPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 
 const EMERGENCY_TAG = "emergency-data";
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_emergency");
+  return Boolean(await assertAdminPermission("manage_emergency"));
 }
 
 export async function getHotlinesList(): Promise<EmergencyHotline[]> {
@@ -42,12 +38,10 @@ async function saveHotlinesSetting(hotlines: EmergencyHotline[]) {
       create: { key: "emergency_hotlines", value: JSON.stringify(hotlines) },
       update: { value: JSON.stringify(hotlines) },
     });
-    updateTag(EMERGENCY_TAG);
-    updateTag("admin-stats");
-    revalidateTag(EMERGENCY_TAG, "max");
-    revalidatePath("/emergency");
-    revalidatePath("/admin");
-    revalidatePath("/admin/emergency");
+    surgicallyRevalidateCache({
+      tags: [EMERGENCY_TAG, "admin-stats"],
+      paths: ["/emergency", "/admin", "/admin/emergency"],
+    });
   } catch (err) {
     logger.error("Failed to save emergency_hotlines setting:", err);
     throw err;
@@ -65,8 +59,8 @@ export async function getPaginatedHotlinesAdminAction(
   params?: GetPaginatedHotlinesAdminParams
 ): Promise<PaginatedResult<EmergencyHotline>> {
   try {
-    const session = await getSessionUser();
-    if (!session || session.role !== "admin" || !hasAdminPermission(session.adminRole || "super_admin", "manage_emergency")) {
+    const isAuthorized = await verifyAdmin();
+    if (!isAuthorized) {
       return { data: [], totalItems: 0, totalPages: 1, currentPage: 1, pageSize: params?.pageSize || 10 };
     }
 

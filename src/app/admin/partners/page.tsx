@@ -147,7 +147,7 @@ function AdminPartnersContent() {
 
     try {
       if (editingPartner) {
-        const success = await updatePartnerAction(editingPartner.id, {
+        const updateRes = await updatePartnerAction(editingPartner.id, {
           name: newPartner.name,
           slug: newPartner.slug || undefined,
           category: newPartner.category,
@@ -159,7 +159,10 @@ function AdminPartnersContent() {
           imageUrl: newPartner.imageUrl,
           upazila: newPartner.upazila || "feni-sadar",
         });
-        if (!success) throw new Error("Update failed");
+        if (!updateRes.success) {
+          toast.error(updateRes.error || "আপডেট ব্যর্থ হয়েছে।");
+          return;
+        }
       } else {
         const res = await addPartnerAction({
           name: newPartner.name,
@@ -173,7 +176,7 @@ function AdminPartnersContent() {
           imageUrl: newPartner.imageUrl,
           upazila: newPartner.upazila || "feni-sadar",
         });
-        if ("error" in res) {
+        if (!res.success) {
           toast.error(res.error || "পার্টনার যুক্ত করতে ব্যর্থ হয়েছে।");
           return;
         }

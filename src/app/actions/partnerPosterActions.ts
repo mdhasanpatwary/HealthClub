@@ -2,16 +2,12 @@
 
 import { prisma } from "@/lib/prisma";
 import { Partner } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
-import { hasAdminPermission } from "@/lib/permissions";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { formatPartner, PARTNER_CARD_SELECT_FIELDS, PARTNER_FULL_SELECT_FIELDS } from "@/lib/partnerFormat";
 
 async function verifyPartnerAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_partners");
+  return Boolean(await assertAdminPermission("manage_partners"));
 }
 
 /**

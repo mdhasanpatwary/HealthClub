@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { LogOut, LayoutDashboard, Settings, ShoppingBag } from "lucide-react";
 import { Member } from "@/services/db";
-import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import { isAdminUser, canAccessAdminRoute } from "@/lib/permissions";
 import {
   DropdownMenu,
@@ -22,9 +22,10 @@ interface UserDropdownProps {
 export default function UserDropdown({ user }: UserDropdownProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const { logout } = useSession();
 
-  const handleLogout = () => {
-    authStore.logout();
+  const handleLogout = async () => {
+    await logout();
     router.push("/");
   };
 

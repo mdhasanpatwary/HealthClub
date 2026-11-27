@@ -2,8 +2,6 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Doctor, Partner } from "@/services/db";
-import { initialDoctors } from "@/services/initialDoctors";
-import fallbackDoctors from "@/data/feniUniqueDoctors.json";
 import { generateDoctorSlug } from "@/lib/slugify";
 import { logger } from "@/lib/logger";
 import { withMemoryCache } from "@/lib/memoryCache";
@@ -13,7 +11,6 @@ import {
   formatDoctor,
   DOCTOR_CARD_SELECT_FIELDS,
   DOCTOR_FULL_SELECT_FIELDS,
-  type PrismaDoctorRecord,
 } from "@/lib/doctorFormat";
 import { DOCTOR_SLUG_ALIASES, resolveCanonicalDoctorSlug } from "@/data/doctorSlugAliases";
 import {
@@ -22,23 +19,6 @@ import {
 } from "@/data/doctorSearchSynonyms";
 
 const DOCTORS_TAG = "doctors";
-
-// Pre-index fallback doctors for instant O(1) resolution
-const FALLBACK_DOCTORS_LOOKUP = new Map<string, Doctor>();
-function registerFallbackDoctor(doc: Doctor) {
-  if (doc.id) FALLBACK_DOCTORS_LOOKUP.set(doc.id.toLowerCase(), doc);
-  if (doc.slug) FALLBACK_DOCTORS_LOOKUP.set(doc.slug.toLowerCase(), doc);
-  if (doc.name) FALLBACK_DOCTORS_LOOKUP.set(doc.name.toLowerCase(), doc);
-  if (doc.nameEn) FALLBACK_DOCTORS_LOOKUP.set(doc.nameEn.toLowerCase(), doc);
-}
-
-for (const d of initialDoctors) {
-  registerFallbackDoctor(d);
-}
-for (const raw of fallbackDoctors as unknown as PrismaDoctorRecord[]) {
-  const formatted = formatDoctor(raw);
-  registerFallbackDoctor(formatted);
-}
 
 const fetchDoctorsCached = async (): Promise<Doctor[]> => {
   try {
@@ -259,13 +239,7 @@ const fetchDbDoctorByIdOrSlug = (idOrSlug: string) => {
           };
         }
 
-        const match =
-          FALLBACK_DOCTORS_LOOKUP.get(resolvedSlug.toLowerCase()) ||
-          FALLBACK_DOCTORS_LOOKUP.get(asciiSlug.toLowerCase()) ||
-          FALLBACK_DOCTORS_LOOKUP.get(decoded.toLowerCase()) ||
-          FALLBACK_DOCTORS_LOOKUP.get(idOrSlug.toLowerCase());
-
-        return match ? { ...match, partner: null } : null;
+        return null;
       } catch (error) {
         logger.error("Error in fetchDbDoctorByIdOrSlug:", error);
         return null;
@@ -364,32 +338,19 @@ const fetchDoctorSitemapEntriesCached = async (): Promise<DoctorSitemapEntry[]> 
           orderBy: { createdAt: "desc" },
         });
 
-        if (rows && rows.length > 0) {
-          return rows.map((r) => ({
-            id: r.id,
-            slug: r.slug,
-            department: r.department,
-            upazila: r.upazila,
-            createdAt: r.createdAt ? r.createdAt.toISOString() : null,
-            imageUrl: r.imageUrl,
-            isActive: r.isActive,
-          }));
-        }
-      } catch (error) {
-        logger.warn("Error fetching doctor sitemap entries from DB, using fallback:", error);
-      }
-
-      return Array.from(FALLBACK_DOCTORS_LOOKUP.values())
-        .filter((d) => d.isActive !== false)
-        .map((d) => ({
-          id: d.id,
-          slug: d.slug || null,
-          department: d.department || null,
-          upazila: d.upazila || null,
-          createdAt: typeof d.createdAt === "string" ? d.createdAt : null,
-          imageUrl: d.imageUrl || null,
-          isActive: true,
+        return rows.map((r) => ({
+          id: r.id,
+          slug: r.slug,
+          department: r.department,
+          upazila: r.upazila,
+          createdAt: r.createdAt ? r.createdAt.toISOString() : null,
+          imageUrl: r.imageUrl,
+          isActive: r.isActive,
         }));
+      } catch (error) {
+        logger.error("Error fetching doctor sitemap entries from DB:", error);
+        return [];
+      }
     },
     { ttlMs: 15 * 60 * 1000, tags: [DOCTORS_TAG] }
   );

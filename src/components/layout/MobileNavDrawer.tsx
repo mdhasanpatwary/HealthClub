@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Member, Partner } from "@/services/db";
 import { authStore } from "@/services/authStore";
+import { useSession } from "@/components/auth/SessionProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { useAdminCounts } from "@/app/admin/hooks/useAdminCounts";
@@ -48,9 +49,10 @@ export default function MobileNavDrawer({
   } = useAdminCounts();
 
   const isAdminMode = pathname.startsWith("/admin");
+  const { logout, logoutPartner } = useSession();
 
-  const handleLogout = () => {
-    authStore.logout();
+  const handleLogout = async () => {
+    await logout();
     onClose();
     router.push("/");
   };
@@ -74,7 +76,7 @@ export default function MobileNavDrawer({
         // Fallback to normal logout
       }
     }
-    authStore.logoutPartner();
+    await logoutPartner();
     onClose();
     router.push("/");
   };

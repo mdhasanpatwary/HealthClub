@@ -52,6 +52,21 @@ export const BN_MONTH_NAMES = [
   "ডিসেম্বর",
 ];
 
+export const BN_SHORT_MONTH_NAMES = [
+  "জানু",
+  "ফেব্রু",
+  "মার্চ",
+  "এপ্রি",
+  "মে",
+  "জুন",
+  "জুলাই",
+  "আগস্ট",
+  "সেপ্টে",
+  "অক্টো",
+  "নভে",
+  "ডিসে",
+];
+
 export const EN_MONTH_NAMES = [
   "January",
   "February",
@@ -66,6 +81,13 @@ export const EN_MONTH_NAMES = [
   "November",
   "December",
 ];
+
+/**
+ * Standard aliases for analytics & reporting.
+ */
+export const BN_MONTHS = BN_MONTH_NAMES;
+export const EN_MONTHS = EN_MONTH_NAMES;
+export const BN_SHORT_MONTHS = BN_SHORT_MONTH_NAMES;
 
 /**
  * Parses an article publishedDate string (Bengali, ISO, or English) into a valid Date object.

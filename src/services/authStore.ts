@@ -52,6 +52,10 @@ export const authStore = {
     _currentStaff = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+        safeStorage.setItem("hc_has_session", "1");
+      } catch {}
       window.dispatchEvent(new Event("auth-change"));
     }
   },
@@ -60,6 +64,10 @@ export const authStore = {
     _currentUser = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+        safeStorage.removeItem("hc_has_session");
+      } catch {}
       safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
       window.dispatchEvent(new Event("auth-change"));
     }
@@ -69,11 +77,19 @@ export const authStore = {
     _currentUser = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+        safeStorage.removeItem("hc_has_session");
+      } catch {}
       safeIndexedDB.removeItem("hc_offline_member_card").catch(() => {});
       const admin = this.getImpersonatorAdmin();
       if (admin) {
         this.clearImpersonatorAdmin();
         _currentUser = admin;
+        try {
+          document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+          safeStorage.setItem("hc_has_session", "1");
+        } catch {}
       }
       window.dispatchEvent(new Event("auth-change"));
     }
@@ -106,6 +122,10 @@ export const authStore = {
     _currentStaff = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+        safeStorage.removeItem("hc_has_session");
+      } catch {}
       window.dispatchEvent(new Event("auth-change"));
     }
   },
@@ -115,6 +135,10 @@ export const authStore = {
     _currentUser = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+        safeStorage.setItem("hc_has_session", "1");
+      } catch {}
       window.dispatchEvent(new Event("auth-change"));
     }
   },
@@ -128,6 +152,12 @@ export const authStore = {
     _currentStaff = staff;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        if (staff) {
+          document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+          safeStorage.setItem("hc_has_session", "1");
+        }
+      } catch {}
       window.dispatchEvent(new Event("auth-change"));
     }
   },
@@ -137,10 +167,18 @@ export const authStore = {
     _currentStaff = null;
     if (isClient) {
       purgeLegacyStorageOnce();
+      try {
+        document.cookie = "hc_session_hint=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+        safeStorage.removeItem("hc_has_session");
+      } catch {}
       const admin = this.getImpersonatorAdmin();
       if (admin) {
         this.clearImpersonatorAdmin();
         _currentUser = admin;
+        try {
+          document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+          safeStorage.setItem("hc_has_session", "1");
+        } catch {}
       }
       window.dispatchEvent(new Event("auth-change"));
     }

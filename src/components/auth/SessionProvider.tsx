@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { Member, Partner } from "@/services/db";
 import { authStore, StaffSessionUser } from "@/services/authStore";
+import { safeStorage } from "@/lib/safeStorage";
 import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import { getPartnerProfileAction } from "@/app/actions/partnerActions";
 import { getCurrentPartnerStaffSessionAction } from "@/app/actions/partnerStaffActions";
@@ -130,6 +131,23 @@ export function SessionProvider({
       const admin = authStore.getImpersonatorAdmin();
       setImpersonatorAdmin(admin);
       setIsImpersonating(Boolean(admin) || Boolean(partnerRes?.isImpersonating));
+
+      // Synchronize client-readable session indicator
+      if (!memberRes && !partnerRes?.partner && !staffRes?.staff) {
+        if (typeof document !== "undefined") {
+          try {
+            document.cookie = "hc_session_hint=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+            safeStorage.removeItem("hc_has_session");
+          } catch {}
+        }
+      } else {
+        if (typeof document !== "undefined") {
+          try {
+            document.cookie = "hc_session_hint=1; path=/; max-age=604800; SameSite=Lax";
+            safeStorage.setItem("hc_has_session", "1");
+          } catch {}
+        }
+      }
     } catch {
       // Ignore background hydration failures
     } finally {
@@ -168,8 +186,14 @@ export function SessionProvider({
 
     window.addEventListener("auth-change", handleAuthChange);
 
-    // Initial hydration if session cookie is present
-    if (typeof document !== "undefined" && document.cookie.includes("session=")) {
+    // Initial hydration if session indicator cookie or storage hint is present
+    const hasSessionHint =
+      typeof document !== "undefined" &&
+      (document.cookie.includes("hc_session_hint=1") ||
+       document.cookie.includes("session=") ||
+       Boolean(safeStorage.getItem("hc_has_session", null)));
+
+    if (hasSessionHint || initialUser || initialPartner || initialStaff) {
       void Promise.resolve().then(() => {
         if (isMounted) {
           void refreshSession();
@@ -181,7 +205,7 @@ export function SessionProvider({
       isMounted = false;
       window.removeEventListener("auth-change", handleAuthChange);
     };
-  }, [refreshSession]);
+  }, [refreshSession, initialUser, initialPartner, initialStaff]);
 
   const value = useMemo<SessionContextValue>(
     () => ({

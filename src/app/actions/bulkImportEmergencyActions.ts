@@ -1,9 +1,9 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { surgicallyRevalidateCache } from "@/lib/memoryCache";
 import {
   bloodDonorImportSchema,
   ambulanceImportSchema,
@@ -11,23 +11,17 @@ import {
 } from "@/lib/bulkImportSchemas";
 import { BulkImportResult } from "@/types/bulkImport";
 import { BloodDonor, AmbulanceService, EmergencyHotline } from "@/data/emergencyData";
-import { hasAdminPermission } from "@/lib/permissions";
 import { getHotlinesList } from "./emergencyHotlineActions";
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "bulk_import");
+  return Boolean(await assertAdminPermission("bulk_import"));
 }
 
 function revalidateEmergencyCaches() {
-  updateTag("emergency-data");
-  updateTag("admin-stats");
-  revalidateTag("emergency-data", "max");
-  revalidatePath("/emergency");
-  revalidatePath("/admin");
-  revalidatePath("/admin/emergency");
+  surgicallyRevalidateCache({
+    tags: ["emergency-data", "admin-stats"],
+    paths: ["/emergency", "/admin", "/admin/emergency"],
+  });
 }
 
 /**

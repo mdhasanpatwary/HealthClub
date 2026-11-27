@@ -12,36 +12,7 @@ import {
   DailyMemberGrowthResponse,
   AvailableMonthOption,
 } from "@/types/memberGrowth";
-
-const BN_MONTHS = [
-  "জানুয়ারি",
-  "ফেব্রুয়ারি",
-  "মার্চ",
-  "এপ্রিল",
-  "মে",
-  "জুন",
-  "জুলাই",
-  "আগস্ট",
-  "সেপ্টেম্বর",
-  "অক্টোবর",
-  "নভেম্বর",
-  "ডিসেম্বর",
-];
-
-const EN_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+import { BN_MONTHS, EN_MONTHS } from "@/lib/dateUtils";
 
 const BN_WEEKDAYS = [
   "রবিবার",

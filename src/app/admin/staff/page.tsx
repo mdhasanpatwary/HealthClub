@@ -1,4 +1,4 @@
-import { verifyAdmin } from "@/lib/dal";
+import { verifyAdmin } from "@/lib/authGuards";
 import { AdminStaffTab } from "../components/AdminStaffTab";
 import { Metadata } from "next";
 

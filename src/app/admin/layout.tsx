@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { verifyAdmin } from "@/lib/dal";
+import { verifyAdmin } from "@/lib/authGuards";
 
 export const dynamic = "force-dynamic";
 

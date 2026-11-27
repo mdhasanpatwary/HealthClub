@@ -2,35 +2,30 @@
 
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
-import { getSessionUser } from "@/lib/session";
-import { hasAdminPermission } from "@/lib/permissions";
+import { updateTag } from "next/cache";
+import { assertAdminPermission } from "@/lib/session";
+import { surgicallyRevalidateCache } from "@/lib/memoryCache";
 
 const PARTNERS_TAG = "partners";
 
 function revalidateRequestCaches() {
   try {
-    updateTag(PARTNERS_TAG);
-    updateTag("homepage-partners");
-    updateTag("admin-stats");
-    revalidateTag(PARTNERS_TAG, "max");
-    revalidateTag("homepage-partners", "max");
-    revalidateTag("admin-stats", "max");
-    revalidatePath("/partner-hospitals");
-    // Removed: revalidatePath("/") — homepage is force-static, tag-based cache handles updates.
-    revalidatePath("/admin/partners");
-    revalidatePath("/admin/partner-requests");
-    revalidatePath("/dashboard");
+    surgicallyRevalidateCache({
+      tags: [PARTNERS_TAG, "homepage-partners", "admin-stats"],
+      paths: [
+        "/partner-hospitals",
+        "/admin/partners",
+        "/admin/partner-requests",
+        "/dashboard",
+      ],
+    });
   } catch (err) {
     logger.warn("Failed to revalidate partner request caches:", err);
   }
 }
 
 async function verifyPartnerRequestAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_partner_requests");
+  return Boolean(await assertAdminPermission("manage_partner_requests"));
 }
 
 /**

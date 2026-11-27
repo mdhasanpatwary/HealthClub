@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { updateTag, revalidateTag, revalidatePath } from "next/cache";
 import {
@@ -9,16 +9,12 @@ import {
   partnerImportSchema,
 } from "@/lib/bulkImportSchemas";
 import { BulkImportResult } from "@/types/bulkImport";
-import { hasAdminPermission } from "@/lib/permissions";
 
 const DOCTORS_TAG = "doctors";
 const PARTNERS_TAG = "partners";
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "bulk_import");
+  return Boolean(await assertAdminPermission("bulk_import"));
 }
 
 /**

@@ -2,15 +2,13 @@
 
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidatePath } from "next/cache";
-import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
+import { withMemoryCache, surgicallyRevalidateCache } from "@/lib/memoryCache";
 import { cache } from "react";
 import { BlogPost, BlogPostCardItem } from "@/types/blog";
 import { BLOG_POSTS, BLOG_SLUG_ALIASES, getRelatedBlogPosts } from "@/data/blog/blogPosts";
 import { PaginatedResult } from "@/types/pagination";
-import { hasAdminPermission } from "@/lib/permissions";
 import { blogPostSchema } from "@/lib/validations/blog";
 import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
 import {
@@ -27,10 +25,7 @@ const BLOG_CARDS_TAG = "blog-cards-data";
 const BLOG_CACHE_TTL_MS = process.env.NODE_ENV === "development" ? 0 : 10 * 60 * 1000;
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_blogs");
+  return Boolean(await assertAdminPermission("manage_blogs"));
 }
 
 /**
@@ -325,16 +320,10 @@ export async function getPaginatedBlogPostsAdminAction(
 }
 
 function bustBlogCaches(slug: string) {
-  invalidateMemoryCacheByTag(BLOG_POSTS_TAG);
-  invalidateMemoryCacheByTag(BLOG_CARDS_TAG);
-  invalidateMemoryCacheByTag("admin-stats");
-  updateTag(`blog-post-${slug}`);
-  updateTag(BLOG_CARDS_TAG);
-  updateTag("admin-stats");
-  // Surgical revalidation: only invalidate the 3 essential public paths (not admin, feeds, or sitemap — those use updateTag)
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
-  revalidatePath("/api/blog-cards");
+  surgicallyRevalidateCache({
+    tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG, "admin-stats", `blog-post-${slug}`],
+    paths: ["/blog", `/blog/${slug}`, "/api/blog-cards"],
+  });
 }
 
 /**

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { verifyAdmin } from "@/lib/dal";
+import { verifyAdmin } from "@/lib/authGuards";
 import {
   getCallTrackingStatsAction,
   getCallLeaderboardAction,

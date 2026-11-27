@@ -3,19 +3,15 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Member } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
 import { createMemberNotification } from "./memberNotificationActions";
-import { hasAdminPermission } from "@/lib/permissions";
 import { updateTag } from "next/cache";
 import { MEMBER_SELECT_FIELDS, mapPrismaMember } from "@/lib/memberFormat";
 
 async function verifyRenewalAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "approve_renewals");
+  return Boolean(await assertAdminPermission("approve_renewals"));
 }
 
 export interface GetPaginatedRenewalsParams {

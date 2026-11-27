@@ -17,29 +17,31 @@ import {
   DOCTOR_ADMIN_SELECT_FIELDS,
 } from "@/lib/doctorFormat";
 import { bustDoctorCaches, verifyDoctorAdmin } from "@/lib/doctorAdminUtils";
+import { ActionResult, successResult, failureResult } from "@/lib/actionClient";
+import { doctorMutationSchema } from "@/lib/validations/doctor";
 import {
-  getDoctorsAction as _getDoctorsAction,
-  getDoctorsByDepartmentAction as _getDoctorsByDepartmentAction,
-  getDoctorImageAction as _getDoctorImageAction,
-  getDoctorByIdAction as _getDoctorByIdAction,
-  getRelatedDoctorsAction as _getRelatedDoctorsAction,
-  searchDoctorsAction as _searchDoctorsAction,
-} from "./doctorQueryActions";
+  getDoctors,
+  getDoctorsByDepartment,
+  getDoctorImage,
+  getDoctorById,
+  getRelatedDoctors,
+  searchDoctors,
+} from "@/dal/doctorQueries";
 
 export async function getDoctorsAction(): Promise<Doctor[]> {
-  return _getDoctorsAction();
+  return getDoctors();
 }
 
 export async function getDoctorsByDepartmentAction(department: string): Promise<Doctor[]> {
-  return _getDoctorsByDepartmentAction(department);
+  return getDoctorsByDepartment(department);
 }
 
 export async function getDoctorImageAction(id: string): Promise<string | null> {
-  return _getDoctorImageAction(id);
+  return getDoctorImage(id);
 }
 
 export async function getDoctorByIdAction(idOrSlug: string) {
-  return _getDoctorByIdAction(idOrSlug);
+  return getDoctorById(idOrSlug);
 }
 
 export async function getRelatedDoctorsAction(
@@ -47,14 +49,14 @@ export async function getRelatedDoctorsAction(
   excludeDoctorId: string,
   limit = 3
 ) {
-  return _getRelatedDoctorsAction(department, excludeDoctorId, limit);
+  return getRelatedDoctors(department, excludeDoctorId, limit);
 }
 
 export async function searchDoctorsAction(
   query: string,
   options?: { department?: string; upazila?: string; limit?: number }
 ) {
-  return _searchDoctorsAction(query, options);
+  return searchDoctors(query, options);
 }
 
 /**
@@ -83,12 +85,19 @@ export async function getAllDoctorsAdminAction(): Promise<Doctor[]> {
  * Admin action to add a doctor.
  */
 export async function addDoctorAction(
-  doctor: Omit<Doctor, "id">
-): Promise<{ success: boolean; doctor?: Doctor; error?: string }> {
+  rawDoctor: unknown
+): Promise<ActionResult<{ doctor: Doctor }>> {
   if (!await verifyDoctorAdmin()) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return failureResult("অননুমোদিত অ্যাক্সেস।");
   }
 
+  const parsed = doctorMutationSchema.safeParse(rawDoctor);
+  if (!parsed.success) {
+    const errorMsg = parsed.error.issues[0]?.message || "ইনপুট ডাটা সঠিক নয়।";
+    return failureResult(errorMsg);
+  }
+
+  const doctor = parsed.data;
   const newDocId = `doc_${crypto.randomUUID().slice(0, 8)}`;
   try {
     const baseSlug = doctor.slug?.trim()
@@ -135,7 +144,7 @@ export async function addDoctorAction(
         visitingHours: primaryChamber.visitingHours,
         serialPhone: primaryChamber.serialPhone,
         consultationFee: primaryChamber.consultationFee || null,
-        imageUrl: (await ensureStorageUrl(doctor.imageUrl, "doctors")) || null,
+        imageUrl: (await ensureStorageUrl(doctor.imageUrl || undefined, "doctors")) || null,
         partnerId: primaryChamber.partnerId || doctor.partnerId || null,
         upazila: primaryChamber.upazila || doctor.upazila || "feni-sadar",
         isActive: doctor.isActive ?? true,
@@ -147,13 +156,12 @@ export async function addDoctorAction(
     });
 
     bustDoctorCaches(d.slug || d.id, d.department);
-    return {
-      success: true,
+    return successResult({
       doctor: formatDoctor(d),
-    };
+    });
   } catch (error) {
     logger.error("Error in addDoctorAction:", error);
-    return { success: false, error: "ডাক্তারের তথ্য যুক্ত করতে সমস্যা হয়েছে।" };
+    return failureResult("ডাক্তারের তথ্য যুক্ত করতে সমস্যা হয়েছে।");
   }
 }
 

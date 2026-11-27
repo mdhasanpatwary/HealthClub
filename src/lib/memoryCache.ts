@@ -1,3 +1,5 @@
+import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+
 /**
  * Lightweight, zero-ISR in-memory cache for Next.js server runtime.
  *
@@ -164,4 +166,47 @@ export function invalidateMemoryCacheByPrefix(prefix: string): void {
 export function clearAllMemoryCache(): void {
   memoryStore.clear();
   tagToKeysMap.clear();
+}
+
+export interface SurgicalRevalidationOptions {
+  tags?: string | string[];
+  paths?: string | string[];
+}
+
+/**
+ * Surgically invalidates memory cache, next/cache tags, and explicit paths.
+ * Adheres strictly to zero broad invalidation rules (no revalidatePath('/', 'layout')).
+ */
+export function surgicallyRevalidateCache(options: SurgicalRevalidationOptions): void {
+  const { tags, paths } = options;
+
+  if (tags) {
+    const tagList = Array.isArray(tags) ? tags : [tags];
+    for (const tag of tagList) {
+      if (!tag) continue;
+      invalidateMemoryCacheByTag(tag);
+      try {
+        updateTag(tag);
+      } catch {
+        // Safe fallback in non-request contexts
+      }
+      try {
+        revalidateTag(tag, "max");
+      } catch {
+        // Safe fallback
+      }
+    }
+  }
+
+  if (paths) {
+    const pathList = Array.isArray(paths) ? paths : [paths];
+    for (const p of pathList) {
+      if (!p) continue;
+      try {
+        revalidatePath(p);
+      } catch {
+        // Safe fallback
+      }
+    }
+  }
 }

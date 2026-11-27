@@ -13,7 +13,7 @@ const CommunityNetworkCTA = dynamic(
   () => import("@/components/common/CommunityNetworkCTA"),
   { ssr: true }
 );
-import { getDoctorsByDepartmentAction } from "@/app/actions/doctorActions";
+import { getDoctorsByDepartment } from "@/dal/doctorQueries";
 import { toDoctorCardItem } from "@/lib/doctorFormat";
 import { getSymptomsByDepartmentAction } from "@/app/actions/symptomActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -122,7 +122,7 @@ export default async function DepartmentLandingPage({ params }: PageProps) {
   }
 
   const [deptDoctors, deptSymptoms] = await Promise.all([
-    getDoctorsByDepartmentAction(slug),
+    getDoctorsByDepartment(slug),
     getSymptomsByDepartmentAction(slug),
   ]);
   const pageUrl = `${SITE_URL}/consultants/department/${deptSeo.slug}`;

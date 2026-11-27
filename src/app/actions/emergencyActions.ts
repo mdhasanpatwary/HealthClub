@@ -2,7 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { surgicallyRevalidateCache } from "@/lib/memoryCache";
 import { getClientIp, checkRateLimit, RATE_LIMIT_RULES } from "@/lib/rateLimit";
 import {
   bloodDonorRegistrationSchema,
@@ -22,15 +22,17 @@ function normalizePhone(phone: string): string {
 }
 
 function revalidateEmergencyCaches() {
-  updateTag(EMERGENCY_TAG);
-  updateTag("admin-stats");
-  revalidateTag(EMERGENCY_TAG, "max");
-  revalidatePath("/emergency");
-  revalidatePath("/emergency/hotlines");
-  revalidatePath("/emergency/ambulances");
-  revalidatePath("/emergency/blood-donors");
-  revalidatePath("/admin");
-  revalidatePath("/admin/emergency");
+  surgicallyRevalidateCache({
+    tags: [EMERGENCY_TAG, "admin-stats"],
+    paths: [
+      "/emergency",
+      "/emergency/hotlines",
+      "/emergency/ambulances",
+      "/emergency/blood-donors",
+      "/admin",
+      "/admin/emergency",
+    ],
+  });
 }
 
 export interface RegisterBloodDonorInput {

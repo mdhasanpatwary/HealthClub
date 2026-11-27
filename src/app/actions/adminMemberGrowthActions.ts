@@ -11,51 +11,7 @@ import {
   MonthlyMemberGrowthData,
   MonthlyMemberGrowthResponse,
 } from "@/types/memberGrowth";
-
-const BN_MONTHS = [
-  "জানুয়ারি",
-  "ফেব্রুয়ারি",
-  "মার্চ",
-  "এপ্রিল",
-  "মে",
-  "জুন",
-  "জুলাই",
-  "আগস্ট",
-  "সেপ্টেম্বর",
-  "অক্টোবর",
-  "নভেম্বর",
-  "ডিসেম্বর",
-];
-
-const BN_SHORT_MONTHS = [
-  "জানু",
-  "ফেব্রু",
-  "মার্চ",
-  "এপ্রি",
-  "মে",
-  "জুন",
-  "জুলাই",
-  "আগস্ট",
-  "সেপ্টে",
-  "অক্টো",
-  "নভে",
-  "ডিসে",
-];
-
-const EN_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+import { BN_MONTHS, BN_SHORT_MONTHS, EN_MONTHS } from "@/lib/dateUtils";
 
 interface MonthlyMemberQueryRow {
   month_key: string;

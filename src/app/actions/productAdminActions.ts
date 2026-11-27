@@ -1,11 +1,9 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { hasAdminPermission } from "@/lib/permissions";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
-import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
+import { surgicallyRevalidateCache } from "@/lib/memoryCache";
 import {
   productSchema,
   ProductFormValues,
@@ -18,29 +16,22 @@ import {
 } from "@/lib/productFormat";
 
 async function verifyProductAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_products");
+  return Boolean(await assertAdminPermission("manage_products"));
 }
 
 function revalidateProductCaches(slug?: string) {
   try {
-    invalidateMemoryCacheByTag(PRODUCTS_CACHE_TAG);
-    invalidateMemoryCacheByTag("admin-stats");
-    updateTag(PRODUCTS_CACHE_TAG);
-    updateTag("admin-stats");
+    const tags = [PRODUCTS_CACHE_TAG, "admin-stats"];
     if (slug) {
-      updateTag(`shop-product-${slug}`);
+      tags.push(`shop-product-${slug}`);
     }
-    revalidateTag(PRODUCTS_CACHE_TAG, "max");
+    const paths = ["/shop", "/admin/products"];
+    if (slug) {
+      paths.push(`/shop/${slug}`);
+    }
+    surgicallyRevalidateCache({ tags, paths });
   } catch (e) {
     logger.warn("Cache tag update error:", e);
-  }
-  revalidatePath("/shop");
-  revalidatePath("/admin/products");
-  if (slug) {
-    revalidatePath(`/shop/${slug}`);
   }
 }
 

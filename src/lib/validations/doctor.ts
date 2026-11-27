@@ -54,3 +54,30 @@ export const updatePartnerDoctorSchema = z.object({
 
 export type UpdatePartnerDoctorFormValues = z.infer<typeof updatePartnerDoctorSchema>;
 
+export const doctorMutationSchema = z.object({
+  slug: z.string().trim().optional(),
+  name: z.string().trim().min(2, "ডাক্তারের নাম লিখুন।"),
+  nameEn: z.string().trim().optional().nullable(),
+  specialty: z.string().trim().min(2, "বিশেষজ্ঞতা লিখুন।"),
+  department: z.string().trim().min(2, "বিভাগ নির্বাচন করুন।"),
+  degrees: z.string().trim().min(2, "ডিগ্রি/যোগ্যতা লিখুন।"),
+  designation: z.string().trim().min(2, "পদবী লিখুন।"),
+  chamberName: z.string().trim().min(2, "চেম্বারের নাম লিখুন।"),
+  chamberAddress: z.string().trim().min(2, "চেম্বারের ঠিকানা লিখুন।"),
+  roomNo: z.string().trim().optional().nullable(),
+  visitingDays: z.string().trim().min(2, "রোগী দেখার দিন উল্লেখ করুন।"),
+  visitingHours: z.string().trim().min(2, "রোগী দেখার সময় উল্লেখ করুন।"),
+  serialPhone: z.string().trim().min(5, "সিরিয়ালের মোবাইল নম্বর দিন।"),
+  consultationFee: z.string().trim().optional().nullable(),
+  imageUrl: z.string().trim().optional().nullable(),
+  partnerId: z.string().trim().optional().nullable(),
+  upazila: z.string().trim().optional().nullable(),
+  isActive: z.boolean().optional(),
+  availableToday: z.boolean().optional(),
+  onLeaveUntil: z.string().optional().nullable(),
+  notice: z.string().trim().optional().nullable(),
+  chambers: z.array(z.any()).optional().nullable(),
+});
+
+export type DoctorMutationValues = z.infer<typeof doctorMutationSchema>;
+

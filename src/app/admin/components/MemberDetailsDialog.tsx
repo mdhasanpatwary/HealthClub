@@ -4,17 +4,17 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   User, Mail, Phone, Calendar, MapPin, Briefcase, CreditCard, ShieldCheck, Edit3, Heart,
-  History as HistoryIcon, ZoomIn, ExternalLink, Loader2, Crown, Sparkles, LayoutDashboard
+  History as HistoryIcon, ZoomIn, Loader2, Crown, Sparkles, LayoutDashboard
 } from "lucide-react";
 import { Member, Transaction } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
-import { formatTransactionDateTime } from "@/lib/transactionFormat";
 import { getMemberProfilePictureAction } from "@/app/actions/memberAdminActions";
 import { getTransactionsAction } from "@/app/actions/transactionActions";
 import { MemberActivityDetailCard } from "./MemberActivityDetailCard";
+import { MemberTransactionsTable } from "./MemberTransactionsTable";
+import { MemberPicturePreviewDialog } from "./MemberPicturePreviewDialog";
 
 interface MemberDetailsDialogProps {
   viewingMember: Member | null;
@@ -321,7 +321,6 @@ export function MemberDetailsDialog({
                 </div>
                 <p className="text-sm text-secondary">{viewingMember.profession || "প্রদান করা হয়নি"}</p>
               </div>
-
             </div>
 
             {/* bKash Payment Details */}
@@ -349,41 +348,7 @@ export function MemberDetailsDialog({
                 <HistoryIcon className="h-4 w-4 text-primary" />
                 মেম্বার ট্রানজেকশন হিস্ট্রি
               </h4>
-              {loadingTxs ? (
-                <div className="space-y-2 py-2">
-                  <div className="h-8 bg-muted/40 animate-pulse rounded-xl" />
-                  <div className="h-8 bg-muted/20 animate-pulse rounded-xl" />
-                </div>
-              ) : memberTxs.length > 0 ? (
-                <div className="overflow-x-auto border border-border rounded-xl">
-                  <Table>
-                    <TableHeader className="bg-muted/40">
-                      <TableRow>
-                        <TableHead className="text-[10px] font-semibold text-secondary whitespace-nowrap py-2">মেডিকেল সেন্টার</TableHead>
-                        <TableHead className="text-[10px] font-semibold text-secondary whitespace-nowrap py-2">তারিখ</TableHead>
-                        <TableHead className="text-[10px] font-semibold text-secondary text-right whitespace-nowrap py-2">বিল</TableHead>
-                        <TableHead className="text-[10px] font-semibold text-primary text-right whitespace-nowrap py-2">সাশ্রয়</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody className="text-[11px]">
-                      {memberTxs.map((tx) => (
-                        <TableRow key={tx.id}>
-                          <TableCell className="font-semibold text-secondary py-2">{tx.partnerName}</TableCell>
-                          <TableCell className="text-muted-foreground py-2 font-mono">
-                            {formatTransactionDateTime(tx.date).date}
-                          </TableCell>
-                          <TableCell className="text-right font-mono py-2">৳{toBanglaNums(tx.amount)}</TableCell>
-                          <TableCell className="text-right font-mono text-primary font-bold py-2">৳{toBanglaNums(tx.saved)}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              ) : (
-                <p className="text-xs text-muted-foreground text-center py-4 bg-muted/20 border border-dashed border-border rounded-xl">
-                  কোনো ট্রানজেকশন রেকর্ড পাওয়া যায়নি
-                </p>
-              )}
+              <MemberTransactionsTable loading={loadingTxs} transactions={memberTxs} />
             </div>
 
             {/* Modal Footer Buttons */}
@@ -435,48 +400,14 @@ export function MemberDetailsDialog({
 
       {/* Profile Picture Preview Modal */}
       {profilePic && (
-        <Dialog open={isImagePreviewOpen} onOpenChange={setIsImagePreviewOpen}>
-          <DialogContent className="max-w-md sm:max-w-lg p-4 sm:p-5 border-border bg-background z-[60] overflow-hidden">
-            <DialogHeader className="border-b border-border pb-3">
-              <DialogTitle className="font-heading font-bold text-base text-secondary flex items-center gap-2">
-                <User className="h-4 w-4 text-primary" />
-                <span>{viewingMember.name}</span>
-                <span className="text-xs text-muted-foreground font-mono font-normal">({viewingMember.id})</span>
-              </DialogTitle>
-            </DialogHeader>
-
-            <div className="flex flex-col items-center justify-center pt-2 pb-1 gap-3">
-              <div className="relative w-full max-h-[65vh] rounded-xl overflow-hidden bg-muted/30 border border-border flex items-center justify-center p-1">
-                <Image
-                  src={profilePic}
-                  alt={viewingMember.name}
-                  width={480}
-                  height={480}
-                  sizes="(max-width: 640px) 100vw, 480px"
-                  unoptimized={Boolean(profilePic.startsWith("data:"))}
-                  className="w-full h-auto max-h-[62vh] object-contain rounded-lg shadow-sm"
-                />
-              </div>
-
-              <div className="flex items-center justify-between w-full pt-1 text-xs">
-                <span className="text-muted-foreground">
-                  সদস্যের ছবি
-                </span>
-                <a
-                  href={profilePic}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-primary hover:text-primary-dark font-semibold hover:underline"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  <span>আসল ছবি দেখুন</span>
-                </a>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <MemberPicturePreviewDialog
+          isOpen={isImagePreviewOpen}
+          onOpenChange={setIsImagePreviewOpen}
+          memberName={viewingMember.name}
+          memberId={viewingMember.id}
+          profilePic={profilePic}
+        />
       )}
     </>
   );
 }
-

@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { revalidatePath } from "next/cache";
 import { sendBroadcastEmail, sendBulkBroadcastEmails } from "@/lib/mail";
@@ -61,10 +61,7 @@ export interface BroadcastCampaignRecord {
 }
 
 async function verifyAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "send_broadcast");
+  return Boolean(await assertAdminPermission("send_broadcast"));
 }
 
 /**

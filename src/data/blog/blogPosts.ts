@@ -10,7 +10,7 @@ export {
 
 let _cachedBlogPosts: BlogPost[] | null = null;
 
-function loadStaticFallbackPosts(): BlogPost[] {
+export function loadStaticFallbackPosts(): BlogPost[] {
   if (_cachedBlogPosts) return _cachedBlogPosts;
   try {
     const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
@@ -25,7 +25,45 @@ function loadStaticFallbackPosts(): BlogPost[] {
   return [];
 }
 
-export const BLOG_POSTS: BlogPost[] = loadStaticFallbackPosts();
+/**
+ * Non-blocking asynchronous loader for static fallback blog posts.
+ * Avoids blocking the Node.js event loop during serverless execution.
+ */
+export async function getStaticFallbackBlogPostsAsync(): Promise<BlogPost[]> {
+  if (_cachedBlogPosts) return _cachedBlogPosts;
+  try {
+    const backupPath = path.resolve(process.cwd(), "backups/blog_posts_backup_2026-10-18.json");
+    const raw = await fs.promises.readFile(backupPath, "utf-8");
+    _cachedBlogPosts = JSON.parse(raw) as BlogPost[];
+    return _cachedBlogPosts;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Lazy proxy wrapper for BLOG_POSTS: avoids synchronous file reads during
+ * top-level module evaluation (e.g. when only importing categories or slug aliases).
+ */
+export const BLOG_POSTS: BlogPost[] = new Proxy([] as BlogPost[], {
+  get(_target, prop, receiver) {
+    const posts = loadStaticFallbackPosts();
+    const value = Reflect.get(posts, prop, receiver);
+    if (typeof value === "function") {
+      return value.bind(posts);
+    }
+    return value;
+  },
+  has(_target, prop) {
+    return Reflect.has(loadStaticFallbackPosts(), prop);
+  },
+  ownKeys() {
+    return Reflect.ownKeys(loadStaticFallbackPosts());
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    return Reflect.getOwnPropertyDescriptor(loadStaticFallbackPosts(), prop);
+  },
+});
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
   "blood-donors-in-feni": "feni-blood-bank-and-donors-guide", "blood-donors-in-feni-guide": "feni-blood-bank-and-donors-guide", "feni-blood-donors": "feni-blood-bank-and-donors-guide",

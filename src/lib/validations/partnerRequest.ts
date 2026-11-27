@@ -42,3 +42,23 @@ export const partnerRequestSchema = z.object({
 });
 
 export type PartnerRequestFormValues = z.infer<typeof partnerRequestSchema>;
+
+export const partnerMutationSchema = z.object({
+  name: z.string().trim().min(2, "প্রতিষ্ঠানের নাম লিখুন।"),
+  slug: z.string().trim().optional(),
+  category: z.enum(partnerCategoryEnum, { message: "প্রতিষ্ঠানের ধরন নির্বাচন করুন।" }),
+  address: z.string().trim().min(3, "ঠিকানা লিখুন।"),
+  discount: z.string().trim().min(2, "ডিসকাউন্ট রেট লিখুন।"),
+  phone: z.string().trim().min(5, "যোগাযোগের ফোন নম্বর দিন।"),
+  email: z.string().trim().email("সঠিক ইমেইল দিন।").optional().nullable().or(z.literal("")),
+  logoText: z.string().trim().optional().nullable(),
+  mapLink: z.string().trim().optional().nullable(),
+  imageUrl: z.string().trim().optional().nullable(),
+  emergencyPhone: z.string().trim().optional().nullable(),
+  workingHours: z.string().trim().optional().nullable(),
+  departmentDiscounts: z.any().optional().nullable(),
+  socialLinks: z.any().optional().nullable(),
+  upazila: z.string().trim().optional(),
+});
+
+export type PartnerMutationValues = z.infer<typeof partnerMutationSchema>;

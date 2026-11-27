@@ -5,7 +5,7 @@ import {
   getHospitalBillStatsAction,
   HospitalBillRecord,
 } from "@/app/actions/hospitalBillActions";
-import { getPartnerLookupListAction } from "@/app/actions/partnerActions";
+import { getPartnerLookupList } from "@/dal/partnerQueries";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function AdminHospitalBillsPage() {
   const [billsRes, statsRes, partners] = await Promise.all([
     getHospitalBillsAction({ page: 1, pageSize: 20 }),
     getHospitalBillStatsAction(),
-    getPartnerLookupListAction(),
+    getPartnerLookupList(),
   ]);
 
   return (

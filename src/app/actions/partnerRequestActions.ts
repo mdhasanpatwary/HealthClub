@@ -2,12 +2,11 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { updateTag } from "next/cache";
 import { PaginatedResult } from "@/types/pagination";
-import { hasAdminPermission } from "@/lib/permissions";
 import {
   checkRateLimit,
   getClientIp,
@@ -23,10 +22,7 @@ import {
 const PARTNERS_TAG = "partners";
 
 async function verifyPartnerRequestAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_partner_requests");
+  return Boolean(await assertAdminPermission("manage_partner_requests"));
 }
 
 export interface PartnerRequest {

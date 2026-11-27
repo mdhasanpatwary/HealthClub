@@ -2,10 +2,9 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { getSessionUser } from "@/lib/session";
+import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
-import { hasAdminPermission } from "@/lib/permissions";
 import { updateTag } from "next/cache";
 import {
   checkRateLimit,
@@ -16,10 +15,7 @@ import { contactMessageSchema } from "@/lib/validations/contact";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 
 async function verifyMessageAdmin(): Promise<boolean> {
-  const session = await getSessionUser();
-  if (!session || session.role !== "admin") return false;
-  const role = session.adminRole || "super_admin";
-  return hasAdminPermission(role, "manage_messages");
+  return Boolean(await assertAdminPermission("manage_messages"));
 }
 
 export interface ContactMessage {

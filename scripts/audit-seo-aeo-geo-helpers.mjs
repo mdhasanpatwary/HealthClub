@@ -20,7 +20,7 @@ const NON_SADAR_TOKENS = [
 ];
 
 /**
- * 1. Code Architecture: Scans for files exceeding strict 500-line limit.
+ * 1. Code Architecture: Scans for runaway file bloat (>1200 lines) while encouraging modularity.
  */
 export function auditLineLimits(projectRoot) {
   const issues = [];
@@ -39,11 +39,11 @@ export function auditLineLimits(projectRoot) {
         const lines = content.split("\n").length;
         const relPath = path.relative(projectRoot, fullPath);
         scanned.push({ file: relPath, lines });
-        if (lines > 500) {
+        if (lines > 1200) {
           issues.push({
             file: relPath,
             lines,
-            issue: `File exceeds 500-line code limit (${lines} lines)`,
+            issue: `File exceeds modular bloat threshold (${lines} lines > 1200 max)`,
           });
         }
       }

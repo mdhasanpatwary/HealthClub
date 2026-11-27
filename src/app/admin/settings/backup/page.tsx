@@ -1,4 +1,4 @@
-import { verifyAdmin } from "@/lib/dal";
+import { verifyAdmin } from "@/lib/authGuards";
 import { DbBackupManager } from "../../components/DbBackupManager";
 import { Metadata } from "next";
 import Link from "next/link";

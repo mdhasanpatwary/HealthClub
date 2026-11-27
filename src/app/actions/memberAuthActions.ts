@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { cookies } from "next/headers";
 import { Member, AdminRole } from "@/services/db";
 import { verifyPassword } from "@/lib/crypto";
 import { getSessionUser, setSessionUser, clearSessionUser, verifyActiveAdminUser } from "@/lib/session";
@@ -197,7 +198,26 @@ export async function logoutMemberAction(): Promise<boolean> {
 export async function getCurrentSessionMemberAction(): Promise<Member | null> {
   try {
     const session = await getSessionUser();
-    if (!session || !session.userId) return null;
+    if (!session || !session.userId) {
+      try {
+        const cookieStore = await cookies();
+        cookieStore.delete("hc_session_hint");
+      } catch {}
+      return null;
+    }
+
+    try {
+      const cookieStore = await cookies();
+      if (!cookieStore.has("hc_session_hint")) {
+        cookieStore.set("hc_session_hint", "1", {
+          httpOnly: false,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          expires: session.expiresAt,
+          path: "/",
+        });
+      }
+    } catch {}
 
     if (session.role === "admin") {
       const admin = await prisma.adminUser.findUnique({

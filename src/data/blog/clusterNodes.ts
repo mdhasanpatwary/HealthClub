@@ -14,12 +14,64 @@ import {
   Brain,
   Siren,
   MapPin,
+  Heart,
+  Truck,
+  Wind,
+  Droplet,
+  Flame,
+  Zap,
+  Compass,
+  ShieldAlert,
+  Globe,
+  Calendar,
+  Clock,
   type LucideIcon,
 } from "lucide-react";
 import { CLUSTER_NODES_PROCEDURES } from "./clusterNodesProcedures";
 import { CLUSTER_NODES_SURGERIES } from "./clusterNodesSurgeries";
 import { CLUSTER_NODES_HUBS } from "./clusterNodesHubs";
 import { CLUSTER_NODES_CLINICAL } from "./clusterNodesClinical";
+
+export const CLUSTER_NODE_ICONS = {
+  Hospital,
+  Stethoscope,
+  Pill,
+  HeartPulse,
+  Baby,
+  Activity,
+  Microscope,
+  Sparkles,
+  ShieldCheck,
+  Eye,
+  Bone,
+  Ear,
+  Brain,
+  Siren,
+  MapPin,
+  Heart,
+  Truck,
+  Wind,
+  Droplet,
+  Flame,
+  Zap,
+  Compass,
+  ShieldAlert,
+  Globe,
+  Calendar,
+  Clock,
+} as const;
+
+export type ClusterNodeIconName = keyof typeof CLUSTER_NODE_ICONS;
+
+export function resolveClusterNodeIcon(
+  iconNameOrComp?: ClusterNodeIconName | LucideIcon | string
+): LucideIcon {
+  if (typeof iconNameOrComp === "function") return iconNameOrComp;
+  if (typeof iconNameOrComp === "string" && iconNameOrComp in CLUSTER_NODE_ICONS) {
+    return CLUSTER_NODE_ICONS[iconNameOrComp as ClusterNodeIconName];
+  }
+  return Activity;
+}
 
 export type ClusterGroupId =
   | "hospitals"
@@ -84,7 +136,8 @@ export interface ClusterNode {
   subtitleEn: string;
   categoryBn: string;
   categoryEn: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
+  iconName?: ClusterNodeIconName | string;
   accentColor: string;
   borderColor: string;
   bgLight: string;

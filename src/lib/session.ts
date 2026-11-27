@@ -5,6 +5,7 @@ import { cache } from "react";
 import { logger } from "@/lib/logger";
 import { AdminRole } from "@/services/db";
 import { withMemoryCache } from "@/lib/memoryCache";
+import { hasAdminPermission, AdminPermissionKey } from "@/lib/permissions";
 
 export function getSessionSecret(): Uint8Array {
   const secret = process.env.SESSION_SECRET;
@@ -304,6 +305,15 @@ export async function setSessionUser(
     expires: expiresAt,
     path: "/",
   });
+
+  // Client-readable companion indicator cookie to trigger non-blocking client hydration
+  cookieStore.set("hc_session_hint", "1", {
+    httpOnly: false,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    expires: expiresAt,
+    path: "/",
+  });
 }
 
 /**
@@ -326,6 +336,7 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
       logger.warn(`[AUTH] Revoking invalid/suspended member session for userId: ${session.userId}`);
       try {
         cookieStore.delete("session");
+        cookieStore.delete("hc_session_hint");
       } catch {
         // Readonly in RSC render pass
       }
@@ -340,6 +351,7 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
       logger.warn(`[AUTH] Revoking invalid/deactivated partner session for userId: ${session.userId}`);
       try {
         cookieStore.delete("session");
+        cookieStore.delete("hc_session_hint");
       } catch {
         // Readonly in RSC render pass
       }
@@ -354,6 +366,7 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
       logger.warn(`[AUTH] Revoking invalid/deactivated partner_staff session for staffId: ${session.staffId}`);
       try {
         cookieStore.delete("session");
+        cookieStore.delete("hc_session_hint");
       } catch {
         // Readonly in RSC render pass
       }
@@ -368,6 +381,7 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
       logger.warn(`[AUTH] Revoking invalid/deactivated/demoted admin session for userId: ${session.userId}`);
       try {
         cookieStore.delete("session");
+        cookieStore.delete("hc_session_hint");
       } catch {
         // Readonly in RSC render pass
       }
@@ -386,6 +400,7 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
       logger.warn(`[AUTH] Revoking impersonated session because impersonator admin is invalid/inactive: ${session.impersonatorAdminId}`);
       try {
         cookieStore.delete("session");
+        cookieStore.delete("hc_session_hint");
       } catch {
         // Readonly in RSC render pass
       }
@@ -402,4 +417,20 @@ export const getSessionUser = cache(async (): Promise<SessionPayload | null> => 
 export async function clearSessionUser() {
   const cookieStore = await cookies();
   cookieStore.delete("session");
+  cookieStore.delete("hc_session_hint");
+}
+
+/**
+ * Validates whether the active session belongs to an admin with the required permission.
+ * If permission is omitted, verifies that the user is an admin.
+ * Returns the session payload if authorized, or null if unauthorized.
+ */
+export async function assertAdminPermission(
+  permission?: AdminPermissionKey
+): Promise<SessionPayload | null> {
+  const session = await getSessionUser();
+  if (!session || session.role !== "admin") return null;
+  if (!permission) return session;
+  const role = session.adminRole || "super_admin";
+  return hasAdminPermission(role, permission) ? session : null;
 }

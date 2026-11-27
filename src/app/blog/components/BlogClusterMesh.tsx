@@ -17,6 +17,7 @@ import {
   CLUSTER_GROUPS,
   ClusterGroupId,
   getClusterGroupIdBySlug,
+  resolveClusterNodeIcon,
 } from "@/data/blog/clusterNodes";
 
 interface BlogClusterMeshProps {
@@ -136,7 +137,7 @@ export function BlogClusterMesh({ currentSlug }: BlogClusterMeshProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
         {visibleNodes.map((node) => {
           const isCurrent = node.slug === currentSlug;
-          const IconComponent = node.icon;
+          const IconComponent = resolveClusterNodeIcon(node.iconName || node.icon);
           const title = node.titleBn;
           const subtitle = node.subtitleBn;
           const category = node.categoryBn;

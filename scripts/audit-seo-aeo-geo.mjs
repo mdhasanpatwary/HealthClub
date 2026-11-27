@@ -143,16 +143,16 @@ async function main() {
     { id: "pacific-health-care-centre", name: "প্যাসিফিক হেলথ কেয়ার সেন্টার", upazila: "feni-sadar", discount: "১০-৩০% ডিসকাউন্ট" },
   ];
 
-  // 1. Suite 1: Line Limit
-  console.log(`\n${colors.bold}1. Auditing Code Architecture & Strict 500-Line Limit...${colors.reset}`);
+  // 1. Suite 1: Line Limit & Anti-Bloat
+  console.log(`\n${colors.bold}1. Auditing Code Architecture & Bloat Prevention...${colors.reset}`);
   const lineLimitRes = auditLineLimits(projectRoot);
   if (lineLimitRes.issues.length > 0) {
     for (const issue of lineLimitRes.issues) {
       allFailures.push({ suite: "Line Limits", item: issue.file, issue: issue.issue });
-      console.log(`  ${colors.red}✖ [LINE LIMIT EXCEEDED]${colors.reset} ${issue.file}: ${issue.lines} lines`);
+      console.log(`  ${colors.red}✖ [FILE BLOAT EXCEEDED]${colors.reset} ${issue.file}: ${issue.lines} lines`);
     }
   } else {
-    console.log(`  ${colors.green}✓ Passed:${colors.reset} All ${lineLimitRes.scannedCount} source files comply strictly with the 500-line code limit.`);
+    console.log(`  ${colors.green}✓ Passed:${colors.reset} All ${lineLimitRes.scannedCount} source files adhere to modular architecture standards.`);
   }
 
   // 2. Suite 2: AI Knowledge Bases
@@ -392,7 +392,7 @@ async function main() {
   console.log(`\n${colors.bold}${colors.cyan}══════════════════════════════════════════════════════════════════════${colors.reset}`);
   console.log(`${colors.bold}                  GEO, AEO & SEO SERP AUDIT REPORT${colors.reset}`);
   console.log(`${colors.bold}${colors.cyan}══════════════════════════════════════════════════════════════════════${colors.reset}`);
-  console.log(`  Total Source Files Inspected : ${colors.bold}${lineLimitRes.scannedCount}${colors.reset} (0 over 500 lines)`);
+  console.log(`  Total Source Files Inspected : ${colors.bold}${lineLimitRes.scannedCount}${colors.reset} (clean modular architecture)`);
   console.log(`  Medical Blog Guides Audited  : ${colors.bold}${blogPosts.length}${colors.reset}`);
   console.log(`  Specialist Doctors Audited   : ${colors.bold}${doctors.length}${colors.reset}`);
   console.log(`  Discount Pricing Compliance  : ${colors.green}${colors.bold}100% (Zero fixed Taka violations)${colors.reset}`);

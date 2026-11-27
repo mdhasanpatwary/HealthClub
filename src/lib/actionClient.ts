@@ -20,6 +20,23 @@ export type ActionFailure = {
 
 export type ActionResult<T = Record<string, unknown>> = ActionSuccess<T> | ActionFailure;
 
+/**
+ * Creates a standard successful ActionResult.
+ */
+export function successResult<T extends Record<string, unknown>>(data?: T): ActionResult<T> {
+  return { success: true, ...(data as T) };
+}
+
+/**
+ * Creates a standard failed ActionResult with a localized error message.
+ */
+export function failureResult<T extends Record<string, unknown> = Record<string, unknown>>(
+  error: string,
+  extra?: Record<string, unknown>
+): ActionResult<T> {
+  return { success: false, error, message: error, ...(extra || {}) } as ActionResult<T>;
+}
+
 export interface ActionContext {
   clientIp: string;
 }

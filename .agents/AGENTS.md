@@ -67,7 +67,7 @@ Always use the following color variables or class equivalents:
 
 ### Framework & Performance
 - **React Server Components (RSC) Preference**: Keep components as Server Components where possible. Use `"use client"` only when client-side interactivity is necessary.
-- **Strict 500-Line Code Limit**: No single source code file should exceed 500 lines of code. Keep files short and split concerns into smaller, modular subcomponents, hooks, or helpers.
+- **Modular Architecture & Anti-Bloat Standard (No Arbitrary 500-Line Limit)**: The rigid 500-line hard cap is removed to prevent artificial file fragmentation and disjointed sister files. However, **unnecessary large, monolithic, or bloated files are strictly prohibited**. Do NOT create massive "god files" or dump unrelated logic into single files. Keep code modular, cohesive, and compliant with the Single Responsibility Principle (SRP). Split concerns into smaller subcomponents, custom hooks, services, or DAL query modules based on logical domain boundaries, not based on arbitrary line counts.
 - **Clean & Optimized Code**: Write optimized, readable, and maintainable TypeScript following industry best practices.
 
 ### Vercel Resource & Cost Optimization Directives (Strict Free-Tier Protection)
@@ -196,7 +196,7 @@ Before completing any task or committing changes:
 - **Existing Legacy File Protection & Safe Phase-out**: The existing legacy files in `src/data/blog/posts/` currently serve as offline fallback imports for legacy articles. They must NEVER be deleted hastily without verifying complete database synchronization to prevent broken links (404s) or build failures in production.
 - **Lightweight Card Projection for `/blog` Listing**: The `/blog` directory and search listing page must ONLY query and load lightweight card metadata (`BlogPostCardItem` containing `slug`, `titleBn`, `titleEn`, `excerptBn`, `category`, `coverImage`, `readTimeBn`, `publishedDate`, facility counts) via Prisma `select`. Never fetch or deserialize full post bodies, detailed pricing tables, comparison matrices, or extensive hospital reviews on the listing page to prevent excessive memory usage and database egress.
 - **Single-Post Query for `/blog/[slug]`**: The individual blog page `/blog/[slug]` retrieves its full document by `slug` from the database. Static site generation (SSG) is preserved via `generateStaticParams()` querying only slugs from the database at build time.
-- **Strict 500-Line Code Limit**: All blog-related components, actions, and utilities must strictly remain below 500 lines per file.
+- **Anti-Bloat & Modular Architecture**: Keep blog components, actions, and utilities modular and cohesive. Avoid bloated monolithic files by separating presentation, queries, and business logic into focused, single-responsibility modules.
 
 ### SEO, AEO & GEO First-Priority Directive (Search, Ask & Generative Engine Optimization)
 
