@@ -82,40 +82,28 @@ export async function bulkImportBloodDonorsAction(
   }
 
   try {
-    let importedCount = 0;
-    for (const donor of validDonors) {
-      await prisma.bloodDonor.upsert({
-        where: { phone: donor.phone },
-        update: {
-          name: donor.name,
-          bloodGroup: donor.bloodGroup,
-          upazila: donor.upazila,
-          lastDonated: donor.lastDonated,
-          isAvailable: donor.isAvailable,
-          status: "approved",
-        },
-        create: {
-          id: donor.id,
-          name: donor.name,
-          phone: donor.phone,
-          bloodGroup: donor.bloodGroup,
-          upazila: donor.upazila,
-          lastDonated: donor.lastDonated,
-          isAvailable: donor.isAvailable,
-          status: "approved",
-        },
-      });
-      importedCount++;
-    }
+    const created = await prisma.bloodDonor.createMany({
+      data: validDonors.map((d) => ({
+        id: d.id,
+        name: d.name,
+        bloodGroup: d.bloodGroup,
+        upazila: d.upazila,
+        phone: d.phone,
+        lastDonated: d.lastDonated,
+        isAvailable: d.isAvailable,
+        status: d.status,
+      })),
+      skipDuplicates: true,
+    });
 
     revalidateEmergencyCaches();
 
     return {
       success: true,
-      totalImported: importedCount,
-      totalFailed: rawDonors.length - validDonors.length,
+      totalImported: created.count,
+      totalFailed: rawDonors.length - created.count,
       errors: errors.length > 0 ? errors : undefined,
-      message: `Successfully imported ${importedCount} blood donors.`,
+      message: `Successfully imported ${created.count} blood donors.`,
     };
   } catch (error) {
     logger.error("Failed to bulk import blood donors:", error);
@@ -185,38 +173,27 @@ export async function bulkImportAmbulancesAction(
   }
 
   try {
-    let importedCount = 0;
-    for (const amb of validAmbulances) {
-      await prisma.ambulanceService.upsert({
-        where: { phone: amb.phone },
-        update: {
-          name: amb.name,
-          type: amb.type,
-          location: amb.location,
-          availableHours: amb.availableHours,
-          status: "approved",
-        },
-        create: {
-          id: amb.id,
-          name: amb.name,
-          phone: amb.phone,
-          type: amb.type,
-          location: amb.location,
-          availableHours: amb.availableHours,
-          status: "approved",
-        },
-      });
-      importedCount++;
-    }
+    const created = await prisma.ambulanceService.createMany({
+      data: validAmbulances.map((a) => ({
+        id: a.id,
+        name: a.name,
+        type: a.type,
+        location: a.location,
+        phone: a.phone,
+        availableHours: a.availableHours,
+        status: a.status,
+      })),
+      skipDuplicates: true,
+    });
 
     revalidateEmergencyCaches();
 
     return {
       success: true,
-      totalImported: importedCount,
-      totalFailed: rawAmbulances.length - validAmbulances.length,
+      totalImported: created.count,
+      totalFailed: rawAmbulances.length - created.count,
       errors: errors.length > 0 ? errors : undefined,
-      message: `Successfully imported ${importedCount} ambulance services.`,
+      message: `Successfully imported ${created.count} ambulance services.`,
     };
   } catch (error) {
     logger.error("Failed to bulk import ambulances:", error);

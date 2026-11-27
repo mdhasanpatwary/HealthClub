@@ -244,102 +244,107 @@ export async function updateTransactionAction(
   const validatedSaved = Math.min(rawSaved, maxAllowedSaved);
 
   try {
-    const existingTx = await prisma.transaction.findUnique({
-      where: { id: params.id },
-      select: {
-        id: true,
-        memberId: true,
-        staffId: true,
-        amount: true,
-        saved: true,
-      },
-    });
-
-    if (!existingTx) {
-      return { error: "লেনদেনটি খুঁজে পাওয়া যায়নি।" };
-    }
-
-    if (session.role === "admin") {
-      if (!hasAdminPermission(session.adminRole || "super_admin", "manage_transactions")) {
-        return { error: "আপনার ট্রানজেকশন এডিট করার প্রশাসনিক অনুমতি নেই।" };
-      }
-    } else {
-      const isAllowed = await isMemberTxAllowedAction();
-      if (!isAllowed) return { error: "মেম্বার ট্রানজেকশন বর্তমানে অক্ষম করা আছে।" };
-
-      if (session.userId !== existingTx.memberId) {
-        return { error: "আপনি কেবল নিজের লেনদেন এডিট করতে পারবেন।" };
-      }
-
-      if (existingTx.staffId) {
-        return { error: "হাসপাতাল কাউন্টার থেকে ভেরিফাইড লেনদেন সরাসরি এডিট করা সম্ভব নয়।" };
-      }
-    }
-
-    // Determine target member
-    const targetMemberId =
-      session.role === "admin" && params.memberId?.trim()
-        ? params.memberId.trim()
-        : existingTx.memberId;
-
-    const targetMember = await prisma.member.findUnique({
-      where: { id: targetMemberId },
-      select: { id: true, name: true, status: true, expiryDate: true, totalSaved: true },
-    });
-
-    if (!targetMember) {
-      return { error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
-    }
-
-    if (session.role !== "admin") {
-      if (targetMember.status !== "active") {
-        return { error: "মেম্বারশিপটি সক্রিয় নয়।" };
-      }
-      const currentDate = new Date();
-      const expiryDate = new Date(targetMember.expiryDate);
-      expiryDate.setHours(23, 59, 59, 999);
-      if (expiryDate < currentDate) {
-        return { error: "মেম্বারশিপ কার্ডের মেয়াদ শেষ হয়ে গেছে।" };
-      }
-    }
-
-    const partner = await prisma.partner.findUnique({
-      where: { id: params.partnerId },
-      select: { id: true, name: true },
-    });
-
-    if (!partner) {
-      return { error: "পার্টনার খুঁজে পাওয়া যায়নি।" };
-    }
-
     const updated = await prisma.$transaction(async (txPrisma) => {
+      // 1. Fetch existing transaction INSIDE the atomic transaction boundary
+      const existingTx = await txPrisma.transaction.findUnique({
+        where: { id: params.id },
+        select: {
+          id: true,
+          memberId: true,
+          staffId: true,
+          amount: true,
+          saved: true,
+        },
+      });
+
+      if (!existingTx) {
+        throw new Error("NOT_FOUND");
+      }
+
+      if (session.role === "admin") {
+        if (!hasAdminPermission(session.adminRole || "super_admin", "manage_transactions")) {
+          throw new Error("FORBIDDEN_ADMIN");
+        }
+      } else {
+        const isAllowed = await isMemberTxAllowedAction();
+        if (!isAllowed) throw new Error("TX_DISABLED");
+
+        if (session.userId !== existingTx.memberId) {
+          throw new Error("FORBIDDEN_NOT_OWNER");
+        }
+
+        if (existingTx.staffId) {
+          throw new Error("FORBIDDEN_VERIFIED_STAFF");
+        }
+      }
+
+      // Determine target member
+      const targetMemberId =
+        session.role === "admin" && params.memberId?.trim()
+          ? params.memberId.trim()
+          : existingTx.memberId;
+
+      const targetMember = await txPrisma.member.findUnique({
+        where: { id: targetMemberId },
+        select: { id: true, name: true, status: true, expiryDate: true },
+      });
+
+      if (!targetMember) {
+        throw new Error("MEMBER_NOT_FOUND");
+      }
+
+      if (session.role !== "admin") {
+        if (targetMember.status !== "active") {
+          throw new Error("MEMBER_INACTIVE");
+        }
+        const currentDate = new Date();
+        const expiryDate = new Date(targetMember.expiryDate);
+        expiryDate.setHours(23, 59, 59, 999);
+        if (expiryDate < currentDate) {
+          throw new Error("MEMBER_EXPIRED");
+        }
+      }
+
+      const partner = await txPrisma.partner.findUnique({
+        where: { id: params.partnerId },
+        select: { id: true, name: true },
+      });
+
+      if (!partner) {
+        throw new Error("PARTNER_NOT_FOUND");
+      }
+
       if (targetMember.id === existingTx.memberId) {
-        // Same member: adjust savings delta
+        // Same member: adjust savings delta using atomic Prisma increment/decrement
         const savedDiff = validatedSaved - existingTx.saved;
         if (savedDiff !== 0) {
-          const currentMember = await txPrisma.member.findUnique({
-            where: { id: existingTx.memberId },
-            select: { totalSaved: true },
-          });
-          const newTotalSaved = Math.max(0, (currentMember?.totalSaved ?? 0) + savedDiff);
           await txPrisma.member.update({
             where: { id: existingTx.memberId },
-            data: { totalSaved: newTotalSaved },
+            data: {
+              totalSaved: {
+                increment: savedDiff,
+              },
+            },
           });
         }
       } else {
-        // Admin changed member
-        const oldMember = await txPrisma.member.findUnique({
-          where: { id: existingTx.memberId },
-          select: { totalSaved: true },
-        });
+        // Admin changed transaction to a different member:
+        // Atomically decrement old member and increment new member
         await txPrisma.member.update({
           where: { id: existingTx.memberId },
-          data: { totalSaved: Math.max(0, (oldMember?.totalSaved ?? 0) - existingTx.saved) },
+          data: {
+            totalSaved: {
+              decrement: existingTx.saved,
+            },
+          },
         });
         await txPrisma.member.update({
           where: { id: targetMember.id },
-          data: { totalSaved: { increment: validatedSaved } },
+          data: {
+            totalSaved: {
+              increment: validatedSaved,
+            },
+          },
         });
       }
 
@@ -379,7 +384,18 @@ export async function updateTransactionAction(
     updateTag(ADMIN_STATS_TAG);
 
     return mapPrismaTransaction(updated);
-  } catch (error) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "";
+    if (msg === "NOT_FOUND") return { error: "লেনদেনটি খুঁজে পাওয়া যায়নি।" };
+    if (msg === "FORBIDDEN_ADMIN") return { error: "আপনার ট্রানজেকশন এডিট করার প্রশাসনিক অনুমতি নেই।" };
+    if (msg === "TX_DISABLED") return { error: "মেম্বার ট্রানজেকশন বর্তমানে অক্ষম করা আছে।" };
+    if (msg === "FORBIDDEN_NOT_OWNER") return { error: "আপনি কেবল নিজের লেনদেন এডিট করতে পারবেন।" };
+    if (msg === "FORBIDDEN_VERIFIED_STAFF") return { error: "হাসপাতাল কাউন্টার থেকে ভেরিফাইড লেনদেন সরাসরি এডিট করা সম্ভব নয়।" };
+    if (msg === "MEMBER_NOT_FOUND") return { error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
+    if (msg === "MEMBER_INACTIVE") return { error: "মেম্বারশিপটি সক্রিয় নয়।" };
+    if (msg === "MEMBER_EXPIRED") return { error: "মেম্বারশিপ কার্ডের মেয়াদ শেষ হয়ে গেছে।" };
+    if (msg === "PARTNER_NOT_FOUND") return { error: "পার্টনার খুঁজে পাওয়া যায়নি।" };
+
     logger.error("Error in updateTransactionAction:", error);
     return { error: "লেনদেন আপডেট করতে সমস্যা হয়েছে।" };
   }

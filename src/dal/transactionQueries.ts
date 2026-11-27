@@ -26,7 +26,7 @@ export async function getPaginatedTransactions(
       totalItems: 0,
       totalPages: 1,
       currentPage: 1,
-      pageSize: params?.pageSize || 10,
+      pageSize: Math.min(100, Math.max(1, params?.pageSize || 10)),
     };
   }
 
@@ -39,13 +39,13 @@ export async function getPaginatedTransactions(
         totalItems: 0,
         totalPages: 1,
         currentPage: 1,
-        pageSize: params?.pageSize || 10,
+        pageSize: Math.min(100, Math.max(1, params?.pageSize || 10)),
       };
     }
   }
 
   const page = Math.max(1, params?.page || 1);
-  const pageSize = Math.max(1, params?.pageSize || 10);
+  const pageSize = Math.min(100, Math.max(1, params?.pageSize || 10));
   const search = params?.search?.trim();
   const memberId = params?.memberId;
   const partnerId = params?.partnerId;

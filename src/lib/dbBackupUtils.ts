@@ -240,7 +240,6 @@ export const MODEL_COLUMN_MAPS: Record<string, Record<string, string>> = {
     selectionGuideBn: "selection_guide_bn",
     relatedSlugs: "related_slugs",
     metaKeywords: "meta_keywords",
-    contentPayload: "content_payload",
     createdAt: "created_at",
     updatedAt: "updated_at",
   },

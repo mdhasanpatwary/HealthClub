@@ -135,8 +135,7 @@ export const fetchCachedInitialPartnerReviews = async (
         status: "approved",
       };
 
-      const [filteredCount, rawReviews, allApprovedReviews] = await Promise.all([
-        prisma.review.count({ where }),
+      const [rawReviews, ratingGroups] = await Promise.all([
         prisma.review.findMany({
           where,
           include: {
@@ -145,30 +144,33 @@ export const fetchCachedInitialPartnerReviews = async (
           orderBy: { createdAt: "desc" },
           take: 5,
         }),
-        prisma.review.findMany({
-          where: { partnerId, status: "approved" },
-          select: { rating: true },
+        prisma.review.groupBy({
+          by: ["rating"],
+          where,
+          _count: { rating: true },
         }),
       ]);
 
-      const totalApproved = allApprovedReviews.length;
-      const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const distribution: Record<1 | 2 | 3 | 4 | 5, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let totalApproved = 0;
       let ratingSum = 0;
 
-      for (const r of allApprovedReviews) {
-        const star = Math.min(Math.max(r.rating, 1), 5) as 1 | 2 | 3 | 4 | 5;
-        distribution[star] = (distribution[star] || 0) + 1;
-        ratingSum += r.rating;
+      for (const g of ratingGroups) {
+        const star = Math.min(Math.max(g.rating, 1), 5) as 1 | 2 | 3 | 4 | 5;
+        const count = g._count.rating;
+        distribution[star] = (distribution[star] || 0) + count;
+        totalApproved += count;
+        ratingSum += star * count;
       }
 
       const averageRating = totalApproved > 0 ? Number((ratingSum / totalApproved).toFixed(1)) : 0;
-      const totalPages = Math.ceil(filteredCount / 5) || 1;
+      const totalPages = Math.ceil(totalApproved / 5) || 1;
 
       return {
         success: true,
         reviews: rawReviews.map(serializeReview),
         stats: { averageRating, totalReviews: totalApproved, distribution },
-        totalItems: filteredCount,
+        totalItems: totalApproved,
         totalPages,
         currentPage: 1,
         pageSize: 5,

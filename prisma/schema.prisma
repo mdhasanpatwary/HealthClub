@@ -92,6 +92,7 @@ model Partner {
   @@index([category])
   @@index([upazila], map: "partners_upazila_idx")
   @@index([category, upazila], map: "partners_category_upazila_idx")
+  @@index([isPartner, createdAt(sort: Desc)], map: "partners_is_partner_created_at_idx")
   @@index([createdAt(sort: Desc)], map: "partners_created_at_idx")
   @@map("partners")
 }
@@ -197,7 +198,6 @@ model Doctor {
   partner         Partner?  @relation(fields: [partnerId], references: [id], onDelete: SetNull)
   reviews         Review[]
 
-  @@index([slug], map: "doctors_slug_idx")
   @@index([name], map: "doctors_name_idx")
   @@index([nameEn], map: "doctors_name_en_idx")
   @@index([department], map: "doctors_department_idx")
@@ -208,6 +208,7 @@ model Doctor {
   @@index([isActive, department], map: "doctors_is_active_department_idx")
   @@index([isActive, upazila], map: "doctors_is_active_upazila_idx")
   @@index([isActive, partnerId], map: "doctors_is_active_partner_id_idx")
+  @@index([isActive, createdAt(sort: Desc)], map: "doctors_is_active_created_at_idx")
   @@index([createdAt(sort: Desc)], map: "doctors_created_at_idx")
   @@map("doctors")
 }
@@ -447,12 +448,10 @@ model BlogPost {
   relatedSlugs              Json?    @map("related_slugs")
   metaKeywords              Json?    @map("meta_keywords")
   tags                      Json?
-  contentPayload            Json?    @map("content_payload")
 
   createdAt                 DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt                 DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  @@index([slug], map: "blog_posts_slug_idx")
   @@index([category], map: "blog_posts_category_idx")
   @@index([publishedDate], map: "blog_posts_published_date_idx")
   @@index([category, publishedDate], map: "blog_posts_category_published_date_idx")
@@ -480,7 +479,6 @@ model Product {
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  @@index([slug], map: "products_slug_idx")
   @@index([category], map: "products_category_idx")
   @@index([inStock], map: "products_in_stock_idx")
   @@index([featured], map: "products_featured_idx")
@@ -515,7 +513,6 @@ model Symptom {
   createdAt                  DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt                  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  @@index([slug], map: "symptoms_slug_idx")
   @@index([bodyPartCategory], map: "symptoms_body_part_category_idx")
   @@index([specialtySlug], map: "symptoms_specialty_slug_idx")
   @@index([isActive], map: "symptoms_is_active_idx")
@@ -563,7 +560,6 @@ model Medicine {
   createdAt                  DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt                  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  @@index([slug], map: "medicines_slug_idx")
   @@index([category], map: "medicines_category_idx")
   @@index([isActive], map: "medicines_is_active_idx")
   @@index([order], map: "medicines_order_idx")

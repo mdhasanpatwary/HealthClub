@@ -241,29 +241,33 @@ export async function fetchCachedDoctorReviewsAction(
     return await withMemoryCache(
       `doctor-reviews-v2-${doctorId}`,
       async () => {
-        const approvedReviews = await prisma.review.findMany({
-          where: { doctorId, status: "approved" },
-          orderBy: { createdAt: "desc" },
-          take: 10,
-          include: {
-            member: { select: { id: true, name: true, tier: true, profilePictureUrl: true } },
-            doctor: { select: { id: true, name: true, specialty: true } },
-          },
-        });
+        const [approvedReviews, ratingGroups] = await Promise.all([
+          prisma.review.findMany({
+            where: { doctorId, status: "approved" },
+            orderBy: { createdAt: "desc" },
+            take: 10,
+            include: {
+              member: { select: { id: true, name: true, tier: true, profilePictureUrl: true } },
+              doctor: { select: { id: true, name: true, specialty: true } },
+            },
+          }),
+          prisma.review.groupBy({
+            by: ["rating"],
+            where: { doctorId, status: "approved" },
+            _count: { rating: true },
+          }),
+        ]);
 
-        const allApprovedRatings = await prisma.review.findMany({
-          where: { doctorId, status: "approved" },
-          select: { rating: true },
-        });
-
-        const totalApproved = allApprovedRatings.length;
-        const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        const distribution: Record<1 | 2 | 3 | 4 | 5, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let totalApproved = 0;
         let ratingSum = 0;
 
-        for (const r of allApprovedRatings) {
-          const star = Math.min(Math.max(r.rating, 1), 5) as 1 | 2 | 3 | 4 | 5;
-          distribution[star] = (distribution[star] || 0) + 1;
-          ratingSum += r.rating;
+        for (const g of ratingGroups) {
+          const star = Math.min(Math.max(g.rating, 1), 5) as 1 | 2 | 3 | 4 | 5;
+          const count = g._count.rating;
+          distribution[star] = (distribution[star] || 0) + count;
+          totalApproved += count;
+          ratingSum += star * count;
         }
 
         const averageRating = totalApproved > 0 ? Number((ratingSum / totalApproved).toFixed(1)) : 0;

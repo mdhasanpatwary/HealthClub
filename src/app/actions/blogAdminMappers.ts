@@ -82,7 +82,6 @@ export const BLOG_FULL_SELECT_FIELDS = {
   relatedSlugs: true,
   metaKeywords: true,
   tags: true,
-  contentPayload: true,
   createdAt: true,
 } as const;
 

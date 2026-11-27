@@ -151,6 +151,94 @@ export function resetRateLimit(key: string): void {
 }
 
 /**
+ * Distributed rate limiter with PostgreSQL database persistence fallback.
+ * Checks fast in-memory sliding window first (0 ms, 0 DB query).
+ * Falls back to database token persistence on sensitive auth & payment flows
+ * so protection remains enforced across multiple decoupled serverless instances.
+ */
+export async function checkPersistentRateLimit(
+  key: string,
+  limit: number,
+  windowMs: number,
+  customMessage?: string
+): Promise<RateLimitResult> {
+  const memResult = checkRateLimit(key, limit, windowMs, customMessage);
+  if (!memResult.success) {
+    return memResult;
+  }
+
+  try {
+    const { prisma } = await import("@/lib/prisma");
+    const rateLimitKey = `rl:${key}`;
+    const now = Date.now();
+    const windowStart = now - windowMs;
+
+    const record = await prisma.systemSetting.findUnique({
+      where: { key: rateLimitKey },
+    });
+
+    let timestamps: number[] = [];
+    if (record?.value) {
+      try {
+        const parsed = JSON.parse(record.value);
+        if (Array.isArray(parsed)) {
+          timestamps = parsed.filter((ts: number) => typeof ts === "number" && ts > windowStart);
+        }
+      } catch {
+        timestamps = [];
+      }
+    }
+
+    if (timestamps.length >= limit) {
+      const oldestTimestamp = timestamps[0];
+      const retryAfterMs = Math.max(1000, oldestTimestamp + windowMs - now);
+      const resetSeconds = Math.ceil(retryAfterMs / 1000);
+      const timeText = formatBanglaTime(resetSeconds);
+      const defaultMsg = `অনেক বেশি অনুরোধ পাঠানো হয়েছে। অনুগ্রহ করে ${timeText} পর আবার চেষ্টা করুন।`;
+
+      return {
+        success: false,
+        remaining: 0,
+        resetSeconds,
+        message: customMessage ? `${customMessage} (${timeText} পর আবার চেষ্টা করুন)` : defaultMsg,
+      };
+    }
+
+    timestamps.push(now);
+
+    await prisma.systemSetting.upsert({
+      where: { key: rateLimitKey },
+      create: { key: rateLimitKey, value: JSON.stringify(timestamps) },
+      update: { value: JSON.stringify(timestamps) },
+    });
+
+    return {
+      success: true,
+      remaining: limit - timestamps.length,
+      resetSeconds: 0,
+    };
+  } catch (error) {
+    logger.warn("[RATE_LIMIT] Database rate limit fallback error, falling back to memory:", error);
+    return memResult;
+  }
+}
+
+/**
+ * Reset persistent rate limit entry across both memory and database.
+ */
+export async function resetPersistentRateLimit(key: string): Promise<void> {
+  resetRateLimit(key);
+  try {
+    const { prisma } = await import("@/lib/prisma");
+    await prisma.systemSetting.deleteMany({
+      where: { key: `rl:${key}` },
+    });
+  } catch {
+    // silent
+  }
+}
+
+/**
  * Pre-configured rate limiting rules for different sensitive actions.
  */
 export const RATE_LIMIT_RULES = {

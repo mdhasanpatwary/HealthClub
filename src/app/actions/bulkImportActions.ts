@@ -182,21 +182,10 @@ export async function bulkImportPartnersAction(
   }
 
   try {
-    let imported = 0;
-    const dbErrors: string[] = [];
-
-    for (const partner of validPartners) {
-      try {
-        await prisma.partner.upsert({
-          where: { id: partner.id },
-          update: partner,
-          create: partner,
-        });
-        imported++;
-      } catch (err: unknown) {
-        dbErrors.push(`Failed to import ${partner.name}: ${(err as Error).message}`);
-      }
-    }
+    const created = await prisma.partner.createMany({
+      data: validPartners,
+      skipDuplicates: true,
+    });
 
     updateTag(PARTNERS_TAG);
     updateTag("admin-stats");
@@ -207,10 +196,10 @@ export async function bulkImportPartnersAction(
 
     return {
       success: true,
-      totalImported: imported,
-      totalFailed: rawPartners.length - imported,
-      errors: [...errors, ...dbErrors].length > 0 ? [...errors, ...dbErrors] : undefined,
-      message: `Successfully imported ${imported} partner facilities.`,
+      totalImported: created.count,
+      totalFailed: rawPartners.length - created.count,
+      errors: errors.length > 0 ? errors : undefined,
+      message: `Successfully imported ${created.count} partner facilities.`,
     };
   } catch (error) {
     logger.error("Failed to bulk import partners:", error);

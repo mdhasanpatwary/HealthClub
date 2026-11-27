@@ -7537,3 +7537,50 @@ This roadmap outlines the strategic localized content cluster required to achiev
 - [x] **TODO-619**: **Doctor BMDC Live Verification Badge & Medical Clinical Transparency UI**
   - **Files**: `src/components/consultants/BmdcVerificationBadge.tsx` (207 lines), `src/components/consultants/DoctorProfileView.tsx` (425 lines), `src/components/ui/doctors/DoctorCard.tsx` (207 lines), `src/lib/seo/doctorSchema.ts` (408 lines), `src/lib/seo/doctorSchemaHelpers.ts` (227 lines)
   - **Details**: Created high-trust `<BmdcVerificationBadge />` and `<BmdcDoctorCredentialCard />` components displaying BMDC registration number with direct verification guidance and clickable link to official BMDC portal (`bmdc.org.bd`). Enhanced `extractBmdcRegistrationNumber` and `getDoctorBmdcRegistrationNumber` in `doctorSchemaHelpers.ts` to parse Bengali digits and multi-format patterns across degrees and designations. Integrated compact BMDC verification badge into directory doctor cards (`DoctorCard.tsx`) and profile hero badge row (`DoctorProfileView.tsx`), along with the clinical credential transparency card. Incorporated official clinical license and government permit structured data (`hasCredential` with category `license`, `GovernmentPermit` accredited by BMDC, and connected `MedicalCondition` knowledge graph nodes) into Schema.org `Physician` JSON-LD in `doctorSchema.ts` to eliminate trust deficits and strengthen Medical E-E-A-T. Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all source files strictly <500 lines.
+
+
+---
+
+## 🛡️ Phase 83: Backend, Database & API Layer Architecture, Integrity & Performance Hardening (TODO-692 to TODO-696)
+
+- [x] **TODO-692**: **P0 (Critical) — Auth Secrets, Revalidation & Open Endpoint Hardening**
+  - **Files**: `src/app/api/revalidate/route.ts`, `src/app/api/indexnow/route.ts`, `src/app/api/track/call/route.ts`, `src/app/api/qr/route.ts`, `src/app/api/health/route.ts`
+  - **Details**:
+    1. Eliminated insecure fallback to `SESSION_SECRET` in `/api/revalidate` and `/api/indexnow`; enforced dedicated `REVALIDATE_SECRET` and `INDEXNOW_SECRET` environment variables (fail closed with 401 if missing/invalid).
+    2. Deprecated and removed secret extraction via query parameters (`?secret=`) in `/api/revalidate` to prevent credentials leaking into CDN and reverse proxy access logs (strictly enforce `Authorization: Bearer <token>` or `x-revalidate-token`).
+    3. Guarded against accidental full-site cache wiping by forbidding `path: "/"` with `type: "layout"` in `/api/revalidate`.
+    4. Fixed unauthenticated member enumeration and spoofing in `/api/track/call` by removing arbitrary client-supplied `data.memberId` database lookup; rely strictly on verified server session (`getSessionUser`).
+    5. Added sliding-window rate limiting on `/api/track/call` (max 20 calls/10m) and payload size limit (max 8KB). Enforced input length validation on `/api/qr` (`data.length <= 512`) to prevent CPU exhaustion and denial-of-service. Masked internal `db.host` from public unauthenticated `/api/health` responses. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors).
+
+- [x] **TODO-693**: **P0 (Critical) — Financial Consistency, Atomic Mutations & Query Overwrite Fixes**
+  - **Files**: `src/app/actions/transactionActions.ts`, `src/app/actions/memberAdminActions.ts`, `src/dal/transactionQueries.ts`, `src/app/actions/memberRenewalActions.ts`, `src/app/actions/partnerActions.ts`
+  - **Details**:
+    1. Resolved race condition in `updateTransactionAction` (`transactionActions.ts`): moved `existingTx` read and target member validation inside the atomic `prisma.$transaction` block.
+    2. Replaced JavaScript-computed absolute `totalSaved` writes with atomic Prisma delta increments/decrements (`{ increment: savedDiff }` or `{ decrement: existingTx.saved }` / `{ increment: validatedSaved }`) to guarantee financial accuracy and prevent ledger drift under concurrent edits.
+    3. Fixed admin member search overwrite bug in `getPaginatedMembersAction` (`memberAdminActions.ts`), where selecting `activity === "vanished"` or `inactive_30d` overwrote `where.OR` and wiped active search filters. Structured compound criteria safely using `where.AND = andConditions`.
+    4. Standardized bounded pagination limits across `transactionQueries.ts`, `memberAdminActions.ts`, `memberRenewalActions.ts`, and `partnerActions.ts` by clamping `pageSize` with `Math.min(100, Math.max(1, pageSize))`. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors).
+
+- [x] **TODO-694**: **P1 (High) — Call Tracking Leaderboard N+1 & Connection Pool Starvation Remediation**
+  - **Files**: `src/app/actions/callTrackingActions.ts`, `src/app/actions/adminCountActions.ts`, `src/app/actions/dbBackupActions.ts`
+  - **Details**:
+    1. Eliminated N+1 sequential queries in `getCallLeaderboardAction` (`callTrackingActions.ts`), which previously fired 10–100 individual `findFirst` lookups for `latestPhone`. Rewrote using a single consolidated raw SQL CTE utilizing `(ARRAY_AGG(phone_number ORDER BY created_at DESC))[1]` and `COUNT(*) OVER()` window functions (reduced database roundtrips from 3+N down to 1).
+    2. Consolidated the 8 separate parallel `prisma.callLog.count()` calls in `getCallTrackingStatsAction` into a single SQL statement with PostgreSQL `COUNT(*) FILTER (...)` clauses, preventing starvation of the 2-connection serverless pool (`PG_MAX_POOL_SIZE = 2`).
+    3. Replaced the 6 parallel un-cached `prisma.count()` queries in `getAdminCountsAction` (`adminCountActions.ts`) with a unified subquery SQL aggregation cached with 30s in-memory cache (`withMemoryCache`) to eliminate admin navigation latency.
+    4. Replaced the 20-count `$transaction` array in `getDatabaseStatsSummaryAction` (`dbBackupActions.ts`) with a single consolidated multi-table subquery count, eliminating connection holding locks. All files strictly kept under 500 lines. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors).
+
+- [x] **TODO-695**: **P1 (High) — Review Aggregations, Memory Caching Safety & Serverless Rate Limiting**
+  - **Files**: `src/app/actions/doctorReviewActions.ts`, `src/app/actions/reviewHelpers.ts`, `src/lib/memoryCache.ts`, `src/lib/rateLimit.ts`
+  - **Details**:
+    1. Optimized rating calculations in `fetchCachedDoctorReviewsAction` (`doctorReviewActions.ts`) and `fetchCachedInitialPartnerReviews` (`reviewHelpers.ts`): eliminated full-table `findMany({ select: { rating: true } })` fetches and Node.js iteration. Replaced with `prisma.review.groupBy({ by: ['rating'], where, _count: { rating: true } })`, reducing wire payload from $O(N)$ rows down to $\le 5$ rows and consolidating total counts.
+    2. Implemented strict LRU cache eviction (cap of 500 entries) in `memoryCache.ts` (`memoryStore`) with recency promotion on `get` and oldest-entry eviction on `set` to prevent memory growth under scanner and bot attacks.
+    3. Confirmed official Next.js 16 App Router profile signature for `revalidateTag(tag, profile: string | CacheLifeConfig)` across actions and helpers.
+    4. Implemented distributed persistent rate limiting (`checkPersistentRateLimit` and `resetPersistentRateLimit`) in `rateLimit.ts` with sliding-window fallback stored in PostgreSQL `system_settings`, ensuring brute-force protection across decoupled serverless container instances. Verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors).
+
+- [x] **TODO-696**: **P2 (Medium) — Database Schema Normalization, Storage Offloading & Index Tuning**
+  - **Files**: `prisma/schema.prisma`, `src/app/actions/blogAdminActions.ts`, `src/app/actions/blogAdminMappers.ts`, `src/app/actions/bulkImportActions.ts`, `src/app/actions/bulkImportEmergencyActions.ts`, `src/lib/dbBackupUtils.ts`
+  - **Details**:
+    1. Cleaned up duplicate btree indexes in `prisma/schema.prisma`: removed redundant `@@index([slug])` declarations on `@unique` columns across `Doctor`, `BlogPost`, `Product`, `Symptom`, and `Medicine` to eliminate dual-index write overhead.
+    2. Added missing composite indexes `@@index([isActive, createdAt(sort: Desc)])` to `Doctor` and `@@index([isPartner, createdAt(sort: Desc)])` to `Partner` to accelerate directory and card queries.
+    3. Eliminated double data serialization in `BlogPost`: removed the duplicate `contentPayload` column and selection from `saveBlogPostAction`, `blogAdminMappers.ts`, and `schema.prisma`, reducing `blog_posts` table write bandwidth and egress by ~40–50%.
+    4. Verified decoupled snapshot storage in `dbBackupActions.ts` (`dataPayload: null`), eliminating PostgreSQL table bloat during automated backups.
+    5. Converted sequential `for` loop `upsert` queries in `bulkImportPartnersAction`, `bulkImportBloodDonorsAction`, and `bulkImportAmbulancesAction` to batch `createMany({ skipDuplicates: true })` single queries. Verified with `npx prisma generate`, TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors).

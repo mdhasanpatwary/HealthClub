@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import { logger } from "@/lib/logger";
 import { revalidatePath } from "next/cache";
 import {
@@ -24,92 +25,98 @@ export async function getDatabaseStatsSummaryAction(): Promise<BackupTableStats 
   if (!auth.authorized) return null;
 
   try {
-    const [
-      members,
-      partners,
-      partnerStaff,
-      transactions,
-      hospitalBills,
-      doctors,
-      partnerRequests,
-      contactMessages,
-      systemSettings,
-      pwaInstallations,
-      memberNotifications,
-      adminUsers,
-      databaseSnapshots,
-      reviews,
-      pushSubscriptions,
-      bloodDonors,
-      ambulanceServices,
-      blogPosts,
-      products,
-      symptoms,
-    ] = await prisma.$transaction([
-      prisma.member.count(),
-      prisma.partner.count(),
-      prisma.partnerStaff.count(),
-      prisma.transaction.count(),
-      prisma.hospitalBill.count(),
-      prisma.doctor.count(),
-      prisma.partnerRequest.count(),
-      prisma.contactMessage.count(),
-      prisma.systemSetting.count(),
-      prisma.pwaInstallation.count(),
-      prisma.memberNotification.count(),
-      prisma.adminUser.count(),
-      prisma.databaseSnapshot.count(),
-      prisma.review.count(),
-      prisma.pushSubscription.count(),
-      prisma.bloodDonor.count(),
-      prisma.ambulanceService.count(),
-      prisma.blogPost.count(),
-      prisma.product.count(),
-      prisma.symptom.count(),
-    ]);
+    const rows = await prisma.$queryRaw<
+      {
+        members: number;
+        partners: number;
+        partner_staff: number;
+        transactions: number;
+        hospital_bills: number;
+        doctors: number;
+        partner_requests: number;
+        contact_messages: number;
+        system_settings: number;
+        pwa_installations: number;
+        member_notifications: number;
+        admin_users: number;
+        database_snapshots: number;
+        reviews: number;
+        push_subscriptions: number;
+        blood_donors: number;
+        ambulance_services: number;
+        blog_posts: number;
+        products: number;
+        symptoms: number;
+      }[]
+    >(Prisma.sql`
+      SELECT
+        (SELECT COUNT(*)::int FROM members) AS members,
+        (SELECT COUNT(*)::int FROM partners) AS partners,
+        (SELECT COUNT(*)::int FROM partner_staff) AS partner_staff,
+        (SELECT COUNT(*)::int FROM transactions) AS transactions,
+        (SELECT COUNT(*)::int FROM hospital_bills) AS hospital_bills,
+        (SELECT COUNT(*)::int FROM doctors) AS doctors,
+        (SELECT COUNT(*)::int FROM partner_requests) AS partner_requests,
+        (SELECT COUNT(*)::int FROM contact_messages) AS contact_messages,
+        (SELECT COUNT(*)::int FROM system_settings) AS system_settings,
+        (SELECT COUNT(*)::int FROM pwa_installations) AS pwa_installations,
+        (SELECT COUNT(*)::int FROM member_notifications) AS member_notifications,
+        (SELECT COUNT(*)::int FROM admin_users) AS admin_users,
+        (SELECT COUNT(*)::int FROM database_snapshots) AS database_snapshots,
+        (SELECT COUNT(*)::int FROM reviews) AS reviews,
+        (SELECT COUNT(*)::int FROM push_subscriptions) AS push_subscriptions,
+        (SELECT COUNT(*)::int FROM blood_donors) AS blood_donors,
+        (SELECT COUNT(*)::int FROM ambulance_services) AS ambulance_services,
+        (SELECT COUNT(*)::int FROM blog_posts) AS blog_posts,
+        (SELECT COUNT(*)::int FROM products) AS products,
+        (SELECT COUNT(*)::int FROM symptoms) AS symptoms
+    `);
+
+    const r = rows[0];
+    if (!r) return null;
 
     const totalRecords =
-      members +
-      partners +
-      partnerStaff +
-      transactions +
-      hospitalBills +
-      doctors +
-      partnerRequests +
-      contactMessages +
-      systemSettings +
-      pwaInstallations +
-      memberNotifications +
-      adminUsers +
-      reviews +
-      pushSubscriptions +
-      bloodDonors +
-      ambulanceServices +
-      blogPosts +
-      products +
-      symptoms;
+      Number(r.members || 0) +
+      Number(r.partners || 0) +
+      Number(r.partner_staff || 0) +
+      Number(r.transactions || 0) +
+      Number(r.hospital_bills || 0) +
+      Number(r.doctors || 0) +
+      Number(r.partner_requests || 0) +
+      Number(r.contact_messages || 0) +
+      Number(r.system_settings || 0) +
+      Number(r.pwa_installations || 0) +
+      Number(r.member_notifications || 0) +
+      Number(r.admin_users || 0) +
+      Number(r.reviews || 0) +
+      Number(r.push_subscriptions || 0) +
+      Number(r.blood_donors || 0) +
+      Number(r.ambulance_services || 0) +
+      Number(r.blog_posts || 0) +
+      Number(r.products || 0) +
+      Number(r.symptoms || 0);
 
     return {
-      members,
-      partners,
-      partnerStaff,
-      transactions,
-      hospitalBills,
-      doctors,
-      partnerRequests,
-      contactMessages,
-      systemSettings,
-      pwaInstallations,
-      memberNotifications,
-      adminUsers,
-      databaseSnapshots,
-      reviews,
-      pushSubscriptions,
-      bloodDonors,
-      ambulanceServices,
-      blogPosts,
-      products,
-      symptoms,
+      members: Number(r.members) || 0,
+      partners: Number(r.partners) || 0,
+      partnerStaff: Number(r.partner_staff) || 0,
+      transactions: Number(r.transactions) || 0,
+      hospitalBills: Number(r.hospital_bills) || 0,
+      doctors: Number(r.doctors) || 0,
+      partnerRequests: Number(r.partner_requests) || 0,
+      contactMessages: Number(r.contact_messages) || 0,
+      systemSettings: Number(r.system_settings) || 0,
+      pwaInstallations: Number(r.pwa_installations) || 0,
+      memberNotifications: Number(r.member_notifications) || 0,
+      adminUsers: Number(r.admin_users) || 0,
+      databaseSnapshots: Number(r.database_snapshots) || 0,
+      reviews: Number(r.reviews) || 0,
+      pushSubscriptions: Number(r.push_subscriptions) || 0,
+      bloodDonors: Number(r.blood_donors) || 0,
+      ambulanceServices: Number(r.ambulance_services) || 0,
+      blogPosts: Number(r.blog_posts) || 0,
+      products: Number(r.products) || 0,
+      symptoms: Number(r.symptoms) || 0,
       totalRecords,
     };
   } catch (error) {

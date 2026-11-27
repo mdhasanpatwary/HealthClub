@@ -19,6 +19,7 @@ const tagToKeysMap = new Map<string, Set<string>>();
 
 const DEFAULT_TTL_MS = 5 * 60 * 1000; // 5 minutes default
 const CLEANUP_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_CACHE_ENTRIES = 500; // LRU cap preventing unbounded memory growth from scanner probing
 let lastCleanup = Date.now();
 
 function pruneExpiredEntries(): void {
@@ -57,6 +58,9 @@ export function getMemoryCache<T>(key: string): T | null {
     invalidateMemoryCache(key);
     return null;
   }
+  // Refresh recency for LRU eviction order
+  memoryStore.delete(key);
+  memoryStore.set(key, entry);
   return entry.data as T;
 }
 
@@ -90,6 +94,14 @@ export function setMemoryCache<T>(
       tagToKeysMap.set(tag, keySet);
     }
     keySet.add(key);
+  }
+
+  // Evict least-recently-used entry if capacity is reached
+  if (!memoryStore.has(key) && memoryStore.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = memoryStore.keys().next().value;
+    if (oldestKey) {
+      invalidateMemoryCache(oldestKey);
+    }
   }
 
   memoryStore.set(key, { data, expiresAt, tags });

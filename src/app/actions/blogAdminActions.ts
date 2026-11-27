@@ -386,7 +386,6 @@ export async function saveBlogPostAction(data: unknown) {
       relatedSlugs: post.relatedSlugs ? JSON.parse(JSON.stringify(post.relatedSlugs)) : null,
       metaKeywords: post.metaKeywords ? JSON.parse(JSON.stringify(post.metaKeywords)) : null,
       tags: post.tags ? JSON.parse(JSON.stringify(post.tags)) : null,
-      contentPayload: JSON.parse(JSON.stringify(post)),
     };
 
     await prisma.blogPost.upsert({

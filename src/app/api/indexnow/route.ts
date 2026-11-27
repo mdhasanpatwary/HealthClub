@@ -33,7 +33,8 @@ async function verifyAuthorization(request: NextRequest): Promise<boolean> {
   // 2. Check secret bearer token or API key header (for CI/CD, webhooks, or cron jobs) in constant time
   const authHeader = request.headers.get("authorization");
   const apiKeyHeader = request.headers.get("x-api-key");
-  const secretKey = process.env.INDEXNOW_SECRET || process.env.SESSION_SECRET;
+  // Dedicated secret required — fail closed if INDEXNOW_SECRET is missing (never fall back to SESSION_SECRET)
+  const secretKey = process.env.INDEXNOW_SECRET;
 
   if (secretKey) {
     let bearerToken: string | null = null;

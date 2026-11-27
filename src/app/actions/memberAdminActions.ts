@@ -52,17 +52,19 @@ export async function getPaginatedMembersAction(
       totalItems: 0,
       totalPages: 1,
       currentPage: 1,
-      pageSize: params?.pageSize || 10,
+      pageSize: Math.min(100, Math.max(1, params?.pageSize || 10)),
     };
   }
 
   const page = Math.max(1, params?.page || 1);
-  const pageSize = Math.max(1, params?.pageSize || 10);
+  const pageSize = Math.min(100, Math.max(1, params?.pageSize || 10));
   const search = params?.search?.trim();
   const status = params?.status;
   const tier = params?.tier;
 
   const where: Prisma.MemberWhereInput = {};
+  const andConditions: Prisma.MemberWhereInput[] = [];
+
   if (status && status !== "all") {
     if (status === "pending_approval") {
       where.status = { in: ["pending_approval", "pending", "pending_payment"] };
@@ -82,24 +84,30 @@ export async function getPaginatedMembersAction(
     const isMemberId = /^mem_/i.test(search);
 
     if (isDigitsOnly) {
-      where.OR = [
-        { phone: { contains: search } },
-        { id: { contains: search, mode: "insensitive" } },
-      ];
+      andConditions.push({
+        OR: [
+          { phone: { contains: search } },
+          { id: { contains: search, mode: "insensitive" } },
+        ],
+      });
     } else if (isMemberId) {
-      where.OR = [
-        { id: { contains: search, mode: "insensitive" } },
-        { name: { contains: search, mode: "insensitive" } },
-      ];
+      andConditions.push({
+        OR: [
+          { id: { contains: search, mode: "insensitive" } },
+          { name: { contains: search, mode: "insensitive" } },
+        ],
+      });
     } else {
-      where.OR = [
-        { name: { contains: search, mode: "insensitive" } },
-        { phone: { contains: search, mode: "insensitive" } },
-        { email: { contains: search, mode: "insensitive" } },
-        { address: { contains: search, mode: "insensitive" } },
-        { profession: { contains: search, mode: "insensitive" } },
-        { id: { contains: search, mode: "insensitive" } },
-      ];
+      andConditions.push({
+        OR: [
+          { name: { contains: search, mode: "insensitive" } },
+          { phone: { contains: search, mode: "insensitive" } },
+          { email: { contains: search, mode: "insensitive" } },
+          { address: { contains: search, mode: "insensitive" } },
+          { profession: { contains: search, mode: "insensitive" } },
+          { id: { contains: search, mode: "insensitive" } },
+        ],
+      });
     }
   }
 
@@ -120,21 +128,25 @@ export async function getPaginatedMembersAction(
       where.lastActiveAt = { gte: thirtyDaysAgo };
     } else if (activity === "inactive_30d") {
       const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-      where.AND = [
-        { lastLoginAt: { not: null } },
-        {
-          OR: [
-            { lastActiveAt: { lt: thirtyDaysAgo } },
-            { lastActiveAt: null },
-          ],
-        },
-      ];
+      andConditions.push({
+        lastLoginAt: { not: null },
+        OR: [
+          { lastActiveAt: { lt: thirtyDaysAgo } },
+          { lastActiveAt: null },
+        ],
+      });
     } else if (activity === "vanished") {
-      where.OR = [
-        { lastLoginAt: null },
-        { loginCount: 0 },
-      ];
+      andConditions.push({
+        OR: [
+          { lastLoginAt: null },
+          { loginCount: 0 },
+        ],
+      });
     }
+  }
+
+  if (andConditions.length > 0) {
+    where.AND = andConditions;
   }
 
   const sortBy = params?.sortBy || "newest";

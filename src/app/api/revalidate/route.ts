@@ -6,9 +6,9 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 
 /**
- * Extracts authentication secret from request headers or fallback query parameter.
- * Prefers "Authorization: Bearer <token>" to keep credentials out of web server,
- * reverse proxy, and CDN access logs.
+ * Extracts authentication secret from request headers.
+ * Strictly enforces "Authorization: Bearer <token>" or "x-revalidate-token" / "x-api-key"
+ * to keep credentials completely out of web server, reverse proxy, and CDN access logs.
  */
 function extractProvidedSecret(request: NextRequest): string | null {
   // 1. Primary: Authorization Bearer header
@@ -26,13 +26,6 @@ function extractProvidedSecret(request: NextRequest): string | null {
     return customHeader.trim();
   }
 
-  // 3. Query parameter fallback for legacy backwards compatibility
-  const { searchParams } = new URL(request.url);
-  const querySecret = searchParams.get("secret");
-  if (querySecret) {
-    return querySecret.trim();
-  }
-
   return null;
 }
 
@@ -44,14 +37,24 @@ interface RevalidateParams {
 
 async function handleRevalidation(request: NextRequest, params: RevalidateParams) {
   const providedSecret = extractProvidedSecret(request);
-  const validSecret = process.env.REVALIDATE_SECRET || process.env.SESSION_SECRET;
+  // Dedicated secret required — fail closed if REVALIDATE_SECRET is missing (never fall back to SESSION_SECRET)
+  const validSecret = process.env.REVALIDATE_SECRET;
 
-  // Constant-time timing-safe comparison to prevent secret enumeration and timing attacks
   if (!validSecret || !safeCompareSecret(providedSecret, validSecret)) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
   }
 
   const { path, tag, type } = params;
+
+  // Strict safeguard: never permit layout invalidation at the root level ("/") to prevent full-site ISR cache wipe
+  if ((path === "/" || path === "") && type === "layout") {
+    logger.warn("[api/revalidate] Blocked prohibited root layout invalidation attempt");
+    return NextResponse.json(
+      { message: "Root layout invalidation is strictly forbidden to protect ISR cache limits" },
+      { status: 400 }
+    );
+  }
+
   const results: Record<string, boolean> = {};
 
   if (tag) {
