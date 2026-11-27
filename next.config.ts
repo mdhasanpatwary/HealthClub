@@ -289,6 +289,19 @@ const nextConfig: NextConfig = {
         source: "/logo/:path*",
         headers: immutableStaticHeaders,
       },
+      // Forbid search bots from indexing *.vercel.app deployment domains directly
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: ".*\\.vercel\\.app$",
+          },
+        ],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
       // Root static branding assets cached at Cloudflare and Vercel edge
       ...rootStaticAssetSources.map((source) => ({
         source,

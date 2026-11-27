@@ -147,6 +147,32 @@ const partnerAliasRedirects: NextRedirectList = Object.entries(KNOWN_PARTNER_ALI
   });
 
 const rawStaticRedirects: NextRedirectList = [
+  // 0. Primary Domain & Host Canonicalization:
+  // 301 Permanent Redirect all traffic arriving on *.vercel.app deployment domains or apex domain
+  // to canonical production URL (https://www.healthclubfeni.com).
+  // Eliminates duplicate indexation by Googlebot and transfers search ranking equity.
+  {
+    source: "/:path*",
+    has: [
+      {
+        type: "host",
+        value: ".*\\.vercel\\.app$",
+      },
+    ],
+    destination: "https://www.healthclubfeni.com/:path*",
+    permanent: true,
+  },
+  {
+    source: "/:path*",
+    has: [
+      {
+        type: "host",
+        value: "^healthclubfeni\\.com$",
+      },
+    ],
+    destination: "https://www.healthclubfeni.com/:path*",
+    permanent: true,
+  },
   {
     source: "/doctors",
     destination: "/consultants",

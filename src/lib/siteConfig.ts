@@ -1,11 +1,23 @@
 /**
  * Global Site Configuration & Canonical URLs
  */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null) ||
-  "https://www.healthclubfeni.com"
-).replace(/\/$/, "");
+const getProductionSiteUrl = () => {
+  // 1. Explicitly configured custom domain (guaranteed never to use *.vercel.app)
+  if (process.env.NEXT_PUBLIC_APP_URL && !process.env.NEXT_PUBLIC_APP_URL.includes("vercel.app")) {
+    return process.env.NEXT_PUBLIC_APP_URL;
+  }
+  // 2. Vercel production URL only if it's a custom domain, never a *.vercel.app deployment URL
+  if (
+    process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+    !process.env.VERCEL_PROJECT_PRODUCTION_URL.includes("vercel.app")
+  ) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  // 3. Canonical production domain
+  return "https://www.healthclubfeni.com";
+};
+
+export const SITE_URL = getProductionSiteUrl().replace(/\/$/, "");
 
 /**
  * Standardized High-Resolution 1200x630 OpenGraph and Social Card Images
