@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Member } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, invalidateMemberSessionCache } from "@/lib/session";
 import { logger } from "@/lib/logger";
 import { PaginatedResult } from "@/types/pagination";
 import { hasAdminPermission } from "@/lib/permissions";
@@ -279,6 +279,7 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
       where: { id },
       data: updateData,
     });
+    invalidateMemberSessionCache(id);
     updateTag("admin-stats");
     return true;
   } catch (error) {
@@ -326,6 +327,7 @@ export async function updateMemberProfileAction(
         ...(updates.profilePictureUrl !== undefined && { profilePictureUrl: (await ensureStorageUrl(updates.profilePictureUrl, "members", id)) || null }),
       },
     });
+    invalidateMemberSessionCache(id);
     updateTag("admin-stats");
     return true;
   } catch (error) {
@@ -388,6 +390,7 @@ export async function updateMemberAction(
       where: { id },
       data: updateData,
     });
+    invalidateMemberSessionCache(id);
     updateTag("admin-stats");
     return true;
   } catch (error) {
@@ -439,6 +442,7 @@ export const updateMemberTierAction = createAdminAction(
       data: updateData,
     });
 
+    invalidateMemberSessionCache(id);
     updateTag("admin-stats");
     return { success: true };
   },
@@ -463,6 +467,7 @@ export const deleteMemberAction = createAdminAction(
     await prisma.member.delete({
       where: { id },
     });
+    invalidateMemberSessionCache(id);
     broadcastAccountStatus({ memberId: id, status: "deleted" });
     updateTag("admin-stats");
     return { success: true };

@@ -7,7 +7,8 @@ let storageClientInstance: SupabaseClient | null = null;
 
 /**
  * Returns a server-side Supabase client authenticated for Storage operations.
- * Prefers SUPABASE_SERVICE_ROLE_KEY if available, falling back to NEXT_PUBLIC_SUPABASE_ANON_KEY.
+ * Strictly enforces SUPABASE_SERVICE_ROLE_KEY for server operations to guarantee
+ * secure Storage RLS bypass and avoid relying on public anonymous client keys.
  */
 export function getStorageSupabaseClient(): SupabaseClient | null {
   if (storageClientInstance) {
@@ -18,18 +19,51 @@ export function getStorageSupabaseClient(): SupabaseClient | null {
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.SUPABASE_ANON_KEY;
-
-  if (!supabaseUrl || !supabaseKey) {
+  if (!supabaseUrl) {
+    logger.warn("[Storage] Supabase URL is not configured.");
     return null;
   }
 
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!serviceRoleKey) {
+    if (process.env.NODE_ENV === "production") {
+      logger.error(
+        "[Storage] CRITICAL: SUPABASE_SERVICE_ROLE_KEY is mandatory for server-side storage operations in production. Anon key fallback is strictly prohibited."
+      );
+      return null;
+    }
+
+    // Development fallback with explicit security warning
+    const devAnonKey =
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.SUPABASE_ANON_KEY;
+
+    if (!devAnonKey) {
+      logger.warn("[Storage] Neither SUPABASE_SERVICE_ROLE_KEY nor anon key configured.");
+      return null;
+    }
+
+    logger.warn(
+      "[Storage] DEV ONLY WARNING: SUPABASE_SERVICE_ROLE_KEY is missing. Falling back to anon key for local development."
+    );
+    try {
+      storageClientInstance = createClient(supabaseUrl, devAnonKey, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      });
+      return storageClientInstance;
+    } catch (error) {
+      logger.error("Failed to initialize Storage Supabase client:", error);
+      return null;
+    }
+  }
+
   try {
-    storageClientInstance = createClient(supabaseUrl, supabaseKey, {
+    storageClientInstance = createClient(supabaseUrl, serviceRoleKey, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -37,26 +71,34 @@ export function getStorageSupabaseClient(): SupabaseClient | null {
     });
     return storageClientInstance;
   } catch (error) {
-    logger.error("Failed to initialize Storage Supabase client:", error);
+    logger.error("Failed to initialize Storage Supabase client with service role key:", error);
     return null;
   }
 }
 
 /**
  * Checks if Supabase Storage is configured with required credentials.
+ * In production, strictly requires SUPABASE_SERVICE_ROLE_KEY.
  */
 export function isStorageConfigured(): boolean {
   const supabaseUrl =
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.SUPABASE_ANON_KEY;
+  if (!supabaseUrl) return false;
 
-  return Boolean(supabaseUrl && supabaseKey);
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (serviceRoleKey) return true;
+
+  if (process.env.NODE_ENV !== "production") {
+    const devAnonKey =
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.SUPABASE_ANON_KEY;
+    return Boolean(devAnonKey);
+  }
+
+  return false;
 }
 
 export type StorageFolder = "members" | "partners" | "doctors" | "products";

@@ -4,7 +4,11 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { logger } from "@/lib/logger";
 import { AdminRole } from "@/services/db";
-import { withMemoryCache } from "@/lib/memoryCache";
+import {
+  withMemoryCache,
+  invalidateMemoryCache,
+  invalidateMemoryCacheByTag,
+} from "@/lib/memoryCache";
 import { hasAdminPermission, AdminPermissionKey } from "@/lib/permissions";
 
 export function getSessionSecret(): Uint8Array {
@@ -144,7 +148,7 @@ const verifyActivePartnerStaff = cache(
           return false;
         }
       },
-      { ttlMs: 30_000 }
+      { ttlMs: 30_000, tags: [`auth:staff:${staffId}`] }
     );
   }
 );
@@ -176,7 +180,7 @@ export const verifyActivePartner = cache(
           return false;
         }
       },
-      { ttlMs: 30_000 }
+      { ttlMs: 30_000, tags: [`auth:partner:${partnerId}`] }
     );
   }
 );
@@ -226,7 +230,7 @@ export const verifyActiveAdminUser = cache(
           return null;
         }
       },
-      { ttlMs: 30_000 }
+      { ttlMs: 30_000, tags: [`auth:admin:${userId}`] }
     );
   }
 );
@@ -263,7 +267,7 @@ export const verifyActiveMemberUser = cache(
           return false;
         }
       },
-      { ttlMs: 30_000 }
+      { ttlMs: 30_000, tags: [`auth:member:${userId}`] }
     );
   }
 );
@@ -434,3 +438,34 @@ export async function assertAdminPermission(
   const role = session.adminRole || "super_admin";
   return hasAdminPermission(role, permission) ? session : null;
 }
+
+/**
+ * Instantly evicts cached admin verification records across role changes, deactivations, or deletions.
+ */
+export function invalidateAdminSessionCache(userId: string): void {
+  invalidateMemoryCacheByTag(`auth:admin:${userId}`);
+}
+
+/**
+ * Instantly evicts cached member verification records across status suspensions, profile changes, or bans.
+ */
+export function invalidateMemberSessionCache(userId: string): void {
+  invalidateMemoryCache(`auth:member:${userId}`);
+  invalidateMemoryCacheByTag(`auth:member:${userId}`);
+}
+
+/**
+ * Instantly evicts cached partner organization verification records upon contract changes or deletion.
+ */
+export function invalidatePartnerSessionCache(partnerId: string): void {
+  invalidateMemoryCache(`auth:partner:${partnerId}`);
+  invalidateMemoryCacheByTag(`auth:partner:${partnerId}`);
+}
+
+/**
+ * Instantly evicts cached partner staff verification records upon deactivation, role change, password reset, or deletion.
+ */
+export function invalidateStaffSessionCache(staffId: string): void {
+  invalidateMemoryCacheByTag(`auth:staff:${staffId}`);
+}
+

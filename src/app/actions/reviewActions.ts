@@ -76,12 +76,22 @@ export async function canMemberReviewPartnerAction(
       return { canReview: false, reason: "INACTIVE_MEMBERSHIP", hasReviewed: false };
     }
 
-    const transaction = await prisma.transaction.findFirst({
-      where: { memberId: member.id, partnerId },
+    const verifiedTransaction = await prisma.transaction.findFirst({
+      where: {
+        memberId: member.id,
+        partnerId,
+        NOT: [
+          { deskName: { contains: "pending_verification" } },
+          { deskName: { contains: "অপেক্ষমান" } },
+          { deskName: { equals: "মেম্বার ড্যাশবোর্ড" } },
+          { staffName: { contains: "(মেম্বার)" } },
+          { staffName: { contains: "(স্বঘোষিত" } },
+        ],
+      },
       select: { id: true },
     });
 
-    if (!transaction) {
+    if (!verifiedTransaction) {
       return {
         canReview: false,
         reason: "NO_TRANSACTION",
@@ -150,12 +160,26 @@ export async function submitReviewAction(
       if (!member || member.status !== "active") {
         return { success: false, error: "FORBIDDEN", message: "শুধুমাত্র একটিভ মেম্বারগণ রিভিউ প্রদান করতে পারবেন।" };
       }
-      const transaction = await prisma.transaction.findFirst({
-        where: { memberId: member.id, partnerId },
+      const verifiedTransaction = await prisma.transaction.findFirst({
+        where: {
+          memberId: member.id,
+          partnerId,
+          NOT: [
+            { deskName: { contains: "pending_verification" } },
+            { deskName: { contains: "অপেক্ষমান" } },
+            { deskName: { equals: "মেম্বার ড্যাশবোর্ড" } },
+            { staffName: { contains: "(মেম্বার)" } },
+            { staffName: { contains: "(স্বঘোষিত" } },
+          ],
+        },
         select: { id: true },
       });
-      if (!transaction) {
-        return { success: false, error: "NO_TRANSACTION", message: "এই প্রতিষ্ঠানে সেবা বা ডিসকাউন্ট গ্রহণের পর রিভিউ দেওয়া যাবে।" };
+      if (!verifiedTransaction) {
+        return {
+          success: false,
+          error: "NO_TRANSACTION",
+          message: "এই প্রতিষ্ঠানে সেবা বা ডিসকাউন্ট গ্রহণের পর পার্টনার/অ্যাডমিন যাচাইকৃত লেনদেন থাকলেই কেবল রিভিউ দেওয়া যাবে।",
+        };
       }
       memberIdToUse = member.id;
     } else {

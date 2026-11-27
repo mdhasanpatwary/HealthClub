@@ -105,11 +105,14 @@ export async function addTransactionAction(
     const txDate = tx.date ? new Date(tx.date) : new Date();
     const effectiveDate = isNaN(txDate.getTime()) ? new Date() : txDate;
 
+    const isMemberSelfSubmitted =
+      session.role !== "admin" && session.role !== "partner" && session.role !== "partner_staff";
+
     let resolvedStaffName: string | null = tx.staffName || null;
     let resolvedDeskName: string | null = tx.deskName || null;
     let resolvedStaffId: string | null = tx.staffId || null;
 
-    if (!resolvedStaffName) {
+    if (!resolvedStaffName || isMemberSelfSubmitted) {
       if (session.role === "admin") {
         resolvedStaffName = session.adminName || "অ্যাডমিন";
         resolvedDeskName = "অ্যাডমিন প্যানেল";
@@ -121,8 +124,9 @@ export async function addTransactionAction(
         resolvedStaffName = "হাসপাতাল অ্যাডমিন";
         resolvedDeskName = "মূল কাউন্টার / অ্যাডমিন";
       } else {
-        resolvedStaffName = `${member.name} (মেম্বার)`;
-        resolvedDeskName = "মেম্বার ড্যাশবোর্ড";
+        resolvedStaffName = `${member.name} (স্বঘোষিত / যাচাই অপেক্ষমান)`;
+        resolvedDeskName = "মেম্বার ড্যাশবোর্ড (pending_verification)";
+        resolvedStaffId = null;
       }
     }
 
@@ -144,15 +148,18 @@ export async function addTransactionAction(
         },
       });
 
-      // 2. Update member totalSaved
-      await txPrisma.member.update({
-        where: { id: member.id },
-        data: {
-          totalSaved: {
-            increment: validatedSaved,
+      // 2. Only update member totalSaved for verified transactions (admin/partner counter).
+      // Unverified member self-submissions do not artificially inflate totalSaved.
+      if (!isMemberSelfSubmitted) {
+        await txPrisma.member.update({
+          where: { id: member.id },
+          data: {
+            totalSaved: {
+              increment: validatedSaved,
+            },
           },
-        },
-      });
+        });
+      }
 
       return newTx;
     });
@@ -161,15 +168,27 @@ export async function addTransactionAction(
     updateTag(ADMIN_STATS_TAG);
 
     // Send in-app notification to the member
-    await createMemberNotification({
-      memberId: member.id,
-      type: "transaction_recorded",
-      titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
-      titleEn: "New Discount Transaction Recorded",
-      messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনি ৳${validatedSaved} সাশ্রয় করেছেন!`,
-      messageEn: `You saved ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}"!`,
-      link: "/dashboard?tab=history",
-    });
+    if (isMemberSelfSubmitted) {
+      await createMemberNotification({
+        memberId: member.id,
+        type: "transaction_recorded",
+        titleBn: "ডিসকাউন্ট দাবি জমা হয়েছে (যাচাই অপেক্ষমান)",
+        titleEn: "Discount Claim Submitted (Pending Verification)",
+        messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনার ৳${validatedSaved} ছাড়ের দাবি জমা হয়েছে। হাসপাতাল বা অ্যাডমিন যাচাইয়ের পর সাশ্রয় ও রিভিউ সক্রিয় হবে।`,
+        messageEn: `Your discount claim of ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}" has been submitted for partner/admin verification.`,
+        link: "/dashboard?tab=history",
+      });
+    } else {
+      await createMemberNotification({
+        memberId: member.id,
+        type: "transaction_recorded",
+        titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
+        titleEn: "New Discount Transaction Recorded",
+        messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনি ৳${validatedSaved} সাশ্রয় করেছেন!`,
+        messageEn: `You saved ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}"!`,
+        link: "/dashboard?tab=history",
+      });
+    }
 
     // Broadcast real-time transaction event
     broadcastTransaction({
@@ -187,8 +206,12 @@ export async function addTransactionAction(
 
     broadcastAdminAlert({
       category: "transaction",
-      titleBn: `নতুন লেনদেন: ${partner.name} (৳${data.amount})`,
-      titleEn: `New Transaction: ${partner.name} (৳${data.amount})`,
+      titleBn: isMemberSelfSubmitted
+        ? `মেম্বার ডিসকাউন্ট দাবি (যাচাই অপেক্ষমান): ${member.name} (${partner.name})`
+        : `নতুন লেনদেন: ${partner.name} (৳${data.amount})`,
+      titleEn: isMemberSelfSubmitted
+        ? `Member Discount Claim (Pending): ${member.name} (${partner.name})`
+        : `New Transaction: ${partner.name} (৳${data.amount})`,
       id: data.id,
     });
 
@@ -252,6 +275,8 @@ export async function updateTransactionAction(
           id: true,
           memberId: true,
           staffId: true,
+          staffName: true,
+          deskName: true,
           amount: true,
           saved: true,
         },
@@ -260,6 +285,13 @@ export async function updateTransactionAction(
       if (!existingTx) {
         throw new Error("NOT_FOUND");
       }
+
+      const isExistingPending =
+        existingTx.deskName?.includes("pending_verification") ||
+        existingTx.deskName?.includes("অপেক্ষমান") ||
+        existingTx.deskName === "মেম্বার ড্যাশবোর্ড" ||
+        existingTx.staffName?.includes("(মেম্বার)") ||
+        existingTx.staffName?.includes("(স্বঘোষিত");
 
       if (session.role === "admin") {
         if (!hasAdminPermission(session.adminRole || "super_admin", "manage_transactions")) {
@@ -273,7 +305,7 @@ export async function updateTransactionAction(
           throw new Error("FORBIDDEN_NOT_OWNER");
         }
 
-        if (existingTx.staffId) {
+        if (existingTx.staffId || !isExistingPending) {
           throw new Error("FORBIDDEN_VERIFIED_STAFF");
         }
       }
@@ -314,38 +346,59 @@ export async function updateTransactionAction(
         throw new Error("PARTNER_NOT_FOUND");
       }
 
-      if (targetMember.id === existingTx.memberId) {
-        // Same member: adjust savings delta using atomic Prisma increment/decrement
-        const savedDiff = validatedSaved - existingTx.saved;
-        if (savedDiff !== 0) {
+      if (!isExistingPending) {
+        if (targetMember.id === existingTx.memberId) {
+          // Same member: adjust savings delta using atomic Prisma increment/decrement
+          const savedDiff = validatedSaved - existingTx.saved;
+          if (savedDiff !== 0) {
+            await txPrisma.member.update({
+              where: { id: existingTx.memberId },
+              data: {
+                totalSaved: {
+                  increment: savedDiff,
+                },
+              },
+            });
+          }
+        } else {
+          // Admin changed transaction to a different member:
+          // Atomically decrement old member and increment new member
           await txPrisma.member.update({
             where: { id: existingTx.memberId },
             data: {
               totalSaved: {
-                increment: savedDiff,
+                decrement: existingTx.saved,
+              },
+            },
+          });
+          await txPrisma.member.update({
+            where: { id: targetMember.id },
+            data: {
+              totalSaved: {
+                increment: validatedSaved,
               },
             },
           });
         }
-      } else {
-        // Admin changed transaction to a different member:
-        // Atomically decrement old member and increment new member
-        await txPrisma.member.update({
-          where: { id: existingTx.memberId },
-          data: {
-            totalSaved: {
-              decrement: existingTx.saved,
+      } else if (session.role === "admin") {
+        // Admin updating/verifying a previously pending member transaction:
+        const isStillPending =
+          params.deskName?.includes("pending_verification") ||
+          params.deskName?.includes("অপেক্ষমান") ||
+          params.deskName === "মেম্বার ড্যাশবোর্ড" ||
+          params.staffName?.includes("(মেম্বার)") ||
+          params.staffName?.includes("(স্বঘোষিত");
+
+        if (!isStillPending) {
+          await txPrisma.member.update({
+            where: { id: targetMember.id },
+            data: {
+              totalSaved: {
+                increment: validatedSaved,
+              },
             },
-          },
-        });
-        await txPrisma.member.update({
-          where: { id: targetMember.id },
-          data: {
-            totalSaved: {
-              increment: validatedSaved,
-            },
-          },
-        });
+          });
+        }
       }
 
       const updatePayload: Prisma.TransactionUncheckedUpdateInput = {
@@ -398,6 +451,120 @@ export async function updateTransactionAction(
 
     logger.error("Error in updateTransactionAction:", error);
     return { error: "লেনদেন আপডেট করতে সমস্যা হয়েছে।" };
+  }
+}
+
+/**
+ * Approves and verifies a member self-submitted transaction by partner or admin.
+ * Increments member's totalSaved and marks deskName/staffName as verified.
+ */
+export async function approveMemberTransactionAction(
+  transactionId: string
+): Promise<{ success: boolean; error?: string }> {
+  const session = await getSessionUser();
+  if (!session) return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+
+  const isAdmin = session.role === "admin";
+  const isPartner = session.role === "partner" || session.role === "partner_staff";
+
+  if (!isAdmin && !isPartner) {
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার বা অ্যাডমিন লেনদেন অনুমোদন করতে পারেন।" };
+  }
+
+  if (isAdmin && !hasAdminPermission(session.adminRole || "super_admin", "manage_transactions")) {
+    return { success: false, error: "আপনার ট্রানজেকশন অনুমোদন করার প্রশাসনিক অনুমতি নেই।" };
+  }
+
+  const partnerId = isPartner
+    ? (session.role === "partner_staff" ? session.partnerId || session.userId : session.userId)
+    : null;
+
+  try {
+    const tx = await prisma.transaction.findUnique({
+      where: { id: transactionId },
+      select: {
+        id: true,
+        memberId: true,
+        partnerId: true,
+        partnerName: true,
+        amount: true,
+        saved: true,
+        deskName: true,
+        staffName: true,
+      },
+    });
+
+    if (!tx) {
+      return { success: false, error: "লেনদেনটি খুঁজে পাওয়া যায়নি।" };
+    }
+
+    if (isPartner && tx.partnerId !== partnerId) {
+      return { success: false, error: "আপনি কেবল আপনার প্রতিষ্ঠানের লেনদেন অনুমোদন করতে পারবেন।" };
+    }
+
+    const isPending =
+      tx.deskName?.includes("pending_verification") ||
+      tx.deskName?.includes("অপেক্ষমান") ||
+      tx.deskName === "মেম্বার ড্যাশবোর্ড" ||
+      tx.staffName?.includes("(মেম্বার)") ||
+      tx.staffName?.includes("(স্বঘোষিত");
+
+    if (!isPending) {
+      return { success: false, error: "এই লেনদেনটি ইতিমধ্যে অনুমোদিত বা কাউন্টার ভেরিফাইড।" };
+    }
+
+    let approvedStaffName = "হাসপাতাল অনুমোদিত";
+    let approvedDeskName = "পার্টনার ভেরিফাইড ডেস্ক";
+    let approvedStaffId: string | null = null;
+
+    if (isAdmin) {
+      approvedStaffName = `${session.adminName || "অ্যাডমিন"} (অনুমোদিত)`;
+      approvedDeskName = "অ্যাডমিন প্যানেল";
+    } else if (session.role === "partner_staff") {
+      approvedStaffId = session.staffId || null;
+      approvedStaffName = `${session.staffName || "কাউন্টার স্টাফ"} (অনুমোদিত)`;
+      approvedDeskName = session.deskName || "পার্টনার ডেস্ক";
+    }
+
+    await prisma.$transaction(async (txPrisma) => {
+      // 1. Update transaction as verified
+      await txPrisma.transaction.update({
+        where: { id: tx.id },
+        data: {
+          staffId: approvedStaffId,
+          staffName: approvedStaffName,
+          deskName: approvedDeskName,
+        },
+      });
+
+      // 2. Increment member totalSaved
+      await txPrisma.member.update({
+        where: { id: tx.memberId },
+        data: {
+          totalSaved: {
+            increment: tx.saved,
+          },
+        },
+      });
+    });
+
+    updateTag(ADMIN_STATS_TAG);
+
+    // Notify member of approval
+    await createMemberNotification({
+      memberId: tx.memberId,
+      type: "transaction_recorded",
+      titleBn: "ডিসকাউন্ট লেনদেন অনুমোদিত হয়েছে",
+      titleEn: "Discount Transaction Approved",
+      messageBn: `"${tx.partnerName}" এ আপনার ৳${tx.amount} টাকার বিলে ৳${tx.saved} সাশ্রয় অনুমোদিত হয়েছে! এখন আপনি রিভিউ প্রদান করতে পারবেন।`,
+      messageEn: `Your discount savings of ৳${tx.saved} at "${tx.partnerName}" has been approved! You can now write a review.`,
+      link: "/dashboard?tab=history",
+    });
+
+    return { success: true };
+  } catch (error) {
+    logger.error("Error approving member transaction:", error);
+    return { success: false, error: "লেনদেন অনুমোদন করতে সমস্যা হয়েছে।" };
   }
 }
 

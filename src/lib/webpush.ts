@@ -24,10 +24,13 @@ const DEFAULT_VAPID_SUBJECT =
 
 let cachedVapidKeys: VapidKeys | null = null;
 let isWebPushConfigured = false;
+let purgedLegacyDbVapid = false;
 
 /**
- * Retrieves VAPID keys from environment variables or persistent system settings.
- * If neither exists, generates new standard VAPID keys and persists them in DB.
+ * Retrieves VAPID keys strictly from environment variables.
+ * In development or testing where environment variables are missing, generates
+ * safe ephemeral in-memory keys for the session.
+ * CRITICAL SECURITY: Never stores or exposes the private key in the database (system_settings).
  */
 export async function getOrGenerateVapidKeys(): Promise<VapidKeys> {
   // 1. Check in-memory cache
@@ -35,11 +38,23 @@ export async function getOrGenerateVapidKeys(): Promise<VapidKeys> {
     return cachedVapidKeys;
   }
 
-  // 2. Check environment variables
+  // 2. One-time cleanup of legacy database-stored vapid_keys to eliminate residual secret leakage
+  if (!purgedLegacyDbVapid) {
+    purgedLegacyDbVapid = true;
+    try {
+      await prisma.systemSetting.deleteMany({
+        where: { key: "vapid_keys" },
+      });
+    } catch {
+      // Silent ignore in build phase or offline environments
+    }
+  }
+
+  // 3. Check environment variables
   const envPublic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const envPrivate = process.env.VAPID_PRIVATE_KEY;
 
-  if (envPublic && envPrivate) {
+  if (envPublic?.trim() && envPrivate?.trim()) {
     cachedVapidKeys = {
       publicKey: envPublic.trim(),
       privateKey: envPrivate.trim(),
@@ -47,57 +62,24 @@ export async function getOrGenerateVapidKeys(): Promise<VapidKeys> {
     return cachedVapidKeys;
   }
 
-  // 3. Check persistent system_settings in DB
-  try {
-    const setting = await prisma.systemSetting.findUnique({
-      where: { key: "vapid_keys" },
-      select: { value: true },
-    });
-
-    if (setting?.value) {
-      try {
-        const parsed = JSON.parse(setting.value);
-        if (parsed.publicKey && parsed.privateKey) {
-          cachedVapidKeys = {
-            publicKey: parsed.publicKey,
-            privateKey: parsed.privateKey,
-          };
-          return cachedVapidKeys;
-        }
-      } catch {
-        // invalid json, regenerate
-      }
-    }
-
-    // 4. Generate new VAPID keys and persist
-    const generated = webpush.generateVAPIDKeys();
-    const newKeys: VapidKeys = {
-      publicKey: generated.publicKey,
-      privateKey: generated.privateKey,
-    };
-
-    await prisma.systemSetting.upsert({
-      where: { key: "vapid_keys" },
-      create: {
-        key: "vapid_keys",
-        value: JSON.stringify(newKeys),
-      },
-      update: {
-        value: JSON.stringify(newKeys),
-      },
-    });
-
-    cachedVapidKeys = newKeys;
-    return newKeys;
-  } catch (error) {
-    logger.error("[webpush] Error retrieving/generating VAPID keys:", error);
-    // Fallback in-memory generated keys
-    const fallback = webpush.generateVAPIDKeys();
-    return {
-      publicKey: fallback.publicKey,
-      privateKey: fallback.privateKey,
-    };
+  // 4. Fallback: Warn in production; generate ephemeral in-memory keys for development
+  if (process.env.NODE_ENV === "production") {
+    logger.error(
+      "CRITICAL SECURITY CONFIGURATION ERROR: VAPID_PRIVATE_KEY or NEXT_PUBLIC_VAPID_PUBLIC_KEY is not configured in production environment variables."
+    );
+  } else {
+    logger.warn(
+      "⚠️ [SECURITY WARNING] VAPID keys not configured in environment variables. Generating ephemeral in-memory fallback keys for non-production."
+    );
   }
+
+  // Generate ephemeral in-memory fallback keys (NEVER persisted to database)
+  const generated = webpush.generateVAPIDKeys();
+  cachedVapidKeys = {
+    publicKey: generated.publicKey,
+    privateKey: generated.privateKey,
+  };
+  return cachedVapidKeys;
 }
 
 /**

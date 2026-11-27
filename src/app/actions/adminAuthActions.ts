@@ -5,7 +5,13 @@ import { Member, AdminRole } from "@/services/db";
 import { hashPassword, verifyPassword, safeCompareSecret } from "@/lib/crypto";
 import { setSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
+import {
+  checkRateLimit,
+  checkPersistentRateLimit,
+  resetPersistentRateLimit,
+  getClientIp,
+  RATE_LIMIT_RULES,
+} from "@/lib/rateLimit";
 
 function getAdminEmail(): string {
   return (process.env.ADMIN_EMAIL || "healthclubfeni@gmail.com").trim().toLowerCase();
@@ -34,8 +40,8 @@ export async function loginAdminAction(
       return { success: false, error: "RATE_LIMITED", message: ipLimit.message };
     }
 
-    // 2. Account-level rate limiting for admin login
-    const idLimit = checkRateLimit(
+    // 2. Account-level rate limiting for admin login with persistent multi-instance synchronization
+    const idLimit = await checkPersistentRateLimit(
       `admin_login_id:${normalizedIdentifier}`,
       RATE_LIMIT_RULES.ADMIN_LOGIN_PER_IDENTIFIER.limit,
       RATE_LIMIT_RULES.ADMIN_LOGIN_PER_IDENTIFIER.windowMs
@@ -114,7 +120,7 @@ export async function loginAdminAction(
       return { success: false, error: "INVALID_CREDENTIALS", message: "লগইন তথ্য অথবা পাসওয়ার্ড সঠিক নয়।" };
     }
 
-    resetRateLimit(`admin_login_id:${normalizedIdentifier}`);
+    await resetPersistentRateLimit(`admin_login_id:${normalizedIdentifier}`);
 
     await prisma.adminUser.update({
       where: { id: adminUser.id },

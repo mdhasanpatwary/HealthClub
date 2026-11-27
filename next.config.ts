@@ -16,6 +16,7 @@ const withSerwist = withSerwistInit({
     "images/member-card-*.webp",
     "images/sample-member-qr.webp",
     "images/health-club-logo.webp",
+    "scripts/**/*.js",
     "favicon.ico",
   ],
 });
@@ -232,9 +233,29 @@ const nextConfig: NextConfig = {
 
     // Robust Content-Security-Policy (CSP) mitigating XSS, code injection, and data exfiltration
     // Whitelists official infrastructure (Supabase, Vercel, Cloudflare, Google AdSense)
+    // Eliminates 'unsafe-eval' in production and enforces cryptographic SHA-256 script hashing
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.googletagmanager.com https://www.googletagmanager.com https://*.adtrafficquality.google https://adtrafficquality.google https://va.vercel-scripts.com https://static.cloudflareinsights.com blob:",
+      [
+        "script-src 'self'",
+        ...(!isProd ? ["'unsafe-eval'"] : []),
+        "'sha256-Q8ILUczbTMmw0IqVLhYM9ReNTaZAB+Ph8sMbOlxgh6w='",
+        "'sha256-u6MYGo/q9Qf22LL2fMBj4n5hzWNnwD1dK1nXzbNsVPM='",
+        "'unsafe-inline'",
+        "https://pagead2.googlesyndication.com",
+        "https://adservice.google.com",
+        "https://www.googletagservices.com",
+        "https://tpc.googlesyndication.com",
+        "https://*.google.com",
+        "https://*.googlesyndication.com",
+        "https://*.googletagmanager.com",
+        "https://www.googletagmanager.com",
+        "https://*.adtrafficquality.google",
+        "https://adtrafficquality.google",
+        "https://va.vercel-scripts.com",
+        "https://static.cloudflareinsights.com",
+        "blob:",
+      ].join(" "),
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://api.qrserver.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://*.adtrafficquality.google https://adtrafficquality.google",
@@ -288,6 +309,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/logo/:path*",
+        headers: immutableStaticHeaders,
+      },
+      {
+        source: "/scripts/:path*",
         headers: immutableStaticHeaders,
       },
       // Forbid search bots from indexing *.vercel.app deployment domains directly

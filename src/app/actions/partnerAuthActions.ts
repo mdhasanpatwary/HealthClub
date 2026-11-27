@@ -7,7 +7,8 @@ import { hashPassword, verifyPassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import {
   checkRateLimit,
-  resetRateLimit,
+  checkPersistentRateLimit,
+  resetPersistentRateLimit,
   getClientIp,
   RATE_LIMIT_RULES,
 } from "@/lib/rateLimit";
@@ -71,7 +72,7 @@ export async function loginPartnerAction(
       return { success: false, error: "মোবাইল নম্বর/ইউজারনেম এবং পাসওয়ার্ড দিন।" };
     }
 
-    const idLimit = checkRateLimit(
+    const idLimit = await checkPersistentRateLimit(
       `partner_login_id:${cleanIdentifier.toLowerCase()}`,
       RATE_LIMIT_RULES.PARTNER_LOGIN_PER_IDENTIFIER.limit,
       RATE_LIMIT_RULES.PARTNER_LOGIN_PER_IDENTIFIER.windowMs
@@ -118,7 +119,19 @@ export async function loginPartnerAction(
 
       const isValid = verifyPassword(password, partnerData.password);
       if (isValid) {
-        resetRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
+        // Upgrade legacy reversible AES encryption to secure one-way scrypt hash
+        if (partnerData.password.startsWith("enc:")) {
+          try {
+            await prisma.partner.update({
+              where: { id: partnerData.id },
+              data: { password: hashPassword(password) },
+            });
+          } catch (e) {
+            logger.error("Failed to rehash legacy partner password:", e);
+          }
+        }
+
+        await resetPersistentRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
         await setSessionUser(partnerData.id, "partner");
         return { success: true, partner: toPartner(partnerData) };
       }
@@ -189,7 +202,7 @@ export async function loginPartnerAction(
           }
         }
 
-        resetRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
+        await resetPersistentRateLimit(`partner_login_id:${cleanIdentifier.toLowerCase()}`);
         await setSessionUser(staffData.partnerId, "partner_staff", {
           staffId: staffData.id,
           staffName: staffData.name,

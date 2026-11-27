@@ -71,6 +71,8 @@ function RegisterForm() {
       toast.info("গুগল রেজিস্ট্রেশন বাতিল করা হয়েছে।");
     } else if (error === "state_mismatch" || error === "token_exchange_failed" || error === "user_info_failed") {
       toast.error("গুগল অথেনটিকেশনে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+    } else if (error === "email_not_verified") {
+      toast.error("আপনার গুগল ইমেইলটি ভেরিফাইড নয়। অনুগ্রহ করে গুগলে ইমেইল ভেরিফাই করে আবার চেষ্টা করুন।");
     }
 
     const currentUser = authStore.getCurrentUser();

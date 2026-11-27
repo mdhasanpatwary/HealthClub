@@ -50,22 +50,45 @@ function cleanupStore() {
   }
 }
 
+const IP_REGEX = /^(?:(?:\d{1,3}\.){3}\d{1,3}|[a-fA-F0-9:]{2,39})$/;
+
+function sanitizeIp(rawIp?: string | null): string | null {
+  if (!rawIp || typeof rawIp !== "string") return null;
+  const trimmed = rawIp.trim();
+  if (IP_REGEX.test(trimmed)) {
+    return trimmed;
+  }
+  return null;
+}
+
 /**
  * Safely extracts client IP address from Next.js request headers.
+ * Defends against client header spoofing by prioritizing trusted edge proxy headers
+ * (Cloudflare 'cf-connecting-ip', Vercel 'x-vercel-forwarded-for', 'x-real-ip')
+ * over untrusted 'x-forwarded-for'.
  */
 export async function getClientIp(): Promise<string> {
   try {
     const headerList = await headers();
+
+    // 1. Cloudflare edge verified client IP (unspoofable through Cloudflare proxy)
+    const cfIp = sanitizeIp(headerList.get("cf-connecting-ip"));
+    if (cfIp) return cfIp;
+
+    // 2. Vercel edge verified client IP (unspoofable on Vercel platform)
+    const vercelIp = sanitizeIp(headerList.get("x-vercel-forwarded-for"));
+    if (vercelIp) return vercelIp;
+
+    // 3. Trusted reverse proxy Real-IP
+    const realIp = sanitizeIp(headerList.get("x-real-ip"));
+    if (realIp) return realIp;
+
+    // 4. Fallback to X-Forwarded-For (take the first client IP if present)
     const forwarded = headerList.get("x-forwarded-for");
     if (forwarded) {
-      const firstIp = forwarded.split(",")[0]?.trim();
+      const firstIp = sanitizeIp(forwarded.split(",")[0]?.trim());
       if (firstIp) return firstIp;
     }
-    const realIp = headerList.get("x-real-ip");
-    if (realIp?.trim()) return realIp.trim();
-
-    const cfIp = headerList.get("cf-connecting-ip");
-    if (cfIp?.trim()) return cfIp.trim();
 
     return "127.0.0.1";
   } catch (error) {

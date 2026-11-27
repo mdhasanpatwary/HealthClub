@@ -24,8 +24,9 @@ const PROBE_BLOCK_HEADERS = {
 };
 
 export async function proxy(req: NextRequest) {
+  let path = "";
   try {
-    const path = req.nextUrl.pathname;
+    path = req.nextUrl.pathname;
 
     // Fast-drop scanner, exploit probing & vulnerability scans with edge-cached 403 response
     if (SCANNER_PROBE_REGEX.test(path)) {
@@ -141,6 +142,27 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   } catch (error) {
     logger.error("[PROXY_ERROR] Unhandled exception in proxy middleware:", error);
+    // Fail-Closed: Never permit unauthenticated pass-through on protected routes or exploit probes
+    try {
+      const currentPath = path || req.nextUrl.pathname;
+      if (matchRoute(currentPath, "/admin")) {
+        return NextResponse.redirect(new URL("/login/admin", req.nextUrl));
+      }
+      if (matchRoute(currentPath, "/partner")) {
+        return NextResponse.redirect(new URL("/login/partner", req.nextUrl));
+      }
+      if (protectedRoutes.some((r) => matchRoute(currentPath, r))) {
+        return NextResponse.redirect(new URL("/login", req.nextUrl));
+      }
+      if (SCANNER_PROBE_REGEX.test(currentPath)) {
+        return new NextResponse("Access Denied", {
+          status: 403,
+          headers: PROBE_BLOCK_HEADERS,
+        });
+      }
+    } catch {
+      return new NextResponse("Access Denied", { status: 403 });
+    }
     return NextResponse.next();
   }
 }

@@ -1,4 +1,4 @@
-import { scryptSync, randomBytes, timingSafeEqual, createCipheriv, createDecipheriv, createHash } from "crypto";
+import { scryptSync, randomBytes, timingSafeEqual, createDecipheriv, createHash } from "crypto";
 
 /**
  * Derives a 32-byte encryption key for legacy reversible credentials.
@@ -26,21 +26,17 @@ function getEncryptionKey(): Buffer {
 }
 
 /**
- * Encrypts a reversible credential text using AES-256-GCM.
- * Formatted as "enc:iv:authTag:ciphertext".
+ * @deprecated Legacy reversible encryption is strictly prohibited. Passwords must be hashed using hashPassword().
+ * Throws an error to prevent any new reversible credential storage.
  */
-export function encryptSecret(plainText: string): string {
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", getEncryptionKey(), iv);
-  let encrypted = cipher.update(plainText, "utf8", "hex");
-  encrypted += cipher.final("hex");
-  const tag = cipher.getAuthTag().toString("hex");
-  return `enc:${iv.toString("hex")}:${tag}:${encrypted}`;
+export function encryptSecret(_plainText?: string): string {
+  void _plainText;
+  throw new Error("REVERSIBLE_CREDENTIALS_PROHIBITED: Passwords must be hashed using one-way hashPassword().");
 }
 
 /**
- * Decrypts a secret formatted as "enc:iv:authTag:ciphertext".
- * If not formatted or decryption fails, returns null.
+ * Decrypts a legacy secret formatted as "enc:iv:authTag:ciphertext".
+ * Strictly maintained for automatic migration of historical credentials during verification.
  */
 export function decryptSecret(encryptedText: string): string | null {
   if (!encryptedText || !encryptedText.startsWith("enc:")) {
@@ -85,22 +81,51 @@ export function hashPassword(password: string): string {
 }
 
 /**
- * Verifies a plain text password against a stored "salt:hash" or "enc:..." string.
+ * Verifies a plain text password against a stored "salt:hash" scrypt string in constant time.
+ * Hardened against buffer length mismatch exceptions, malformed hashes, and side-channel timing leaks.
  */
 export function verifyPassword(password: string, storedHash: string): boolean {
-  if (!storedHash) {
+  if (!password || !storedHash || typeof password !== "string" || typeof storedHash !== "string") {
     return false;
   }
+
+  // Gracefully verify and support automatic rehashing for any residual legacy enc: credentials
   if (storedHash.startsWith("enc:")) {
-    const decrypted = decryptSecret(storedHash);
-    return decrypted === password;
+    try {
+      const decrypted = decryptSecret(storedHash);
+      if (!decrypted) return false;
+      return safeCompareSecret(password, decrypted);
+    } catch {
+      return false;
+    }
   }
-  if (!storedHash.includes(":")) {
+
+  const parts = storedHash.split(":");
+  if (parts.length !== 2) {
     return false;
   }
-  const [salt, hash] = storedHash.split(":");
-  const verifyHash = scryptSync(password, salt, 64).toString("hex");
-  return timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(verifyHash, "hex"));
+
+  const [salt, hash] = parts;
+  if (!salt || !hash) {
+    return false;
+  }
+
+  try {
+    const hashBuffer = Buffer.from(hash, "hex");
+    // Standard scryptSync with keylen=64 produces an exact 64-byte buffer (128 hex chars)
+    if (hashBuffer.length !== 64) {
+      return false;
+    }
+
+    const verifyHashBuffer = scryptSync(password, salt, 64);
+    if (verifyHashBuffer.length !== hashBuffer.length) {
+      return false;
+    }
+
+    return timingSafeEqual(hashBuffer, verifyHashBuffer);
+  } catch {
+    return false;
+  }
 }
 
 /**

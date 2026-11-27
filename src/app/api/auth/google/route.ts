@@ -1,11 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isGoogleOAuthConfigured, buildGoogleAuthUrl, getGoogleRedirectUri } from "@/lib/googleAuth";
+import {
+  isGoogleOAuthConfigured,
+  buildGoogleAuthUrl,
+  getGoogleRedirectUri,
+  sanitizeOAuthRedirect,
+} from "@/lib/googleAuth";
 
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
-  const plan = searchParams.get("plan") || "free";
-  const redirectPath = searchParams.get("redirect") || "/dashboard";
-  const from = searchParams.get("from") || "login";
+  const rawPlan = searchParams.get("plan");
+  const plan = rawPlan === "premium" ? "premium" : "free";
+  const rawRedirect = searchParams.get("redirect");
+  const redirectPath = sanitizeOAuthRedirect(rawRedirect, "/dashboard");
+  const rawFrom = searchParams.get("from");
+  const from = rawFrom === "register" ? "register" : "login";
 
   if (!isGoogleOAuthConfigured()) {
     const fallbackUrl = new URL(from === "register" ? "/register" : "/login", req.url);
@@ -16,7 +24,7 @@ export async function GET(req: NextRequest) {
   const state = crypto.randomUUID();
   const statePayload = JSON.stringify({
     state,
-    plan: plan === "premium" ? "premium" : "free",
+    plan,
     redirect: redirectPath,
     from,
   });

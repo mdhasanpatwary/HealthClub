@@ -3,7 +3,7 @@
 import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Partner } from "@/services/db";
-import { getSessionUser, assertAdminPermission } from "@/lib/session";
+import { getSessionUser, assertAdminPermission, invalidatePartnerSessionCache } from "@/lib/session";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { withMemoryCache, surgicallyRevalidateCache } from "@/lib/memoryCache";
@@ -299,6 +299,7 @@ export async function updatePartnerAction(
       },
     });
 
+    invalidatePartnerSessionCache(id);
     revalidatePartnerCaches(finalSlug || id, partner.category);
     return successResult();
   } catch (error) {
@@ -324,6 +325,7 @@ export async function deletePartnerAction(id: string): Promise<{ success: boolea
       };
     }
 
+    invalidatePartnerSessionCache(id);
     await prisma.partner.delete({ where: { id } });
     revalidatePartnerCaches(id);
     return { success: true };

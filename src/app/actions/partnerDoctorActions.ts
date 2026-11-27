@@ -32,6 +32,20 @@ async function getAuthenticatedPartnerId(): Promise<string | null> {
   return session.role === "partner_staff" ? session.partnerId || null : session.userId;
 }
 
+/**
+ * Validates that the active session is a primary partner organization or a staff member
+ * with 'manager' role. Cashier staff are strictly restricted to billing and card verification.
+ */
+async function getAuthorizedPartnerManagerId(): Promise<string | null> {
+  const session = await getSessionUser();
+  if (!session) return null;
+  if (session.role === "partner") return session.userId;
+  if (session.role === "partner_staff" && session.staffRole === "manager") {
+    return session.partnerId || session.userId;
+  }
+  return null;
+}
+
 function revalidateDoctorCaches(doctorSlug?: string) {
   try {
     invalidateMemoryCacheByTag(DOCTORS_TAG);
@@ -107,9 +121,15 @@ export async function getAvailableDoctorsToLinkAction(
   total: number;
   error?: string;
 }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, doctors: [], hasMore: false, total: 0, error: "অননুমোদিত অ্যাক্সেস।" };
+    return {
+      success: false,
+      doctors: [],
+      hasMore: false,
+      total: 0,
+      error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা ডাক্তার লিঙ্ক করতে পারেন।",
+    };
   }
 
   const safePage = Math.max(1, page);
@@ -119,7 +139,7 @@ export async function getAvailableDoctorsToLinkAction(
 
   try {
     const andConditions: Prisma.DoctorWhereInput[] = [
-      { OR: [{ partnerId: null }, { partnerId: { not: partnerId } }] },
+      { partnerId: null },
     ];
 
     if (trimmed) {
@@ -176,9 +196,9 @@ export async function linkDoctorToPartnerAction(
   doctorId: string,
   chamberData: PartnerDoctorChamberInput
 ): Promise<{ success: boolean; error?: string }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা ডাক্তার লিঙ্ক করতে পারেন।" };
   }
 
   const parsed = partnerDoctorChamberSchema.safeParse(chamberData);
@@ -198,10 +218,20 @@ export async function linkDoctorToPartnerAction(
 
     const existingDoctor = await prisma.doctor.findUnique({
       where: { id: doctorId },
-      select: { id: true },
+      select: { id: true, partnerId: true, name: true },
     });
 
-    if (!existingDoctor) {
+    if (existingDoctor) {
+      if (existingDoctor.partnerId && existingDoctor.partnerId !== partnerId) {
+        logger.warn(
+          `[Security Warning] Doctor link IDOR blocked: Partner ${partnerId} attempted to link doctor ${doctorId} (${existingDoctor.name}) already linked to partner ${existingDoctor.partnerId}`
+        );
+        return {
+          success: false,
+          error: "এই চিকিৎসক ইতিমধ্যে অন্য একটি পার্টনার প্রতিষ্ঠানের সাথে যুক্ত আছেন। অন্য পার্টনারের ডাক্তার পরিবর্তন করা সম্ভব নয়।",
+        };
+      }
+    } else {
       const initDoc = await findInitialDoctorById(doctorId);
       if (initDoc) {
         await prisma.doctor.create({
@@ -263,9 +293,9 @@ export async function linkDoctorToPartnerAction(
 export async function unlinkDoctorFromPartnerAction(
   doctorId: string
 ): Promise<{ success: boolean; error?: string }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা ডাক্তার আনলিঙ্ক করতে পারেন।" };
   }
 
   try {
@@ -305,9 +335,9 @@ export async function unlinkDoctorFromPartnerAction(
 export async function addPartnerDoctorAction(
   input: AddPartnerDoctorInput
 ): Promise<{ success: boolean; doctor?: Doctor; error?: string }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা নতুন ডাক্তার যুক্ত করতে পারেন।" };
   }
 
   const parsed = addPartnerDoctorSchema.safeParse(input);
@@ -385,9 +415,9 @@ export async function updatePartnerDoctorChamberAction(
   doctorId: string,
   input: UpdatePartnerDoctorInput
 ): Promise<{ success: boolean; error?: string }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা চেম্বার তথ্য আপডেট করতে পারেন।" };
   }
 
   const parsed = updatePartnerDoctorSchema.safeParse(input);
@@ -448,9 +478,9 @@ export async function updatePartnerDoctorChamberAction(
 export async function deletePartnerDoctorAction(
   doctorId: string
 ): Promise<{ success: boolean; error?: string }> {
-  const partnerId = await getAuthenticatedPartnerId();
+  const partnerId = await getAuthorizedPartnerManagerId();
   if (!partnerId) {
-    return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    return { success: false, error: "অননুমোদিত অ্যাক্সেস। শুধুমাত্র পার্টনার ও ম্যানেজাররা ডাক্তার মুছে ফেলতে পারেন।" };
   }
 
   try {

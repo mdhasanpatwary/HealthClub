@@ -8,6 +8,8 @@ import { logger } from "@/lib/logger";
 import { telemetry } from "@/lib/telemetry";
 import {
   checkRateLimit,
+  checkPersistentRateLimit,
+  resetPersistentRateLimit,
   getClientIp,
   RATE_LIMIT_RULES,
 } from "@/lib/rateLimit";
@@ -23,13 +25,22 @@ export async function requestPasswordResetAction(email: string): Promise<{ succe
     const ip = await getClientIp();
     const cleanEmail = email.trim().toLowerCase();
 
-    const rateLimit = checkRateLimit(
-      `reset_req:${ip}:${cleanEmail}`,
+    const ipLimit = checkRateLimit(
+      `reset_req_ip:${ip}`,
       RATE_LIMIT_RULES.PASSWORD_RESET_REQ.limit,
       RATE_LIMIT_RULES.PASSWORD_RESET_REQ.windowMs
     );
-    if (!rateLimit.success) {
-      return { success: false, message: rateLimit.message };
+    if (!ipLimit.success) {
+      return { success: false, message: ipLimit.message };
+    }
+
+    const emailLimit = await checkPersistentRateLimit(
+      `reset_req_email:${cleanEmail}`,
+      RATE_LIMIT_RULES.PASSWORD_RESET_REQ.limit,
+      RATE_LIMIT_RULES.PASSWORD_RESET_REQ.windowMs
+    );
+    if (!emailLimit.success) {
+      return { success: false, message: emailLimit.message };
     }
 
     const member = await prisma.member.findFirst({
@@ -89,13 +100,22 @@ export async function resetPasswordAction(
     const ip = await getClientIp();
     const cleanEmail = email.trim().toLowerCase();
 
-    const rateLimit = checkRateLimit(
-      `reset_confirm:${ip}:${cleanEmail}`,
+    const ipLimit = checkRateLimit(
+      `reset_confirm_ip:${ip}`,
       RATE_LIMIT_RULES.PASSWORD_RESET_CONFIRM.limit,
       RATE_LIMIT_RULES.PASSWORD_RESET_CONFIRM.windowMs
     );
-    if (!rateLimit.success) {
-      return { success: false, message: rateLimit.message };
+    if (!ipLimit.success) {
+      return { success: false, message: ipLimit.message };
+    }
+
+    const emailLimit = await checkPersistentRateLimit(
+      `reset_confirm_email:${cleanEmail}`,
+      RATE_LIMIT_RULES.PASSWORD_RESET_CONFIRM.limit,
+      RATE_LIMIT_RULES.PASSWORD_RESET_CONFIRM.windowMs
+    );
+    if (!emailLimit.success) {
+      return { success: false, message: emailLimit.message };
     }
 
     const member = await prisma.member.findFirst({
@@ -160,6 +180,9 @@ export async function resetPasswordAction(
         verificationCodeCreatedAt: null,
       },
     });
+
+    await resetPersistentRateLimit(`reset_confirm_email:${cleanEmail}`);
+    await resetPersistentRateLimit(`reset_req_email:${cleanEmail}`);
 
     return { success: true, message: "পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!" };
   } catch (error) {

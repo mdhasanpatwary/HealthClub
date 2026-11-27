@@ -6,7 +6,13 @@ import { Member, AdminRole } from "@/services/db";
 import { verifyPassword } from "@/lib/crypto";
 import { getSessionUser, setSessionUser, clearSessionUser, verifyActiveAdminUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { checkRateLimit, resetRateLimit, getClientIp, RATE_LIMIT_RULES } from "@/lib/rateLimit";
+import {
+  checkRateLimit,
+  checkPersistentRateLimit,
+  resetPersistentRateLimit,
+  getClientIp,
+  RATE_LIMIT_RULES,
+} from "@/lib/rateLimit";
 import { loginAdminAction as loginAdminActionImpl } from "./adminAuthActions";
 
 const MEMBER_SESSION_SELECT = {
@@ -84,8 +90,8 @@ export async function loginMemberAction(
       return { success: false, error: "RATE_LIMITED", message: ipLimit.message };
     }
 
-    // 2. Account-level rate limiting (5 attempts / 10 mins)
-    const idLimit = checkRateLimit(
+    // 2. Account-level rate limiting (5 attempts / 10 mins) with persistent multi-instance synchronization
+    const idLimit = await checkPersistentRateLimit(
       `login_id:${cleanId}`,
       RATE_LIMIT_RULES.LOGIN_PER_IDENTIFIER.limit,
       RATE_LIMIT_RULES.LOGIN_PER_IDENTIFIER.windowMs
@@ -133,7 +139,7 @@ export async function loginMemberAction(
       return { success: false, error: "INVALID_CREDENTIALS", message: "মেম্বারশিপ আইডি, ফোন নম্বর বা পাসওয়ার্ড সঠিক নয়।" };
     }
 
-    resetRateLimit(`login_id:${cleanId}`);
+    await resetPersistentRateLimit(`login_id:${cleanId}`);
 
     const now = new Date();
     await prisma.member.update({

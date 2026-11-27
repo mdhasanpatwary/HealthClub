@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { AdminRole, AdminUser } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, invalidateAdminSessionCache } from "@/lib/session";
 import { hashPassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { revalidatePath, updateTag } from "next/cache";
@@ -229,6 +229,7 @@ export async function updateAdminUserAction(
       },
     });
 
+    invalidateAdminSessionCache(id);
     revalidatePath("/admin/staff");
     updateTag("admin-stats");
 
@@ -296,6 +297,7 @@ export async function toggleAdminUserStatusAction(
       data: { isActive },
     });
 
+    invalidateAdminSessionCache(id);
     revalidatePath("/admin/staff");
     updateTag("admin-stats");
 
@@ -339,6 +341,8 @@ export async function resetAdminUserPasswordAction(
       where: { id },
       data: { password: hashedPassword },
     });
+
+    invalidateAdminSessionCache(id);
 
     return { success: true, message: `"${existing.name}" এর পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।` };
   } catch (error) {
@@ -390,6 +394,7 @@ export async function deleteAdminUserAction(
       where: { id },
     });
 
+    invalidateAdminSessionCache(id);
     revalidatePath("/admin/staff");
     updateTag("admin-stats");
 

@@ -28,7 +28,51 @@ export interface PublicLayoutSettings {
   callRouting: CallRoutingSettings;
 }
 
+/**
+ * Explicit allowlist of safe, non-sensitive system settings keys that can be queried by public visitors.
+ * All other keys (e.g. rate limits, internal tokens, credentials, admin configurations) strictly require
+ * an active administrative session with 'manage_settings' permission.
+ */
+const PUBLIC_SYSTEM_SETTING_KEYS = new Set<string>([
+  "notice_enabled",
+  "notice_text",
+  "contact_hotline",
+  "hotline_phone",
+  "contact_whatsapp",
+  "whatsapp_phone",
+  "contact_email",
+  "official_email",
+  "facebook_url",
+  "youtube_url",
+  "instagram_url",
+  "x_url",
+  "twitter_url",
+  "linkedin_url",
+  "centralized_call_routing_enabled",
+  "centralized_hotline_phone",
+  "centralized_whatsapp_phone",
+  "centralized_routing_notice",
+  "bkash_personal_number",
+  "bkash_merchant_number",
+  "premium_fee",
+  "founding_fee",
+  "payment_instructions",
+  "allow_member_tx",
+]);
+
 export async function getSystemSettingAction(key: string, defaultValue: string = "false"): Promise<string> {
+  const session = await getSessionUser();
+  const isAdmin = Boolean(
+    session?.role === "admin" &&
+    hasAdminPermission(session.adminRole || "super_admin", "manage_settings")
+  );
+
+  // If caller is not an authorized administrator, strictly permit only whitelisted public keys
+  if (!isAdmin && !PUBLIC_SYSTEM_SETTING_KEYS.has(key)) {
+    logger.warn(`[SECURITY] Blocked unauthenticated attempt to access non-public system setting: "${key}"`);
+    return defaultValue;
+  }
+
   return withMemoryCache(
     `system-setting-${key}`,
     async (): Promise<string> => {
@@ -50,6 +94,12 @@ export async function getSystemSettingAction(key: string, defaultValue: string =
 export async function updateSystemSettingAction(key: string, value: string): Promise<boolean> {
   const session = await getSessionUser();
   if (!session || session.role !== "admin" || !hasAdminPermission(session.adminRole || "super_admin", "manage_settings")) {
+    return false;
+  }
+
+  // Prevent modifying internal rate-limiting keys or sensitive credentials through general settings action
+  if (key.startsWith("rl:") || key === "vapid_keys") {
+    logger.warn(`[SECURITY] Blocked attempt to update protected system setting key: "${key}"`);
     return false;
   }
 
@@ -252,12 +302,22 @@ export async function getPublicCallRoutingSettingsAction(): Promise<CallRoutingS
 };
 
 export async function getAllSystemSettingsAction(): Promise<Record<string, string>> {
+  const session = await getSessionUser();
+  if (!session || session.role !== "admin" || !hasAdminPermission(session.adminRole || "super_admin", "manage_settings")) {
+    logger.warn("[SECURITY] Blocked unauthenticated attempt to fetch all system settings.");
+    return {};
+  }
+
   try {
     const settings = await prisma.systemSetting.findMany({
       select: { key: true, value: true },
     });
     const result: Record<string, string> = {};
     for (const item of settings) {
+      // Exclude internal rate limiting, tokens or sensitive keys from admin form payload
+      if (item.key.startsWith("rl:") || item.key.startsWith("admin_notif_ids:") || item.key === "vapid_keys") {
+        continue;
+      }
       result[item.key] = item.value;
     }
     return result;

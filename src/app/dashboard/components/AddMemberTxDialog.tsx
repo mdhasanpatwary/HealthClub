@@ -153,7 +153,7 @@ export function AddMemberTxDialog({
         return;
       }
 
-      toast.success(`লেনদেন সফলভাবে রেকর্ড হয়েছে! ৳${toBanglaNums(saved)} সাশ্রয় হয়েছে।`);
+      toast.success("লেনদেন দাবি সফলভাবে জমা হয়েছে! হাসপাতাল বা অ্যাডমিন যাচাইয়ের পর সাশ্রয় ও রিভিউ সক্রিয় হবে।");
       setPartnerId("");
       setAmount("");
       setDiscountType("percent");
@@ -161,7 +161,7 @@ export function AddMemberTxDialog({
       onClose();
 
       if (onSuccess) {
-        await onSuccess(saved);
+        await onSuccess(0);
       }
     } catch {
       toast.error("ট্রানজেকশন যুক্ত করা সম্ভব হয়নি।");

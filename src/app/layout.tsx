@@ -334,20 +334,7 @@ export default async function RootLayout({
           id="swg-basic-init"
           strategy="lazyOnload"
           dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                (self.SWG_BASIC = self.SWG_BASIC || []).push(function(basicSubscriptions) {
-                  try {
-                    basicSubscriptions.init({
-                      type: "NewsArticle",
-                      isPartOfType: ["Product"],
-                      isPartOfProductId: "${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",
-                      clientOptions: { theme: "light", lang: "bn" },
-                    });
-                  } catch (e) {}
-                });
-              } catch (e) {}
-            `,
+            __html: `try{(self.SWG_BASIC=self.SWG_BASIC||[]).push(function(b){try{b.init({type:"NewsArticle",isPartOfType:["Product"],isPartOfProductId:"${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",clientOptions:{theme:"light",lang:"bn"}})}catch(e){}})}catch(e){}`,
           }}
         />
         {process.env.NODE_ENV === "development" && (
@@ -370,32 +357,11 @@ export default async function RootLayout({
             }}
           />
         )}
-        {/* In-App Browser Detection (lightweight inline class toggle) & PWA event capture */}
+        {/* In-App Browser Detection (lightweight class toggle) & PWA event capture (loaded from static self) */}
         <Script
           id="in-app-browser-detect"
           strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                var ua = navigator.userAgent || navigator.vendor || window.opera || '';
-                if (/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Barcelon/i.test(ua)) {
-                  document.documentElement.classList.add('in-app-browser');
-                }
-              } catch (e) {}
-              try {
-                window.addEventListener('beforeinstallprompt', function(e) {
-                  e.preventDefault();
-                  window.__pwaDeferredPrompt = e;
-                  window.dispatchEvent(new CustomEvent('hc:pwa-prompt-available'));
-                });
-                window.addEventListener('appinstalled', function() {
-                  window.__pwaDeferredPrompt = null;
-                  try { localStorage.setItem('hc_app_installed', 'true'); } catch (err) {}
-                  window.dispatchEvent(new CustomEvent('hc:pwa-installed'));
-                });
-              } catch (e) {}
-            `,
-          }}
+          src="/scripts/pwa-browser-detect.js"
         />
         {/* Skip to Main Content Link for Keyboard / Screen Reader users */}
         <a

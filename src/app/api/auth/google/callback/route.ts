@@ -6,6 +6,7 @@ import {
   fetchGoogleUserInfo,
   createPendingGoogleToken,
   getGoogleRedirectUri,
+  sanitizeOAuthRedirect,
 } from "@/lib/googleAuth";
 import { logger } from "@/lib/logger";
 
@@ -34,8 +35,8 @@ export async function GET(req: NextRequest) {
   }
 
   const fallbackOrigin = req.nextUrl.origin;
-  const from = parsedState?.from || "login";
-  const errorRedirectBase = `${fallbackOrigin}/${from === "register" ? "register" : "login"}`;
+  const from = parsedState?.from === "register" ? "register" : "login";
+  const errorRedirectBase = `${fallbackOrigin}/${from}`;
 
   // If user cancelled or Google reported an error
   if (googleError) {
@@ -69,6 +70,14 @@ export async function GET(req: NextRequest) {
   if (!userInfo || !userInfo.email) {
     logger.error("[Google OAuth Callback] Unable to retrieve verified user info.");
     const res = NextResponse.redirect(`${errorRedirectBase}?error=user_info_failed`);
+    res.cookies.delete("hc_oauth_state");
+    return res;
+  }
+
+  // Reject unverified Google accounts to prevent pre-account takeover / hijacking
+  if (!userInfo.email_verified) {
+    logger.warn(`[Google OAuth Callback] Rejected unverified Google email: ${userInfo.email}`);
+    const res = NextResponse.redirect(`${errorRedirectBase}?error=email_not_verified`);
     res.cookies.delete("hc_oauth_state");
     return res;
   }
@@ -124,8 +133,8 @@ export async function GET(req: NextRequest) {
       // Establish session cookie
       await setSessionUser(existingMember.id, "user");
 
-      const targetRedirect = parsedState.redirect || "/dashboard";
-      const finalUrl = new URL(targetRedirect, fallbackOrigin);
+      const safeRedirect = sanitizeOAuthRedirect(parsedState?.redirect, "/dashboard");
+      const finalUrl = new URL(safeRedirect, fallbackOrigin);
       finalUrl.searchParams.set("auth", "google_success");
 
       const res = NextResponse.redirect(finalUrl);
@@ -141,11 +150,11 @@ export async function GET(req: NextRequest) {
       name: userInfo.name || "",
       picture: userInfo.picture,
       googleId: userInfo.sub,
-      plan: parsedState.plan || "free",
+      plan: parsedState?.plan === "premium" ? "premium" : "free",
     });
 
     const completeUrl = new URL("/register/google-complete", fallbackOrigin);
-    if (parsedState.plan === "premium") {
+    if (parsedState?.plan === "premium") {
       completeUrl.searchParams.set("plan", "premium");
     }
 

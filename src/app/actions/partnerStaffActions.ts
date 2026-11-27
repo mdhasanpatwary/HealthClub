@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { PartnerStaff, Transaction } from "@/services/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, invalidateStaffSessionCache } from "@/lib/session";
 import { hashPassword } from "@/lib/crypto";
 import { logger } from "@/lib/logger";
 import { TRANSACTION_SELECT_FIELDS, mapPrismaTransaction } from "@/lib/transactionFormat";
@@ -228,6 +228,8 @@ export async function updatePartnerStaffAction(
       },
     });
 
+    invalidateStaffSessionCache(id);
+
     return {
       success: true,
       staff: toStaffModel(updated),
@@ -275,6 +277,8 @@ export async function resetPartnerStaffPasswordAction(
       },
     });
 
+    invalidateStaffSessionCache(id);
+
     return { success: true, message: `"${existing.name}" এর পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।` };
   } catch (error) {
     logger.error("Error in resetPartnerStaffPasswordAction:", error);
@@ -313,6 +317,8 @@ export async function togglePartnerStaffStatusAction(
       },
     });
 
+    invalidateStaffSessionCache(id);
+
     const statusText = isActive ? "সক্রিয়" : "নিষ্ক্রিয়";
     return { success: true, message: `স্টাফ অ্যাকাউন্টটি ${statusText} করা হয়েছে।` };
   } catch (error) {
@@ -346,6 +352,8 @@ export async function deletePartnerStaffAction(
     await prisma.partnerStaff.delete({
       where: { id },
     });
+
+    invalidateStaffSessionCache(id);
 
     return { success: true, message: "স্টাফ অ্যাকাউন্টটি সফলভাবে মুছে ফেলা হয়েছে।" };
   } catch (error) {

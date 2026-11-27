@@ -146,7 +146,64 @@
 
 ## 🚀 Active Roadmap & Upcoming Phases
 
-> *All current planned audit remediation and hardening phases are 100% complete. Ready for new feature additions, directory expansions, or performance reviews.*
+## 🛡️ Phase 84: Comprehensive Application Security Audit Remediation & Hardening (TODO-697 to TODO-707)
+
+> ✅ **Phase 84 Complete**: All 11 application security audit remediation and hardening tasks (TODO-697 to TODO-707) successfully implemented, verified with TypeScript (0 errors) & ESLint (0 errors). Covering System Settings allowlisting & VAPID key security, Partner Doctor IDOR & RBAC protection, OAuth Open Redirect & verified email enforcement, Financial Transaction integrity & review anti-tamper, Content Security Policy hardening, Edge Proxy fail-closed resilience, timing-safe crypto elimination of reversible encryption, edge-header anti-spoofing rate limiting, real-time in-memory session cache invalidation, diagnostic health endpoint sanitization, and Supabase Storage service-role enforcement.
+
+### 🔴 High Severity Remediations
+
+- [x] **TODO-697**: **Protect Unauthenticated System Settings & Secure VAPID Secrets (High)**
+  - **Files**: `src/app/actions/systemSettingsActions.ts`, `src/lib/webpush.ts`
+  - **Details**: `getSystemSettingAction`-এ পাবলিক allowlist যুক্ত করা হয়েছে যাতে অনিবন্ধিত কোনো ব্যবহারকারী অভ্যন্তরীণ বা সংবেদনশীল সেটিংস পড়তে না পারে; `getAllSystemSettingsAction`-এ অ্যাডমিন অথরাইজেশন প্রয়োগ এবং অভ্যন্তরীণ কী (`rl:*`, `vapid_keys`) ফিল্টার করা হয়েছে। ডাটাবেজের `system_settings` টেবিল থেকে VAPID প্রাইভেট কী স্বয়ংক্রিয়ভাবে মুছে ফেলে শুধুমাত্র পরিবেশগত ভেরিয়েবল (`VAPID_PRIVATE_KEY` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY`) ও নন-প্রোডাকশনে মেমরি-অনলি ফলব্যাক নিশ্চিত করা হয়েছে।
+
+- [x] **TODO-698**: **Fix Broken Access Control & IDOR in Partner Doctor Linking (High)**
+  - **Files**: `src/app/actions/partnerDoctorActions.ts`
+  - **Details**: `linkDoctorToPartnerAction`-এ অ্যান্টি-হাইজ্যাকিং যাচাই যুক্ত করা হয়েছে যাতে অন্য পার্টনারে লিঙ্কড কোনো ডাক্তারকে অন্য কেউ নিজের চেম্বারে লিঙ্ক করতে না পারে (`existingDoctor.partnerId && existingDoctor.partnerId !== partnerId`) এবং সিকিউরিটি অ্যালার্ট লগ করা হয়েছে। `getAvailableDoctorsToLinkAction`-এ ফিল্টার আপডেট করে শুধু আনলিঙ্কড ডাক্তারদের (`partnerId: null`) প্রদর্শন নিশ্চিত করা হয়েছে। পাশাপাশি ডাক্তার ব্যবস্থাপনা সংক্রান্ত সকল অ্যাকশনে (`linkDoctorToPartnerAction`, `unlinkDoctorFromPartnerAction`, `addPartnerDoctorAction`, `updatePartnerDoctorChamberAction`, `deletePartnerDoctorAction`, `getAvailableDoctorsToLinkAction`) কঠোর আরবিএসি রোল চেক (`partner` অ্যাকাউন্ট বা `manager` স্টাফ রোল) বাধ্যতামূলক করা হয়েছে, ক্যাশিয়ার স্টাফদের অ্যাক্সেস ব্লক করা হয়েছে।
+
+- [x] **TODO-699**: **Remediate Open Redirect & Validate Email Verification in Google OAuth (High)**
+  - **Files**: `src/lib/googleAuth.ts`, `src/app/api/auth/google/route.ts`, `src/app/api/auth/google/callback/route.ts`, `src/app/login/page.tsx`, `src/app/register/page.tsx`
+  - **Details**: `sanitizeOAuthRedirect` ইউটিলিটি যোগ করে OAuth শুরু এবং কলব্যাক উভয় স্তরে `redirect` প্যারামিটার স্যানিটাইজ করা হয়েছে, যা বাহ্যিক ডোমেইন, প্রোটোকল-রিলেটিভ (`//`), ব্যাকস্ল্যাশ (`/\`), ও কন্ট্রোল ক্যারেক্টার ফিল্টার করে শুধুমাত্র বৈধ ইন্টারনাল রিলেটিভ পাথে রিডাইরেক্ট নিশ্চিত করে ওপেন রিডাইরেক্ট ভালনারেবিলিটি দূর করেছে। এছাড়া `userInfo.email_verified === true` বাধ্যতামূলক করা হয়েছে যাতে আনভেরিফাইড গুগল ইমেইল দিয়ে অ্যাকাউন্ট প্রি-হাইজ্যাকিং বা অননুমোদিত লগইন/রেজিস্ট্রেশন সম্পূর্ণ প্রতিরোধ করা যায় এবং লগইন/রেজিস্ট্রেশন পেজে উপযুক্ত নোটিফিকেশন প্রদর্শন করা হয়েছে।
+
+- [x] **TODO-700**: **Harden Member Transaction Creation & Prevent Savings/Review Manipulation (High)**
+  - **Files**: `src/app/actions/transactionActions.ts`, `src/app/actions/reviewActions.ts`, `src/app/dashboard/components/AddMemberTxDialog.tsx`
+  - **Details**: সাধারণ মেম্বারদের আনভেরিফাইড স্বঘোষিত ট্রানজেকশনে তাৎক্ষণিক `totalSaved` বৃদ্ধি বন্ধ করা হয়েছে এবং ট্রানজেকশনকে `pending_verification` হিসেবে চিহ্নিত করা হয়েছে। শুধুমাত্র পার্টনার কাউন্টার স্টাফ বা অ্যাডমিন দ্বারা ভেরিফাইড লেনদেনেই `totalSaved` যোগ হবে। `canMemberReviewPartnerAction` এবং `submitReviewAction`-এ ফিল্টার কঠোর করা হয়েছে যাতে আনভেরিফাইড/পেন্ডিং ট্রানজেকশন ব্যবহার করে কোনো মেম্বার ভুয়া বা অসত্য রিভিউ যোগ্যতা অর্জন করতে না পারে। এছাড়া পার্টনার ও অ্যাডমিনদের জন্য পেন্ডিং ট্রানজেকশন অনুমোদনের জন্য `approveMemberTransactionAction` যুক্ত করা হয়েছে।
+
+---
+
+### 🟡 Medium Severity Remediations
+
+- [x] **TODO-701**: **Harden Content-Security-Policy (CSP) & Remove Unsafe Directives (Medium)**
+  - **Files**: `next.config.ts`, `src/app/layout.tsx`, `public/scripts/pwa-browser-detect.js`
+  - **Details**: প্রোডাকশন CSP-এর `script-src` থেকে বিপজ্জনক `'unsafe-eval'` নির্দেশিকা সম্পূর্ণ অপসারণ করা হয়েছে। `src/app/layout.tsx`-এর ইন-অ্যাপ ব্রাউজার ও PWA ডিটেকশন কোডকে এক্সটার্নাল স্ট্যাটিক স্ক্রিপ্টে (`/scripts/pwa-browser-detect.js`) রূপান্তর করে সেলফ-হোস্টেড করা হয়েছে এবং অবশিষ্ট ইনলাইন স্ক্রিপ্টগুলোর (Google Tag Manager init এবং Subscribe with Google init) জন্য ক্রিপ্টোগ্রাফিক SHA-256 হ্যাশ (`sha256-Q8ILUczbTMmw...` ও `sha256-u6MYGo/q9Q...`) `next.config.ts`-এ যুক্ত করা হয়েছে। এছাড়া `/scripts/:path*` রুটকে এজ সিডিএনে দীর্ঘমেয়াদী ইমিউটেবল ক্যাশিং পলিসির আওতায় অন্তর্ভুক্ত করা হয়েছে।
+
+- [x] **TODO-702**: **Implement Fail-Closed Error Handling in Edge Proxy Middleware (Medium)**
+  - **Files**: `src/proxy.ts`
+  - **Details**: প্রক্সি মিডলওয়্যারের এক্সেপশন হ্যান্ডলিং 'fail-open' থেকে 'fail-closed' নীতিতে রূপান্তর করা হয়েছে। মিডলওয়্যারে কোনো ব্যতিক্রমী ত্রুটি (JWT ডিক্রিপশন ফেইলিয়র, ক্রিপ্টোগ্রাফিক এক্সেপশন ইত্যাদি) ঘটলে কোনো অবস্থাতেই রিকোয়েস্ট সরাসরি পাস (`NextResponse.next()`) হবে না; বরং সুরক্ষিত রুটের ক্ষেত্রে স্বয়ংক্রিয়ভাবে সংশ্লিষ্ট লগইন পেজে (`/admin` -> `/login/admin`, `/partner` -> `/login/partner`, `/dashboard`/`/profile` -> `/login`) রিডাইরেক্ট এবং স্ক্যানার প্রোবের ক্ষেত্রে ৪০৩ "Access Denied" রেসপন্স পাঠানো নিশ্চিত করা হয়েছে।
+
+- [x] **TODO-703**: **Eliminate Legacy Reversible Password Encryption & Harden Scrypt Verification (Medium)**
+  - **Files**: `src/lib/crypto.ts`, `src/app/actions/partnerAuthActions.ts`
+  - **Details**: `encryptSecret`-কে নিষিদ্ধ করে নতুন কোনো রিভার্সিবল `enc:` পাসওয়ার্ড তৈরি সম্পূর্ণ বন্ধ করা হয়েছে এবং পার্টনার লগইনে (`partnerAuthActions.ts`) কোনো অবশিষ্ট `enc:` পাসওয়ার্ড পাওয়া গেলে তা স্বয়ংক্রিয়ভাবে আধুনিক ওয়ান-ওয়ে `scrypt` হ্যাশে আপগ্রেড করার ব্যবস্থা নেওয়া হয়েছে। এছাড়া `verifyPassword`-এ ইনপুট টাইপ ভ্যালিডেশন, `storedHash` ফরম্যাট চেকিং এবং কঠোর ৬৪-বাইট বাফার লেন্থ ম্যাচিং প্রয়োগ করা হয়েছে, যার ফলে `timingSafeEqual`-এর রানটাইম `RangeError` এক্সেপশন ও টাইমিং লিক সম্পূর্ণ দূরীভূত হয়েছে।
+
+- [x] **TODO-704**: **Enhance Distributed Rate Limiting & Defend Against Header Spoofing (Medium)**
+  - **Files**: `src/lib/rateLimit.ts`, `src/app/actions/memberAuthActions.ts`, `src/app/actions/adminAuthActions.ts`, `src/app/actions/memberPasswordResetActions.ts`, `src/app/actions/partnerAuthActions.ts`
+  - **Details**: `getClientIp`-এ স্পুফেবল `x-forwarded-for`-এর পূর্বে বিশ্বস্ত এজ প্রক্সি হেডার (`cf-connecting-ip`, `x-vercel-forwarded-for`, `x-real-ip`) অগ্রাধিকার দেওয়া হয়েছে এবং আইপি ফরম্যাট স্যানিটাইজার যোগ করে হেডার স্পুফিং বন্ধ করা হয়েছে। মেম্বার, অ্যাডমিন ও পার্টনার লগইন ফ্লো এবং পাসওয়ার্ড রিসেট ও ৬-ডিজিট ওটিপি (OTP) ভেরিফিকেশন ফ্লো-তে মেমোরি-অনলি চেকের বদলে পোস্টগ্রেস ডাটাবেজ ব্যাকড `checkPersistentRateLimit` ও `resetPersistentRateLimit` প্রয়োগ করা হয়েছে, যাতে মাল্টি-ইনস্ট্যান্স সার্ভারলেস এনভায়রনমেন্টেও ডিস্ট্রিবিউটেড ব্রুট-ফোর্স সম্পূর্ণ প্রতিহত হয়।
+
+- [x] **TODO-705**: **Eliminate In-Memory Session Verification Cache Lag (Medium)**
+  - **Files**: `src/lib/session.ts`, `src/app/actions/adminUserActions.ts`, `src/app/actions/memberAdminActions.ts`, `src/app/actions/partnerStaffActions.ts`, `src/app/actions/partnerActions.ts`
+  - **Details**: `src/lib/session.ts`-এ মেমরি-ক্যাশড সেশন ভেরিফিকেশনে নির্দিষ্ট ট্যাগ (`auth:admin:${userId}`, `auth:member:${userId}`, `auth:partner:${partnerId}`, `auth:staff:${staffId}`) সংযুক্ত করা হয়েছে এবং এক্সপোর্ট করা হয়েছে রিয়েল-টাইম ক্যাশ ইনভ্যালিডেশন হেল্পার (`invalidateAdminSessionCache`, `invalidateMemberSessionCache`, `invalidatePartnerSessionCache`, `invalidateStaffSessionCache`)। অ্যাডমিন আপডেট/রোল ডিমোশন/ডিঅ্যাক্টিভেশন/পাসওয়ার্ড রিসেট/ডিলিট, মেম্বার স্ট্যাটাস সাসপেনশন/ব্যান/ডিলিট, পার্টনার চুক্তি/তথ্য আপডেট/মুছে ফেলা এবং পার্টনার স্টাফ স্ট্যাটাস টগল/পাসওয়ার্ড রিসেট/মুছে ফেলার মিউটেশনে তাত্ক্ষণিক ক্যাশ রিমুভাল সংযুক্ত করে ৩০ সেকেন্ডের ক্যাশ ল্যাগ সম্পূর্ণ দূরীভূত করা হয়েছে।
+
+---
+
+### 🟢 Low Severity Remediations
+
+- [x] **TODO-706**: **Sanitize `/api/health` Diagnostic Output (Low)**
+  - **Files**: `src/app/api/health/route.ts`
+  - **Details**: পাবলিক আনঅথেনটিকেটেড রিকনাইসেন্স ও আর্কিটেকচার ফিঙ্গারপ্রিন্টিং প্রতিরোধে `/api/health`-এর সাধারণ রেসপন্সে অভ্যন্তরীণ এনভায়রনমেন্ট ফ্ল্যাগ, নোডজেএস রানটাইম এবং ডাটাবেজ লেটেন্সি প্রদর্শন বন্ধ করে শুধুমাত্র `{ ok: true }` (কিংবা আনহেলদি হলে `{ ok: false }`) রিটার্ন করা হয়েছে। বিস্তারিত ডায়াগনস্টিক তথ্য অ্যাক্সেস নিরাপদ রাখতে অথরাইজেশন হেডার (`Authorization: Bearer <secret>`), কাস্টম সিক্রেট হেডার (`x-health-secret`, `x-admin-secret`, `x-api-key`) এবং সুপার অ্যাডমিন সেশনের সুরক্ষিত পাহারায় রাখা হয়েছে।
+
+- [x] **TODO-707**: **Audit External `xlsx` Dependency & Storage Client Fallback (Low)**
+  - **Files**: `package.json`, `package-lock.json`, `src/services/storageService.ts`, `.env.example`, `src/lib/bulkImportUtils.ts`
+  - **Details**: এক্সটার্নাল CDN থেকে ইনস্টল হওয়া SheetJS (`xlsx`) ডিপেনডেন্সির ইন্টিগ্রিটি ও সাপ্লাই-চেইন নিরাপত্তা রিভিউ করা হয়েছে; `package-lock.json`-এ এর ক্রিপ্টোগ্রাফিক হ্যাশ (`sha512-...`) অপরিবর্তনীয়ভাবে লক করা রয়েছে, `bulkImportUtils.ts`-এ প্রোটোটাইপ পলিউশন ফিল্টারিং ও `Object.create(null)` প্রয়োগ করা আছে এবং CSV পার্সিং সম্পূর্ণ নেটিভ কোডে ডিপেনডেন্সি ছাড়া রান হয়। এছাড়া সার্ভার-সাইড স্টোরেজ অপারেশনের ক্ষেত্রে `src/services/storageService.ts`-এ প্রোডাকশনে `SUPABASE_SERVICE_ROLE_KEY` বাধ্যতামূলক করা হয়েছে (পাবলিক অ্যানোনিমাস কি-তে ফলব্যাক সম্পূর্ণ নিষিদ্ধ করা হয়েছে) এবং কনফিগারেশন নির্দেশিকা `.env.example`-এ সংযুক্ত করা হয়েছে।
+
 
 
 

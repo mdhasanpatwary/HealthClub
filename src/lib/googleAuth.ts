@@ -32,6 +32,39 @@ export interface PendingGoogleUser {
 }
 
 /**
+ * Strict internal relative redirect path sanitization to prevent Open Redirect attacks.
+ * Disallows absolute URLs, protocol-relative URLs (//), backslash paths (/\), and control characters.
+ */
+export function sanitizeOAuthRedirect(rawPath?: string | null, fallback = "/dashboard"): string {
+  if (!rawPath || typeof rawPath !== "string") {
+    return fallback;
+  }
+  const trimmed = rawPath.trim();
+  // Must start with exactly one forward slash, no protocol-relative or backslash prefixes
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    trimmed.includes("\r") ||
+    trimmed.includes("\n")
+  ) {
+    return fallback;
+  }
+  try {
+    const dummyOrigin = "http://localhost";
+    const resolved = new URL(trimmed, dummyOrigin);
+    // Ensure the URL didn't resolve to a different host/origin
+    if (resolved.origin !== dummyOrigin) {
+      return fallback;
+    }
+    // Return relative pathname + search + hash only
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
  * Checks if Google OAuth credentials are fully provided in environment variables.
  */
 export function isGoogleOAuthConfigured(): boolean {
