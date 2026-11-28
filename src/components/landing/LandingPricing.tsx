@@ -3,10 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { MembershipPlanCards } from "@/components/membership/MembershipPlanCards";
+import { PricingViewTracker } from "@/components/membership/PricingViewTracker";
 
 export function LandingPricing() {
   return (
     <section className="content-auto py-10 sm:py-20 lg:py-28 bg-muted/40 dark:bg-slate-950/60 border-y border-border/60">
+      <PricingViewTracker source="homepage_pricing_section" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
         <div className="text-center space-y-2 sm:space-y-4 max-w-2xl mx-auto">
           <div className="flex flex-wrap items-center justify-center gap-2">

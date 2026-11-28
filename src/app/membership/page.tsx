@@ -15,6 +15,7 @@ import {
 } from "@/lib/seo/productSchema";
 import { MembershipPlanCards } from "@/components/membership/MembershipPlanCards";
 import { MembershipRoiBreakdown } from "@/components/membership/MembershipRoiBreakdown";
+import { PricingViewTracker } from "@/components/membership/PricingViewTracker";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
@@ -245,6 +246,7 @@ export default async function MembershipPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-20 space-y-10 sm:space-y-20">
+        <PricingViewTracker source="membership_page" />
 
         {/* High-Converting Membership Plan Cards (Free vs. Premium VIP) */}
         <MembershipPlanCards />

@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ShieldCheck, Sparkles, Clock } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { ShieldCheck, Sparkles, Clock, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { memberBkashPaymentSchema, type MemberBkashPaymentInput } from "@/lib/validations/member";
 
@@ -42,6 +42,22 @@ export function BkashPaymentCard({
     if (defaultTransactionId) setValue("transactionId", defaultTransactionId);
   }, [defaultSenderNumber, defaultTransactionId, setValue]);
 
+  /**
+   * Cleans pasted SMS or TxnID strings (e.g., extracts 8-12 alphanumeric TxnID if full bKash SMS is pasted)
+   */
+  const handleTxnIdChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawVal = e.target.value.toUpperCase();
+    const smsMatch = rawVal.match(/TRXID\s*[:\s]?\s*([A-Z0-9]{8,14})/i) ||
+      rawVal.match(/TXNID\s*[:\s]?\s*([A-Z0-9]{8,14})/i);
+
+    if (smsMatch && smsMatch[1]) {
+      setValue("transactionId", smsMatch[1].trim(), { shouldValidate: true });
+    } else {
+      const cleanSingle = rawVal.replace(/[^A-Z0-9]/g, "").slice(0, 16);
+      setValue("transactionId", cleanSingle, { shouldValidate: true });
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="flex items-center justify-between border-b border-border pb-1">
@@ -77,55 +93,67 @@ export function BkashPaymentCard({
       <div className="space-y-1.5">
         <label
           htmlFor="bkash-txn-id"
-          className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1 cursor-pointer"
+          className="text-xs font-semibold text-secondary dark:text-white flex items-center justify-between cursor-pointer"
         >
-          বিকাশ ট্রানজেকশন আইডি (TxnID)
+          <span className="flex items-center gap-1">বিকাশ ট্রানজেকশন আইডি (TxnID)</span>
+          <span className="text-[11px] text-muted-foreground font-normal">এসএমএস থেকে কপি/পেস্ট করুন</span>
         </label>
         <Input
           id="bkash-txn-id"
           type="text"
           {...register("transactionId")}
+          onChange={handleTxnIdChange}
           aria-invalid={Boolean(errors.transactionId)}
-          placeholder="যেমন: 9J7A6B..."
-          className="border-border bg-background uppercase font-mono h-10 text-sm"
+          placeholder="যেমন: BLA49XQ72K"
+          className="border-border bg-background uppercase font-mono h-10 text-sm tracking-wider"
         />
         {errors.transactionId && (
           <p className="text-xs text-destructive">{errors.transactionId.message}</p>
         )}
       </div>
 
-      <div className="space-y-2.5 pt-2">
+      {/* Instant Activation Assurance Box */}
+      <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-800 dark:text-emerald-300 space-y-1">
+        <div className="flex items-center gap-1.5 font-bold">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span>তাৎক্ষণিক মেম্বারশিপ অ্যাক্টিভেশন নিশ্চয়তা</span>
+        </div>
+        <p className="text-[11px] text-muted-foreground leading-snug">
+          TxnID জমা দেওয়ার সাথে সাথেই সাময়িক প্রিমিয়াম কার্ড সক্রিয় হবে এবং ১৫–৩০ মিনিটের মধ্যে অ্যাডমিন ভেরিফিকেশন সম্পন্ন হবে।
+        </p>
+      </div>
+
+      <div className="space-y-2 pt-1">
         <Button
           type="submit"
           disabled={isSubmitting || isSwitchingFree}
           size="lg"
-          className="w-full cursor-pointer font-bold"
+          className="w-full cursor-pointer font-bold shadow-md"
         >
           <ShieldCheck className="h-5 w-5" />
           {isSubmitting ? "যাচাই করা হচ্ছে..." : "পেমেন্ট নিশ্চিত করুন"}
         </Button>
 
-        <button
-          type="button"
-          disabled={isSwitchingFree || isSubmitting}
-          onClick={onSwitchToFree}
-          className="w-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 hover:bg-emerald-100/50 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-          <span>{isSwitchingFree ? "ফ্রি কার্ড সক্রিয় হচ্ছে..." : "আপাতত পেমেন্ট ছাড়া আজীবন ফ্রি কার্ড চালু করুন (৳০)"}</span>
-        </button>
+        {/* Low-friction, non-prominent secondary options (Preventing aggressive exit-intent leak) */}
+        <div className="pt-2 flex flex-col items-center gap-2 border-t border-border/50">
+          <button
+            type="button"
+            disabled={isSwitchingFree || isSubmitting}
+            onClick={onSwitchToFree}
+            className="text-[11px] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-400 inline-flex items-center gap-1 transition-colors cursor-pointer py-1"
+          >
+            <Sparkles className="h-3 w-3 text-emerald-600 shrink-0" />
+            <span>{isSwitchingFree ? "ফ্রি কার্ড সক্রিয় হচ্ছে..." : "পরে প্রিমিয়ামে আপগ্রেড করতে চান? আজীবন ফ্রি কার্ড চালু করুন (৳০)"}</span>
+          </button>
 
-        <Link
-          prefetch={false}
-          href="/dashboard"
-          className={buttonVariants({
-            variant: "ghost",
-            size: "sm",
-            className: "w-full text-muted-foreground cursor-pointer text-xs",
-          })}
-        >
-          <span>পরে পেমেন্ট করব (ড্যাশবোর্ডে যান)</span>
-        </Link>
+          <Link
+            prefetch={false}
+            href="/dashboard"
+            className="text-[11px] text-muted-foreground/80 hover:text-foreground transition-colors cursor-pointer"
+          >
+            পরে পেমেন্ট করব (ড্যাশবোর্ডে যান)
+          </Link>
+        </div>
       </div>
     </form>
   );

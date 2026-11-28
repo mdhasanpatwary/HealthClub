@@ -463,3 +463,85 @@ export async function convertContactMessageToEmergencyAction(messageId: string):
     return { success: false, error: "ডাটাবেজে যুক্ত করতে ব্যর্থ হয়েছে।" };
   }
 }
+
+export interface DoctorSerialLeadInput {
+  name: string;
+  phone: string;
+  doctorId?: string;
+  doctorName: string;
+  specialty?: string;
+  chamberName?: string;
+  preferredDate?: string;
+  note?: string;
+}
+
+/**
+ * Saves a 1-tap doctor appointment serial callback request lead to the database and alerts admins.
+ * Publicly accessible.
+ */
+export async function addDoctorSerialLeadAction(
+  data: DoctorSerialLeadInput
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const ip = await getClientIp();
+    const rateLimit = checkRateLimit(
+      `contact:${ip}`,
+      RATE_LIMIT_RULES.CONTACT_MESSAGE_PER_IP.limit,
+      RATE_LIMIT_RULES.CONTACT_MESSAGE_PER_IP.windowMs
+    );
+    if (!rateLimit.success) {
+      return {
+        success: false,
+        error: rateLimit.message || "আপনি খুব দ্রুত অনুরোধ পাঠাচ্ছেন। কিছুক্ষণ পর চেষ্টা করুন।",
+      };
+    }
+
+    const cleanName = data.name?.trim();
+    const cleanPhone = data.phone?.trim();
+
+    if (!cleanName || !cleanPhone) {
+      return { success: false, error: "নাম এবং মোবাইল নম্বর দেওয়া আবশ্যক।" };
+    }
+
+    const phoneRegex = /^(?:\+8801|8801|01)[3-9]\d{8}$/;
+    if (!phoneRegex.test(cleanPhone)) {
+      return { success: false, error: "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 018XXXXXXXX)।" };
+    }
+
+    const messageLines = [
+      `[ডাক্তার সিরিয়াল কল-ব্যাক ও বুকিং অনুরোধ]`,
+      `• রোগী/আবেদনকারী: ${cleanName}`,
+      `• মোবাইল নম্বর: ${cleanPhone}`,
+      `• কাঙ্ক্ষিত ডাক্তার: ${data.doctorName.trim()} (${data.specialty?.trim() || "বিশেষজ্ঞ"})`,
+      data.chamberName?.trim() ? `• চেম্বার/হাসপাতাল: ${data.chamberName.trim()}` : "",
+      data.preferredDate?.trim() ? `• সম্ভাব্য সাক্ষাতের তারিখ: ${data.preferredDate.trim()}` : "",
+      data.note?.trim() ? `• বাড়তি নোট/সমস্যা: ${data.note.trim()}` : "",
+    ].filter(Boolean);
+
+    await prisma.contactMessage.create({
+      data: {
+        name: `${cleanName} (সিরিয়াল কল-ব্যাক)`,
+        phone: cleanPhone,
+        email: null,
+        message: messageLines.join("\n"),
+      },
+    });
+
+    updateTag("admin-stats");
+
+    broadcastAdminAlert({
+      category: "message",
+      titleBn: `নতুন সিরিয়াল কল-ব্যাক অনুরোধ: ${cleanName} (${data.doctorName.trim()})`,
+      titleEn: `New Doctor Serial Callback: ${cleanName} (${data.doctorName.trim()})`,
+    });
+
+    return { success: true };
+  } catch (error) {
+    logger.error("Error in addDoctorSerialLeadAction:", error);
+    return {
+      success: false,
+      error: "অনুরোধ পাঠানো সম্ভব হয়নি। অনুগ্রহ করে সরাসরি ফোন বা হোয়াটসঅ্যাপ করুন।",
+    };
+  }
+}
+

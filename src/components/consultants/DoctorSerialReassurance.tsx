@@ -40,20 +40,36 @@ export function DoctorSerialReassurance({
             : "ডাক্তার দেখানোর পর যেকোনো টেস্টে ফেনী সদরের অনুমোদিত পার্টনার হাসপাতালে ১০-৩০% ছাড় পেতে ফ্রি হেলথ ক্লাব কার্ড সাথে রাখুন।"}
         </p>
 
-        <Link
-          prefetch={false}
-          href="/membership"
-          onClick={() => {
-            trackEvent("membership_funnel", {
-              step: "serial_cta_click",
-              source: `serial_card_${doctorId}`,
-            });
-          }}
-          className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark pt-0.5 hover:underline"
-        >
-          <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Link
+            prefetch={false}
+            href={`/register?plan=free&ref=doctor_serial_${doctorId}`}
+            onClick={() => {
+              trackEvent("membership_funnel", {
+                step: "serial_cta_click",
+                source: `serial_card_free_${doctorId}`,
+              });
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
+          >
+            <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
+          <Link
+            prefetch={false}
+            href={`/register?plan=premium&ref=doctor_serial_${doctorId}`}
+            onClick={() => {
+              trackEvent("membership_funnel", {
+                step: "serial_cta_click",
+                source: `serial_card_premium_${doctorId}`,
+              });
+            }}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-bold transition-all"
+          >
+            <span>প্রিমিয়াম প্রায়োরিটি কার্ড (৳৫০০)</span>
+          </Link>
+        </div>
       </div>
 
       {/* Probashi Special Care Callout */}

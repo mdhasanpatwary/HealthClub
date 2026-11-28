@@ -28,6 +28,7 @@ import {
 } from "@/lib/utils/whatsappHelper";
 import { getDoctorChambers, parseChamberPhones } from "@/lib/doctorChamberUtils";
 import { toBanglaNums } from "@/lib/utils";
+import { DoctorCallbackModal } from "./DoctorCallbackModal";
 
 interface DoctorSerialCtaCardProps {
   doctor: Doctor & { partner?: Partner | null; resolvedUpazila?: string };
@@ -49,6 +50,7 @@ export function DoctorSerialCtaCard({
     useCallRouting();
   const [includeDiscount, setIncludeDiscount] = useState(true);
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+  const [isCallbackModalOpen, setIsCallbackModalOpen] = useState(false);
 
   // Geographic scope: Health Club partner contracts are strictly in Feni Sadar
   const isPartnerChamber = Boolean(
@@ -364,6 +366,16 @@ export function DoctorSerialCtaCard({
           <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল সহায়তা নিন</span>
         </a>
 
+        {/* 1-Tap Callback Request Lead Button */}
+        <button
+          type="button"
+          onClick={() => setIsCallbackModalOpen(true)}
+          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-emerald-600/30 bg-emerald-50/60 dark:bg-emerald-950/20 hover:bg-emerald-100/60 dark:hover:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold text-xs transition-colors cursor-pointer"
+        >
+          <PhoneCall className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span>ফোন ব্যস্ত বা সিরিয়ালে সমস্যা? কল ব্যাক রিকোয়েস্ট পাঠান</span>
+        </button>
+
         <p className="text-[11px] text-muted-foreground text-center leading-relaxed">
           * ওয়ান-ক্লিকে ডাক্তারের নাম, শিডিউল ও ভিজিট ফিসহ স্বয়ংক্রিয় মেসেজ সেন্ড হবে।
         </p>
@@ -373,6 +385,16 @@ export function DoctorSerialCtaCard({
       <DoctorSerialReassurance
         doctorId={doctor.id}
         isPartnerChamber={isPartnerChamber}
+      />
+
+      {/* 1-Tap Callback Lead Modal */}
+      <DoctorCallbackModal
+        isOpen={isCallbackModalOpen}
+        onOpenChange={setIsCallbackModalOpen}
+        doctorName={doctor.name}
+        specialty={doctor.specialty}
+        chamberName={doctor.chamberName}
+        doctorId={doctor.id}
       />
     </div>
   );

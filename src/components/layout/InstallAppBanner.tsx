@@ -149,11 +149,15 @@ export default function InstallAppBanner() {
           showBannerIfReady();
         }, 50);
       } else {
-        // Delay banner display by 15 seconds to maximize PageSpeed score and avoid intrusive initial interstitials
+        // If user is already on dashboard (registered member), trigger prompt faster (after 4s) to save card.
+        // For general landing/visitors, delay banner display by 25 seconds to avoid intrusive interstitials before conversion.
+        const isDashboard = window.location.pathname.startsWith("/dashboard");
+        const delayMs = isDashboard ? 4000 : 25000;
+
         timer = setTimeout(() => {
           isDelayFinished = true;
           showBannerIfReady();
-        }, 15000);
+        }, delayMs);
       }
     }
 

@@ -28,7 +28,7 @@ export function MembershipPlanCards() {
                 ফ্রি মেম্বারশিপ
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                ফেনী সদরের পার্টনার প্রতিষ্ঠানে সাধারণ স্বাস্থ্য সেবায় ১০-২৫% মেম্বার ছাড়।
+                ফেনী সদরের পার্টনার হাসপাতাল ও ল্যাবে চিকিৎসা বিলে সরাসরি ১০-২৫% মেম্বার ছাড়।
               </p>
             </div>
 
@@ -129,7 +129,7 @@ export function MembershipPlanCards() {
                 প্রিমিয়াম মেম্বারশিপ
               </h3>
               <p className="text-xs text-foreground/80 leading-relaxed mt-0.5">
-                ১৫-৩০% সর্বোচ্চ ছাড়, ডাক্তার চেম্বার ও সিরিয়ালে ফার্স্ট প্রায়োরিটি ও ডেডিকেটেড হেল্পডেস্ক।
+                সর্বোচ্চ ১৫-৩০% ছাড়, ডাক্তার চেম্বারে ফার্স্ট প্রায়োরিটি সিরিয়াল ও ডেডিকেটেড ভিআইপি হেল্পডেস্ক।
               </p>
             </div>
 
@@ -164,19 +164,19 @@ export function MembershipPlanCards() {
                   <div className="h-4.5 w-4.5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="h-3 w-3 text-primary font-bold" />
                   </div>
-                  <span className="font-semibold text-secondary dark:text-white">ডাক্তার চেম্বার ও সিরিয়ালে ফার্স্ট প্রায়োরিটি</span>
+                  <span className="font-semibold text-secondary dark:text-white">ডাক্তার চেম্বারে ফার্স্ট প্রায়োরিটি সিরিয়াল বুকিং</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <div className="h-4.5 w-4.5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="h-3 w-3 text-primary font-bold" />
+                  </div>
+                  <span className="font-semibold text-secondary dark:text-white">২৪/৭ ডেডিকেটেড ফোন ও WhatsApp ভিআইপি হেল্পডেস্ক</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <div className="h-4.5 w-4.5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="h-3 w-3 text-primary font-bold" />
                   </div>
                   <span>১টি কার্ডেই নিজের পরিবার ও যে কোনো আত্মীয়-স্বজন কভার্ড</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <div className="h-4.5 w-4.5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="h-3 w-3 text-primary font-bold" />
-                  </div>
-                  <span>জরুরি প্রয়োজনে সার্বক্ষণিক ডেডিকেটেড ফোন ও হোয়াটসঅ্যাপ সহায়তা</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <div className="h-4.5 w-4.5 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
@@ -224,16 +224,16 @@ export function MembershipPlanCards() {
           <div className="py-1.5 border-t border-border/40 font-mono font-bold text-primary">১৫-৩০%</div>
 
           <div className="text-left text-foreground/80 py-1.5 border-t border-border/40">ডাক্তার সিরিয়াল প্রায়োরিটি</div>
-          <div className="py-1.5 border-t border-border/40 text-muted-foreground">সাধারণ</div>
-          <div className="py-1.5 border-t border-border/40 font-semibold text-primary">ফার্স্ট প্রায়োরিটি</div>
+          <div className="py-1.5 border-t border-border/40 text-muted-foreground">সাধারণ ডিজিটাল সিরিয়াল</div>
+          <div className="py-1.5 border-t border-border/40 font-semibold text-primary">ফার্স্ট প্রায়োরিটি চেম্বার সিরিয়াল</div>
 
           <div className="text-left text-foreground/80 py-1.5 border-t border-border/40">পরিবার ও আত্মীয় কভারেজ</div>
-          <div className="py-1.5 border-t border-border/40 text-emerald-600 dark:text-emerald-400 font-semibold">অন্তর্ভুক্ত</div>
-          <div className="py-1.5 border-t border-border/40 text-primary font-semibold">অন্তর্ভুক্ত</div>
+          <div className="py-1.5 border-t border-border/40 text-emerald-600 dark:text-emerald-400 font-semibold">১ কার্ডে সম্পূর্ণ কভার্ড</div>
+          <div className="py-1.5 border-t border-border/40 text-primary font-semibold">১ কার্ডে সম্পূর্ণ কভার্ড</div>
 
           <div className="text-left text-foreground/80 py-1.5 border-t border-border/40">ডেডিকেটেড হেল্পডেস্ক</div>
-          <div className="py-1.5 border-t border-border/40 text-muted-foreground">নেই</div>
-          <div className="py-1.5 border-t border-border/40 text-primary font-semibold">২৪/৭ ভিআইপি সাপোর্ট</div>
+          <div className="py-1.5 border-t border-border/40 text-muted-foreground">সাধারণ সহায়তা</div>
+          <div className="py-1.5 border-t border-border/40 font-bold text-primary">২৪/৭ ডেডিকেটেড ভিআইপি হেল্পডেস্ক</div>
         </div>
       </div>
     </div>

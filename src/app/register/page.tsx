@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { authStore } from "@/services/authStore";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import WhatsAppAssistanceCard from "@/components/common/WhatsAppAssistanceCard";
+import { trackEvent } from "@/lib/analytics";
 
 function RegisterForm() {
   const router = useRouter();
@@ -107,6 +108,13 @@ function RegisterForm() {
         toast.error(result.error);
         return;
       }
+
+      // Track registration submission in conversion funnel
+      trackEvent("membership_funnel", {
+        step: "register_submit",
+        tier: result.tier || data.tier || "free",
+        source: planParam ? `url_param_${planParam}` : "direct_register",
+      });
 
       // Sync authStore, local storage, and dispatch auth-change for Header
       authStore.setCurrentUser(result);

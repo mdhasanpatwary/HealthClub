@@ -11,6 +11,7 @@ import {
   BookOpen,
   Info,
   HelpCircle,
+  ArrowRight,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -150,14 +151,23 @@ export default async function TestDetailPage({ params }: TestDetailPageProps) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="text-right">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="text-left sm:text-right">
                   <span className="text-[11px] text-muted-foreground block">হেলথ ক্লাব সুবিধা:</span>
                   <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 shadow-2xs">
                     <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     <span>{memberBenefit}</span>
                   </span>
                 </div>
+
+                <Link
+                  prefetch={false}
+                  href={`/register?plan=free&ref=test_${slug}`}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs"
+                >
+                  <span>ফ্রি কার্ডে ছাড় নিন</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
 

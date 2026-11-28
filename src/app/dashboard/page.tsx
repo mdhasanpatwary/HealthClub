@@ -11,6 +11,7 @@ import { DashboardStatsCards } from "./components/DashboardStatsCards";
 import { DashboardCardSection } from "./components/DashboardCardSection";
 import { DashboardHistoryTab } from "./components/DashboardHistoryTab";
 import { DashboardProfileTab } from "./components/DashboardProfileTab";
+import { DashboardOnboardingGuide } from "./components/DashboardOnboardingGuide";
 import { AddMemberTxDialog } from "./components/AddMemberTxDialog";
 import { OfflineCardBanner } from "./components/OfflineCardBanner";
 import { useMemberDashboard } from "./hooks/useMemberDashboard";
@@ -53,6 +54,12 @@ function DashboardContent() {
           user={user}
           daysRemaining={daysRemaining}
           isExpired={isExpired}
+        />
+
+        {/* 3-Step Guided Onboarding Checklist for Active Members */}
+        <DashboardOnboardingGuide
+          userName={user.name}
+          onDownloadCard={handleDownloadCard}
         />
 
         {/* Member Assistance & Guidance Banner */}

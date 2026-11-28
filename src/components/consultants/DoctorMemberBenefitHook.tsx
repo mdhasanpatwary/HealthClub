@@ -75,7 +75,7 @@ export function DoctorMemberBenefitHook({
         <div className="pt-1 flex flex-col sm:flex-row gap-2">
           <Link
             prefetch={false}
-            href="/membership"
+            href={`/register?plan=free&ref=${encodeURIComponent(doctorName || "doctor_profile")}`}
             onClick={() => {
               trackEvent("membership_funnel", {
                 step: "serial_cta_click",
@@ -86,8 +86,16 @@ export function DoctorMemberBenefitHook({
             }}
             className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30"
           >
-            <span>১ মিনিটে ফ্রি মেম্বার কার্ড নিন</span>
+            <span>১ মিনিটে ফ্রি কার্ড নিন (৳০)</span>
             <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
+          <Link
+            prefetch={false}
+            href={`/register?plan=premium&ref=${encodeURIComponent(doctorName || "doctor_profile")}`}
+            className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-bold text-amber-800 dark:text-amber-300 transition-colors text-center"
+          >
+            প্রিমিয়াম প্রায়োরিটি (৳৫০০)
           </Link>
 
           <Link
