@@ -85,32 +85,38 @@ export function RegistrationChambersSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-name`} className="text-xs font-semibold text-foreground cursor-pointer">
                       চেম্বারের নাম / হাসপাতাল <span className="text-red-500">*</span>
                     </label>
                     <Input
+                      id={`chamber-${index}-name`}
                       placeholder="যেমন: ভাইটাল-১ কনসালটেশন সেন্টার"
                       {...register(`additionalChambers.${index}.chamberName` as const)}
+                      aria-invalid={Boolean(chamberErrors?.chamberName)}
+                      aria-describedby={chamberErrors?.chamberName ? `chamber-${index}-name-error` : undefined}
                       className={chamberErrors?.chamberName ? "border-red-500" : ""}
                     />
                     {chamberErrors?.chamberName && (
-                      <p className="text-2xs text-red-500 flex items-center gap-1">
+                      <p id={`chamber-${index}-name-error`} role="alert" className="text-2xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" /> {chamberErrors.chamberName.message}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-address`} className="text-xs font-semibold text-foreground cursor-pointer">
                       চেম্বারের ঠিকানা <span className="text-red-500">*</span>
                     </label>
                     <Input
+                      id={`chamber-${index}-address`}
                       placeholder="যেমন: সেন্ট্রাল হাই স্কুলের পশ্চিম পাশে, ট্রাংক রোড, ফেনী"
                       {...register(`additionalChambers.${index}.chamberAddress` as const)}
+                      aria-invalid={Boolean(chamberErrors?.chamberAddress)}
+                      aria-describedby={chamberErrors?.chamberAddress ? `chamber-${index}-address-error` : undefined}
                       className={chamberErrors?.chamberAddress ? "border-red-500" : ""}
                     />
                     {chamberErrors?.chamberAddress && (
-                      <p className="text-2xs text-red-500 flex items-center gap-1">
+                      <p id={`chamber-${index}-address-error`} role="alert" className="text-2xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" /> {chamberErrors.chamberAddress.message}
                       </p>
                     )}
@@ -119,42 +125,49 @@ export function RegistrationChambersSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-days`} className="text-xs font-semibold text-foreground cursor-pointer">
                       রোগী দেখার দিনসমূহ <span className="text-red-500">*</span>
                     </label>
                     <Input
+                      id={`chamber-${index}-days`}
                       placeholder="যেমন: প্রতিদিন (শুক্র ও রবি ছাড়া)"
                       {...register(`additionalChambers.${index}.visitingDays` as const)}
+                      aria-invalid={Boolean(chamberErrors?.visitingDays)}
+                      aria-describedby={chamberErrors?.visitingDays ? `chamber-${index}-days-error` : undefined}
                       className={chamberErrors?.visitingDays ? "border-red-500" : ""}
                     />
                     {chamberErrors?.visitingDays && (
-                      <p className="text-2xs text-red-500 flex items-center gap-1">
+                      <p id={`chamber-${index}-days-error`} role="alert" className="text-2xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" /> {chamberErrors.visitingDays.message}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-hours`} className="text-xs font-semibold text-foreground cursor-pointer">
                       সময়সূচী <span className="text-red-500">*</span>
                     </label>
                     <Input
+                      id={`chamber-${index}-hours`}
                       placeholder="যেমন: সন্ধ্যা ৬:০০ - রাত ৮:০০"
                       {...register(`additionalChambers.${index}.visitingHours` as const)}
+                      aria-invalid={Boolean(chamberErrors?.visitingHours)}
+                      aria-describedby={chamberErrors?.visitingHours ? `chamber-${index}-hours-error` : undefined}
                       className={chamberErrors?.visitingHours ? "border-red-500" : ""}
                     />
                     {chamberErrors?.visitingHours && (
-                      <p className="text-2xs text-red-500 flex items-center gap-1">
+                      <p id={`chamber-${index}-hours-error`} role="alert" className="text-2xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" /> {chamberErrors.visitingHours.message}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-room`} className="text-xs font-semibold text-foreground cursor-pointer">
                       কক্ষ নম্বর (ঐচ্ছিক)
                     </label>
                     <Input
+                      id={`chamber-${index}-room`}
                       placeholder="যেমন: রুম নং: ১০২"
                       {...register(`additionalChambers.${index}.roomNo` as const)}
                     />
@@ -163,27 +176,31 @@ export function RegistrationChambersSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-phone`} className="text-xs font-semibold text-foreground cursor-pointer">
                       এই চেম্বারের সিরিয়াল ফোন <span className="text-red-500">*</span>
                     </label>
                     <Input
+                      id={`chamber-${index}-phone`}
                       type="tel"
                       placeholder="যেমন: 01844578877"
                       {...register(`additionalChambers.${index}.serialPhone` as const)}
+                      aria-invalid={Boolean(chamberErrors?.serialPhone)}
+                      aria-describedby={chamberErrors?.serialPhone ? `chamber-${index}-phone-error` : undefined}
                       className={chamberErrors?.serialPhone ? "border-red-500" : ""}
                     />
                     {chamberErrors?.serialPhone && (
-                      <p className="text-2xs text-red-500 flex items-center gap-1">
+                      <p id={`chamber-${index}-phone-error`} role="alert" className="text-2xs text-red-500 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" /> {chamberErrors.serialPhone.message}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-foreground">
+                    <label htmlFor={`chamber-${index}-fee`} className="text-xs font-semibold text-foreground cursor-pointer">
                       পরামর্শ ফি (ঐচ্ছিক)
                     </label>
                     <Input
+                      id={`chamber-${index}-fee`}
                       placeholder="যেমন: ৬০০ টাকা"
                       {...register(`additionalChambers.${index}.consultationFee` as const)}
                     />

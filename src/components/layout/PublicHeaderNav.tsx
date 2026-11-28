@@ -42,7 +42,7 @@ export default function PublicHeaderNav() {
   const isBlogActive = pathname.startsWith("/blog");
 
   return (
-    <nav aria-label="Main Navigation" className="hidden min-[992px]:flex items-center space-x-0.5 lg:space-x-1">
+    <nav aria-label="প্রধান নেভিগেশন" className="hidden min-[992px]:flex items-center space-x-0.5 lg:space-x-1">
       {/* 1. Doctor Directory */}
       <Link
         href="/consultants"

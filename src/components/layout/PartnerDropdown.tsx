@@ -65,7 +65,7 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="Partner account menu"
+        aria-label="পার্টনার অ্যাকাউন্ট মেনু"
         className="flex items-center gap-2 rounded-full outline-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/20 shrink-0 select-none"
       >
         {partner.imageUrl ? (

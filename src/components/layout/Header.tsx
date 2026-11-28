@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Globe, Sun, Moon } from "lucide-react";
@@ -35,6 +35,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const hamburgerButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const isAdminMode = pathname.startsWith("/admin");
   const isAdmin = isAdminUser(user);
@@ -137,8 +138,8 @@ export default function Header() {
                 size="icon-xs"
                 onClick={toggleTheme}
                 className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-background/80 transition-all"
-                aria-label="Toggle Theme"
-                title={theme === "light" ? "Dark Mode" : "Light Mode"}
+                aria-label={theme === "light" ? "ডার্ক মোড চালু করুন" : "লাইট মোড চালু করুন"}
+                title={theme === "light" ? "ডার্ক মোড" : "লাইট মোড"}
               >
                 {theme === "light" ? (
                   <Moon className="h-4 w-4" />
@@ -192,13 +193,14 @@ export default function Header() {
               </div>
             )}
             <button
+              ref={hamburgerButtonRef}
               onClick={toggleMenu}
               className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30 transition-colors"
-              aria-label="Toggle navigation menu"
+              aria-label={isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
-              <span className="sr-only">{isOpen ? "Close menu" : "Open menu"}</span>
+              <span className="sr-only">{isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}</span>
               <div className="relative h-6 w-6">
                 <X
                   className={`absolute inset-0 h-6 w-6 transition-all duration-200 ${
@@ -220,7 +222,13 @@ export default function Header() {
       {isOpen && (
         <MobileNavDrawer
           isOpen={isOpen}
-          onClose={closeMenu}
+          onClose={() => {
+            closeMenu();
+            // Restore focus to hamburger button when closed
+            requestAnimationFrame(() => {
+              hamburgerButtonRef.current?.focus();
+            });
+          }}
           user={user}
           partner={partner}
         />

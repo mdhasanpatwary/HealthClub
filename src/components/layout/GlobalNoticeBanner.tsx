@@ -67,9 +67,9 @@ export default function GlobalNoticeBanner({ notice }: GlobalNoticeBannerProps) 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 text-xs sm:text-sm font-medium">
         <div className="flex items-center gap-2 min-w-0 flex-1 justify-center text-center">
           <span className="inline-flex items-center justify-center p-1 rounded-md bg-white/20 dark:bg-white/10 shrink-0 text-amber-200">
-            <Megaphone className="size-3.5 sm:size-4 animate-pulse" />
+            <Megaphone className="size-3.5 sm:size-4 animate-pulse" aria-hidden="true" />
           </span>
-          <p className="truncate sm:text-wrap leading-tight tracking-normal font-medium text-left">
+          <p className="text-wrap leading-snug tracking-normal font-medium text-left">
             {trimmedText}
           </p>
         </div>
@@ -77,11 +77,11 @@ export default function GlobalNoticeBanner({ notice }: GlobalNoticeBannerProps) 
         <button
           type="button"
           onClick={handleDismiss}
-          className="inline-flex items-center justify-center size-7 sm:size-6 rounded-md p-1 text-white/80 hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center size-8 sm:size-8 rounded-lg p-1.5 text-white/80 hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/80"
           aria-label="বিজ্ঞপ্তিটি বন্ধ করুন"
-          title="বন্ধ করুন"
+          title="বিজ্ঞপ্তিটি বন্ধ করুন"
         >
-          <X className="size-4 sm:size-3.5" />
+          <X className="size-4" />
         </button>
       </div>
     </aside>

@@ -86,7 +86,7 @@ export function FilterChip({
             onDismiss();
           }}
           className="hover:opacity-80 p-0.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer ml-0.5"
-          aria-label="Remove filter"
+          aria-label="ফিল্টার মুছুন"
         >
           <X className="h-3 w-3" />
         </button>

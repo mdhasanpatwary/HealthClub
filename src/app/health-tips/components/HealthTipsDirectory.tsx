@@ -110,7 +110,7 @@ export function HealthTipsDirectory({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                aria-label="Clear search"
+                aria-label="অনুসন্ধান মুছুন"
               >
                 <X className="h-4 w-4" />
               </button>

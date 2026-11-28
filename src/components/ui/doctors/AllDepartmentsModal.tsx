@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Stethoscope, X, ChevronRight } from "lucide-react";
+import { Stethoscope, ChevronRight } from "lucide-react";
 import { DEPARTMENTS } from "@/components/consultants/consultantData";
 import { toBanglaNums } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { useDoctorDirectory } from "./DoctorDirectoryContext";
 
 export interface AllDepartmentsModalProps {
@@ -14,39 +21,27 @@ export interface AllDepartmentsModalProps {
 export function AllDepartmentsModal({ isOpen, onClose }: AllDepartmentsModalProps) {
   const { selectedDept, departmentCounts } = useDoctorDirectory();
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="dept-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
-    >
-      <div className="relative w-full max-w-2xl bg-card border border-border rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
-        <div className="flex items-center justify-between pb-3 border-b border-border/70">
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent
+        showCloseButton
+        className="w-full max-w-2xl bg-card border border-border rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4 max-h-[85vh] flex flex-col"
+      >
+        <DialogHeader className="pb-3 border-b border-border/70 text-left pr-8">
           <div className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+            <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
-              <h3 id="dept-modal-title" className="font-heading font-bold text-base sm:text-lg text-foreground">
+              <DialogTitle className="font-heading font-bold text-base sm:text-lg text-foreground">
                 সকল বিশেষজ্ঞ ডাক্তার বিভাগ
-              </h3>
-              <p className="text-xs text-muted-foreground">
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground mt-0.5">
                 বিভাগ অনুযায়ী ডাক্তার তালিকা ও চেম্বার শিডিউল দেখুন
-              </p>
+              </DialogDescription>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
-            aria-label="Close dialog"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        </DialogHeader>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto pr-1">
           {DEPARTMENTS.filter((d) => d.id !== "all").map((dept) => {
@@ -91,7 +86,7 @@ export function AllDepartmentsModal({ isOpen, onClose }: AllDepartmentsModalProp
             );
           })}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

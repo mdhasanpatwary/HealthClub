@@ -92,7 +92,10 @@ export default function MobileNavDrawer({
       return;
     }
 
-    previousFocusRef.current = document.activeElement as HTMLElement;
+    // Capture the trigger element that opened the drawer
+    if (!previousFocusRef.current && typeof document !== "undefined") {
+      previousFocusRef.current = document.activeElement as HTMLElement;
+    }
 
     // Focus close button or first interactive element inside drawer
     const timer = setTimeout(() => {
@@ -133,6 +136,11 @@ export default function MobileNavDrawer({
     return () => {
       clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
+      // Restore focus on unmount if not already restored
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus();
+        previousFocusRef.current = null;
+      }
     };
   }, [isOpen, onClose]);
 
@@ -144,7 +152,7 @@ export default function MobileNavDrawer({
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile Navigation Menu"
+        aria-label="মোবাইল নেভিগেশন মেনু"
         className={`fixed inset-0 z-50 min-[992px]:hidden flex flex-col bg-background/98 backdrop-blur-xl pt-[var(--safe-area-top,env(safe-area-inset-top,0px))] transition-all duration-300 ease-in-out ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -177,9 +185,10 @@ export default function MobileNavDrawer({
           <button
             onClick={onClose}
             className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-hidden"
-            aria-label="Close menu"
+            aria-label="মেনু বন্ধ করুন"
           >
             <X className="h-6 w-6" />
+            <span className="sr-only">মেনু বন্ধ করুন</span>
           </button>
         </div>
 

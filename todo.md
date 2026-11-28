@@ -356,6 +356,67 @@
   - **Files**: `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/doctors/UnifiedFilterTabs.tsx`, `src/components/ui/FilterChip.tsx`
   - **Details**: (১) ফিল্টার বারের অ্যাকশন বাটন ও ট্যাবগুলোতে ছড়িয়ে থাকা ডজনখানেক পুনরাবৃত্ত ক্লাস স্ট্রিং এবং হার্ডকোডেড কালার (`bg-emerald-600`, `text-white`, `text-rose-600`) দূর করে রিইউজেবল `<FilterChip />` প্রিমিটিভ তৈরি করা হয়েছে (১১৬ লাইন), (২) Tailwind v4 সেমান্টিক টোকেন (`text-primary-foreground`, `bg-primary`, `text-secondary-foreground`, `bg-secondary`, `text-destructive`, `rounded-xl`) ১০০% ইউনিফর্মভাবে `DirectoryFilterBar.tsx` (২৯৮ -> ২২৯ লাইন) ও `UnifiedFilterTabs.tsx` (৩৪৮ -> ২৫৩ লাইন)-এ প্রয়োগ করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
 
+---
+
+## ♿ Phase 88: Comprehensive Web Accessibility (WCAG 2.2 AA) Audit Remediation (TODO-734 to TODO-743)
+
+> **Phase 88 Goal**: Remediate all critical, high, and medium accessibility violations identified during the Web Accessibility Specialist audit against WCAG 2.2 AA guidelines. Ensure full screen reader compatibility, robust keyboard navigation, accessible dialog focus management, compliant color contrast, accessible form labels and error announcements, and responsive text scaling.
+
+### 🔴 Critical Severity: Modal Accessibility & Focus Management
+
+- [x] **TODO-734**: **Migrate Custom Modals to Radix/Base-UI Dialog to Enforce Focus Trap & ESC Handling (Critical)**
+  - **Files**: `src/components/ui/doctors/AllDepartmentsModal.tsx`, `src/components/ui/doctors/DoctorModals.tsx`, `src/components/partner-hospitals/HospitalGalleryModal.tsx`
+  - **Details**: কাস্টম `role="dialog"` এবং `aria-modal="true"` ডিভগুলোকে প্রজেক্টের স্ট্যান্ডার্ড `src/components/ui/dialog.tsx` (`@base-ui/react/dialog`)-এ সম্পূর্ণ মাইগ্রেট করা হয়েছে। (১) মোডাল খোলার সাথে সাথে ইনিশিয়াল ফোকাস অটোমেশন ও সম্পূর্ণ কীবোর্ড ফোকাস ট্র্যাপ নিশ্চিত করা হয়েছে যাতে `Tab`/`Shift+Tab` ব্যাকগ্রাউন্ড পেজে লিক না হয়, (২) স্বয়ংক্রিয় `Escape` কী ক্লোজ হ্যান্ডলিং যুক্ত করা হয়েছে, (৩) মোডাল বন্ধের পর পূর্ববর্তী ট্রিগার বাটনে ফোকাস রিস্টোরেশন নিশ্চিত করা হয়েছে (WCAG 2.1.2, 2.4.3), এবং (৪) সেমান্টিক `DialogHeader`, `DialogTitle`, ও `DialogDescription` প্রয়োগ করে অ্যাক্সেসিবল হেডিং হায়ারার্কি নিশ্চিত করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-735**: **Fix Focus Restoration & Keyboard Navigation on Mobile Navigation Drawer (Critical)**
+  - **Files**: `src/components/layout/Header.tsx`, `src/components/layout/MobileNavDrawer.tsx`
+  - **Details**: মোবাইল নেভিগেশন মেনু বন্ধ হওয়ার পর হ্যামবার্গার টগল বাটনে ফোকাস পুনরুদ্ধার নিশ্চিত করা হয়েছে। (১) `Header.tsx`-এ `hamburgerButtonRef` যুক্ত করে ড্রয়ার ক্লোজ ইভেন্টে `requestAnimationFrame`-এর মাধ্যমে টগল বাটনে সরাসরি ফোকাস রিস্টোরেশন নিশ্চিত করা হয়েছে, এবং (২) `MobileNavDrawer.tsx`-এর আনমাউন্ট ক্লিনআপে `previousFocusRef` ফলব্যাক হ্যান্ডলার প্রয়োগ করা হয়েছে যাতে যেকোনো উপায়ে ড্রয়ার বন্ধ হলে কীবোর্ড বা স্ক্রিন রিডার ব্যবহারকারী পৃষ্ঠার শীর্ষে লস্ট না হন। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+### 🟠 High Severity: Focus Indicators, Forms & Color Contrast
+
+- [ ] **TODO-736**: **Restore Visible Focus Indicators (`focus-visible:ring-*`) Across Interactive Elements (High)**
+  - **Files**: `src/components/layout/MobileNavDrawer.tsx`, `src/components/reviews/ReviewFormModal.tsx`, `src/components/consultants/DoctorReviewModal.tsx`, `src/components/landing/LandingBlogSection.tsx`, `src/app/globals.css`
+  - **Details**: অপসারিত ফোকাস আউটলাইন মেরামত করা: (১) ড্রয়ার ক্লোজ বাটন ও ব্লগ লিংকে `focus:outline-hidden` এর পরিবর্তে স্পষ্ট `focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2` যুক্ত করা, (২) রিভিউ মোডালদ্বয়ের স্টার রেটিং বাটনগুলোতে `focus:outline-none`/`focus:outline-hidden` দূর করে ভিজিবল ফোকাস স্টেট নিশ্চিত করা, এবং (৩) `globals.css`-এর `.range-slider:focus-visible`-এ এক্সেসিবল ফোকাস রিং যুক্ত করা (WCAG 2.4.7 Focus Visible, 2.4.11 Focus Appearance)।
+
+- [x] **TODO-737**: **Associate Form Labels (`htmlFor`) & Implement Accessible Error Announcements (`role="alert"`) (High)**
+  - **Files**: `src/components/reviews/ReviewFormModal.tsx`, `src/components/diagnostic/TestReportExplainer.tsx`, `src/app/doctor-registration/RegistrationChambersSection.tsx`, `src/components/landing/ContactForm.tsx`, `src/app/login/page.tsx`
+  - **Details**: (১) `ReviewFormModal.tsx`, `TestReportExplainer.tsx`, এবং `RegistrationChambersSection.tsx`-এর সমস্ত `<label>`-এ যথাযথ `htmlFor` এবং ইনপুট ফিল্ডগুলোতে ইউনিক `id` সংযুক্ত করা হয়েছে, (২) প্রতিটি ইনলাইন ফর্ম এরর মেসেজে `role="alert"` ও ইউনিক `id` প্রদান করা হয়েছে এবং ইনপুটে `aria-describedby` দিয়ে এরর মেসেজ ও `aria-invalid={true}` লিঙ্ক করা হয়েছে, এবং (৩) `ReviewFormModal.tsx`-এ স্টার রেটিং বাটনগুলোকে `<fieldset><legend>` ও `role="radiogroup"` / `role="radio"` ও `aria-checked` দ্বারা এবং `TestReportExplainer.tsx`-এ প্যারামিটার/ক্যাটাগরি বাটনগুলোকে `role="radiogroup"` / `role="radio"` ও `aria-checked` দিয়ে স্ক্রিন রিডারের জন্য সম্পূর্ণ স্বচ্ছ ও অ্যাক্সেসিবল করা হয়েছে (WCAG 1.3.1, 3.3.1, 3.3.2, 4.1.3)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-738**: **Remediate Color Contrast Violations in Theme Tokens & Gradient Text (High)**
+  - **Files**: `src/app/globals.css`, `src/components/ui/dropdown-menu.tsx`
+  - **Details**: WCAG AA 4.5:1 কন্ট্রাস্ট রেশিও পূরণ করতে কালার টোকেন অপটিমাইজেশন সম্পন্ন: (১) `--accent` টোকেন লাইট মোডে `#f0fdf4` এবং `--accent-foreground` `#166534` (কন্ট্রাস্ট **৬.৮১:১**, যা পূর্বের ২.২৮:১ এর মারাত্মক লঙ্ঘন সম্পূর্ণ দূর করেছে), এবং ডার্ক মোডে `--accent: #052e16` ও `--accent-foreground: #4ade80` (কন্ট্রাস্ট **৮.৪:১**), ফলে ড্রপডাউন মেনু আইটেমগুলোর ফোকাস/হোভার স্টেট ১০০% সুস্পষ্ট হয়েছে, (২) লাইট মোডে সাদা ব্যাকগ্রাউন্ডে `text-destructive` (`--destructive`)-কে `#ef4444` (৩.৭৬:১) থেকে অ্যাক্সেসিবল `#dc2626` (কন্ট্রাস্ট **৪.৮৩:১** >= ৪.৫:১)-এ উন্নীত করা হয়েছে, এবং (৩) লাইট মোডে `.gradient-text`-এর হালকা সবুজ প্রান্ত (`#4ade80`, ১.৭১:১) সংশোধন করে ডিপ গ্রিন গ্রেডিয়েন্ট (`#15803d` -> `#166534` -> `#14532d`, কন্ট্রাস্ট **৫.০২:১ থেকে ৭.১:১**) প্রয়োগ করা হয়েছে এবং ডার্ক মোডের জন্য আলাদা ভাইব্র্যান্ট গ্রিন গ্রেডিয়েন্ট (`#22c55e` -> `#4ade80` -> `#86efac`) নিশ্চিত করা হয়েছে (WCAG 1.4.3 Contrast Minimum)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+### 🟡 Medium Severity: Responsive Text Scaling, Headings & ARIA States
+
+- [x] **TODO-739**: **Upgrade Sub-Pixel Micro-Typography (10px/11px -> 12px) & Protect Text Scaling (Medium)**
+  - **Files**: `src/app/medicines/components/MedicineCard.tsx`, `src/app/offline/page.tsx`, `src/app/verify/[memberId]/VerificationClient.tsx`, `src/components/layout/GlobalNoticeBanner.tsx`
+  - **Details**: (১) বাংলা ফন্ট (`Noto Sans Bengali`)-এর জটিল যুক্তবর্ণ ও পঠনযোগ্যতা অক্ষুণ্ণ রাখতে এবং ২০০% ব্রাউজার টেক্সট জুমে ব্রেকিং রোধ করতে `MedicineCard.tsx`, `offline/page.tsx`, এবং `VerificationClient.tsx`-এর সমস্ত সাব-পিক্সেল `text-[10px]` এবং `text-[11px]` ক্লাসকে ন্যূনতম স্ট্যান্ডার্ড `text-xs` (`12px` / `0.75rem`)-এ উন্নীত করা হয়েছে, (২) অফলাইন কল বাটন ও অ্যাম্বুলেন্স ট্যাগে সুসংগত প্যাডিং ও ফ্রন্ট সাইজ নিশ্চিত করা হয়েছে, এবং (৩) `GlobalNoticeBanner.tsx`-এ মোবাইল স্ক্রিনে গুরুত্বপূর্ণ সতর্কবার্তায় টেক্সট ট্রাঙ্কেশন (`truncate`) অপসারণ করে ফ্লেক্সিবল লাইন-র‍্যাপিং (`text-wrap leading-snug`) নিশ্চিত করা হয়েছে (WCAG 1.4.4 Resize Text, 1.4.12 Text Spacing)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-740**: **Correct Skipped Heading Levels & Semantic Hierarchy (Medium)**
+  - **Files**: `src/components/ui/doctors/DoctorModals.tsx`, `src/components/layout/Footer.tsx`, `src/components/landing/ContactForm.tsx`
+  - **Details**: স্ক্রিন রিডার হেডিং নেভিগেশন ঠিক করতে হেডিং হায়ারার্কি সংস্কার সম্পন্ন: (১) `DoctorModals.tsx`-এর মোডাল শিরোনামকে পূর্ববর্তী নন-সেমান্টিক `<h4>` থেকে সেমান্টিক `DialogTitle` (H2 সমমানের ডায়ালগ টাইটেল)-এ রূপান্তর করা হয়েছে, (২) `Footer.tsx`-এর ক্যাটাগরি শিরোনামগুলোকে সেমান্টিক `<h2>` ট্যাগ প্রদান করা হয়েছে (ভিজ্যুয়াল `text-xs font-semibold uppercase` অপরিবর্তিত রেখে) যাতে কোনো পৃষ্ঠায় `<h1>`-এর পর সরাসরি `<h3>` স্কিপ না ঘটে, এবং (৩) `ContactForm.tsx`-এর প্রধান কলাম ও ফর্ম শিরোনামগুলোকে সুসংগঠিত `<h2>` এবং `<h3>` স্তরে সারিবদ্ধ করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-741**: **Implement ARIA Selection States & Target Size Polish (Medium)**
+  - **Files**: `src/components/partner-hospitals/HospitalGalleryModal.tsx`, `src/components/diagnostic/TestReportExplainer.tsx`, `src/components/layout/GlobalNoticeBanner.tsx`
+  - **Details**: (১) `HospitalGalleryModal.tsx`-এর থাম্বনেইল কন্টেইনারে `role="tablist"` ও প্রতিটি থাম্বনেইল বাটনে `role="tab"` এবং সক্রিয় ছবি নির্দেশ করতে `aria-selected={currentIndex === idx}` যুক্ত করা হয়েছে, (২) `TestReportExplainer.tsx`-এর কুইক প্রিসেট বাটনগুলোতে `aria-pressed={inputValue === String(preset.value)}` এবং স্পষ্ট ফোকাস রিং যুক্ত করা হয়েছে, এবং (৩) `GlobalNoticeBanner.tsx`-এর ডিসমিস বাটনে ন্যূনতম `size-8` (`32px` এবং প্যাডিং সহ পর্যাপ্ত টাচ টার্গেট) ও স্পষ্ট হোয়াইট ফোকাস রিং নিশ্চিত করা হয়েছে (WCAG 2.5.8 Target Size Minimum, 4.1.2 Name, Role, Value)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+### 🟢 Low Severity: Screen Reader Polish, Decorative Icons & Bilingual ARIA Labels
+
+- [x] **TODO-742**: **Audit Decorative SVGs & Add `aria-hidden="true"` (Low)**
+  - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/layout/GlobalNoticeBanner.tsx`, `src/components/layout/Footer.tsx`, `src/components/landing/LandingHero.tsx`
+  - **Details**: স্ক্রিন রিডারের অপ্রয়োজনীয় ভার্বোসিটি ও বিভ্রান্তিকর পাঠ রোধ করতে বিশুদ্ধ আলংকারিক আইকনগুলোতে সার্বজনীনভাবে `aria-hidden="true"` প্রয়োগ সম্পন্ন: (১) `BottomNav.tsx`-এর সমস্ত নেভিগেশন আইকন (Home, Building2, CreditCard, User, Menu), (২) `GlobalNoticeBanner.tsx`-এর মেগাফোন আইকন, (৩) `Footer.tsx`-এর কন্ট্যাক্ট ইনফো আইকনসমূহ (MapPin, Phone, Mail), এবং (৪) `LandingHero.tsx`-এর ফিচার ব্যাজ আইকনসমূহ (Heart, CheckCircle2, ShieldCheck) এখন `aria-hidden="true"` দিয়ে চিহ্নিত, যার ফলে স্ক্রিন রিডার শুধুমাত্র অর্থপূর্ণ লেবেল পাঠ করবে (WCAG 1.1.1 Non-text Content)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-743**: **Standardize Icon-Only Accessible Names to Native Bengali (`aria-label`) (Low)**
+  - **Files**: `src/components/ui/dialog.tsx`, `src/components/layout/Header.tsx`, `src/components/layout/BottomNav.tsx`, `src/components/layout/MobileNavDrawer.tsx`, `src/components/layout/PublicHeaderNav.tsx`, `src/components/layout/AdminHeaderNav.tsx`, `src/components/layout/UserDropdown.tsx`, `src/components/layout/PartnerDropdown.tsx`, `src/components/ui/FilterChip.tsx`, `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/PartnerDirectory.tsx`, `src/app/medicines/components/MedicineDirectoryClient.tsx`, `src/app/health-tips/components/HealthTipsDirectory.tsx`
+  - **Details**: `<html lang="bn">` কনটেক্সটে স্ক্রিন রিডারের ভয়েস ইঞ্জিন সামঞ্জস্য ও অ্যাক্সেসিবিলিটি নিখুঁত করতে আইকন-অনলি বাটন এবং ন্যাভিগেশন ল্যান্ডমার্কগুলোর ইংরেজি/মিশ্র ভাষার `aria-label` ও `sr-only` টেক্সট প্রমিত বাংলায় রূপান্তর সম্পন্ন: (১) `src/components/ui/dialog.tsx`-এ ডায়ালগ ক্লোজ বাটনে `aria-label="ডায়ালগ বন্ধ করুন"` ও `<span className="sr-only">ডায়ালগ বন্ধ করুন</span>` এবং ফন্ট ফুটারের ক্লোজ বাটনে `"বন্ধ করুন"` যুক্ত করা হয়েছে (যা `AllDepartmentsModal`, `HospitalGalleryModal`, `DoctorSerialModal` ইত্যাদি সকল মোডালে স্বয়ংক্রিয়ভাবে কার্যকর), (২) `Header.tsx`-এ থিম টগল বাটনে `aria-label={theme === "light" ? "ডার্ক মোড চালু করুন" : "লাইট মোড চালু করুন"}` ও মোবাইল হ্যামবার্গার বাটনে `aria-label={isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}` নিশ্চিত করা হয়েছে, (৩) `BottomNav.tsx`-এ ন্যাভ ল্যান্ডমার্কে `aria-label="মোবাইল বটম নেভিগেশন"` এবং মেনু ট্যাবে `aria-label="নেভিগেশন মেনু খুলুন"` প্রদান করা হয়েছে, (৪) `MobileNavDrawer.tsx`-এ ডায়ালগ লেবেলে `"মোবাইল নেভিগেশন মেনু"` ও ক্লোজ বাটনে `aria-label="মেনু বন্ধ করুন"` নিশ্চিত করা হয়েছে, (৫) হেডার ন্যাভ ল্যান্ডমার্কগুলোতে `"প্রধান নেভিগেশন"`, `"শপ নেভিগেশন"`, `"অ্যাডমিন নেভিগেশন"` এবং ড্রপডাউনগুলোতে `"ইউজার অ্যাকাউন্ট মেনু"`, `"পার্টনার অ্যাকাউন্ট মেনু"` যুক্ত করা হয়েছে, এবং (৬) ফিল্টার চিপ ও সার্চ ক্লিয়ার বাটনগুলোতে সার্বজনীনভাবে `"ফিল্টার মুছুন"` ও `"অনুসন্ধান মুছুন"` নিশ্চিত করা হয়েছে (WCAG 3.1.2 Language of Parts, 4.1.2 Name, Role, Value)। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+
 
 
 

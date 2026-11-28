@@ -60,7 +60,7 @@ export default function BottomNav() {
     <>
       <nav
         data-bottom-nav
-        aria-label="Mobile Bottom Navigation"
+        aria-label="মোবাইল বটম নেভিগেশন"
         className="fixed bottom-0 left-0 right-0 z-40 min-[992px]:hidden bg-background border-t border-border/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-300"
       >
         <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2 pb-[var(--safe-area-bottom,env(safe-area-inset-bottom,0px))]">
@@ -76,7 +76,7 @@ export default function BottomNav() {
             }`}
           >
             <div className="relative">
-              <Home className="h-5 w-5 stroke-[2.2]" />
+              <Home className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
               {isActive("/") && !isCardActive && !isProfileActive && (
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
@@ -98,7 +98,7 @@ export default function BottomNav() {
             }`}
           >
             <div className="relative">
-              <Building2 className="h-5 w-5 stroke-[2.2]" />
+              <Building2 className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
               {isActive("/partner-hospitals") && (
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
@@ -123,7 +123,7 @@ export default function BottomNav() {
                   : "bg-primary text-white hover:bg-primary-dark shadow-emerald-500/20"
               }`}
             >
-              <CreditCard className="h-6 w-6 stroke-[2.2]" />
+              <CreditCard className="h-6 w-6 stroke-[2.2]" aria-hidden="true" />
               <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 ring-2 ring-primary"></span>
               </span>
@@ -149,7 +149,7 @@ export default function BottomNav() {
             }`}
           >
             <div className="relative">
-              <User className="h-5 w-5 stroke-[2.2]" />
+              <User className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
               {isProfileActive && !isCardActive && (
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
@@ -163,9 +163,9 @@ export default function BottomNav() {
           <button
             onClick={handleOpenMenu}
             className="flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 text-muted-foreground hover:text-foreground touch-active transition-colors cursor-pointer"
-            aria-label="Open navigation menu"
+            aria-label="নেভিগেশন মেনু খুলুন"
           >
-            <Menu className="h-5 w-5 stroke-[2.2]" />
+            <Menu className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
             <span className="mt-1 text-xs tracking-tight">
               মেনু
             </span>

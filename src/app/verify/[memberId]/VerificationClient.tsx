@@ -101,7 +101,7 @@ export default function VerificationClient() {
                 {/* Member Details */}
                 <div className="space-y-4 text-left bg-muted/40 p-4 rounded-2xl border border-border">
                   <div>
-                    <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                    <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                       সদস্যের নাম
                     </span>
                     <p className="text-base font-bold text-secondary dark:text-white">
@@ -111,13 +111,13 @@ export default function VerificationClient() {
 
                   <div className="grid grid-cols-2 gap-4 border-t border-border/80 pt-3">
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বার আইডি
                       </span>
                       <p className="text-sm font-semibold text-primary font-mono">{member.id}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বারশিপ টাইপ
                       </span>
                       <p className="text-sm font-semibold text-secondary dark:text-white capitalize">
@@ -128,7 +128,7 @@ export default function VerificationClient() {
 
                   <div className="grid grid-cols-2 gap-4 border-t border-border/80 pt-3">
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেয়াদ উত্তীর্ণের তারিখ
                       </span>
                       <p className="text-sm font-semibold text-secondary dark:text-white font-mono">
@@ -136,7 +136,7 @@ export default function VerificationClient() {
                       </p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বারশিপ অবস্থা
                       </span>
                       <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 inline-flex items-center gap-1 mt-0.5">
@@ -188,7 +188,7 @@ export default function VerificationClient() {
               <CardContent className="p-6 md:p-8 space-y-6">
                 <div className="space-y-4 text-left bg-muted/40 p-4 rounded-2xl border border-border">
                   <div>
-                    <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                    <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                       সদস্যের নাম
                     </span>
                     <p className="text-base font-bold text-secondary dark:text-white">
@@ -197,7 +197,7 @@ export default function VerificationClient() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 border-t border-border/80 pt-3">
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বার আইডি
                       </span>
                       <p className="text-sm font-semibold text-secondary dark:text-white font-mono">
@@ -205,7 +205,7 @@ export default function VerificationClient() {
                       </p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বারশিপ টাইপ
                       </span>
                       <p className="text-sm font-semibold text-secondary dark:text-white capitalize">
@@ -215,7 +215,7 @@ export default function VerificationClient() {
                   </div>
                   <div className="grid grid-cols-2 gap-4 border-t border-border/80 pt-3">
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেম্বারশিপ অবস্থা
                       </span>
                       <p className="text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 inline-flex items-center gap-1 mt-0.5 uppercase">
@@ -223,7 +223,7 @@ export default function VerificationClient() {
                       </p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+                      <span className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
                         মেয়াদ উত্তীর্ণের তারিখ
                       </span>
                       <p className="text-xs font-bold font-mono text-secondary dark:text-white mt-0.5">

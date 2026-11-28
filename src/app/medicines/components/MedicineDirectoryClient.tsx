@@ -97,7 +97,7 @@ export function MedicineDirectoryClient({ initialMedicines }: MedicineDirectoryC
               type="button"
               onClick={clearSearch}
               className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              aria-label="Clear search"
+              aria-label="অনুসন্ধান মুছুন"
             >
               <X className="h-4 w-4" />
             </button>

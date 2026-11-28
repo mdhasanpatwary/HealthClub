@@ -71,7 +71,7 @@ export function DirectoryFilterBar({ className = "" }: DirectoryFilterBarProps =
             {searchQuery && (
               <button
                 type="button"
-                aria-label="Clear search"
+                aria-label="অনুসন্ধান মুছুন"
                 onClick={onClearSearch}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-full hover:bg-muted cursor-pointer transition-colors"
               >

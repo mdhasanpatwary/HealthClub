@@ -48,7 +48,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="User account menu"
+        aria-label="ইউজার অ্যাকাউন্ট মেনু"
         className="flex items-center gap-2 rounded-full outline-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-primary/20 shrink-0 select-none"
       >
         {user.profilePictureUrl ? (

@@ -172,21 +172,21 @@ export default async function Footer() {
             {/* Contact Pills */}
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <address className="not-italic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                 <span>মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০</span>
               </address>
               <a
                 href={`tel:${hotlineTel}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-primary/50 transition-colors font-medium"
               >
-                <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+                <Phone className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                 <span>{hotlineDisplay}</span>
               </a>
               <a
                 href={`mailto:${contact.email}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-primary/50 transition-colors"
               >
-                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                 <span>{contact.email}</span>
               </a>
             </div>
@@ -215,9 +215,9 @@ export default async function Footer() {
         <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 py-12 sm:py-16">
           {FOOTER_CATEGORIES.map((category) => (
             <div key={category.title} className="space-y-4">
-              <h3 className="text-xs font-semibold text-white/90 tracking-wider uppercase">
+              <h2 className="text-xs font-semibold text-white/90 tracking-wider uppercase">
                 {category.title}
-              </h3>
+              </h2>
               <ul role="list" className="space-y-3">
                 {category.links.map((link) => (
                   <li key={link.href}>

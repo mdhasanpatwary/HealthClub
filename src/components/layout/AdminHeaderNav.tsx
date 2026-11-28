@@ -24,7 +24,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
   if (adminRole === "shop_owner") {
     const isShopActive = pathname.startsWith("/admin/products");
     return (
-      <nav aria-label="Shop Navigation" className="hidden min-[992px]:flex items-center space-x-2">
+      <nav aria-label="শপ নেভিগেশন" className="hidden min-[992px]:flex items-center space-x-2">
         <Link
           prefetch={false}
           href="/admin/products"
@@ -57,7 +57,7 @@ export default function AdminHeaderNav({ adminRole }: AdminHeaderNavProps = {}) 
   const isDashboardActive = pathname === "/admin";
 
   return (
-    <nav aria-label="Admin Navigation" className="hidden min-[992px]:flex items-center space-x-1">
+    <nav aria-label="অ্যাডমিন নেভিগেশন" className="hidden min-[992px]:flex items-center space-x-1">
       {/* 1. Dashboard Link */}
       <Link
         prefetch={false}

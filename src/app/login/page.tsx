@@ -146,11 +146,12 @@ function LoginForm() {
                 type="text"
                 {...register("identifier")}
                 aria-invalid={Boolean(errors.identifier)}
+                aria-describedby={errors.identifier ? "login-identifier-error" : undefined}
                 placeholder="যেমন: HC-2026-XXXX বা 017XXXXXXXX"
                 className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40 text-sm"
               />
               {errors.identifier && (
-                <p className="text-xs text-destructive">{errors.identifier.message}</p>
+                <p id="login-identifier-error" role="alert" className="text-xs text-destructive">{errors.identifier.message}</p>
               )}
             </div>
 
@@ -164,11 +165,12 @@ function LoginForm() {
                 type="password"
                 {...register("password")}
                 aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? "login-password-error" : undefined}
                 placeholder="••••••••"
                 className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40 text-sm"
               />
               {errors.password && (
-                <p className="text-xs text-destructive">{errors.password.message}</p>
+                <p id="login-password-error" role="alert" className="text-xs text-destructive">{errors.password.message}</p>
               )}
               <div className="flex justify-end mt-1">
                 <Link

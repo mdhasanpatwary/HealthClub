@@ -67,9 +67,9 @@
   --secondary-foreground: #ffffff;
   --muted: #f8fafc;
   --muted-foreground: #475569;
-  --accent: #22c55e;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
+  --accent: #f0fdf4;
+  --accent-foreground: #166534;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: #e2e8f0;
   --input: #e2e8f0;
@@ -112,8 +112,8 @@
   --secondary-foreground: #f1f5f9;
   --muted: #1e293b;
   --muted-foreground: #94a3b8;
-  --accent: #16a34a;
-  --accent-foreground: #ffffff;
+  --accent: #052e16;
+  --accent-foreground: #4ade80;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #1e293b;
@@ -350,7 +350,7 @@ html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #4ade80 100%);
+  background: linear-gradient(135deg, #15803d 0%, #166534 60%, #14532d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -358,6 +358,13 @@ html.in-app-browser nav.fixed > div { padding-bottom: 0 !important; }
   box-decoration-break: clone;
   padding-block: 0.2em 0.12em;
   margin-block: -0.2em -0.12em;
+}
+
+:where(.dark) .gradient-text {
+  background: linear-gradient(135deg, #22c55e 0%, #4ade80 60%, #86efac 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Section labels */

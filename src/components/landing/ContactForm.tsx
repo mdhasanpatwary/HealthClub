@@ -110,9 +110,9 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
       <div className="lg:col-span-2 space-y-6 flex flex-col justify-between">
         <div className="space-y-6">
           <div>
-            <h3 className="font-heading text-xl font-bold text-secondary dark:text-white">
+            <h2 className="font-heading text-xl font-bold text-secondary dark:text-white">
               সরাসরি যোগাযোগ করুন
-            </h3>
+            </h2>
             <p className="text-sm text-muted-foreground mt-2">
               আমাদের কাস্টমার কেয়ার প্রতিনিধি যেকোনো তথ্যের জন্য সার্বক্ষণিক প্রস্তুত।
             </p>
@@ -204,9 +204,9 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               <div className="h-14 w-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle className="h-8 w-8" />
               </div>
-              <h4 className="text-xl font-bold text-secondary dark:text-white">
+              <h3 className="text-xl font-bold text-secondary dark:text-white">
                 বার্তা সফলভাবে পাঠানো হয়েছে!
-              </h4>
+              </h3>
               <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
                 আমরা আপনার বার্তা পেয়েছি। দ্রুততম সময়ের মধ্যে আমাদের টিম আপনার সাথে যোগাযোগ করবে।
               </p>
@@ -221,9 +221,9 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <h4 className="font-heading text-lg font-bold text-secondary dark:text-white mb-2">
+              <h3 className="font-heading text-lg font-bold text-secondary dark:text-white mb-2">
                 আমাদের বার্তা পাঠান
-              </h4>
+              </h3>
 
               <div className="space-y-1.5">
                 <label
@@ -236,10 +236,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                   id="contact-name"
                   placeholder="যেমন: মোঃ আব্দুর রহমান"
                   className="border-border bg-background"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
                   {...register("name")}
                 />
                 {errors.name && (
-                  <p className="text-xs text-destructive">{errors.name.message}</p>
+                  <p id="contact-name-error" role="alert" className="text-xs text-destructive">{errors.name.message}</p>
                 )}
               </div>
 
@@ -256,10 +258,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                     type="tel"
                     placeholder="যেমন: 018XXXXXXXX"
                     className="border-border bg-background"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? "contact-phone-error" : undefined}
                     {...register("phone")}
                   />
                   {errors.phone && (
-                    <p className="text-xs text-destructive">{errors.phone.message}</p>
+                    <p id="contact-phone-error" role="alert" className="text-xs text-destructive">{errors.phone.message}</p>
                   )}
                 </div>
 
@@ -275,10 +279,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                     type="email"
                     placeholder="যেমন: info@example.com"
                     className="border-border bg-background"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
                     {...register("email")}
                   />
                   {errors.email && (
-                    <p className="text-xs text-destructive">{errors.email.message}</p>
+                    <p id="contact-email-error" role="alert" className="text-xs text-destructive">{errors.email.message}</p>
                   )}
                 </div>
               </div>
@@ -295,10 +301,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                   rows={4}
                   placeholder="কী বিষয়ে জানতে চান বিস্তারিত লিখুন..."
                   className="w-full rounded-md border border-border bg-background p-3 text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
                   {...register("message")}
                 />
                 {errors.message && (
-                  <p className="text-xs text-destructive">{errors.message.message}</p>
+                  <p id="contact-message-error" role="alert" className="text-xs text-destructive">{errors.message.message}</p>
                 )}
               </div>
 

@@ -113,13 +113,13 @@ export default function OfflinePage() {
                   <CreditCard className="h-4 w-4 text-emerald-500" />
                   ডিজিটাল হেলথ কার্ড (অফলাইন)
                 </CardTitle>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   অফলাইনে প্রদর্শনের জন্য সংরক্ষিত
                 </p>
               </div>
               <Badge
                 variant="outline"
-                className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] font-bold shrink-0"
+                className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs font-bold shrink-0"
               >
                 <ShieldCheck className="h-3 w-3 mr-1" />
                 Cached & Valid
@@ -139,11 +139,11 @@ export default function OfflinePage() {
                 <Ambulance className="h-4 w-4 text-rose-600" />
                 জরুরি সেবা ও অ্যাম্বুলেন্স ডিরেক্টরি
               </CardTitle>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 ইন্টারনেট ছাড়াই সরাসরি কল করুন
               </p>
             </div>
-            <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-widest bg-rose-500/10 px-2 py-1 rounded-md border border-rose-500/20">
+            <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-widest bg-rose-500/10 px-2 py-1 rounded-md border border-rose-500/20">
               Direct Dial
             </span>
           </CardHeader>
@@ -151,7 +151,7 @@ export default function OfflinePage() {
             {/* National 999 */}
             <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">
+                <p className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wide">
                   জাতীয় জরুরি সেবা
                 </p>
                 <p className="text-sm font-bold text-secondary dark:text-white">
@@ -183,13 +183,13 @@ export default function OfflinePage() {
                       <p className="text-xs font-bold truncate text-secondary dark:text-white">
                         {amb.name}
                       </p>
-                      <p className="text-[10px] text-muted-foreground truncate">
+                      <p className="text-xs text-muted-foreground truncate">
                         {amb.location} • <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{amb.type}</span>
                       </p>
                     </div>
                     <a
                       href={`tel:${amb.phone}`}
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary/90 text-white text-[11px] font-semibold active:scale-95"
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-white text-xs font-semibold active:scale-95"
                     >
                       <PhoneCall className="h-3 w-3" />
                       কল করুন
@@ -215,13 +215,13 @@ export default function OfflinePage() {
                       <p className="text-xs font-bold truncate text-secondary dark:text-white">
                         {hotline.titleBn || hotline.titleEn}
                       </p>
-                      <p className="text-[10px] text-muted-foreground truncate">
+                      <p className="text-xs text-muted-foreground truncate">
                         {hotline.descriptionBn || hotline.descriptionEn}
                       </p>
                     </div>
                     <a
                       href={`tel:${hotline.phone}`}
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-secondary hover:bg-secondary/90 text-white text-[11px] font-semibold active:scale-95"
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold active:scale-95"
                     >
                       <PhoneCall className="h-3 w-3" />
                       কল করুন

@@ -126,20 +126,22 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
 
       {/* Parameter Selector (if multiple) */}
       {report.parameters.length > 1 && (
-        <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground">
+        <fieldset className="space-y-1.5 border-none p-0 m-0">
+          <legend className="text-xs font-semibold text-foreground">
             টেস্ট প্যারামিটার নির্বাচন করুন:
-          </label>
-          <div className="flex flex-wrap gap-2">
+          </legend>
+          <div role="radiogroup" aria-label="টেস্ট প্যারামিটার নির্বাচন করুন" className="flex flex-wrap gap-2">
             {report.parameters.map((param) => (
               <button
                 key={param.id}
                 type="button"
+                role="radio"
+                aria-checked={selectedParamId === param.id}
                 onClick={() => {
                   setSelectedParamId(param.id);
                   setInputValue("");
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
                   selectedParamId === param.id
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "bg-muted/80 hover:bg-muted text-muted-foreground border border-border/70"
@@ -149,17 +151,17 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
       )}
 
       {/* Demographic Profile & Value Input */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Gender / Demographic */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground">
+        <fieldset className="space-y-1.5 border-none p-0 m-0">
+          <legend className="text-xs font-semibold text-foreground">
             রোগীর ক্যাটাগরি:
-          </label>
-          <div className="grid grid-cols-3 gap-2">
+          </legend>
+          <div role="radiogroup" aria-label="রোগীর ক্যাটাগরি" className="grid grid-cols-3 gap-2">
             {(
               [
                 { id: "male", labelBn: "পুরুষ (Male)" },
@@ -170,8 +172,10 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
               <button
                 key={item.id}
                 type="button"
+                role="radio"
+                aria-checked={gender === item.id}
                 onClick={() => setGender(item.id)}
-                className={`py-2 px-2 text-center rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`py-2 px-2 text-center rounded-xl text-xs font-bold transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
                   gender === item.id
                     ? "bg-foreground text-background shadow-xs"
                     : "bg-muted/70 hover:bg-muted text-foreground border border-border/70"
@@ -181,29 +185,31 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         {/* Input Field */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-foreground flex justify-between">
+          <label htmlFor="test-report-value-input" className="text-xs font-semibold text-foreground flex justify-between cursor-pointer">
             <span>আপনার রিপোর্টের সংখ্যা মান লিখুন:</span>
             <span className="text-muted-foreground font-mono">একক: {currentParam.unit}</span>
           </label>
           <div className="relative">
             <input
+              id="test-report-value-input"
               type="number"
               step="any"
               placeholder={`যেমন: ${currentParam.normalMin ?? 5}`}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl border border-input bg-background text-foreground font-mono text-base focus:outline-none focus:ring-2 focus:ring-primary/40"
+              className="w-full h-11 px-3.5 rounded-xl border border-input bg-background text-foreground font-mono text-base focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 focus:border-primary"
             />
             {inputValue && (
               <button
                 type="button"
                 onClick={() => setInputValue("")}
-                className="absolute right-3 top-3 text-muted-foreground hover:text-foreground cursor-pointer"
+                className="absolute right-3 top-3 text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                 title="মুছে ফেলুন"
+                aria-label="মান মুছে ফেলুন"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -215,7 +221,7 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
       {/* Quick Presets (if available) */}
       {currentParam.presets && currentParam.presets.length > 0 && (
         <div className="space-y-1.5 pt-1">
-          <span className="text-[11px] text-muted-foreground font-medium">
+          <span className="text-xs text-muted-foreground font-medium">
             বা দ্রুত যাচাই করতে ক্লিক করুন:
           </span>
           <div className="flex flex-wrap gap-2">
@@ -224,7 +230,8 @@ export function TestReportExplainer({ report }: TestReportExplainerProps) {
                 key={pIdx}
                 type="button"
                 onClick={() => setInputValue(String(preset.value))}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-background hover:bg-muted border border-border/80 transition-colors cursor-pointer"
+                aria-pressed={inputValue === String(preset.value)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-background hover:bg-muted border border-border/80 transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span>{preset.labelBn}</span>
               </button>

@@ -1,12 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
-  Phone, PhoneCall, Calendar, Building2, X, Layers, Copy, Check
+  Phone, PhoneCall, Calendar, Building2, Layers, Copy, Check
 } from "lucide-react";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilityBadge";
 import { DoctorModalMemberPrompt } from "./DoctorModalMemberPrompt";
 import { trackEvent } from "@/lib/analytics";
@@ -32,16 +39,6 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
   const { isEnabled, hotline, whatsapp, resolveDialable, resolveCopy, getCopyMessage } =
     useCallRouting();
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
 
   const handleCopy = async (e: React.MouseEvent, phone: string) => {
     e.preventDefault();
@@ -93,46 +90,38 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="serial-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
-    >
-      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-card border border-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted cursor-pointer"
-          aria-label="Close modal"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        <div className="flex items-center gap-3 pr-6">
-          <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-            {isMultiChamber ? (
-              <Layers className="h-6 w-6" />
-            ) : (
-              <PhoneCall className="h-6 w-6" />
-            )}
-          </div>
-          <div className="space-y-1">
-            <h4 id="serial-modal-title" className="font-heading font-bold text-base text-foreground flex items-center gap-2">
-              <span>চেম্বার সিরিয়াল ও বুকিং</span>
-              {isMultiChamber && (
-                <span className="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
-                  {toBanglaNums(chambers.length)}টি চেম্বার
-                </span>
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent
+        showCloseButton
+        className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-card border border-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4"
+      >
+        <DialogHeader className="pr-8 text-left">
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+              {isMultiChamber ? (
+                <Layers className="h-6 w-6" />
+              ) : (
+                <PhoneCall className="h-6 w-6" />
               )}
-            </h4>
-            <p className="text-xs text-primary font-semibold">
-              {doctor.name}
-            </p>
-            <div className="pt-0.5">
-              <DoctorAvailabilityBadge doctor={doctor} size="sm" />
+            </div>
+            <div className="space-y-1">
+              <DialogTitle className="font-heading font-bold text-base text-foreground flex items-center gap-2">
+                <span>চেম্বার সিরিয়াল ও বুকিং</span>
+                {isMultiChamber && (
+                  <span className="text-[10px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
+                    {toBanglaNums(chambers.length)}টি চেম্বার
+                  </span>
+                )}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-primary font-semibold">
+                {doctor.name}
+              </DialogDescription>
+              <div className="pt-0.5">
+                <DoctorAvailabilityBadge doctor={doctor} size="sm" />
+              </div>
             </div>
           </div>
-        </div>
+        </DialogHeader>
 
         {doctor.notice && (
           <DoctorNoticeBanner notice={doctor.notice} />
@@ -465,7 +454,7 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
         >
           বন্ধ করুন
         </Button>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

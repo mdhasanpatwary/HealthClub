@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { submitReviewAction } from "@/app/actions/reviewActions";
 import { Review } from "@/services/db";
+import { toBanglaNums } from "@/lib/utils";
 
 const formSchema = z.object({
   rating: z.number().int().min(1, "অনুগ্রহ করে কমপক্ষে ১টি স্টার রেটিং নির্বাচন করুন").max(5),
@@ -127,27 +128,36 @@ function ReviewFormContent({
 
       <form onSubmit={handleSubmit} className="space-y-4 pt-2">
         {/* Star Selector */}
-        <div className="space-y-2">
-          <label className="text-xs font-semibold text-foreground block">
+        <fieldset className="space-y-2 border-none p-0 m-0">
+          <legend className="text-xs font-semibold text-foreground block">
             আপনার রেটিং <span className="text-destructive">*</span>
-          </label>
+          </legend>
 
-          <div className="p-3 rounded-2xl bg-muted/40 border border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div
+            role="radiogroup"
+            aria-label="আপনার রেটিং নির্বাচন করুন"
+            aria-required="true"
+            aria-describedby={errors.rating ? "rating-error" : undefined}
+            className="p-3 rounded-2xl bg-muted/40 border border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          >
             <div className="flex items-center gap-1 sm:gap-2">
               {[1, 2, 3, 4, 5].map((star) => {
                 const isFilled = star <= currentDisplayRating;
+                const isSelected = rating === star;
                 return (
                   <button
                     key={star}
                     type="button"
+                    role="radio"
+                    aria-checked={isSelected}
                     onMouseEnter={() => setHoveredStar(star)}
                     onMouseLeave={() => setHoveredStar(null)}
                     onClick={() => {
                       setRating(star);
                       setErrors((prev) => ({ ...prev, rating: undefined }));
                     }}
-                    className="p-1 sm:p-1.5 rounded-xl hover:bg-amber-500/15 transition-transform active:scale-90 focus:outline-none cursor-pointer"
-                    aria-label={`Rate ${star} star`}
+                    className="p-1 sm:p-1.5 rounded-xl hover:bg-amber-500/15 transition-transform active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                    aria-label={`${toBanglaNums(star)} স্টার`}
                   >
                     <Star
                       className={`h-6 w-6 sm:h-7 sm:w-7 transition-all duration-150 ${
@@ -167,17 +177,17 @@ function ReviewFormContent({
           </div>
 
           {errors.rating && (
-            <p className="text-xs text-destructive flex items-center gap-1 mt-1">
+            <p id="rating-error" role="alert" className="text-xs text-destructive flex items-center gap-1 mt-1">
               <AlertCircle className="h-3 w-3" />
               <span>{errors.rating}</span>
             </p>
           )}
-        </div>
+        </fieldset>
 
         {/* Comment Textarea */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-foreground">
+            <label htmlFor="review-comment-field" className="text-xs font-semibold text-foreground cursor-pointer">
               চিকিৎসা সেবার অভিজ্ঞতা (ঐচ্ছিক)
             </label>
             <span className="text-[11px] text-muted-foreground font-mono">
@@ -186,18 +196,21 @@ function ReviewFormContent({
           </div>
 
           <Textarea
+            id="review-comment-field"
             value={comment}
             onChange={(e) => {
               setComment(e.target.value);
               setErrors((prev) => ({ ...prev, comment: undefined }));
             }}
+            aria-invalid={Boolean(errors.comment)}
+            aria-describedby={errors.comment ? "comment-error" : undefined}
             placeholder="ডাক্তার, নার্স, পরিবেশ ও ডিসকাউন্ট সুবিধা নিয়ে আপনার অভিজ্ঞতা শেয়ার করুন..."
             rows={4}
             className="bg-background text-xs sm:text-sm rounded-xl resize-none shadow-2xs"
           />
 
           {errors.comment && (
-            <p className="text-xs text-destructive flex items-center gap-1 mt-1">
+            <p id="comment-error" role="alert" className="text-xs text-destructive flex items-center gap-1 mt-1">
               <AlertCircle className="h-3 w-3" />
               <span>{errors.comment}</span>
             </p>

@@ -16,20 +16,20 @@ export function MedicineCard({ medicine }: MedicineCardProps) {
         <div className="flex items-center justify-between gap-2 mb-3">
           <Badge
             variant="outline"
-            className="text-[11px] font-medium border-primary/30 text-primary bg-primary/5"
+            className="text-xs font-medium border-primary/30 text-primary bg-primary/5"
           >
             {medicine.categoryNameBn}
           </Badge>
           <div className="flex items-center gap-1.5">
             <Badge
               variant={medicine.prescriptionRequired ? "destructive" : "secondary"}
-              className="text-[11px] font-medium"
+              className="text-xs font-medium"
             >
               {medicine.prescriptionRequired ? "প্রেসক্রিপশন (Rx)" : "ওটিসি (OTC)"}
             </Badge>
             <Badge
               variant="outline"
-              className="text-[10px] text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700"
+              className="text-xs text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700"
             >
               FDA {medicine.pregnancyCategory}
             </Badge>
@@ -53,20 +53,20 @@ export function MedicineCard({ medicine }: MedicineCardProps) {
 
         {/* Familiar Bangladesh Brands */}
         <div className="mb-2.5">
-          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
             পরিচিত ব্র্যান্ড:
           </p>
           <div className="flex flex-wrap gap-1">
             {medicine.brandNamesBn.slice(0, 4).map((brand, idx) => (
               <span
                 key={idx}
-                className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
+                className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
               >
                 {brand}
               </span>
             ))}
             {medicine.brandNamesBn.length > 4 && (
-              <span className="text-[10px] px-1.5 py-0.5 text-slate-500 dark:text-slate-400">
+              <span className="text-xs px-1.5 py-0.5 text-slate-500 dark:text-slate-400">
                 +{medicine.brandNamesBn.length - 4}টি
               </span>
             )}
@@ -76,7 +76,7 @@ export function MedicineCard({ medicine }: MedicineCardProps) {
         {/* Food Timing Indicator */}
         {medicine.foodTimingBn && (
           <div className="mb-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg border border-emerald-500/20">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg border border-emerald-500/20">
               <Utensils className="h-3 w-3 shrink-0" />
               <span className="line-clamp-1">{medicine.foodTimingBn}</span>
             </span>

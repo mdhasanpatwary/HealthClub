@@ -62,6 +62,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
+            aria-label="ডায়ালগ বন্ধ করুন"
             render={
               <Button
                 variant="ghost"
@@ -70,9 +71,8 @@ function DialogContent({
               />
             }
           >
-            <XIcon
-            />
-            <span className="sr-only">Close</span>
+            <XIcon />
+            <span className="sr-only">ডায়ালগ বন্ধ করুন</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>

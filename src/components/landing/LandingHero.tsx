@@ -39,7 +39,7 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
           {/* Left Content Column */}
           <div className="space-y-4 sm:space-y-7 lg:col-span-7 text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 shadow-sm">
-              <Heart className="h-3.5 w-3.5 fill-primary" />
+              <Heart className="h-3.5 w-3.5 fill-primary" aria-hidden="true" />
               ফেনী সদর ডিজিটাল স্বাস্থ্য ও মেডিকেল সেবা
             </span>
 
@@ -83,21 +83,21 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
             {/* Feature Highlights (distinct from Stats grid below) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 border-t border-border/80 text-left">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                 <span className="text-xs font-bold text-secondary dark:text-white">
                   ১০০% ফ্রি মেম্বারশিপ
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                 <span className="text-xs font-bold text-secondary dark:text-white">
                   তাৎক্ষণিক ডিজিটাল যাচাই
                 </span>
               </div>
 
               <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                 <span className="text-xs font-bold text-secondary dark:text-white">
                   প্রিমিয়ামে ১৫-৩০% ছাড় ও প্রায়োরিটি
                 </span>

@@ -2,9 +2,16 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
 import { Partner, parsePartnerGallery } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 interface HospitalGalleryModalProps {
   partner: Partner;
@@ -74,7 +81,6 @@ export default function HospitalGalleryModal({
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") {
         setCurrentIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
       }
@@ -84,44 +90,32 @@ export default function HospitalGalleryModal({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose, images.length]);
-
-  if (!isOpen) return null;
+  }, [isOpen, images.length]);
 
   const currentImg = images[currentIndex] || images[0];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="gallery-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200"
-    >
-      <div className="relative w-full max-w-4xl bg-card/90 border border-border/80 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 flex flex-col max-h-[92vh]">
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent
+        showCloseButton
+        className="w-full max-w-4xl bg-card border border-border/80 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 flex flex-col max-h-[92vh]"
+      >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/60 pb-3">
+        <DialogHeader className="border-b border-border/60 pb-3 pr-8 text-left">
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
               <ImageIcon className="h-4 w-4" />
             </div>
             <div>
-              <h3 id="gallery-modal-title" className="text-xs sm:text-sm font-bold text-foreground font-heading">
+              <DialogTitle className="text-xs sm:text-sm font-bold text-foreground font-heading">
                 {partner.name} - ছবি গ্যালারি
-              </h3>
-              <p className="text-[10px] text-muted-foreground font-mono">
+              </DialogTitle>
+              <DialogDescription className="text-[10px] text-muted-foreground font-mono mt-0.5">
                 {toBanglaNums(currentIndex + 1)} / {toBanglaNums(images.length)}
-              </p>
+              </DialogDescription>
             </div>
           </div>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted cursor-pointer transition-colors"
-            aria-label="গ্যালারি বন্ধ করুন"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        </DialogHeader>
 
         {/* Main Image Stage */}
         <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-black/40 border border-border/40 flex items-center justify-center">
@@ -135,16 +129,18 @@ export default function HospitalGalleryModal({
 
           {/* Prev / Next Buttons */}
           <button
+            type="button"
             onClick={() => setCurrentIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1))}
-            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg cursor-pointer transition-all hover:scale-105"
+            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg cursor-pointer transition-all hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="আগের ছবি"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
           <button
+            type="button"
             onClick={() => setCurrentIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0))}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg cursor-pointer transition-all hover:scale-105"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white shadow-lg cursor-pointer transition-all hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="পরের ছবি"
           >
             <ChevronRight className="h-5 w-5" />
@@ -157,12 +153,16 @@ export default function HospitalGalleryModal({
         </div>
 
         {/* Thumbnails Row */}
-        <div className="flex items-center justify-center gap-2 overflow-x-auto py-1">
+        <div className="flex items-center justify-center gap-2 overflow-x-auto py-1" role="tablist" aria-label="ছবি গ্যালারি থাম্বনেইল তালিকা">
           {images.map((img, idx) => (
             <button
               key={idx}
+              type="button"
+              role="tab"
+              aria-selected={currentIndex === idx}
+              aria-label={`${partner.name} ছবি ${toBanglaNums(idx + 1)}`}
               onClick={() => setCurrentIndex(idx)}
-              className={`relative h-14 w-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
+              className={`relative h-14 w-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
                 currentIndex === idx
                   ? "border-primary scale-105 shadow-md ring-2 ring-primary/30"
                   : "border-border/60 opacity-60 hover:opacity-100"
@@ -178,7 +178,7 @@ export default function HospitalGalleryModal({
             </button>
           ))}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
