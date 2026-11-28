@@ -7,6 +7,7 @@ import { Calculator, Stethoscope, ArrowRight, FlaskConical } from "lucide-react"
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
 export const dynamic = "force-static";
@@ -15,9 +16,7 @@ export const revalidate = false; // Pure static SSG (zero ISR writes)
 export const metadata: Metadata = {
   title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর | Health Tools & Calculators",
   description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools`),
   openGraph: {
     title: "ফ্রি স্বাস্থ্য ক্যালকুলেটর | Health Tools & Calculators",
     description: "স্বাস্থ্য ক্যালকুলেটর (Health Tools & Calculators): বিএমআই, রক্তচাপ, ক্যালোরি, পানির চাহিদা ও গর্ভকালীন ডেলিভারি তারিখ (EDD) সহজে হিসাব করার ডিজিটাল টুলস।",

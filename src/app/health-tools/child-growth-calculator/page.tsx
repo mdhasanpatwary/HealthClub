@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import ChildGrowthCalculator from "@/components/tools/ChildGrowthCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -24,9 +25,7 @@ export const metadata: Metadata = {
   title: "শিশুর বৃদ্ধি ক্যালকুলেটর | Child Growth Calculator",
   description:
     "শিশুর আদর্শ ওজন ক্যালকুলেটর (Child Growth Calculator): বিশ্ব স্বাস্থ্য সংস্থার (WHO) স্ট্যান্ডার্ড অনুযায়ী ০-৫ বছর বয়সী শিশুর বয়স ও ওজন যাচাই করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/child-growth-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/child-growth-calculator`),
   openGraph: {
     title: "শিশুর বৃদ্ধি ক্যালকুলেটর | Child Growth Calculator",
     description:

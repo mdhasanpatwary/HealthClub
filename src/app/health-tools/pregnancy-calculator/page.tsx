@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { PregnancyCalculator } from "../components/PregnancyCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -24,9 +25,7 @@ export const metadata: Metadata = {
   title: "গর্ভকালীন ডেট ক্যালকুলেটর | Pregnancy Calculator",
   description:
     "প্রেগন্যান্সি ক্যালকুলেটর (Pregnancy Due Date Calculator): শেষ মাসিকের তারিখ দিয়ে প্রসবের সম্ভাব্য তারিখ (EDD) ও গর্ভকালীন সপ্তাহ হিসাবের নির্ভুল গাইড।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/pregnancy-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/pregnancy-calculator`),
   openGraph: {
     title: "গর্ভকালীন ডেট ক্যালকুলেটর | Pregnancy Calculator",
     description:

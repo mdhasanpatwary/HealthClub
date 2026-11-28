@@ -9,14 +9,17 @@ interface DepartmentSeoHeroProps {
   seoConfig: DepartmentSeoConfig;
   matchingDoctorsCount: number;
   onReset?: () => void;
+  headingLevel?: "h1" | "h2";
 }
 
 export default function DepartmentSeoHero({
   seoConfig,
   matchingDoctorsCount,
   onReset,
+  headingLevel = "h2",
 }: DepartmentSeoHeroProps) {
   const Icon = DEPT_ICONS[seoConfig.id] || Stethoscope;
+  const HeadingTag = headingLevel;
 
   const badgeText = seoConfig.heroBadgeBn || seoConfig.heroBadgeEn;
   const headline = seoConfig.heroHeadlineBn || seoConfig.heroHeadlineEn;
@@ -58,12 +61,12 @@ export default function DepartmentSeoHero({
 
         {/* Headline & Description */}
         <div className="space-y-2 max-w-4xl">
-          <h1
+          <HeadingTag
             id="dept-seo-heading"
             className="font-heading text-xl sm:text-3xl md:text-4xl font-bold text-secondary dark:text-white tracking-tight leading-tight"
           >
             {headline}
-          </h1>
+          </HeadingTag>
           <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
             {description}
           </p>

@@ -7,7 +7,9 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
+import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
 import { Sparkles, ShieldCheck, Tag, Pill, MapPin, PlusCircle, ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { generatePartnerHospitalsHubJsonLd } from "./utils/hospitalJsonLd";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 
@@ -15,8 +17,9 @@ export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on partner updates)
 
 const PAGE_TITLE = "ফেনী হাসপাতাল তালিকা ২০২৬ | Feni Hospital List [১০-৩০% ছাড়]";
-const OG_TITLE = "ফেনী হাসপাতাল তালিকা ২০২৬ | Feni Hospital List [১০-৩০% ছাড়]";
-const PAGE_DESC = "ফেনী হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা (Feni Hospital & Diagnostic Center List): ফেনী সদরের পার্টনার হাসপাতাল, ল্যাব ও ফার্মেসিতে পান ১০-৩০% মেম্বার ছাড়।";
+const OG_TITLE = PAGE_TITLE;
+const RAW_DESC = "ফেনী হাসপাতাল ও ডায়াগনস্টিক তালিকা (Feni Hospital List): ফেনী সদরের পার্টনার হাসপাতাল, ল্যাব ও ক্লিনিকে টেস্টে পান ১০-৩০% মেম্বার ছাড়। হটলাইন: ০১৮৮৬৭৬৩৮৪৯।";
+const PAGE_DESC = fitMetaDescription(RAW_DESC, 140, 155);
 
 export async function generateMetadata() {
   const pageTitle = PAGE_TITLE;
@@ -107,46 +110,55 @@ export default async function PartnerHospitalsPage() {
       <JsonLd data={jsonLdData} />
       
       {/* Hero Header Section */}
-      <header className="relative overflow-hidden border-b border-border/40 bg-linear-to-b from-primary/5 via-background to-background py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20 shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>ফেনী হেলথকেয়ার নেটওয়ার্ক ও ডিসকাউন্ট</span>
-          </div>
+      <header className="relative overflow-hidden border-b border-border/40 bg-linear-to-b from-primary/5 via-background to-background py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+          {/* Breadcrumbs Navigation */}
+          <Breadcrumbs
+            items={[
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার", labelEn: "Partner Hospitals & Diagnostics Feni" },
+            ]}
+          />
 
-          {/* Heading */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
-            পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা{" "}
-            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
-              (Feni Hospital & Diagnostic Center List)
-            </span>
-          </h1>
+          <div className="text-center space-y-4">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20 shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>ফেনী হেলথকেয়ার নেটওয়ার্ক ও ডিসকাউন্ট</span>
+            </div>
 
-          {/* Subtitle */}
-          <p className="mx-auto max-w-2xl text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
-            ফেনী সদর, মহিপাল ও সকল উপজেলার ভেরিফাইড বেসরকারি হাসপাতাল, ডায়াগনস্টিক সেন্টার, প্যাথলজি ল্যাব ও মডেল ফার্মেসির বিস্তারিত তালিকা। হেলথ ক্লাব মেম্বার কার্ডে পান ১০% থেকে ৩০% নিশ্চিত ছাড়।
-          </p>
+            {/* Heading */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
+              পার্টনার হাসপাতাল ও ডায়াগনস্টিক সেন্টার তালিকা{" "}
+              <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+                (Feni Hospital & Diagnostic Center List)
+              </span>
+            </h1>
 
-          {/* Quick Highlight Feature Badges */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
-              <Tag className="h-3.5 w-3.5 text-primary" />
-              ১০% - ৩০% নিশ্চিত ছাড়
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              প্যাথলজি ও ডিজিটাল স্ক্যান
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
-              <Pill className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-              মডেল ফার্মেসি নেটওয়ার্ক
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
-              <MapPin className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-              ফেনীর ৬টি উপজেলা কভারেজ
-            </span>
+            {/* Subtitle */}
+            <p className="mx-auto max-w-2xl text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
+              ফেনী সদর ও মহিপালের ভেরিফাইড বেসরকারি পার্টনার হাসপাতাল, ডায়াগনস্টিক সেন্টার, প্যাথলজি ল্যাব ও মডেল ফার্মেসির বিস্তারিত তালিকা। হেলথ ক্লাব মেম্বার কার্ডে পান ১০% থেকে ৩০% নিশ্চিত ছাড়।
+            </p>
+
+            {/* Quick Highlight Feature Badges */}
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <Tag className="h-3.5 w-3.5 text-primary" />
+                ১০% - ৩০% নিশ্চিত ছাড়
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                প্যাথলজি ও ডিজিটাল স্ক্যান
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <Pill className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                মডেল ফার্মেসি নেটওয়ার্ক
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <MapPin className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                ফেনী সদর ও মহিপাল
+              </span>
+            </div>
           </div>
 
           {/* Prominent Partner Onboarding CTA Button */}

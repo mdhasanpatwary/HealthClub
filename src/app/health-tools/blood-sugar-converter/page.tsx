@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import BloodSugarConverter from "@/components/tools/BloodSugarConverter";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -25,9 +26,7 @@ export const metadata: Metadata = {
   title: "ব্লাড সুগার কনভার্টার | Blood Sugar Unit Converter",
   description:
     "ব্লাড সুগার কনভার্টার (Blood Sugar Converter): রক্তের শর্করার মান সহজে mmol/L থেকে mg/dL এবং HbA1c থেকে গড় শর্করায় (eAG) রূপান্তর করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/blood-sugar-converter`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/blood-sugar-converter`),
   openGraph: {
     title: "ব্লাড সুগার কনভার্টার | Blood Sugar Unit Converter",
     description:

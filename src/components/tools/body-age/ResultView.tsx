@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -139,12 +140,12 @@ export default function ResultView({ result, onReset }: ResultViewProps) {
           {/* Top Brand Header with Official Logo */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-800 relative z-10">
             <div className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/member-card-logo.webp"
-                alt="Health Club Feni"
+                alt="Health Club Feni Logo"
+                width={36}
+                height={36}
                 className="w-9 h-9 object-contain drop-shadow-[0_2px_8px_rgba(34,197,94,0.4)]"
-                crossOrigin="anonymous"
               />
               <div>
                 <span className="text-xs font-black tracking-wider text-emerald-400 block uppercase">

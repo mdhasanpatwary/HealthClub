@@ -37,7 +37,7 @@ export const DISCOVER_ROBOTS_METADATA: NonNullable<Metadata["robots"]> = {
  */
 export function formatAbsoluteImageUrl(imageUrl?: string | null): string {
   if (!imageUrl) {
-    return `${SITE_URL}/opengraph-image.png`;
+    return `${SITE_URL}/og-image.png`;
   }
   if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
     return imageUrl;

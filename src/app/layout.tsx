@@ -26,7 +26,7 @@ const notoSansBengali = Noto_Sans_Bengali({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "হেলথ ক্লাব ফেনী - স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী | Health Club Feni",
+    default: "হেলথ ক্লাব ফেনী | স্বাস্থ্যসেবা হোক সহজ ও সাশ্রয়ী",
     template: "%s",
   },
   description: "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।",
@@ -135,7 +135,7 @@ export const metadata: Metadata = {
     "ICBM": "23.0159, 91.3976",
   },
   openGraph: {
-    title: "হেলথ ক্লাব ফেনী - স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী | Health Club Feni",
+    title: "হেলথ ক্লাব ফেনী | স্বাস্থ্যসেবা হোক সহজ ও সাশ্রয়ী",
     description: "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।",
     url: SITE_URL,
     siteName: "Health Club Feni (হেলথ ক্লাব)",
@@ -144,7 +144,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "হেলথ ক্লাব ফেনী - স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী | Health Club Feni",
+    title: "হেলথ ক্লাব ফেনী | স্বাস্থ্যসেবা হোক সহজ ও সাশ্রয়ী",
     description: "Health Club Feni (হেলথ ক্লাব): ফেনী সদর ও সেরা পার্টনার হাসপাতাল, ডায়াগনস্টিক ল্যাব টেস্ট এবং বিশেষজ্ঞ ডাক্তার সিরিয়ালে পান ১০-৩০% মেম্বার ছাড়।",
     images: DEFAULT_TWITTER_IMAGES,
   },
@@ -184,6 +184,7 @@ export default async function RootLayout({
       "url": SITE_URL,
       "logo": `${SITE_URL}/images/member-card-logo.webp`,
       "image": `${SITE_URL}/og-image.png`,
+      "publishingPrinciples": `${SITE_URL}/editorial-policy`,
       "description": "Health Club Feni (হেলথ ক্লাব) ফেনীর ডিজিটাল স্বাস্থ্যসেবা ও চিকিৎসা ডিসকাউন্ট প্ল্যাটফর্ম। বিশেষজ্ঞ ডাক্তার সিরিয়াল, অ্যাম্বুলেন্স এবং পার্টনার হাসপাতালে ১০-৩০% মেম্বার ছাড়।",
       "disambiguatingDescription": "Health Club Feni (healthclubfeni.com) is a digital healthcare membership platform, doctor directory, and medical discount network based in Feni Sadar, Bangladesh. It is strictly a medical/healthcare services organization and NOT an athletic gym, fitness center, or sports workout club.",
       "knowsAbout": [
@@ -237,7 +238,7 @@ export default async function RootLayout({
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "SSK Road, Feni Sadar",
-        "addressLocality": "Feni",
+        "addressLocality": "Feni Sadar",
         "addressRegion": "Chittagong Division",
         "postalCode": "3900",
         "addressCountry": "BD"
@@ -280,7 +281,7 @@ export default async function RootLayout({
         "telephone": formattedTel,
         "contactType": "customer service",
         "areaServed": "BD",
-        "availableLanguage": ["Bengali"]
+        "availableLanguage": ["Bengali", "English"]
       }
     },
 

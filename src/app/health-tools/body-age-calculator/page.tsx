@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import BodyAgeCalculator from "@/components/tools/BodyAgeCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -23,9 +24,7 @@ export const metadata: Metadata = {
   title: "বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni",
   description:
     "বডি বয়স ক্যালকুলেটর (Lifestyle Body Age Quiz): আপনার আসল বয়স বনাম অভ্যাসের শরীরের বয়স জেনে নিন। ১ মিনিটের মজার টেস্ট দিয়ে ফটো কার্ড ডাউনলোড করে বন্ধুদের সাথে শেয়ার করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/body-age-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/body-age-calculator`),
   openGraph: {
     title: "বডি বয়স ক্যালকুলেটর | Body Age Calculator Feni",
     description:

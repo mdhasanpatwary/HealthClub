@@ -78,6 +78,7 @@ export default function DoctorDirectory(props: DoctorDirectoryProps) {
             seoConfig={deptSeo}
             matchingDoctorsCount={filteredDoctors.length}
             onReset={() => handleDeptChange("all")}
+            headingLevel="h2"
           />
         )}
 

@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { BpDiabetesEvaluator } from "../components/BpDiabetesEvaluator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -21,9 +22,7 @@ export const metadata: Metadata = {
   title: "রক্তচাপ ও সুগার মূল্যায়ন | BP & Sugar Evaluator",
   description:
     "রক্তচাপ ও ডায়াবেটিস মূল্যায়ন (Blood Pressure & Diabetes Evaluator): সিস্টোলিক, ডায়াস্টোলিক ও সুগার রিডিং লিখে আন্তর্জাতিক চার্ট অনুযায়ী ঝুঁকি যাচাই করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/blood-pressure-evaluator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/blood-pressure-evaluator`),
   openGraph: {
     title: "রক্তচাপ ও সুগার মূল্যায়ন | BP & Sugar Evaluator",
     description:

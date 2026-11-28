@@ -23,13 +23,18 @@ import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
+import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on emergency updates)
 
 export async function generateMetadata() {
-  const title = "ফেনী জরুরি স্বাস্থ্য সেবা | 24/7 Emergency Services Feni";
-  const description = "ফেনী জরুরি স্বাস্থ্য সেবা (Emergency Services in Feni): রক্তদাতা, ২৪/৭ অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার ও সদর হাসপাতাল জরুরি বিভাগের সরাসরি হটলাইন।";
+  const title = "ফেনী জরুরি স্বাস্থ্য সেবা | 24/7 Emergency Feni";
+  const description = fitMetaDescription(
+    "ফেনী জরুরি স্বাস্থ্য সেবা (Emergency Services in Feni): রক্তদাতা, ২৪/৭ অ্যাম্বুলেন্স, অক্সিজেন সিলিন্ডার ও সদর হাসপাতাল জরুরি বিভাগের সরাসরি হটলাইন।",
+    140,
+    155
+  );
   const canonicalUrl = `${SITE_URL}/emergency`;
 
   return {

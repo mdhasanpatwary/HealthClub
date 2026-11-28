@@ -26,10 +26,14 @@ const DISALLOWED_PATHS = [
   "/verify/*",
   "/profile",
   "/profile/*",
-  "/login/admin",
-  "/login/partner",
+  "/login",
+  "/login/*",
+  "/register",
+  "/register/*",
   "/forgot-password",
   "/forgot-password/*",
+  "/offline",
+  "/offline/*",
 ];
 
 const ALLOWED_PATHS = [
@@ -46,7 +50,6 @@ const ALLOWED_PATHS = [
   "/llms.txt",
   "/llms-full.txt",
   "/feed.xml",
-  "/rss.xml",
   "/_next/*",
   "/images/*",
   "/favicon.ico",

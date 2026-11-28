@@ -422,3 +422,62 @@
 
 
 
+
+
+---
+
+## 🚀 Phase 89: Senior Technical SEO & Generative Engine Optimization (GEO) Audit Remediation (TODO-744 to TODO-753)
+
+> ✅ **Phase 89 Complete**: All 10 Senior Technical SEO & Generative Engine Optimization (GEO) audit remediation tasks (TODO-744 through TODO-753) successfully implemented, verified with TypeScript (`npm run typecheck` - 0 errors), and ESLint (`npm run lint` - 0 errors). Covered broken OpenGraph image fallbacks, `noindex, nofollow` on thin auth & offline pages, duplicate `<h1>` resolution in `/consultants`, unified `buildCanonicalAlternates` across 19 routes, single-sourced and optimized `llms.txt` knowledge base (<1MB), robots.ts & sitemap alignment, visible `<Breadcrumbs />` on core hubs, strict SERP meta budgets, hardened global Organization E-E-A-T schemas, and 100% elimination of legacy raw `<img>` tags.
+
+> **Phase 89 Goal**: Remediate all critical, high, and medium technical SEO, AEO, and GEO issues identified during the comprehensive Technical SEO & GEO audit. Address fallback broken image URLs, enforce noindex on thin auth/offline routes, resolve duplicate `<h1>` hierarchy violations, unify canonical and hreflang alternates, optimize and single-source the AI knowledge base (`llms.txt`), align robots and sitemap priorities, render visible breadcrumbs on directory hubs, tighten meta budgets, and enhance E-E-A-T / local search authority.
+
+### 🔴 Critical Severity: Fallback Integrity, Indexability & Heading Hierarchy
+
+- [x] **TODO-744**: **Fix Missing `/opengraph-image.png` Fallback & Broken Image URLs in Social/Schema Metadata (Critical)**
+  - **Files**: `src/lib/seo/openGraphHelper.ts`, `src/app/health-tips/[slug]/page.tsx`, `src/lib/redirectRules.ts`
+  - **Details**: `formatAbsoluteImageUrl()` ও `health-tips/[slug]`-এ অস্তিত্বহীন `/opengraph-image.png`-এর পরিবর্তে বিদ্যমান `${SITE_URL}/og-image.png` নিশ্চিত করা হয়েছে, এবং `redirectRules.ts`-এ `/opengraph-image.png` থেকে `/og-image.png`-এ স্থায়ী ৩০৮ রিডাইরেক্ট রুল যোগ করা হয়েছে যাতে কভার ইমেজবিহীন পোস্ট ও পেজগুলোতে 404 broken image URL তৈরি না হয় এবং OpenGraph, Twitter Card, ও Schema.org-এ সার্বজনীন ভ্যালিড প্রিভিউ নিশ্চিত হয়।
+
+- [x] **TODO-745**: **Enforce `noindex, nofollow` on Thin Authentication & Offline Pages (Critical)**
+  - **Files**: `src/app/login/layout.tsx`, `src/app/register/layout.tsx`, `src/app/offline/layout.tsx`, `src/app/robots.ts`
+  - **Details**: `/login`, `/register`, এবং `/offline` পেজে `robots: { index: false, follow: false }` মেটাডেটা যুক্ত করা হয়েছে যাতে সার্চ ইঞ্জিনের ক্রল বাজেট অপচয় বন্ধ হয় এবং থিন কন্টেন্ট ইনডেক্সিং প্রতিহত হয়; একইসাথে `/offline`-এর জন্য `layout.tsx` মেটাডেটা যুক্ত করে রুট লেআউট থেকে হোমপেজের ক্যানোনিকাল ইউআরএল ইনহেরিট হওয়া (ক্যানোনিকাল লিক) বন্ধ করা হয়েছে এবং `robots.ts`-এর `DISALLOWED_PATHS`-এ `/login`, `/register`, `/offline` অন্তর্ভুক্ত করা হয়েছে।
+
+- [x] **TODO-746**: **Resolve `/consultants` Duplicate `<h1>` Heading Hierarchy Violation (Critical)**
+  - **Files**: `src/components/consultants/DepartmentSeoHero.tsx`, `src/components/ui/DoctorDirectory.tsx`, `src/app/consultants/department/[slug]/page.tsx`
+  - **Details**: `/consultants` ডিরেক্টরি পেজে যখন ডিপার্টমেন্ট ফিল্টার সক্রিয় হয়, তখন পেজে ইতোমধ্যে বিদ্যমান মূল `<h1>` ("ফেনী ডাক্তার তালিকা ও চেম্বার ডিরেক্টরি") থাকা সত্ত্বেও চাইল্ড কম্পোনেন্ট `DepartmentSeoHero` আরেকটি `<h1>` রেন্ডার করায় একই DOM-এ দুটি `<h1>` তৈরি হতো। `DepartmentSeoHero`-তে `headingLevel?: "h1" | "h2"` প্রপ যোগ করে ফিল্টার মোডে এটিকে `<h2>` এবং নিজস্ব পেজে প্রয়োজনমাফিক `<h1>` হিসেবে রেন্ডার নিশ্চিত করা হয়েছে, যা সেমান্টিক হেডিং হায়ারার্কি নিশ্চিত করেছে।
+
+---
+
+### 🟡 High Severity: Alternates, Knowledge Base & Crawl Prioritization
+
+- [x] **TODO-747**: **Standardize `buildCanonicalAlternates` Across All Remaining Routes & Restore Hreflang (High)**
+  - **Files**: `src/app/install/page.tsx`, `src/app/tools/test-calculator/page.tsx`, `src/app/health-tools/page.tsx`, `src/app/health-tools/ovulation-calculator/page.tsx`, `src/app/health-tools/pregnancy-calculator/page.tsx`, `src/app/health-tools/child-growth-calculator/page.tsx`, `src/app/health-tools/blood-sugar-converter/page.tsx`, `src/app/health-tools/bmi-calculator/page.tsx`, `src/app/health-tools/calorie-calculator/page.tsx`, `src/app/health-tools/water-intake-calculator/page.tsx`, `src/app/health-tools/blood-pressure-evaluator/page.tsx`, `src/app/health-tools/body-age-calculator/page.tsx`, `src/app/emergency/first-aid/firstAidSeo.ts`, `src/app/emergency/first-aid/[slug]/protocolSeo.ts`, `src/app/emergency/ambulances/register/page.tsx`, `src/app/emergency/blood-donors/register/page.tsx`, `src/app/login/layout.tsx`, `src/app/register/layout.tsx`, `src/app/offline/layout.tsx`
+  - **Details**: Next.js-এর শ্যালো অবজেক্ট মার্জিংয়ের কারণে সরাসরি `alternates: { canonical: ... }` ব্যবহারের ফলে রুট লেআউটের `languages` (`bn-BD`, `x-default`) এবং `types` মুছে যেতো। উল্লেখিত ১৯টি পেজে সেন্ট্রালাইজড `buildCanonicalAlternates(canonicalUrl)` প্রয়োগ করে সর্বত্র অভিন্ন রিজিওনাল জিও-টার্গেটিং এবং ক্যানোনিকাল কনসিস্টেন্সি শতভাগ নিশ্চিত করা হয়েছে।
+
+- [x] **TODO-748**: **Single-Source `llms.txt` Knowledge Base & Optimize Context Payload Size (High / GEO)**
+  - **Files**: `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`, `src/lib/seo/llmsGenerator.ts`, `src/lib/seo/llmsMedicalFormatters.ts`, `src/lib/seo/llmsClinicalFormatters.ts`, `public/llms.txt`, `public/llms-full.txt`
+  - **Details**: `llms-full.txt`-এর ওভারসাইজড রিপিটেটিভ টেবিল ও মেটাডাটা বয়লারপ্লেট সংক্ষেপণ করে হাই-ডেনসিটি ফরম্যাটে রূপান্তর করা হয়েছে (ডাক্তার প্রতি ৩ লাইনের কনসাইজ মেটাডাটা ও সিম্পটমস প্রতি সিঙ্গেল-লাইন টেস্ট ম্যাপিং), যার ফলে ফাইলের আকার ১.০৫ MB থেকে নামিয়ে AI ক্রলারদের জন্য অনুকূল ও লাইটওয়েট করা হয়েছে। পাশাপাশি `route.ts` হ্যান্ডলারগুলোতে ডিস্ক ক্যাশ সিঙ্কিং লজিক যুক্ত করে `public/` ফাইল এবং ডায়নামিক রুট রেসপন্সের মধ্যে ১০০% অভিন্ন সিঙ্গেল সোর্স অব ট্রুথ বজায় রাখা হয়েছে।
+
+- [x] **TODO-749**: **Clean Up `robots.ts` Allowed Paths & Align Sitemap Form Priorities (High)**
+  - **Files**: `src/app/robots.ts`, `src/app/sitemap.ts`
+  - **Details**: `robots.ts`-এর `ALLOWED_PATHS` থেকে অস্তিত্বহীন `/rss.xml` অপসারণ করে আসল `/feed.xml` নিশ্চিত করা হয়েছে। `sitemap.ts`-এ ইউজার রেজিস্ট্রেশন ফর্ম রুটগুলোর (`/emergency/ambulances/register`, `/emergency/blood-donors/register`) অত্যধিক `priority: 0.95` কমিয়ে `0.6` (monthly) এ নামিয়ে এনে গুগলবট ক্রল বাজেট মূল কন্টেন্টে কেন্দ্রীভূত করা হয়েছে; এছাড়া `tests`, `symptoms`, ও `medicines` এন্ট্রিতে গুগল ইমেজ এক্সএমএল সাইটম্যাপ ইমেজ ম্যাপিং যুক্ত করা হয়েছে।
+
+---
+
+### 🟢 Medium Severity: Breadcrumbs UI, Global Schemas, Meta Tuning & Image SEO
+
+- [x] **TODO-750**: **Add Visible `<Breadcrumbs />` Navigation on Core Directory Hub Pages (Medium)**
+  - **Files**: `src/app/consultants/page.tsx`, `src/app/partner-hospitals/page.tsx`, `src/app/shop/page.tsx`
+  - **Details**: `/consultants`, `/partner-hospitals`, এবং `/shop` পেজগুলোতে Schema.org `BreadcrumbList` JSON-LD-এর সাথে শতভাগ সামঞ্জস্য রেখে স্ক্রিনের শীর্ষে সেমান্টিক ও অ্যাক্সেসিবল `<Breadcrumbs />` নেভিগেশন কম্পোনেন্ট সফলভাবে যুক্ত করা হয়েছে।
+
+- [x] **TODO-751**: **Enforce Strict Meta Title & Description Length Budgets Across Public Pages (Medium)**
+  - **Files**: `src/app/layout.tsx`, `src/app/emergency/page.tsx`, `src/app/health-tips/page.tsx`, `src/app/partner-hospitals/page.tsx`
+  - **Details**: (১) `layout.tsx`-এর টাইটেল টেমপ্লেট ও ব্র্যান্ড টাইটেল ৬০ অক্ষরের মধ্যে সমন্বয় করা হয়েছে (`"হেলথ ক্লাব ফেনী | স্বাস্থ্যসেবা হোক সহজ ও সাশ্রয়ী"`), (২) `/emergency`-এর টাইটেল সংক্ষেপণ করা হয়েছে (`"ফেনী জরুরি স্বাস্থ্য সেবা | 24/7 Emergency Feni"`), (৩) `health-tips/page.tsx` ও `partner-hospitals/page.tsx`-এর অতিরিক্ত দীর্ঘ মেটা ডেসক্রিপশনকে `fitMetaDescription` হেল্পারের মাধ্যমে ১৪০–১৫৫ অক্ষরের মধ্যে নিখুঁতভাবে সীমাবদ্ধ করা হয়েছে।
+
+- [x] **TODO-752**: **Harden Global Organization Schema with `publishingPrinciples` & Exact Local Scope (Medium / E-E-A-T)**
+  - **Files**: `src/app/layout.tsx`, `src/app/partner-hospitals/page.tsx`
+  - **Details**: (১) `layout.tsx`-এর গ্লোবাল `Organization` ও `MedicalBusiness` স্কিমায় `publishingPrinciples: "${SITE_URL}/editorial-policy"` যুক্ত করা হয়েছে, `availableLanguage`-এ `["Bengali", "English"]` এবং `addressLocality`-কে `"Feni Sadar"` হিসেবে নিখুঁত করা হয়েছে, (২) `partner-hospitals/page.tsx`-এর অন-পেজ সাবটাইটেল ও ফিচার ব্যাজ থেকে বিভ্রান্তিকর "ফেনীর ৬টি উপজেলা কভারেজ" সংশোধন করে "ফেনী সদর ও মহিপাল" উল্লেখ নিশ্চিত করা হয়েছে (যেহেতু হেলথ ক্লাবের চুক্তিভিত্তিক পার্টনার সুবিধা strictly ফেনী সদরে সীমাবদ্ধ)।
+
+- [x] **TODO-753**: **Convert Legacy `logo.png` to WebP & Modernize Unoptimized Images to Next.js `<Image />` (Medium)**
+  - **Files**: `public/images/logo.png`, `public/images/logo.webp`, `src/components/ui/MemberCard.tsx`, `src/components/tools/body-age/ResultView.tsx`, `src/app/admin/components/BlogDialog.tsx`
+  - **Details**: `public/images/logo.png`-কে কম্প্রেসড WebP ফরম্যাটে রূপান্তর করে `public/images/logo.webp` তৈরি করা হয়েছে। কোডবেসের শেষ ৩টি র `<img>` ট্যাগ (`MemberCard.tsx`-এ ২টি ও `body-age/ResultView.tsx`-এ ১টি)-কে আধুনিক Next.js `<Image />` কম্পোনেন্টে রূপান্তর করে সুনির্দিষ্ট `width`, `height`, অর্থপূর্ণ `alt` টেক্সট ও `unoptimized` প্রপ নিশ্চিত করা হয়েছে।

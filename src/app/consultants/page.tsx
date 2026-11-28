@@ -17,6 +17,7 @@ import {
 } from "@/lib/doctorAvailability";
 import Link from "next/link";
 import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight, Sparkles } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
@@ -150,6 +151,13 @@ export default async function ConsultantsPage() {
     <div className="bg-background min-h-screen py-4 sm:py-12">
       <JsonLd data={jsonLdData} />
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8">
+        {/* Breadcrumbs Navigation */}
+        <Breadcrumbs
+          items={[
+            { label: "হোম", labelEn: "Home", href: "/" },
+            { label: "ডাক্তার ও কনসালট্যান্টস", labelEn: "Specialist Doctors Feni" },
+          ]}
+        />
         
         {/* Page Header */}
         <div className="text-center space-y-2 sm:space-y-3.5 max-w-3xl mx-auto">

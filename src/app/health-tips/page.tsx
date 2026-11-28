@@ -11,23 +11,25 @@ import { buttonVariants } from "@/components/ui/button";
 import { getAllHealthTipsAction } from "@/app/actions/healthTipsAdminActions";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { DISCOVER_ROBOTS_METADATA, buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
+import { fitMetaDescription } from "@/lib/seo/serpSnippetsHelper";
 import { SeasonalHealthAlertsSection } from "@/components/alerts/SeasonalHealthAlertsSection";
 
 export const dynamic = "force-static";
 export const revalidate = false; // Pure static SSG (on-demand revalidated on health tips updates)
 
 export async function generateMetadata() {
-  const ogTitle = "ডাক্তারদের পরামর্শ ও স্বাস্থ্য গাইড | হেলথ ক্লাব";
-  const ogDesc = "নিয়মিত স্বাস্থ্য সচেতনতা, খাদ্যতালিকা ও বিভিন্ন রোগ প্রতিরোধের কার্যকরী চিকিৎসকের পরামর্শ।";
+  const title = "স্বাস্থ্য টিপস, রোগ প্রতিরোধ ও গাইড | হেলথ ক্লাব";
+  const rawDesc = "বিশেষজ্ঞ চিকিৎসকদের পরামর্শ, ডায়াবেটিস ও রক্তচাপ নিয়ন্ত্রণ, রোগ প্রতিরোধ, হার্ট অ্যাটাক ও স্ট্রোকের লক্ষণ এবং স্বাস্থ্যকর জীবনযাপনের নির্ভরযোগ্য গাইড।";
+  const description = fitMetaDescription(rawDesc, 140, 155);
 
   return {
-    title: "স্বাস্থ্য টিপস, রোগ প্রতিরোধ ও মেডিকেল গাইড",
-    description: "অভিজ্ঞ বিশেষজ্ঞ চিকিৎসকদের পরামর্শ, ডায়াবেটিস ও উচ্চ রক্তচাপ নিয়ন্ত্রণ, ডেঙ্গু ও হিটস্ট্রোক প্রতিরোধ, হার্ট অ্যাটাক ও স্ট্রোকের লক্ষণ, পুষ্টিকর খাদ্যতালিকা ও স্বাস্থ্যকর জীবনযাপনের নির্ভরযোগ্য গাইড।",
+    title,
+    description,
     alternates: buildCanonicalAlternates(`${SITE_URL}/health-tips`),
     robots: DISCOVER_ROBOTS_METADATA,
     openGraph: {
-      title: ogTitle,
-      description: ogDesc,
+      title,
+      description,
       url: `${SITE_URL}/health-tips`,
       siteName: "হেলথ ক্লাব (Health Club)",
       type: "website",
@@ -35,8 +37,8 @@ export async function generateMetadata() {
     },
     twitter: {
       card: "summary_large_image",
-      title: ogTitle,
-      description: ogDesc,
+      title,
+      description,
       images: DEFAULT_TWITTER_IMAGES,
     },
     keywords: [

@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import OvulationCalculator from "@/components/tools/OvulationCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -26,9 +27,7 @@ export const metadata: Metadata = {
   title: "ওভুলেশন ক্যালকুলেটর | Ovulation Calculator Feni",
   description:
     "ওভুলেশন ক্যালকুলেটর (Ovulation Calculator Bangladesh): পিরিয়ড সাইকেল অনুযায়ী গর্ভধারণের সবচেয়ে উপযুক্ত উর্বর দিন ও ওভুলেশন ডেট ফ্রিতে হিসাব করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/ovulation-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/ovulation-calculator`),
   openGraph: {
     title: "ওভুলেশন ক্যালকুলেটর | Ovulation Calculator Feni",
     description:

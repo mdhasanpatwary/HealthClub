@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { WaterIntakeCalculator } from "../components/WaterIntakeCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -21,9 +22,7 @@ export const metadata: Metadata = {
   title: "পানির চাহিদা ক্যালকুলেটর | Water Intake Calculator",
   description:
     "পানির চাহিদা ক্যালকুলেটর (Water Intake Calculator): শরীরের ওজন ও পরিশ্রমের মাত্রা অনুযায়ী দৈনিক কত লিটার ও গ্লাস পানি পান করা প্রয়োজন তা হিসাব করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/water-intake-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/water-intake-calculator`),
   openGraph: {
     title: "পানির চাহিদা ক্যালকুলেটর | Water Intake Calculator",
     description:

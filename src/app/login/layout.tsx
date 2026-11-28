@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
 export const metadata: Metadata = {
   title: "সদস্য লগইন - হেলথ ক্লাব",
   description: "আপনার হেলথ ক্লাব অ্যাকাউন্টে লগইন করে মেম্বার আইডি ও ছাড়ের ইতিহাস দেখুন।",
-  alternates: {
-    canonical: `${SITE_URL}/login`,
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
   },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/login`),
   openGraph: {
     title: "সদস্য লগইন - হেলথ ক্লাব",
     description: "আপনার হেলথ ক্লাব অ্যাকাউন্টে লগইন করে মেম্বার আইডি ও ছাড়ের ইতিহাস দেখুন।",

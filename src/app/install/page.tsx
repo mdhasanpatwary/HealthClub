@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import JsonLd from "@/components/seo/JsonLd";
 import { InstallAppClient } from "./components/InstallAppClient";
 
@@ -9,9 +10,7 @@ export const metadata: Metadata = {
   title: "হেলথ ক্লাব অ্যাপ ডাউনলোড | Install Health Club App",
   description:
     "ফেনীর পার্টনার হাসপাতাল ও ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় পেতে ইনস্টল করুন হেলথ ক্লাব মোবাইল অ্যাপ (Health Club App Feni)। Android ও iPhone ইনস্টল গাইড।",
-  alternates: {
-    canonical: `${SITE_URL}/install`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/install`),
   openGraph: {
     title: "হেলথ ক্লাব অ্যাপ ডাউনলোড | Install Health Club App",
     description:

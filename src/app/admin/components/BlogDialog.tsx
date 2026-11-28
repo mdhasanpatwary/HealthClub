@@ -215,7 +215,7 @@ export function BlogDialog({
           nameEn: authorNameEn.trim(),
           roleBn: authorRoleBn.trim(),
           roleEn: authorRoleEn.trim(),
-          avatarUrl: post?.author?.avatarUrl || "/images/logo.png",
+          avatarUrl: post?.author?.avatarUrl || "/images/logo.webp",
         },
         faqs: faqs.filter(
           (f) =>

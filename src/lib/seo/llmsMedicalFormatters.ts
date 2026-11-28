@@ -121,15 +121,15 @@ export function formatDoctorsSection(
         ? `#### ${d.nameEn.startsWith("Dr.") ? d.nameEn : `Dr. ${d.nameEn}`} (${d.name})`
         : `#### ${d.name}`;
       md += `${docHeading}\n`;
-      if (d.degrees) md += `- **ডিগ্রি ও যোগ্যতা (Qualifications)**: ${d.degrees}\n`;
-      if (d.designation) md += `- **পদবি ও প্রতিষ্ঠান (Designation)**: ${d.designation}\n`;
-      if (d.specialty) md += `- **বিশেষজ্ঞতা (Specialty)**: ${d.specialty}\n`;
-      md += `- **চেম্বার (Chamber)**: ${d.chamberName || "ফেনী সদর"}${d.chamberAddress ? `, ${d.chamberAddress}` : ""}\n`;
-      if (d.visitingDays) md += `- **সাক্ষাতের দিন (Visiting Days)**: ${d.visitingDays}\n`;
-      if (d.visitingHours) md += `- **সময় (Visiting Hours)**: ${d.visitingHours}\n`;
-      if (d.serialPhone) md += `- **সিরিয়াল হটলাইন (Appointment Serial)**: ${d.serialPhone}\n`;
-      if (d.slug) md += `- **প্রোফাইল লিংক (Doctor Profile)**: https://www.healthclubfeni.com/consultants/${d.slug}\n`;
-      md += `\n`;
+      const meta = [d.specialty, d.designation, d.degrees].filter(Boolean).join(" | ");
+      if (meta) md += `- **পরিচয় ও ডিগ্রি**: ${meta}\n`;
+      const schedule = [d.chamberName || "ফেনী সদর", d.chamberAddress, d.visitingDays, d.visitingHours].filter(Boolean).join(" • ");
+      md += `- **চেম্বার ও সময়সূচী**: ${schedule}\n`;
+      const contacts = [
+        d.serialPhone ? `সিরিয়াল: ${d.serialPhone}` : null,
+        d.slug ? `[ডাক্তার প্রোফাইল](https://www.healthclubfeni.com/consultants/${d.slug})` : null,
+      ].filter(Boolean).join(" | ");
+      if (contacts) md += `- **সিরিয়াল ও লিংক**: ${contacts}\n\n`;
     }
   }
 

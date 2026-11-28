@@ -111,12 +111,14 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
         {/* Profile Picture */}
         <div className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl border border-emerald-400/30 bg-slate-900/80 overflow-hidden flex items-center justify-center shrink-0 shadow-lg relative print:h-[13mm] print:w-[13mm] print:rounded-[1.8mm] print:shadow-none print:border-emerald-400/50">
           {member.profilePictureUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={member.profilePictureUrl}
-              alt={member.name}
+              alt={`${member.name} Profile Picture`}
+              width={64}
+              height={64}
+              sizes="(max-width: 640px) 48px, 64px"
               className="h-full w-full object-cover object-left-top"
-              crossOrigin="anonymous"
+              unoptimized
             />
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-emerald-500/20 to-slate-800 flex items-center justify-center">
@@ -166,18 +168,16 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
 
         {/* QR Code Container */}
         <div className="relative flex flex-col items-center gap-0.5 sm:gap-1 bg-white p-1 sm:p-1.5 rounded-xl border border-emerald-400/20 shadow-xl shrink-0 overflow-hidden print:p-[1mm] print:rounded-[1.8mm] print:shadow-none print:border-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={qrCodeSrc}
-            alt="Membership QR Code"
+            alt={`Health Club Membership QR Code for ${member.name} (${member.id})`}
             width={72}
             height={72}
             className={`w-[52px] h-[52px] sm:w-[70px] sm:h-[70px] select-none rounded-sm transition-all duration-300 print:w-[11.5mm] print:h-[11.5mm] ${
               isExpired ? "blur-md select-none pointer-events-none opacity-40" : ""
             }`}
-            loading={priority ? "eager" : "lazy"}
-            decoding={priority ? "sync" : "async"}
-            crossOrigin="anonymous"
+            priority={priority}
+            unoptimized
           />
           <span
             className={`text-[6px] sm:text-[7px] font-bold font-mono tracking-widest uppercase print:text-[4pt] print:leading-none ${

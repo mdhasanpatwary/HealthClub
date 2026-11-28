@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { CalorieCalculator } from "../components/CalorieCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -21,9 +22,7 @@ export const metadata: Metadata = {
   title: "ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator",
   description:
     "ক্যালোরি ক্যালকুলেটর (Daily Calorie Calculator): বয়স, উচ্চতা ও ওজনের ওপর ভিত্তি করে বিএমআর (BMR) ও ওজন কমানোর দৈনিক নিরাপদ ক্যালোরি চাহিদা হিসাব করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/calorie-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/calorie-calculator`),
   openGraph: {
     title: "ক্যালোরি ক্যালকুলেটর | Daily Calorie Calculator",
     description:

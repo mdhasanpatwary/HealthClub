@@ -1,4 +1,5 @@
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { FirstAidProtocolItem } from "@/data/firstAidData";
 import { Metadata } from "next";
 
@@ -32,9 +33,7 @@ export function getProtocolMetadata(protocol: FirstAidProtocolItem): Metadata {
   return {
     title,
     description,
-    alternates: {
-      canonical: pageUrl,
-    },
+    alternates: buildCanonicalAlternates(pageUrl),
     keywords,
     openGraph: {
       title: `${protocol.titleBn} - তাৎক্ষণিক জীবনরক্ষাকারী ফার্স্ট এইড প্রটোকল`,

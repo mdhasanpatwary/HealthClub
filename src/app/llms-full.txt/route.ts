@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 import { generateLlmsFullTxt } from "@/lib/seo/llmsGenerator";
 import { logger } from "@/lib/logger";
 
@@ -7,7 +9,14 @@ export const revalidate = false;
 
 export async function GET() {
   try {
-    const markdown = await generateLlmsFullTxt();
+    const publicPath = path.join(process.cwd(), "public", "llms-full.txt");
+    let markdown: string;
+    if (fs.existsSync(publicPath)) {
+      markdown = fs.readFileSync(publicPath, "utf-8");
+    } else {
+      markdown = await generateLlmsFullTxt();
+    }
+
     return new NextResponse(markdown, {
       status: 200,
       headers: {

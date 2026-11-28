@@ -411,6 +411,12 @@ const rawStaticRedirects: NextRedirectList = [
     destination: "/feed.xml",
     permanent: true,
   },
+  // OpenGraph Image Fallback Alias (preserves legacy external crawlers)
+  {
+    source: "/opengraph-image.png",
+    destination: "/og-image.png",
+    permanent: true,
+  },
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
 ];

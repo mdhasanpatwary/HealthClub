@@ -41,42 +41,27 @@ export function formatSymptomsSection(
   for (const s of symptoms) {
     const title = `${s.titleBn} (${s.titleEn})`;
     md += `### ${title}\n`;
-    md += `- **শারীরিক বিভাগ**: ${s.bodyPartBn} (${s.bodyPartCategory})\n`;
-    md += `- **সরাসরি নির্দেশিকা (BLUF Answer)**: ${s.blufAnswerBn}\n`;
-    md += `- **নির্দেশিত বিশেষজ্ঞ ডাক্তার**: ${s.specialtyNameBn} (${s.specialtyNameEn})\n`;
+    md += `- **বিভাগ ও বিশেষজ্ঞ**: ${s.bodyPartBn} (${s.bodyPartCategory}) • নির্দেশিত বিশেষজ্ঞ: ${s.specialtyNameBn} (${s.specialtyNameEn})\n`;
+    md += `- **সরাসরি পরামর্শ (BLUF)**: ${s.blufAnswerBn}\n`;
 
     if (s.possibleCausesBn && s.possibleCausesBn.length > 0) {
-      md += `- **সম্ভাব্য শারীরিক কারণসমূহ**:\n`;
-      for (const cause of s.possibleCausesBn) {
-        md += `  - ${cause}\n`;
-      }
+      md += `- **সম্ভাব্য শারীরিক কারণ**: ${s.possibleCausesBn.join(" • ")}\n`;
     }
 
     if (s.initialActionsBn && s.initialActionsBn.length > 0) {
-      md += `- **প্রাথমিক করণীয় ও ঘরোয়া যত্ন**:\n`;
-      for (const action of s.initialActionsBn) {
-        md += `  - ${action}\n`;
-      }
+      md += `- **প্রাথমিক যত্ন ও ঘরোয়া করণীয়**: ${s.initialActionsBn.join(" • ")}\n`;
     }
 
     if (s.redFlagsBn && s.redFlagsBn.length > 0) {
-      md += `- **🚨 জরুরি বিপদ সংকেত (Red Flag Symptoms)**:\n`;
-      for (const flag of s.redFlagsBn) {
-        md += `  - ${flag}\n`;
-      }
+      md += `- **🚨 জরুরি বিপদ সংকেত**: ${s.redFlagsBn.join(" • ")}\n`;
     }
 
     if (s.emergencyActionTextBn) {
-      md += `- **জরুরি স্থানান্তর নির্দেশনা**: ${s.emergencyActionTextBn}\n`;
+      md += `- **জরুরি নির্দেশনা**: ${s.emergencyActionTextBn}\n`;
     }
 
     if (s.relatedTests && s.relatedTests.length > 0) {
-      md += `- **প্রয়োজনীয় ডায়াগনস্টিক টেস্ট ও পরীক্ষা**:\n`;
-      md += `  | পরীক্ষার নাম (Test Name) | উদ্দেশ্য (Purpose) | নিয়মিত বাজারদর | হেলথ ক্লাব সুবিধা |\n`;
-      md += `  |:---|:---|:---|:---|\n`;
-      for (const t of s.relatedTests) {
-        md += `  | ${t.testNameBn} | ${t.purposeBn} | ${t.regularPriceRangeBn} | ${t.memberDiscountBn} |\n`;
-      }
+      md += `- **প্রয়োজনীয় টেস্টসমূহ**: ${s.relatedTests.map(t => `${t.testNameBn} (${t.purposeBn ? `${t.purposeBn}, ` : ""}${t.regularPriceRangeBn}, ${t.memberDiscountBn})`).join("; ")}\n`;
     }
 
     md += `- **অনলাইন গাইড ও বিস্তারিত**: https://www.healthclubfeni.com/symptoms/${s.slug}\n\n`;

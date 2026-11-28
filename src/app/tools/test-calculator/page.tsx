@@ -19,6 +19,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import DiagnosticCostCalculator from "@/components/tools/DiagnosticCostCalculator";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import {
@@ -33,9 +34,7 @@ export const metadata: Metadata = {
   title: "টেস্ট খরচ ক্যালকুলেটর | Diagnostic Test Calculator Feni",
   description:
     "ডায়াগনস্টিক টেস্ট ক্যালকুলেটর (Diagnostic Test Cost Calculator): রক্ত পরীক্ষা, আল্ট্রাসাউন্ড ও এমআরআই টেস্টের সম্ভাব্য খরচ ও ১০-৩০% মেম্বার সাশ্রয় হিসাব করুন।",
-  alternates: {
-    canonical: `${SITE_URL}/tools/test-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/tools/test-calculator`),
   openGraph: {
     title: "টেস্ট খরচ ক্যালকুলেটর | Diagnostic Test Calculator Feni",
     description:

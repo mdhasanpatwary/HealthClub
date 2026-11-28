@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
 } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { BmiCalculator } from "../components/BmiCalculator";
 import { HealthToolsNavGrid } from "../components/HealthToolsNavGrid";
 import { HealthToolsTabNav } from "../components/HealthToolsTabNav";
@@ -21,9 +22,7 @@ export const metadata: Metadata = {
   title: "বিএমআই ক্যালকুলেটর | BMI Calculator in Bangla",
   description:
     "বিএমআই ক্যালকুলেটর (BMI Calculator in Bangla): উচ্চতা ও ওজন দিয়ে বডি ম্যাস ইনডেক্স ও স্বাস্থ্যকর আদর্শ ওজন নির্ণয় করুন। WHO ও এশিয়ান মানদণ্ডে ফ্রি রেজাল্ট।",
-  alternates: {
-    canonical: `${SITE_URL}/health-tools/bmi-calculator`,
-  },
+  alternates: buildCanonicalAlternates(`${SITE_URL}/health-tools/bmi-calculator`),
   openGraph: {
     title: "বিএমআই ক্যালকুলেটর | BMI Calculator in Bangla",
     description:

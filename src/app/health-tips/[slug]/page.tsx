@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
   const ogTitle = `${pageTitle} | হেলথ ক্লাব`;
   const description = article.excerptBn;
   const articleIsoDate = getArticleIsoDate(article.publishedDate);
-  const ogImageUrl = article.coverImage || "/opengraph-image.png";
+  const ogImageUrl = article.coverImage || "/og-image.png";
 
   return {
     title: pageTitle,

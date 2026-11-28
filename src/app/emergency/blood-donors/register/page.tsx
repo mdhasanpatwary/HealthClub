@@ -20,6 +20,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import BloodDonorRegistrationForm from "./BloodDonorRegistrationForm";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { toBanglaNums } from "@/lib/utils";
@@ -38,9 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "স্বেচ্ছাসেবী রক্তদাতা নিবন্ধন ফরম | ফেনী ব্লাড ডোনার নেটওয়ার্ক",
     description: "ফেনী সদর ও সকল উপজেলার রক্তদাতাদের জন্য ১০০% ফ্রি ব্লাড ডোনার তালিকাভুক্তি পোর্টাল। A+, B+, AB+, O+ গ্রুপের স্বেচ্ছাসেবী রক্তদাতাদের ফোন নম্বর ও এলাকা যুক্ত করুন।",
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords: [
       "blood donor registration feni",
       "ফেনী রক্তদাতা নিবন্ধন",

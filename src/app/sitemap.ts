@@ -134,11 +134,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 4. Blog article timestamps & guide slug date map
   const blogGuideDateMap = new Map<string, Date>();
+  const blogGuideImageMap = new Map<string, string>();
   let latestBlogDate = STATIC_LAST_MODIFIED;
 
   for (const post of blogPosts) {
     const postDate = parseArticleDate(post.publishedDate, STATIC_LAST_MODIFIED);
     blogGuideDateMap.set(post.slug, postDate);
+    if (post.coverImage) {
+      const cover = toAbsoluteImageUrl(post.coverImage, baseUrl);
+      if (cover) blogGuideImageMap.set(post.slug, cover);
+    }
     if (postDate > latestBlogDate) latestBlogDate = postDate;
   }
 
@@ -217,9 +222,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       route === "/emergency/hotlines" ||
       route === "/emergency/first-aid" ||
       route === "/emergency/ambulances" ||
-      route === "/emergency/ambulances/register" ||
       route === "/emergency/blood-donors" ||
-      route === "/emergency/blood-donors/register" ||
       route === "/consultants" ||
       route === "/probashi" ||
       route === "/symptoms" ||
@@ -243,6 +246,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       } else {
         lastModified = latestBlogDate;
       }
+    } else if (
+      route === "/emergency/ambulances/register" ||
+      route === "/emergency/blood-donors/register"
+    ) {
+      priority = 0.6;
+      changeFrequency = "monthly";
+      lastModified = globalFreshDate;
     } else if (
       route === "/partner-hospitals" ||
       route === "/membership" ||
@@ -418,6 +428,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: parseArticleDate(med.lastUpdatedDate, latestMedicineDate),
     changeFrequency: "weekly",
     priority: 0.9,
+    images: [`${baseUrl}/og-image.png`],
   }));
 
   // Dynamic emergency first-aid protocols with real-time protocol review timestamps
@@ -431,11 +442,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic symptom-to-specialist clinical guides with associated guide lastModified
   const symptomEntries: MetadataRoute.Sitemap = symptoms.map((symptom) => {
     const guideDate = symptom.guideSlug ? blogGuideDateMap.get(symptom.guideSlug) : undefined;
+    const guideImage = symptom.guideSlug ? blogGuideImageMap.get(symptom.guideSlug) : undefined;
+    const images = guideImage ? [guideImage] : [`${baseUrl}/og-image.png`];
     return {
       url: `${baseUrl}/symptoms/${encodeURIComponent(symptom.slug)}`,
       lastModified: guideDate || latestBlogDate,
       changeFrequency: "weekly",
       priority: 0.85,
+      images,
     };
   });
 
@@ -443,11 +457,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const testEntries: MetadataRoute.Sitemap = ALL_DIAGNOSTIC_TESTS.map((test) => {
     const guide = DIAGNOSTIC_TEST_GUIDE_MAP[test.id];
     const guideDate = guide?.slug ? blogGuideDateMap.get(guide.slug) : undefined;
+    const guideImage = guide?.slug ? blogGuideImageMap.get(guide.slug) : undefined;
+    const images = guideImage ? [guideImage] : [`${baseUrl}/og-image.png`];
     return {
       url: `${baseUrl}/tests/${encodeURIComponent(test.slug)}`,
       lastModified: guideDate || latestBlogDate,
       changeFrequency: "daily",
       priority: 0.9,
+      images,
     };
   });
 

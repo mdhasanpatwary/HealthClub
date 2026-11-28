@@ -5,6 +5,7 @@ import { ShopProductCatalog } from "./components/ShopProductCatalog";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import JsonLd from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { getProductCatalogJsonLd } from "@/lib/seo/productSchema";
 
 export const dynamic = "force-static";
@@ -54,7 +55,15 @@ export default async function ShopPage() {
       <JsonLd data={jsonLd} />
 
       <div className="bg-muted/30 min-h-screen py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          {/* Breadcrumbs Navigation */}
+          <Breadcrumbs
+            items={[
+              { label: "হোম", labelEn: "Home", href: "/" },
+              { label: "শপ", labelEn: "Shop" },
+            ]}
+          />
+
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">

@@ -18,6 +18,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import AmbulanceRegistrationForm from "./AmbulanceRegistrationForm";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { toBanglaNums } from "@/lib/utils";
@@ -36,9 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "অ্যাম্বুলেন্স নিবন্ধন | Ambulance Registration Feni",
     description: "ফেনীর অ্যাম্বুলেন্স চালক ও মালিকদের জন্য ১০০% ফ্রি লিস্টিং পোর্টাল। আইসিইউ, এসি, নন-এসি ও ফ্রিজিং অ্যাম্বুলেন্সের স্ট্যান্ড লোকেশন ও ফোন নম্বর হেলথ ক্লাবে যুক্ত করুন।",
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates: buildCanonicalAlternates(canonicalUrl),
     keywords: [
       "ambulance registration feni",
       "ambulance driver enlistment",

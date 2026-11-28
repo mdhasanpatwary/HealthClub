@@ -1,4 +1,5 @@
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
+import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 import { FIRST_AID_PROTOCOLS, FirstAidProtocolItem } from "@/data/firstAidData";
 import { Metadata } from "next";
 
@@ -9,9 +10,7 @@ export function getFirstAidMetadata(): Metadata {
     title: "জরুরি প্রাথমিক চিকিৎসা প্রটোকল | Emergency First Aid Feni",
     description:
       "জরুরি প্রাথমিক চিকিৎসা (Emergency First Aid Guide in Feni): সাপে কাটা, আগুনে পোড়া, পানিতে ডোবা ও বিষক্রিয়ায় জীবনরক্ষাকারী জরুরি পদক্ষেপ ও প্রটোকল।",
-    alternates: {
-      canonical: pageUrl,
-    },
+    alternates: buildCanonicalAlternates(pageUrl),
     keywords: [
       "first aid in feni",
       "feni first aid",
