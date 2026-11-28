@@ -5,6 +5,7 @@
 
 import type { NextConfig } from "next";
 import { blogStaticRedirects } from "./blogRedirectRules";
+import { blogImageStaticRedirects } from "./blogImageRedirectRules";
 import { KNOWN_PARTNER_ALIASES } from "../data/partnerSlugAliases";
 
 export type NextRedirectList = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>;
@@ -419,6 +420,8 @@ const rawStaticRedirects: NextRedirectList = [
   },
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
+  // Static Edge-level Blog Image Aliases (pruned duplicates)
+  ...blogImageStaticRedirects,
 ];
 
 // Deduplicate by source route + query conditions to guarantee zero Next.js redirect collision warnings

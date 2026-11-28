@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   List,
   Send,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +38,7 @@ import {
   deleteBlogPostAction,
   pingIndexNowForBlogAction,
   getBlogPostBySlugAction,
+  revalidateBlogCacheAction,
 } from "@/app/actions/blogAdminActions";
 import { exportToCsv } from "@/lib/exportUtils";
 import { toast } from "sonner";
@@ -73,6 +75,7 @@ export function BlogsTab() {
   const [deletingPost, setDeletingPost] = useState<BlogPost | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [syncingIndexNow, setSyncingIndexNow] = useState(false);
+  const [revalidatingCache, setRevalidatingCache] = useState(false);
 
   const handleSyncAllIndexNow = async () => {
     setSyncingIndexNow(true);
@@ -108,6 +111,23 @@ export function BlogsTab() {
       setLoading(false);
     }
   }, [currentPage, pageSize, debouncedSearch, selectedCategory]);
+
+  const handleRevalidateCache = async () => {
+    setRevalidatingCache(true);
+    try {
+      const res = await revalidateBlogCacheAction();
+      if (res.success) {
+        toast.success("ব্লগ পেজ ও এপিআই ক্যাশ সফলভাবে রিফ্রেশ করা হয়েছে!");
+        loadPosts();
+      } else {
+        toast.error(res.error || "ক্যাশ রিফ্রেশ করতে সমস্যা হয়েছে");
+      }
+    } catch {
+      toast.error("সার্ভার ত্রুটি: ক্যাশ রিফ্রেশ করা যায়নি");
+    } finally {
+      setRevalidatingCache(false);
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -215,6 +235,17 @@ export function BlogsTab() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRevalidateCache}
+            disabled={revalidatingCache || loading}
+            className="h-9 gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 border-emerald-500/30 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+            title="ফ্রন্টএন্ড ব্লগ পেজ ও কার্ড এপিআই ক্যাশ রিফ্রেশ করুন"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${revalidatingCache ? "animate-spin" : ""}`} />
+            <span className="hidden sm:inline">ক্যাশ রিফ্রেশ</span>
+          </Button>
           <Button
             variant="outline"
             size="sm"

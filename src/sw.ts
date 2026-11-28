@@ -171,8 +171,7 @@ const customOfflineCache: RuntimeCaching[] = [
   // 6. Member Card QR Code Generator Service - Cache First with long TTL
   {
     matcher: ({ url, sameOrigin }) =>
-      (sameOrigin && url.pathname.startsWith("/api/qr")) ||
-      (url.hostname === "api.qrserver.com" && url.pathname.startsWith("/v1/create-qr-code")),
+      sameOrigin && url.pathname.startsWith("/api/qr"),
     handler: new CacheFirst({
       cacheName: "hc-member-qr-cache",
       plugins: [

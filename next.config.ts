@@ -74,8 +74,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "uqtodphwiwzikmhsyiyc.supabase.co" },
       // Unsplash — partner card images
       { protocol: "https", hostname: "images.unsplash.com" },
-      // External QR code API (fallback when qrCodeUrl not in DB)
-      { protocol: "https", hostname: "api.qrserver.com" },
       // Fenir Doctor images
       { protocol: "https", hostname: "fenirdoctor.com" },
       { protocol: "https", hostname: "www.fenirdoctor.com" },
@@ -191,6 +189,7 @@ const nextConfig: NextConfig = {
       "/feed.xml",
       "/api/blog-cards",
       "/api/doctors-cards",
+      "/api/qr",
     ];
 
     const staticFeedCacheHeaders = [
@@ -279,8 +278,8 @@ const nextConfig: NextConfig = {
       ].join(" "),
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://api.qrserver.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://*.adtrafficquality.google https://adtrafficquality.google",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vitals.vercel-insights.com https://*.vercel-insights.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google https://adtrafficquality.google https://cloudflareinsights.com https://api.qrserver.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://*.adtrafficquality.google https://adtrafficquality.google",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vitals.vercel-insights.com https://*.vercel-insights.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google https://adtrafficquality.google https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
       "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google https://www.googletagmanager.com https://*.googletagmanager.com",
       "media-src 'self' https://*.supabase.co blob: data:",
       "worker-src 'self' blob:",

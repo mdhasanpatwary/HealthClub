@@ -319,10 +319,19 @@ export async function getPaginatedBlogPostsAdminAction(
   };
 }
 
-function bustBlogCaches(slug: string) {
+function bustBlogCaches(slug?: string) {
   surgicallyRevalidateCache({
-    tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG, "admin-stats", `blog-post-${slug}`],
-    paths: ["/blog", `/blog/${slug}`, "/api/blog-cards"],
+    tags: [
+      BLOG_POSTS_TAG,
+      BLOG_CARDS_TAG,
+      "admin-stats",
+      ...(slug && slug !== "all" ? [`blog-post-${slug}`] : []),
+    ],
+    paths: [
+      "/blog",
+      "/api/blog-cards",
+      ...(slug && slug !== "all" ? [`/blog/${slug}`] : []),
+    ],
   });
 }
 
@@ -477,3 +486,22 @@ export async function pingIndexNowForBlogAction(slug?: string) {
     return { success: false, error: "IndexNow সিঙ্ক ব্যর্থ হয়েছে।" };
   }
 }
+
+/**
+ * Surgically revalidate all public blog caches (/blog, /api/blog-cards, tags).
+ */
+export async function revalidateBlogCacheAction(): Promise<{ success: boolean; error?: string }> {
+  try {
+    const isAuthorized = await verifyAdmin();
+    if (!isAuthorized) {
+      return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
+    }
+
+    bustBlogCaches("all");
+    return { success: true };
+  } catch (err: unknown) {
+    logger.error("Error revalidating blog cache:", err);
+    return { success: false, error: "ব্লগ ক্যাশ রিভ্যালিডেট করতে সমস্যা হয়েছে।" };
+  }
+}
+

@@ -209,7 +209,7 @@ export async function completeGoogleRegistrationAction(
         status: initialStatus,
         joinedDate: joined,
         expiryDate: expiry,
-        qrCodeUrl: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
+        qrCodeUrl: `/api/qr?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
         totalSaved: 0,
         address: parsed.data.address || null,
         birthDate: parsed.data.birthDate ? new Date(parsed.data.birthDate) : null,

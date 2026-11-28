@@ -11,7 +11,7 @@ export function PaymentQrModal({ personalNumber }: PaymentQrModalProps) {
     <div className="pt-2 border-t border-border text-center space-y-2 animate-in fade-in duration-200">
       <div className="inline-block p-2 bg-white rounded-xl border border-slate-200 shadow-xs">
         <Image
-          src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(personalNumber)}`}
+          src={`/api/qr?size=160x160&data=${encodeURIComponent(personalNumber)}`}
           alt="bKash Personal Number QR"
           width={140}
           height={140}

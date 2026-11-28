@@ -29,11 +29,13 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
     borderAccent = "border-amber-400/30";
   }
 
-  // Use stored QR code URL from DB if available (avoids external API call on every render).
+  // Use stored QR code URL from DB if available (sanitizes legacy external api.qrserver.com URLs).
   const appBaseUrl = SITE_URL;
   const verificationUrl = `${appBaseUrl}/verify/${member.id}`;
+  const storedQr =
+    member.qrCodeUrl && !member.qrCodeUrl.includes("api.qrserver.com") ? member.qrCodeUrl : null;
   const qrCodeSrc =
-    member.qrCodeUrl ||
+    storedQr ||
     `/api/qr?size=150x150&data=${encodeURIComponent(verificationUrl)}&color=0f172a&bgcolor=ffffff`;
 
   const isFreeTier = member.tier?.toLowerCase() !== "premium";

@@ -59,9 +59,14 @@ export function BlogSearchFilter({
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setFetchedPosts(parsed);
-          setFetchError(null);
-          return;
+          // If cached items are fewer than server total (e.g. new articles added), purge stale session cache
+          if (initialTotalItems && parsed.length < initialTotalItems) {
+            sessionStorage.removeItem("hc_blog_cards_v1");
+          } else {
+            setFetchedPosts(parsed);
+            setFetchError(null);
+            return;
+          }
         }
       }
     } catch {
@@ -98,7 +103,7 @@ export function BlogSearchFilter({
         setIsLoadingFullIndex(false);
         isFetchingRef.current = false;
       });
-  }, [effectiveAllPosts]);
+  }, [effectiveAllPosts, initialTotalItems]);
 
   // Sync state with URL query parameters on initial client mount & browser back/forward navigation
   useEffect(() => {

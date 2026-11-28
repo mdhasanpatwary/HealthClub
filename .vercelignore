@@ -1,0 +1,44 @@
+# Vercel Deployment Ignore File
+# Prevents heavy backup archives, offline scripts, documentation, and agent metadata
+# from being uploaded to Vercel or packaged into serverless functions.
+# Saves ~140+ MB of deployment upload bandwidth and accelerates Vercel build preparation.
+
+# Heavy local database backups and snapshot archives (~137 MB)
+/backups/
+/scratch/
+
+# Offline database sync, disaster recovery, and audit scripts (~2.9 MB)
+# (Root scripts/ is offline-only; public/scripts/ is preserved for PWA client runtime)
+/scripts/
+
+# Documentation and project planning markdown files (~2+ MB)
+*.md
+
+# Agent configurations, local skills, and rules
+/.agents/
+skills-lock.json
+
+# Local SQL schema dumps
+*.sql
+
+# Local caches, temporary files, and logs
+.DS_Store
+.npm-cache/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript build caches
+*.tsbuildinfo
+
+# Local environment files (configured directly in Vercel project environment settings)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+
+# Test and coverage artifacts
+/coverage/

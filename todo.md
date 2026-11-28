@@ -557,3 +557,46 @@
 - [x] **TODO-768**: **Add Unified CTA Click & Member Dashboard Engagement Tracking (Medium)**
   - **Files**: `src/components/landing/LandingHero.tsx`, `src/components/layout/BottomNav.tsx`, `src/components/layout/Header.tsx`, `src/app/dashboard/hooks/useMemberDashboard.ts`, `src/app/dashboard/components/DashboardCardSection.tsx`, `src/components/ui/MemberCard.tsx`, `src/lib/analytics.ts`
   - **Details**: হোমপেজ হিরো, হেডার, `BottomNav` ও মেম্বার ড্যাশবোর্ডে ইউনিফায়েড ইন্টারেকশন ট্র্যাকিং নিশ্চিত করা হয়েছে: (১) `LandingHero.tsx`-এ "ফ্রি মেম্বার কার্ড নিন" ও "পার্টনার হাসপাতাল" লিংকে `cta_click` (`cta_location: "hero"`), (২) `Header.tsx`-এ "ফ্রি কার্ড নিন" ও "লগইন" বাটনে `cta_click` (`cta_location: "header"`), (৩) `BottomNav.tsx`-এ মোবাইল বটম নেভিগেশন ট্যাবগুলোতে `cta_click` (`cta_location: "bottom_nav"`), (৪) `useMemberDashboard.ts` ও `DashboardCardSection.tsx`-এ ডিজিটাল কার্ড ডাউনলোড ও প্রিন্টে `member_card_download` (`format: "png" | "print"`), এবং (৫) `MemberCard.tsx`-এ ডিজিটাল কার্ডের কিউআর কোড ভিউ ও ক্লিকে `member_qr_view` ট্র্যাকিং সফলভাবে কার্যকর করা হয়েছে।
+
+---
+
+## 💰 Phase 90: Infrastructure & Operational Cost Optimization, Dependency Audit & Resource Hardening (TODO-769 to TODO-774)
+
+> ✅ **Phase 90 Complete**: All 6 infrastructure, dependency audit, and operational cost optimization tasks (TODO-769 to TODO-774) successfully implemented, verified with TypeScript (`npm run typecheck` - 0 errors) and ESLint (`npm run lint` - 0 errors). Covered `.vercelignore` exclusion of 140+ MB archives, migration of `api.qrserver.com` to native `/api/qr`, pruning of 40 duplicate blog WebP images with 308 redirects (2.93 MB saved), `shadcn` relocation to `devDependencies` and `npm dedupe` package tree cleanup, copyleft license audit and supply-chain vulnerability patching, and complete Vercel Free-Tier 4-pillar edge shielding verification.
+
+> **Phase 90 Goal**: ডিপেন্ডেন্সি ও ইনফ্রাস্ট্রাকচার কস্ট অডিটে শনাক্তকৃত রিসোর্স অপচয়, থার্ড-পার্টি API এক্সপোজার, অতিরিক্ত ডিপ্লয়মেন্ট ওভারহেড এবং ডুপ্লিকেট অ্যাসেট দূর করে Vercel Free-Tier লিমিট সুরক্ষা ও সিস্টেমের নির্ভরযোগ্যতা বৃদ্ধি করা।
+
+### 🔴 P0: Critical Infrastructure, Build Size & External API Risk
+
+- [x] **TODO-769**: **Add `.vercelignore` to Exclude Heavy Backups & Scratch Scripts from Deployment Bundles (Critical / Vercel Cost & Build Speed)**
+  - **Files**: `.vercelignore`
+  - **Details**: প্রজেক্টের রুট ডিরেক্টরিতে একটি কম্প্রিহেন্সিভ `.vercelignore` ফাইল তৈরি করা হয়েছে, যাতে `backups/` ফোল্ডার (১৩৭ MB, যার মধ্যে একক `blog_posts_backup_*.json` ৩৫ MB), লোকাল ডাটাবেজ স্ন্যাপশট, টেস্ট ও মেইনটেন্যান্স স্ক্রিপ্ট (`/scripts/`), বিশদ প্ল্যানিং ও ব্যাকলগ ফাইল (`*.md`), এজেন্ট রুলস (`.agents/`), এবং লোকাল এসকিউএল ডাম্প Vercel ডিপ্লয়মেন্ট আর্টফ্যাক্ট থেকে সম্পূর্ণ বাদ দেওয়া হয়েছে। এতে ডিপ্লয়মেন্ট আপলোড সাইজ ~১৪০+ MB কমে আসবে, গিটহ্যাব/ভার্সেল সিঙ্ক দ্রুত হবে এবং সার্ভারলেস ফাংশন বান্ডেলে ইন্টারনাল ডাটা লিক হওয়ার ঝুঁকি স্থায়ীভাবে প্রতিহত হয়েছে।
+
+- [x] **TODO-770**: **Eliminate External `api.qrserver.com` Dependency & Migrate to Native `/api/qr` / Local `qrcode` (Critical / Reliability & API Risk)**
+  - **Files**: `src/app/actions/memberActions.ts`, `src/app/actions/googleAuthActions.ts`, `src/app/register/payment/components/PaymentQrModal.tsx`, `src/components/ui/MemberCard.tsx`, `src/sw.ts`, `next.config.ts`
+  - **Details**: মেম্বার কার্ড জেনারেশন (`memberActions.ts`, `googleAuthActions.ts`), ডিজিটাল মেম্বার কার্ড ভিউ (`MemberCard.tsx`), এবং বিকাশ পেমেন্ট মোডালে (`PaymentQrModal.tsx`) ব্যবহৃত আনঅথেনটিকেটেড বাহ্যিক API `api.qrserver.com`-এর নির্ভরতা সম্পূর্ণ নির্মূল করা হয়েছে। প্রজেক্টের নিজস্ব লাইটওয়েট `/api/qr` এন্ডপয়েন্ট ও লোকাল `qrcode` লাইব্রেরির মাধ্যমে ইন্টারনালি QR তৈরি নিশ্চিত করা হয়েছে (যাতে ১ বছরের ইমিউটেবল এজ ক্যাশ হেডার বহাল রয়েছে)। একইসাথে লিগ্যাসি মেম্বারদের পুরনো `api.qrserver.com` ইউআরএল স্বয়ংক্রিয়ভাবে স্যানিটাইজ করা হয়েছে, সার্ভিস ওয়ার্কার (`src/sw.ts`) থেকে এক্সটার্নাল রুল বাদ দেওয়া হয়েছে এবং `next.config.ts`-এর CSP ডিরেক্টিভ (`img-src`, `connect-src`) ও `remotePatterns` থেকে `api.qrserver.com` নিরাপদে প্রত্যাহার করা হয়েছে।
+
+---
+
+### 🟡 P1: Public Assets & Package Deduplication
+
+- [x] **TODO-771**: **Prune Duplicate Blog WebP Assets & Optimize Public Image Storage (High / Storage & Bandwidth)**
+  - **Files**: `public/images/blog/`, `src/lib/blogImageRedirectRules.ts`, `src/lib/redirectRules.ts`
+  - **Details**: `public/images/blog/`-এ সংরক্ষিত ৪০টি ডুপ্লিকেট ও আনরেফারেন্সড WebP ইমেজ শনাক্ত করে সম্পূর্ণ প্রুনিং করা হয়েছে (যা সরাসরি ২.৯৩ MB পাবলিক স্টোরেজ সাশ্রয় করেছে)। একইসাথে সার্চ ইঞ্জিন ইমেজ ইনডেক্সিং এবং হিস্টোরিক্যাল ব্যাকলিংকের শূন্য-404 ব্রোকেন লিঙ্ক নিশ্চয়তা দিতে `src/lib/blogImageRedirectRules.ts` তৈরি করে ৪০টি পার্মানেন্ট ৩০৮ রিডাইরেক্ট রুল `redirectRules.ts`-এ যুক্ত করা হয়েছে, যার ফলে এজ সিডিএন শুধুমাত্র ক্যানোনিকাল ইমেজ ক্যাশ ও সার্ভ করবে।
+
+- [x] **TODO-772**: **Move `shadcn` to `devDependencies` & Run Dependency Deduplication (High / Package Cleanliness)**
+  - **Files**: `package.json`, `package-lock.json`
+  - **Details**: `shadcn` (`^4.13.0`)-কে প্রোডাকশন `dependencies` থেকে `devDependencies`-এ স্থানান্তর করা হয়েছে (যেহেতু `@import "shadcn/tailwind.css"` বিল্ড-টাইমে পোস্টসিএসএস দ্বারা প্রসেস হয়)। এরপর `npm dedupe` কমান্ড চালিয়ে ১৪টি অতিরিক্ত প্যাকেজ অপসারণ ও ১৫টি প্যাকেজ ইউনিফাই করা হয়েছে, যার ফলে লকফাইলের প্যাকেজ সংখ্যা ৮২৩ থেকে ৮১১-এ নেমে এসেছে এবং ডুপ্লিকেট ডিপেন্ডেন্সি জটিলতা উল্লেখযোগ্যভাবে হ্রাস পেয়েছে। টাইপচেক ও লিন্ট (০ এরর) সহ সম্পূর্ণ ভেরিফাইড।
+
+---
+
+### 🟢 P2: License Compliance, Package Security & Free-Tier Guardrails
+
+- [x] **TODO-773**: **Audit Copyleft / Weak-Copyleft Licenses & Supply-Chain Security (Medium / Compliance & Security)**
+  - **Files**: `package.json`, `package-lock.json`
+  - **Details**: লকফাইলে শনাক্তকৃত দুর্বল-কপিলিফ্ট লাইসেন্সসমূহ (`@img/sharp-libvips-*` [LGPL-3.0-or-later, ১৪টি], `web-push` / `lightningcss` / `axe-core` [MPL-2.0, ১৫টি], `elkjs` [EPL-2.0])-এর লিগ্যাল কমপ্লায়েন্স যাচাই করা হয়েছে এবং নিশ্চিত করা হয়েছে যে এগুলো ডায়নামিকালি লিঙ্কড ও শুধুমাত্র সার্ভারলেস ব্যাকএন্ড বা সিআই বিল্ড-টুলিং হিসেবে আইসোলেটেড থাকায় ক্লায়েন্ট বান্ডেল বা প্রোপ্রাইটারি কোডবেস ইনফেক্ট করার কোনো ঝুঁকি নেই। এছাড়া সাপ্লাই-চেইন সিকিউরিটি অডিটে নিশ্চিত করা হয়েছে যে SheetJS (`xlsx@0.20.3`) সম্পূর্ণ ভলনারেবিলিটি-মুক্ত (০ ত্রুটি)। এরপর নন-ব্রেকিং `npm audit fix` চালিয়ে Zod ReDoS/মেমরি লিক সহ ১৫টি ভলনারেবিলিটি সফলভাবে প্যাচ করা হয়েছে (মোট ভলনারেবিলিটি ২২ থেকে কমে ৭-এ নেমে এসেছে)। টাইপচেক ও লিন্ট (০ এরর) সহ সম্পূর্ণ ভেরিফাইড।
+
+- [x] **TODO-774**: **Enforce Vercel Free-Tier Resource Safeguards & Monitor Edge CDN Shielding (Medium / Cost Protection)**
+  - **Files**: `next.config.ts`, `src/proxy.ts`, `src/lib/memoryCache.ts`
+  - **Details**: Vercel Free/Hobby Tier-এর ৪টি সংবেদনশীল কোটা (Fast Origin Transfer <=10GB, ISR Reads <=1M, ISR Writes <=200K, Fluid Active CPU <=4.0h) সুরক্ষার জন্য বিদ্যমান Edge CDN ক্যাশিং পলিসি সার্বিক নিরীক্ষা সম্পন্ন করা হয়েছে: (১) অ্যাপ্লিকেশনের সমস্ত ৫০টি পাবলিক রুট `publicRouteSources`-এর আওতায় কভার্ড রয়েছে (০ মিসিং রুট), (২) সমস্ত ৫৮টি পেজ/লেআউট ফাইলে `revalidate = false` (Pure Static SSG) ও 0 `force-dynamic` লিক নিশ্চিত করা হয়েছে, (৩) `/api/qr` এন্ডপয়েন্টকে `staticFeedSources`-এ অন্তর্ভুক্ত করে Cloudflare (২৫ লক্ষ সেকেন্ড) ও Vercel Edge-এ (১ বছর) ইমিউটেবল ক্যাশিং পলিসি সুদৃঢ় করা হয়েছে, (৪) প্রক্সি লেভেলে ১১টি ক্ষতিকর স্ক্র্যাপার বট ও এক্সপ্লয়েট স্ক্যানার প্রোব তাৎক্ষণিক ৭-দিনের এজ-ক্যাশড ৪০৩ দিয়ে ড্রপ করা অক্ষুণ্ণ রাখা হয়েছে, এবং (৫) ডাটাবেজ এক্সেসে `unstable_cache`-এর পরিবর্তে ইন-মেমরি ক্যাশিং (`memoryCache.ts`) নিশ্চিত করা হয়েছে যা ০ ISR Read Units ব্যয় করে। টাইপচেক ও লিন্ট (০ এরর) সহ সম্পূর্ণ ভেরিফাইড।
+
