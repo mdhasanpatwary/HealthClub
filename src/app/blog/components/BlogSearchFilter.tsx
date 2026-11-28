@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useMemo, useCallback, useDeferredValue } from "react";
-import { Search, SlidersHorizontal, BookOpen, X } from "lucide-react";
+import { Search, SlidersHorizontal, BookOpen, X, AlertCircle, RefreshCw, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { BlogFilterPill, BLOG_FILTER_PILLS } from "@/data/blog/blogCategories";
 import { Pagination } from "@/components/ui/pagination";
@@ -9,6 +9,8 @@ import { toBanglaNums } from "@/lib/utils";
 import { BlogPostCardItem } from "@/types/blog";
 import { paginateBlogPosts, DEFAULT_BLOG_PAGE_SIZE } from "../utils/blogPagination";
 import { BlogCard } from "./BlogCard";
+import { toast } from "sonner";
+import { logger } from "@/lib/logger";
 
 interface BlogSearchFilterProps {
   allPosts?: BlogPostCardItem[];
@@ -42,6 +44,8 @@ export function BlogSearchFilter({
   const [selectedCategory, setSelectedCategory] = useState(currentCategory);
   const [currentPage, setCurrentPage] = useState(initialCurrentPage);
   const [fetchedPosts, setFetchedPosts] = useState<BlogPostCardItem[] | null>(null);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [isLoadingFullIndex, setIsLoadingFullIndex] = useState(false);
   const isFetchingRef = useRef(false);
 
   const effectiveAllPosts = allPosts ?? fetchedPosts;
@@ -56,6 +60,7 @@ export function BlogSearchFilter({
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
           setFetchedPosts(parsed);
+          setFetchError(null);
           return;
         }
       }
@@ -63,21 +68,34 @@ export function BlogSearchFilter({
       // sessionStorage unavailable or restricted
     }
 
+    setIsLoadingFullIndex(true);
+    setFetchError(null);
     isFetchingRef.current = true;
     fetch("/api/blog-cards")
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data: BlogPostCardItem[] | null) => {
         if (Array.isArray(data) && data.length > 0) {
           setFetchedPosts(data);
+          setFetchError(null);
           try {
             sessionStorage.setItem("hc_blog_cards_v1", JSON.stringify(data));
           } catch {
             // quota limit or disabled
           }
+        } else {
+          throw new Error("ব্লগ ডেটা সঠিকভাবে পাওয়া যায়নি।");
         }
       })
-      .catch(() => {})
+      .catch((err: unknown) => {
+        logger.warn("[BlogSearchFilter] Failed to load full blog cards index:", err);
+        setFetchError("ব্লগ নিবন্ধের সম্পূর্ণ তালিকা লোড করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে পুনরায় চেষ্টা করুন।");
+        toast.error("ব্লগ তালিকা লোড করা যায়নি। আবার চেষ্টা করুন।");
+      })
       .finally(() => {
+        setIsLoadingFullIndex(false);
         isFetchingRef.current = false;
       });
   }, [effectiveAllPosts]);
@@ -217,7 +235,11 @@ export function BlogSearchFilter({
       <div className="p-4 sm:p-5 rounded-2xl bg-card border border-border/70 shadow-xs space-y-3.5">
         {/* Full-Width Search Input */}
         <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          {isLoadingFullIndex ? (
+            <Loader2 className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-primary animate-spin pointer-events-none" />
+          ) : (
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          )}
           <Input
             type="search"
             value={searchQuery}
@@ -259,6 +281,25 @@ export function BlogSearchFilter({
           })}
         </div>
       </div>
+
+      {/* Resilient Error & Retry Banner */}
+      {fetchError && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive dark:text-rose-400 text-sm">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-5 w-5 shrink-0" />
+            <span>{fetchError}</span>
+          </div>
+          <button
+            type="button"
+            disabled={isLoadingFullIndex}
+            onClick={() => ensureFullIndexLoaded()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-destructive/30 hover:bg-destructive/15 text-xs font-semibold cursor-pointer shrink-0 transition-colors"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isLoadingFullIndex ? "animate-spin" : ""}`} />
+            পুনরায় চেষ্টা করুন (Retry)
+          </button>
+        </div>
+      )}
 
       {/* Results Header / Count */}
       <div className="flex items-center justify-between text-xs text-muted-foreground px-1">

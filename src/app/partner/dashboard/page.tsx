@@ -101,11 +101,28 @@ export default function PartnerDashboardPage() {
     []
   );
 
+  const handleRealtimeReconnected = useCallback(async () => {
+    try {
+      const txs = await getPartnerTransactionsAction();
+      if (txs) {
+        setTransactions(txs);
+      }
+      const profileRes = await getPartnerProfileAction().catch(() => null);
+      if (profileRes?.success && profileRes.partner) {
+        setPartner(profileRes.partner);
+        authStore.setCurrentPartner(profileRes.partner);
+      }
+    } catch {
+      // Silent fallback on background reconciliation
+    }
+  }, []);
+
   useRealtimeNotifications({
     role: "partner",
     partnerId: partner?.id,
     enableSound: true,
     onTransaction: handleRealtimeTransaction,
+    onReconnected: handleRealtimeReconnected,
   });
 
   useEffect(() => {

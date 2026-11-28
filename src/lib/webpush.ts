@@ -140,50 +140,75 @@ export async function sendWebPushNotification(
       },
     });
 
-    const response = await webpush.sendNotification(
-      pushSubscription,
-      pushPayloadString,
-      {
-        TTL: 86400, // 24 hours
-        urgency: "high",
-      }
-    );
-
-    return {
-      success: true,
-      statusCode: response.statusCode,
-    };
-  } catch (err: unknown) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const error = err as any;
-    const statusCode = error?.statusCode;
-
-    // Prune unsubscribed or expired endpoints (404 Not Found, 410 Gone)
-    if (statusCode === 404 || statusCode === 410) {
+    const MAX_PUSH_RETRIES = 1;
+    for (let attempt = 0; attempt <= MAX_PUSH_RETRIES; attempt++) {
       try {
-        await prisma.pushSubscription.deleteMany({
-          where: { endpoint: subscription.endpoint },
-        });
-        logger.info(
-          `[webpush] Pruned dead push subscription (status ${statusCode}): ${subscription.endpoint.slice(0, 30)}...`
+        const response = await webpush.sendNotification(
+          pushSubscription,
+          pushPayloadString,
+          {
+            TTL: 86400, // 24 hours
+            urgency: "high",
+            timeout: 8000, // 8-second strict timeout
+          } as webpush.RequestOptions
         );
-      } catch (pruneErr) {
-        logger.error("[webpush] Error pruning dead subscription:", pruneErr);
-      }
 
-      return {
-        success: false,
-        statusCode,
-        error: "Subscription has expired or been revoked.",
-        expired: true,
-      };
+        return {
+          success: true,
+          statusCode: response.statusCode,
+        };
+      } catch (err: unknown) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const error = err as any;
+        const statusCode = error?.statusCode;
+
+        // Prune unsubscribed or expired endpoints (404 Not Found, 410 Gone) - never retry
+        if (statusCode === 404 || statusCode === 410) {
+          try {
+            await prisma.pushSubscription.deleteMany({
+              where: { endpoint: subscription.endpoint },
+            });
+            logger.info(
+              `[webpush] Pruned dead push subscription (status ${statusCode}): ${subscription.endpoint.slice(0, 30)}...`
+            );
+          } catch (pruneErr) {
+            logger.error("[webpush] Error pruning dead subscription:", pruneErr);
+          }
+
+          return {
+            success: false,
+            statusCode,
+            error: "Subscription has expired or been revoked.",
+            expired: true,
+          };
+        }
+
+        // Retry on transient 5xx server errors or transient socket timeouts
+        const isTransient = !statusCode || statusCode >= 500;
+        if (isTransient && attempt < MAX_PUSH_RETRIES) {
+          logger.warn(`[webpush] Attempt ${attempt + 1} transient error (${error?.message || error}), retrying in 500ms...`);
+          await new Promise((r) => setTimeout(r, 500));
+          continue;
+        }
+
+        logger.error("[webpush] sendWebPushNotification failed:", error?.message || error);
+        return {
+          success: false,
+          statusCode,
+          error: error?.message || "Failed to deliver push notification",
+        };
+      }
     }
 
-    logger.error("[webpush] sendWebPushNotification failed:", error?.message || error);
     return {
       success: false,
-      statusCode,
-      error: error?.message || "Failed to deliver push notification",
+      error: "Push notification failed after retries",
+    };
+  } catch (outerErr: unknown) {
+    logger.error("[webpush] Configuration or initialization error:", outerErr);
+    return {
+      success: false,
+      error: outerErr instanceof Error ? outerErr.message : "WebPush initialization error",
     };
   }
 }

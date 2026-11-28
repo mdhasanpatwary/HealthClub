@@ -1,6 +1,6 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Doctor } from "@/services/db";
 import { logger } from "@/lib/logger";
@@ -66,13 +66,15 @@ export async function getAllDoctorsAdminAction(): Promise<Doctor[]> {
   if (!await verifyDoctorAdmin()) return [];
 
   try {
-    const data = await prisma.doctor.findMany({
-      orderBy: { createdAt: "desc" },
-      select: {
-        ...DOCTOR_ADMIN_SELECT_FIELDS,
-        imageUrl: false,
-      },
-    });
+    const data = await withDbRetry(() =>
+      prisma.doctor.findMany({
+        orderBy: { createdAt: "desc" },
+        select: {
+          ...DOCTOR_ADMIN_SELECT_FIELDS,
+          imageUrl: false,
+        },
+      })
+    );
 
     return data.map(formatDoctor);
   } catch (error) {
@@ -104,7 +106,9 @@ export async function addDoctorAction(
       ? sanitizeDoctorSlug(doctor.slug)
       : generateDoctorSlug(doctor.name, doctor.nameEn || undefined) || `doc-${newDocId.replace(/^doc_/, "")}`;
     const disambiguator = doctor.specialty || doctor.department || undefined;
-    const resolvedSlug = await resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator);
+    const resolvedSlug = await withDbRetry(() =>
+      resolveUniqueDoctorSlug(prisma, baseSlug, undefined, disambiguator)
+    );
 
     const chambersList = doctor.chambers && doctor.chambers.length > 0
       ? doctor.chambers
@@ -127,33 +131,37 @@ export async function addDoctorAction(
       doctor.notice
     );
 
-    const d = await prisma.doctor.create({
-      data: {
-        id: newDocId,
-        slug: resolvedSlug,
-        name: doctor.name,
-        nameEn: doctor.nameEn ? doctor.nameEn.trim() || null : null,
-        specialty: doctor.specialty,
-        department: doctor.department,
-        degrees: doctor.degrees,
-        designation: doctor.designation,
-        chamberName: primaryChamber.chamberName,
-        chamberAddress: primaryChamber.chamberAddress,
-        roomNo: primaryChamber.roomNo || null,
-        visitingDays: primaryChamber.visitingDays,
-        visitingHours: primaryChamber.visitingHours,
-        serialPhone: primaryChamber.serialPhone,
-        consultationFee: primaryChamber.consultationFee || null,
-        imageUrl: (await ensureStorageUrl(doctor.imageUrl || undefined, "doctors")) || null,
-        partnerId: primaryChamber.partnerId || doctor.partnerId || null,
-        upazila: primaryChamber.upazila || doctor.upazila || "feni-sadar",
-        isActive: doctor.isActive ?? true,
-        availableToday: doctor.availableToday ?? true,
-        onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
-        notice: noticeWithChambers || null,
-      },
-      select: DOCTOR_FULL_SELECT_FIELDS,
-    });
+    const resolvedImageUrl = (await ensureStorageUrl(doctor.imageUrl || undefined, "doctors")) || null;
+
+    const d = await withDbRetry(() =>
+      prisma.doctor.create({
+        data: {
+          id: newDocId,
+          slug: resolvedSlug,
+          name: doctor.name,
+          nameEn: doctor.nameEn ? doctor.nameEn.trim() || null : null,
+          specialty: doctor.specialty,
+          department: doctor.department,
+          degrees: doctor.degrees,
+          designation: doctor.designation,
+          chamberName: primaryChamber.chamberName,
+          chamberAddress: primaryChamber.chamberAddress,
+          roomNo: primaryChamber.roomNo || null,
+          visitingDays: primaryChamber.visitingDays,
+          visitingHours: primaryChamber.visitingHours,
+          serialPhone: primaryChamber.serialPhone,
+          consultationFee: primaryChamber.consultationFee || null,
+          imageUrl: resolvedImageUrl,
+          partnerId: primaryChamber.partnerId || doctor.partnerId || null,
+          upazila: primaryChamber.upazila || doctor.upazila || "feni-sadar",
+          isActive: doctor.isActive ?? true,
+          availableToday: doctor.availableToday ?? true,
+          onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
+          notice: noticeWithChambers || null,
+        },
+        select: DOCTOR_FULL_SELECT_FIELDS,
+      })
+    );
 
     bustDoctorCaches(d.slug || d.id, d.department);
     return successResult({
@@ -181,18 +189,24 @@ export async function updateDoctorAction(
     const disambiguator = doctor.specialty || doctor.department || undefined;
     if (doctor.slug && doctor.slug.trim()) {
       const sanitized = sanitizeDoctorSlug(doctor.slug);
-      finalSlug = await resolveUniqueDoctorSlug(prisma, sanitized, id, disambiguator);
+      finalSlug = await withDbRetry(() =>
+        resolveUniqueDoctorSlug(prisma, sanitized, id, disambiguator)
+      );
     } else if (doctor.name) {
-      const current = await prisma.doctor.findUnique({
-        where: { id },
-        select: { slug: true },
-      });
-      if (!current?.slug) {
-        finalSlug = await resolveUniqueDoctorSlug(
-          prisma,
-          generateDoctorSlug(doctor.name, doctor.nameEn || undefined),
-          id,
-          disambiguator
+      const current = await withDbRetry(() =>
+        prisma.doctor.findUnique({
+          where: { id },
+          select: { slug: true },
+        })
+      );
+      if (!current?.slug && doctor.name) {
+        finalSlug = await withDbRetry(() =>
+          resolveUniqueDoctorSlug(
+            prisma,
+            generateDoctorSlug(doctor.name!, doctor.nameEn || undefined),
+            id,
+            disambiguator
+          )
         );
       }
     }
@@ -218,35 +232,42 @@ export async function updateDoctorAction(
       };
     }
 
-    await prisma.doctor.update({
-      where: { id },
-      data: {
-        ...(finalSlug !== undefined && { slug: finalSlug }),
-        ...(doctor.name !== undefined && { name: doctor.name }),
-        ...(doctor.nameEn !== undefined && { nameEn: doctor.nameEn ? doctor.nameEn.trim() || null : null }),
-        ...(doctor.specialty !== undefined && { specialty: doctor.specialty }),
-        ...(doctor.department !== undefined && { department: doctor.department }),
-        ...(doctor.degrees !== undefined && { degrees: doctor.degrees }),
-        ...(doctor.designation !== undefined && { designation: doctor.designation }),
-        ...(doctor.chamberName !== undefined && { chamberName: doctor.chamberName }),
-        ...(doctor.chamberAddress !== undefined && { chamberAddress: doctor.chamberAddress }),
-        ...(doctor.roomNo !== undefined && { roomNo: doctor.roomNo || null }),
-        ...(doctor.visitingDays !== undefined && { visitingDays: doctor.visitingDays }),
-        ...(doctor.visitingHours !== undefined && { visitingHours: doctor.visitingHours }),
-        ...(doctor.serialPhone !== undefined && { serialPhone: doctor.serialPhone }),
-        ...(doctor.consultationFee !== undefined && { consultationFee: doctor.consultationFee || null }),
-        ...primaryChamberFields,
-        ...(doctor.imageUrl !== undefined && { imageUrl: (await ensureStorageUrl(doctor.imageUrl, "doctors", id)) || null }),
-        ...(doctor.partnerId !== undefined && { partnerId: doctor.partnerId || null }),
-        ...(doctor.upazila !== undefined && { upazila: doctor.upazila || "feni-sadar" }),
-        ...(doctor.isActive !== undefined && { isActive: doctor.isActive }),
-        ...(doctor.availableToday !== undefined && { availableToday: doctor.availableToday }),
-        ...(doctor.onLeaveUntil !== undefined && {
-          onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
-        }),
-        ...(finalNotice !== undefined && { notice: finalNotice }),
-      },
-    });
+    const resolvedImageUrl =
+      doctor.imageUrl !== undefined
+        ? (await ensureStorageUrl(doctor.imageUrl, "doctors", id)) || null
+        : undefined;
+
+    await withDbRetry(() =>
+      prisma.doctor.update({
+        where: { id },
+        data: {
+          ...(finalSlug !== undefined && { slug: finalSlug }),
+          ...(doctor.name !== undefined && { name: doctor.name }),
+          ...(doctor.nameEn !== undefined && { nameEn: doctor.nameEn ? doctor.nameEn.trim() || null : null }),
+          ...(doctor.specialty !== undefined && { specialty: doctor.specialty }),
+          ...(doctor.department !== undefined && { department: doctor.department }),
+          ...(doctor.degrees !== undefined && { degrees: doctor.degrees }),
+          ...(doctor.designation !== undefined && { designation: doctor.designation }),
+          ...(doctor.chamberName !== undefined && { chamberName: doctor.chamberName }),
+          ...(doctor.chamberAddress !== undefined && { chamberAddress: doctor.chamberAddress }),
+          ...(doctor.roomNo !== undefined && { roomNo: doctor.roomNo || null }),
+          ...(doctor.visitingDays !== undefined && { visitingDays: doctor.visitingDays }),
+          ...(doctor.visitingHours !== undefined && { visitingHours: doctor.visitingHours }),
+          ...(doctor.serialPhone !== undefined && { serialPhone: doctor.serialPhone }),
+          ...(doctor.consultationFee !== undefined && { consultationFee: doctor.consultationFee || null }),
+          ...primaryChamberFields,
+          ...(resolvedImageUrl !== undefined && { imageUrl: resolvedImageUrl }),
+          ...(doctor.partnerId !== undefined && { partnerId: doctor.partnerId || null }),
+          ...(doctor.upazila !== undefined && { upazila: doctor.upazila || "feni-sadar" }),
+          ...(doctor.isActive !== undefined && { isActive: doctor.isActive }),
+          ...(doctor.availableToday !== undefined && { availableToday: doctor.availableToday }),
+          ...(doctor.onLeaveUntil !== undefined && {
+            onLeaveUntil: doctor.onLeaveUntil ? new Date(doctor.onLeaveUntil) : null,
+          }),
+          ...(finalNotice !== undefined && { notice: finalNotice }),
+        },
+      })
+    );
 
     updateTag(`doctor-${id.toLowerCase()}`);
     if (finalSlug) updateTag(`doctor-${finalSlug.toLowerCase()}`);
@@ -269,10 +290,12 @@ export async function approveDoctorAction(
   }
 
   try {
-    const existing = await prisma.doctor.findUnique({
-      where: { id },
-      select: { id: true, name: true, slug: true, notice: true, department: true },
-    });
+    const existing = await withDbRetry(() =>
+      prisma.doctor.findUnique({
+        where: { id },
+        select: { id: true, name: true, slug: true, notice: true, department: true },
+      })
+    );
 
     if (!existing) {
       return { success: false, error: "ডাক্তারের তথ্য খুঁজে পাওয়া যায়নি।" };
@@ -280,14 +303,16 @@ export async function approveDoctorAction(
 
     const updatedNotice = stripInternalDoctorNotice(existing.notice);
 
-    await prisma.doctor.update({
-      where: { id },
-      data: {
-        isActive: true,
-        availableToday: true,
-        notice: updatedNotice,
-      },
-    });
+    await withDbRetry(() =>
+      prisma.doctor.update({
+        where: { id },
+        data: {
+          isActive: true,
+          availableToday: true,
+          notice: updatedNotice,
+        },
+      })
+    );
 
     bustDoctorCaches(existing.slug || existing.id, existing.department);
 
@@ -313,9 +338,11 @@ export async function deleteDoctorAction(id: string): Promise<{ success: boolean
   }
 
   try {
-    await prisma.doctor.delete({
-      where: { id },
-    });
+    await withDbRetry(() =>
+      prisma.doctor.delete({
+        where: { id },
+      })
+    );
     bustDoctorCaches(id);
     return { success: true };
   } catch (error) {
@@ -365,10 +392,12 @@ export async function seedDoctorsAction(): Promise<{ success: boolean; count?: n
       })
     );
 
-    const res = await prisma.doctor.createMany({
-      data: dataWithSlugs,
-      skipDuplicates: true,
-    });
+    const res = await withDbRetry(() =>
+      prisma.doctor.createMany({
+        data: dataWithSlugs,
+        skipDuplicates: true,
+      })
+    );
 
     bustDoctorCaches();
     return { success: true, count: res.count };

@@ -27,10 +27,22 @@ import {
 import { addPartnerRequestAction } from "@/app/actions/partnerActions";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
+import { useFormAutoSave } from "@/hooks/useFormAutoSave";
 
 interface PartnerRequestFormProps {
   hotline?: string;
 }
+
+const DEFAULT_PARTNER_REQUEST_VALUES: PartnerRequestFormValues = {
+  orgName: "",
+  category: "hospital",
+  address: "",
+  discount: "প্যাথলজি ও টেস্টে ২০% ছাড়, বেড ভাড়ায় ১৫% ছাড়",
+  contactName: "",
+  phone: "",
+  email: "",
+  upazilaConsent: true,
+};
 
 const CATEGORIES = [
   { id: "hospital", label: "হাসপাতাল ও ক্লিনিক", icon: Building2 },
@@ -50,19 +62,18 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
     setValue,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<PartnerRequestFormValues>({
     resolver: zodResolver(partnerRequestSchema),
-    defaultValues: {
-      orgName: "",
-      category: "hospital",
-      address: "",
-      discount: "প্যাথলজি ও টেস্টে ২০% ছাড়, বেড ভাড়ায় ১৫% ছাড়",
-      contactName: "",
-      phone: "",
-      email: "",
-      upazilaConsent: true,
-    },
+    defaultValues: DEFAULT_PARTNER_REQUEST_VALUES,
+  });
+
+  const { clearDraft, isDraftSaved } = useFormAutoSave<PartnerRequestFormValues>({
+    formKey: "partner_request",
+    watch,
+    reset,
+    defaultValues: DEFAULT_PARTNER_REQUEST_VALUES,
   });
 
   const selectedCategory = useWatch({ control, name: "category" });
@@ -86,6 +97,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
 
       setSubmittedOrgName(values.orgName.trim());
       setSubmitted(true);
+      clearDraft();
       reset();
       toast.success("আবেদনটি সফলভাবে জমা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।");
     } catch (error: unknown) {
@@ -149,6 +161,12 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
               <p className="text-xs text-muted-foreground leading-relaxed">
                 ফেনী সদরের লাইসেন্সপ্রাপ্ত বেসরকারি হাসপাতাল, ডায়াগনস্টিক ও ফার্মেসির জন্য সম্পূর্ণ ফ্রি তালিকাভুক্তি।
               </p>
+              {isDraftSaved && (
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)</span>
+                </div>
+              )}
             </div>
 
             {/* Category Selector Chips */}

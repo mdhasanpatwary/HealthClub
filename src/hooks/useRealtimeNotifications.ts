@@ -26,6 +26,7 @@ export interface UseRealtimeOptions {
   onTransaction?: (payload: RealtimeTransactionPayload) => void;
   onAdminAlert?: (payload: RealtimeAdminAlertPayload) => void;
   onConnectionChange?: (isConnected: boolean) => void;
+  onReconnected?: () => void;
 }
 
 export function useRealtimeNotifications(options: UseRealtimeOptions = {}) {
@@ -39,6 +40,7 @@ export function useRealtimeNotifications(options: UseRealtimeOptions = {}) {
     onTransaction,
     onAdminAlert,
     onConnectionChange,
+    onReconnected,
   } = options;
 
   const listenerId = useId();
@@ -78,6 +80,7 @@ export function useRealtimeNotifications(options: UseRealtimeOptions = {}) {
     onTransaction,
     onAdminAlert,
     onConnectionChange,
+    onReconnected,
     enableSound,
   });
 
@@ -87,9 +90,10 @@ export function useRealtimeNotifications(options: UseRealtimeOptions = {}) {
       onTransaction,
       onAdminAlert,
       onConnectionChange,
+      onReconnected,
       enableSound,
     };
-  }, [onNotification, onTransaction, onAdminAlert, onConnectionChange, enableSound]);
+  }, [onNotification, onTransaction, onAdminAlert, onConnectionChange, onReconnected, enableSound]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -105,6 +109,9 @@ export function useRealtimeNotifications(options: UseRealtimeOptions = {}) {
       onConnectionChange: (connected) => {
         setIsConnected(connected);
         callbacksRef.current.onConnectionChange?.(connected);
+      },
+      onReconnected: () => {
+        callbacksRef.current.onReconnected?.();
       },
     };
 

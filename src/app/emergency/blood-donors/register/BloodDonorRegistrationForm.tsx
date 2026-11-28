@@ -29,6 +29,7 @@ import {
 } from "@/lib/validations/emergency";
 import { registerBloodDonorAction } from "@/app/actions/emergencyActions";
 import { UPAZILAS_FENI, BLOOD_GROUPS } from "@/data/emergencyData";
+import { useFormAutoSave } from "@/hooks/useFormAutoSave";
 
 const COMMON_DONATION_INTERVALS = [
   "কখনো দেইনি (নতুন)",
@@ -36,6 +37,18 @@ const COMMON_DONATION_INTERVALS = [
   "৪-৬ মাস আগে",
   "১ বছর আগে",
 ];
+
+const DEFAULT_BLOOD_DONOR_REGISTRATION_VALUES: BloodDonorRegistrationPageFormValues = {
+  name: "",
+  phone: "",
+  altPhone: "",
+  bloodGroup: "O+",
+  upazila: "feni-sadar",
+  specificArea: "",
+  lastDonated: "",
+  notes: "",
+  eligibilityConsent: true,
+};
 
 export default function BloodDonorRegistrationForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -50,20 +63,18 @@ export default function BloodDonorRegistrationForm() {
     setValue,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<BloodDonorRegistrationPageFormValues>({
     resolver: zodResolver(bloodDonorRegistrationPageSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      altPhone: "",
-      bloodGroup: "O+",
-      upazila: "feni-sadar",
-      specificArea: "",
-      lastDonated: "",
-      notes: "",
-      eligibilityConsent: true,
-    },
+    defaultValues: DEFAULT_BLOOD_DONOR_REGISTRATION_VALUES,
+  });
+
+  const { clearDraft, isDraftSaved } = useFormAutoSave<BloodDonorRegistrationPageFormValues>({
+    formKey: "blood_donor_registration",
+    watch,
+    reset,
+    defaultValues: DEFAULT_BLOOD_DONOR_REGISTRATION_VALUES,
   });
 
   const selectedBloodGroup = useWatch({ control, name: "bloodGroup" });
@@ -94,6 +105,7 @@ export default function BloodDonorRegistrationForm() {
       setSubmittedDonorName(values.name);
       setSubmittedGroup(values.bloodGroup);
       setSubmitted(true);
+      clearDraft();
       reset();
       toast.success(res.message);
     } catch {
@@ -170,6 +182,12 @@ export default function BloodDonorRegistrationForm() {
         <p className="text-xs sm:text-sm text-muted-foreground mt-1">
           লাল তারকাচিহ্নিত (<span className="text-rose-500">*</span>) ঘরগুলো পূরণ করা বাধ্যতামূলক
         </p>
+        {isDraftSaved && (
+          <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)</span>
+          </div>
+        )}
       </div>
 
       <CardContent className="p-6 sm:p-8">

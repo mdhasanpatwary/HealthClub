@@ -168,6 +168,9 @@ export function useAdminNotifications(options?: UseAdminNotificationsOptions) {
     enableSound: true,
     onAdminAlert: handleRealtimeAdminAlert,
     onTransaction: handleRealtimeTransaction,
+    onReconnected: () => {
+      fetchNotifications();
+    },
   });
 
   const readSet = useMemo(() => new Set(readIds), [readIds]);

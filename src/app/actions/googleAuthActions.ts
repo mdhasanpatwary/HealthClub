@@ -226,13 +226,25 @@ export async function completeGoogleRegistrationAction(
     });
 
     // 6. Delete pending registration cookie
-    cookieStore.delete("hc_google_pending");
+    try {
+      cookieStore.delete("hc_google_pending");
+    } catch {
+      // Ignore cookie deletion failure
+    }
 
-    // 7. Invalidate stats cache
-    updateTag("admin-stats");
+    // 7. Post-commit side-effects: Isolate cache invalidation and session creation
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[Google Signup] Non-critical cache invalidation error:", tagErr);
+    }
 
     // 8. Establish session immediately
-    await setSessionUser(createdMember.id, "user");
+    try {
+      await setSessionUser(createdMember.id, "user");
+    } catch (sessionErr) {
+      logger.error("[Google Signup] Non-fatal error establishing session for created member:", sessionErr);
+    }
 
     // 9. Non-blocking asynchronous welcome email
     if (createdMember.email) {

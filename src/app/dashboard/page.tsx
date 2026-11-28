@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { History, LayoutDashboard } from "lucide-react";
 import { toast } from "sonner";
@@ -11,6 +11,8 @@ import { updateMemberProfileAction } from "@/app/actions/memberAdminActions";
 import { getTransactionsAction } from "@/app/actions/transactionActions";
 import { getPartnersAction } from "@/app/actions/partnerActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
+import type { RealtimeTransactionPayload } from "@/lib/realtimeEmitter";
 
 import { DashboardSkeleton } from "./components/DashboardSkeleton";
 import { DashboardWelcomeHeader } from "./components/DashboardWelcomeHeader";
@@ -203,6 +205,65 @@ function DashboardContent() {
       getPartnersAction().then(setPartners).catch(() => {});
     }
   }, [allowMemberTx, partners.length]);
+
+  const handleRealtimeTransaction = useCallback((payload: RealtimeTransactionPayload) => {
+    const newTx: Transaction = {
+      id: payload.transaction.id,
+      memberId: payload.memberId,
+      memberName: payload.transaction.memberName,
+      partnerId: payload.partnerId,
+      partnerName: payload.transaction.partnerName,
+      amount: payload.transaction.amount,
+      saved: payload.transaction.saved,
+      date: payload.transaction.date,
+    };
+
+    setTransactions((prev) => {
+      if (prev.some((t) => t.id === newTx.id)) return prev;
+      return [newTx, ...prev];
+    });
+
+    setUser((prevUser) => {
+      if (!prevUser) return prevUser;
+      const updated = {
+        ...prevUser,
+        totalSaved: (prevUser.totalSaved || 0) + newTx.saved,
+      };
+      saveOfflineMemberCard(updated).catch(() => {});
+      return updated;
+    });
+
+    toast.success(
+      `নতুন ডিসকাউন্ট লেনদেন: "${newTx.partnerName}" এ ৳${newTx.saved} সাশ্রয় রেকর্ড হয়েছে!`
+    );
+  }, []);
+
+  const handleRealtimeReconnected = useCallback(async () => {
+    const current = authStore.getCurrentUser();
+    if (!current?.id) return;
+
+    try {
+      const bootstrap = await getMemberDashboardBootstrapAction(current.id);
+      if (bootstrap?.transactions) {
+        setTransactions(bootstrap.transactions);
+      }
+      if (bootstrap?.user) {
+        setUser(bootstrap.user);
+        saveOfflineMemberCard(bootstrap.user).catch(() => {});
+      }
+    } catch {
+      // Background reconciliation silent fallback
+    }
+  }, []);
+
+  useRealtimeNotifications({
+    role: "user",
+    memberId: user?.id,
+    enabled: Boolean(user?.id),
+    enableSound: false,
+    onTransaction: handleRealtimeTransaction,
+    onReconnected: handleRealtimeReconnected,
+  });
 
 
 

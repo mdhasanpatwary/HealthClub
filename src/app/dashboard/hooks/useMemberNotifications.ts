@@ -187,6 +187,10 @@ export function useMemberNotifications(options?: UseMemberNotificationsOptions) 
     memberId: currentMemberId,
     enableSound: true,
     onNotification: handleRealtimeNotification,
+    onReconnected: () => {
+      // Reconcile notifications missed during offline/dormant period
+      fetchNotifications(false);
+    },
   });
 
   // Optimize heartbeat & polling: When active Supabase Realtime channel or SSE is open,

@@ -1,9 +1,13 @@
 import "server-only";
 import { getSessionUser, SessionPayload } from "@/lib/session";
 import { logger } from "@/lib/logger";
+import { telemetry } from "@/lib/telemetry";
 import { hasAdminPermission, AdminPermissionKey } from "@/lib/permissions";
 import { checkRateLimit, getClientIp, RateLimitRule } from "@/lib/rateLimit";
 import { AdminRole } from "@/services/db";
+import { withDbRetry } from "@/lib/prisma";
+
+export { withDbRetry };
 
 export type ActionSuccess<T> = {
   success: true;
@@ -39,6 +43,7 @@ export function failureResult<T extends Record<string, unknown> = Record<string,
 
 export interface ActionContext {
   clientIp: string;
+  session?: SessionPayload;
 }
 
 export interface AuthActionContext extends ActionContext {
@@ -58,6 +63,7 @@ export interface ActionClientOptions {
     rule: RateLimitRule;
     keyPrefix?: string;
   };
+  retryDb?: boolean;
 }
 
 /**
@@ -69,8 +75,10 @@ export function createSafeAction<TArgs extends unknown[], TResult extends Record
   options?: ActionClientOptions
 ) {
   return async (...args: TArgs): Promise<ActionResult<TResult>> => {
+    const ctx: ActionContext = { clientIp: "unknown" };
     try {
       const clientIp = await getClientIp().catch(() => "unknown");
+      ctx.clientIp = clientIp;
 
       // Rate limit check if configured
       if (options?.rateLimit) {
@@ -85,7 +93,9 @@ export function createSafeAction<TArgs extends unknown[], TResult extends Record
         }
       }
 
-      const res = await handler({ clientIp }, ...args);
+      const res = options?.retryDb
+        ? await withDbRetry(() => handler(ctx, ...args))
+        : await handler(ctx, ...args);
       if (res && typeof res === "object" && "success" in res) {
         if ((res as { success: boolean }).success === false) {
           const errObj = res as { error?: string; message?: string };
@@ -101,7 +111,16 @@ export function createSafeAction<TArgs extends unknown[], TResult extends Record
       }
       return { success: true, ...res } as ActionResult<TResult>;
     } catch (err: unknown) {
-      logger.error(`[ServerAction:${actionName}] Unhandled exception:`, err);
+      telemetry.captureActionException(actionName, err, {
+        clientIp: ctx.clientIp,
+        userId: ctx.session?.userId,
+        role: ctx.session?.role,
+      });
+      logger.error(`[ServerAction:${actionName}] Unhandled exception:`, err, {
+        clientIp: ctx.clientIp,
+        userId: ctx.session?.userId,
+        role: ctx.session?.role,
+      });
       const errorMessage =
         err instanceof Error ? err.message : "সার্ভার ত্রুটি। দয়া করে আবার চেষ্টা করুন।";
       return { success: false, error: errorMessage, message: errorMessage };
@@ -127,6 +146,7 @@ export function createAuthAction<TArgs extends unknown[], TResult extends Record
           error: "অননুমোদিত অ্যাক্সেস। অনুগ্রহ করে লগইন করুন।",
         };
       }
+      baseCtx.session = session;
       return handler({ ...baseCtx, session }, ...args);
     },
     options
@@ -180,6 +200,7 @@ export function createAdminAction<TArgs extends unknown[], TResult extends Recor
         }
       }
 
+      baseCtx.session = session;
       return handler(
         { ...baseCtx, session: session as SessionPayload & { role: "admin" } },
         ...args
@@ -213,6 +234,7 @@ export function createPartnerAction<TArgs extends unknown[], TResult extends Rec
           error: "এই কাজের জন্য পার্টনার পোর্টাল অ্যাক্সেস প্রয়োজন।",
         };
       }
+      baseCtx.session = session;
       return handler(
         {
           ...baseCtx,

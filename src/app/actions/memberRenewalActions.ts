@@ -114,7 +114,13 @@ export async function approveMemberRenewalAction(memberId: string): Promise<bool
         expiryDate: newExpiry,
       },
     });
-    updateTag("admin-stats");
+
+    // Post-commit side-effects: Isolate cache invalidation and notification
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[approveMemberRenewalAction] Non-critical cache invalidation error:", tagErr);
+    }
 
     const expDateBn = newExpiry.toLocaleDateString("bn-BD", {
       year: "numeric",
@@ -127,26 +133,30 @@ export async function approveMemberRenewalAction(memberId: string): Promise<bool
       day: "numeric",
     });
 
-    if (isUpgrade) {
-      await createMemberNotification({
-        memberId,
-        type: "renewal_approved",
-        titleBn: "প্রিমিয়াম মেম্বারশিপ সক্রিয় হয়েছে!",
-        titleEn: "Premium Membership Activated",
-        messageBn: `অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে প্রিমিয়াম মেম্বারশিপে আপগ্রেড করা হয়েছে। নতুন মেয়াদ: ${expDateBn}। এখন থেকে পার্টনার হাসপাতাল ও টেস্টে সর্বোচ্চ ১৫-৩০% ছাড় ও ফার্স্ট প্রায়োরিটি সুবিধা পাবেন।`,
-        messageEn: `Congratulations! Your account has been upgraded to Premium Membership. Valid until: ${expDateEn}.`,
-        link: "/dashboard",
-      });
-    } else {
-      await createMemberNotification({
-        memberId,
-        type: "renewal_approved",
-        titleBn: "মেম্বারশিপ নবায়ন অনুমোদিত হয়েছে",
-        titleEn: "Membership Renewal Approved",
-        messageBn: `আপনার মেম্বারশিপ সফলভাবে ১ বছরের জন্য নবায়ন করা হয়েছে। নতুন মেয়াদ: ${expDateBn}।`,
-        messageEn: `Your membership has been successfully renewed for 1 year. New expiry: ${expDateEn}.`,
-        link: "/dashboard",
-      });
+    try {
+      if (isUpgrade) {
+        await createMemberNotification({
+          memberId,
+          type: "renewal_approved",
+          titleBn: "প্রিমিয়াম মেম্বারশিপ সক্রিয় হয়েছে!",
+          titleEn: "Premium Membership Activated",
+          messageBn: `অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে প্রিমিয়াম মেম্বারশিপে আপগ্রেড করা হয়েছে। নতুন মেয়াদ: ${expDateBn}। এখন থেকে পার্টনার হাসপাতাল ও টেস্টে সর্বোচ্চ ১৫-৩০% ছাড় ও ফার্স্ট প্রায়োরিটি সুবিধা পাবেন।`,
+          messageEn: `Congratulations! Your account has been upgraded to Premium Membership. Valid until: ${expDateEn}.`,
+          link: "/dashboard",
+        });
+      } else {
+        await createMemberNotification({
+          memberId,
+          type: "renewal_approved",
+          titleBn: "মেম্বারশিপ নবায়ন অনুমোদিত হয়েছে",
+          titleEn: "Membership Renewal Approved",
+          messageBn: `আপনার মেম্বারশিপ সফলভাবে ১ বছরের জন্য নবায়ন করা হয়েছে। নতুন মেয়াদ: ${expDateBn}।`,
+          messageEn: `Your membership has been successfully renewed for 1 year. New expiry: ${expDateEn}.`,
+          link: "/dashboard",
+        });
+      }
+    } catch (notifErr) {
+      logger.warn("[approveMemberRenewalAction] Non-critical notification error:", notifErr);
     }
 
     return true;
@@ -178,28 +188,38 @@ export async function rejectMemberRenewalAction(memberId: string): Promise<boole
         renewalBkashTxnId: null,
       },
     });
-    updateTag("admin-stats");
 
-    if (isUpgrade) {
-      await createMemberNotification({
-        memberId,
-        type: "renewal_rejected",
-        titleBn: "প্রিমিয়াম আপগ্রেড আবেদন বাতিল হয়েছে",
-        titleEn: "Premium Upgrade Request Rejected",
-        messageBn: "আপনার প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদনটি অনুমোদিত হয়নি। অনুগ্রহ করে বিকাশ ট্রানজেকশন তথ্য যাচাই করে পুনরায় আবেদন করুন।",
-        messageEn: "Your premium membership upgrade request was not approved. Please verify your payment transaction details and reapply.",
-        link: "/dashboard/upgrade",
-      });
-    } else {
-      await createMemberNotification({
-        memberId,
-        type: "renewal_rejected",
-        titleBn: "মেম্বারশিপ নবায়ন আবেদন বাতিল হয়েছে",
-        titleEn: "Membership Renewal Request Rejected",
-        messageBn: "আপনার মেম্বারশিপ নবায়ন আবেদনটি অনুমোদিত হয়নি। অনুগ্রহ করে বিকাশ ট্রানজেকশন তথ্য যাচাই করে পুনরায় আবেদন করুন।",
-        messageEn: "Your membership renewal request was not approved. Please verify your payment transaction details and reapply.",
-        link: "/dashboard/renew",
-      });
+    // Post-commit side-effects: Isolate cache invalidation and notification
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[rejectMemberRenewalAction] Non-critical cache invalidation error:", tagErr);
+    }
+
+    try {
+      if (isUpgrade) {
+        await createMemberNotification({
+          memberId,
+          type: "renewal_rejected",
+          titleBn: "প্রিমিয়াম আপগ্রেড আবেদন বাতিল হয়েছে",
+          titleEn: "Premium Upgrade Request Rejected",
+          messageBn: "আপনার প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদনটি অনুমোদিত হয়নি। অনুগ্রহ করে বিকাশ ট্রানজেকশন তথ্য যাচাই করে পুনরায় আবেদন করুন।",
+          messageEn: "Your premium membership upgrade request was not approved. Please verify your payment transaction details and reapply.",
+          link: "/dashboard/upgrade",
+        });
+      } else {
+        await createMemberNotification({
+          memberId,
+          type: "renewal_rejected",
+          titleBn: "মেম্বারশিপ নবায়ন আবেদন বাতিল হয়েছে",
+          titleEn: "Membership Renewal Request Rejected",
+          messageBn: "আপনার মেম্বারশিপ নবায়ন আবেদনটি অনুমোদিত হয়নি। অনুগ্রহ করে বিকাশ ট্রানজেকশন তথ্য যাচাই করে পুনরায় আবেদন করুন।",
+          messageEn: "Your membership renewal request was not approved. Please verify your payment transaction details and reapply.",
+          link: "/dashboard/renew",
+        });
+      }
+    } catch (notifErr) {
+      logger.warn("[rejectMemberRenewalAction] Non-critical notification error:", notifErr);
     }
 
     return true;

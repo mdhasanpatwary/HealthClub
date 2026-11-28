@@ -124,39 +124,58 @@ export async function addPartnerTransactionAction(tx: {
       }),
     ]);
 
-    updateTag("admin-stats");
+    // Post-commit side-effects: Isolate cache invalidation, member notification,
+    // and telemetry broadcasts so any ancillary error never rolls back or falsely
+    // claims the already-committed transaction failed.
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[addPartnerTransactionAction] Non-critical cache invalidation error:", tagErr);
+    }
 
-    // Send in-app notification to the member
-    await createMemberNotification({
-      memberId: member.id,
-      type: "transaction_recorded",
-      titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
-      titleEn: "New Discount Transaction Recorded",
-      messageBn: `"${partner.name}" এ ৳${tx.amount} টাকার বিলে আপনি ৳${saved} সাশ্রয় করেছেন!`,
-      messageEn: `You saved ৳${saved} on a ৳${tx.amount} bill at "${partner.name}"!`,
-      link: "/dashboard?tab=history",
-    });
+    // Send in-app notification to the member (isolated side-effect)
+    try {
+      await createMemberNotification({
+        memberId: member.id,
+        type: "transaction_recorded",
+        titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
+        titleEn: "New Discount Transaction Recorded",
+        messageBn: `"${partner.name}" এ ৳${tx.amount} টাকার বিলে আপনি ৳${saved} সাশ্রয় করেছেন!`,
+        messageEn: `You saved ৳${saved} on a ৳${tx.amount} bill at "${partner.name}"!`,
+        link: "/dashboard?tab=history",
+      });
+    } catch (notifErr) {
+      logger.warn("[addPartnerTransactionAction] Non-critical notification error:", notifErr);
+    }
 
-    // Broadcast real-time transaction event
-    broadcastTransaction({
-      partnerId: partner.id,
-      memberId: member.id,
-      transaction: {
+    // Broadcast real-time transaction event (isolated side-effect)
+    try {
+      broadcastTransaction({
+        partnerId: partner.id,
+        memberId: member.id,
+        transaction: {
+          id: txId,
+          amount: tx.amount,
+          saved: saved,
+          partnerName: partner.name,
+          memberName: member.name,
+          date: new Date().toISOString(),
+        },
+      });
+    } catch (broadcastErr) {
+      logger.warn("[addPartnerTransactionAction] Non-critical broadcastTransaction error:", broadcastErr);
+    }
+
+    try {
+      broadcastAdminAlert({
+        category: "transaction",
+        titleBn: `নতুন লেনদেন: ${partner.name} (৳${tx.amount})`,
+        titleEn: `New Transaction: ${partner.name} (৳${tx.amount})`,
         id: txId,
-        amount: tx.amount,
-        saved: saved,
-        partnerName: partner.name,
-        memberName: member.name,
-        date: new Date().toISOString(),
-      },
-    });
-
-    broadcastAdminAlert({
-      category: "transaction",
-      titleBn: `নতুন লেনদেন: ${partner.name} (৳${tx.amount})`,
-      titleEn: `New Transaction: ${partner.name} (৳${tx.amount})`,
-      id: txId,
-    });
+      });
+    } catch (alertErr) {
+      logger.warn("[addPartnerTransactionAction] Non-critical broadcastAdminAlert error:", alertErr);
+    }
 
     return { success: true, message: `লেনদেন সফলভাবে সম্পন্ন হয়েছে! ছাড়ের পরিমাণ: ৳${saved}` };
   } catch (error) {

@@ -128,42 +128,68 @@ export async function sendSms(phone: string, message: string): Promise<SendSmsRe
     };
   }
 
-  try {
-    const res = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        api_key: apiKey,
-        sender_id: senderId,
-        recipient: normalizedPhone,
-        message,
-      }),
-    });
+  const timeoutMs = 8000;
+  const maxRetries = 2;
+  let lastError = "Unknown error";
 
-    if (!res.ok) {
-      const errText = await res.text();
-      logger.error(`[SMS GATEWAY ERROR] Status ${res.status} for ${normalizedPhone}: ${errText}`);
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          api_key: apiKey,
+          sender_id: senderId,
+          recipient: normalizedPhone,
+          message,
+        }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        lastError = `Gateway error: HTTP ${res.status}`;
+        if (res.status >= 500 && attempt < maxRetries) {
+          logger.warn(`[SMS RETRY] Attempt ${attempt + 1} got HTTP ${res.status}, retrying in ${(attempt + 1) * 600}ms...`);
+          await new Promise((r) => setTimeout(r, (attempt + 1) * 600));
+          continue;
+        }
+        logger.error(`[SMS GATEWAY ERROR] Status ${res.status} for ${normalizedPhone}: ${errText}`);
+        return {
+          success: false,
+          phone: normalizedPhone,
+          error: lastError,
+        };
+      }
+
+      const data = await res.json().catch(() => ({}));
+      return {
+        success: true,
+        phone: normalizedPhone,
+        messageId: (data as { message_id?: string; id?: string }).message_id || `msg_${Date.now()}`,
+      };
+    } catch (error) {
+      const isAbort = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+      lastError = isAbort ? `SMS gateway timeout (${timeoutMs}ms)` : (error instanceof Error ? error.message : "Network error");
+      if (attempt < maxRetries) {
+        logger.warn(`[SMS RETRY] Attempt ${attempt + 1} failed (${lastError}), retrying in ${(attempt + 1) * 600}ms...`);
+        await new Promise((r) => setTimeout(r, (attempt + 1) * 600));
+        continue;
+      }
+      logger.error(`[SMS ERROR] Failed to send SMS to ${normalizedPhone} after ${maxRetries + 1} attempts:`, error);
       return {
         success: false,
         phone: normalizedPhone,
-        error: `Gateway error: HTTP ${res.status}`,
+        error: lastError,
       };
     }
-
-    const data = await res.json().catch(() => ({}));
-    return {
-      success: true,
-      phone: normalizedPhone,
-      messageId: (data as { message_id?: string; id?: string }).message_id || `msg_${Date.now()}`,
-    };
-  } catch (error) {
-    logger.error(`[SMS ERROR] Failed to send SMS to ${normalizedPhone}:`, error);
-    return {
-      success: false,
-      phone: normalizedPhone,
-      error: error instanceof Error ? error.message : "Unknown error",
-    };
   }
+
+  return {
+    success: false,
+    phone: normalizedPhone,
+    error: lastError,
+  };
 }
 
 /**

@@ -28,6 +28,28 @@ import {
   UPAZILA_OPTIONS,
 } from "@/data/doctorRegistrationConstants";
 import { RegistrationChambersSection } from "./RegistrationChambersSection";
+import { useFormAutoSave } from "@/hooks/useFormAutoSave";
+
+const DEFAULT_DOCTOR_REGISTRATION_VALUES: DoctorRegistrationFormValues = {
+  name: "",
+  nameEn: "",
+  degrees: "",
+  bmdcNo: "",
+  department: "medicine",
+  specialty: "",
+  designation: "",
+  chamberName: "",
+  chamberAddress: "",
+  upazila: "feni-sadar",
+  roomNo: "",
+  visitingDays: "শনিবার থেকে বৃহস্পতিবার",
+  visitingHours: "বিকাল ৪:০০ - রাত ৮:০০",
+  serialPhone: "",
+  consultationFee: "",
+  contactPhone: "",
+  additionalChambers: [],
+  notice: "",
+};
 
 export default function DoctorRegistrationForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -38,29 +60,18 @@ export default function DoctorRegistrationForm() {
     handleSubmit,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<DoctorRegistrationFormValues>({
     resolver: zodResolver(doctorRegistrationSchema),
-    defaultValues: {
-      name: "",
-      nameEn: "",
-      degrees: "",
-      bmdcNo: "",
-      department: "medicine",
-      specialty: "",
-      designation: "",
-      chamberName: "",
-      chamberAddress: "",
-      upazila: "feni-sadar",
-      roomNo: "",
-      visitingDays: "শনিবার থেকে বৃহস্পতিবার",
-      visitingHours: "বিকাল ৪:০০ - রাত ৮:০০",
-      serialPhone: "",
-      consultationFee: "",
-      contactPhone: "",
-      additionalChambers: [],
-      notice: "",
-    },
+    defaultValues: DEFAULT_DOCTOR_REGISTRATION_VALUES,
+  });
+
+  const { clearDraft, isDraftSaved } = useFormAutoSave<DoctorRegistrationFormValues>({
+    formKey: "doctor_registration",
+    watch,
+    reset,
+    defaultValues: DEFAULT_DOCTOR_REGISTRATION_VALUES,
   });
 
   const onSubmit = async (values: DoctorRegistrationFormValues) => {
@@ -73,6 +84,7 @@ export default function DoctorRegistrationForm() {
 
       setSubmittedDoctorName(values.name);
       setSubmitted(true);
+      clearDraft();
       reset();
       toast.success(res.message);
     } catch {
@@ -128,6 +140,12 @@ export default function DoctorRegistrationForm() {
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             তারকা চিহ্নিত (*) ঘরগুলো পূরণ করা বাধ্যতামূলক। তথ্য জমা দেওয়ার পর আমাদের টিম BMDC নম্বর যাচাই করে ডিরেক্টরিতে যুক্ত করবে।
           </p>
+          {isDraftSaved && (
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)</span>
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

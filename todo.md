@@ -204,6 +204,59 @@
   - **Files**: `package.json`, `package-lock.json`, `src/services/storageService.ts`, `.env.example`, `src/lib/bulkImportUtils.ts`
   - **Details**: এক্সটার্নাল CDN থেকে ইনস্টল হওয়া SheetJS (`xlsx`) ডিপেনডেন্সির ইন্টিগ্রিটি ও সাপ্লাই-চেইন নিরাপত্তা রিভিউ করা হয়েছে; `package-lock.json`-এ এর ক্রিপ্টোগ্রাফিক হ্যাশ (`sha512-...`) অপরিবর্তনীয়ভাবে লক করা রয়েছে, `bulkImportUtils.ts`-এ প্রোটোটাইপ পলিউশন ফিল্টারিং ও `Object.create(null)` প্রয়োগ করা আছে এবং CSV পার্সিং সম্পূর্ণ নেটিভ কোডে ডিপেনডেন্সি ছাড়া রান হয়। এছাড়া সার্ভার-সাইড স্টোরেজ অপারেশনের ক্ষেত্রে `src/services/storageService.ts`-এ প্রোডাকশনে `SUPABASE_SERVICE_ROLE_KEY` বাধ্যতামূলক করা হয়েছে (পাবলিক অ্যানোনিমাস কি-তে ফলব্যাক সম্পূর্ণ নিষিদ্ধ করা হয়েছে) এবং কনফিগারেশন নির্দেশিকা `.env.example`-এ সংযুক্ত করা হয়েছে।
 
+---
+
+## 🛠️ Phase 85: System Reliability, Fault Tolerance & Resilience Hardening (TODO-708 to TODO-716)
+
+> **Phase 85 Goal**: Address and remediate all architectural risks, silent failures, race conditions, missing timeouts, and unhandled network failures identified during the Senior Reliability Engineer audit to ensure enterprise-grade stability, zero data loss, and seamless user recovery under adverse network conditions.
+
+### 🔴 P0: Critical Reliability & Data Consistency
+
+- [x] **TODO-708**: **Isolate Post-Commit Side Effects in Financial & Payment Actions (Fix False Failure Reports)**
+  - **Files**: `src/app/actions/transactionActions.ts`, `src/app/actions/partnerTransactionActions.ts`, `src/app/actions/memberPaymentActions.ts`, `src/app/actions/memberRenewalActions.ts`, `src/app/actions/memberActions.ts`, `src/app/actions/googleAuthActions.ts`
+  - **Details**: `prisma.$transaction` বা `prisma.update`/`create` ডাটাবেজে সফলভাবে কমিট হওয়ার পর নোটিফিকেশন (`createMemberNotification`), রিয়েল-টাইম ব্রডকাস্ট (`broadcastTransaction`, `broadcastAdminAlert`), ক্যাশ ইনভ্যালিডেশন (`updateTag`), এবং সেশন এস্টাবলিশমেন্টকে মূল অপারেশনাল `try/catch` বাউন্ডারি থেকে পৃথক করে আলাদা আইসোলেটেড ও নন-ব্লকিং এরর হ্যান্ডলিংয়ে স্থানান্তর করা হয়েছে। ডাটাবেজে রেকর্ড সেভ হওয়ার পর কোনো সাইড-ইফেক্ট ব্যর্থ হলেও সফল অপারেশন এখন ক্লায়েন্টে সফল রেসপন্স প্রদান করে, যা ব্যবহারকারী বা হাসপাতাল স্টাফদের বিভ্রান্তি ও ডুপ্লিকেট পেমেন্ট বা ডুপ্লিকেট লেনদেন সাবমিশন ১০০% নির্মূল করেছে।
+
+- [x] **TODO-709**: **bKash Transaction ID Concurrency & TOCTOU Race Condition Guard**
+  - **Files**: `src/app/actions/memberPaymentActions.ts`, `prisma/schema.prisma`
+  - **Details**: `prisma/schema.prisma`-এ `bkashTxnId` ও `renewalBkashTxnId` ফিল্ডদ্বয়ে `@unique` ডিরেক্টিভ প্রয়োগ করে ডাটাবেজ স্তরে ইউনিক ইনডেক্স কনস্ট্রেইন্ট নিশ্চিত করা হয়েছে। পাশাপাশি `memberPaymentActions.ts`-এর `submitBkashPaymentAction`, `requestRenewalAction`, এবং `requestTierUpgradeAction`-এ রিড-দেন-রাইট (TOCTOU) রেস কন্ডিশন সম্পূর্ণ দূর করতে ডুপ্লিকেট চেকিং ও ডাটাবেজ আপডেটকে `prisma.$transaction` অ্যাটমিক বাউন্ডারির মধ্যে স্থানান্তরিত করা হয়েছে। এছাড়া কনকারেন্ট রিকোয়েস্টে ডাটাবেজের `P2002` (Unique constraint violation) ও `DUPLICATE_BKASH_TXN` এরর সুন্দরভাবে ক্যাচ করে টেলিম্যাট্রি ডিসপ্যুট লগিং ও ইউজার-ফ্রেন্ডলি মেসেজ প্রদান নিশ্চিত করা হয়েছে।
+
+- [x] **TODO-710**: **Remediate Silent Client-Side Fetch Failures & Add Resilient Retry UI**
+  - **Files**: `src/components/ui/DoctorDirectory.tsx`, `src/app/blog/components/BlogSearchFilter.tsx`
+  - **Details**: `/api/doctors-cards` এবং `/api/blog-cards` ক্লায়েন্ট ফেচ থেকে সাইলেন্ট `.catch(() => {})` সম্পূর্ণ অপসারণ করা হয়েছে। নেটওয়ার্ক বা সার্ভার ব্যর্থতা ঘটলে তা `fetchError` স্টেটে ক্যাপচার করে `toast.error` নোটিফিকেশন, সার্চ বারে ভিজ্যুয়াল লোডার ইন্ডিকেটর এবং ইউআই-তে স্পষ্ট এরর মেসেজ সহ ইন্টারেক্টিভ "পুনরায় চেষ্টা করুন (Retry)" বাটন সরবরাহ করা হয়েছে, যা ব্যবহারকারীকে দুর্বল বা ড্রপিং মোবাইল নেটওয়ার্কেও কোনো পেজ রিফ্রেশ ছাড়াই ডেটা পুনরুদ্ধার করার সুযোগ দেয়।
+
+---
+
+### 🟡 P1: High Priority - Timeouts, Retries & Safe Action Standardization
+
+- [x] **TODO-711**: **Enforce Strict Timeouts and Retries on External APIs (SMS, Google OAuth, WebPush)**
+  - **Files**: `src/lib/sms.ts`, `src/lib/googleAuth.ts`, `src/lib/webpush.ts`
+  - **Details**: সমস্ত বহিরাগত নেটওয়ার্ক কলে `AbortSignal.timeout(8000)` এবং `webpush` টাইমআউট অপশন প্রয়োগ করে সার্ভারলেস ফাংশন হ্যাং হওয়া ও এক্সেস সিপিইউ খরচ প্রতিরোধ করা হয়েছে। এছাড়া SMS গেটওয়েতে ২ বার এক্সপোনেনশিয়াল ব্যাকঅফ রিট্রাই, Google OAuth টোকেন ও ইউজার ইনফো এক্সচেঞ্জে ১ বার রিট্রাই এবং WebPush নোটিফিকেশন ডিসপ্যাচে ট্রানজিয়েন্ট 5xx/সকেট এররে ১ বার ব্যাকঅফ রিট্রাই মেকানিজম যুক্ত করা হয়েছে (এক্সপায়ারড 404/410 প্রুনিং অক্ষুণ্ণ রেখে)।
+
+- [x] **TODO-712**: **Standardize Core Server Actions Under `actionClient.ts` with `withDbRetry`**
+  - **Files**: `src/lib/actionClient.ts`, `src/app/actions/memberActions.ts`, `src/app/actions/transactionActions.ts`, `src/app/actions/doctorActions.ts`
+  - **Details**: `actionClient.ts`-এ `createSafeAction`-এ `retryDb: true` অপশন এবং `withDbRetry` রি-এক্সপোর্ট সংযোজন করা হয়েছে। `memberActions.ts` (অ্যাডমিন ও পাবলিক রেজিস্ট্রেশন, আইডি বা ফোন ভেরিফিকেশন, পার্টনার ভেরিফিকেশন এবং ড্যাশবোর্ড বুটস্ট্র্যাপ কুয়েরি), `transactionActions.ts` (অ্যাড ট্রানজেকশন, মেম্বার ভ্যালিডেশন, আপডেট ও অ্যাপ্রুভ ট্রানজেকশন অ্যাটমিক অপারেশন) এবং `doctorActions.ts` (অ্যাড, আপডেট, অ্যাপ্রুভ, ডিলিট, স্লাগ রিজল্যুশন ও সিড কুয়েরি)-তে `withDbRetry` স্বয়ংক্রিয় কানেকশন পুল ড্রপ বা ট্রানজিয়েন্ট টাইমআউট রিট্রাই মেকানিজম সফলভাবে ইন্টিগ্রেট করা হয়েছে।
+
+- [x] **TODO-713**: **Enhance Server-Side Telemetry & Production Observability**
+  - **Files**: `src/lib/telemetry.ts`, `src/lib/logger.ts`, `src/lib/actionClient.ts`, `src/app/api/health/route.ts`
+  - **Details**: `logger.ts`-এ প্রোডাকশন পরিবেশে স্ট্রাকচার্ড JSON লগিং এবং `addLogListener` হুক যুক্ত করা হয়েছে। `telemetry.ts`-এ সার্ভার-সাইড এরর ক্যাপচারিং, ৫০-আইটেম ডায়াগনস্টিক রিং-বাফার (`getRecentServerExceptions`), গ্লোবাল সার্ভার Sentry ইন্টিগ্রেশন, কাস্টম সার্ভার সিঙ্ক (`registerServerSink`), এবং রিমোট ওয়েববুক সাপোর্ট যোগ করা হয়েছে। এছাড়া `actionClient.ts`-এর `createSafeAction`-এ `captureActionException` ইন্টিগ্রেট করে প্রতিটি সার্ভার অ্যাকশনের অপ্রত্যাশিত এক্সেপশনে স্বয়ংক্রিয়ভাবে ক্লায়েন্ট আইপি, ইউজার আইডি ও রোল সহ সেন্ট্রালাইজড টেলিমেট্রি ক্যাপচার নিশ্চিত করা হয়েছে।
+
+---
+
+### 🟢 P2: Medium Priority - Route Error Boundaries, Form Auto-Save & Reconnect Sync
+
+- [x] **TODO-714**: **Add Segment-Level Error Boundaries for Critical User Flows**
+  - **Files**: `src/app/register/error.tsx`, `src/app/register/payment/error.tsx`, `src/app/consultants/error.tsx`, `src/app/blog/error.tsx`, `src/app/emergency/error.tsx`
+  - **Details**: মেম্বার রেজিস্ট্রেশন (`/register`), পেমেন্ট ভেরিফিকেশন (`/register/payment`), ডাক্তার ডিরেক্টরি (`/consultants`), হেলথ ব্লগ ও গাইড (`/blog`) এবং জরুরি স্বাস্থ্য সেবা (`/emergency`) রুটগুলোতে সেগমেন্ট-লেভেল `error.tsx` বাউন্ডারি যুক্ত করা হয়েছে। প্রতিটি বাউন্ডারি `PortalErrorView` ও সেন্ট্রালাইজড `telemetry.captureException`-এর সাথে সংযুক্ত, স্বয়ংক্রিয় চাঙ্ক এরর রিকভারি হ্যান্ডেল করে এবং ব্যবহারকারীকে সম্পূর্ণ পেজ রিফ্রেশ না করে সংশ্লিষ্ট সেকশন রিট্রাই করার সুবিধা দেয়।
+
+- [x] **TODO-715**: **Implement Form Auto-Save & Offline Draft Protection for Long Forms**
+  - **Files**: `src/hooks/useFormAutoSave.ts`, `src/app/doctor-registration/DoctorRegistrationForm.tsx`, `src/app/become-partner/PartnerRequestForm.tsx`, `src/app/emergency/ambulances/register/AmbulanceRegistrationForm.tsx`, `src/app/emergency/blood-donors/register/BloodDonorRegistrationForm.tsx`
+  - **Details**: `useFormAutoSave` রিইউজেবল হুক তৈরি করে `safeStorage` (sessionStorage)-এর মাধ্যমে ৮০০ms ডিবাইন্সড অটো-ড্রাফট প্রটেকশন বাস্তবায়ন করা হয়েছে। ডাক্তার রেজিস্ট্রেশন, পার্টনার রিকোয়েস্ট, অ্যাম্বুলেন্স তালিকাভুক্তি এবং রক্তদাতা রেজিস্ট্রেশন ফর্মগুলোতে এই হুক সংযুক্ত করা হয়েছে, যা ব্রাউজার রিফ্রেশ বা ব্যাকগ্রাউন্ডে নেটওয়ার্ক ড্রপ হলে টাইপ করা ডাটা স্বয়ংক্রিয়ভাবে রিস্টোর করে, ইউআই-তে "খসড়া সংরক্ষিত" স্ট্যাটাস প্রদর্শন করে এবং সফল সাবমিশনে ড্রাফট ক্লিনআপ সম্পন্ন করে।
+
+- [x] **TODO-716**: **Implement Realtime WebSocket Reconnection State Reconciliation**
+  - **Files**: `src/lib/realtimeHub.ts`, `src/hooks/useRealtimeNotifications.ts`, `src/app/dashboard/page.tsx`, `src/app/partner/dashboard/page.tsx`, `src/app/dashboard/hooks/useMemberNotifications.ts`, `src/app/admin/hooks/useAdminNotifications.ts`
+  - **Details**: `realtimeHub.ts`-এ পুনঃসংযোগ ট্র্যাকিং ও `onReconnected` কলব্যাক মেকানিজম এবং `hc-realtime-reconnected` উইন্ডো ইভেন্ট ডিসপ্যাচ যুক্ত করা হয়েছে। মেম্বার ড্যাশবোর্ড (`/dashboard`), পার্টনার ড্যাশবোর্ড (`/partner/dashboard`), মেম্বার নোটিফিকেশন এবং অ্যাডমিন অ্যালার্টে রিকানেক্ট হ্যান্ডলার সংযুক্ত করা হয়েছে, যা সংযোগ বিচ্ছিন্ন সময়ের মিস হওয়া ট্রানজেকশন, মোট সাশ্রয় এবং নোটিফিকেশন ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে রি-ফেচ করে স্টেট ক্যাশ রিকনসাইল করে।
+
+
 
 
 

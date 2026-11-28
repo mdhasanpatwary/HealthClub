@@ -1,6 +1,6 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import { Member, PublicMemberVerification, Transaction } from "@/services/db";
 import { hashPassword, generateSecurePassword } from "@/lib/crypto";
 import { getSessionUser, setSessionUser } from "@/lib/session";
@@ -74,29 +74,32 @@ export async function addMemberAction(
   }
 
   try {
-    const existingAdmin = await prisma.adminUser.findFirst({
-      where: {
-        OR: [
-          { phone: normalizedPhone },
-          ...(normalizedEmail ? [{ email: normalizedEmail }] : []),
-        ],
-      },
-      select: { id: true },
-    });
+    const [existingAdmin, existingMember] = await withDbRetry(() =>
+      Promise.all([
+        prisma.adminUser.findFirst({
+          where: {
+            OR: [
+              { phone: normalizedPhone },
+              ...(normalizedEmail ? [{ email: normalizedEmail }] : []),
+            ],
+          },
+          select: { id: true },
+        }),
+        prisma.member.findFirst({
+          where: {
+            OR: [
+              { phone: normalizedPhone },
+              ...(normalizedEmail ? [{ email: { equals: normalizedEmail, mode: "insensitive" as const } }] : []),
+            ],
+          },
+          select: { phone: true, email: true },
+        }),
+      ])
+    );
 
     if (existingAdmin) {
       return { error: "এই ইমেইল বা মোবাইল নম্বরটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।" };
     }
-
-    const existingMember = await prisma.member.findFirst({
-      where: {
-        OR: [
-          { phone: normalizedPhone },
-          ...(normalizedEmail ? [{ email: { equals: normalizedEmail, mode: "insensitive" as const } }] : []),
-        ],
-      },
-      select: { phone: true, email: true },
-    });
 
     if (existingMember) {
       if (existingMember.phone === normalizedPhone) {
@@ -138,32 +141,41 @@ export async function addMemberAction(
       expiry.setFullYear(joined.getFullYear() + 1);
     }
 
-    try {
-      const m = await prisma.member.create({
-        data: {
-          id: newId,
-          name: member.name,
-          phone: normalizedPhone,
-          email: normalizedEmail,
-          password: hashedPassword,
-          tier: member.tier,
-          status: "active",
-          joinedDate: joined,
-          expiryDate: expiry,
-          qrCodeUrl: member.qrCodeUrl || `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
-          totalSaved: 0,
-          address: member.address || null,
-          birthDate: member.birthDate ? new Date(member.birthDate) : null,
-          profession: member.profession || null,
-          profilePictureUrl: (await ensureStorageUrl(member.profilePictureUrl, "members", newId)) || null,
-          emailVerified: true,
-          discountAmount: member.discountAmount ?? 0,
-          authProvider: "credentials",
-          lastLoginMethod: "credentials",
-        },
-      });
+    const profilePicUrl = (await ensureStorageUrl(member.profilePictureUrl, "members", newId)) || null;
 
-      updateTag("admin-stats");
+    try {
+      const m = await withDbRetry(() =>
+        prisma.member.create({
+          data: {
+            id: newId,
+            name: member.name,
+            phone: normalizedPhone,
+            email: normalizedEmail,
+            password: hashedPassword,
+            tier: member.tier,
+            status: "active",
+            joinedDate: joined,
+            expiryDate: expiry,
+            qrCodeUrl: member.qrCodeUrl || `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
+            totalSaved: 0,
+            address: member.address || null,
+            birthDate: member.birthDate ? new Date(member.birthDate) : null,
+            profession: member.profession || null,
+            profilePictureUrl: profilePicUrl,
+            emailVerified: true,
+            discountAmount: member.discountAmount ?? 0,
+            authProvider: "credentials",
+            lastLoginMethod: "credentials",
+          },
+        })
+      );
+
+      // Post-commit side-effect: Isolate cache invalidation
+      try {
+        updateTag("admin-stats");
+      } catch (tagErr) {
+        logger.warn("[addMemberAction:admin] Non-critical cache invalidation error:", tagErr);
+      }
 
       return {
         ...m,
@@ -210,37 +222,50 @@ export async function addMemberAction(
       ? (await ensureStorageUrl(member.profilePictureUrl, "members", newId)) || null
       : null;
 
-    const createdMember = await prisma.member.create({
-      data: {
-        id: newId,
-        name: member.name,
-        phone: normalizedPhone,
-        email: normalizedEmail,
-        password: hashedPassword,
-        tier: member.tier,
-        status: initialStatus,
-        joinedDate: joined,
-        expiryDate: expiry,
-        qrCodeUrl: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
-        totalSaved: 0,
-        address: member.address || null,
-        birthDate: member.birthDate ? new Date(member.birthDate) : null,
-        profession: member.profession || null,
-        profilePictureUrl: finalProfilePicture,
-        emailVerified: true,
-        discountAmount: 0,
-        authProvider: "credentials",
-        lastLoginMethod: "credentials",
-        lastLoginAt: joined,
-        lastActiveAt: joined,
-        loginCount: 1,
-      },
-    });
+    const createdMember = await withDbRetry(() =>
+      prisma.member.create({
+        data: {
+          id: newId,
+          name: member.name,
+          phone: normalizedPhone,
+          email: normalizedEmail,
+          password: hashedPassword,
+          tier: member.tier,
+          status: initialStatus,
+          joinedDate: joined,
+          expiryDate: expiry,
+          qrCodeUrl: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`${SITE_URL}/verify/${newId}`)}`,
+          totalSaved: 0,
+          address: member.address || null,
+          birthDate: member.birthDate ? new Date(member.birthDate) : null,
+          profession: member.profession || null,
+          profilePictureUrl: finalProfilePicture,
+          emailVerified: true,
+          discountAmount: 0,
+          authProvider: "credentials",
+          lastLoginMethod: "credentials",
+          lastLoginAt: joined,
+          lastActiveAt: joined,
+          loginCount: 1,
+        },
+      })
+    );
 
-    updateTag("admin-stats");
+    // Post-commit side-effects: Isolate cache invalidation and session setting
+    // The member is already committed in the DB, so ancillary side-effects
+    // must never trigger the outer catch and falsely claim registration failed.
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[addMemberAction:public] Non-critical cache invalidation error:", tagErr);
+    }
 
     // Automatically establish session for immediate dashboard access
-    await setSessionUser(createdMember.id, "user");
+    try {
+      await setSessionUser(createdMember.id, "user");
+    } catch (sessionErr) {
+      logger.error("[SIGNUP] Non-fatal error establishing session for new member:", sessionErr);
+    }
 
     // Optional asynchronous welcome email (non-blocking)
     if (createdMember.email) {
@@ -273,16 +298,18 @@ export async function getPublicMemberVerificationAction(
   memberId: string
 ): Promise<PublicMemberVerification | null> {
   try {
-    const m = await prisma.member.findUnique({
-      where: { id: memberId },
-      select: {
-        id: true,
-        name: true,
-        tier: true,
-        status: true,
-        expiryDate: true,
-      },
-    });
+    const m = await withDbRetry(() =>
+      prisma.member.findUnique({
+        where: { id: memberId },
+        select: {
+          id: true,
+          name: true,
+          tier: true,
+          status: true,
+          expiryDate: true,
+        },
+      })
+    );
     if (!m) return null;
 
     const expiryDate = new Date(m.expiryDate);
@@ -311,16 +338,18 @@ export async function getMemberByIdAction(idOrPhone: string): Promise<Member | n
     const clean = idOrPhone.trim();
     const isEmail = clean.includes("@");
 
-    const m = await prisma.member.findFirst({
-      where: {
-        OR: [
-          { id: clean },
-          { phone: clean },
-          ...(isEmail ? [{ email: { equals: clean, mode: "insensitive" as const } }] : []),
-        ],
-      },
-      select: MEMBER_DETAIL_SELECT_FIELDS,
-    });
+    const m = await withDbRetry(() =>
+      prisma.member.findFirst({
+        where: {
+          OR: [
+            { id: clean },
+            { phone: clean },
+            ...(isEmail ? [{ email: { equals: clean, mode: "insensitive" as const } }] : []),
+          ],
+        },
+        select: MEMBER_DETAIL_SELECT_FIELDS,
+      })
+    );
 
     if (!m) return null;
 
@@ -357,20 +386,22 @@ export async function verifyMemberForPartnerAction(
   }
 
   try {
-    const data = await prisma.member.findUnique({
-      where: { id: memberId },
-      select: {
-        id: true,
-        name: true,
-        phone: true,
-        email: true,
-        tier: true,
-        status: true,
-        expiryDate: true,
-        totalSaved: true,
-        profilePictureUrl: true,
-      },
-    });
+    const data = await withDbRetry(() =>
+      prisma.member.findUnique({
+        where: { id: memberId },
+        select: {
+          id: true,
+          name: true,
+          phone: true,
+          email: true,
+          tier: true,
+          status: true,
+          expiryDate: true,
+          totalSaved: true,
+          profilePictureUrl: true,
+        },
+      })
+    );
 
     if (!data) {
       return { success: false, message: "মেম্বারশিপ আইডি পাওয়া যায়নি।", errorKey: "partner.errors.memberNotFound" };
@@ -431,25 +462,27 @@ export async function getMemberDashboardBootstrapAction(
 
   try {
     const isEmail = clean.includes("@");
-    const [memberData, txData, allowed] = await Promise.all([
-      prisma.member.findFirst({
-        where: {
-          OR: [
-            { id: clean },
-            { phone: clean },
-            ...(isEmail ? [{ email: { equals: clean, mode: "insensitive" as const } }] : []),
-          ],
-        },
-        select: MEMBER_DETAIL_SELECT_FIELDS,
-      }),
-      prisma.transaction.findMany({
-        where: { memberId: clean },
-        orderBy: { createdAt: "desc" },
-        take: 20,
-        select: TRANSACTION_SELECT_FIELDS,
-      }),
-      isMemberTxAllowedAction().catch(() => false),
-    ]);
+    const [memberData, txData, allowed] = await withDbRetry(() =>
+      Promise.all([
+        prisma.member.findFirst({
+          where: {
+            OR: [
+              { id: clean },
+              { phone: clean },
+              ...(isEmail ? [{ email: { equals: clean, mode: "insensitive" as const } }] : []),
+            ],
+          },
+          select: MEMBER_DETAIL_SELECT_FIELDS,
+        }),
+        prisma.transaction.findMany({
+          where: { memberId: clean },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+          select: TRANSACTION_SELECT_FIELDS,
+        }),
+        isMemberTxAllowedAction().catch(() => false),
+      ])
+    );
 
     return {
       user: memberData ? mapPrismaMember(memberData) : null,

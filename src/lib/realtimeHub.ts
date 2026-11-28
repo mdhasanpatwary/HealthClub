@@ -18,6 +18,7 @@ export interface ListenerCallbacks {
   onAdminAlert?: (payload: RealtimeAdminAlertPayload) => void;
   onAccountTerminated?: (payload: { memberId: string; status: string }) => void;
   onConnectionChange?: (isConnected: boolean) => void;
+  onReconnected?: () => void;
 }
 
 export interface SubscriptionEntry {
@@ -29,6 +30,7 @@ export interface SubscriptionEntry {
   channel: ChannelType | null;
   teardownTimeout: ReturnType<typeof setTimeout> | null;
   isConnected: boolean;
+  hasEverConnected: boolean;
 }
 
 // Module-level multiplexer to prevent duplicate channel creation,
@@ -59,10 +61,19 @@ export function isRealtimeConnected(role?: string, memberId?: string, partnerId?
 
 function setEntryConnectionStatus(entry: SubscriptionEntry, connected: boolean) {
   if (entry.isConnected === connected) return;
+  const wasDisconnected = entry.isConnected === false && entry.hasEverConnected === true;
   entry.isConnected = connected;
+
+  if (connected) {
+    entry.hasEverConnected = true;
+  }
+
   for (const listener of entry.listeners.values()) {
     try {
       listener.onConnectionChange?.(connected);
+      if (connected && wasDisconnected) {
+        listener.onReconnected?.();
+      }
     } catch (err) {
       logger.warn("[Realtime] Error in onConnectionChange callback:", err);
     }
@@ -73,6 +84,18 @@ function setEntryConnectionStatus(entry: SubscriptionEntry, connected: boolean) 
         detail: { key: entry.key, isConnected: connected },
       })
     );
+    if (connected && wasDisconnected) {
+      window.dispatchEvent(
+        new CustomEvent("hc-realtime-reconnected", {
+          detail: {
+            key: entry.key,
+            role: entry.role,
+            memberId: entry.memberId,
+            partnerId: entry.partnerId,
+          },
+        })
+      );
+    }
   }
 }
 
@@ -392,6 +415,7 @@ export function subscribeToRealtimeHub(
       channel: null,
       teardownTimeout: null,
       isConnected: false,
+      hasEverConnected: false,
     };
     activeSubscriptions.set(key, entry);
     if (!isTabDormant) initSubscription(entry);

@@ -131,57 +131,93 @@ export async function exchangeGoogleCode(
     return null;
   }
 
-  try {
-    const res = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({
-        code,
-        client_id: clientId,
-        client_secret: clientSecret,
-        redirect_uri: redirectUri,
-        grant_type: "authorization_code",
-      }),
-      cache: "no-store",
-    });
+  const timeoutMs = 8000;
+  const maxRetries = 1;
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      logger.error(`[Google OAuth] Token exchange failed with status ${res.status}:`, errText);
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const res = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          code,
+          client_id: clientId,
+          client_secret: clientSecret,
+          redirect_uri: redirectUri,
+          grant_type: "authorization_code",
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        if (res.status >= 500 && attempt < maxRetries) {
+          logger.warn(`[Google OAuth RETRY] Token exchange attempt ${attempt + 1} got HTTP ${res.status}, retrying in 500ms...`);
+          await new Promise((r) => setTimeout(r, 500));
+          continue;
+        }
+        logger.error(`[Google OAuth] Token exchange failed with status ${res.status}:`, errText);
+        return null;
+      }
+
+      return (await res.json()) as GoogleTokens;
+    } catch (error) {
+      if (attempt < maxRetries) {
+        logger.warn(`[Google OAuth RETRY] Token exchange attempt ${attempt + 1} network error, retrying in 500ms...`, error);
+        await new Promise((r) => setTimeout(r, 500));
+        continue;
+      }
+      logger.error("[Google OAuth] Network error during token exchange:", error);
       return null;
     }
-
-    return (await res.json()) as GoogleTokens;
-  } catch (error) {
-    logger.error("[Google OAuth] Network error during token exchange:", error);
-    return null;
   }
+
+  return null;
 }
 
 /**
  * Fetches the user profile from Google's OpenID Connect UserInfo endpoint.
  */
 export async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo | null> {
-  try {
-    const res = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-      cache: "no-store",
-    });
+  const timeoutMs = 8000;
+  const maxRetries = 1;
 
-    if (!res.ok) {
-      logger.error(`[Google OAuth] UserInfo request failed with status ${res.status}`);
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const res = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+
+      if (!res.ok) {
+        if (res.status >= 500 && attempt < maxRetries) {
+          logger.warn(`[Google OAuth RETRY] UserInfo attempt ${attempt + 1} got HTTP ${res.status}, retrying in 500ms...`);
+          await new Promise((r) => setTimeout(r, 500));
+          continue;
+        }
+        logger.error(`[Google OAuth] UserInfo request failed with status ${res.status}`);
+        return null;
+      }
+
+      return (await res.json()) as GoogleUserInfo;
+    } catch (error) {
+      if (attempt < maxRetries) {
+        logger.warn(`[Google OAuth RETRY] UserInfo attempt ${attempt + 1} network error, retrying in 500ms...`, error);
+        await new Promise((r) => setTimeout(r, 500));
+        continue;
+      }
+      logger.error("[Google OAuth] Network error fetching user info:", error);
       return null;
     }
-
-    return (await res.json()) as GoogleUserInfo;
-  } catch (error) {
-    logger.error("[Google OAuth] Network error fetching user info:", error);
-    return null;
   }
+
+  return null;
 }
 
 /**

@@ -1,6 +1,6 @@
 "use server";
 
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { Transaction } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
@@ -71,10 +71,12 @@ export async function addTransactionAction(
 
   try {
     // Verify member validity and active status
-    const member = await prisma.member.findUnique({
-      where: { id: tx.memberId },
-      select: { id: true, name: true, status: true, expiryDate: true },
-    });
+    const member = await withDbRetry(() =>
+      prisma.member.findUnique({
+        where: { id: tx.memberId },
+        select: { id: true, name: true, status: true, expiryDate: true },
+      })
+    );
 
     if (!member) {
       return { error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
@@ -92,10 +94,12 @@ export async function addTransactionAction(
       }
     }
 
-    const partner = await prisma.partner.findUnique({
-      where: { id: tx.partnerId },
-      select: { id: true, name: true },
-    });
+    const partner = await withDbRetry(() =>
+      prisma.partner.findUnique({
+        where: { id: tx.partnerId },
+        select: { id: true, name: true },
+      })
+    );
 
     if (!partner) {
       return { error: "পার্টনার খুঁজে পাওয়া যায়নি।" };
@@ -130,90 +134,110 @@ export async function addTransactionAction(
       }
     }
 
-    const data = await prisma.$transaction(async (txPrisma) => {
-      // 1. Create transaction
-      const newTx = await txPrisma.transaction.create({
-        data: {
-          id: newTxId,
-          memberId: member.id,
-          memberName: member.name,
-          partnerId: partner.id,
-          partnerName: partner.name,
-          staffId: resolvedStaffId,
-          staffName: resolvedStaffName,
-          deskName: resolvedDeskName,
-          amount: billAmount,
-          saved: validatedSaved,
-          date: effectiveDate,
-        },
-      });
-
-      // 2. Only update member totalSaved for verified transactions (admin/partner counter).
-      // Unverified member self-submissions do not artificially inflate totalSaved.
-      if (!isMemberSelfSubmitted) {
-        await txPrisma.member.update({
-          where: { id: member.id },
+    const data = await withDbRetry(() =>
+      prisma.$transaction(async (txPrisma) => {
+        // 1. Create transaction
+        const newTx = await txPrisma.transaction.create({
           data: {
-            totalSaved: {
-              increment: validatedSaved,
-            },
+            id: newTxId,
+            memberId: member.id,
+            memberName: member.name,
+            partnerId: partner.id,
+            partnerName: partner.name,
+            staffId: resolvedStaffId,
+            staffName: resolvedStaffName,
+            deskName: resolvedDeskName,
+            amount: billAmount,
+            saved: validatedSaved,
+            date: effectiveDate,
           },
         });
-      }
 
-      return newTx;
-    });
+        // 2. Only update member totalSaved for verified transactions (admin/partner counter).
+        // Unverified member self-submissions do not artificially inflate totalSaved.
+        if (!isMemberSelfSubmitted) {
+          await txPrisma.member.update({
+            where: { id: member.id },
+            data: {
+              totalSaved: {
+                increment: validatedSaved,
+              },
+            },
+          });
+        }
 
-    // Invalidate admin stats cache AFTER the DB write succeeds
-    updateTag(ADMIN_STATS_TAG);
+        return newTx;
+      })
+    );
 
-    // Send in-app notification to the member
-    if (isMemberSelfSubmitted) {
-      await createMemberNotification({
-        memberId: member.id,
-        type: "transaction_recorded",
-        titleBn: "ডিসকাউন্ট দাবি জমা হয়েছে (যাচাই অপেক্ষমান)",
-        titleEn: "Discount Claim Submitted (Pending Verification)",
-        messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনার ৳${validatedSaved} ছাড়ের দাবি জমা হয়েছে। হাসপাতাল বা অ্যাডমিন যাচাইয়ের পর সাশ্রয় ও রিভিউ সক্রিয় হবে।`,
-        messageEn: `Your discount claim of ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}" has been submitted for partner/admin verification.`,
-        link: "/dashboard?tab=history",
-      });
-    } else {
-      await createMemberNotification({
-        memberId: member.id,
-        type: "transaction_recorded",
-        titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
-        titleEn: "New Discount Transaction Recorded",
-        messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনি ৳${validatedSaved} সাশ্রয় করেছেন!`,
-        messageEn: `You saved ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}"!`,
-        link: "/dashboard?tab=history",
-      });
+    // Post-commit side-effects: Isolate non-blocking notifications, cache tags,
+    // and telemetry broadcasts so any ancillary failure never rolls back or falsely
+    // claims the already-committed transaction failed.
+    try {
+      updateTag(ADMIN_STATS_TAG);
+    } catch (tagErr) {
+      logger.warn("[addTransactionAction] Non-critical cache invalidation error:", tagErr);
     }
 
-    // Broadcast real-time transaction event
-    broadcastTransaction({
-      partnerId: partner.id,
-      memberId: member.id,
-      transaction: {
-        id: data.id,
-        amount: data.amount,
-        saved: data.saved,
-        partnerName: data.partnerName,
-        memberName: data.memberName,
-        date: data.date.toISOString(),
-      },
-    });
+    // Send in-app notification to the member (isolated side-effect)
+    try {
+      if (isMemberSelfSubmitted) {
+        await createMemberNotification({
+          memberId: member.id,
+          type: "transaction_recorded",
+          titleBn: "ডিসকাউন্ট দাবি জমা হয়েছে (যাচাই অপেক্ষমান)",
+          titleEn: "Discount Claim Submitted (Pending Verification)",
+          messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনার ৳${validatedSaved} ছাড়ের দাবি জমা হয়েছে। হাসপাতাল বা অ্যাডমিন যাচাইয়ের পর সাশ্রয় ও রিভিউ সক্রিয় হবে।`,
+          messageEn: `Your discount claim of ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}" has been submitted for partner/admin verification.`,
+          link: "/dashboard?tab=history",
+        });
+      } else {
+        await createMemberNotification({
+          memberId: member.id,
+          type: "transaction_recorded",
+          titleBn: "নতুন ডিসকাউন্ট ট্রানজেকশন যুক্ত হয়েছে",
+          titleEn: "New Discount Transaction Recorded",
+          messageBn: `"${partner.name}" এ ৳${billAmount} টাকার বিলে আপনি ৳${validatedSaved} সাশ্রয় করেছেন!`,
+          messageEn: `You saved ৳${validatedSaved} on a ৳${billAmount} bill at "${partner.name}"!`,
+          link: "/dashboard?tab=history",
+        });
+      }
+    } catch (notifErr) {
+      logger.warn("[addTransactionAction] Non-critical notification error:", notifErr);
+    }
 
-    broadcastAdminAlert({
-      category: "transaction",
-      titleBn: isMemberSelfSubmitted
-        ? `মেম্বার ডিসকাউন্ট দাবি (যাচাই অপেক্ষমান): ${member.name} (${partner.name})`
-        : `নতুন লেনদেন: ${partner.name} (৳${data.amount})`,
-      titleEn: isMemberSelfSubmitted
-        ? `Member Discount Claim (Pending): ${member.name} (${partner.name})`
-        : `New Transaction: ${partner.name} (৳${data.amount})`,
-      id: data.id,
-    });
+    // Broadcast real-time transaction event (isolated side-effect)
+    try {
+      broadcastTransaction({
+        partnerId: partner.id,
+        memberId: member.id,
+        transaction: {
+          id: data.id,
+          amount: data.amount,
+          saved: data.saved,
+          partnerName: data.partnerName,
+          memberName: data.memberName,
+          date: data.date.toISOString(),
+        },
+      });
+    } catch (broadcastErr) {
+      logger.warn("[addTransactionAction] Non-critical broadcastTransaction error:", broadcastErr);
+    }
+
+    try {
+      broadcastAdminAlert({
+        category: "transaction",
+        titleBn: isMemberSelfSubmitted
+          ? `মেম্বার ডিসকাউন্ট দাবি (যাচাই অপেক্ষমান): ${member.name} (${partner.name})`
+          : `নতুন লেনদেন: ${partner.name} (৳${data.amount})`,
+        titleEn: isMemberSelfSubmitted
+          ? `Member Discount Claim (Pending): ${member.name} (${partner.name})`
+          : `New Transaction: ${partner.name} (৳${data.amount})`,
+        id: data.id,
+      });
+    } catch (alertErr) {
+      logger.warn("[addTransactionAction] Non-critical broadcastAdminAlert error:", alertErr);
+    }
 
     return {
       id: data.id,
@@ -267,9 +291,10 @@ export async function updateTransactionAction(
   const validatedSaved = Math.min(rawSaved, maxAllowedSaved);
 
   try {
-    const updated = await prisma.$transaction(async (txPrisma) => {
-      // 1. Fetch existing transaction INSIDE the atomic transaction boundary
-      const existingTx = await txPrisma.transaction.findUnique({
+    const updated = await withDbRetry(() =>
+      prisma.$transaction(async (txPrisma) => {
+        // 1. Fetch existing transaction INSIDE the atomic transaction boundary
+        const existingTx = await txPrisma.transaction.findUnique({
         where: { id: params.id },
         select: {
           id: true,
@@ -431,10 +456,14 @@ export async function updateTransactionAction(
       });
 
       return txRecord;
-    });
+    }));
 
-    // Invalidate admin stats cache
-    updateTag(ADMIN_STATS_TAG);
+    // Post-commit side-effect: Invalidate admin stats cache safely
+    try {
+      updateTag(ADMIN_STATS_TAG);
+    } catch (tagErr) {
+      logger.warn("[updateTransactionAction] Non-critical cache invalidation error:", tagErr);
+    }
 
     return mapPrismaTransaction(updated);
   } catch (error: unknown) {
@@ -480,19 +509,21 @@ export async function approveMemberTransactionAction(
     : null;
 
   try {
-    const tx = await prisma.transaction.findUnique({
-      where: { id: transactionId },
-      select: {
-        id: true,
-        memberId: true,
-        partnerId: true,
-        partnerName: true,
-        amount: true,
-        saved: true,
-        deskName: true,
-        staffName: true,
-      },
-    });
+    const tx = await withDbRetry(() =>
+      prisma.transaction.findUnique({
+        where: { id: transactionId },
+        select: {
+          id: true,
+          memberId: true,
+          partnerId: true,
+          partnerName: true,
+          amount: true,
+          saved: true,
+          deskName: true,
+          staffName: true,
+        },
+      })
+    );
 
     if (!tx) {
       return { success: false, error: "লেনদেনটি খুঁজে পাওয়া যায়নি।" };
@@ -526,40 +557,52 @@ export async function approveMemberTransactionAction(
       approvedDeskName = session.deskName || "পার্টনার ডেস্ক";
     }
 
-    await prisma.$transaction(async (txPrisma) => {
-      // 1. Update transaction as verified
-      await txPrisma.transaction.update({
-        where: { id: tx.id },
-        data: {
-          staffId: approvedStaffId,
-          staffName: approvedStaffName,
-          deskName: approvedDeskName,
-        },
-      });
-
-      // 2. Increment member totalSaved
-      await txPrisma.member.update({
-        where: { id: tx.memberId },
-        data: {
-          totalSaved: {
-            increment: tx.saved,
+    await withDbRetry(() =>
+      prisma.$transaction(async (txPrisma) => {
+        // 1. Update transaction as verified
+        await txPrisma.transaction.update({
+          where: { id: tx.id },
+          data: {
+            staffId: approvedStaffId,
+            staffName: approvedStaffName,
+            deskName: approvedDeskName,
           },
-        },
+        });
+
+        // 2. Increment member totalSaved
+        await txPrisma.member.update({
+          where: { id: tx.memberId },
+          data: {
+            totalSaved: {
+              increment: tx.saved,
+            },
+          },
+        });
+      })
+    );
+
+    // Post-commit side-effects: Isolate cache invalidation and notification
+    // so any failure in them never falsely marks the approved transaction as failed.
+    try {
+      updateTag(ADMIN_STATS_TAG);
+    } catch (tagErr) {
+      logger.warn("[approveMemberTransactionAction] Non-critical cache invalidation error:", tagErr);
+    }
+
+    // Notify member of approval (isolated side-effect)
+    try {
+      await createMemberNotification({
+        memberId: tx.memberId,
+        type: "transaction_recorded",
+        titleBn: "ডিসকাউন্ট লেনদেন অনুমোদিত হয়েছে",
+        titleEn: "Discount Transaction Approved",
+        messageBn: `"${tx.partnerName}" এ আপনার ৳${tx.amount} টাকার বিলে ৳${tx.saved} সাশ্রয় অনুমোদিত হয়েছে! এখন আপনি রিভিউ প্রদান করতে পারবেন।`,
+        messageEn: `Your discount savings of ৳${tx.saved} at "${tx.partnerName}" has been approved! You can now write a review.`,
+        link: "/dashboard?tab=history",
       });
-    });
-
-    updateTag(ADMIN_STATS_TAG);
-
-    // Notify member of approval
-    await createMemberNotification({
-      memberId: tx.memberId,
-      type: "transaction_recorded",
-      titleBn: "ডিসকাউন্ট লেনদেন অনুমোদিত হয়েছে",
-      titleEn: "Discount Transaction Approved",
-      messageBn: `"${tx.partnerName}" এ আপনার ৳${tx.amount} টাকার বিলে ৳${tx.saved} সাশ্রয় অনুমোদিত হয়েছে! এখন আপনি রিভিউ প্রদান করতে পারবেন।`,
-      messageEn: `Your discount savings of ৳${tx.saved} at "${tx.partnerName}" has been approved! You can now write a review.`,
-      link: "/dashboard?tab=history",
-    });
+    } catch (notifErr) {
+      logger.warn("[approveMemberTransactionAction] Non-critical notification error:", notifErr);
+    }
 
     return { success: true };
   } catch (error) {

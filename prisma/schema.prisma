@@ -27,11 +27,11 @@ model Member {
   verificationCodeCreatedAt DateTime?     @map("verification_code_created_at") @db.Timestamptz
   createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz
   bkashSender       String?       @map("bkash_sender")
-  bkashTxnId        String?       @map("bkash_txn_id")
+  bkashTxnId        String?       @unique @map("bkash_txn_id")
   discountAmount    Int           @default(0) @map("discount_amount")
   renewalStatus     String?       @default("none") @map("renewal_status")
   renewalBkashSender String?      @map("renewal_bkash_sender")
-  renewalBkashTxnId  String?      @map("renewal_bkash_txn_id")
+  renewalBkashTxnId  String?      @unique @map("renewal_bkash_txn_id")
   lastLoginAt       DateTime?     @map("last_login_at") @db.Timestamptz
   lastActiveAt      DateTime?     @map("last_active_at") @db.Timestamptz
   loginCount        Int           @default(0) @map("login_count")

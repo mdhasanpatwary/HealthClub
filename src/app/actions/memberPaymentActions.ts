@@ -26,14 +26,27 @@ export interface MemberPaymentInfo {
 
 const BD_PHONE_REGEX = /^(01)[3-9]\d{8}$/;
 
-async function findDuplicateBkashTxn(cleanTxnId: string, excludeMemberId: string) {
-  return prisma.member.findFirst({
+async function findDuplicateBkashTxn(
+  cleanTxnId: string,
+  excludeMemberId: string,
+  txClient?: Prisma.TransactionClient
+) {
+  const client = txClient || prisma;
+  return client.member.findFirst({
     where: {
       OR: [{ bkashTxnId: cleanTxnId }, { renewalBkashTxnId: cleanTxnId }],
       NOT: { id: excludeMemberId },
     },
     select: { id: true },
   });
+}
+
+function isDuplicateTxnError(err: unknown): boolean {
+  if (err instanceof Error && err.message === "DUPLICATE_BKASH_TXN") return true;
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+    return true;
+  }
+  return false;
 }
 
 export async function getMemberForPaymentAction(memberId?: string): Promise<MemberPaymentInfo | null> {
@@ -139,29 +152,49 @@ export const submitBkashPaymentAction = createAuthAction(
     });
     if (!member) return { success: false, error: "সদস্য অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।" };
 
-    const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, cleanId);
-    if (duplicateTxn) {
-      telemetry.captureEvent(
-        "payment_dispute",
-        { disputeType: "duplicate_bkash_txn", submittedBy: cleanId, bkashSender: cleanSender, bkashTxnId: cleanTxnId, conflictsWithMemberId: duplicateTxn.id },
-        "warn",
-        { userId: cleanId, route: "submitBkashPaymentAction" }
-      );
-      return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
+    try {
+      await prisma.$transaction(async (txPrisma) => {
+        // Concurrency Guard: Atomic check inside transaction boundary
+        const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, cleanId, txPrisma);
+        if (duplicateTxn) {
+          throw new Error("DUPLICATE_BKASH_TXN");
+        }
+
+        await txPrisma.member.update({
+          where: { id: cleanId },
+          data: { bkashSender: cleanSender, bkashTxnId: cleanTxnId, status: "pending_approval" },
+        });
+      });
+    } catch (err: unknown) {
+      if (isDuplicateTxnError(err)) {
+        telemetry.captureEvent(
+          "payment_dispute",
+          { disputeType: "duplicate_bkash_txn", submittedBy: cleanId, bkashSender: cleanSender, bkashTxnId: cleanTxnId },
+          "warn",
+          { userId: cleanId, route: "submitBkashPaymentAction" }
+        );
+        return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
+      }
+      throw err;
     }
 
-    await prisma.member.update({
-      where: { id: cleanId },
-      data: { bkashSender: cleanSender, bkashTxnId: cleanTxnId, status: "pending_approval" },
-    });
+    // Post-commit side-effects: Isolate cache invalidation and telemetry alerts
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[submitBkashPaymentAction] Non-critical cache invalidation error:", tagErr);
+    }
 
-    updateTag("admin-stats");
-    broadcastAdminAlert({
-      category: "member_new",
-      titleBn: "নতুন বিকাশ পেমেন্ট ট্রানজেকশন জমা পড়েছে",
-      titleEn: "New bKash Payment Submitted",
-      id: cleanId,
-    });
+    try {
+      broadcastAdminAlert({
+        category: "member_new",
+        titleBn: "নতুন বিকাশ পেমেন্ট ট্রানজেকশন জমা পড়েছে",
+        titleEn: "New bKash Payment Submitted",
+        id: cleanId,
+      });
+    } catch (alertErr) {
+      logger.warn("[submitBkashPaymentAction] Non-critical broadcastAdminAlert error:", alertErr);
+    }
 
     return { success: true };
   }
@@ -192,17 +225,6 @@ export const requestRenewalAction = createAuthAction(
       return { success: false, error: "বিকাশ নম্বর এবং ট্রানজেকশন আইডি দিন।" };
     }
 
-    const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, session.userId);
-    if (duplicateTxn) {
-      telemetry.captureEvent(
-        "payment_dispute",
-        { disputeType: "duplicate_renewal_txn", submittedBy: session.userId, bkashSender: cleanSender, bkashTxnId: cleanTxnId, conflictsWithMemberId: duplicateTxn.id },
-        "warn",
-        { userId: session.userId, route: "requestRenewalAction" }
-      );
-      return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
-    }
-
     const updateData: Prisma.MemberUpdateInput = {
       renewalStatus: "pending",
       renewalBkashSender: cleanSender,
@@ -210,18 +232,49 @@ export const requestRenewalAction = createAuthAction(
     };
     if (profession) updateData.profession = profession;
 
-    await prisma.member.update({
-      where: { id: session.userId },
-      data: updateData,
-    });
+    try {
+      await prisma.$transaction(async (txPrisma) => {
+        // Concurrency Guard: Atomic check inside transaction boundary
+        const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, session.userId, txPrisma);
+        if (duplicateTxn) {
+          throw new Error("DUPLICATE_BKASH_TXN");
+        }
 
-    updateTag("admin-stats");
-    broadcastAdminAlert({
-      category: "renewal",
-      titleBn: "নতুন সদস্য নবায়ন আবেদন জমা পড়েছে",
-      titleEn: "New Member Renewal Request Submitted",
-      id: session.userId,
-    });
+        await txPrisma.member.update({
+          where: { id: session.userId },
+          data: updateData,
+        });
+      });
+    } catch (err: unknown) {
+      if (isDuplicateTxnError(err)) {
+        telemetry.captureEvent(
+          "payment_dispute",
+          { disputeType: "duplicate_renewal_txn", submittedBy: session.userId, bkashSender: cleanSender, bkashTxnId: cleanTxnId },
+          "warn",
+          { userId: session.userId, route: "requestRenewalAction" }
+        );
+        return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
+      }
+      throw err;
+    }
+
+    // Post-commit side-effects: Isolate cache invalidation and telemetry alerts
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[requestRenewalAction] Non-critical cache invalidation error:", tagErr);
+    }
+
+    try {
+      broadcastAdminAlert({
+        category: "renewal",
+        titleBn: "নতুন সদস্য নবায়ন আবেদন জমা পড়েছে",
+        titleEn: "New Member Renewal Request Submitted",
+        id: session.userId,
+      });
+    } catch (alertErr) {
+      logger.warn("[requestRenewalAction] Non-critical broadcastAdminAlert error:", alertErr);
+    }
 
     return {
       success: true,
@@ -276,17 +329,6 @@ export const requestTierUpgradeAction = createAuthAction(
       };
     }
 
-    const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, session.userId);
-    if (duplicateTxn) {
-      telemetry.captureEvent(
-        "payment_dispute",
-        { disputeType: "duplicate_upgrade_txn", submittedBy: session.userId, bkashSender: cleanSender, bkashTxnId: cleanTxnId, conflictsWithMemberId: duplicateTxn.id },
-        "warn",
-        { userId: session.userId, route: "requestTierUpgradeAction" }
-      );
-      return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
-    }
-
     const updateData: Prisma.MemberUpdateInput = {
       renewalStatus: "pending",
       renewalBkashSender: cleanSender,
@@ -294,28 +336,63 @@ export const requestTierUpgradeAction = createAuthAction(
     };
     if (profession?.trim()) updateData.profession = profession.trim();
 
-    await prisma.member.update({
-      where: { id: session.userId },
-      data: updateData,
-    });
+    try {
+      await prisma.$transaction(async (txPrisma) => {
+        // Concurrency Guard: Atomic check inside transaction boundary
+        const duplicateTxn = await findDuplicateBkashTxn(cleanTxnId, session.userId, txPrisma);
+        if (duplicateTxn) {
+          throw new Error("DUPLICATE_BKASH_TXN");
+        }
 
-    updateTag("admin-stats");
-    broadcastAdminAlert({
-      category: "renewal",
-      titleBn: "নতুন প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদন জমা পড়েছে",
-      titleEn: "New Premium Tier Upgrade Request Submitted",
-      id: session.userId,
-    });
+        await txPrisma.member.update({
+          where: { id: session.userId },
+          data: updateData,
+        });
+      });
+    } catch (err: unknown) {
+      if (isDuplicateTxnError(err)) {
+        telemetry.captureEvent(
+          "payment_dispute",
+          { disputeType: "duplicate_upgrade_txn", submittedBy: session.userId, bkashSender: cleanSender, bkashTxnId: cleanTxnId },
+          "warn",
+          { userId: session.userId, route: "requestTierUpgradeAction" }
+        );
+        return { success: false, error: "এই বিকাশ ট্রানজেকশন আইডিটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে ব্যবহার করা হয়েছে।" };
+      }
+      throw err;
+    }
 
-    await createMemberNotification({
-      memberId: session.userId,
-      type: "system",
-      titleBn: "প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে",
-      titleEn: "Premium Upgrade Request Submitted",
-      messageBn: `আপনার বিকাশ ট্রানজেকশন (${cleanTxnId}) সহ প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে। এডমিন যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে প্রিমিয়াম কার্ড সক্রিয় হবে।`,
-      messageEn: `Your premium upgrade request with bKash TrxID ${cleanTxnId} has been submitted. It will be activated after admin review.`,
-      link: "/dashboard",
-    }).catch(() => {});
+    // Post-commit side-effects: Isolate cache invalidation, alerts, and notification
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[requestTierUpgradeAction] Non-critical cache invalidation error:", tagErr);
+    }
+
+    try {
+      broadcastAdminAlert({
+        category: "renewal",
+        titleBn: "নতুন প্রিমিয়াম মেম্বারশিপ আপগ্রেড আবেদন জমা পড়েছে",
+        titleEn: "New Premium Tier Upgrade Request Submitted",
+        id: session.userId,
+      });
+    } catch (alertErr) {
+      logger.warn("[requestTierUpgradeAction] Non-critical broadcastAdminAlert error:", alertErr);
+    }
+
+    try {
+      await createMemberNotification({
+        memberId: session.userId,
+        type: "system",
+        titleBn: "প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে",
+        titleEn: "Premium Upgrade Request Submitted",
+        messageBn: `আপনার বিকাশ ট্রানজেকশন (${cleanTxnId}) সহ প্রিমিয়াম আপগ্রেড আবেদন জমা হয়েছে। এডমিন যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে প্রিমিয়াম কার্ড সক্রিয় হবে।`,
+        messageEn: `Your premium upgrade request with bKash TrxID ${cleanTxnId} has been submitted. It will be activated after admin review.`,
+        link: "/dashboard",
+      });
+    } catch (notifErr) {
+      logger.warn("[requestTierUpgradeAction] Non-critical notification error:", notifErr);
+    }
 
     return {
       success: true,
@@ -366,16 +443,26 @@ export const switchToFreeCardAction = createAuthAction(
       },
     });
 
-    updateTag("admin-stats");
-    await createMemberNotification({
-      memberId: cleanId,
-      type: "system",
-      titleBn: "ফ্রি মেম্বারশিপ কার্ড সক্রিয় হয়েছে",
-      titleEn: "Free Membership Card Activated",
-      messageBn: "আপনার হেলথ ক্লাব ফ্রি ডিজিটাল কার্ড সফলভাবে সক্রিয় হয়েছে। পার্টনার হাসপাতালে আজীবন ১০-২৫% ডিসকাউন্ট উপভোগ করুন।",
-      messageEn: "Your Health Club Free Digital Card has been successfully activated. Enjoy 10-25% discounts at partner facilities for life.",
-      link: "/dashboard",
-    }).catch(() => {});
+    // Post-commit side-effects: Isolate cache invalidation and notification
+    try {
+      updateTag("admin-stats");
+    } catch (tagErr) {
+      logger.warn("[switchToFreeCardAction] Non-critical cache invalidation error:", tagErr);
+    }
+
+    try {
+      await createMemberNotification({
+        memberId: cleanId,
+        type: "system",
+        titleBn: "ফ্রি মেম্বারশিপ কার্ড সক্রিয় হয়েছে",
+        titleEn: "Free Membership Card Activated",
+        messageBn: "আপনার হেলথ ক্লাব ফ্রি ডিজিটাল কার্ড সফলভাবে সক্রিয় হয়েছে। পার্টনার হাসপাতালে আজীবন ১০-২৫% ডিসকাউন্ট উপভোগ করুন।",
+        messageEn: "Your Health Club Free Digital Card has been successfully activated. Enjoy 10-25% discounts at partner facilities for life.",
+        link: "/dashboard",
+      });
+    } catch (notifErr) {
+      logger.warn("[switchToFreeCardAction] Non-critical notification error:", notifErr);
+    }
 
     return {
       success: true,

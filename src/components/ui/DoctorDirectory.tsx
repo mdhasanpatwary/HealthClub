@@ -4,6 +4,9 @@ import { useState, useMemo, useDeferredValue, useEffect, useRef, useCallback } f
 import { useRouter, useSearchParams } from "next/navigation";
 import { Doctor } from "@/services/db";
 import { Button } from "@/components/ui/button";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { logger } from "@/lib/logger";
 import dynamic from "next/dynamic";
 import { FridayDoctorConciergeBanner } from "./doctors/FridayDoctorConciergeBanner";
 import { DoctorDirectoryEmptyState } from "./doctors/DoctorDirectoryEmptyState";
@@ -129,6 +132,7 @@ export default function DoctorDirectory({
   const [loadedDoctors, setLoadedDoctors] = useState<Doctor[]>(doctors);
   const [hasLoadedAll, setHasLoadedAll] = useState(!lazyFetchUrl);
   const [isLoadingAll, setIsLoadingAll] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const fetchPromiseRef = useRef<Promise<void> | null>(null);
 
   const ensureAllDoctorsLoaded = useCallback(async () => {
@@ -143,6 +147,7 @@ export default function DoctorDirectory({
         if (Array.isArray(parsed) && parsed.length > 0) {
           setLoadedDoctors(parsed);
           setHasLoadedAll(true);
+          setFetchError(null);
           return;
         }
       }
@@ -151,20 +156,31 @@ export default function DoctorDirectory({
     }
 
     setIsLoadingAll(true);
+    setFetchError(null);
     const promise = fetch(lazyFetchUrl)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data: Doctor[] | null) => {
         if (Array.isArray(data) && data.length > 0) {
           setLoadedDoctors(data);
           setHasLoadedAll(true);
+          setFetchError(null);
           try {
             sessionStorage.setItem("hc_doctors_cards_v1", JSON.stringify(data));
           } catch {
             // storage quota
           }
+        } else {
+          throw new Error("ডাক্তারদের তথ্য সঠিকভাবে পাওয়া যায়নি।");
         }
       })
-      .catch(() => {})
+      .catch((err: unknown) => {
+        logger.warn("[DoctorDirectory] Failed to load complete doctor cards:", err);
+        setFetchError("ডাক্তারদের সম্পূর্ণ তালিকা লোড করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে পুনরায় চেষ্টা করুন।");
+        toast.error("ডাক্তারদের তালিকা লোড করা যায়নি। পুনরায় চেষ্টা করুন।");
+      })
       .finally(() => {
         setIsLoadingAll(false);
         fetchPromiseRef.current = null;
@@ -381,6 +397,26 @@ export default function DoctorDirectory({
 
       {/* Friday Doctor Roster Concierge & Member Benefit Banner (TODO-392) */}
       {selectedDay === 5 && <FridayDoctorConciergeBanner />}
+
+      {/* Resilient Error & Retry Banner */}
+      {fetchError && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive dark:text-rose-400 text-sm">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-5 w-5 shrink-0" />
+            <span>{fetchError}</span>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={isLoadingAll}
+            onClick={() => void ensureAllDoctorsLoaded()}
+            className="shrink-0 border-destructive/30 hover:bg-destructive/15 text-xs font-semibold cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isLoadingAll ? "animate-spin" : ""}`} />
+            পুনরায় চেষ্টা করুন (Retry)
+          </Button>
+        </div>
+      )}
 
       {/* Doctors Grid */}
       {displayedDoctors.length > 0 ? (

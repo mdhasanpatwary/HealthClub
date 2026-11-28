@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkDbConnection } from "@/lib/prisma";
 import { safeCompareSecret } from "@/lib/crypto";
 import { getSessionUser } from "@/lib/session";
+import { getRecentServerExceptions } from "@/lib/telemetry";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +102,10 @@ export async function GET(request: NextRequest) {
         ok: db.ok,
         latencyMs: db.latencyMs,
         ...(db.ok ? {} : { error: "Database connectivity error" }),
+      },
+      telemetry: {
+        recentExceptionsCount: getRecentServerExceptions().length,
+        recentExceptions: getRecentServerExceptions().slice(-10),
       },
     },
     {

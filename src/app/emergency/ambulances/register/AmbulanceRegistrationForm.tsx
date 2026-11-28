@@ -28,6 +28,19 @@ import {
 } from "@/lib/validations/emergency";
 import { registerAmbulanceAction } from "@/app/actions/emergencyActions";
 import { UPAZILAS_FENI, AMBULANCE_TYPES, type AmbulanceType } from "@/data/emergencyData";
+import { useFormAutoSave } from "@/hooks/useFormAutoSave";
+
+const DEFAULT_AMBULANCE_REGISTRATION_VALUES: AmbulanceRegistrationPageFormValues = {
+  serviceName: "",
+  operatorName: "",
+  phone: "",
+  altPhone: "",
+  type: "AC",
+  upazila: "feni-sadar",
+  standLocation: "",
+  coverage: "ফেনী সদর ও সারা দেশ",
+  notes: "",
+};
 
 export default function AmbulanceRegistrationForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -41,20 +54,18 @@ export default function AmbulanceRegistrationForm() {
     setValue,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<AmbulanceRegistrationPageFormValues>({
     resolver: zodResolver(ambulanceRegistrationPageSchema),
-    defaultValues: {
-      serviceName: "",
-      operatorName: "",
-      phone: "",
-      altPhone: "",
-      type: "AC",
-      upazila: "feni-sadar",
-      standLocation: "",
-      coverage: "ফেনী সদর ও সারা দেশ",
-      notes: "",
-    },
+    defaultValues: DEFAULT_AMBULANCE_REGISTRATION_VALUES,
+  });
+
+  const { clearDraft, isDraftSaved } = useFormAutoSave<AmbulanceRegistrationPageFormValues>({
+    formKey: "ambulance_registration",
+    watch,
+    reset,
+    defaultValues: DEFAULT_AMBULANCE_REGISTRATION_VALUES,
   });
 
   const selectedType = useWatch({ control, name: "type" });
@@ -85,6 +96,7 @@ export default function AmbulanceRegistrationForm() {
 
       setSubmittedServiceName(values.serviceName);
       setSubmitted(true);
+      clearDraft();
       reset();
       toast.success(res.message);
     } catch {
@@ -160,6 +172,12 @@ export default function AmbulanceRegistrationForm() {
             <p className="text-xs text-muted-foreground">
               সকল তথ্য নির্ভুলভাবে দিন যেন জরুরি মুহূর্তে সেবাগ্রহীতারা সহজেই সরাসরি যোগাযোগ করতে পারেন।
             </p>
+            {isDraftSaved && (
+              <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
