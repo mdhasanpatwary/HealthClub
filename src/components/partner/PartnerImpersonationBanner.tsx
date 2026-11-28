@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Crown, ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authStore } from "@/services/authStore";
@@ -16,6 +17,7 @@ export function PartnerImpersonationBanner({
   adminName = "সুপার অ্যাডমিন",
   partnerName,
 }: PartnerImpersonationBannerProps) {
+  const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
 
   const handleExit = async () => {
@@ -35,7 +37,8 @@ export function PartnerImpersonationBanner({
         authStore.setCurrentUser(admin);
       }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
-      window.location.href = "/admin/partners";
+      router.push("/admin/partners");
+      router.refresh();
     } catch {
       toast.error("প্রক্রিয়াটি সম্পন্ন করতে সমস্যা হয়েছে।");
       setIsExiting(false);

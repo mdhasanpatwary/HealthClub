@@ -120,7 +120,7 @@ export function LandingBlogSection({
 
                     {/* Title */}
                     <h3 className="font-heading text-base sm:text-lg font-bold tracking-tight text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-                      <Link href={`/blog/${post.slug}`} prefetch={false} className="focus:outline-hidden">
+                      <Link href={`/blog/${post.slug}`} prefetch={false} className="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg">
                         <span className="absolute inset-0" aria-hidden="true" />
                         {title}
                       </Link>

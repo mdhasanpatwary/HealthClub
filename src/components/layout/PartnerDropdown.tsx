@@ -45,7 +45,8 @@ export default function PartnerDropdown({ partner }: PartnerDropdownProps) {
         authStore.setCurrentUser(admin);
       }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
-      window.location.href = "/admin/partners";
+      router.push("/admin/partners");
+      router.refresh();
     } catch {
       toast.error("অ্যাডমিন প্যানেলে ফিরে যেতে সমস্যা হয়েছে।");
     }

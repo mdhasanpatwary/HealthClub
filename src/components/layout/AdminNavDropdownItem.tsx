@@ -27,7 +27,7 @@ export function AdminNavDropdownItem({
   active,
 }: AdminNavItemProps) {
   return (
-    <DropdownMenuItem className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden">
+    <DropdownMenuItem className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary">
       <Link
         prefetch={false}
         href={href}

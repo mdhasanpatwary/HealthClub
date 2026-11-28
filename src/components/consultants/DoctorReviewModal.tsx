@@ -118,7 +118,7 @@ export function DoctorReviewModal({
                   onClick={() => setRating(starIndex)}
                   onMouseEnter={() => setHoveredStar(starIndex)}
                   onMouseLeave={() => setHoveredStar(null)}
-                  className="p-1 rounded-lg hover:scale-115 transition-transform cursor-pointer focus:outline-hidden"
+                  className="p-1 rounded-lg hover:scale-115 transition-transform cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
                   aria-label={`${toBanglaNums(starIndex)} স্টার`}
                 >
                   <Star

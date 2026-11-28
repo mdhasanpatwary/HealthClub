@@ -309,8 +309,12 @@ export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFu
 
   const displayPosts = isFull ? blogPosts : blogPosts.slice(0, 20);
   for (const post of displayPosts) {
-    const title = post.titleBn || post.titleEn;
-    md += `- [${title}](https://www.healthclubfeni.com/blog/${post.slug})\n`;
+    const rawTitle = post.titleBn || post.titleEn;
+    const cleanTitle = rawTitle
+      .split(/[|\[]/)[0]
+      .replace(/\s*[|\-–—]\s*(Health\s*Club|হেলথ\s*ক্লাব).*$/i, "")
+      .trim();
+    md += `- [${cleanTitle}](https://www.healthclubfeni.com/blog/${post.slug})\n`;
   }
 
   if (!isFull && blogPosts.length > 20) {

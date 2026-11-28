@@ -30,15 +30,15 @@ export function formatDiagnosticTestsSection(
       md += `\n*...এবং আরও ${tests.length - 25}টি ল্যাব ও রেডিওলজি টেস্টের পূর্ণাঙ্গ প্রস্তুতি, স্যাম্পল ও ডেলিভারি সময়ের জন্য [llms-full.txt](https://www.healthclubfeni.com/llms-full.txt) অথবা [https://www.healthclubfeni.com/tests](https://www.healthclubfeni.com/tests) দেখুন।*\n`;
     }
   } else {
-    md += `| পরীক্ষার নাম (Test Name) | বিভাগ | প্রস্তুতি ও ফাস্টিং (Preparation) | নমুনা (Specimen) | ডেলিভারি (Turnaround) | বাজারদর (Regular Price) | মেম্বার সুবিধা |\n`;
-    md += `|:---|:---|:---|:---|:---|:---|:---|\n`;
+    md += `| পরীক্ষার নাম (Test Name) | বিভাগ | প্রস্তুতি ও ফাস্টিং | নমুনা | ডেলিভারি | সাধারণ বাজারদর |\n`;
+    md += `|:---|:---|:---|:---|:---|:---|\n`;
 
     for (const t of tests) {
-      const name = `${t.testNameBn}${t.testNameEn ? ` (${t.testNameEn})` : ""}`;
-      const prep = t.preparationBn || (t.fastingRequired ? "৮-১০ ঘণ্টা ফাস্টিং প্রয়োজন" : "সাধারণ প্রস্তুতি");
-      const sample = t.sampleTypeBn || "রক্ত / প্রস্রাব / সোয়াব";
-      const delivery = t.turnaroundTimeBn || "একই দিনে / ২-৪ ঘণ্টা";
-      md += `| ${name} | ${t.categoryBn} | ${prep} | ${sample} | ${delivery} | ${t.regularPriceRangeBn} | ${t.memberBenefitBn} |\n`;
+      const name = t.testNameBn.includes("(") ? t.testNameBn : `${t.testNameBn}${t.testNameEn ? ` (${t.testNameEn})` : ""}`;
+      const prep = (t.preparationBn || (t.fastingRequired ? "৮-১০ ঘণ্টা ফাস্টিং প্রয়োজন" : "সাধারণ প্রস্তুতি")).slice(0, 45).trim();
+      const sample = t.sampleTypeBn || "রক্ত/প্রস্রাব";
+      const delivery = t.turnaroundTimeBn || "একই দিনে";
+      md += `| ${name} | ${t.categoryBn} | ${prep} | ${sample} | ${delivery} | ${t.regularPriceRangeBn} |\n`;
     }
   }
 
@@ -114,23 +114,24 @@ export function formatDoctorsSection(
 
   for (const [dept, docList] of Object.entries(groups)) {
     const label = DEPT_LABELS_BN[dept] || dept.toUpperCase();
-    md += `### ${label} (${docList.length} জন)\n\n`;
+    md += `### ${label} (${docList.length} জন)\n`;
 
     for (const d of docList) {
-      const docHeading = d.nameEn
-        ? `#### ${d.nameEn.startsWith("Dr.") ? d.nameEn : `Dr. ${d.nameEn}`} (${d.name})`
-        : `#### ${d.name}`;
-      md += `${docHeading}\n`;
-      const meta = [d.specialty, d.designation, d.degrees].filter(Boolean).join(" | ");
-      if (meta) md += `- **পরিচয় ও ডিগ্রি**: ${meta}\n`;
-      const schedule = [d.chamberName || "ফেনী সদর", d.chamberAddress, d.visitingDays, d.visitingHours].filter(Boolean).join(" • ");
-      md += `- **চেম্বার ও সময়সূচী**: ${schedule}\n`;
-      const contacts = [
-        d.serialPhone ? `সিরিয়াল: ${d.serialPhone}` : null,
-        d.slug ? `[ডাক্তার প্রোফাইল](https://www.healthclubfeni.com/consultants/${d.slug})` : null,
-      ].filter(Boolean).join(" | ");
-      if (contacts) md += `- **সিরিয়াল ও লিংক**: ${contacts}\n\n`;
+      const name = d.nameEn ? `${d.name} (${d.nameEn})` : d.name;
+      const link = d.slug ? `https://www.healthclubfeni.com/consultants/${d.slug}` : "";
+      const docTitle = link ? `[${name}](${link})` : name;
+      const compactSpecialty = d.specialty ? d.specialty.split(/[,،]/)[0].trim() : "";
+      const compactDegrees = d.degrees
+        ? d.degrees.split(/[,،]+/).map((s) => s.trim()).filter(Boolean).slice(0, 2).join(", ")
+        : "";
+      const meta = [compactSpecialty, compactDegrees].filter(Boolean).join(", ");
+      const cleanChamber = d.chamberName ? d.chamberName.replace(/\s+/g, " ").trim().slice(0, 35) : "";
+      const chamber = [cleanChamber, d.visitingDays, d.visitingHours].filter(Boolean).join(" | ");
+      const serial = d.serialPhone ? `সিরিয়াল: ${d.serialPhone}` : "";
+      const details = [meta, chamber, serial].filter(Boolean).join(" • ");
+      md += `- **${docTitle}**: ${details}\n`;
     }
+    md += "\n";
   }
 
   md += "---\n\n";

@@ -55,7 +55,7 @@ export function SymptomCompactCard({ symptom }: SymptomCompactCardProps) {
             <Link
               href={`/symptoms/${symptom.slug}`}
               prefetch={false}
-              className="hover:underline focus:outline-hidden"
+              className="hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
             >
               {symptom.titleBn}
             </Link>

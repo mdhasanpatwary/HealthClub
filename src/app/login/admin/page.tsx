@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Heart, Lock, Shield } from "lucide-react";
 import { authStore } from "@/services/authStore";
@@ -11,6 +12,7 @@ import { loginAdminAction } from "@/app/actions/memberAuthActions";
 import { toast } from "sonner";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +31,8 @@ export default function AdminLoginPage() {
       if (res?.success && res.member) {
         authStore.setCurrentUser(res.member);
         toast.success("সফলভাবে লগইন করা হয়েছে!");
-        window.location.href = "/admin";
+        router.push("/admin");
+        router.refresh();
         return;
       }
       toast.error(res?.message || "ভুল মোবাইল নম্বর/ইমেইল অথবা পাসওয়ার্ড। অনুগ্রহ করে আবার চেষ্টা করুন।");

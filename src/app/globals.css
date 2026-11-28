@@ -443,6 +443,12 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   box-sizing: content-box;
 }
 
+.range-slider:focus-visible {
+  outline: 2px solid var(--primary, #16a34a);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
 .range-slider::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 999px;

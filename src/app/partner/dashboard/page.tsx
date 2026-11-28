@@ -211,12 +211,14 @@ export default function PartnerDashboardPage() {
         authStore.setCurrentUser(admin);
       }
       toast.success("অ্যাডমিন প্যানেলে সফলভাবে ফিরে এসেছেন");
-      window.location.href = "/admin/partners";
+      router.push("/admin/partners");
+      router.refresh();
       return;
     }
     authStore.logoutPartner();
     toast.success("সফলভাবে লগআউট হয়েছেন");
-    window.location.href = "/login/partner";
+    router.push("/login/partner");
+    router.refresh();
   };
 
   const handleProfileUpdated = (updated: Partner) => {

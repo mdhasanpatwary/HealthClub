@@ -72,7 +72,8 @@ export default function MobileNavDrawer({
           authStore.setCurrentUser(admin);
         }
         onClose();
-        window.location.href = "/admin/partners";
+        router.push("/admin/partners");
+        router.refresh();
         return;
       } catch {
         // Fallback to normal logout
@@ -184,7 +185,7 @@ export default function MobileNavDrawer({
           </Link>
           <button
             onClick={onClose}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             aria-label="মেনু বন্ধ করুন"
           >
             <X className="h-6 w-6" />

@@ -109,7 +109,7 @@ export async function updateSystemSettingAction(key: string, value: string): Pro
       update: { value },
       create: { key, value },
     });
-    // Bust both in-memory cache and unstable_cache so the new value is visible immediately.
+    // Invalidate container-level in-memory cache and trigger on-demand tag revalidation so the new value is visible immediately.
     invalidateLayoutSettingsMemoryCache();
     invalidateMemoryCacheByTag(SYSTEM_SETTINGS_TAG);
     updateTag(SYSTEM_SETTINGS_TAG);
@@ -350,7 +350,7 @@ export async function updateMultipleSystemSettingsAction(
     );
 
     await prisma.$transaction(operations);
-    // Bust both in-memory cache and unstable_cache immediately
+    // Invalidate container-level in-memory cache and trigger on-demand tag revalidation immediately
     invalidateLayoutSettingsMemoryCache();
     invalidateMemoryCacheByTag(SYSTEM_SETTINGS_TAG);
     updateTag(SYSTEM_SETTINGS_TAG);

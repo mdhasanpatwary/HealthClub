@@ -1,35 +1,42 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
+import { z } from "zod";
 import { SITE_URL } from "./siteConfig";
 import { getSessionSecret } from "./session";
 import { logger } from "./logger";
 
-export interface GoogleTokens {
-  access_token: string;
-  id_token?: string;
-  expires_in: number;
-  token_type: string;
-  refresh_token?: string;
-}
+export const googleTokensSchema = z.object({
+  access_token: z.string().min(1),
+  id_token: z.string().optional(),
+  expires_in: z.number().positive(),
+  token_type: z.string(),
+  refresh_token: z.string().optional(),
+});
 
-export interface GoogleUserInfo {
-  sub: string;
-  name: string;
-  given_name?: string;
-  family_name?: string;
-  picture?: string;
-  email: string;
-  email_verified: boolean;
-  locale?: string;
-}
+export type GoogleTokens = z.infer<typeof googleTokensSchema>;
 
-export interface PendingGoogleUser {
-  email: string;
-  name: string;
-  picture?: string;
-  googleId: string;
-  plan?: string;
-}
+export const googleUserInfoSchema = z.object({
+  sub: z.string().min(1),
+  name: z.string().min(1),
+  given_name: z.string().optional(),
+  family_name: z.string().optional(),
+  picture: z.string().optional(),
+  email: z.string().email(),
+  email_verified: z.boolean(),
+  locale: z.string().optional(),
+});
+
+export type GoogleUserInfo = z.infer<typeof googleUserInfoSchema>;
+
+export const pendingGoogleUserSchema = z.object({
+  email: z.string().email(),
+  name: z.string().min(1),
+  picture: z.string().optional(),
+  googleId: z.string().min(1),
+  plan: z.string().optional(),
+});
+
+export type PendingGoogleUser = z.infer<typeof pendingGoogleUserSchema>;
 
 /**
  * Strict internal relative redirect path sanitization to prevent Open Redirect attacks.
@@ -163,7 +170,13 @@ export async function exchangeGoogleCode(
         return null;
       }
 
-      return (await res.json()) as GoogleTokens;
+      const rawData = await res.json().catch(() => null);
+      const parsed = googleTokensSchema.safeParse(rawData);
+      if (!parsed.success) {
+        logger.error("[Google OAuth] Malformed tokens response from Google:", parsed.error.issues);
+        return null;
+      }
+      return parsed.data;
     } catch (error) {
       if (attempt < maxRetries) {
         logger.warn(`[Google OAuth RETRY] Token exchange attempt ${attempt + 1} network error, retrying in 500ms...`, error);
@@ -205,7 +218,13 @@ export async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUs
         return null;
       }
 
-      return (await res.json()) as GoogleUserInfo;
+      const rawData = await res.json().catch(() => null);
+      const parsed = googleUserInfoSchema.safeParse(rawData);
+      if (!parsed.success) {
+        logger.error("[Google OAuth] Malformed user info response from Google:", parsed.error.issues);
+        return null;
+      }
+      return parsed.data;
     } catch (error) {
       if (attempt < maxRetries) {
         logger.warn(`[Google OAuth RETRY] UserInfo attempt ${attempt + 1} network error, retrying in 500ms...`, error);
@@ -250,17 +269,20 @@ export async function verifyPendingGoogleToken(token: string): Promise<PendingGo
       algorithms: ["HS256"],
     });
 
-    if (!payload.email || !payload.googleId) {
+    const parsed = pendingGoogleUserSchema.safeParse({
+      email: payload.email,
+      name: payload.name,
+      picture: payload.picture,
+      googleId: payload.googleId,
+      plan: payload.plan,
+    });
+
+    if (!parsed.success) {
+      logger.warn("[Google OAuth] Invalid payload structure in pending token:", parsed.error.issues);
       return null;
     }
 
-    return {
-      email: String(payload.email),
-      name: String(payload.name || ""),
-      picture: payload.picture ? String(payload.picture) : undefined,
-      googleId: String(payload.googleId),
-      plan: payload.plan ? String(payload.plan) : "free",
-    };
+    return parsed.data;
   } catch (err) {
     logger.warn("[Google OAuth] Invalid or expired pending Google token:", err);
     return null;

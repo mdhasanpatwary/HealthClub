@@ -8,6 +8,7 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
+import { useRouter } from "next/navigation";
 import { Member, Partner } from "@/services/db";
 import { authStore, StaffSessionUser } from "@/services/authStore";
 import { safeStorage } from "@/lib/safeStorage";
@@ -60,6 +61,7 @@ export function SessionProvider({
   initialPartner = null,
   initialStaff = null,
 }: SessionProviderProps) {
+  const router = useRouter();
   const [user, setUserState] = useState<Member | null>(() => initialUser || authStore.getCurrentUser());
   const [partner, setPartnerState] = useState<Partner | null>(() => initialPartner || authStore.getCurrentPartner());
   const [staff, setStaffState] = useState<StaffSessionUser | null>(() => initialStaff || authStore.getCurrentStaff());
@@ -256,7 +258,8 @@ export function SessionProvider({
             await logout();
             const { toast } = await import("sonner");
             toast.error("আপনার অ্যাকাউন্টটি আর সক্রিয় নেই অথবা মুছে ফেলা হয়েছে।");
-            window.location.href = "/login";
+            router.push("/login");
+            router.refresh();
           }
         },
       },
@@ -266,7 +269,7 @@ export function SessionProvider({
       }
     );
     return unsubscribe;
-  }, [user?.id, logout]);
+  }, [user?.id, logout, router]);
 
   const value = useMemo<SessionContextValue>(
     () => ({

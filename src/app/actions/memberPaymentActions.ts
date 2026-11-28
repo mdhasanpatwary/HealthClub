@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
+import { z } from "zod";
 import { createAuthAction, ActionResult } from "@/lib/actionClient";
 import { telemetry } from "@/lib/telemetry";
 import { updateTag } from "next/cache";
@@ -25,6 +26,23 @@ export interface MemberPaymentInfo {
 }
 
 const BD_PHONE_REGEX = /^(01)[3-9]\d{8}$/;
+
+export const bkashPaymentInputSchema = z.object({
+  bkashSender: z
+    .string()
+    .trim()
+    .min(1, "বিকাশ নম্বর দিন।")
+    .regex(BD_PHONE_REGEX, "সঠিক ১১ ডিজিটের বিকাশ মোবাইল নম্বর দিন।"),
+  bkashTxnId: z
+    .string()
+    .trim()
+    .min(6, "অবৈধ ট্রানজেকশন আইডি। ট্রানজেকশন আইডি ৬ থেকে ২০ অক্ষরের হতে হবে।")
+    .max(20, "অবৈধ ট্রানজেকশন আইডি। ট্রানজেকশন আইডি ৬ থেকে ২০ অক্ষরের হতে হবে।")
+    .transform((val) => val.toUpperCase()),
+  profession: z.string().trim().optional(),
+});
+
+export type BkashPaymentInput = z.infer<typeof bkashPaymentInputSchema>;
 
 async function findDuplicateBkashTxn(
   cleanTxnId: string,
@@ -129,22 +147,18 @@ export const submitBkashPaymentAction = createAuthAction(
     );
     if (!memberLimit.success) return { success: false, error: memberLimit.message };
 
-    const cleanSender = bkashSender.trim();
-    const cleanTxnId = bkashTxnId.trim().toUpperCase();
-
-    if (!BD_PHONE_REGEX.test(cleanSender)) {
-      return { success: false, error: "সঠিক ১১ ডিজিটের বিকাশ মোবাইল নম্বর দিন।" };
-    }
-
-    if (cleanTxnId.length < 6 || cleanTxnId.length > 20) {
+    const validation = bkashPaymentInputSchema.safeParse({ bkashSender, bkashTxnId });
+    if (!validation.success) {
       telemetry.captureEvent(
         "payment_submission_invalid",
-        { memberId: cleanId, bkashSender: cleanSender, bkashTxnId: cleanTxnId, reason: "invalid_txn_length" },
+        { memberId: cleanId, reason: validation.error.issues[0]?.message },
         "warn",
         { userId: cleanId, route: "submitBkashPaymentAction" }
       );
-      return { success: false, error: "অবৈধ ট্রানজেকশন আইডি। ট্রানজেকশন আইডি ৬ থেকে ২০ অক্ষরের হতে হবে।" };
+      return { success: false, error: validation.error.issues[0]?.message || "সঠিক বিকাশ পেমেন্ট তথ্য দিন।" };
     }
+
+    const { bkashSender: cleanSender, bkashTxnId: cleanTxnId } = validation.data;
 
     const member = await prisma.member.findUnique({
       where: { id: cleanId },
@@ -212,25 +226,25 @@ export const requestRenewalAction = createAuthAction(
       return { success: false, error: "অননুমোদিত অ্যাক্সেস।" };
     }
 
-    const cleanSender = bkashSender?.trim() || "";
-    const cleanTxnId = bkashTxnId?.trim().toUpperCase() || "";
-
-    if (!cleanSender || !cleanTxnId) {
+    const validation = bkashPaymentInputSchema.safeParse({ bkashSender, bkashTxnId, profession });
+    if (!validation.success) {
       telemetry.captureEvent(
         "payment_renewal_invalid",
-        { memberId: session.userId, reason: "missing_fields" },
+        { memberId: session.userId, reason: validation.error.issues[0]?.message },
         "warn",
         { userId: session.userId, route: "requestRenewalAction" }
       );
-      return { success: false, error: "বিকাশ নম্বর এবং ট্রানজেকশন আইডি দিন।" };
+      return { success: false, error: validation.error.issues[0]?.message || "সঠিক বিকাশ পেমেন্ট তথ্য দিন।" };
     }
+
+    const { bkashSender: cleanSender, bkashTxnId: cleanTxnId, profession: cleanProfession } = validation.data;
 
     const updateData: Prisma.MemberUpdateInput = {
       renewalStatus: "pending",
       renewalBkashSender: cleanSender,
       renewalBkashTxnId: cleanTxnId,
     };
-    if (profession) updateData.profession = profession;
+    if (cleanProfession) updateData.profession = cleanProfession;
 
     try {
       await prisma.$transaction(async (txPrisma) => {
@@ -295,26 +309,18 @@ export const requestTierUpgradeAction = createAuthAction(
       return { success: false, error: "অননুমোদিত অ্যাক্সেস। অনুগ্রহ করে লগইন করুন।" };
     }
 
-    const cleanSender = bkashSender?.trim() || "";
-    const cleanTxnId = bkashTxnId?.trim().toUpperCase() || "";
-
-    if (!cleanSender || !cleanTxnId) {
+    const validation = bkashPaymentInputSchema.safeParse({ bkashSender, bkashTxnId, profession });
+    if (!validation.success) {
       telemetry.captureEvent(
         "payment_upgrade_invalid",
-        { memberId: session.userId, reason: "missing_fields" },
+        { memberId: session.userId, reason: validation.error.issues[0]?.message },
         "warn",
         { userId: session.userId, route: "requestTierUpgradeAction" }
       );
-      return { success: false, error: "বিকাশ নম্বর এবং ট্রানজেকশন আইডি দিন।" };
+      return { success: false, error: validation.error.issues[0]?.message || "সঠিক বিকাশ পেমেন্ট তথ্য দিন।" };
     }
 
-    if (!BD_PHONE_REGEX.test(cleanSender)) {
-      return { success: false, error: "সঠিক ১১ সংখ্যার বিকাশ নম্বর দিন (যেমন: 018XXXXXXXX)।" };
-    }
-
-    if (cleanTxnId.length < 6 || cleanTxnId.length > 20) {
-      return { success: false, error: "সঠিক বিকাশ ট্রানজেকশন আইডি দিন (সাধারণত ৮ থেকে ১২ অক্ষরের হয়)।" };
-    }
+    const { bkashSender: cleanSender, bkashTxnId: cleanTxnId, profession: cleanProfession } = validation.data;
 
     const member = await prisma.member.findUnique({
       where: { id: session.userId },
@@ -334,7 +340,7 @@ export const requestTierUpgradeAction = createAuthAction(
       renewalBkashSender: cleanSender,
       renewalBkashTxnId: cleanTxnId,
     };
-    if (profession?.trim()) updateData.profession = profession.trim();
+    if (cleanProfession) updateData.profession = cleanProfession;
 
     try {
       await prisma.$transaction(async (txPrisma) => {

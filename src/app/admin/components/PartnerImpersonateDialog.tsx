@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { LogIn, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 import {
   Dialog,
@@ -27,6 +28,7 @@ export function PartnerImpersonateDialog({
   open,
   onOpenChange,
 }: PartnerImpersonateDialogProps) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   if (!partner) return null;
@@ -49,7 +51,8 @@ export function PartnerImpersonateDialog({
       authStore.setCurrentPartner(res.partner);
       authStore.setCurrentStaff(null);
       toast.success(`${partner.name}-এর পার্টনার প্যানেলে প্রবেশ করা হয়েছে`);
-      window.location.href = "/partner/dashboard";
+      router.push("/partner/dashboard");
+      router.refresh();
     } catch {
       toast.error("সার্ভার ত্রুটি। দয়া করে আবার চেষ্টা করুন।");
       setLoading(false);

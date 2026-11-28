@@ -39,32 +39,21 @@ export function formatSymptomsSection(
   md += `Health Club's symptom triage knowledge base maps common clinical symptoms to specialist doctor departments, evidence-based home triage steps, warning signs (red flags), and recommended diagnostic investigations available in Feni Sadar.\n\n`;
 
   for (const s of symptoms) {
-    const title = `${s.titleBn} (${s.titleEn})`;
-    md += `### ${title}\n`;
-    md += `- **বিভাগ ও বিশেষজ্ঞ**: ${s.bodyPartBn} (${s.bodyPartCategory}) • নির্দেশিত বিশেষজ্ঞ: ${s.specialtyNameBn} (${s.specialtyNameEn})\n`;
-    md += `- **সরাসরি পরামর্শ (BLUF)**: ${s.blufAnswerBn}\n`;
-
-    if (s.possibleCausesBn && s.possibleCausesBn.length > 0) {
-      md += `- **সম্ভাব্য শারীরিক কারণ**: ${s.possibleCausesBn.join(" • ")}\n`;
-    }
-
-    if (s.initialActionsBn && s.initialActionsBn.length > 0) {
-      md += `- **প্রাথমিক যত্ন ও ঘরোয়া করণীয়**: ${s.initialActionsBn.join(" • ")}\n`;
-    }
+    const title = s.titleBn.includes("(") ? s.titleBn : `${s.titleBn} (${s.titleEn})`;
+    const link = `https://www.healthclubfeni.com/symptoms/${s.slug}`;
+    const bluf = s.blufAnswerBn.length > 100 ? `${s.blufAnswerBn.slice(0, 100)}...` : s.blufAnswerBn;
+    md += `### [${title}](${link})\n`;
+    md += `- **বিশেষজ্ঞ**: ${s.specialtyNameBn} (${s.specialtyNameEn}) • **বিভাগ**: ${s.bodyPartBn}\n`;
+    md += `- **পরামর্শ (BLUF)**: ${bluf}\n`;
 
     if (s.redFlagsBn && s.redFlagsBn.length > 0) {
-      md += `- **🚨 জরুরি বিপদ সংকেত**: ${s.redFlagsBn.join(" • ")}\n`;
-    }
-
-    if (s.emergencyActionTextBn) {
-      md += `- **জরুরি নির্দেশনা**: ${s.emergencyActionTextBn}\n`;
+      md += `- **🚨 জরুরি সংকেত**: ${s.redFlagsBn.slice(0, 2).join("; ")}\n`;
     }
 
     if (s.relatedTests && s.relatedTests.length > 0) {
-      md += `- **প্রয়োজনীয় টেস্টসমূহ**: ${s.relatedTests.map(t => `${t.testNameBn} (${t.purposeBn ? `${t.purposeBn}, ` : ""}${t.regularPriceRangeBn}, ${t.memberDiscountBn})`).join("; ")}\n`;
+      md += `- **প্রয়োজনীয় টেস্ট**: ${s.relatedTests.slice(0, 2).map(t => t.testNameBn).join(", ")}\n`;
     }
-
-    md += `- **অনলাইন গাইড ও বিস্তারিত**: https://www.healthclubfeni.com/symptoms/${s.slug}\n\n`;
+    md += "\n";
   }
 
   md += "---\n\n";
@@ -110,55 +99,24 @@ export function formatFirstAidSection(
   md += `Detailed clinical emergency management protocols for accidents, poisonings, injuries, and acute medical emergencies in Feni District.\n\n`;
 
   for (const p of protocols) {
-    md += `### ${p.titleBn} (${p.titleEn})\n`;
-    md += `- **ক্যাটাগরি**: ${p.category} | **তীব্রতা (Severity)**: ${p.severityLevel.toUpperCase()} | **ব্যাজ**: ${p.badgeBn}\n`;
-    md += `- **ভয়েস সার্চ ও প্রচলিত প্রশ্ন**: ${p.voiceSearchQueryBn}\n`;
-    if (p.searchAliases && p.searchAliases.length > 0) {
-      md += `- **সার্চ কি-ওয়ার্ড ও সমার্থক শব্দ**: ${p.searchAliases.join(", ")}\n`;
-    }
-    md += `- **সরাসরি নির্দেশিকা (BLUF - বাংলা)**: ${p.blufAnswerBn}\n`;
-    md += `- **Direct Guidance (BLUF - English)**: ${p.blufAnswerEn}\n`;
+    const link = `https://www.healthclubfeni.com/emergency/first-aid/${p.slug}`;
+    md += `### [${p.titleBn} (${p.titleEn})](${link})\n`;
+    md += `- **তীব্রতা**: ${p.severityLevel.toUpperCase()} | **হটলাইন**: ${p.localFacilityGuidance?.facilityNameBn} (${p.localFacilityGuidance?.hotline})\n`;
+    const bluf = p.blufAnswerBn.length > 120 ? `${p.blufAnswerBn.slice(0, 120)}...` : p.blufAnswerBn;
+    md += `- **সরাসরি নির্দেশিকা (BLUF)**: ${bluf}\n`;
 
     if (p.immediateActions && p.immediateActions.length > 0) {
-      md += `- **তাৎক্ষণিক জীবনরক্ষাকারী ধাপসমূহ (Immediate Action Steps)**:\n`;
-      for (const step of p.immediateActions) {
-        md += `  ${step.stepNumber}. **${step.titleBn}**: ${step.descriptionBn}\n`;
-      }
+      md += `- **তাৎক্ষণিক করণীয়**: ${p.immediateActions.slice(0, 4).map(a => `${a.stepNumber}. ${a.titleBn}`).join("; ")}\n`;
     }
 
     if (p.prohibitedActions && p.prohibitedActions.length > 0) {
-      md += `- **❌ মারাত্মক নিষিদ্ধ কাজসমূহ (Fatal Prohibitions - DONTs)**:\n`;
-      for (const dont of p.prohibitedActions) {
-        md += `  - ${dont}\n`;
-      }
+      md += `- **❌ নিষিদ্ধ কাজ (DONTs)**: ${p.prohibitedActions.slice(0, 3).join("; ")}\n`;
     }
 
     if (p.redFlagSymptoms && p.redFlagSymptoms.length > 0) {
-      md += `- **⚠️ জরুরি বিপদ সংকেত (Red Flag Symptoms)**:\n`;
-      for (const flag of p.redFlagSymptoms) {
-        md += `  - ${flag}\n`;
-      }
+      md += `- **⚠️ বিপদ সংকেত**: ${p.redFlagSymptoms.slice(0, 3).join("; ")}\n`;
     }
-
-    if (p.localFacilityGuidance) {
-      const fac = p.localFacilityGuidance;
-      md += `- **🏥 ফেনী সদর হাসপাতাল জরুরি রেফারেল তথ্য**:\n`;
-      md += `  - **হাসপাতাল**: ${fac.facilityNameBn} (${fac.facilityTypeBn})\n`;
-      md += `  - **ঠিকানা**: ${fac.addressBn}\n`;
-      md += `  - **জরুরি হটলাইন**: ${fac.hotline}\n`;
-      md += `  - **সেবাসমূহ**: ${fac.servicesBn}\n`;
-    }
-
-    if (p.quickTableRows && p.quickTableRows.length > 0) {
-      md += `- **দ্রুত করণীয় ও বর্জনীয় ছক (Do vs Don't Matrix)**:\n`;
-      md += `  | পরিস্থিতি / বিষয় | করণীয় (Do) | বর্জনীয় (Don't) |\n`;
-      md += `  |:---|:---|:---|\n`;
-      for (const row of p.quickTableRows) {
-        md += `  | ${row.conditionFactorBn} | ${row.doBn} | ${row.dontBn} |\n`;
-      }
-    }
-
-    md += `- **অনলাইন প্রটোকল বিস্তারিত**: https://www.healthclubfeni.com/emergency/first-aid/${p.slug}\n\n`;
+    md += "\n";
   }
 
   md += "---\n\n";

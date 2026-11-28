@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Heart, Lock, Building2, ArrowRight, ShieldCheck, HelpCircle } from "lucide-react";
 import { authStore } from "@/services/authStore";
@@ -10,6 +11,7 @@ import { loginPartnerAction } from "@/app/actions/partnerActions";
 import { toast } from "sonner";
 
 export default function PartnerLoginPage() {
+  const router = useRouter();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -31,7 +33,8 @@ export default function PartnerLoginPage() {
         authStore.setCurrentPartner(res.partner);
         authStore.setCurrentStaff(res.staff || null);
         toast.success("সফলভাবে লগইন করা হয়েছে!");
-        window.location.href = "/partner/dashboard";
+        router.push("/partner/dashboard");
+        router.refresh();
         return;
       } else {
         toast.error(res.error || "ভুল মোবাইল নম্বর/ইমেইল অথবা পাসওয়ার্ড। অনুগ্রহ করে আবার চেষ্টা করুন।");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Member } from "@/services/db";
 import { authStore } from "@/services/authStore";
@@ -29,6 +30,7 @@ import { MemberDetailsDialog } from "../components/MemberDetailsDialog";
 import { MemberActivityInsights } from "../components/MemberActivityInsights";
 
 export default function AdminMembersPage() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [members, setMembers] = useState<Member[]>([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -320,7 +322,8 @@ export default function AdminMembersPage() {
 
       authStore.setCurrentUser(res.member);
       toast.success(`${m.name}-এর ড্যাশবোর্ডে প্রবেশ করা হচ্ছে...`);
-      window.location.href = "/dashboard";
+      router.push("/dashboard");
+      router.refresh();
     } catch {
       toast.error("সার্ভার ত্রুটি। দয়া করে আবার চেষ্টা করুন।");
       setViewingDashboardId(null);

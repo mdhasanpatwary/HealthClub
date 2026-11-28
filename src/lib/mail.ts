@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import type { Transporter } from "nodemailer";
+import type { Transporter, SendMailOptions } from "nodemailer";
 import SMTPTransport from "nodemailer/lib/smtp-transport";
 import { logger } from "@/lib/logger";
 import { SITE_URL } from "@/lib/siteConfig";
@@ -68,7 +68,7 @@ async function getVerifiedTransporter(): Promise<Transporter> {
 }
 
 export async function sendWithRetry(
-  mailOptions: nodemailer.SendMailOptions
+  mailOptions: SendMailOptions
 ): Promise<{ success: boolean; messageId?: string }> {
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {

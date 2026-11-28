@@ -39,6 +39,12 @@ export function mapPrismaTransaction(t: PrismaTransactionRecord): Transaction {
   };
 }
 
+export function isTransactionError(
+  result: Transaction | { error: string }
+): result is { error: string } {
+  return "error" in result;
+}
+
 export function formatTransactionDateTime(dateStr?: string | Date | null): {
   date: string;
   time: string;

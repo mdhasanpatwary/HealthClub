@@ -126,7 +126,7 @@ export default function HealthToolsNavDropdown({ pathname }: HealthToolsNavDropd
             return (
               <DropdownMenuItem
                 key={item.href}
-                className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden"
+                className="p-0 rounded-xl focus:bg-transparent cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Link
                   href={item.href}

@@ -20,34 +20,41 @@ declare global {
   }
 }
 
-export type AnalyticsEventName =
-  | "emergency_dial"
-  | "emergency_share"
-  | "doctor_search"
-  | "doctor_serial_click"
-  | "phone_copy_click"
-  | "hospital_search"
-  | "hospital_contact_click"
-  | "partner_social_click"
-  | "health_tool_used"
-  | "health_report_downloaded"
-  | "membership_funnel"
-  | "health_tip_view"
-  | "health_tip_feedback"
-  | "pwa_action"
-  | "web_vitals"
-  | "view_doctor_profile"
-  | "content_view"
-  | "content_engaged"
-  | "begin_checkout"
-  | "login"
-  | "sign_up"
-  | "lead_form_submit"
-  | "form_error"
-  | "consent_update"
-  | "cta_click"
-  | "member_card_download"
-  | "member_qr_view";
+export const ANALYTICS_EVENT_NAMES = [
+  "emergency_dial",
+  "emergency_share",
+  "doctor_search",
+  "doctor_serial_click",
+  "phone_copy_click",
+  "hospital_search",
+  "hospital_contact_click",
+  "partner_social_click",
+  "health_tool_used",
+  "health_report_downloaded",
+  "membership_funnel",
+  "health_tip_view",
+  "health_tip_feedback",
+  "pwa_action",
+  "web_vitals",
+  "view_doctor_profile",
+  "content_view",
+  "content_engaged",
+  "begin_checkout",
+  "login",
+  "sign_up",
+  "lead_form_submit",
+  "form_error",
+  "consent_update",
+  "cta_click",
+  "member_card_download",
+  "member_qr_view",
+] as const;
+
+export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];
+
+export function isAnalyticsEventName(name: string): name is AnalyticsEventName {
+  return (ANALYTICS_EVENT_NAMES as readonly string[]).includes(name);
+}
 
 export interface AnalyticsEventParams {
   emergency_dial: {
