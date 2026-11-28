@@ -108,17 +108,26 @@ export function DashboardCardSection({
               </Link>
             </div>
           ) : (
-            <div className="relative w-full max-w-md mx-auto aspect-[1.586/1] rounded-2xl p-6 overflow-hidden border border-amber-500/20 bg-gradient-to-br from-slate-900 to-slate-950 flex flex-col justify-center items-center text-center space-y-2.5 shadow-lg">
-              <div className="absolute inset-0 bg-background/50 backdrop-blur-[3px]" />
-              <div className="z-10 bg-amber-500/10 p-2 rounded-full border border-amber-500/20">
-                <svg className="h-6 w-6 text-amber-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m0 0v2m0-2h2m-2 0H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+            <div className="space-y-4">
+              <div className="relative w-full flex justify-center pb-1">
+                {/* Visual watermark indicating pending verification */}
+                <div className="relative w-full">
+                  <div className="opacity-75 blur-[0.3px]">
+                    <MemberCard ref={cardRef} member={user} priority={true} />
+                  </div>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/40 backdrop-blur-[1.5px] rounded-2xl p-4 text-center z-10 pointer-events-none">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-md uppercase tracking-wider mb-1">
+                      পেমেন্ট ভেরিফিকেশন পেন্ডিং
+                    </span>
+                    <p className="text-[11px] text-white/90 max-w-xs leading-relaxed font-medium">
+                      অ্যাডমিন অনুমোদন সম্পন্ন হলে কার্ডটি পূর্ণ সক্রিয় হবে (১৫–৩০ মিনিট)
+                    </p>
+                  </div>
+                </div>
               </div>
-              <h4 className="z-10 font-heading text-white font-bold text-sm">অনুমোদনের অপেক্ষায়</h4>
-              <p className="z-10 text-[11px] text-slate-300 max-w-xs leading-relaxed">
-                আপনার মেম্বারশিপ আবেদনটি পর্যালোচনা করা হচ্ছে। অনুমোদনের পর কার্ড সক্রিয় হবে।
-              </p>
+              <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-center text-xs text-amber-800 dark:text-amber-300 font-medium">
+                ⏳ আপনার পেমেন্ট তথ্য পর্যালোচনাধীন রয়েছে। সাধারণত ১৫ থেকে ৩০ মিনিটের মধ্যে অ্যাডমিন ভেরিফিকেশন সম্পন্ন হয়।
+              </div>
             </div>
           )}
         </CardContent>

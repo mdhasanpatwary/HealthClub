@@ -61,65 +61,69 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
     )}`;
 
   return (
-    <Card className={cn("group relative overflow-hidden rounded-2xl border-border bg-card shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between p-0 py-0 gap-0", className)}>
-      {/* Full Image Banner with Overlay & Floating Info */}
-      <div className="relative h-52 sm:h-56 w-full bg-slate-900 overflow-hidden">
+    <Card className={cn("group relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between p-0 py-0 gap-0", className)}>
+      {/* 1. Header Banner Image Container */}
+      <div className="relative h-44 sm:h-48 w-full bg-slate-900 overflow-hidden">
         <PartnerCardBanner
           partner={partner}
           fallbackImage={getCategoryFallbackImage(partner.category)}
         />
 
-        {/* Dark Gradient Overlay for optimal contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-slate-950/10 group-hover:from-slate-950/90 transition-opacity duration-300" />
+        {/* Ambient Dark Gradient on Image */}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
         {/* Floating Upazila Badge Top-Left */}
         <div className="absolute top-3 left-3 z-10">
-          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20 shadow-xs flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-emerald-400" />
+          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-white border border-white/20 shadow-xs flex items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 text-emerald-400" />
             {getUpazilaLabel(partner.resolvedUpazila)}
           </span>
         </div>
 
         {/* Floating Category Badge Top-Right */}
         <div className="absolute top-3 right-3 z-10">
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30 shadow-xs flex items-center gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-emerald-300 border border-emerald-500/30 shadow-xs flex items-center gap-1.5">
             {getCategoryIconSmall(partner.category)}
             {getCategoryLabel(partner.category)}
           </span>
         </div>
+      </div>
 
-        {/* Floating Name & Address at bottom of image overlay */}
-        <div className="absolute bottom-3 left-4 right-4 z-10 space-y-1">
-          <Link href={`/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`} prefetch={false} className="block">
-            <h3 className="font-heading text-base sm:text-lg font-bold text-white drop-shadow-md line-clamp-2 leading-snug group-hover:text-emerald-400 transition-colors">
+      {/* 2. Card Content Body (Clear Contrast, Standalone from Image) */}
+      <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+        <div className="space-y-1.5">
+          <Link href={`/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`} prefetch={false} className="block group-hover:text-primary transition-colors">
+            <h3 className="font-heading text-base sm:text-lg font-bold text-foreground leading-snug line-clamp-2">
               {partner.name}
             </h3>
           </Link>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+
+          <div className="space-y-1 text-xs">
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${partner.address} - ${partner.name}`}
-              className="flex items-center gap-1.5 text-xs text-slate-200 hover:text-emerald-300 transition-colors drop-shadow-sm w-fit"
+              className="flex items-start gap-1.5 text-muted-foreground hover:text-primary transition-colors w-fit leading-relaxed"
             >
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span className="line-clamp-1">{partner.address}</span>
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+              <span className="line-clamp-2">{partner.address}</span>
             </a>
+
             {partner.workingHours && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-300">
-                <Clock className="h-3 w-3 text-emerald-400" />
-                {partner.workingHours}
-              </span>
+              <div className="flex items-center gap-1.5 text-muted-foreground/90 font-medium">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-primary" />
+                <span>{partner.workingHours}</span>
+              </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* Card Footer: Discount Rate & Action Buttons */}
-      <div className="p-3.5 sm:p-4 bg-background dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 border-t border-border/60">
+      {/* 3. Card Footer: Discount Rate & Action Buttons */}
+      <div className="p-3.5 sm:p-4 bg-muted/25 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2 border-t border-border/60">
         <div className="shrink-0">
-          <p className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider">
+          <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
             মেম্বার ছাড়
           </p>
           <p className="text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400 font-heading">
@@ -127,7 +131,7 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Link
             href={`/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`}
             prefetch={false}
@@ -136,7 +140,7 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
               variant: "outline",
               size: "sm",
               className:
-                "h-8 px-2.5 text-xs font-semibold rounded-lg border-border/80 hover:bg-muted text-foreground gap-1",
+                "min-h-[44px] px-3 text-xs font-semibold rounded-xl border-border/80 hover:bg-muted text-foreground gap-1.5",
             })}
           >
             <span>বিস্তারিত</span>
@@ -151,7 +155,7 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
               variant: "ghost",
               size: "icon",
               className:
-                "h-8 w-8 text-muted-foreground hover:text-emerald-500 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/30",
+                "min-h-[44px] min-w-[44px] text-muted-foreground hover:text-emerald-500 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/30",
             })}
             title={`${partner.name} - Google Map`}
             aria-label={`${partner.name} - Google Map Location`}
@@ -165,6 +169,7 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
             partnerSlug={partner.slug}
             partnerCategory={partner.category}
             phone={partner.phone}
+            className="min-h-[44px] px-3.5 text-xs bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl gap-1.5 shadow-2xs cursor-pointer"
           />
         </div>
       </div>

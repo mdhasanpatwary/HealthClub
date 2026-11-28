@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Building2, CreditCard, User, Menu, X, ArrowUpRight } from "lucide-react";
@@ -14,17 +14,61 @@ export default function BottomNav() {
   const pathname = usePathname();
   const { user, partner } = useSession();
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
+  const cardModalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Handle ESC key for modal
+  // Handle ESC key, focus trap, and focus return for modal
   useEffect(() => {
-    if (!isCardModalOpen) return;
+    if (!isCardModalOpen) {
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus();
+        previousFocusRef.current = null;
+      }
+      return;
+    }
+
+    previousFocusRef.current = document.activeElement as HTMLElement;
+
+    // Focus the modal container or first interactive element
+    const timer = setTimeout(() => {
+      const focusableElements = cardModalRef.current?.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusableElements && focusableElements.length > 0) {
+        focusableElements[0].focus();
+      }
+    }, 50);
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsCardModalOpen(false);
+        return;
+      }
+
+      if (e.key === "Tab" && cardModalRef.current) {
+        const focusableElements = cardModalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusableElements || focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isCardModalOpen]);
 
   const isActive = (path: string) => {
@@ -72,7 +116,7 @@ export default function BottomNav() {
             href="/"
             prefetch={false}
             aria-current={isActive("/") && !isCardActive && !isProfileActive ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center py-1 touch-active transition-colors ${
+            className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isActive("/") && !isCardActive && !isProfileActive
                 ? "text-primary font-bold"
                 : "text-muted-foreground hover:text-foreground"
@@ -84,7 +128,7 @@ export default function BottomNav() {
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
             </div>
-            <span className="mt-1 text-[10px] tracking-tight">
+            <span className="mt-1 text-xs tracking-tight">
               হোম
             </span>
           </Link>
@@ -94,7 +138,7 @@ export default function BottomNav() {
             href="/partner-hospitals"
             prefetch={false}
             aria-current={isActive("/partner-hospitals") ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center py-1 touch-active transition-colors ${
+            className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isActive("/partner-hospitals")
                 ? "text-primary font-bold"
                 : "text-muted-foreground hover:text-foreground"
@@ -106,7 +150,7 @@ export default function BottomNav() {
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
             </div>
-            <span className="mt-1 text-[10px] tracking-tight">
+            <span className="mt-1 text-xs tracking-tight">
               হাসপাতাল
             </span>
           </Link>
@@ -117,7 +161,7 @@ export default function BottomNav() {
             prefetch={false}
             onClick={handleCardClick}
             aria-label="ডিজিটাল কার্ড"
-            className="flex flex-1 flex-col items-center justify-center -mt-4 touch-active group"
+            className="flex flex-1 flex-col items-center justify-center min-h-[48px] -mt-4 touch-active group"
           >
             <div
               className={`relative flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg transition-all duration-300 ${
@@ -132,7 +176,7 @@ export default function BottomNav() {
               </span>
             </div>
             <span
-              className={`mt-1 text-[10px] font-semibold tracking-tight ${
+              className={`mt-1 text-xs font-semibold tracking-tight ${
                 isCardActive || isCardModalOpen ? "text-primary" : "text-foreground"
               }`}
             >
@@ -145,7 +189,7 @@ export default function BottomNav() {
             href={getProfilePath()}
             prefetch={false}
             aria-current={isProfileActive && !isCardActive ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center py-1 touch-active transition-colors ${
+            className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isProfileActive && !isCardActive
                 ? "text-primary font-bold"
                 : "text-muted-foreground hover:text-foreground"
@@ -157,7 +201,7 @@ export default function BottomNav() {
                 <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
               )}
             </div>
-            <span className="mt-1 text-[10px] tracking-tight">
+            <span className="mt-1 text-xs tracking-tight">
               প্রোফাইল
             </span>
           </Link>
@@ -165,11 +209,11 @@ export default function BottomNav() {
           {/* 5. Menu Tab */}
           <button
             onClick={handleOpenMenu}
-            className="flex flex-1 flex-col items-center justify-center py-1 text-muted-foreground hover:text-foreground touch-active transition-colors cursor-pointer"
+            className="flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 text-muted-foreground hover:text-foreground touch-active transition-colors cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5 stroke-[2.2]" />
-            <span className="mt-1 text-[10px] tracking-tight">
+            <span className="mt-1 text-xs tracking-tight">
               মেনু
             </span>
           </button>
@@ -191,7 +235,10 @@ export default function BottomNav() {
           />
 
           {/* Bottom Sheet Drawer */}
-          <div className="relative w-full max-w-lg bg-background dark:bg-slate-900 border-t border-border rounded-t-3xl p-4 sm:p-6 shadow-2xl z-10 animate-in slide-in-from-bottom-6 duration-300 pb-[calc(1.5rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))]">
+          <div
+            ref={cardModalRef}
+            className="relative w-full max-w-lg bg-background dark:bg-slate-900 border-t border-border rounded-t-3xl p-4 sm:p-6 shadow-2xl z-10 animate-in slide-in-from-bottom-6 duration-300 pb-[calc(1.5rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))]"
+          >
             {/* Handle bar */}
             <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mb-4" />
 
@@ -207,7 +254,7 @@ export default function BottomNav() {
               </div>
               <button
                 onClick={() => setIsCardModalOpen(false)}
-                className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted transition-colors cursor-pointer"
+                className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground rounded-full hover:bg-muted transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />

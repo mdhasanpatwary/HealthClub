@@ -326,22 +326,22 @@ export default function InstallAppBanner() {
   return (
     <aside
       aria-label="App Install Banner"
-      className="fixed bottom-[calc(4.25rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))] left-0 right-0 z-50 p-3 sm:p-4 min-[992px]:hidden animate-in slide-in-from-bottom-5 duration-300"
+      className="fixed bottom-[calc(4.75rem+var(--safe-area-bottom,env(safe-area-inset-bottom,0px)))] left-3 right-3 sm:left-auto sm:right-4 z-40 max-w-sm min-[992px]:hidden animate-in slide-in-from-bottom-5 duration-300"
     >
-      <div className="bg-slate-900/95 dark:bg-slate-900/95 text-white border border-slate-700/60 rounded-2xl p-4 shadow-2xl backdrop-blur-xl relative flex flex-col gap-3">
+      <div className="bg-slate-900/95 dark:bg-slate-900/95 text-white border border-slate-700/80 rounded-2xl p-3 sm:p-3.5 shadow-2xl backdrop-blur-xl relative flex flex-col gap-2.5">
         {/* Top Close Button */}
         <button
           onClick={handleDismiss}
           disabled={isInstalling}
           aria-label="Close installation prompt"
-          className="absolute top-2.5 right-2.5 p-1 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors z-10 disabled:opacity-50"
+          className="absolute top-2 right-2 p-1 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors z-10 disabled:opacity-50 cursor-pointer"
         >
           <X className="size-4" />
         </button>
 
         {/* iOS Instruction Tip Popover */}
         {showIosTip && (
-          <div className="p-3 bg-emerald-950/90 border border-emerald-500/40 rounded-xl text-xs text-emerald-100 flex items-start gap-2 animate-in fade-in zoom-in-95 duration-200">
+          <div className="p-2.5 bg-emerald-950/90 border border-emerald-500/40 rounded-xl text-xs text-emerald-100 flex items-start gap-2 animate-in fade-in zoom-in-95 duration-200">
             <Share2 className="size-4 shrink-0 text-emerald-400 mt-0.5" />
             <span className="leading-relaxed">
               Safari ব্রাউজারের Share (শেয়ার) বাটনে ট্যাপ করে &apos;Add to Home Screen&apos; চাপুন
@@ -349,46 +349,55 @@ export default function InstallAppBanner() {
           </div>
         )}
 
-        <div className="flex items-center gap-3 pr-6">
-          {/* App Icon (Same as Website Header & Card Logo) */}
-          <div className="relative size-12 shrink-0 rounded-xl bg-white border border-emerald-500/40 p-1 flex items-center justify-center shadow-md overflow-hidden">
+        <div className="flex items-center gap-2.5 pr-6">
+          {/* App Icon */}
+          <div className="relative size-10 shrink-0 rounded-xl bg-white border border-emerald-500/40 p-1 flex items-center justify-center shadow-md overflow-hidden">
             <Image
               src="/images/member-card-logo.webp"
               alt="Health Club Logo"
-              width={40}
-              height={40}
-              sizes="40px"
-              className="size-10 object-contain"
+              width={32}
+              height={32}
+              sizes="32px"
+              className="size-8 object-contain"
             />
           </div>
 
-          {/* App Info - Full text without clipping */}
+          {/* App Info */}
           <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-bold text-white tracking-wide leading-tight">
+            <h4 className="text-xs font-bold text-white tracking-wide leading-tight truncate">
               হেলথ ক্লাব মোবাইল অ্যাপ
             </h4>
-            <p className="text-xs text-slate-300 leading-snug mt-1 break-words">
-              সহজে ডিসকাউন্ট পেতে হেলথ ক্লাব মোবাইল অ্যাপ ইনস্টল করুন
+            <p className="text-[11px] text-slate-300 leading-tight mt-0.5 truncate">
+              সহজে ডিসকাউন্ট পেতে অ্যাপ ইনস্টল করুন
             </p>
           </div>
         </div>
 
         {/* Action Button */}
-        <div className="flex items-center justify-end pt-1">
+        <div className="flex items-center gap-2 pt-0.5">
           <Button
             onClick={handleInstallClick}
             disabled={isInstalling}
-            className="w-full sm:w-auto h-9 sm:h-10 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 rounded-xl text-xs shadow-md border border-emerald-500/30 gap-2 justify-center transition-all disabled:opacity-75"
+            className="flex-1 h-8 sm:h-8.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 rounded-xl text-xs shadow-md border border-emerald-500/30 gap-1.5 justify-center transition-all disabled:opacity-75 cursor-pointer"
           >
             {isInstalling ? (
-              <Loader2 className="size-4 animate-spin shrink-0" />
+              <Loader2 className="size-3.5 animate-spin shrink-0" />
             ) : (
-              <Download className="size-4 shrink-0" />
+              <Download className="size-3.5 shrink-0" />
             )}
             <span>
               {isInstalling ? "প্রসেসিং..." : "ইনস্টল করুন"}
             </span>
           </Button>
+
+          <button
+            type="button"
+            onClick={handleDismiss}
+            disabled={isInstalling}
+            className="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-1 rounded-lg transition-colors cursor-pointer"
+          >
+            পরে
+          </button>
         </div>
       </div>
     </aside>

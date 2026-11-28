@@ -21,6 +21,7 @@ import { DashboardStatsCards } from "./components/DashboardStatsCards";
 import { DashboardCardSection } from "./components/DashboardCardSection";
 import { DashboardHistoryTab } from "./components/DashboardHistoryTab";
 import { DashboardProfileTab } from "./components/DashboardProfileTab";
+import type { MemberProfileUpdateInput } from "@/lib/validations/member";
 import { AddMemberTxDialog } from "./components/AddMemberTxDialog";
 import { OfflineCardBanner } from "./components/OfflineCardBanner";
 import {
@@ -328,42 +329,50 @@ function DashboardContent() {
     }
   };
 
-  const handleUpdateProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!user) return;
+  const handleUpdateProfile = async (data: MemberProfileUpdateInput): Promise<boolean> => {
+    if (!user) return false;
 
     try {
       const success = await updateMemberProfileAction(
         user.id,
-        profileName,
-        profilePhone,
-        profileEmail,
-        profileAddress,
-        profileBirthDate,
-        profileProfession,
-        profilePictureUrl
+        data.name,
+        data.phone,
+        data.email || "",
+        data.address || "",
+        data.birthDate || "",
+        data.profession || "",
+        data.profilePictureUrl || ""
       );
 
       if (success) {
         const updatedUser = {
           ...user,
-          name: profileName,
-          email: profileEmail,
-          phone: profilePhone,
-          address: profileAddress,
-          birthDate: profileBirthDate,
-          profession: profileProfession,
-          profilePictureUrl: profilePictureUrl,
+          name: data.name,
+          email: data.email || "",
+          phone: data.phone,
+          address: data.address || "",
+          birthDate: data.birthDate || "",
+          profession: data.profession || "",
+          profilePictureUrl: data.profilePictureUrl || "",
         };
         authStore.setCurrentUser(updatedUser);
         setUser(updatedUser);
+        setProfileName(data.name);
+        setProfilePhone(data.phone);
+        setProfileEmail(data.email || "");
+        setProfileAddress(data.address || "");
+        setProfileBirthDate(data.birthDate || "");
+        setProfileProfession(data.profession || "");
+        setProfilePictureUrl(data.profilePictureUrl || "");
         toast.success("প্রোফাইল সফলভাবে আপডেট করা হয়েছে!");
+        return true;
       } else {
         toast.error("প্রোফাইল আপডেট করতে সমস্যা হয়েছে।");
+        return false;
       }
     } catch {
       toast.error("সার্ভার ত্রুটি।");
+      return false;
     }
   };
 
@@ -464,15 +473,16 @@ function DashboardContent() {
               {/* Profile Settings Tab */}
               <TabsContent value="profile" className="mt-4">
                 <DashboardProfileTab
-                  handleUpdateProfile={handleUpdateProfile}
-                  profilePictureUrl={profilePictureUrl}
-                  setProfilePictureUrl={setProfilePictureUrl}
-                  profileName={profileName} setProfileName={setProfileName}
-                  profilePhone={profilePhone} setProfilePhone={setProfilePhone}
-                  profileEmail={profileEmail} setProfileEmail={setProfileEmail}
-                  profileAddress={profileAddress} setProfileAddress={setProfileAddress}
-                  profileBirthDate={profileBirthDate} setProfileBirthDate={setProfileBirthDate}
-                  profileProfession={profileProfession} setProfileProfession={setProfileProfession}
+                  onSaveProfile={handleUpdateProfile}
+                  initialData={{
+                    profileName: user?.name || profileName,
+                    profilePhone: user?.phone || profilePhone,
+                    profileEmail: user?.email || profileEmail,
+                    profileAddress: user?.address || profileAddress,
+                    profileBirthDate: user?.birthDate || profileBirthDate,
+                    profileProfession: user?.profession || profileProfession,
+                    profilePictureUrl: user?.profilePictureUrl || profilePictureUrl,
+                  }}
                 />
               </TabsContent>
             </Tabs>

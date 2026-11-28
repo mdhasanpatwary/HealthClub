@@ -1,21 +1,34 @@
 "use client";
 
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Heart, User, Lock, ArrowRight } from "lucide-react";
 import { authStore } from "@/services/authStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { loginMemberAction, getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
+import { memberLoginSchema, type MemberLoginInput } from "@/lib/validations/member";
 import { toast } from "sonner";
 
 function LoginForm() {
-  const [identifier, setIdentifier] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const router = useRouter();
   const searchParams = useSearchParams();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<MemberLoginInput>({
+    resolver: zodResolver(memberLoginSchema),
+    defaultValues: {
+      identifier: "",
+      password: "",
+    },
+  });
 
   useEffect(() => {
     // If client storage contains an old member profile while on the login page, verify against server session
@@ -54,30 +67,20 @@ function LoginForm() {
     }
   }, [searchParams]);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    if (!identifier || !password) {
-      toast.warning("মোবাইল নম্বর/ইমেইল এবং পাসওয়ার্ড দিন।");
-      setLoading(false);
-      return;
-    }
-
+  const onSubmit = async (data: MemberLoginInput) => {
     const adminEmail = (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "healthclubfeni@gmail.com").toLowerCase();
-    const cleanId = identifier.trim().toLowerCase();
+    const cleanId = data.identifier.trim().toLowerCase();
     if (cleanId === adminEmail || cleanId.startsWith("admin_")) {
       toast.warning("এডমিন লগইন করতে /login/admin এ যান।");
-      setLoading(false);
       return;
     }
 
     try {
-      const res = await loginMemberAction(identifier, password);
+      const res = await loginMemberAction(data.identifier, data.password);
       if (res.success && res.member) {
         authStore.setCurrentUser(res.member);
         toast.success("সফলভাবে লগইন করা হয়েছে!");
-        window.location.href = "/dashboard";
+        router.push("/dashboard");
         return;
       } else {
         if (res.error === "ADMIN_ACCOUNT") {
@@ -89,8 +92,6 @@ function LoginForm() {
       }
     } catch {
       toast.error("সার্ভার ত্রুটি। অনুগ্রহ করে আবার চেষ্টা করুন।");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -134,8 +135,8 @@ function LoginForm() {
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-2">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-1.5">
               <label htmlFor="login-identifier" className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1.5 cursor-pointer">
                 <User className="h-3.5 w-3.5 text-primary" />
                 মেম্বার আইডি, মোবাইল নম্বর বা ইমেইল
@@ -143,15 +144,17 @@ function LoginForm() {
               <Input
                 id="login-identifier"
                 type="text"
-                required
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
+                {...register("identifier")}
+                aria-invalid={Boolean(errors.identifier)}
                 placeholder="যেমন: HC-2026-XXXX বা 017XXXXXXXX"
-                className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40"
+                className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40 text-sm"
               />
+              {errors.identifier && (
+                <p className="text-xs text-destructive">{errors.identifier.message}</p>
+              )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <label htmlFor="login-password" className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1.5 cursor-pointer">
                 <Lock className="h-3.5 w-3.5 text-primary" />
                 পাসওয়ার্ড
@@ -159,12 +162,14 @@ function LoginForm() {
               <Input
                 id="login-password"
                 type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                {...register("password")}
+                aria-invalid={Boolean(errors.password)}
                 placeholder="••••••••"
-                className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40"
+                className="border-border/60 bg-background dark:bg-slate-800/60 rounded-xl h-11 focus:border-primary/40 text-sm"
               />
+              {errors.password && (
+                <p className="text-xs text-destructive">{errors.password.message}</p>
+              )}
               <div className="flex justify-end mt-1">
                 <Link
                   prefetch={false}
@@ -178,15 +183,15 @@ function LoginForm() {
 
             <Button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               size="lg"
-              className="w-full mt-1"
+              className="w-full mt-1 font-bold cursor-pointer"
             >
-              {loading ? (
+              {isSubmitting ? (
                 <div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
               ) : (
                 <>
-                  লগইন করুন
+                  <span>লগইন করুন</span>
                   <ArrowRight className="h-4 w-4" />
                 </>
               )}

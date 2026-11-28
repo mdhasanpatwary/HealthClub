@@ -190,12 +190,44 @@ export function DashboardWelcomeHeader({
           </div>
         )}
 
-      {/* Pending Approval Banner */}
+      {/* Pending Approval Banner with Timeline & Reassurance */}
       {user.status === "pending_approval" && (
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center gap-3.5 text-amber-800 dark:text-amber-300 animate-in fade-in duration-200">
-          <Clock className="h-5 w-5 shrink-0 animate-pulse text-amber-600 dark:text-amber-400" />
-          <div className="text-xs sm:text-sm font-semibold flex-1">
-            আপনার আবেদনটি পর্যালোচনার জন্য প্রক্রিয়াধীন রয়েছে। শীঘ্রই অনুমোদন করা হবে।
+        <div className="bg-amber-500/10 border-2 border-amber-500/30 dark:border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-amber-900 dark:text-amber-200 animate-in fade-in duration-200 shadow-xs">
+          <div className="flex items-start gap-3.5">
+            <div className="h-10 w-10 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 border border-amber-500/30">
+              <Clock className="h-5 w-5 animate-pulse" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-heading text-sm font-bold text-secondary dark:text-white">
+                  বিকাশ পেমেন্ট যাচাই প্রক্রিয়াধীন রয়েছে
+                </h3>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                  আনুমানিক সময়: ১৫–৩০ মিনিট
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                আপনার দেওয়া বিকাশ ট্রানজেকশন আইডি অ্যাডমিন প্যানেল থেকে যাচাই করা হচ্ছে। অনুমোদন সম্পন্ন হওয়া মাত্রই আপনার ডিজিটাল প্রিমিয়াম কার্ডটি সম্পূর্ণ সক্রিয় হবে।
+              </p>
+              {user.bkashTxnId && (
+                <p className="text-[11px] font-mono font-semibold text-amber-800 dark:text-amber-300">
+                  ট্রানজেকশন আইডি: <span className="bg-amber-500/15 px-1.5 py-0.5 rounded">{user.bkashTxnId}</span>
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+            <a
+              href="https://wa.me/8801886763849?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE,%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%87%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A6%B6%E0%A6%BF%E0%A6%AA%20%E0%A6%AA%E0%A7%87%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%9B%E0%A6%BF%E0%A7%87।"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "text-xs font-bold border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 cursor-pointer"
+              )}
+            >
+              দ্রুত ভেরিফিকেশন সহায়তা
+            </a>
           </div>
         </div>
       )}

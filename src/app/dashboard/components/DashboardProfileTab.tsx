@@ -1,48 +1,71 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { LayoutDashboard, Save, RefreshCw } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ImageUpload } from "@/components/ui/ImageUpload";
 import { ClearCacheButton } from "@/components/pwa/ClearCacheButton";
+import {
+  memberProfileUpdateSchema,
+  type MemberProfileUpdateInput,
+} from "@/lib/validations/member";
 
 interface DashboardProfileTabProps {
-  handleUpdateProfile: (e: React.FormEvent) => void;
-  profilePictureUrl: string;
-  setProfilePictureUrl: (url: string) => void;
-  profileName: string;
-  setProfileName: (name: string) => void;
-  profilePhone: string;
-  setProfilePhone: (phone: string) => void;
-  profileEmail: string;
-  setProfileEmail: (email: string) => void;
-  profileAddress: string;
-  setProfileAddress: (address: string) => void;
-  profileBirthDate: string;
-  setProfileBirthDate: (dob: string) => void;
-  profileProfession: string;
-  setProfileProfession: (profession: string) => void;
+  onSaveProfile: (data: MemberProfileUpdateInput) => Promise<boolean>;
+  initialData: {
+    profilePictureUrl: string;
+    profileName: string;
+    profilePhone: string;
+    profileEmail: string;
+    profileAddress: string;
+    profileBirthDate: string;
+    profileProfession: string;
+  };
 }
 
 export function DashboardProfileTab({
-  handleUpdateProfile,
-  profilePictureUrl,
-  setProfilePictureUrl,
-  profileName,
-  setProfileName,
-  profilePhone,
-  setProfilePhone,
-  profileEmail,
-  setProfileEmail,
-  profileAddress,
-  setProfileAddress,
-  profileBirthDate,
-  setProfileBirthDate,
-  profileProfession,
-  setProfileProfession,
+  onSaveProfile,
+  initialData,
 }: DashboardProfileTabProps) {
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<MemberProfileUpdateInput>({
+    resolver: zodResolver(memberProfileUpdateSchema),
+    defaultValues: {
+      name: initialData.profileName,
+      phone: initialData.profilePhone,
+      email: initialData.profileEmail,
+      address: initialData.profileAddress,
+      birthDate: initialData.profileBirthDate,
+      profession: initialData.profileProfession,
+      profilePictureUrl: initialData.profilePictureUrl,
+    },
+  });
+
+  useEffect(() => {
+    reset({
+      name: initialData.profileName,
+      phone: initialData.profilePhone,
+      email: initialData.profileEmail,
+      address: initialData.profileAddress,
+      birthDate: initialData.profileBirthDate,
+      profession: initialData.profileProfession,
+      profilePictureUrl: initialData.profilePictureUrl,
+    });
+  }, [initialData, reset]);
+
+  const onSubmit = async (data: MemberProfileUpdateInput) => {
+    await onSaveProfile(data);
+  };
+
   return (
     <div className="space-y-6">
       <Card className="border-border/60 shadow-sm">
@@ -56,94 +79,120 @@ export function DashboardProfileTab({
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6">
-          <form onSubmit={handleUpdateProfile} className="space-y-5">
-
-            <ImageUpload
-              value={profilePictureUrl}
-              onChange={setProfilePictureUrl}
-              label="প্রোফাইল ছবি"
-              folder="members"
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <Controller
+              name="profilePictureUrl"
+              control={control}
+              render={({ field }) => (
+                <ImageUpload
+                  value={field.value || ""}
+                  onChange={field.onChange}
+                  label="প্রোফাইল ছবি"
+                  folder="members"
+                />
+              )}
             />
 
-            <div className="space-y-2">
-              <label htmlFor="profile-name" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">পুরো নাম *</label>
+            <div className="space-y-1.5">
+              <label htmlFor="profile-name" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                পুরো নাম <span className="text-destructive">*</span>
+              </label>
               <Input
                 id="profile-name"
                 type="text"
-                required
-                value={profileName}
-                onChange={(e) => setProfileName(e.target.value)}
-                className="border-border/60 rounded-xl focus:border-primary/40"
+                {...register("name")}
+                aria-invalid={Boolean(errors.name)}
+                className="border-border/60 rounded-xl focus:border-primary/40 text-sm"
               />
+              {errors.name && (
+                <p className="text-xs text-destructive">{errors.name.message}</p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label htmlFor="profile-phone" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">ফোন নম্বর *</label>
+              <div className="space-y-1.5">
+                <label htmlFor="profile-phone" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                  ফোন নম্বর <span className="text-destructive">*</span>
+                </label>
                 <Input
                   id="profile-phone"
                   type="tel"
-                  required
-                  value={profilePhone}
-                  onChange={(e) => setProfilePhone(e.target.value)}
-                  className="border-border/60 rounded-xl focus:border-primary/40"
+                  {...register("phone")}
+                  aria-invalid={Boolean(errors.phone)}
+                  className="border-border/60 rounded-xl focus:border-primary/40 text-sm font-mono"
                 />
+                {errors.phone && (
+                  <p className="text-xs text-destructive">{errors.phone.message}</p>
+                )}
               </div>
-              <div className="space-y-2">
-                <label htmlFor="profile-email" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">ইমেইল ঠিকানা</label>
+              <div className="space-y-1.5">
+                <label htmlFor="profile-email" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                  ইমেইল ঠিকানা
+                </label>
                 <Input
                   id="profile-email"
                   type="email"
-                  value={profileEmail}
-                  onChange={(e) => setProfileEmail(e.target.value)}
-                  className="border-border/60 rounded-xl focus:border-primary/40"
+                  {...register("email")}
+                  aria-invalid={Boolean(errors.email)}
+                  className="border-border/60 rounded-xl focus:border-primary/40 text-sm"
                 />
+                {errors.email && (
+                  <p className="text-xs text-destructive">{errors.email.message}</p>
+                )}
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="profile-address" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">বর্তমান ঠিকানা</label>
+            <div className="space-y-1.5">
+              <label htmlFor="profile-address" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                বর্তমান ঠিকানা
+              </label>
               <Input
                 id="profile-address"
                 type="text"
-                value={profileAddress}
-                onChange={(e) => setProfileAddress(e.target.value)}
+                {...register("address")}
                 placeholder="যেমন: হাউজ ১২, রোড ৪, শান্তি কোম্পানি, ফেনী"
-                className="border-border/60 rounded-xl focus:border-primary/40"
+                className="border-border/60 rounded-xl focus:border-primary/40 text-sm"
               />
+              {errors.address && (
+                <p className="text-xs text-destructive">{errors.address.message}</p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label htmlFor="profile-dob" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">জন্ম তারিখ</label>
+              <div className="space-y-1.5">
+                <label htmlFor="profile-dob" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                  জন্ম তারিখ
+                </label>
                 <Input
                   id="profile-dob"
                   type="date"
-                  value={profileBirthDate}
-                  onChange={(e) => setProfileBirthDate(e.target.value)}
-                  className="border-border/60 rounded-xl focus:border-primary/40"
+                  {...register("birthDate")}
+                  className="border-border/60 rounded-xl focus:border-primary/40 text-sm"
                 />
               </div>
-              <div className="space-y-2">
-                <label htmlFor="profile-profession" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">পেশা</label>
+              <div className="space-y-1.5">
+                <label htmlFor="profile-profession" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer">
+                  পেশা
+                </label>
                 <Input
                   id="profile-profession"
                   type="text"
-                  value={profileProfession}
-                  onChange={(e) => setProfileProfession(e.target.value)}
+                  {...register("profession")}
                   placeholder="যেমন: শিক্ষক, ব্যবসায়ী, চাকরিজীবী"
-                  className="border-border/60 rounded-xl focus:border-primary/40"
+                  className="border-border/60 rounded-xl focus:border-primary/40 text-sm"
                 />
+                {errors.profession && (
+                  <p className="text-xs text-destructive">{errors.profession.message}</p>
+                )}
               </div>
             </div>
 
             <div className="pt-1">
-              <Button type="submit" size="lg" className="w-full">
+              <Button type="submit" disabled={isSubmitting} size="lg" className="w-full font-bold cursor-pointer">
                 <Save className="h-4 w-4" />
-                পরিবর্তন সংরক্ষণ করুন
+                <span>{isSubmitting ? "সংরক্ষণ করা হচ্ছে..." : "পরিবর্তন সংরক্ষণ করুন"}</span>
               </Button>
             </div>
-
           </form>
         </CardContent>
       </Card>
@@ -159,15 +208,18 @@ export function DashboardProfileTab({
             অ্যাপের নতুন আপডেট লোড করতে বা সংরক্ষিত অফলাইন ক্যাশ পরিষ্কার করতে নিচের বাটনে চাপ দিন।
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
-            ক্যাশ পরিষ্কার করলে আপনার লগইন সেশন বা কার্ড সংক্রান্ত তথ্য মুছে যাবে না। অ্যাপের ফাইলসমূহ নতুন সংস্করণে রিফ্রেশ হবে।
-          </p>
-          <ClearCacheButton
-            variant="outline"
-            size="default"
-            className="w-full sm:w-auto font-semibold border-primary/30 text-primary hover:bg-primary/10 gap-2 shrink-0 cursor-pointer"
-          />
+        <CardContent className="p-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-secondary dark:text-white">
+                লোকাল ক্যাশ রিসেট
+              </p>
+              <p className="text-xs text-muted-foreground">
+                যেকোনো ভিউ বা ব্রাউজার সমস্যা সমাধানে ক্যাশ পরিষ্কার করুন।
+              </p>
+            </div>
+            <ClearCacheButton />
+          </div>
         </CardContent>
       </Card>
     </div>

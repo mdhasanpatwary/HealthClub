@@ -256,6 +256,63 @@
   - **Files**: `src/lib/realtimeHub.ts`, `src/hooks/useRealtimeNotifications.ts`, `src/app/dashboard/page.tsx`, `src/app/partner/dashboard/page.tsx`, `src/app/dashboard/hooks/useMemberNotifications.ts`, `src/app/admin/hooks/useAdminNotifications.ts`
   - **Details**: `realtimeHub.ts`-এ পুনঃসংযোগ ট্র্যাকিং ও `onReconnected` কলব্যাক মেকানিজম এবং `hc-realtime-reconnected` উইন্ডো ইভেন্ট ডিসপ্যাচ যুক্ত করা হয়েছে। মেম্বার ড্যাশবোর্ড (`/dashboard`), পার্টনার ড্যাশবোর্ড (`/partner/dashboard`), মেম্বার নোটিফিকেশন এবং অ্যাডমিন অ্যালার্টে রিকানেক্ট হ্যান্ডলার সংযুক্ত করা হয়েছে, যা সংযোগ বিচ্ছিন্ন সময়ের মিস হওয়া ট্রানজেকশন, মোট সাশ্রয় এবং নোটিফিকেশন ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে রি-ফেচ করে স্টেট ক্যাশ রিকনসাইল করে।
 
+---
+
+## 🎨 Phase 86: Comprehensive UI/UX Design & Interaction Optimization (TODO-717 to TODO-726)
+
+> **Phase 86 Goal**: Execute targeted UI/UX refinements based on Senior Product Designer & UX Engineer audit findings. Emphasize mobile usability, clarity of information hierarchy, frictionless bKash Send Money flow (without merchant gateway), header navigation optimization, and touch/readability enhancements.
+
+### 🔴 P0: Critical Mobile UX & Payment Experience
+
+- [x] **TODO-717**: **Optimize bKash Send Money Flow UX & Post-Submission Reassurance**
+  - **Files**: `src/app/register/payment/page.tsx`, `src/app/dashboard/components/DashboardWelcomeHeader.tsx`, `src/app/dashboard/components/DashboardCardSection.tsx`
+  - **Details**: বিকাশ মার্চেন্ট গেটওয়ে না থাকায় বিদ্যমান পার্সোনাল 'Send Money' ফ্লো-এর ইউজার এক্সপেরিয়েন্স সর্বোচ্চ সহজ ও নির্ভরযোগ্য করা হয়েছে: (১) ১-ট্যাপে বিকাশ পার্সোনাল নম্বর ও টাকার পরিমাণ দ্রুত কপি করার বাটন, (২) বিকাশ অ্যাপের ভেতরে সরাসরি স্ক্যান করার জন্য পার্সোনাল QR কোড ভিউ টগল (`api.qrserver.com`), (৩) মোবাইল ব্যবহারকারীদের জন্য ১-ক্লিকে বিকাশ অ্যাপ ওপেন ডিপ-লিংক বাটন (`bkash://`), (৪) সফলভাবে পেমেন্ট সাবমিটের পর স্পষ্ট রিয়্যাসিউরেন্স ও ভেরিফিকেশন সময়বার্তা (১৫–৩০ মিনিট), (৫) ড্যাশবোর্ডে `pending_approval` সদস্যদের জন্য উন্নত স্ট্যাটাস ব্যানার, হোয়াটসঅ্যাপ দ্রুত ভেরিফিকেশন হেল্পলাইন ও সাবমিট করা ট্রানজেকশন আইডি প্রদর্শন, এবং (৬) ভেরিফিকেশন চলাকালীন ড্যাশবোর্ডে ডিজিটাল মেম্বার কার্ডের অস্থায়ী ওয়াটারমার্ক প্রিভিউ ("পেমেন্ট ভেরিফিকেশন পেন্ডিং") দৃশ্যমান রাখা। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+- [x] **TODO-718**: **Eliminate Mobile Layout Conflict: BottomNav vs PWA Install Banner**
+  - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/layout/InstallAppBanner.tsx`
+  - **Details**: মোবাইল ভিউতে ফিক্সড `BottomNav` এবং ১৫-সেকেন্ড পর আসা `InstallAppBanner`-এর স্ক্রিন স্পেস কনফ্লিক্ট ও বাটন ব্লকিং দূর করা হয়েছে: (১) ব্যানারটিকে ফুল-উইডথ ক্লুমজি ফিক্সড ব্লক থেকে কমপ্যাক্ট ফ্লোটিং কার্ডে (`max-w-sm`, `left-3 right-3`) রূপান্তর করা হয়েছে, (২) বটম-ন্যাভ এবং ফ্লোটিং ডিজিটাল কার্ড বাটনের ওপর নিরাপদ উচ্চতায় (`bottom-[calc(4.75rem+safe-area)]`) স্থাপন করা হয়েছে, (৩) ইনলাইন "পরে" ডিসমিস বাটন ও তাৎক্ষণিক ক্লোজ বাটন যুক্ত করা হয়েছে যাতে ব্যবহারকারী সহজেই এটি খারিজ করতে পারেন, এবং (৪) জ্যামিতিক উচ্চতা ও প্যাডিং কমিয়ে মূল স্ক্রিন কনটেন্টের পাঠযোগ্যতা অক্ষুণ্ণ রাখা হয়েছে। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+---
+
+### 🟡 P1: Navigation, Information Architecture & Form Usability
+
+- [x] **TODO-719**: **Streamline Desktop Header Navigation & Eliminate Clutter**
+  - **Files**: `src/components/layout/PublicHeaderNav.tsx`, `src/components/layout/MoreNavDropdown.tsx`, `src/components/layout/Header.tsx`, `src/components/layout/HealthToolsNavDropdown.tsx`
+  - **Details**: ডেস্কটপ হেডারে ৯টি টপ-লেভেল লিংকের বিশৃঙ্খলা দূর করে সর্বোচ্চ ৬টি প্রধান ফোকাসড ক্যাটাগরিতে পুনর্গঠন করা হয়েছে: (১) `ডাক্তার`, (২) `পার্টনার হাসপাতাল`, (৩) `জরুরি সেবা` (পালসিং ইন্ডিকেটর সহ হাই-প্রায়োরিটি), (৪) `টুলস ও টেস্ট` ড্রপডাউন, (৫) `ব্লগ`, এবং (৬) নতুন কম্প্যাক্ট `আরও` ড্রপডাউন (`MoreNavDropdown.tsx`)-এর ভেতর `মেম্বারশিপ প্ল্যান`, `প্রবাসী সেবা ডেস্ক`, `মেডিকেল প্রোডাক্ট শপ`, `পার্টনার হোন`, `আমাদের সম্পর্কে`, এবং `ডাক্তার রেজিস্ট্রেশন` লিংকগুলো সুশৃঙ্খলভাবে সাজানো হয়েছে। এর ফলে ৯৯২px থেকে ১২০০px স্ক্রিন সাইজে নেভিগেশন বারের ওভারফ্লো সম্পূর্ণ বন্ধ হয়েছে এবং প্রাইমারি CTA (*ফ্রি কার্ড নিন*)-এর ভিজিবিলিটি উল্লেখযোগ্যভাবে বৃদ্ধি পেয়েছে। Verified with TypeScript (0 errors), ESLint (0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-720**: **Doctor Directory Filter & Card Information Density Simplification**
+  - **Files**: `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/doctors/DoctorCard.tsx`, `src/components/ui/doctors/UnifiedFilterTabs.tsx`
+  - **Details**: মোবাইলে ডাক্তার ডিরেক্টরি ফিল্টার ও কার্ডের তথ্যের অতিরিক্ত কগনিটিভ লোড সমাধান করা হয়েছে: (১) ফিল্টার বারের সার্চ বক্স ও অ্যাকশন চিপগুলোকে উল্লম্বভাবে কম্প্যাক্ট করা হয়েছে (`h-10` সার্চ, সংক্ষিপ্ত লেবেল "আজ খোলা" ও "শুক্রবার স্পেশাল") যাতে মোবাইল ডিভাইসের প্রথম ভিউতেই ডাক্তার কার্ডসমূহ সহজে দৃশ্যমান হয়, (২) প্রতিটি `DoctorCard`-এর অতিরিক্ত ১২+ ব্যাজ ও ক্লিনিক্যাল স্কোপ ট্যাগ ক্লিনআপ করে মূল ৫টি প্রধান তথ্যে (নাম, পদবি, অ্যাভেইলেবিলিটি, চেম্বার/সময়, ভিজিট ফি ও সিরিয়াল কল) সুশৃঙ্খল ভিজ্যুয়াল হায়ারার্কি নিশ্চিত করা হয়েছে, এবং (৩) বিস্তারিত ক্লিনিক্যাল স্কোপ ও বিএমডিসি ভেরিফিকেশন ডিটেইলস একক ডক্টর প্রোফাইল পেজে ডেডিকেটেডভাবে অ্যাক্সেসিবল রাখা হয়েছে। Verified with TypeScript (0 errors), ESLint (0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-721**: **Standardize Form Validation to React Hook Form & Zod with Inline Field Errors**
+  - **Files**: `src/lib/validations/member.ts`, `src/app/login/page.tsx`, `src/app/register/payment/page.tsx`, `src/app/dashboard/components/DashboardProfileTab.tsx`, `src/app/dashboard/page.tsx`
+  - **Details**: লগইন, পেমেন্ট ও ড্যাশবোর্ড প্রোফাইল এডিট ফর্মে ব্রাউজার ডিফল্ট `required` ও সাধারণ `useState`-এর পরিবর্তে `React Hook Form` ও `Zod` স্কিমা ভ্যালিডেশন স্ট্যান্ডার্ডাইজ করা হয়েছে: (১) `member.ts`-এ `memberLoginSchema`, `memberBkashPaymentSchema`, এবং `memberProfileUpdateSchema` ডিফাইন করা হয়েছে, (২) `/login`-এ রিয়্যাক্ট হুক ফর্মের সাহায্যে মোবাইল/ইমেইল এবং পাসওয়ার্ডের জন্য রিয়েল-টাইম বাংলা ইনলাইন এরর ও `aria-invalid` এক্সেসিবিলিটি স্টেট যুক্ত করা হয়েছে, (৩) `/register/payment`-এ বিকাশ নম্বর ও ৮ সংখ্যার TrxID ইনপুট ফিল্ডে সঠিক Zod ভ্যালিডেশন এবং স্পেস-ট্রিম অটোমেশন করা হয়েছে, (৪) ড্যাশবোর্ডের প্রোফাইল এডিটে `Controller` ও RHF ফর্মের মাধ্যমে নাম, মোবাইল, ছবি আপলোড এবং অন্যান্য ফিল্ডগুলোর জন্য রিইউজেবল ও মেমরি-অপটিমাইজড স্টেট হ্যান্ডলার যুক্ত করা হয়েছে। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+---
+
+### 🟢 P2: Typography, Touch Targets, Contrast & Accessibility
+
+- [x] **TODO-722**: **Increase Mobile Touch Targets (>=44px) & Upgrade Micro-Typography (10px -> 12px)**
+  - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/ui/PartnerCard.tsx`, `src/components/ui/doctors/DoctorCard.tsx`
+  - **Details**: বাংলা ফন্ট (`Noto Sans Bengali`)-এর রিডেবিলিটি বাড়াতে সমস্ত `text-[10px]` এবং `text-[11px]` লেবেলগুলোকে স্ট্যান্ডার্ড `12px` (`text-xs`)-এ উন্নীত করা হয়েছে। মোবাইলে `PartnerCard`-এর বিস্তারিত বাটন, ম্যাপ বাটন এবং কল বাটনের ন্যূনতম হিট-এরিয়া `min-h-[44px]` (এবং আইকনের জন্য `44x44px`), বটম-ন্যাভ আইটেমগুলোর জন্য `min-h-[48px]`, এবং ডক্টরস কার্ড অ্যাকশন বাটনে `min-h-[44px]` নিশ্চিত করা হয়েছে (WCAG 2.1 Success Criterion 2.5.5)। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+- [x] **TODO-723**: **Partner Card Contrast & Text Readability Enhancement**
+  - **Files**: `src/components/ui/PartnerCard.tsx`, `src/components/ui/PartnerCardBanner.tsx`
+  - **Details**: হাসপাতালের ছবির ওপর সরাসরি টেক্সট ওভারলে থাকার কারণে কনট্রাস্ট ও টেক্সট রিডেবিলিটির সমস্যা সমাধান করা হয়েছে: (১) ছবির ওপর থেকে হাসপাতালের নাম, ঠিকানা ও কাজের সময় সরিয়ে কার্ড বডিতে ডেডিকেটেড কনটেন্ট সেকশনে স্থানান্তর করা হয়েছে যাতে লাইট ও ডার্ক উভয় মোডে ১০০% স্পষ্ট কনট্রাস্ট নিশ্চিত হয়, (২) ছবির ওপর কেবল ভাসমান উপজেলা ও ক্যাটাগরি ব্যাজ রাখা হয়েছে ডার্ক ব্লার ব্যাকড্রপ সহ, (৩) কার্ড হেডারের ছবির উচ্চতা অপটিমাইজ করে সামগ্রিক কার্ড লেআউট আরও ক্লিন ও পাঠযোগ্য করা হয়েছে। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+- [x] **TODO-724**: **Homepage Section Hierarchy & Scroll Fatigue Reduction**
+  - **Files**: `src/app/page.tsx`, `src/components/landing/LandingHero.tsx`
+  - **Details**: মোবাইলে হোমপেজের অতিরিক্ত স্ক্রলিং দৈর্ঘ্য ও ভিজ্যুয়াল ক্ল্যাটার দূর করা হয়েছে: (১) হিরো সেকশনের মূল H1 শিরোনামকে আরও ক্রিস্প, সংক্ষিপ্ত ও হাই-ইমপ্যাক্ট স্ক্যানযোগ্য করা হয়েছে ("হেলথ ক্লাব ফেনী — ডাক্তার, হাসপাতাল ও টেস্টে ১০-৩০% মেম্বার ছাড়"), (২) হিরো সেকশনের উল্লম্ব প্যাডিং অপটিমাইজ করে (`py-8 sm:py-16`) মূল হিরো কনটেন্ট ও সিটিএ বাটনের দৃশ্যমানতা বাড়ানো হয়েছে, (৩) হোমপেজ সেকশন হায়ারার্কিতে হিরোর পরপরই অ্যাকশনেবল জরুরি ও সাধারণ স্বাস্থ্যসেবা হাব (`LandingQuickServices`)-কে উপস্থাপন করে ব্যবহারকারীর প্রাসঙ্গিক কনভার্সন স্পিড বৃদ্ধি করা হয়েছে। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+- [x] **TODO-725**: **Membership Plan Card Differentiation & Value Proposition Clarity**
+  - **Files**: `src/components/membership/MembershipPlanCards.tsx`
+  - **Details**: ফ্রি কার্ড (১০-২৫% ছাড়, আজীবন ফ্রি) বনাম প্রিমিয়াম কার্ড (১৫-৩০% ছাড়, ডাক্তার সিরিয়াল ফার্স্ট প্রায়োরিটি, ডেডিকেটেড সাপোর্ট)-এর মূল পার্থক্যগুলো সুস্পষ্ট কম্প্যারিজন হাইলাইটের মাধ্যমে উপস্থাপন করা হয়েছে: (১) ফ্রি কার্ডের তালিকায় যা যা অন্তর্ভুক্ত নেই (ডাক্তার সিরিয়ালে ফার্স্ট প্রায়োরিটি নেই, ভিআইপি হেল্পডেস্ক নেই) তা সফট স্ট্রাইকথ্রু ও স্পষ্ট ভিজ্যুয়াল ডিফারেন্সিয়েশনের মাধ্যমে দেখানো হয়েছে, (২) প্রিমিয়াম কার্ডে ১৫-৩০% ছাড় এবং ডাক্তার সিরিয়ালের শীর্ষ প্রায়োরিটি বোল্ড হাইলাইট করা হয়েছে, (৩) কার্ড দুটির নিচে একটি সুসংবদ্ধ "এক নজরে ফ্রি বনাম প্রিমিয়াম কার্ডের তুলনা" কুইক-কম্প্যারিজন টেবিল যুক্ত করা হয়েছে যা ব্যবহারকারীর সিদ্ধান্ত গ্রহণ ও কনভার্সন অনেক সহজ করে, এবং (৪) বাটনে ন্যূনতম `min-h-[48px]` মোবাইল টাচ টার্গেট নিশ্চিত করা হয়েছে। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+- [x] **TODO-726**: **Accessibility (a11y) & Modal Focus Management Polish**
+  - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/layout/MobileNavDrawer.tsx`
+  - **Details**: `BottomNav`-এর কুইক ডিজিটাল কার্ড ড্রয়ার এবং মোবাইল নেভিগেশন ড্রয়ারে সম্পূর্ণ কীবোর্ড অ্যাক্সেসিবিলিটি (a11y) ও ফোকাস ম্যানেজমেন্ট সম্পন্ন করা হয়েছে: (১) শিট বা ড্রয়ার ওপেন হওয়ার সাথে সাথে প্রাথমিক ফোকাস স্বয়ংক্রিয়ভাবে প্রথম ইন্টারঅ্যাক্টিভ এলিমেন্টে চলে যায়, (২) ড্রয়ারের ভেতরে থাকা অবস্থায় `Tab` এবং `Shift+Tab` প্রেস করলে ফোকাস যাতে বাইরে ব্যাকড্রপ বা ব্যাকগ্রাউন্ডে ছিটকে না যায় তার জন্য রিয়েল ফোকাস ট্র্যাপ (Focus Trap) নিশ্চিত করা হয়েছে, (৩) `Escape` কি প্রেসের মাধ্যমে ড্রয়ার বন্ধ হওয়া এবং (৪) ড্রয়ার ক্লোজ করার পর পূর্ববর্তী বাটনে স্বয়ংক্রিয় ফোকাস রিটার্ন (Focus Return) বাস্তবায়ন করা হয়েছে (WAI-ARIA Dialog Modal Pattern)। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
+
+
 
 
 

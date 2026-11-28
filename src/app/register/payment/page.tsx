@@ -3,7 +3,10 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, AlertCircle, CheckCircle2, Copy, Check, Smartphone, User, ArrowLeft, Crown, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ShieldCheck, AlertCircle, CheckCircle2, Copy, Check, Smartphone, User, ArrowLeft, Crown, Sparkles, QrCode, ExternalLink, Clock } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,9 +17,10 @@ import { Member } from "@/services/db";
 import { Skeleton } from "@/components/ui/skeleton";
 import { safeStorage } from "@/lib/safeStorage";
 import { authStore } from "@/services/authStore";
+import { memberBkashPaymentSchema, type MemberBkashPaymentInput } from "@/lib/validations/member";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
-import { toBanglaNums } from "@/lib/utils";
+import { toBanglaNums, cn } from "@/lib/utils";
 
 function PaymentForm() {
   const router = useRouter();
@@ -25,7 +29,6 @@ function PaymentForm() {
 
   const [member, setMember] = useState<Partial<Member> | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
 
   // Dynamic payment settings from Admin
@@ -37,10 +40,23 @@ function PaymentForm() {
     paymentInstructions: "",
   });
 
-  // Form states
-  const [senderNumber, setSenderNumber] = useState("");
-  const [transactionId, setTransactionId] = useState("");
-  const [copied, setCopied] = useState(false);
+  // React Hook Form with Zod validation
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<MemberBkashPaymentInput>({
+    resolver: zodResolver(memberBkashPaymentSchema),
+    defaultValues: {
+      senderNumber: "",
+      transactionId: "",
+    },
+  });
+
+  const [copiedNumber, setCopiedNumber] = useState(false);
+  const [copiedAmount, setCopiedAmount] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -67,8 +83,8 @@ function PaymentForm() {
         if (!isMounted) return;
         if (m) {
           setMember(m as Partial<Member>);
-          if (m.bkashSender) setSenderNumber(m.bkashSender);
-          if (m.bkashTxnId) setTransactionId(m.bkashTxnId);
+          if (m.bkashSender) setValue("senderNumber", m.bkashSender);
+          if (m.bkashTxnId) setValue("transactionId", m.bkashTxnId);
         } else if (cachedUser && (cachedUser.id === targetMemberId || !targetMemberId)) {
           setMember(cachedUser);
         } else {
@@ -93,43 +109,30 @@ function PaymentForm() {
     return () => {
       isMounted = false;
     };
-  }, [paramMemberId, router]);
+  }, [paramMemberId, router, setValue]);
 
   const handleCopyNumber = () => {
     navigator.clipboard.writeText(paymentSettings.bkashPersonal);
-    setCopied(true);
-    toast.success("কপি করা হয়েছে!");
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedNumber(true);
+    toast.success("বিকাশ নম্বর কপি করা হয়েছে!");
+    setTimeout(() => setCopiedNumber(false), 2000);
   };
 
-  const handleSubmitPayment = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleCopyAmount = (amt: string) => {
+    navigator.clipboard.writeText(amt);
+    setCopiedAmount(true);
+    toast.success("টাকার পরিমাণ কপি করা হয়েছে!");
+    setTimeout(() => setCopiedAmount(false), 2000);
+  };
 
-    // Validations
-    if (!senderNumber || !transactionId) {
-      toast.error("সবগুলো ঘর সঠিকভাবে পূরণ করুন।");
-      return;
-    }
-
-    const cleanSender = senderNumber.trim();
-    const bdPhoneRegex = /^(01)[3-9]\d{8}$/;
-    if (!bdPhoneRegex.test(cleanSender)) {
-      toast.error("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
-      return;
-    }
-
-    const cleanTxnId = transactionId.trim().toUpperCase();
-    if (cleanTxnId.length < 6 || cleanTxnId.length > 16) {
-      toast.error("সঠিক বিকাশ ট্রানজেকশন আইডি দিন।");
-      return;
-    }
-
+  const onSubmitPayment = async (data: MemberBkashPaymentInput) => {
     if (!member?.id) {
       toast.error("মেম্বার তথ্য পাওয়া যায়নি। অনুগ্রহ করে আবার নিবন্ধন করুন।");
       return;
     }
 
-    setIsSubmitting(true);
+    const cleanSender = data.senderNumber.trim();
+    const cleanTxnId = data.transactionId.trim().toUpperCase();
 
     try {
       const res = await submitBkashPaymentAction(member.id, cleanSender, cleanTxnId);
@@ -159,8 +162,6 @@ function PaymentForm() {
       }
     } catch {
       toast.error("সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।");
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -270,8 +271,11 @@ function PaymentForm() {
                 পেমেন্ট তথ্য সফলভাবে জমা হয়েছে!
               </h3>
               <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                আপনার পেমেন্ট তথ্য সফলভাবে গ্রহণ করা হয়েছে। অ্যাডমিন ভেরিফিকেশনের পর কার্ড সচল হবে।
+                আপনার বিকাশ পেমেন্ট তথ্য সফলভাবে গ্রহণ করা হয়েছে। অ্যাডমিন ভেরিফিকেশনের (১৫–৩০ মিনিট) মধ্যে প্রিমিয়াম কার্ড সক্রিয় হবে।
               </p>
+              <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-800 dark:text-amber-300 font-medium">
+                ⏳ ভেরিফিকেশন চলাকালীন আপনার ড্যাশবোর্ডে অস্থায়ী কার্ড দৃশ্যমান থাকবে।
+              </div>
               <p className="text-xs text-primary font-semibold">ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে...</p>
             </div>
           ) : (
@@ -334,71 +338,154 @@ function PaymentForm() {
               {/* Steps & Instructions */}
               <div className="space-y-4">
                 <div className="bg-[#e2125d]/5 border border-[#e2125d]/20 rounded-xl p-4 space-y-3">
-                  <h4 className="font-bold text-sm text-[#e2125d] font-heading flex items-center gap-1.5">
-                    ১. Send Money করুন
-                  </h4>
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-sm text-[#e2125d] font-heading flex items-center gap-1.5">
+                      ১. Send Money করুন (পার্সোনাল বিকাশ)
+                    </h4>
+                    <span className="text-[10px] font-bold text-[#e2125d] bg-[#e2125d]/10 px-2 py-0.5 rounded-md">
+                      ফি: {displayFee}
+                    </span>
+                  </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    নিচের বিকাশ নম্বরে ৳{toBanglaNums(Number(feeAmount))} Send Money করুন:
+                    আপনার বিকাশ অ্যাপ থেকে নিচের নম্বরে <strong>Send Money</strong> করুন। নম্বর বা কিউআর কোড স্ক্যান করে পাঠাতে পারেন:
                   </p>
                   
-                  {/* Dynamic bKash Personal Number */}
-                  <div className="flex items-center justify-between bg-white dark:bg-slate-900 border border-border p-2.5 rounded-xl shadow-xs">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[10px] text-muted-foreground font-semibold">
-                        বিকাশ পার্সোনাল নম্বর
-                      </span>
-                      <span className="font-mono font-extrabold text-sm text-secondary dark:text-white tracking-wide">
-                        {paymentSettings.bkashPersonal}
-                      </span>
+                  {/* Dynamic bKash Personal Number Card */}
+                  <div className="bg-white dark:bg-slate-900 border border-border p-3 rounded-xl shadow-xs space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-[10px] text-muted-foreground font-semibold">
+                          বিকাশ পার্সোনাল নম্বর (Send Money)
+                        </span>
+                        <span className="font-mono font-extrabold text-base text-secondary dark:text-white tracking-wide">
+                          {paymentSettings.bkashPersonal}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={handleCopyNumber}
+                          aria-label="Copy bKash number"
+                          className="h-8 px-2.5 text-xs font-bold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 gap-1 border-border"
+                        >
+                          {copiedNumber ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5 text-muted-foreground" />}
+                          <span>{copiedNumber ? "কপি হয়েছে" : "নম্বর কপি"}</span>
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-xs"
+                          onClick={() => setShowQrModal((prev) => !prev)}
+                          aria-label="Show QR Code"
+                          title="QR কোড দেখুন"
+                          className="h-8 w-8 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 text-[#e2125d]"
+                        >
+                          <QrCode className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-xs"
-                      onClick={handleCopyNumber}
-                      aria-label="Copy bKash number"
-                      className="cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800"
-                    >
-                      {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-muted-foreground" />}
-                    </Button>
+
+                    {/* QR Code view toggle */}
+                    {showQrModal && (
+                      <div className="pt-2 border-t border-border text-center space-y-2 animate-in fade-in duration-200">
+                        <div className="inline-block p-2 bg-white rounded-xl border border-slate-200 shadow-sm">
+                          {/* Generated QR Code via quick-chart / native SVG fallback */}
+                          <Image
+                            src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(paymentSettings.bkashPersonal)}`}
+                            alt="bKash Personal Number QR"
+                            width={140}
+                            height={140}
+                            unoptimized
+                            className="mx-auto rounded-lg"
+                          />
+                        </div>
+                        <p className="text-[11px] text-muted-foreground">
+                          বিকাশ অ্যাপের <strong>Send Money</strong> অপশন থেকে এই কিউআর স্ক্যান করুন
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Amount Quick-Copy Row */}
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-border">
+                      <div className="flex items-center gap-1.5 text-muted-foreground">
+                        <span>প্রদেয় ফি:</span>
+                        <span className="font-extrabold text-secondary dark:text-white font-mono text-sm">
+                          {displayFee}
+                        </span>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={() => handleCopyAmount(feeAmount)}
+                        className="h-7 text-[11px] font-semibold text-[#e2125d] hover:bg-[#e2125d]/10 cursor-pointer gap-1"
+                      >
+                        {copiedAmount ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                        <span>{copiedAmount ? "কপি হয়েছে" : "টাকা কপি"}</span>
+                      </Button>
+                    </div>
                   </div>
 
-                  <div className="flex justify-between items-center text-xs pt-1 border-t border-[#e2125d]/10">
-                    <span className="text-muted-foreground">প্রদেয় ফি:</span>
-                    <span className="font-extrabold text-secondary dark:text-white font-mono text-sm">
-                      {displayFee} <span className="text-[11px] font-normal text-muted-foreground">(বাৎসরিক)</span>
-                    </span>
+                  {/* 1-Click Open bKash App Deep-Link */}
+                  <div className="pt-1">
+                    <a
+                      href="bkash://"
+                      onClick={() => {
+                        // Fallback to bKash web/store if app is not installed or not handled
+                        setTimeout(() => {
+                          window.open("https://play.google.com/store/apps/details?id=com.bKash.customerapp", "_blank");
+                        }, 1200);
+                      }}
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "sm" }),
+                        "w-full bg-white dark:bg-slate-900 border-[#e2125d]/30 text-[#e2125d] hover:bg-[#e2125d]/10 font-bold text-xs gap-1.5 h-9"
+                      )}
+                    >
+                      <Smartphone className="h-3.5 w-3.5 text-[#e2125d]" />
+                      <span>১-ক্লিকে বিকাশ অ্যাপ ওপেন করুন</span>
+                      <ExternalLink className="h-3 w-3 ml-auto opacity-70" />
+                    </a>
                   </div>
 
                   {paymentSettings.paymentInstructions && (
-                    <p className="text-[11px] text-[#e2125d] bg-[#e2125d]/10 p-2 rounded-lg leading-relaxed font-medium">
+                    <p className="text-[11px] text-[#e2125d] bg-[#e2125d]/10 p-2.5 rounded-lg leading-relaxed font-medium">
                       {paymentSettings.paymentInstructions}
                     </p>
                   )}
                 </div>
 
                 {/* Form Input Section */}
-                <form onSubmit={handleSubmitPayment} className="space-y-4">
-                  <h4 className="font-bold text-sm text-secondary dark:text-white font-heading border-b border-border pb-1">
-                    ২. পেমেন্ট তথ্য প্রদান করুন
-                  </h4>
+                <form onSubmit={handleSubmit(onSubmitPayment)} className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-1">
+                    <h4 className="font-bold text-sm text-secondary dark:text-white font-heading">
+                      ২. পেমেন্ট তথ্য প্রদান করুন
+                    </h4>
+                    <span className="text-[10px] text-muted-foreground flex items-center gap-1 font-medium">
+                      <Clock className="h-3 w-3 text-amber-500" />
+                      ভেরিফিকেশন: ১৫–৩০ মিনিট
+                    </span>
+                  </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="bkash-sender-number"
                       className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1 cursor-pointer"
                     >
-                      যে নম্বর থেকে পাঠিয়েছেন
+                      যে বিকাশ নম্বর থেকে পাঠিয়েছেন
                     </label>
                     <Input
                       id="bkash-sender-number"
                       type="tel"
-                      required
-                      value={senderNumber}
-                      onChange={(e) => setSenderNumber(e.target.value.replace(/\D/g, ""))}
+                      {...register("senderNumber")}
+                      aria-invalid={Boolean(errors.senderNumber)}
                       placeholder="01XXXXXXXXX"
-                      className="border-border bg-background h-10 font-mono"
+                      className="border-border bg-background h-10 font-mono text-sm"
                     />
+                    {errors.senderNumber && (
+                      <p className="text-xs text-destructive">{errors.senderNumber.message}</p>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">
@@ -411,12 +498,14 @@ function PaymentForm() {
                     <Input
                       id="bkash-txn-id"
                       type="text"
-                      required
-                      value={transactionId}
-                      onChange={(e) => setTransactionId(e.target.value)}
+                      {...register("transactionId")}
+                      aria-invalid={Boolean(errors.transactionId)}
                       placeholder="যেমন: 9J7A6B..."
-                      className="border-border bg-background uppercase font-mono h-10"
+                      className="border-border bg-background uppercase font-mono h-10 text-sm"
                     />
+                    {errors.transactionId && (
+                      <p className="text-xs text-destructive">{errors.transactionId.message}</p>
+                    )}
                   </div>
 
                   <div className="space-y-2.5 pt-2">

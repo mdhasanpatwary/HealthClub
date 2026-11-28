@@ -140,18 +140,18 @@ export default async function Home() {
         sampleMember={sampleMember}
       />
 
-      {/* 2. STATS SECTION */}
-      <LandingStats
-        hospitalCount={hospitalCount}
-        diagnosticCount={diagnosticCount}
-        pharmacyCount={pharmacyCount}
-      />
-
-      {/* 2.5 EMERGENCY & HEALTHCARE SERVICES HUB */}
+      {/* 2. EMERGENCY & HEALTHCARE SERVICES HUB */}
       <LandingQuickServices
         doctorCount={doctorCount}
         bloodDonorCount={bloodDonorCount}
         ambulanceCount={ambulanceCount}
+      />
+
+      {/* 2.5 STATS SECTION */}
+      <LandingStats
+        hospitalCount={hospitalCount}
+        diagnosticCount={diagnosticCount}
+        pharmacyCount={pharmacyCount}
       />
 
       {/* 3. HOW IT WORKS SECTION */}

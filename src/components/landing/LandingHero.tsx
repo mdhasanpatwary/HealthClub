@@ -12,7 +12,7 @@ interface LandingHeroProps {
 
 export function LandingHero({ sampleMember }: LandingHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary-light/60 via-emerald-50/30 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background py-10 sm:py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-br from-primary-light/60 via-emerald-50/30 to-background dark:from-slate-950 dark:via-slate-900 dark:to-background py-8 sm:py-16 lg:py-24">
       {/* Background orbs (optimized for mobile paint & compositor performance) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10" aria-hidden="true">
         <div
@@ -44,7 +44,7 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
             </span>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary dark:text-white leading-[1.25] tracking-tight">
-              হেলথ ক্লাব ফেনী (Health Club Feni) — বিশেষজ্ঞ ডাক্তার, হাসপাতাল ও টেস্টে <span className="gradient-text">১০-৩০% বিশেষ ছাড়</span>
+              হেলথ ক্লাব ফেনী — ডাক্তার, হাসপাতাল ও টেস্টে <span className="gradient-text">১০-৩০% মেম্বার ছাড়</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">

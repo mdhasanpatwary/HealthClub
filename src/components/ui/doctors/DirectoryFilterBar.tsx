@@ -94,40 +94,40 @@ export function DirectoryFilterBar({
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Search Input & Today Toggle Card */}
-      <div className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 shadow-xs space-y-2.5 sm:space-y-3">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      <div className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 shadow-xs space-y-2 sm:space-y-2.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
           {/* Main Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" />
             <Input
               type="text"
               aria-label="ডাক্তারের নাম, লক্ষণ, রোগ, হাসপাতাল বা বিশেষজ্ঞতা দিয়ে খুঁজুন"
-              placeholder="ডাক্তারের নাম, বিশেষজ্ঞতা (মেডিসিন, গাইনী), লক্ষণ বা হাসপাতাল..."
+              placeholder="ডাক্তারের নাম, বিশেষজ্ঞতা (মেডিসিন, গাইনী), লক্ষণ..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="pl-12 pr-10 py-3 sm:py-5 text-sm sm:text-base rounded-2xl border-border/80 bg-background shadow-none focus-visible:ring-primary"
+              className="pl-10 sm:pl-12 pr-9 py-2.5 sm:py-4 text-xs sm:text-base rounded-xl sm:rounded-2xl border-border/80 bg-background shadow-none focus-visible:ring-primary h-10 sm:h-auto"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={onClearSearch}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1.5 rounded-full hover:bg-muted cursor-pointer transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-full hover:bg-muted cursor-pointer transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          {/* Quick Real-Time Chamber Availability Action Group (TODO-617) */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none shrink-0">
+          {/* Quick Real-Time Chamber Availability Action Group */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none shrink-0">
             {/* Real-time "Available Today" Switch Button */}
             <button
               type="button"
               onClick={onToggleAvailableToday}
               aria-pressed={isAvailableTodayOnly}
               title={`আজ (${todayNameBn}) ফেনীতে চেম্বার খোলা রয়েছে এমন ডাক্তারগণ`}
-              className={`flex items-center justify-center gap-2 px-3.5 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer h-9 sm:h-auto ${
                 isAvailableTodayOnly
                   ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-500/30"
                   : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
@@ -141,10 +141,10 @@ export function DirectoryFilterBar({
               ) : (
                 <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
               )}
-              <span>আজকে চেম্বার খোলা</span>
+              <span>আজ খোলা</span>
               {availableTodayCount > 0 && (
                 <span
-                  className={`text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold ${
+                  className={`text-[10px] sm:text-xs px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full font-bold ${
                     isAvailableTodayOnly
                       ? "bg-white/20 text-white"
                       : "bg-background text-muted-foreground border border-border/60"
@@ -155,24 +155,24 @@ export function DirectoryFilterBar({
               )}
             </button>
 
-            {/* Friday Specialist Quick Filter Tab (TODO-617) */}
+            {/* Friday Specialist Quick Filter Tab */}
             {onSelectDay && (
               <Link
                 href={isFridayPage || selectedDay === 5 ? "/consultants" : "/consultants/friday"}
                 prefetch={false}
                 aria-pressed={selectedDay === 5}
                 title="ফেনীতে শুক্রবার চেম্বারে বসা চিকিৎসক ও ঢাকা-চট্টগ্রামের ভিজিটিং প্রফেসর তালিকা"
-                className={`flex items-center justify-center gap-1.5 px-3.5 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer h-9 sm:h-auto ${
                   selectedDay === 5
                     ? "bg-primary text-white shadow-md ring-2 ring-primary/30"
                     : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                <span>শুক্রবার বিশেষজ্ঞ</span>
+                <span>শুক্রবার স্পেশাল</span>
                 {dayCounts && (dayCounts["5"] || 0) > 0 && (
                   <span
-                    className={`text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold ${
+                    className={`text-[10px] sm:text-xs px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full font-bold ${
                       selectedDay === 5
                         ? "bg-white/20 text-white"
                         : "bg-background text-muted-foreground border border-border/60"
