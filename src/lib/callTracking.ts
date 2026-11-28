@@ -55,6 +55,8 @@ export function trackCallClick(input: CallLogInput): void {
         doctor_id: payload.entityId || "",
         doctor_name: payload.entityName,
         phone: payload.phoneNumber,
+        channel: "call",
+        source_component: payload.sourceComponent || "call_tracking",
       });
     } else if (payload.entityType === "hospital" || payload.entityType === "diagnostic") {
       trackEvent("hospital_contact_click", {

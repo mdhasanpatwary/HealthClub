@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import crypto from "crypto";
 import withSerwistInit from "@serwist/next";
 
 const withSerwist = withSerwistInit({
@@ -230,6 +231,23 @@ const nextConfig: NextConfig = {
     ];
 
     const isProd = process.env.NODE_ENV === "production";
+    const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+    const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-T3YQYKGPY7";
+    const gaInitScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`;
+    const gaScriptHash = `'sha256-${crypto.createHash("sha256").update(gaInitScript).digest("base64")}'`;
+
+    const gtmDatalayerScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
+    const gtmDatalayerHash = `'sha256-${crypto.createHash("sha256").update(gtmDatalayerScript).digest("base64")}'`;
+
+    const gtmInitScript = gtmId
+      ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`
+      : "";
+    const gtmScriptHash = gtmInitScript
+      ? `'sha256-${crypto.createHash("sha256").update(gtmInitScript).digest("base64")}'`
+      : null;
+
+    const consentInitScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var sc=null;try{sc=localStorage.getItem('hc_cookie_consent');}catch(e){}if(sc==='granted'){gtag('consent','default',{'ad_storage':'granted','analytics_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});}else if(sc==='denied'){gtag('consent','default',{'ad_storage':'denied','analytics_storage':'granted','ad_user_data':'denied','ad_personalization':'denied'});}else{gtag('consent','default',{'ad_storage':'denied','analytics_storage':'granted','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});}`;
+    const consentScriptHash = `'sha256-${crypto.createHash("sha256").update(consentInitScript).digest("base64")}'`;
 
     // Robust Content-Security-Policy (CSP) mitigating XSS, code injection, and data exfiltration
     // Whitelists official infrastructure (Supabase, Vercel, Cloudflare, Google AdSense)
@@ -239,7 +257,10 @@ const nextConfig: NextConfig = {
       [
         "script-src 'self'",
         ...(!isProd ? ["'unsafe-eval'"] : []),
-        "'sha256-Q8ILUczbTMmw0IqVLhYM9ReNTaZAB+Ph8sMbOlxgh6w='",
+        gaScriptHash,
+        gtmDatalayerHash,
+        consentScriptHash,
+        ...(gtmScriptHash ? [gtmScriptHash] : []),
         "'sha256-u6MYGo/q9Qf22LL2fMBj4n5hzWNnwD1dK1nXzbNsVPM='",
         "'unsafe-inline'",
         "https://pagead2.googlesyndication.com",
@@ -260,7 +281,7 @@ const nextConfig: NextConfig = {
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://*.supabase.co https://uqtodphwiwzikmhsyiyc.supabase.co https://images.unsplash.com https://api.qrserver.com https://fenirdoctor.com https://www.fenirdoctor.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://*.adtrafficquality.google https://adtrafficquality.google",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vitals.vercel-insights.com https://*.vercel-insights.com https://pagead2.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://ep1.adtrafficquality.google https://*.adtrafficquality.google https://adtrafficquality.google https://cloudflareinsights.com https://api.qrserver.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-      "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google",
+      "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://adtrafficquality.google https://www.googletagmanager.com https://*.googletagmanager.com",
       "media-src 'self' https://*.supabase.co blob: data:",
       "worker-src 'self' blob:",
       "child-src 'self' blob:",

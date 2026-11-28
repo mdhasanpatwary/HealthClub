@@ -9,6 +9,7 @@ import { PaginatedResult } from "@/types/pagination";
 import { createMemberNotification } from "./memberNotificationActions";
 import { updateTag } from "next/cache";
 import { MEMBER_SELECT_FIELDS, mapPrismaMember } from "@/lib/memberFormat";
+import { sendServerPurchaseEvent } from "@/lib/analyticsServer";
 
 async function verifyRenewalAdmin(): Promise<boolean> {
   return Boolean(await assertAdminPermission("approve_renewals"));
@@ -92,12 +93,13 @@ export async function approveMemberRenewalAction(memberId: string): Promise<bool
   try {
     const member = await prisma.member.findUnique({
       where: { id: memberId },
-      select: { expiryDate: true, tier: true },
+      select: { expiryDate: true, tier: true, renewalBkashTxnId: true },
     });
 
     if (!member) return false;
 
     const isUpgrade = member.tier !== "premium";
+    const renewalTxnId = member.renewalBkashTxnId;
     const currentExpiry = new Date(member.expiryDate);
     const baseDate = currentExpiry < new Date() || isUpgrade ? new Date() : currentExpiry;
     const newExpiry = new Date(baseDate);
@@ -113,6 +115,17 @@ export async function approveMemberRenewalAction(memberId: string): Promise<bool
         tier: "premium",
         expiryDate: newExpiry,
       },
+    });
+
+    // Server-side revenue conversion tracking for renewal/upgrade approval
+    const purchaseTxnId = renewalTxnId || `renewal_${memberId}_${Date.now()}`;
+    void sendServerPurchaseEvent({
+      transactionId: purchaseTxnId,
+      memberId,
+      tier: isUpgrade ? "premium" : "renewal_premium",
+      value: 500,
+      currency: "BDT",
+      paymentType: "bkash",
     });
 
     // Post-commit side-effects: Isolate cache invalidation and notification

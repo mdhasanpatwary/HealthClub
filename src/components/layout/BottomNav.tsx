@@ -15,6 +15,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useMobileMenu } from "./MobileMenuContext";
+import { trackEvent } from "@/lib/analytics";
 
 const MemberCard = dynamic(() => import("@/components/ui/MemberCard"), { ssr: false });
 
@@ -68,6 +69,13 @@ export default function BottomNav() {
           <Link
             href="/"
             prefetch={false}
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_name: "bottom_nav_home",
+                cta_location: "bottom_nav",
+                destination_url: "/",
+              })
+            }
             aria-current={isActive("/") && !isCardActive && !isProfileActive ? "page" : undefined}
             className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isActive("/") && !isCardActive && !isProfileActive
@@ -90,6 +98,13 @@ export default function BottomNav() {
           <Link
             href="/partner-hospitals"
             prefetch={false}
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_name: "bottom_nav_hospitals",
+                cta_location: "bottom_nav",
+                destination_url: "/partner-hospitals",
+              })
+            }
             aria-current={isActive("/partner-hospitals") ? "page" : undefined}
             className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isActive("/partner-hospitals")
@@ -112,7 +127,14 @@ export default function BottomNav() {
           <Link
             href={getCardPath()}
             prefetch={false}
-            onClick={handleCardClick}
+            onClick={(e) => {
+              handleCardClick(e);
+              trackEvent("cta_click", {
+                cta_name: "bottom_nav_card",
+                cta_location: "bottom_nav",
+                destination_url: getCardPath(),
+              });
+            }}
             aria-label="ডিজিটাল কার্ড"
             className="flex flex-1 flex-col items-center justify-center min-h-[48px] -mt-4 touch-active group"
           >
@@ -141,6 +163,13 @@ export default function BottomNav() {
           <Link
             href={getProfilePath()}
             prefetch={false}
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_name: "bottom_nav_profile",
+                cta_location: "bottom_nav",
+                destination_url: getProfilePath(),
+              })
+            }
             aria-current={isProfileActive && !isCardActive ? "page" : undefined}
             className={`flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 touch-active transition-colors ${
               isProfileActive && !isCardActive

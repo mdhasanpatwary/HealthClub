@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
-import { getClientDeviceInfo, ClientDeviceInfo } from "@/lib/pwaTelemetry";
-import { recordPwaPromptAction, recordPwaInstallAction } from "@/app/actions/pwaActions";
+import { getClientDeviceInfo, recordPwaInstallOnce, ClientDeviceInfo } from "@/lib/pwaTelemetry";
+import { recordPwaPromptAction } from "@/app/actions/pwaActions";
 import { trackEvent } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
 
@@ -153,22 +153,8 @@ export function usePwaInstall(): UsePwaInstallReturn {
     if (typeof window === "undefined") return;
 
     const handleAppInstalled = () => {
-      try {
-        localStorage.setItem(INSTALLED_KEY, "true");
-      } catch {
-        // storage unavailable
-      }
       notifyInstalledSubscribers();
-
-      const info = getClientDeviceInfo();
-      if (info.deviceId) {
-        recordPwaInstallAction({
-          deviceId: info.deviceId,
-          platform: info.platform,
-          browser: info.browser,
-          deviceType: info.deviceType,
-        }).catch(() => {});
-      }
+      recordPwaInstallOnce();
     };
 
     window.addEventListener("appinstalled", handleAppInstalled);
@@ -194,19 +180,8 @@ export function usePwaInstall(): UsePwaInstallReturn {
       const choice = await promptToUse.userChoice;
 
       if (choice.outcome === "accepted") {
-        try {
-          localStorage.setItem(INSTALLED_KEY, "true");
-        } catch {}
         notifyInstalledSubscribers();
-        trackEvent("pwa_action", { action: "install_accepted" });
-        if (info.deviceId) {
-          recordPwaInstallAction({
-            deviceId: info.deviceId,
-            platform: info.platform,
-            browser: info.browser,
-            deviceType: info.deviceType,
-          }).catch(() => {});
-        }
+        recordPwaInstallOnce();
         return "accepted";
       } else {
         trackEvent("pwa_action", { action: "install_dismissed" });

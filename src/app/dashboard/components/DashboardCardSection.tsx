@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import MemberCard from "@/components/ui/MemberCard";
 import { Member } from "@/services/db";
+import { trackEvent } from "@/lib/analytics";
 
 interface DashboardCardSectionProps {
   user: Member;
@@ -53,6 +54,12 @@ export function DashboardCardSection({
                   prefetch={false}
                   href="/dashboard/print"
                   target="_blank"
+                  onClick={() =>
+                    trackEvent("member_card_download", {
+                      format: "print",
+                      tier: user.tier || "free",
+                    })
+                  }
                   className={cn(
                     buttonVariants({ variant: "outline", size: "default" }),
                     "w-full text-xs active:scale-[0.98] gap-1.5 cursor-pointer"
@@ -73,6 +80,13 @@ export function DashboardCardSection({
                   <Link
                     prefetch={false}
                     href="/dashboard/upgrade"
+                    onClick={() =>
+                      trackEvent("cta_click", {
+                        cta_name: "dashboard_upgrade_click",
+                        cta_location: "dashboard",
+                        destination_url: "/dashboard/upgrade",
+                      })
+                    }
                     className={cn(
                       buttonVariants({ variant: "outline", size: "sm" }),
                       "w-full text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border-amber-500/30 gap-1.5 cursor-pointer py-2"

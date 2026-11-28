@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
 import {
   getAllMedicineSlugs,
   getMedicineBySlug,
@@ -220,6 +221,12 @@ export default async function MedicineDetailPage({ params }: MedicinePageProps) 
   return (
     <article className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <JsonLd data={jsonLdData} />
+      <ContentEngagementTracker
+        contentType="medicine"
+        slug={medicine.slug}
+        title={medicine.brandNamesBn?.[0] || medicine.genericNameBn || medicine.genericNameEn}
+        category={medicine.category}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
         {/* Navigation Breadcrumb */}

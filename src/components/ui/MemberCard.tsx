@@ -1,8 +1,11 @@
+"use client";
+
 import { forwardRef } from "react";
 import Image from "next/image";
 import { Member } from "@/services/db";
 import { Star, ShieldCheck, User } from "lucide-react";
 import { SITE_URL } from "@/lib/siteConfig";
+import { trackEvent } from "@/lib/analytics";
 
 interface MemberCardProps {
   member: Member;
@@ -167,7 +170,15 @@ const MemberCard = forwardRef<HTMLDivElement, MemberCardProps>(function MemberCa
         </div>
 
         {/* QR Code Container */}
-        <div className="relative flex flex-col items-center gap-0.5 sm:gap-1 bg-white p-1 sm:p-1.5 rounded-xl border border-emerald-400/20 shadow-xl shrink-0 overflow-hidden print:p-[1mm] print:rounded-[1.8mm] print:shadow-none print:border-none">
+        <div
+          onClick={() => {
+            trackEvent("member_qr_view", {
+              source: "card_click",
+              tier: member?.tier || "free",
+            });
+          }}
+          className="relative flex flex-col items-center gap-0.5 sm:gap-1 bg-white p-1 sm:p-1.5 rounded-xl border border-emerald-400/20 shadow-xl shrink-0 overflow-hidden print:p-[1mm] print:rounded-[1.8mm] print:shadow-none print:border-none cursor-pointer"
+        >
           <Image
             src={qrCodeSrc}
             alt={`Health Club Membership QR Code for ${member.name} (${member.id})`}

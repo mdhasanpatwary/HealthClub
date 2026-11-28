@@ -5,8 +5,8 @@ import Image from "next/image";
 import { X, Download, Share2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { getClientDeviceInfo } from "@/lib/pwaTelemetry";
-import { recordPwaPromptAction, recordPwaInstallAction } from "@/app/actions/pwaActions";
+import { getClientDeviceInfo, recordPwaInstallOnce } from "@/lib/pwaTelemetry";
+import { recordPwaPromptAction } from "@/app/actions/pwaActions";
 import { trackEvent } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
 
@@ -192,22 +192,11 @@ export default function InstallAppBanner() {
     // Listener for when app is installed
     const handleAppInstalled = () => {
       isDismissedRef.current = true;
-      try {
-        localStorage.setItem(INSTALLED_KEY, "true");
-      } catch {}
       setIsVisible(false);
       deferredPromptRef.current = null;
       window.__pwaDeferredPrompt = null;
       setIsInstalling(false);
-      const info = getClientDeviceInfo();
-      if (info.deviceId) {
-        recordPwaInstallAction({
-          deviceId: info.deviceId,
-          platform: info.platform,
-          browser: info.browser,
-          deviceType: info.deviceType,
-        }).catch(() => {});
-      }
+      recordPwaInstallOnce();
     };
 
     window.addEventListener("hc:pwa-prompt-available", handlePromptReadyCustom);
@@ -259,19 +248,8 @@ export default function InstallAppBanner() {
         const choiceResult = await promptToUse.userChoice;
         if (choiceResult.outcome === "accepted") {
           isDismissedRef.current = true;
-          try {
-            localStorage.setItem(INSTALLED_KEY, "true");
-          } catch {}
           setIsVisible(false);
-          trackEvent("pwa_action", { action: "install_accepted" });
-          if (info.deviceId) {
-            recordPwaInstallAction({
-              deviceId: info.deviceId,
-              platform: info.platform,
-              browser: info.browser,
-              deviceType: info.deviceType,
-            }).catch(() => {});
-          }
+          recordPwaInstallOnce();
         } else {
           // If user dismissed the prompt dialog
           isDismissedRef.current = true;

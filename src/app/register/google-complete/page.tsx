@@ -29,6 +29,7 @@ import { authStore } from "@/services/authStore";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 import type { PendingGoogleUser } from "@/lib/googleAuth";
 
 const completeSchema = z.object({
@@ -105,11 +106,15 @@ function GoogleCompleteForm() {
       });
 
       if (!res.success || !res.member) {
-        toast.error(res.error || "রেজিস্ট্রেশন সম্পন্ন করা সম্ভব হয়নি। আবার চেষ্টা করুন।");
+        const errMsg = res.error || "রেজিস্ট্রেশন সম্পন্ন করা সম্ভব হয়নি। আবার চেষ্টা করুন।";
+        trackEvent("form_error", { form_name: "google_complete", error_message: errMsg });
+        toast.error(errMsg);
         return;
       }
 
       authStore.setCurrentUser(res.member);
+      trackEvent("sign_up", { method: "google", tier: data.tier, source: "google_oauth" });
+      trackEvent("membership_funnel", { step: "register_submit", tier: data.tier, source: "google_oauth" });
 
       if (res.member.tier === "premium" && res.member.status !== "active") {
         toast.success("অ্যাকাউন্ট তৈরি হয়েছে! মেম্বারশিপ সক্রিয় করতে পেমেন্ট সম্পন্ন করুন।");
@@ -119,6 +124,7 @@ function GoogleCompleteForm() {
         router.replace("/dashboard");
       }
     } catch {
+      trackEvent("form_error", { form_name: "google_complete", error_message: "server_error" });
       toast.error("সার্ভার ত্রুটি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
     }
   };

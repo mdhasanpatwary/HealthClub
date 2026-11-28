@@ -16,6 +16,7 @@ import {
 import { submitReviewAction } from "@/app/actions/reviewActions";
 import { Review } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const formSchema = z.object({
   rating: z.number().int().min(1, "অনুগ্রহ করে কমপক্ষে ১টি স্টার রেটিং নির্বাচন করুন").max(5),
@@ -59,6 +60,7 @@ function ReviewFormContent({
 
     const validation = formSchema.safeParse({ rating, comment: comment.trim() || undefined });
     if (!validation.success) {
+      trackEvent("form_error", { form_name: "partner_review", error_message: "validation_error" });
       const fieldErrors: { rating?: string; comment?: string } = {};
       for (const err of validation.error.issues) {
         if (err.path[0] === "rating") fieldErrors.rating = "অনুগ্রহ করে কমপক্ষে ১টি স্টার রেটিং নির্বাচন করুন";
@@ -77,13 +79,19 @@ function ReviewFormContent({
       });
 
       if (res.success) {
+        trackEvent("lead_form_submit", { form_name: "partner_review", status: "success", entity_id: partnerId, entity_name: partnerName });
         toast.success(res.message || "আপনার রিভিউ জমা হয়েছে। এডমিন অনুমোদনের পর প্রদর্শিত হবে।");
         onClose();
         onSuccess();
       } else {
-        toast.error(res.message || "রিভিউ জমা দিতে ব্যর্থ হয়েছে।");
+        const errMsg = res.message || "রিভিউ জমা দিতে ব্যর্থ হয়েছে।";
+        trackEvent("lead_form_submit", { form_name: "partner_review", status: "error", entity_id: partnerId, entity_name: partnerName });
+        trackEvent("form_error", { form_name: "partner_review", error_message: errMsg });
+        toast.error(errMsg);
       }
     } catch {
+      trackEvent("lead_form_submit", { form_name: "partner_review", status: "error", entity_id: partnerId, entity_name: partnerName });
+      trackEvent("form_error", { form_name: "partner_review", error_message: "server_error" });
       toast.error("সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
     } finally {
       setIsSubmitting(false);

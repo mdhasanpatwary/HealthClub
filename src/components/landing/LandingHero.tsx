@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Heart, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import MemberCard from "@/components/ui/MemberCard";
 import type { Member } from "@/services/db";
+import { trackEvent } from "@/lib/analytics";
 
 interface LandingHeroProps {
   sampleMember: Member;
@@ -56,6 +59,13 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
               <Link
                 prefetch={false}
                 href="/register?plan=free"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta_name: "get_free_card",
+                    cta_location: "hero",
+                    destination_url: "/register?plan=free",
+                  })
+                }
                 className={buttonVariants({
                   size: "xl",
                   className: "w-full sm:w-auto",
@@ -68,6 +78,13 @@ export function LandingHero({ sampleMember }: LandingHeroProps) {
               <Link
                 prefetch={false}
                 href="/partner-hospitals"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta_name: "view_partner_hospitals",
+                    cta_location: "hero",
+                    destination_url: "/partner-hospitals",
+                  })
+                }
                 className={cn(
                   buttonVariants({
                     variant: "outline",

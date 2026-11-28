@@ -30,6 +30,10 @@ const Analytics = dynamic(
   () => import("@vercel/analytics/react").then((m) => m.Analytics).catch(() => () => null),
   { ssr: false }
 );
+const CookieConsentBanner = dynamic(
+  () => import("@/components/common/CookieConsentBanner").catch(() => () => null),
+  { ssr: false }
+);
 
 /**
  * Defers PWA prompts, telemetry trackers, web vitals tracking, toaster, and analytics until
@@ -101,6 +105,7 @@ export default function DeferredClientComponents() {
       <PushNotificationPrompt />
       <WebVitalsTracker />
       <Toaster richColors position="top-right" />
+      <CookieConsentBanner />
       <Analytics />
     </SafeClientBoundary>
   );

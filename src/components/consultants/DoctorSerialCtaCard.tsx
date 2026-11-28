@@ -121,6 +121,8 @@ export function DoctorSerialCtaCard({
       specialty: doctor.specialty,
       hospital: doctor.chamberName,
       phone: isEnabled ? whatsapp : "whatsapp_concierge",
+      channel: "whatsapp",
+      source_component: "DoctorSerialCtaCard:whatsapp",
     });
     openDoctorSerialWhatsApp(conciergeOptions, isEnabled ? whatsapp : undefined);
   };

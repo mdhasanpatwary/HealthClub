@@ -19,6 +19,7 @@ import {
   Activity,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
+import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
@@ -115,6 +116,12 @@ export default async function SingleSymptomPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={jsonLdData} />
+      <ContentEngagementTracker
+        contentType="symptom"
+        slug={symptom.slug}
+        title={symptom.titleBn}
+        category={symptom.bodyPartBn}
+      />
 
       <main className="min-h-screen bg-background py-8 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">

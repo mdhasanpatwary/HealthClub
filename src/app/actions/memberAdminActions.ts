@@ -11,6 +11,7 @@ import { createAdminAction, ActionResult } from "@/lib/actionClient";
 import { updateTag } from "next/cache";
 import { ensureStorageUrl } from "@/services/storageService";
 import { broadcastAccountStatus } from "@/lib/realtimeEmitter";
+import { sendServerPurchaseEvent } from "@/lib/analyticsServer";
 
 async function verifyMemberAdmin(permission: "manage_members" | "approve_renewals" = "manage_members"): Promise<boolean> {
   const session = await getSessionUser();
@@ -249,7 +250,7 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
   try {
     const member = await prisma.member.findUnique({
       where: { id },
-      select: { id: true, joinedDate: true, status: true, tier: true, expiryDate: true },
+      select: { id: true, joinedDate: true, status: true, tier: true, expiryDate: true, bkashTxnId: true },
     });
     if (!member) return false;
 
@@ -281,6 +282,20 @@ export async function updateMemberStatusAction(id: string, status: Member["statu
     });
     invalidateMemberSessionCache(id);
     updateTag("admin-stats");
+
+    // Server-side revenue conversion tracking for newly activated premium memberships
+    if (status === "active" && member.status !== "active" && member.tier === "premium") {
+      const txnId = member.bkashTxnId || `reg_${member.id}_${Date.now()}`;
+      void sendServerPurchaseEvent({
+        transactionId: txnId,
+        memberId: member.id,
+        tier: "premium",
+        value: 500,
+        currency: "BDT",
+        paymentType: "bkash",
+      });
+    }
+
     return true;
   } catch (error) {
     logger.error("Error in updateMemberStatusAction:", error);
@@ -392,6 +407,19 @@ export async function updateMemberAction(
     });
     invalidateMemberSessionCache(id);
     updateTag("admin-stats");
+
+    // Server-side revenue conversion tracking if member was upgraded to premium
+    if (existing && existing.tier !== "premium" && member.tier === "premium") {
+      void sendServerPurchaseEvent({
+        transactionId: `admin_upgrade_${id}_${Date.now()}`,
+        memberId: id,
+        tier: "premium",
+        value: 500,
+        currency: "BDT",
+        paymentType: "bkash",
+      });
+    }
+
     return true;
   } catch (error) {
     logger.error("Error in updateMemberAction:", error);
@@ -404,7 +432,7 @@ export const updateMemberTierAction = createAdminAction(
   async (_ctx, id: string, targetTier: "free" | "premium"): Promise<ActionResult<{ success: true }>> => {
     const member = await prisma.member.findUnique({
       where: { id },
-      select: { id: true, joinedDate: true, status: true, tier: true },
+      select: { id: true, joinedDate: true, status: true, tier: true, bkashTxnId: true },
     });
     if (!member) {
       return { success: false, error: "মেম্বার খুঁজে পাওয়া যায়নি।" };
@@ -444,6 +472,20 @@ export const updateMemberTierAction = createAdminAction(
 
     invalidateMemberSessionCache(id);
     updateTag("admin-stats");
+
+    // Server-side revenue conversion tracking if member was upgraded to premium
+    if (targetTier === "premium" && member.tier !== "premium") {
+      const txnId = member.bkashTxnId || `upgrade_${member.id}_${Date.now()}`;
+      void sendServerPurchaseEvent({
+        transactionId: txnId,
+        memberId: member.id,
+        tier: "premium",
+        value: 500,
+        currency: "BDT",
+        paymentType: "bkash",
+      });
+    }
+
     return { success: true };
   },
   { permission: "manage_members" }

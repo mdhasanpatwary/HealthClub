@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
+import { DoctorProfileViewTracker } from "@/components/analytics/DoctorProfileViewTracker";
 import DoctorProfileView from "@/components/consultants/DoctorProfileView";
 import { getDoctorById, getDoctors, getRelatedDoctors } from "@/dal/doctorQueries";
 import {
@@ -205,6 +206,14 @@ export default async function DoctorDetailPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={jsonLdData} />
+      <DoctorProfileViewTracker
+        doctorId={doctor.id}
+        doctorName={doctor.name}
+        specialty={doctor.specialty}
+        hospital={doctor.chamberName}
+        upazila={doctor.upazila || "feni_sadar"}
+        isPartnerChamber={Boolean(doctor.partnerId)}
+      />
       <DoctorProfileView
         doctor={doctor}
         relatedDoctors={relatedDoctors}

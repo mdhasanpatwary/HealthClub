@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo, useRef, useCallback } from "react";
+import { useState, useMemo, useRef, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Doctor } from "@/services/db";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
+import { trackEvent } from "@/lib/analytics";
 import { useDirectoryFilters } from "@/hooks/useDirectoryFilters";
 import {
   enrichDoctorForDirectory,
@@ -315,6 +316,21 @@ export function useDoctorFilters({
   }, [doctorsWithUpazila, deferredSearchQuery, selectedDay, selectedDept, selectedUpazila, selectedChamber]);
 
   const displayedDoctors = getDisplayedItems(filteredDoctors);
+
+  // Telemetry: track debounced doctor search and filter interactions
+  useEffect(() => {
+    const trimmed = deferredSearchQuery.trim();
+    if (trimmed || selectedDept !== "all" || selectedUpazila !== "all") {
+      trackEvent("doctor_search", {
+        search_term: trimmed || undefined,
+        query: trimmed || undefined,
+        specialty: selectedDept !== "all" ? selectedDept : undefined,
+        upazila: selectedUpazila !== "all" ? selectedUpazila : undefined,
+        result_count: filteredDoctors.length,
+      });
+    }
+  }, [deferredSearchQuery, selectedDept, selectedUpazila, filteredDoctors.length]);
+
   const deptSeo = getDepartmentSeoConfig(selectedDept);
 
   const activeDeptLabel = useMemo(

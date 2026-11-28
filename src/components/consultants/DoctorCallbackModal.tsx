@@ -66,6 +66,8 @@ export function DoctorCallbackModal({
           specialty,
           hospital: chamberName,
           phone: "callback_lead_form",
+          channel: "callback",
+          source_component: "DoctorCallbackModal",
         });
       } else {
         toast.error(res.error || "অনুরোধ পাঠানো সম্ভব হয়নি।");

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BLOOD_GROUPS, UPAZILAS_FENI } from "@/data/emergencyData";
 import { registerBloodDonorAction } from "@/app/actions/emergencyActions";
+import { trackEvent } from "@/lib/analytics";
 import {
   bloodDonorRegistrationSchema,
   type BloodDonorFormValues,
@@ -55,15 +56,21 @@ export function BloodDonorRegisterDialog({ open, onOpenChange }: BloodDonorRegis
       });
 
       if (res.success) {
+        trackEvent("lead_form_submit", { form_name: "blood_donor", status: "success", entity_name: data.name.trim() });
         toast.success(
           "আপনার আবেদনটি সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করার পর ডিরেক্টরিতে প্রদর্শিত হবে।"
         );
         reset();
         onOpenChange(false);
       } else {
-        toast.error(res.message);
+        const errMsg = res.message || "আবেদনটি জমা দেওয়া সম্ভব হয়নি।";
+        trackEvent("lead_form_submit", { form_name: "blood_donor", status: "error", entity_name: data.name.trim() });
+        trackEvent("form_error", { form_name: "blood_donor", error_message: errMsg });
+        toast.error(errMsg);
       }
     } catch {
+      trackEvent("lead_form_submit", { form_name: "blood_donor", status: "error", entity_name: data.name.trim() });
+      trackEvent("form_error", { form_name: "blood_donor", error_message: "server_error" });
       toast.error("আবেদনটি জমা দেওয়া সম্ভব হয়নি।");
     }
   };

@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { isMalformedSlug } from "@/lib/slugValidation";
 import JsonLd from "@/components/seo/JsonLd";
+import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
 import {
   getRelatedBlogPostCardsAction,
   getAllBlogSlugsAction,
@@ -195,6 +196,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <>
       <JsonLd data={jsonLdData} />
+      <ContentEngagementTracker
+        contentType="blog"
+        slug={post.slug}
+        title={post.titleBn}
+        category={post.category}
+      />
       <BlogPostDetailView
         post={postWithReviewer}
         pageUrl={pageUrl}

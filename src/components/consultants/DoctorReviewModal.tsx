@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { submitDoctorReviewAction } from "@/app/actions/doctorReviewActions";
 import { toBanglaNums } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 interface DoctorReviewModalProps {
   isOpen: boolean;
@@ -53,14 +54,20 @@ export function DoctorReviewModal({
       });
 
       if (result.success) {
+        trackEvent("lead_form_submit", { form_name: "doctor_review", status: "success", entity_id: doctorId, entity_name: doctorName });
         toast.success(result.message);
         onOpenChange(false);
         setComment("");
         if (onSuccess) onSuccess();
       } else {
-        toast.error(result.message || "রিভিউ জমা দিতে সমস্যা হয়েছে।");
+        const errMsg = result.message || "রিভিউ জমা দিতে সমস্যা হয়েছে।";
+        trackEvent("lead_form_submit", { form_name: "doctor_review", status: "error", entity_id: doctorId, entity_name: doctorName });
+        trackEvent("form_error", { form_name: "doctor_review", error_message: errMsg });
+        toast.error(errMsg);
       }
     } catch {
+      trackEvent("lead_form_submit", { form_name: "doctor_review", status: "error", entity_id: doctorId, entity_name: doctorName });
+      trackEvent("form_error", { form_name: "doctor_review", error_message: "server_error" });
       toast.error("সার্ভার ত্রুটি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
     } finally {
       setIsSubmitting(false);

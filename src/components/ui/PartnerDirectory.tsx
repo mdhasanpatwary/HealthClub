@@ -15,6 +15,7 @@ import PartnerCard from "@/components/ui/PartnerCard";
 import { toast } from "sonner";
 import { transliterateBengaliToEnglish, PARTNER_HOSPITAL_ALIASES } from "@/lib/transliteration";
 import { useDirectoryFilters } from "@/hooks/useDirectoryFilters";
+import { trackEvent } from "@/lib/analytics";
 
 interface PartnerDirectoryProps {
   partners?: Partner[];
@@ -172,6 +173,20 @@ export default function PartnerDirectory({
 
   // Apply limit or pagination slice via unified helper
   const displayedPartners = getDisplayedItems(filteredPartners);
+
+  // Telemetry: track debounced hospital and diagnostic search/filter interactions
+  useEffect(() => {
+    const trimmed = deferredSearchQuery.trim();
+    if (trimmed || selectedCategory !== "all" || selectedUpazila !== "all") {
+      trackEvent("hospital_search", {
+        search_term: trimmed || undefined,
+        query: trimmed || undefined,
+        category: selectedCategory !== "all" ? selectedCategory : undefined,
+        upazila: selectedUpazila !== "all" ? selectedUpazila : undefined,
+        result_count: filteredPartners.length,
+      });
+    }
+  }, [deferredSearchQuery, selectedCategory, selectedUpazila, filteredPartners.length]);
 
   const categories = [
     { value: "all", label: "সব প্রতিষ্ঠান" },

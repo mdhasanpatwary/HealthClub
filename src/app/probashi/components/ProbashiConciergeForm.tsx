@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MessageCircle, Send, CheckCircle2, ShieldCheck, Loader2 } from "lucide-react";
 import { addProbashiRequestAction } from "@/app/actions/contactActions";
+import { trackEvent } from "@/lib/analytics";
 
 const probashiFormSchema = z.object({
   probashiName: z.string().min(2, "আপনার নাম লিখুন"),
@@ -138,6 +139,7 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
     try {
       const res = await addProbashiRequestAction(data);
       if (res.success) {
+        trackEvent("lead_form_submit", { form_name: "probashi", status: "success", entity_name: data.probashiName.trim() });
         setSubmittedData({
           probashiName: data.probashiName,
           probashiWhatsApp: data.probashiWhatsApp,
@@ -146,9 +148,14 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
         toast.success("আপনার অনুরোধটি সফলভাবে জমা হয়েছে!");
         reset();
       } else {
-        toast.error(res.error || "অনুরোধ জমা দিতে সমস্যা হয়েছে।");
+        const errMsg = res.error || "অনুরোধ জমা দিতে সমস্যা হয়েছে।";
+        trackEvent("lead_form_submit", { form_name: "probashi", status: "error", entity_name: data.probashiName.trim() });
+        trackEvent("form_error", { form_name: "probashi", error_message: errMsg });
+        toast.error(errMsg);
       }
     } catch {
+      trackEvent("lead_form_submit", { form_name: "probashi", status: "error", entity_name: data.probashiName.trim() });
+      trackEvent("form_error", { form_name: "probashi", error_message: "server_error" });
       toast.error("সার্ভারে সমস্যা হয়েছে। সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।");
     }
   };

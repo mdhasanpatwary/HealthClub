@@ -13,6 +13,7 @@ import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { loginMemberAction, getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import { memberLoginSchema, type MemberLoginInput } from "@/lib/validations/member";
 import { toast } from "sonner";
+import { trackEvent } from "@/lib/analytics";
 
 function LoginForm() {
   const router = useRouter();
@@ -79,6 +80,7 @@ function LoginForm() {
       const res = await loginMemberAction(data.identifier, data.password);
       if (res.success && res.member) {
         authStore.setCurrentUser(res.member);
+        trackEvent("login", { method: "credentials", role: "member" });
         toast.success("সফলভাবে লগইন করা হয়েছে!");
         router.push("/dashboard");
         return;
@@ -88,9 +90,11 @@ function LoginForm() {
           return;
         }
         const errMsg = res.message || res.error || "ভুল মোবাইল নম্বর/ইমেইল অথবা পাসওয়ার্ড। অনুগ্রহ করে আবার চেষ্টা করুন।";
+        trackEvent("form_error", { form_name: "member_login", error_message: errMsg });
         toast.error(errMsg);
       }
     } catch {
+      trackEvent("form_error", { form_name: "member_login", error_message: "server_error" });
       toast.error("সার্ভার ত্রুটি। অনুগ্রহ করে আবার চেষ্টা করুন।");
     }
   };

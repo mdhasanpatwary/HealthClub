@@ -15,6 +15,7 @@ import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import { getPartnerProfileAction } from "@/app/actions/partnerActions";
 import { getCurrentPartnerStaffSessionAction } from "@/app/actions/partnerStaffActions";
 import { subscribeToRealtimeHub } from "@/lib/realtimeHub";
+import { setAnalyticsUser, clearAnalyticsUser } from "@/lib/analytics";
 
 export interface SessionContextValue {
   user: Member | null;
@@ -165,6 +166,7 @@ export function SessionProvider({
     setStaffState(null);
     setIsImpersonating(false);
     setImpersonatorAdmin(null);
+    clearAnalyticsUser();
     await authStore.logout();
   }, []);
 
@@ -172,8 +174,39 @@ export function SessionProvider({
     setPartnerState(null);
     setStaffState(null);
     setIsImpersonating(false);
+    clearAnalyticsUser();
     await authStore.logoutPartner();
   }, []);
+
+  // Synchronize authenticated user_id and custom user properties in GA4 & dataLayer
+  useEffect(() => {
+    if (user?.id) {
+      setAnalyticsUser({
+        user_id: user.id,
+        member_tier: user.tier || "free",
+        upazila: user.address || "feni_sadar",
+        user_role: "member",
+        is_logged_in: true,
+      });
+    } else if (partner?.id) {
+      setAnalyticsUser({
+        user_id: partner.id,
+        member_tier: "partner",
+        upazila: partner.upazila || "feni_sadar",
+        user_role: "partner",
+        is_logged_in: true,
+      });
+    } else if (staff?.id) {
+      setAnalyticsUser({
+        user_id: staff.id,
+        member_tier: "staff",
+        user_role: "staff",
+        is_logged_in: true,
+      });
+    } else {
+      clearAnalyticsUser();
+    }
+  }, [user?.id, user?.tier, user?.address, partner?.id, partner?.upazila, staff?.id]);
 
   // Listen to external auth-change events
   useEffect(() => {

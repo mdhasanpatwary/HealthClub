@@ -19,6 +19,7 @@ import {
   saveOfflineMemberCard,
   getOfflineMemberCard,
 } from "@/lib/safeStorage";
+import { trackEvent } from "@/lib/analytics";
 
 function calculateExpiry(member: Member) {
   const isFreeTier = member.tier?.toLowerCase() !== "premium";
@@ -265,6 +266,11 @@ export function useMemberDashboard() {
       link.download = `health-club-card-${user?.id || "member"}.png`;
       link.href = dataUrl;
       link.click();
+
+      trackEvent("member_card_download", {
+        format: "png",
+        tier: user?.tier || "free",
+      });
 
       toast.dismiss(loadingToast);
       toast.success("কার্ড সফলভাবে ডাউনলোড হয়েছে!");

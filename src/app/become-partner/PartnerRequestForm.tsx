@@ -28,6 +28,7 @@ import { addPartnerRequestAction } from "@/app/actions/partnerActions";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 import { useFormAutoSave } from "@/hooks/useFormAutoSave";
+import { trackEvent } from "@/lib/analytics";
 
 interface PartnerRequestFormProps {
   hotline?: string;
@@ -91,19 +92,24 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
       });
 
       if (!result?.success) {
-        toast.error(result?.error || "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+        const errMsg = result?.error || "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+        trackEvent("lead_form_submit", { form_name: "become_partner", status: "error", entity_name: values.orgName.trim() });
+        trackEvent("form_error", { form_name: "become_partner", error_message: errMsg });
+        toast.error(errMsg);
         return;
       }
 
+      trackEvent("lead_form_submit", { form_name: "become_partner", status: "success", entity_name: values.orgName.trim() });
       setSubmittedOrgName(values.orgName.trim());
       setSubmitted(true);
       clearDraft();
       reset();
       toast.success("আবেদনটি সফলভাবে জমা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।");
     } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।"
-      );
+      const errMsg = error instanceof Error ? error.message : "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+      trackEvent("lead_form_submit", { form_name: "become_partner", status: "error", entity_name: values.orgName.trim() });
+      trackEvent("form_error", { form_name: "become_partner", error_message: errMsg });
+      toast.error(errMsg);
     }
   };
 

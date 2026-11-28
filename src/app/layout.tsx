@@ -169,6 +169,10 @@ export default async function RootLayout({
 
   const { notice, contact: contactSettings, callRouting } = await getCachedLayoutSettings();
 
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const gaMeasurementId =
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-T3YQYKGPY7";
+
   const rawHotline = contactSettings.hotline.replace(/[^0-9]/g, "");
   const formattedTel = `+880${rawHotline.replace(/^(880|88|0)/, "")}`;
   const rawWhatsapp = contactSettings.whatsapp.replace(/[^0-9]/g, "");
@@ -307,19 +311,58 @@ export default async function RootLayout({
     <html lang="bn" suppressHydrationWarning data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
       <head suppressHydrationWarning />
       <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
-        {/* Google Tag (gtag.js) - G-T3YQYKGPY7 (afterInteractive ensures early capture without blocking critical <head> CSS, fonts & LCP) */}
+        {/* Google Consent Mode v2 Default Signals (executed before tags fire) */}
         <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-T3YQYKGPY7"
-        />
-        <Script
-          id="google-tag-manager-init"
+          id="google-consent-mode-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T3YQYKGPY7');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var sc=null;try{sc=localStorage.getItem('hc_cookie_consent');}catch(e){}if(sc==='granted'){gtag('consent','default',{'ad_storage':'granted','analytics_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});}else if(sc==='denied'){gtag('consent','default',{'ad_storage':'denied','analytics_storage':'granted','ad_user_data':'denied','ad_personalization':'denied'});}else{gtag('consent','default',{'ad_storage':'denied','analytics_storage':'granted','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});}`,
           }}
         />
+        {gtmId ? (
+          <>
+            {/* Google Tag Manager (GTM) Container */}
+            <Script
+              id="google-tag-manager"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
+              }}
+            />
+            {/* gtag compatibility initialization for client-side trackEvent calls */}
+            <Script
+              id="gtag-datalayer-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
+              }}
+            />
+            <noscript>
+              <iframe
+                src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+                height="0"
+                width="0"
+                style={{ display: "none", visibility: "hidden" }}
+              />
+            </noscript>
+          </>
+        ) : (
+          <>
+            {/* Google Tag (gtag.js) - GA4 (afterInteractive ensures early capture without blocking critical <head> CSS, fonts & LCP) */}
+            <Script
+              id="google-tag-manager"
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+            />
+            <Script
+              id="google-tag-manager-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}');`,
+              }}
+            />
+          </>
+        )}
         {/* Google AdSense (Deferred with lazyOnload to protect mobile LCP, FCP and main-thread execution) */}
         <Script
           id="google-adsense"

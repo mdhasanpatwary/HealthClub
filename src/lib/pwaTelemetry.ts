@@ -1,11 +1,14 @@
 "use client";
 
-import { recordPwaSessionAction } from "@/app/actions/pwaActions";
+import { recordPwaSessionAction, recordPwaInstallAction } from "@/app/actions/pwaActions";
+import { trackEvent } from "@/lib/analytics";
 
 const DEVICE_ID_KEY = "hc_pwa_device_id";
 const SESSION_PINGED_KEY = "hc_pwa_session_pinged_at";
 const INSTALLED_FLAG_KEY = "hc_app_installed";
 const PWA_PING_THROTTLE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days throttle
+
+let hasRecordedInstallInSession = false;
 
 export interface ClientDeviceInfo {
   deviceId: string;
@@ -153,4 +156,53 @@ export async function sendPwaSessionPing(userId?: string): Promise<void> {
   } catch {
     // Fail silently so as not to interrupt user navigation
   }
+}
+
+/**
+ * Deduplicated PWA installation recorder.
+ * Ensures recordPwaInstallAction and trackEvent("pwa_action", { action: "install_accepted" })
+ * fire exactly once per installation across prompt acceptance, usePwaInstall, InstallAppBanner,
+ * and the window "appinstalled" event.
+ */
+export function recordPwaInstallOnce(userId?: string): boolean {
+  if (typeof window === "undefined") return false;
+  if (hasRecordedInstallInSession) return false;
+
+  try {
+    if (localStorage.getItem("hc_pwa_install_recorded") === "true") {
+      return false;
+    }
+  } catch {
+    // LocalStorage might be disabled or restricted
+  }
+
+  hasRecordedInstallInSession = true;
+
+  try {
+    localStorage.setItem(INSTALLED_FLAG_KEY, "true");
+    localStorage.setItem("hc_pwa_install_recorded", "true");
+  } catch {
+    // Storage unavailable
+  }
+
+  // 1. Dispatch analytics event once
+  try {
+    trackEvent("pwa_action", { action: "install_accepted" });
+  } catch {
+    // Analytics fallback
+  }
+
+  // 2. Persist install record to database once
+  const info = getClientDeviceInfo();
+  if (info.deviceId) {
+    recordPwaInstallAction({
+      deviceId: info.deviceId,
+      platform: info.platform,
+      browser: info.browser,
+      deviceType: info.deviceType,
+      userId,
+    }).catch(() => {});
+  }
+
+  return true;
 }

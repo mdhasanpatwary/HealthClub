@@ -3,6 +3,7 @@ import { isMalformedSlug } from "@/lib/slugValidation";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd from "@/components/seo/JsonLd";
+import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
 import {
   getHealthTipBySlugAction,
   getAllHealthTipsAction,
@@ -215,6 +216,12 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   return (
     <div className="bg-background min-h-screen pb-16">
       <JsonLd data={jsonLdData} />
+      <ContentEngagementTracker
+        contentType="health_tip"
+        slug={article.slug}
+        title={article.titleBn}
+        category={article.category}
+      />
 
       {/* Header Container */}
       <div className="border-b border-border/60 bg-muted/20 py-6 sm:py-10">

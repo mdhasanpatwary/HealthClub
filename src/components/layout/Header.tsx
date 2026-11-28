@@ -10,6 +10,7 @@ import dynamic from "next/dynamic";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { isAdminUser } from "@/lib/permissions";
+import { trackEvent } from "@/lib/analytics";
 
 import PublicHeaderNav from "./PublicHeaderNav";
 import { useMobileMenu } from "./MobileMenuContext";
@@ -158,6 +159,13 @@ export default function Header() {
                 <Link
                   prefetch={false}
                   href="/login"
+                  onClick={() =>
+                    trackEvent("cta_click", {
+                      cta_name: "header_login",
+                      cta_location: "header",
+                      destination_url: "/login",
+                    })
+                  }
                   className={buttonVariants({
                     variant: "ghost",
                     size: "sm",
@@ -169,6 +177,13 @@ export default function Header() {
                 <Link
                   prefetch={false}
                   href="/register?plan=free"
+                  onClick={() =>
+                    trackEvent("cta_click", {
+                      cta_name: "header_get_card",
+                      cta_location: "header",
+                      destination_url: "/register?plan=free",
+                    })
+                  }
                   className={buttonVariants({
                     size: "sm",
                     className: "rounded-xl font-bold shadow-xs",

@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { getClientDeviceInfo, sendPwaSessionPing } from "@/lib/pwaTelemetry";
-import { recordPwaInstallAction } from "@/app/actions/pwaActions";
+import { getClientDeviceInfo, sendPwaSessionPing, recordPwaInstallOnce } from "@/lib/pwaTelemetry";
 import { authStore } from "@/services/authStore";
-
-const INSTALLED_KEY = "hc_app_installed";
 
 export default function PwaTracker() {
   useEffect(() => {
@@ -21,26 +18,11 @@ export default function PwaTracker() {
 
     // 2. Global listener for native PWA installation event
     const handleAppInstalled = () => {
-      try {
-        localStorage.setItem(INSTALLED_KEY, "true");
-      } catch {
-        // storage disabled
-      }
-
       const currentUser = authStore.getCurrentUser();
       const currentPartner = authStore.getCurrentPartner();
       const activeUserId = currentUser?.id || currentPartner?.id || undefined;
 
-      const currentInfo = getClientDeviceInfo();
-      if (currentInfo.deviceId) {
-        recordPwaInstallAction({
-          deviceId: currentInfo.deviceId,
-          platform: currentInfo.platform,
-          browser: currentInfo.browser,
-          deviceType: currentInfo.deviceType,
-          userId: activeUserId,
-        }).catch(() => {});
-      }
+      recordPwaInstallOnce(activeUserId);
     };
 
     window.addEventListener("appinstalled", handleAppInstalled);

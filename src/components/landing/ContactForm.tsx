@@ -20,6 +20,7 @@ import {
 import { toBanglaNums } from "@/lib/utils";
 import { toast } from "sonner";
 import { getWhatsAppUniversalUrl, handleWhatsAppClick } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 
 interface ContactFormProps {
   initialSettings?: PublicContactSettings;
@@ -93,13 +94,19 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
     try {
       const res = await addContactMessageAction(data);
       if (res.success) {
+        trackEvent("lead_form_submit", { form_name: "contact", status: "success", entity_name: data.name.trim() });
         setSubmitted(true);
         reset();
         toast.success("আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে!");
       } else {
-        toast.error(res.error || "বার্তা পাঠাতে ব্যর্থ হয়েছে।");
+        const errMsg = res.error || "বার্তা পাঠাতে ব্যর্থ হয়েছে।";
+        trackEvent("lead_form_submit", { form_name: "contact", status: "error", entity_name: data.name.trim() });
+        trackEvent("form_error", { form_name: "contact", error_message: errMsg });
+        toast.error(errMsg);
       }
     } catch {
+      trackEvent("lead_form_submit", { form_name: "contact", status: "error", entity_name: data.name.trim() });
+      trackEvent("form_error", { form_name: "contact", error_message: "server_error" });
       toast.error("একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
     }
   };

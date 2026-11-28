@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Smartphone, User, ArrowLeft, Crown } from "lucide-react";
@@ -29,6 +29,7 @@ function PaymentForm() {
   const [loading, setLoading] = useState(true);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [isSwitchingFree, setIsSwitchingFree] = useState(false);
+  const trackedCheckoutRef = useRef(false);
 
   // Dynamic payment settings from Admin
   const [paymentSettings, setPaymentSettings] = useState<PublicPaymentSettings>({
@@ -64,8 +65,26 @@ function PaymentForm() {
         if (!isMounted) return;
         if (m) {
           setMember(m as Partial<Member>);
+          if (!trackedCheckoutRef.current) {
+            trackedCheckoutRef.current = true;
+            trackEvent("begin_checkout", {
+              tier: (m as Partial<Member>).tier || "premium",
+              value: 500,
+              currency: "BDT",
+              source: "payment_page",
+            });
+          }
         } else if (cachedUser && (cachedUser.id === targetMemberId || !targetMemberId)) {
           setMember(cachedUser);
+          if (!trackedCheckoutRef.current) {
+            trackedCheckoutRef.current = true;
+            trackEvent("begin_checkout", {
+              tier: cachedUser.tier || "premium",
+              value: 500,
+              currency: "BDT",
+              source: "payment_page",
+            });
+          }
         } else {
           toast.error("পেমেন্ট করতে অনুগ্রহ করে লগইন করুন অথবা পুনরায় নিবন্ধন করুন।");
           router.replace("/login");
@@ -123,9 +142,17 @@ function PaymentForm() {
           router.push("/dashboard");
         }, 1500);
       } else {
+        trackEvent("form_error", {
+          form_name: "member_payment",
+          error_message: res.error || "পেমেন্ট তথ্য ভেরিফিকেশন ব্যর্থ",
+        });
         toast.error(res.error || "সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।");
       }
     } catch {
+      trackEvent("form_error", {
+        form_name: "member_payment",
+        error_message: "সার্ভারে সমস্যা হয়েছে",
+      });
       toast.error("সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।");
     }
   };
