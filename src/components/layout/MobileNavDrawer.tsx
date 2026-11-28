@@ -256,8 +256,8 @@ export default function MobileNavDrawer({
                       href="/dashboard"
                       onClick={() => {
                         onClose();
-                        if (pathname === "/dashboard" && typeof window !== "undefined") {
-                          window.dispatchEvent(new CustomEvent("switch-dashboard-tab", { detail: "history" }));
+                        if (pathname === "/dashboard") {
+                          router.replace("/dashboard");
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }
                       }}
@@ -274,8 +274,8 @@ export default function MobileNavDrawer({
                       href="/dashboard?tab=profile"
                       onClick={() => {
                         onClose();
-                        if (pathname === "/dashboard" && typeof window !== "undefined") {
-                          window.dispatchEvent(new CustomEvent("switch-dashboard-tab", { detail: "profile" }));
+                        if (pathname === "/dashboard") {
+                          router.replace("/dashboard?tab=profile");
                         }
                       }}
                       className={buttonVariants({

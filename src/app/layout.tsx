@@ -11,6 +11,7 @@ import { getCachedLayoutSettings } from "@/app/actions/systemSettingsActions";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { CallRoutingProvider } from "@/context/CallRoutingContext";
 import { SessionProvider } from "@/components/auth/SessionProvider";
+import { MobileMenuProvider } from "@/components/layout/MobileMenuContext";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 
@@ -374,14 +375,16 @@ export default async function RootLayout({
         <ThemeProvider initialTheme={theme}>
           <CallRoutingProvider initialRouting={callRouting}>
             <SessionProvider>
-              <GlobalNoticeBanner notice={notice} />
-              <Header />
-              <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
-                {children}
-              </main>
-              <Footer />
-              <BottomNav />
-              <DeferredClientComponents />
+              <MobileMenuProvider>
+                <GlobalNoticeBanner notice={notice} />
+                <Header />
+                <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-hidden">
+                  {children}
+                </main>
+                <Footer />
+                <BottomNav />
+                <DeferredClientComponents />
+              </MobileMenuProvider>
             </SessionProvider>
           </CallRoutingProvider>
         </ThemeProvider>

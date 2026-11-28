@@ -12,6 +12,7 @@ import { useTheme } from "@/components/layout/ThemeProvider";
 import { isAdminUser } from "@/lib/permissions";
 
 import PublicHeaderNav from "./PublicHeaderNav";
+import { useMobileMenu } from "./MobileMenuContext";
 const UserDropdown = dynamic(() => import("./UserDropdown"), { ssr: false });
 const PartnerDropdown = dynamic(() => import("./PartnerDropdown"), { ssr: false });
 const AdminHeaderNav = dynamic(() => import("./AdminHeaderNav"), { ssr: false });
@@ -29,8 +30,8 @@ const MemberNotificationBell = dynamic(
 );
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { user, partner, logout } = useSession();
+  const { isOpen, closeMenu, toggleMenu } = useMobileMenu();
+  const { user, partner } = useSession();
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
@@ -38,7 +39,7 @@ export default function Header() {
   const isAdminMode = pathname.startsWith("/admin");
   const isAdmin = isAdminUser(user);
 
-  // Global UI event listeners (scroll detection, mobile menu drawer trigger)
+  // Global UI event listeners (scroll detection)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -52,36 +53,14 @@ export default function Header() {
       }
     };
 
-    const handleOpenMenu = () => setIsOpen(true);
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("open-mobile-menu", handleOpenMenu);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("open-mobile-menu", handleOpenMenu);
     };
   }, []);
 
-  // Account termination listener (strictly scoped to active user)
-  useEffect(() => {
-    const handleAccountTerminated = async (e: Event) => {
-      const customEvent = e as CustomEvent<{ memberId: string; status: string }>;
-      if (customEvent.detail?.memberId && user && customEvent.detail.memberId === user.id) {
-        await logout();
-        const { toast } = await import("sonner");
-        toast.error("আপনার অ্যাকাউন্টটি আর সক্রিয় নেই অথবা মুছে ফেলা হয়েছে।");
-        window.location.href = "/login";
-      }
-    };
-
-    window.addEventListener("hc-account-terminated", handleAccountTerminated);
-    return () => {
-      window.removeEventListener("hc-account-terminated", handleAccountTerminated);
-    };
-  }, [user, logout]);
-
-  // 3. Body scroll lock effect when mobile drawer is open
+  // Body scroll lock effect when mobile drawer is open
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = "hidden";
@@ -106,7 +85,7 @@ export default function Header() {
             href={isAdminMode ? "/admin" : "/"}
             prefetch={false}
             className="flex items-center space-x-2 group shrink-0"
-            onClick={() => setIsOpen(false)}
+            onClick={closeMenu}
           >
             <div className="relative shrink-0">
               <Image
@@ -213,7 +192,7 @@ export default function Header() {
               </div>
             )}
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={toggleMenu}
               className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30 transition-colors"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
@@ -241,7 +220,7 @@ export default function Header() {
       {isOpen && (
         <MobileNavDrawer
           isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
+          onClose={closeMenu}
           user={user}
           partner={partner}
         />

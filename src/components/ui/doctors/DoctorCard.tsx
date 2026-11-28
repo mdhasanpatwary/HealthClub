@@ -1,5 +1,6 @@
 "use client";
 
+import React, { memo } from "react";
 import Link from "next/link";
 import { Building2, ChevronRight, Star } from "lucide-react";
 import { SpriteIcon } from "@/components/ui/IconSprite";
@@ -19,7 +20,7 @@ interface DoctorCardProps {
   onSerialClick: (doc: Doctor) => void;
 }
 
-export function DoctorCard({
+function DoctorCardComponent({
   doctor: doc,
   onSerialClick,
 }: DoctorCardProps) {
@@ -173,3 +174,5 @@ export function DoctorCard({
     </Card>
   );
 }
+
+export const DoctorCard = memo(DoctorCardComponent);

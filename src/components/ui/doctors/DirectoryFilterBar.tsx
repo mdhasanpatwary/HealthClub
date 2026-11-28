@@ -1,77 +1,48 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { Search, X, Sparkles, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
-  DEPARTMENTS,
   POPULAR_SYMPTOM_CHIPS,
   PopularSymptomChip,
 } from "@/components/consultants/consultantData";
 import { getUpazilaLabel } from "@/data/feniLocations";
-import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 import { toBanglaNums } from "@/lib/utils";
-import { DoctorDayFilter, getDoctorDayFilterLabel } from "@/lib/dateUtils";
+import { getDoctorDayFilterLabel } from "@/lib/dateUtils";
+import { FilterChip } from "@/components/ui/FilterChip";
 import { AllDepartmentsModal } from "./AllDepartmentsModal";
 import { UnifiedFilterTabs } from "./UnifiedFilterTabs";
+import { useDoctorDirectory } from "./DoctorDirectoryContext";
 
-interface DirectoryFilterBarProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-  onClearSearch: () => void;
-  isAvailableTodayOnly: boolean;
-  onToggleAvailableToday: () => void;
-  availableTodayCount: number;
-  todayNameBn: string;
-  selectedDept: string;
-  onDeptChange?: (deptId: string) => void;
-  departmentCounts: Record<string, number>;
-  selectedUpazila: string;
-  onUpazilaChange: (upzId: string) => void;
-  upazilaCounts: Record<string, number>;
-  selectedChamber: string;
-  onSelectChamber: (chamberId: string) => void;
-  selectedDay?: DoctorDayFilter;
-  onSelectDay?: (day: DoctorDayFilter) => void;
-  dayCounts?: Record<string, number>;
-  todayDayIndex?: number;
-  totalFilteredCount: number;
-  totalDoctorsCount?: number;
-  onResetAll: () => void;
-  isDepartmentPage?: boolean;
-  isLocationPage?: boolean;
-  isFridayPage?: boolean;
+export interface DirectoryFilterBarProps {
+  className?: string;
 }
 
-export function DirectoryFilterBar({
-  searchQuery,
-  onSearchChange,
-  onClearSearch,
-  isAvailableTodayOnly,
-  onToggleAvailableToday,
-  availableTodayCount,
-  todayNameBn,
-  selectedDept,
-  departmentCounts,
-  selectedUpazila,
-  onUpazilaChange,
-  upazilaCounts,
-  selectedChamber,
-  onSelectChamber,
-  selectedDay,
-  onSelectDay,
-  dayCounts,
-  todayDayIndex,
-  totalFilteredCount,
-  onResetAll,
-  isDepartmentPage = false,
-  isFridayPage = false,
-}: DirectoryFilterBarProps) {
+export function DirectoryFilterBar({ className = "" }: DirectoryFilterBarProps = {}) {
+  const {
+    searchQuery,
+    onSearchChange,
+    onClearSearch,
+    selectedDay,
+    onSelectDay,
+    onToggleAvailableToday,
+    availableTodayCount,
+    todayNameBn,
+    dayCounts,
+    selectedDept,
+    selectedUpazila,
+    selectedChamber,
+    onSelectChamber,
+    totalFilteredCount,
+    onResetAll,
+    isFridayPage,
+    activeDeptLabel,
+    activeChamberLabel,
+  } = useDoctorDirectory();
+
   const [isDeptModalOpen, setIsDeptModalOpen] = useState(false);
-  const [activeFilterTab, setActiveFilterTab] = useState<"dept" | "upazila" | "day">(
-    isDepartmentPage ? "upazila" : "dept"
-  );
+  const isAvailableTodayOnly = selectedDay === "today";
 
   // Check if any filter is active
   const hasActiveFilters =
@@ -81,18 +52,8 @@ export function DirectoryFilterBar({
     selectedUpazila !== "all" ||
     selectedChamber !== "all";
 
-  // Label resolvers
-  const activeDeptObj = useMemo(
-    () => DEPARTMENTS.find((d) => d.id === selectedDept),
-    [selectedDept]
-  );
-  const activeHospitalObj = useMemo(
-    () => FENI_HOSPITALS_DIRECTORY.find((h) => h.id === selectedChamber),
-    [selectedChamber]
-  );
-
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div className={`space-y-3 sm:space-y-4 ${className}`}>
       {/* Search Input & Today Toggle Card */}
       <div className="bg-card border border-border/80 rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 shadow-xs space-y-2 sm:space-y-2.5">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
@@ -121,68 +82,36 @@ export function DirectoryFilterBar({
 
           {/* Quick Real-Time Chamber Availability Action Group */}
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none shrink-0">
-            {/* Real-time "Available Today" Switch Button */}
-            <button
-              type="button"
+            {/* Real-time "Available Today" Filter Chip */}
+            <FilterChip
+              label="আজ খোলা"
+              active={isAvailableTodayOnly}
+              count={availableTodayCount}
               onClick={onToggleAvailableToday}
-              aria-pressed={isAvailableTodayOnly}
               title={`আজ (${todayNameBn}) ফেনীতে চেম্বার খোলা রয়েছে এমন ডাক্তারগণ`}
-              className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer h-9 sm:h-auto ${
-                isAvailableTodayOnly
-                  ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-500/30"
-                  : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
-              }`}
-            >
-              {isAvailableTodayOnly ? (
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-                </span>
-              ) : (
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
-              )}
-              <span>আজ খোলা</span>
-              {availableTodayCount > 0 && (
-                <span
-                  className={`text-[10px] sm:text-xs px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full font-bold ${
-                    isAvailableTodayOnly
-                      ? "bg-white/20 text-white"
-                      : "bg-background text-muted-foreground border border-border/60"
-                  }`}
-                >
-                  {toBanglaNums(availableTodayCount)}
-                </span>
-              )}
-            </button>
-
-            {/* Friday Specialist Quick Filter Tab */}
-            {onSelectDay && (
-              <Link
-                href={isFridayPage || selectedDay === 5 ? "/consultants" : "/consultants/friday"}
-                prefetch={false}
-                aria-pressed={selectedDay === 5}
-                title="ফেনীতে শুক্রবার চেম্বারে বসা চিকিৎসক ও ঢাকা-চট্টগ্রামের ভিজিটিং প্রফেসর তালিকা"
-                className={`flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer h-9 sm:h-auto ${
-                  selectedDay === 5
-                    ? "bg-primary text-white shadow-md ring-2 ring-primary/30"
-                    : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/70"
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                <span>শুক্রবার স্পেশাল</span>
-                {dayCounts && (dayCounts["5"] || 0) > 0 && (
-                  <span
-                    className={`text-[10px] sm:text-xs px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full font-bold ${
-                      selectedDay === 5
-                        ? "bg-white/20 text-white"
-                        : "bg-background text-muted-foreground border border-border/60"
-                    }`}
-                  >
-                    {toBanglaNums(dayCounts["5"])}
+              badge={
+                isAvailableTodayOnly ? (
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
                   </span>
-                )}
-              </Link>
-            )}
+                ) : (
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+                )
+              }
+              className="h-9 sm:h-auto"
+            />
+
+            {/* Friday Specialist Quick Filter Chip */}
+            <FilterChip
+              label="শুক্রবার স্পেশাল"
+              active={selectedDay === 5}
+              count={dayCounts ? dayCounts["5"] : undefined}
+              href={isFridayPage || selectedDay === 5 ? "/consultants" : "/consultants/friday"}
+              icon={Sparkles}
+              title="ফেনীতে শুক্রবার চেম্বারে বসা চিকিৎসক ও ঢাকা-চট্টগ্রামের ভিজিটিং প্রফেসর তালিকা"
+              className="h-9 sm:h-auto"
+            />
           </div>
         </div>
 
@@ -195,40 +124,20 @@ export function DirectoryFilterBar({
           {POPULAR_SYMPTOM_CHIPS.slice(0, 6).map((chip: PopularSymptomChip) => {
             const isActive = searchQuery.toLowerCase().includes(chip.searchTerm.toLowerCase());
             return (
-              <button
+              <FilterChip
                 key={chip.id}
-                type="button"
+                size="sm"
+                label={chip.labelBn}
+                active={isActive}
                 onClick={() => (isActive ? onClearSearch() : onSearchChange(chip.searchTerm))}
-                className={`text-[11px] sm:text-xs px-2.5 py-1 rounded-xl font-medium transition-colors shrink-0 cursor-pointer ${
-                  isActive
-                    ? "bg-primary text-white font-bold"
-                    : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/50"
-                }`}
-              >
-                {chip.labelBn}
-              </button>
+              />
             );
           })}
         </div>
       </div>
 
       {/* Unified Tabbed Filter Hub (বিভাগ, এলাকা ও চেম্বার দিন - Single Sleek Compact Bar) */}
-      <UnifiedFilterTabs
-        activeFilterTab={activeFilterTab}
-        setActiveFilterTab={setActiveFilterTab}
-        isDepartmentPage={isDepartmentPage}
-        selectedDept={selectedDept}
-        departmentCounts={departmentCounts}
-        selectedUpazila={selectedUpazila}
-        onUpazilaChange={onUpazilaChange}
-        upazilaCounts={upazilaCounts}
-        selectedDay={selectedDay}
-        onSelectDay={onSelectDay}
-        dayCounts={dayCounts}
-        todayDayIndex={todayDayIndex}
-        isFridayPage={isFridayPage}
-        onOpenDeptModal={() => setIsDeptModalOpen(true)}
-      />
+      <UnifiedFilterTabs onOpenDeptModal={() => setIsDeptModalOpen(true)} />
 
       {/* Active Filters Summary & Results Counter */}
       <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-1 text-xs">
@@ -239,96 +148,62 @@ export function DirectoryFilterBar({
 
           {/* Active Filter Dismiss Chips */}
           {searchQuery && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
-              <span>{`অনুসন্ধান: "${searchQuery}"`}</span>
-              <button
-                type="button"
-                onClick={onClearSearch}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear search term"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </span>
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label={`অনুসন্ধান: "${searchQuery}"`}
+              onDismiss={onClearSearch}
+              className="rounded-full bg-primary/10 text-primary border-primary/20"
+            />
           )}
 
-          {selectedDay !== undefined && onSelectDay && selectedDay !== "all" ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold">
-              <span>{`দিন: ${getDoctorDayFilterLabel(selectedDay, todayNameBn)}`}</span>
-              {isFridayPage ? (
-                <Link
-                  href="/consultants"
-                  prefetch={false}
-                  className="hover:text-foreground cursor-pointer"
-                  aria-label="Clear day filter"
-                >
-                  <X className="h-3 w-3" />
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onSelectDay("all")}
-                  className="hover:text-foreground cursor-pointer"
-                  aria-label="Clear day filter"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              )}
-            </span>
+          {selectedDay !== undefined && selectedDay !== "all" ? (
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label={`দিন: ${getDoctorDayFilterLabel(selectedDay, todayNameBn)}`}
+              onDismiss={isFridayPage ? undefined : () => onSelectDay("all")}
+              href={isFridayPage ? "/consultants" : undefined}
+              className="rounded-full bg-primary/10 text-primary border-primary/20"
+            />
           ) : isAvailableTodayOnly ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold">
-              <span>আজ চেম্বার খোলা</span>
-              <button
-                type="button"
-                onClick={onToggleAvailableToday}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear today filter"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </span>
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label="আজ চেম্বার খোলা"
+              onDismiss={onToggleAvailableToday}
+              className="rounded-full bg-primary/10 text-primary border-primary/20"
+            />
           ) : null}
 
-          {selectedDept !== "all" && activeDeptObj && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary dark:text-white border border-secondary/20 font-semibold">
-              <span>{`বিভাগ: ${activeDeptObj.labelBn}`}</span>
-              <Link
-                href="/consultants"
-                prefetch={false}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear department filter"
-              >
-                <X className="h-3 w-3" />
-              </Link>
-            </span>
+          {selectedDept !== "all" && activeDeptLabel && (
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label={`বিভাগ: ${activeDeptLabel}`}
+              href="/consultants"
+              className="rounded-full bg-secondary/10 text-secondary dark:text-white border-secondary/20"
+            />
           )}
 
           {selectedUpazila !== "all" && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
-              <span>{`এলাকা: ${getUpazilaLabel(selectedUpazila)}`}</span>
-              <Link
-                href="/consultants"
-                prefetch={false}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear upazila filter"
-              >
-                <X className="h-3 w-3" />
-              </Link>
-            </span>
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label={`এলাকা: ${getUpazilaLabel(selectedUpazila)}`}
+              href="/consultants"
+              className="rounded-full bg-primary/10 text-primary border-primary/20"
+            />
           )}
 
-          {selectedChamber !== "all" && activeHospitalObj && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
-              <span>{`চেম্বার: ${activeHospitalObj.shortNameBn}`}</span>
-              <button
-                type="button"
-                onClick={() => onSelectChamber("all")}
-                className="hover:text-foreground cursor-pointer"
-                aria-label="Clear chamber filter"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </span>
+          {selectedChamber !== "all" && activeChamberLabel && (
+            <FilterChip
+              size="sm"
+              variant="outline"
+              label={`চেম্বার: ${activeChamberLabel}`}
+              onDismiss={() => onSelectChamber("all")}
+              className="rounded-full bg-primary/10 text-primary border-primary/20"
+            />
           )}
         </div>
 
@@ -336,7 +211,7 @@ export function DirectoryFilterBar({
           <button
             type="button"
             onClick={onResetAll}
-            className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-destructive hover:underline cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             <span>সকল ফিল্টার মুছুন</span>
@@ -348,8 +223,6 @@ export function DirectoryFilterBar({
       <AllDepartmentsModal
         isOpen={isDeptModalOpen}
         onClose={() => setIsDeptModalOpen(false)}
-        selectedDept={selectedDept}
-        departmentCounts={departmentCounts}
       />
     </div>
   );

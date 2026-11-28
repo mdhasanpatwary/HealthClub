@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useDeferredValue } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, MapPin, Hospital, X } from "lucide-react";
 import { getPartnersAction } from "@/app/actions/partnerActions";
@@ -14,11 +14,11 @@ import { FENI_UPAZILAS, detectUpazilaFromText } from "@/data/feniLocations";
 import PartnerCard from "@/components/ui/PartnerCard";
 import { toast } from "sonner";
 import { transliterateBengaliToEnglish, PARTNER_HOSPITAL_ALIASES } from "@/lib/transliteration";
+import { useDirectoryFilters } from "@/hooks/useDirectoryFilters";
 
 interface PartnerDirectoryProps {
   partners?: Partner[];
   limit?: number;
-  mobileLimit?: number;
   showFilters?: boolean;
   initialCategory?: string;
   isCategoryPage?: boolean;
@@ -27,7 +27,6 @@ interface PartnerDirectoryProps {
 export default function PartnerDirectory({
   partners: initialPartners,
   limit,
-  mobileLimit,
   showFilters = true,
   initialCategory = "all",
   isCategoryPage = false,
@@ -37,11 +36,23 @@ export default function PartnerDirectory({
   const [partners, setPartners] = useState<Partner[]>(initialPartners ?? []);
   const [loading, setLoading] = useState(!hasInitialData);
   const [prevInitialPartners, setPrevInitialPartners] = useState(initialPartners);
-  const [searchQuery, setSearchQuery] = useState("");
-  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || "all");
   const [selectedUpazila, setSelectedUpazila] = useState<string>("all");
-  const [visibleCount, setVisibleCount] = useState(18);
+
+  const {
+    searchQuery,
+    setSearchQuery,
+    clearSearch,
+    deferredSearchQuery,
+    resetPagination,
+    loadMore,
+    updateUrlParams,
+    getDisplayedItems,
+  } = useDirectoryFilters({
+    initialVisibleCount: 18,
+    pageSize: 18,
+    limit,
+  });
 
   if (initialPartners !== prevInitialPartners) {
     setPrevInitialPartners(initialPartners);
@@ -67,17 +78,6 @@ export default function PartnerDirectory({
     }
   }, []);
 
-  // Update browser URL query params without full page reload
-  const updateUrlParams = (cat: string, upz: string) => {
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    if (cat && cat !== "all") url.searchParams.set("category", cat);
-    else url.searchParams.delete("category");
-    if (upz && upz !== "all") url.searchParams.set("upazila", upz);
-    else url.searchParams.delete("upazila");
-    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
-  };
-
   const handleCategoryChange = (cat: string) => {
     if (isCategoryPage) {
       if (cat === "all") {
@@ -88,14 +88,14 @@ export default function PartnerDirectory({
       return;
     }
     setSelectedCategory(cat);
-    setVisibleCount(18);
-    updateUrlParams(cat, selectedUpazila);
+    resetPagination();
+    updateUrlParams({ category: cat, upazila: selectedUpazila });
   };
 
   const handleUpazilaChange = (upz: string) => {
     setSelectedUpazila(upz);
-    setVisibleCount(18);
-    updateUrlParams(selectedCategory, upz);
+    resetPagination();
+    updateUrlParams({ category: selectedCategory, upazila: upz });
   };
 
   const handleResetFilters = () => {
@@ -105,14 +105,11 @@ export default function PartnerDirectory({
     }
     setSelectedCategory("all");
     setSelectedUpazila("all");
-    setSearchQuery("");
-    setVisibleCount(18);
-    updateUrlParams("all", "all");
+    clearSearch();
+    updateUrlParams({ category: "all", upazila: "all" });
   };
 
   useEffect(() => {
-    // If initial partners were already provided from SSR/SSG, skip client-side re-fetch
-    // to eliminate redundant network round-trips and speed up Time-to-Interactive.
     if (hasInitialData) return;
 
     let isMounted = true;
@@ -173,8 +170,8 @@ export default function PartnerDirectory({
     });
   }, [partnersWithUpazila, deferredSearchQuery, selectedCategory, selectedUpazila]);
 
-  // Apply limit or pagination slice
-  const displayedPartners = limit ? filteredPartners.slice(0, limit) : filteredPartners.slice(0, visibleCount);
+  // Apply limit or pagination slice via unified helper
+  const displayedPartners = getDisplayedItems(filteredPartners);
 
   const categories = [
     { value: "all", label: "সব প্রতিষ্ঠান" },
@@ -201,16 +198,13 @@ export default function PartnerDirectory({
               aria-label="হাসপাতাল, ল্যাব বা প্রতিষ্ঠানের নাম (বাংলা বা English)..."
               placeholder="হাসপাতাল, ল্যাব বা প্রতিষ্ঠানের নাম (বাংলা বা English)..."
               value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setVisibleCount(18);
-              }}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 pr-10 border-border bg-background text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={clearSearch}
                 aria-label="Clear search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
               >
@@ -302,20 +296,16 @@ export default function PartnerDirectory({
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
           {Array.from({ length: limit || 6 }).map((_, i) => (
-            <PartnerCardSkeleton
-              key={i}
-              className={mobileLimit && i >= mobileLimit ? "hidden sm:flex" : undefined}
-            />
+            <PartnerCardSkeleton key={i} />
           ))}
         </div>
       ) : displayedPartners.length > 0 ? (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-            {displayedPartners.map((partner, index) => (
+            {displayedPartners.map((partner) => (
               <PartnerCard
                 key={partner.id}
                 partner={partner}
-                className={mobileLimit && index >= mobileLimit ? "hidden sm:flex" : undefined}
               />
             ))}
           </div>
@@ -325,7 +315,7 @@ export default function PartnerDirectory({
             <div className="text-center pt-4">
               <Button
                 variant="outline"
-                onClick={() => setVisibleCount((prev) => prev + 18)}
+                onClick={loadMore}
                 className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer"
               >
                 আরও পার্টনার দেখুন ({toBanglaNums(filteredPartners.length - displayedPartners.length)} টি বাকি)
@@ -345,11 +335,7 @@ export default function PartnerDirectory({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => {
-              setSearchQuery("");
-              setSelectedCategory("all");
-              setSelectedUpazila("all");
-            }}
+            onClick={handleResetFilters}
             className="rounded-xl cursor-pointer"
           >
             সকল পার্টনার দেখুন

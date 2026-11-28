@@ -30,16 +30,14 @@ export default function UserDropdown({ user }: UserDropdownProps) {
   };
 
   const handleDashboardClick = () => {
-    if (pathname === "/dashboard" && typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("switch-dashboard-tab", { detail: "history" }));
+    if (pathname === "/dashboard") {
       router.replace("/dashboard");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   const handleProfileClick = () => {
-    if (pathname === "/dashboard" && typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("switch-dashboard-tab", { detail: "profile" }));
+    if (pathname === "/dashboard") {
       router.replace("/dashboard?tab=profile");
     }
   };

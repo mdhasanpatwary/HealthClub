@@ -4,20 +4,16 @@ import Link from "next/link";
 import { Stethoscope, X, ChevronRight } from "lucide-react";
 import { DEPARTMENTS } from "@/components/consultants/consultantData";
 import { toBanglaNums } from "@/lib/utils";
+import { useDoctorDirectory } from "./DoctorDirectoryContext";
 
-interface AllDepartmentsModalProps {
+export interface AllDepartmentsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedDept: string;
-  departmentCounts: Record<string, number>;
 }
 
-export function AllDepartmentsModal({
-  isOpen,
-  onClose,
-  selectedDept,
-  departmentCounts,
-}: AllDepartmentsModalProps) {
+export function AllDepartmentsModal({ isOpen, onClose }: AllDepartmentsModalProps) {
+  const { selectedDept, departmentCounts } = useDoctorDirectory();
+
   if (!isOpen) return null;
 
   return (

@@ -172,16 +172,20 @@ export function useAdminDoctors() {
     }
   };
 
-  const handleSaveDoctor = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newDoctor.name || !newDoctor.specialty || !newDoctor.chamberName || !newDoctor.serialPhone) {
+  const handleSaveDoctor = async (formData?: DoctorFormData | React.FormEvent) => {
+    if (formData && "preventDefault" in formData) {
+      formData.preventDefault();
+    }
+    const dataToSave = formData && !("preventDefault" in formData) ? formData : newDoctor;
+
+    if (!dataToSave.name || !dataToSave.specialty || !dataToSave.chamberName || !dataToSave.serialPhone) {
       toast.error("সবগুলো আবশ্যক তথ্য পূরণ করুন।");
       return;
     }
 
     try {
       if (editingDoctor) {
-        const res = await updateDoctorAction(editingDoctor.id, newDoctor);
+        const res = await updateDoctorAction(editingDoctor.id, dataToSave);
         if (res.success) {
           toast.success("ডাক্তারের তথ্য সফলভাবে আপডেট হয়েছে!");
           setIsDoctorOpen(false);
@@ -190,7 +194,7 @@ export function useAdminDoctors() {
           toast.error(res.error || "আপডেট ব্যর্থ হয়েছে।");
         }
       } else {
-        const res = await addDoctorAction(newDoctor);
+        const res = await addDoctorAction(dataToSave);
         if (res.success) {
           toast.success("নতুন ডাক্তার সফলভাবে যুক্ত হয়েছে!");
           setIsDoctorOpen(false);

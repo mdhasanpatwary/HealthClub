@@ -1,3 +1,4 @@
+import React, { memo } from "react";
 import Link from "next/link";
 import { MapPin, Clock, Hospital, ShieldAlert, Pill, HeartHandshake, ChevronRight } from "lucide-react";
 import { Partner } from "@/services/db";
@@ -14,7 +15,7 @@ interface PartnerCardProps {
   className?: string;
 }
 
-export default function PartnerCard({ partner, className }: PartnerCardProps) {
+function PartnerCardComponent({ partner, className }: PartnerCardProps) {
   const getCategoryFallbackImage = (category: string) => {
     switch (category) {
       case "hospital":
@@ -176,3 +177,6 @@ export default function PartnerCard({ partner, className }: PartnerCardProps) {
     </Card>
   );
 }
+
+const PartnerCard = memo(PartnerCardComponent);
+export default PartnerCard;

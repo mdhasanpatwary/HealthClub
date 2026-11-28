@@ -2,7 +2,7 @@
 
 import { useAdminDoctors } from "../hooks/useAdminDoctors";
 import { DoctorsTab } from "../components/DoctorsTab";
-import { DoctorDialog } from "../components/DoctorDialog";
+import { DoctorDialog, type DoctorFormData } from "../components/DoctorDialog";
 
 export default function AdminDoctorsPage() {
   const {
@@ -36,8 +36,8 @@ export default function AdminDoctorsPage() {
     handleDeleteDoctor,
   } = useAdminDoctors();
 
-  const onSave = async (e: React.FormEvent) => {
-    await handleSaveDoctor(e);
+  const onSave = async (data: DoctorFormData) => {
+    await handleSaveDoctor(data);
     window.dispatchEvent(new Event("admin-data-change"));
   };
 

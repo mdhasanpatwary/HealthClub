@@ -312,6 +312,50 @@
   - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/layout/MobileNavDrawer.tsx`
   - **Details**: `BottomNav`-এর কুইক ডিজিটাল কার্ড ড্রয়ার এবং মোবাইল নেভিগেশন ড্রয়ারে সম্পূর্ণ কীবোর্ড অ্যাক্সেসিবিলিটি (a11y) ও ফোকাস ম্যানেজমেন্ট সম্পন্ন করা হয়েছে: (১) শিট বা ড্রয়ার ওপেন হওয়ার সাথে সাথে প্রাথমিক ফোকাস স্বয়ংক্রিয়ভাবে প্রথম ইন্টারঅ্যাক্টিভ এলিমেন্টে চলে যায়, (২) ড্রয়ারের ভেতরে থাকা অবস্থায় `Tab` এবং `Shift+Tab` প্রেস করলে ফোকাস যাতে বাইরে ব্যাকড্রপ বা ব্যাকগ্রাউন্ডে ছিটকে না যায় তার জন্য রিয়েল ফোকাস ট্র্যাপ (Focus Trap) নিশ্চিত করা হয়েছে, (৩) `Escape` কি প্রেসের মাধ্যমে ড্রয়ার বন্ধ হওয়া এবং (৪) ড্রয়ার ক্লোজ করার পর পূর্ববর্তী বাটনে স্বয়ংক্রিয় ফোকাস রিটার্ন (Focus Return) বাস্তবায়ন করা হয়েছে (WAI-ARIA Dialog Modal Pattern)। Verified with TypeScript (0 errors) and ESLint (0 errors, 0 warnings).
 
+---
+
+## 🏗️ Phase 87: Frontend Architecture Modernization, Component Decoupling & State Refactoring (TODO-727 to TODO-733)
+
+> **Phase 87 Goal**: Execute targeted frontend architecture improvements identified during the Senior Frontend Architect audit. Remediate deep props drilling, break down oversized monolithic pages/components (>450 lines), decouple DOM event bus antipatterns into clean state/URL patterns, unify fragmented directory filters, standardize forms to RHF + Zod, eliminate repetitive styling with design system tokens, and optimize client/server rendering boundaries.
+
+### 🔴 P0: Critical Architecture, Props Drilling & State Refactoring
+
+- [x] **TODO-727**: **Doctor Directory Architecture: Decouple Props Drilling with Context & Shared Filter Hook**
+  - **Files**: `src/components/ui/DoctorDirectory.tsx`, `src/components/ui/doctors/DoctorDirectoryContext.tsx`, `src/components/ui/doctors/useDoctorFilters.ts`, `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/doctors/UnifiedFilterTabs.tsx`, `src/components/ui/doctors/AllDepartmentsModal.tsx`
+  - **Details**: `DoctorDirectory` (৪৮২ লাইন)-এর ২৬টি প্রপস ড্রিলিং এবং মাল্টি-লেয়ার `selected*Override` স্টেটকে পরিষ্কার আর্কিটেকচারে রূপান্তর: (১) `DoctorDirectoryContext` এবং ডেডিকেটেড `useDoctorFilters` হুক তৈরি করে ফিল্টার স্টেট, কাউন্ট এবং অ্যাকশনগুলো সরাসরি চাইল্ড কম্পোনেন্টে প্রদান করা হয়েছে, (২) `DirectoryFilterBar` (২৬ প্রপস -> ০ প্রপস), `UnifiedFilterTabs` (১৪ প্রপস -> ১ প্রপস) এবং `AllDepartmentsModal` (৪ প্রপস -> ২ প্রপস)-এর প্রপস ড্রিলিং সম্পূর্ণ দূরীভূত করা হয়েছে, (৩) স্ট্যাটিক ডিপার্টমেন্ট ও হাসপাতাল ডেটার সাথে সরাসরি কাপলিং দূর করে কনটেক্সট-ড্রিভেন লেবেল রিজল্যুশন নিশ্চিত করা হয়েছে, এবং (৪) `DoctorDirectory.tsx`-কে ৪৮২ লাইন থেকে ১৭২ লাইনে নামিয়ে সম্পূর্ণ মডুলার ও সিঙ্গেল-রেসপনসিবিলিটি প্রিন্সিপাল অনুযায়ী পুনর্গঠন করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-728**: **Unify Directory Search, Pagination & URL Sync Logic (Doctor & Partner Directories)**
+  - **Files**: `src/components/ui/DoctorDirectory.tsx`, `src/components/ui/PartnerDirectory.tsx`, `src/hooks/useDirectoryFilters.ts`, `src/components/ui/doctors/useDoctorFilters.ts`
+  - **Details**: `DoctorDirectory` এবং `PartnerDirectory` (৩৬১ লাইন)-এর মধ্যে ডুপ্লিকেট হওয়া সার্চ (`useDeferredValue`), URL query sync (`window.history.replaceState`), "Load More" প্যাজিনেশন (`visibleCount`), এবং ফিল্টার রিসেট লজিককে একক জেনেরিক রিইউজেবল হুকে (`useDirectoryFilters.ts`) সফলভাবে এক্সট্র্যাক্ট করা হয়েছে; `PartnerDirectory`-এর অব্যবহৃত জাভাস্ক্রিপ্ট-ভিত্তিক `mobileLimit` প্রপ মুছে পিওর রেসপনসিভ CSS গ্রিডে রূপান্তর করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-729**: **Decompose Monolithic Member Dashboard & Eliminate DOM Event Bus Antipattern**
+  - **Files**: `src/app/dashboard/page.tsx`, `src/app/dashboard/hooks/useMemberDashboard.ts`, `src/components/layout/Header.tsx`, `src/components/layout/BottomNav.tsx`, `src/components/layout/MobileMenuContext.tsx`, `src/components/auth/SessionProvider.tsx`, `src/app/layout.tsx`
+  - **Details**: `dashboard/page.tsx` (৫১৩ লাইন)-কে ভেঙে ১৪৮ লাইনের পরিষ্কার প্রেজেন্টার টেমপ্লেটে রূপান্তর করা হয়েছে: (১) ডাটা ফেচিং, IndexedDB অফলাইন ক্যাশ সিঙ্কিং, মেয়াদ হিসাব এবং রিয়েলটাইম ট্রানজেকশন রিকনসিলিয়েশন `useMemberDashboard.ts` হুকে স্থানান্তর, (২) প্রোফাইল ফর্মের ৭টি অপ্রয়োজনীয় `useState` মুছে ফেলে একক মেমোয়াইজড `profileInitialData` সরবরাহ, (৩) `switch-dashboard-tab` ইভেন্ট বাস দূর করে নেটিভ Next.js URL query params (`/dashboard?tab=profile`) ব্যবহার, `open-mobile-menu` দূর করে টাইপ-সেফ `MobileMenuProvider` কনটেক্সট প্রবর্তন, এবং `hc-account-terminated` উইন্ডো ইভেন্ট দূর করে `SessionProvider`-এর ভেতরে সরাসরি `subscribeToRealtimeHub` ইন্টিগ্রেশন, (৪) ড্যাশবোর্ড থেকে অপ্রয়োজনীয় `INITIAL_AMBULANCES` ও `INITIAL_EMERGENCY_HOTLINES` ইমপোর্ট স্থায়ীভাবে অপসারণ। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+### 🟡 P1: Component Modularization, Form Standardization & Constants Consolidation
+
+- [x] **TODO-730**: **Modularize Payment Page Flow into Focused Subcomponents (Container/Presenter)**
+  - **Files**: `src/app/register/payment/page.tsx`, `src/app/register/payment/components/BkashPaymentCard.tsx`, `src/app/register/payment/components/PaymentQrModal.tsx`, `src/app/register/payment/components/PaymentInstructions.tsx`
+  - **Details**: `register/payment/page.tsx` (৫৭৫ লাইন)-কে মনোলিথিক স্টেট থেকে ভেঙে মডুলার প্রেজেন্টার সাবকম্পোনেন্টে ভাগ করা হয়েছে: (১) বিকাশ অ্যাকাউন্ট ও ট্রানজেকশন আইডি এন্ট্রি ফর্মকে React Hook Form ও Zod ভ্যালিডেশন সহ `<BkashPaymentCard />`-এ পৃথক করা হয়েছে, (২) বিকাশ পার্সোনাল নম্বর কপি, কিউআর কোড ভিউ ও বিকাশ অ্যাপ ডিপ-লিংক অ্যাকশনগুলোকে `<PaymentInstructions />` ও `<PaymentQrModal />`-এ স্থানান্তর করা হয়েছে, (৩) মূল `page.tsx` ফাইলকে ডাটা ফেচিং, সেশন রিকনসিলিয়েশন ও সাবমিশন অ্যাকশন সমন্বয়কারী থিন কন্টেইনারে (৩৪৭ লাইন) নামিয়ে আনা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-731**: **Standardize Admin CRUD Forms to React Hook Form + Zod & Consolidate Department Constants**
+  - **Files**: `src/app/admin/components/DoctorDialog.tsx`, `src/data/departments.ts`, `src/data/doctorRegistrationConstants.ts`, `src/app/partner/dashboard/components/doctor-modals/doctorModalConstants.ts`, `src/app/admin/hooks/useAdminDoctors.ts`, `src/app/admin/doctors/page.tsx`
+  - **Details**: (১) অ্যাডমিনের বৃহৎ `DoctorDialog.tsx`-কে ম্যানুয়াল `useState` অবজেক্ট থেকে আধুনিক `react-hook-form` + `zodResolver(doctorFormSchema)` ভ্যালিডেশন এবং `useWatch` আর্কিটেকচারে সম্পূর্ণ মাইগ্রেট করা হয়েছে (কঠোরভাবে ৪৯৯ লাইনের মধ্যে অপটিমাইজড), (২) প্রজেক্ট জুড়ে ৩টি ভিন্ন ফাইলে ছড়িয়ে থাকা এবং ডুপ্লিকেট হওয়া ডিপার্টমেন্ট ও স্পেশালিটি লিস্ট (`DEPARTMENTS`, `DEPARTMENT_OPTIONS`, `DEPT_OPTIONS`) একত্রিত করে `src/data/departments.ts`-এ একটি কেন্দ্রীয় সিঙ্গেল সোর্স অব ট্রুথ কনস্ট্যান্ট ফাইলে সুসংগঠিত করা হয়েছে এবং অন্যান্য ফাইলগুলোতে রি-এক্সপোর্ট করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+---
+
+### 🟢 P2: Rendering Performance, a11y & Design System Token Strictness
+
+- [x] **TODO-732**: **Refactor BottomNav Manual Modal to Radix/Base-UI Dialog & Optimize List Memoization**
+  - **Files**: `src/components/layout/BottomNav.tsx`, `src/components/ui/doctors/DoctorCard.tsx`, `src/components/ui/PartnerCard.tsx`
+  - **Details**: (১) `BottomNav.tsx`-এর ৭০+ লাইনের ম্যানুয়াল `Escape` হ্যান্ডলার, ফোকাস ট্র্যাপ এবং ফোকাস রিটার্ন কোড সরিয়ে প্রজেক্টের বিদ্যমান `@/components/ui/dialog` (Radix UI) দিয়ে পরিচ্ছন্ন অ্যাক্সেসিবল ডায়ালগে রূপান্তর করা হয়েছে (২৯৭ লাইন -> ২২০ লাইন), (২) ডিরেক্টরি এবং অনুসন্ধান চলাকালীন অপ্রয়োজনীয় ঘন ঘন রি-রেন্ডার রোধে `DoctorCard` ও `PartnerCard`-কে `React.memo` দিয়ে নিখুঁতভাবে অপটিমাইজ করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
+- [x] **TODO-733**: **Design System Token Strictness & Reusable Filter Chip Primitives**
+  - **Files**: `src/components/ui/doctors/DirectoryFilterBar.tsx`, `src/components/ui/doctors/UnifiedFilterTabs.tsx`, `src/components/ui/FilterChip.tsx`
+  - **Details**: (১) ফিল্টার বারের অ্যাকশন বাটন ও ট্যাবগুলোতে ছড়িয়ে থাকা ডজনখানেক পুনরাবৃত্ত ক্লাস স্ট্রিং এবং হার্ডকোডেড কালার (`bg-emerald-600`, `text-white`, `text-rose-600`) দূর করে রিইউজেবল `<FilterChip />` প্রিমিটিভ তৈরি করা হয়েছে (১১৬ লাইন), (২) Tailwind v4 সেমান্টিক টোকেন (`text-primary-foreground`, `bg-primary`, `text-secondary-foreground`, `bg-secondary`, `text-destructive`, `rounded-xl`) ১০০% ইউনিফর্মভাবে `DirectoryFilterBar.tsx` (২৯৮ -> ২২৯ লাইন) ও `UnifiedFilterTabs.tsx` (৩৪৮ -> ২৫৩ লাইন)-এ প্রয়োগ করা হয়েছে। Verified with TypeScript (`npm run typecheck` - 0 errors), ESLint (`npm run lint` - 0 errors, 0 warnings), and all files strictly <500 lines.
+
 
 
 

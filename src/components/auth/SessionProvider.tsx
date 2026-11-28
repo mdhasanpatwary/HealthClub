@@ -14,6 +14,7 @@ import { safeStorage } from "@/lib/safeStorage";
 import { getCurrentSessionMemberAction } from "@/app/actions/memberAuthActions";
 import { getPartnerProfileAction } from "@/app/actions/partnerActions";
 import { getCurrentPartnerStaffSessionAction } from "@/app/actions/partnerStaffActions";
+import { subscribeToRealtimeHub } from "@/lib/realtimeHub";
 
 export interface SessionContextValue {
   user: Member | null;
@@ -209,6 +210,30 @@ export function SessionProvider({
       window.removeEventListener("auth-change", handleAuthChange);
     };
   }, [refreshSession, initialUser, initialPartner, initialStaff]);
+
+  // Clean realtime subscription for active account termination (eliminates DOM window event bus)
+  useEffect(() => {
+    if (!user?.id) return;
+    const unsubscribe = subscribeToRealtimeHub(
+      {
+        id: "session-termination-listener",
+        enableSound: false,
+        onAccountTerminated: async (payload: { memberId: string; status: string }) => {
+          if (payload?.memberId === user.id) {
+            await logout();
+            const { toast } = await import("sonner");
+            toast.error("আপনার অ্যাকাউন্টটি আর সক্রিয় নেই অথবা মুছে ফেলা হয়েছে।");
+            window.location.href = "/login";
+          }
+        },
+      },
+      {
+        role: "user",
+        memberId: user.id,
+      }
+    );
+    return unsubscribe;
+  }, [user?.id, logout]);
 
   const value = useMemo<SessionContextValue>(
     () => ({
