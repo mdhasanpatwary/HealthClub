@@ -179,7 +179,19 @@ function getPrismaClient(): PrismaClient {
 // avoiding connection crashes during cold start or build phase before process.env is injected.
 export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
   get(_target, prop) {
-    const client = getPrismaClient();
+    let client = getPrismaClient();
+    if (
+      !isProductionRuntime() &&
+      typeof prop === "string" &&
+      !prop.startsWith("$") &&
+      !prop.startsWith("_") &&
+      !(prop in client)
+    ) {
+      // Hot-reload guard: if a new model (e.g. expense) was generated while dev server was running,
+      // invalidate cached PrismaClient instance so it re-instantiates with updated model delegates.
+      globalForPrisma.prisma = undefined;
+      client = getPrismaClient();
+    }
     const val = Reflect.get(client, prop);
     return typeof val === "function" ? val.bind(client) : val;
   },

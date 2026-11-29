@@ -8,7 +8,7 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Member, Partner } from "@/services/db";
 import { authStore, StaffSessionUser } from "@/services/authStore";
 import { safeStorage } from "@/lib/safeStorage";
@@ -62,6 +62,7 @@ export function SessionProvider({
   initialStaff = null,
 }: SessionProviderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUserState] = useState<Member | null>(() => initialUser || authStore.getCurrentUser());
   const [partner, setPartnerState] = useState<Partner | null>(() => initialPartner || authStore.getCurrentPartner());
   const [staff, setStaffState] = useState<StaffSessionUser | null>(() => initialStaff || authStore.getCurrentStaff());
@@ -225,12 +226,18 @@ export function SessionProvider({
 
     window.addEventListener("auth-change", handleAuthChange);
 
-    // Initial hydration if session indicator cookie or storage hint is present
+    // Initial hydration if session indicator cookie, storage hint, or protected route is present
+    const isProtectedPath =
+      typeof window !== "undefined" &&
+      (window.location.pathname.startsWith("/admin") ||
+       window.location.pathname.startsWith("/dashboard") ||
+       window.location.pathname.startsWith("/partner"));
+
     const hasSessionHint =
       typeof document !== "undefined" &&
       (document.cookie.includes("hc_session_hint=1") ||
-       document.cookie.includes("session=") ||
-       Boolean(safeStorage.getItem("hc_has_session", null)));
+       Boolean(safeStorage.getItem("hc_has_session", null)) ||
+       isProtectedPath);
 
     if (hasSessionHint || initialUser || initialPartner || initialStaff) {
       void Promise.resolve().then(() => {
@@ -245,6 +252,27 @@ export function SessionProvider({
       window.removeEventListener("auth-change", handleAuthChange);
     };
   }, [refreshSession, initialUser, initialPartner, initialStaff]);
+
+  // Route-change hydration: always ensure session is hydrated on protected pages
+  useEffect(() => {
+    let isMounted = true;
+    const isProtected =
+      pathname.startsWith("/admin") ||
+      pathname.startsWith("/dashboard") ||
+      pathname.startsWith("/partner");
+
+    if (isProtected && !user && !partner && !staff) {
+      void Promise.resolve().then(() => {
+        if (isMounted) {
+          void refreshSession();
+        }
+      });
+    }
+
+    return () => {
+      isMounted = false;
+    };
+  }, [pathname, user, partner, staff, refreshSession]);
 
   // Clean realtime subscription for active account termination (eliminates DOM window event bus)
   useEffect(() => {

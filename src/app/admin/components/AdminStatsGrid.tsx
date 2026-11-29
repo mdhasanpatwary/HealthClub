@@ -11,7 +11,7 @@ import {
   Heart,
   UserCheck,
   Building2,
-  TrendingUp,
+  TrendingDown,
   Clock,
   ArrowRight,
   Stethoscope,
@@ -60,6 +60,9 @@ export interface AdminStatsData {
   staffCount?: number;
   hospitalBillsCount?: number;
   hospitalBillsTotalAmount?: number;
+  expensesCount?: number;
+  expensesTotalAmount?: number;
+  thisMonthExpensesAmount?: number;
   callLogsCount?: number;
   todayCallsCount?: number;
   topPartners: Array<{ id: string; name: string; totalSaved: number; transactionCount: number }>;
@@ -167,7 +170,7 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
-                  সর্বমোট প্রকৃত মোট আয়
+                  সর্বমোট ক্লাব রাজস্ব আয়
                 </p>
                 <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
                   ৳{toBanglaNums((stats.hospitalBillsTotalAmount ?? 0) + stats.revenue)}
@@ -284,24 +287,24 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
           </Card>
         </Link>
 
-        {/* Total Medical Savings */}
-        <Link prefetch={false} href="/admin/transactions" className="block group">
-          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-teal-300 dark:group-hover:border-teal-800 transition-all h-full bg-card">
+        {/* Total Operating Expenses */}
+        <Link prefetch={false} href="/admin/expenses" className="block group">
+          <Card className="border-border shadow-sm group-hover:shadow-md group-hover:border-rose-400 dark:group-hover:border-rose-700 transition-all h-full bg-card">
             <CardContent className="p-5 flex items-center justify-between">
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
-                  মোট চিকিৎসা ছাড়
+                  পরিচালন ও অফিস ব্যয়
                 </p>
-                <p className="text-3xl font-extrabold text-primary font-mono">
-                  ৳{toBanglaNums(stats.totalSaved)}
+                <p className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 font-mono">
+                  ৳{toBanglaNums(stats.expensesTotalAmount ?? 0)}
                 </p>
-                <p className="text-[11px] text-teal-600 dark:text-teal-400 font-medium flex items-center gap-1 pt-1">
-                  <TrendingUp className="h-3 w-3" />
-                  এই মাসে সেভ: ৳{toBanglaNums(stats.thisMonthSaved)}
+                <p className="text-[11px] text-muted-foreground pt-1 flex items-center gap-1 font-mono">
+                  <TrendingDown className="h-3 w-3 text-rose-500" />
+                  এই মাসে ব্যয়: ৳{toBanglaNums(stats.thisMonthExpensesAmount ?? 0)}
                 </p>
               </div>
-              <div className="h-12 w-12 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20 group-hover:scale-105 transition-transform shrink-0">
-                <Heart className="h-6 w-6 fill-teal-500/10" />
+              <div className="h-12 w-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-500/20 group-hover:scale-105 transition-transform shrink-0">
+                <TrendingDown className="h-6 w-6" />
               </div>
             </CardContent>
           </Card>
@@ -313,6 +316,35 @@ export function AdminStatsGrid({ stats, onSelectTab }: AdminStatsGridProps) {
 
       {/* 4. Ecosystem Quick Stats (Doctors, Blood Donors, Ambulances, Health Tips) */}
       <AdminEcosystemGrid stats={stats} />
+
+      {/* 5. Patient Healthcare Savings Summary (Moved to Bottom) */}
+      <Link prefetch={false} href="/admin/transactions" className="block group">
+        <Card className="border-border shadow-xs hover:shadow-md hover:border-teal-400 dark:hover:border-teal-700 transition-all bg-card">
+          <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="h-11 w-11 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20 shrink-0">
+                <Heart className="h-5 w-5 fill-teal-500/15" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider font-semibold">
+                  সদস্যদের মোট চিকিৎসা ছাড় (Patient Savings)
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  অংশীদার হাসপাতাল ও ডায়াগনস্টিক সেন্টারে হেলথ ক্লাব কার্ড দেখিয়ে রোগীরা যে পরিমাণ ছাড় পেয়েছেন
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+              <span className="text-2xl sm:text-3xl font-extrabold text-teal-600 dark:text-teal-400 font-mono">
+                ৳{toBanglaNums(stats.totalSaved)}
+              </span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 font-mono">
+                এই মাসে সেভ: ৳{toBanglaNums(stats.thisMonthSaved)}
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
     </div>
   );
 }

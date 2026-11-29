@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Globe, Sun, Moon } from "lucide-react";
 import Image from "next/image";
 import { useSession } from "@/components/auth/SessionProvider";
@@ -31,6 +31,7 @@ const MemberNotificationBell = dynamic(
 );
 
 export default function Header() {
+  const router = useRouter();
   const { isOpen, closeMenu, toggleMenu } = useMobileMenu();
   const { user, partner } = useSession();
   const [scrolled, setScrolled] = useState(false);
@@ -154,6 +155,21 @@ export default function Header() {
               <UserDropdown user={user} />
             ) : partner ? (
               <PartnerDropdown partner={partner} />
+            ) : isAdminMode ? (
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    const { logoutMemberAction } = await import("@/app/actions/memberAuthActions");
+                    await logoutMemberAction();
+                    router.push("/login/admin");
+                  }}
+                  className="rounded-xl text-xs font-semibold text-muted-foreground hover:text-destructive hover:bg-destructive/10 border-border/80"
+                >
+                  লগআউট
+                </Button>
+              </div>
             ) : (
               <>
                 <Link

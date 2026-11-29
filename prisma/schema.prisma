@@ -596,4 +596,26 @@ model CallLog {
   @@map("call_logs")
 }
 
+model Expense {
+  id            String   @id @default(uuid())
+  title         String
+  amount        Int
+  category      String   // 'rent' | 'salary' | 'marketing' | 'printing' | 'it' | 'utility' | 'conveyance' | 'medical_supplies' | 'other'
+  paymentMethod String   @default("cash") @map("payment_method") // 'cash' | 'bkash' | 'nagad' | 'bank' | 'cheque' | 'other'
+  date          DateTime @default(now()) @db.Timestamptz
+  voucherNo     String?  @map("voucher_no")
+  note          String?
+  recordedBy    String?  @map("recorded_by")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([category], map: "expenses_category_idx")
+  @@index([date(sort: Desc)], map: "expenses_date_idx")
+  @@index([paymentMethod], map: "expenses_payment_method_idx")
+  @@index([createdAt(sort: Desc)], map: "expenses_created_at_idx")
+  @@index([category, date(sort: Desc)], map: "expenses_category_date_idx")
+  @@map("expenses")
+}
+
+
 

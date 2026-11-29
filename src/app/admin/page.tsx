@@ -6,29 +6,20 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/components/auth/SessionProvider";
 import {
   PlusCircle,
-  Users,
   Building2,
-  Stethoscope,
-  Receipt,
   FileCheck,
   RotateCcw,
-  TrendingUp,
   Mail,
   Bell,
   ArrowRight,
   Activity,
   Pill,
-  Siren,
-  BookOpen,
-  Smartphone,
   Radio,
   ShieldCheck,
   Star,
   Newspaper,
   ShoppingBag,
   UploadCloud,
-  Wallet,
-  PhoneCall,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -66,59 +57,6 @@ export default function AdminDashboardPage() {
 
   const quickLinks = [
     {
-      title: "হাসপাতাল বিল কালেকশন",
-      description: "অংশীদার হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত কমিশন ও বিল ট্র্যাকিং",
-      href: "/admin/hospital-bills",
-      icon: Wallet,
-      count: stats.hospitalBillsCount ?? 0,
-      countLabel: "টি বিল এন্ট্রি",
-      badge:
-        (stats.hospitalBillsTotalAmount ?? 0) > 0
-          ? `৳${toBanglaNums(stats.hospitalBillsTotalAmount?.toLocaleString("en-US"))}`
-          : null,
-      badgeColor: "emerald",
-      color: "emerald",
-    },
-    {
-      title: "কল ট্র্যাকিং ও লিড অ্যানালিটিক্স",
-      description: "ডাক্তার, ডায়াগনস্টিক ও হাসপাতাল ওয়েবসাইট থেকে কতগুলো কল পেলেন তার হিসাব",
-      href: "/admin/calls",
-      icon: PhoneCall,
-      count: stats.callLogsCount ?? 0,
-      countLabel: "টি কল ট্র্যাকড",
-      badge:
-        (stats.todayCallsCount ?? 0) > 0
-          ? `${toBanglaNums(stats.todayCallsCount ?? 0)}টি আজ`
-          : null,
-      badgeColor: "indigo",
-      color: "indigo",
-    },
-    {
-      title: "আর্থিক ও রাজস্ব অ্যানালিটিক্স",
-      description: "হাসপাতাল বিল, মেম্বারশিপ রাজস্ব ও সর্বমোট প্রকৃত আয়ের রিপোর্ট",
-      href: "/admin/analytics",
-      icon: TrendingUp,
-      count: (stats.hospitalBillsTotalAmount ?? 0) + stats.revenue,
-      countLabel: "টাকা প্রকৃত আয়",
-      badge: (stats.hospitalBillsTotalAmount ?? 0) > 0 ? "বিল + মেম্বার" : null,
-      badgeColor: "emerald",
-      color: "emerald",
-    },
-    {
-      title: "সদস্য তালিকা",
-      description: "নিবন্ধিত সদস্যদের তথ্য, স্ট্যাটাস ও কার্ড ম্যানেজমেন্ট",
-      href: "/admin/members",
-      icon: Users,
-      count: stats.totalMembers,
-      countLabel: "জন সদস্য",
-      badge:
-        (stats.pendingMembers ?? 0) > 0
-          ? `${toBanglaNums(stats.pendingMembers ?? 0)} অপেক্ষমাণ`
-          : null,
-      badgeColor: "amber",
-      color: "indigo",
-    },
-    {
       title: "পার্টনার হাসপাতাল",
       description: "চুক্তিবদ্ধ হাসপাতাল ও ক্লিনিকগুলোর তালিকা ও ছাড়ের হার",
       href: "/admin/partners?category=hospital",
@@ -147,30 +85,6 @@ export default function AdminDashboardPage() {
       countLabel: "টি ফার্মেসি",
       badge: null,
       color: "purple",
-    },
-    {
-      title: "ডাক্তার ও চেম্বার তালিকা",
-      description: "বিশেষজ্ঞ ডাক্তার, চেম্বার শিডিউল ও আবেদন পর্যালোচনা",
-      href: "/admin/doctors",
-      icon: Stethoscope,
-      count: stats.doctorsCount ?? 0,
-      countLabel: "জন ডাক্তার",
-      badge:
-        (stats.pendingDoctorsCount ?? 0) > 0
-          ? `${toBanglaNums(stats.pendingDoctorsCount ?? 0)} পেন্ডিং`
-          : null,
-      badgeColor: "amber",
-      color: "blue",
-    },
-    {
-      title: "লেনদেন লগ",
-      description: "সদস্যদের চিকিৎসা সেবায় প্রাপ্ত ডিসকাউন্ট ও সেভিংস রেকর্ড",
-      href: "/admin/transactions",
-      icon: Receipt,
-      count: stats.totalTransactions,
-      countLabel: "টি এন্ট্রি",
-      badge: null,
-      color: "teal",
     },
     {
       title: "অংশীদার আবেদন",
@@ -241,29 +155,6 @@ export default function AdminDashboardPage() {
       color: "amber",
     },
     {
-      title: "জরুরি সেবা নেটওয়ার্ক",
-      description: "রক্তদাতা তালিকা, অ্যাম্বুলেন্স সার্ভিস ও অক্সিজেন হটলাইন",
-      href: "/admin/emergency",
-      icon: Siren,
-      count: stats.emergencyDonorsCount ?? 0,
-      countLabel: "জন রক্তদাতা",
-      badge:
-        ((stats.pendingDonorsCount ?? 0) + (stats.pendingAmbulancesCount ?? 0)) > 0
-          ? `${toBanglaNums((stats.pendingDonorsCount ?? 0) + (stats.pendingAmbulancesCount ?? 0))} পেন্ডিং`
-          : null,
-      badgeColor: "rose",
-      color: "rose",
-    },
-    {
-      title: "স্বাস্থ্য টিপস ও গাইড",
-      description: "স্বাস্থ্য সচেতনতামূলক ব্লগ ও চিকিৎসা পরামর্শ আর্টিকেল",
-      href: "/admin/health-tips",
-      icon: BookOpen,
-      count: stats.healthTipsCount ?? 0,
-      countLabel: "টি আর্টিকেল",
-      color: "emerald",
-    },
-    {
       title: "ব্লগ পোস্ট ও রিভিউ",
       description: "হাসপাতাল রিভিউ প্রোফাইল ও স্বাস্থ্য বিষয়ক ব্লগ আর্টিকেল ম্যানেজমেন্ট",
       href: "/admin/blogs",
@@ -280,15 +171,6 @@ export default function AdminDashboardPage() {
       count: stats.productsCount ?? 0,
       countLabel: "টি প্রোডাক্ট",
       color: "emerald",
-    },
-    {
-      title: "PWA অ্যাপ অ্যানালিটিক্স",
-      description: "মোবাইল অ্যাপ ইনস্টল, অ্যাক্টিভেশন ও প্ল্যাটফর্ম পরিসংখ্যান",
-      href: "/admin/pwa",
-      icon: Smartphone,
-      count: stats.pwaInstalls ?? 0,
-      countLabel: "টি ইনস্টল",
-      color: "teal",
     },
     {
       title: "ব্রডকাস্ট মেসেজিং",

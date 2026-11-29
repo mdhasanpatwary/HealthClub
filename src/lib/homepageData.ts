@@ -10,6 +10,7 @@ import {
   mapDbCardRowToItem,
   mapStaticPostsToCards,
 } from "@/app/actions/blogAdminMappers";
+import { FAMOUS_BLOG_SLUGS_ORDER, sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 
 /**
  * Fetches all 4 homepage stat counts in a single raw SQL query.
@@ -97,6 +98,7 @@ export const getHomepagePartners = async (limit: number = 6): Promise<Partner[]>
 
 /**
  * Fetches top blog cards for the homepage showcase.
+ * Curated to highlight Feni-related featured / famous blogs matching the homepage section context.
  * Cached in-memory with TTL (0 ISR writes).
  */
 export const getHomepageBlogPosts = async (limit: number = 3): Promise<BlogPostCardItem[]> =>
@@ -104,18 +106,54 @@ export const getHomepageBlogPosts = async (limit: number = 3): Promise<BlogPostC
     `homepage-blog-cards-${limit}`,
     async () => {
       try {
+        // Query candidate slugs prioritized from curated Feni famous blogs
+        const candidateSlugs = Array.from(
+          FAMOUS_BLOG_SLUGS_ORDER.slice(0, Math.max(limit * 4, 16))
+        );
+
         const posts = await prisma.blogPost.findMany({
-          take: limit,
+          where: {
+            slug: { in: candidateSlugs },
+          },
           select: BLOG_CARD_SELECT_FIELDS,
-          orderBy: { publishedDate: "desc" },
         });
+
         if (posts && posts.length > 0) {
-          return posts.map(mapDbCardRowToItem);
+          const mapped = posts.map(mapDbCardRowToItem);
+          const sorted = sortBlogPostsByFamousOrder(mapped);
+          if (sorted.length >= limit) {
+            return sorted.slice(0, limit);
+          }
+
+          // If fewer than limit found from candidate slugs, supplement with other Feni posts
+          const remainingLimit = limit - sorted.length;
+          const additional = await prisma.blogPost.findMany({
+            where: {
+              OR: [
+                { slug: { contains: "feni" } },
+                { titleBn: { contains: "ফেনী" } },
+              ],
+              slug: { notIn: sorted.map((p) => p.slug) },
+            },
+            take: remainingLimit,
+            select: BLOG_CARD_SELECT_FIELDS,
+            orderBy: { publishedDate: "desc" },
+          });
+
+          return [...sorted, ...additional.map(mapDbCardRowToItem)];
         }
-        return mapStaticPostsToCards().slice(0, limit);
+
+        // Fallback to static cards if DB query returned nothing
+        const staticCards = mapStaticPostsToCards().filter(
+          (c) => c.slug.includes("feni") || c.titleBn?.includes("ফেনী")
+        );
+        return sortBlogPostsByFamousOrder(staticCards).slice(0, limit);
       } catch (err) {
         logger.error("Error fetching homepage blog posts:", err);
-        return mapStaticPostsToCards().slice(0, limit);
+        const staticCards = mapStaticPostsToCards().filter(
+          (c) => c.slug.includes("feni") || c.titleBn?.includes("ফেনী")
+        );
+        return sortBlogPostsByFamousOrder(staticCards).slice(0, limit);
       }
     },
     { ttlMs: 5 * 60 * 1000, tags: ["homepage-blog-cards", "blog-cards"] }

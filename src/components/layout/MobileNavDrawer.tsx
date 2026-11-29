@@ -330,6 +330,17 @@ export default function MobileNavDrawer({
                   লগআউট
                 </Button>
               </div>
+            ) : isAdminMode ? (
+              <div className="pt-2 border-t border-border/60">
+                <Button
+                  variant="outline"
+                  onClick={handleLogout}
+                  className="w-full justify-start text-xs text-destructive hover:bg-destructive/10"
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  এডমিন লগআউট
+                </Button>
+              </div>
             ) : (
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/60">
                 <Link

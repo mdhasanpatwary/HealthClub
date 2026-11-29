@@ -8,6 +8,7 @@ import { formatNum } from "@/lib/utils";
 import {
   BarChart3,
   TrendingUp,
+  TrendingDown,
   Wallet,
   Building2,
   CreditCard,
@@ -20,18 +21,22 @@ interface RevenueFinancialChartsProps {
   monthlyFinancials: MonthlyFinancialPoint[];
 }
 
-type ChartMetric = "totalIncome" | "hospitalBills" | "subscription" | "savings" | "billed" | "transactions";
+type ChartMetric = "netIncome" | "totalIncome" | "expenses" | "hospitalBills" | "subscription" | "savings" | "billed" | "transactions";
 
 export function RevenueFinancialCharts({
   monthlyFinancials,
 }: RevenueFinancialChartsProps) {
-  const [metric, setMetric] = useState<ChartMetric>("totalIncome");
+  const [metric, setMetric] = useState<ChartMetric>("netIncome");
 
   // Determine active metric values
   const getMetricValue = (m: MonthlyFinancialPoint): number => {
     switch (metric) {
+      case "netIncome":
+        return m.netIncome;
       case "totalIncome":
         return m.totalIncome;
+      case "expenses":
+        return m.expenses;
       case "hospitalBills":
         return m.hospitalBillsRevenue;
       case "subscription":
@@ -47,8 +52,12 @@ export function RevenueFinancialCharts({
 
   const getMetricLabel = (): string => {
     switch (metric) {
+      case "netIncome":
+        return "প্রকৃত নিট আয় (মোট রাজস্ব − ব্যয়) (৳)";
       case "totalIncome":
-        return "ক্লাবের মোট আয় (হাসপাতাল বিল + সাবস্ক্রিপশন) (৳)";
+        return "মোট রাজস্ব আয় (হাসপাতাল বিল + সাবস্ক্রিপশন) (৳)";
+      case "expenses":
+        return "পরিচালন ব্যয় (৳)";
       case "hospitalBills":
         return "হাসপাতাল থেকে প্রাপ্ত বিল (৳)";
       case "subscription":
@@ -64,8 +73,12 @@ export function RevenueFinancialCharts({
 
   const getMetricGradient = (): string => {
     switch (metric) {
-      case "totalIncome":
+      case "netIncome":
         return "bg-gradient-to-t from-emerald-600 via-emerald-500 to-teal-400";
+      case "totalIncome":
+        return "bg-gradient-to-t from-teal-600 via-cyan-500 to-sky-400";
+      case "expenses":
+        return "bg-gradient-to-t from-rose-600 via-rose-500 to-pink-400";
       case "hospitalBills":
         return "bg-gradient-to-t from-blue-600 via-blue-500 to-indigo-400";
       case "subscription":
@@ -110,17 +123,47 @@ export function RevenueFinancialCharts({
         <div className="flex flex-wrap items-center gap-1.5 bg-muted/60 dark:bg-slate-900/80 p-1.5 rounded-2xl border border-border/60">
           <Button
             type="button"
+            variant={metric === "netIncome" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setMetric("netIncome")}
+            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
+              metric === "netIncome"
+                ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <TrendingUp className="h-3 w-3 mr-1.5" />
+            নিট লাভ (Net)
+          </Button>
+
+          <Button
+            type="button"
             variant={metric === "totalIncome" ? "default" : "ghost"}
             size="sm"
             onClick={() => setMetric("totalIncome")}
             className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
               metric === "totalIncome"
-                ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700"
+                ? "bg-teal-600 text-white shadow-xs hover:bg-teal-700"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Wallet className="h-3 w-3 mr-1.5" />
-            মোট আয়
+            মোট রাজস্ব
+          </Button>
+
+          <Button
+            type="button"
+            variant={metric === "expenses" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setMetric("expenses")}
+            className={`h-8 px-3 text-xs font-semibold rounded-xl cursor-pointer ${
+              metric === "expenses"
+                ? "bg-rose-600 text-white shadow-xs hover:bg-rose-700"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <TrendingDown className="h-3 w-3 mr-1.5" />
+            পরিচালন ব্যয়
           </Button>
 
           <Button

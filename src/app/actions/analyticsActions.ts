@@ -33,6 +33,16 @@ interface SummaryStatsRow {
   total_hospital_bills_amount: bigint | number;
   this_month_hospital_bills_count: bigint | number;
   this_month_hospital_bills_amount: bigint | number;
+  total_expenses_count: bigint | number;
+  total_expenses_amount: bigint | number;
+  this_month_expenses_count: bigint | number;
+  this_month_expenses_amount: bigint | number;
+}
+
+interface MonthlyExpenseRow {
+  month_key: string;
+  expense_amount: bigint | number;
+  expense_count: bigint | number;
 }
 
 interface MonthlyMemberRow {
@@ -89,6 +99,7 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
     monthlyRenewalRows,
     monthlyTransactionRows,
     monthlyHospitalBillRows,
+    monthlyExpenseRows,
     partnerPerformanceRows,
     partnerHospitalBillRows,
     recentPartnerTransactions,
@@ -114,14 +125,18 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
         (SELECT COUNT(*) FROM hospital_bills) AS total_hospital_bills_count,
         (SELECT COALESCE(SUM(amount), 0) FROM hospital_bills) AS total_hospital_bills_amount,
         (SELECT COUNT(*) FROM hospital_bills WHERE received_at >= ${startOfCurrentMonth}) AS this_month_hospital_bills_count,
-        (SELECT COALESCE(SUM(amount), 0) FROM hospital_bills WHERE received_at >= ${startOfCurrentMonth}) AS this_month_hospital_bills_amount
+        (SELECT COALESCE(SUM(amount), 0) FROM hospital_bills WHERE received_at >= ${startOfCurrentMonth}) AS this_month_hospital_bills_amount,
+        (SELECT COUNT(*) FROM expenses) AS total_expenses_count,
+        (SELECT COALESCE(SUM(amount), 0) FROM expenses) AS total_expenses_amount,
+        (SELECT COUNT(*) FROM expenses WHERE date >= ${startOfCurrentMonth}) AS this_month_expenses_count,
+        (SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE date >= ${startOfCurrentMonth}) AS this_month_expenses_amount
     `,
     prisma.$queryRaw<MonthlyMemberRow[]>`
       SELECT
         TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM') AS month_key,
-        COUNT(*) AS total_count,
-        COUNT(*) FILTER (WHERE tier = 'premium') AS premium_count,
-        COUNT(*) FILTER (WHERE tier IN ('founding', 'free')) AS founding_count
+        COUNT(*) FILTER (WHERE status = 'active') AS total_count,
+        COUNT(*) FILTER (WHERE tier = 'premium' AND status = 'active') AS premium_count,
+        COUNT(*) FILTER (WHERE tier IN ('founding', 'free') AND status = 'active') AS founding_count
       FROM members
       WHERE COALESCE(created_at, joined_date) IS NOT NULL
       GROUP BY TO_CHAR(COALESCE(created_at, joined_date), 'YYYY-MM')
@@ -156,6 +171,16 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
       FROM hospital_bills
       WHERE received_at IS NOT NULL
       GROUP BY TO_CHAR(received_at, 'YYYY-MM')
+      ORDER BY month_key ASC
+    `,
+    prisma.$queryRaw<MonthlyExpenseRow[]>`
+      SELECT
+        TO_CHAR(date, 'YYYY-MM') AS month_key,
+        COALESCE(SUM(amount), 0) AS expense_amount,
+        COUNT(*) AS expense_count
+      FROM expenses
+      WHERE date IS NOT NULL
+      GROUP BY TO_CHAR(date, 'YYYY-MM')
       ORDER BY month_key ASC
     `,
     prisma.$queryRaw<PartnerPerformanceRow[]>`
@@ -229,14 +254,23 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
   const totalSubscriptionRevenue =
     activePremiumRevenue + activeFoundingCount * foundingFee;
 
-  // Total Net Club Income Formula: Hospital Bills Received + Premium Paid Active Members Amount
-  const totalNetIncome = totalHospitalBillsRevenue + totalSubscriptionRevenue;
+  // Operating Expenses metrics
+  const totalExpenses = Number(stats.total_expenses_amount ?? 0);
+  const thisMonthExpenses = Number(stats.this_month_expenses_amount ?? 0);
+  const totalExpensesCount = Number(stats.total_expenses_count ?? 0);
+
+  // Club Revenue & Net Profit Calculation:
+  // Gross Revenue = Hospital Bills Received + Premium Paid Active Members Amount
+  // Net Profit = Gross Revenue - Total Operating Expenses
+  const totalGrossRevenue = totalHospitalBillsRevenue + totalSubscriptionRevenue;
+  const totalNetIncome = totalGrossRevenue - totalExpenses;
 
   // 4. Construct monthly financial buckets
   const monthBuckets: Record<string, {
     year: number;
     month: number;
     totalIncome: number;
+    expenses: number;
     hospitalBillsRevenue: number;
     subscriptionRevenue: number;
     medicalBilled: number;
@@ -252,6 +286,7 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
         year: y,
         month: m,
         totalIncome: 0,
+        expenses: 0,
         hospitalBillsRevenue: 0,
         subscriptionRevenue: 0,
         medicalBilled: 0,
@@ -317,21 +352,34 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
     monthBuckets[row.month_key].transactionCount += Number(row.transaction_count ?? 0);
   }
 
+  // Populate monthly operating expenses
+  for (const row of monthlyExpenseRows) {
+    if (!row.month_key) continue;
+    const [yStr, mStr] = row.month_key.split("-");
+    ensureBucket(row.month_key, parseInt(yStr, 10), parseInt(mStr, 10) - 1);
+    monthBuckets[row.month_key].expenses += Number(row.expense_amount ?? 0);
+  }
+
   const currentMonthKey = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}`;
   const thisMonthSubscriptionRevenue =
     monthBuckets[currentMonthKey]?.subscriptionRevenue ?? (activePremiumCount * premiumFee);
-  const thisMonthNetIncome = thisMonthHospitalBillsRevenue + thisMonthSubscriptionRevenue;
+  const thisMonthGrossRevenue = thisMonthHospitalBillsRevenue + thisMonthSubscriptionRevenue;
+  const thisMonthNetIncome = thisMonthGrossRevenue - thisMonthExpenses;
 
   const sortedMonthKeys = Object.keys(monthBuckets).sort();
   const monthlyFinancials: MonthlyFinancialPoint[] = sortedMonthKeys.map((key) => {
     const b = monthBuckets[key];
+    const grossRev = b.totalIncome;
+    const netInc = grossRev - b.expenses;
     return {
       monthKey: key,
       monthLabelBn: `${BN_MONTHS[b.month]} ${b.year}`,
       monthLabelEn: `${EN_MONTHS[b.month]} ${b.year}`,
       year: b.year,
       month: b.month + 1,
-      totalIncome: b.totalIncome,
+      totalIncome: grossRev,
+      expenses: b.expenses,
+      netIncome: netInc,
       hospitalBillsRevenue: b.hospitalBillsRevenue,
       subscriptionRevenue: b.subscriptionRevenue,
       medicalBilled: b.medicalBilled,
@@ -413,6 +461,11 @@ const fetchAdminRevenueAnalyticsInternal = async (): Promise<AdminRevenueAnalyti
   const kpis: RevenueKpis = {
     totalNetIncome,
     thisMonthNetIncome,
+    totalGrossRevenue,
+    thisMonthGrossRevenue,
+    totalExpenses,
+    thisMonthExpenses,
+    totalExpensesCount,
     totalHospitalBillsRevenue,
     thisMonthHospitalBillsRevenue,
     totalHospitalBillsCount,

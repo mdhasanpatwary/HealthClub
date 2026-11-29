@@ -47,6 +47,9 @@ const DEFAULT_STATS = {
   staffCount: 0,
   hospitalBillsCount: 0,
   hospitalBillsTotalAmount: 0,
+  expensesCount: 0,
+  expensesTotalAmount: 0,
+  thisMonthExpensesAmount: 0,
   callLogsCount: 0,
   todayCallsCount: 0,
   topPartners: [] as Array<{ id: string; name: string; totalSaved: number; transactionCount: number }>,
@@ -106,6 +109,9 @@ const fetchAdminStatsInternal = async () => {
           staff_count: bigint;
           hospital_bills_count: bigint;
           hospital_bills_total_amount: bigint;
+          expenses_count: bigint;
+          expenses_total_amount: bigint;
+          this_month_expenses_amount: bigint;
           call_logs_count: bigint;
           today_calls_count: bigint;
         }>
@@ -189,6 +195,9 @@ const fetchAdminStatsInternal = async () => {
           (SELECT COUNT(*) FROM admin_users) AS staff_count,
           (SELECT COUNT(*) FROM hospital_bills) AS hospital_bills_count,
           (SELECT COALESCE(SUM(amount), 0) FROM hospital_bills) AS hospital_bills_total_amount,
+          (SELECT COUNT(*) FROM expenses) AS expenses_count,
+          (SELECT COALESCE(SUM(amount), 0) FROM expenses) AS expenses_total_amount,
+          (SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE date >= ${startOfMonth}) AS this_month_expenses_amount,
           (SELECT COUNT(*) FROM call_logs) AS call_logs_count,
           (SELECT COUNT(*) FROM call_logs WHERE created_at >= ${todayStart}) AS today_calls_count
         FROM m_stats m, p_stats p, t_stats t, pwa_stats pwa, d_stats d, bd_stats bd, amb_stats amb, rev_stats rev`,
@@ -291,6 +300,9 @@ const fetchAdminStatsInternal = async () => {
       staffCount: Number(row?.staff_count ?? 0),
       hospitalBillsCount: Number(row?.hospital_bills_count ?? 0),
       hospitalBillsTotalAmount: Number(row?.hospital_bills_total_amount ?? 0),
+      expensesCount: Number(row?.expenses_count ?? 0),
+      expensesTotalAmount: Number(row?.expenses_total_amount ?? 0),
+      thisMonthExpensesAmount: Number(row?.this_month_expenses_amount ?? 0),
       callLogsCount: Number(row?.call_logs_count ?? 0),
       todayCallsCount: Number(row?.today_calls_count ?? 0),
       topPartners,

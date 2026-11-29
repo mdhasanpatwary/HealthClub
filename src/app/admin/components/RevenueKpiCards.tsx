@@ -7,10 +7,10 @@ import {
   Wallet,
   Building2,
   CreditCard,
-  HeartHandshake,
   Users,
   RotateCcw,
   TrendingUp,
+  TrendingDown,
   Receipt,
   HelpCircle,
 } from "lucide-react";
@@ -22,17 +22,29 @@ interface RevenueKpiCardsProps {
 export function RevenueKpiCards({ kpis }: RevenueKpiCardsProps) {
   const cards = [
     {
-      title: "সর্বমোট প্রকৃত মোট আয়",
+      title: "প্রকৃত নিট আয় (Net Profit)",
       value: `৳${formatNum(kpis.totalNetIncome)}`,
       icon: Wallet,
-      subtitle: `হাসপাতাল বিল: ৳${formatNum(kpis.totalHospitalBillsRevenue)} + প্রিমিয়াম মেম্বার: ৳${formatNum(kpis.totalSubscriptionRevenue)}`,
-      badge: `চলতি মাসে ৳${formatNum(kpis.thisMonthNetIncome)}`,
-      tooltip: "মোট আয় = হাসপাতাল ও ডায়াগনস্টিক থেকে প্রাপ্ত বিল/কমিশন + সক্রিয় পেইড প্রিমিয়াম সদস্যদের সাবস্ক্রিপশন ফি।",
+      subtitle: `মোট রাজস্ব: ৳${formatNum(kpis.totalGrossRevenue)} − ব্যয়: ৳${formatNum(kpis.totalExpenses)}`,
+      badge: `চলতি মাসে নিট ৳${formatNum(kpis.thisMonthNetIncome)}`,
+      tooltip: "প্রকৃত নিট আয় = মোট রাজস্ব আয় (হাসপাতাল বিল কালেকশন + পেইড মেম্বারশিপ ফি) বিয়োগ মোট পরিচালন ব্যয়।",
       gradient: "from-emerald-500/20 via-emerald-500/5 to-transparent",
       borderColor: "border-emerald-500/40 dark:border-emerald-500/30",
       iconBg: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
       textColor: "text-emerald-700 dark:text-emerald-300",
       isPrimaryHero: true,
+    },
+    {
+      title: "মোট পরিচালন ব্যয়",
+      value: `৳${formatNum(kpis.totalExpenses)}`,
+      icon: TrendingDown,
+      subtitle: `চলতি মাসে: ৳${formatNum(kpis.thisMonthExpenses)} (${formatNum(kpis.totalExpensesCount)} টি ভাউচার এন্ট্রি)`,
+      badge: "অফিস ও পরিচালন ব্যয়",
+      tooltip: "অফিস ভাড়া, কর্মী বেতন, মার্কেটিং, সার্ভার ও অন্যান্য পরিচালন ব্যয়ের সর্বমোট যোগফল।",
+      gradient: "from-rose-500/15 via-rose-500/5 to-transparent",
+      borderColor: "border-rose-500/30",
+      iconBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+      textColor: "text-rose-700 dark:text-rose-300",
     },
     {
       title: "হাসপাতাল থেকে প্রাপ্ত বিল",
@@ -57,18 +69,6 @@ export function RevenueKpiCards({ kpis }: RevenueKpiCardsProps) {
       borderColor: "border-indigo-500/30",
       iconBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
       textColor: "text-indigo-700 dark:text-indigo-300",
-    },
-    {
-      title: "রোগীদের চিকিৎসা সাশ্রয়",
-      value: `৳${formatNum(kpis.totalMemberSavings)}`,
-      icon: HeartHandshake,
-      subtitle: `গড় সাশ্রয়: ৳${formatNum(kpis.averageSavingPerTransaction)} / রোগী (${formatNum(kpis.totalTransactions)} টি ভিজিট)`,
-      badge: "সদস্য সুবিধা (আয় নয়)",
-      tooltip: "হেলথ ক্লাবের পার্টনার হাসপাতালে গিয়ে সদস্যরা তাদের কার্ড ব্যবহার করে মোট কত টাকা ডিসকাউন্ট বা ছাড় পেয়েছেন। এটি ক্লাবের আয় নয়, সদস্যদের আর্থিক সাশ্রয়।",
-      gradient: "from-teal-500/15 via-teal-500/5 to-transparent",
-      borderColor: "border-teal-500/30",
-      iconBg: "bg-teal-500/15 text-teal-600 dark:text-teal-400",
-      textColor: "text-teal-700 dark:text-teal-300",
     },
   ];
 
@@ -116,14 +116,14 @@ export function RevenueKpiCards({ kpis }: RevenueKpiCardsProps) {
 
                   {card.isPrimaryHero ? (
                     <div className="flex items-center gap-1.5 text-[11px] font-mono flex-wrap pt-0.5">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 font-semibold">
-                        <Building2 className="h-3 w-3 shrink-0" />
-                        হাসপাতাল: ৳{formatNum(kpis.totalHospitalBillsRevenue)}
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 font-semibold">
+                        <TrendingUp className="h-3 w-3 shrink-0" />
+                        রাজস্ব: ৳{formatNum(kpis.totalGrossRevenue)}
                       </span>
-                      <span className="text-muted-foreground font-sans font-bold">+</span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 font-semibold">
-                        <CreditCard className="h-3 w-3 shrink-0" />
-                        প্রিমিয়াম: ৳{formatNum(kpis.totalSubscriptionRevenue)}
+                      <span className="text-muted-foreground font-sans font-bold">−</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 font-semibold">
+                        <TrendingDown className="h-3 w-3 shrink-0" />
+                        ব্যয়: ৳{formatNum(kpis.totalExpenses)}
                       </span>
                     </div>
                   ) : (

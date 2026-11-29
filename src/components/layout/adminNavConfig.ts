@@ -4,7 +4,7 @@ import {
   Building2, FileCheck, Siren, BookOpen, Mail, Bell, Settings,
   Smartphone, Activity, Pill, Radio, ShieldCheck,
   Newspaper, ShoppingBag, Star, UploadCloud,
-  Wallet, PhoneCall,
+  Wallet, PhoneCall, TrendingDown,
 } from "lucide-react";
 import { toBanglaNums } from "@/lib/utils";
 
@@ -102,6 +102,16 @@ export const ADMIN_NAV_CATEGORIES: AdminNavCategoryConfig[] = [
         title: "হাসপাতাল বিল কালেকশন",
         description: "রেফারেল কমিশন ও বিল আদায়",
         isActive: (p) => p.startsWith("/admin/hospital-bills"),
+      },
+      {
+        href: "/admin/expenses",
+        icon: TrendingDown,
+        iconBg: "bg-rose-500/15",
+        iconColor: "text-rose-600 dark:text-rose-400",
+        mobileIconColor: "text-rose-500",
+        title: "খরচ ব্যবস্থাপনা",
+        description: "অফিস, স্টাফ ও পরিচালনা ব্যয় লগ",
+        isActive: (p) => p.startsWith("/admin/expenses"),
         getBadge: () => "নতুন",
         getBadgeVariant: () => "primary",
       },
