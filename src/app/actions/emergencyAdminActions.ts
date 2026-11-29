@@ -230,12 +230,12 @@ export async function getPaginatedAmbulancesAdminAction(
  * Fetch all emergency data (blood donors, ambulances, hotlines).
  * Cached via Next.js ISR tags.
  */
-export const getEmergencyDataAction = async (): Promise<{
+export async function getEmergencyDataAction(): Promise<{
   bloodDonors: BloodDonor[];
   ambulances: AmbulanceService[];
   hotlines: EmergencyHotline[];
-}> =>
-  withMemoryCache(
+}> {
+  return withMemoryCache(
     "all-emergency-data-v6",
     async (): Promise<{
       bloodDonors: BloodDonor[];
@@ -284,6 +284,7 @@ export const getEmergencyDataAction = async (): Promise<{
     },
     { tags: [EMERGENCY_TAG], ttlMs: 10 * 60 * 1000 }
   );
+}
 
 export interface EmergencyCounts {
   donors: number;

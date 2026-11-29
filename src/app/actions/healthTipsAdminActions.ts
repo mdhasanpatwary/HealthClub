@@ -140,8 +140,8 @@ export async function getPaginatedHealthTipsAdminAction(
  * Fetch all health tips articles from system_settings.
  * Cached via Next.js ISR tags.
  */
-export const getAllHealthTipsAction = async (): Promise<HealthTipArticle[]> =>
-  withMemoryCache(
+export async function getAllHealthTipsAction(): Promise<HealthTipArticle[]> {
+  return withMemoryCache(
     "all-health-tips-articles-v4",
     async (): Promise<HealthTipArticle[]> => {
     try {
@@ -213,7 +213,8 @@ export const getAllHealthTipsAction = async (): Promise<HealthTipArticle[]> =>
     }
   },
   { ttlMs: 10 * 60 * 1000, tags: [HEALTH_TIPS_TAG] }
-);
+  );
+}
 
 /**
  * Fetch a single article by slug.

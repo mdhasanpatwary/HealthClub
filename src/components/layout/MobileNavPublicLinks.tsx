@@ -86,10 +86,30 @@ export function MobileNavPublicLinks({
         >
           <div className="flex items-center gap-3">
             <Building2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-            <span>পার্টনার হাসপাতাল</span>
+            <span>হাসপাতাল</span>
           </div>
           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
             ১০-৩০% ছাড়
+          </span>
+        </Link>
+
+        {/* Membership Plans (Core Product Offering) */}
+        <Link
+          href="/membership"
+          prefetch={false}
+          onClick={onClose}
+          className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+            isActive("/membership")
+              ? "bg-primary/10 text-primary font-bold"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <span>মেম্বারশিপ প্ল্যান</span>
+          </div>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            কার্ড সুবিধা
           </span>
         </Link>
 
@@ -162,20 +182,6 @@ export function MobileNavPublicLinks({
           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">
             স্পেশাল কেয়ার
           </span>
-        </Link>
-
-        <Link
-          href="/membership"
-          prefetch={false}
-          onClick={onClose}
-          className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-            isActive("/membership")
-              ? "bg-primary/10 text-primary font-bold"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground"
-          }`}
-        >
-          <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          <span>মেম্বারশিপ প্ল্যান</span>
         </Link>
       </div>
 

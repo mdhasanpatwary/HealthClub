@@ -11,7 +11,7 @@ import { createMemberNotification } from "./memberNotificationActions";
 import { hasAdminPermission } from "@/lib/permissions";
 import { broadcastTransaction, broadcastAdminAlert } from "@/lib/realtimeEmitter";
 import { mapPrismaTransaction } from "@/lib/transactionFormat";
-import { getStatsAction } from "./adminStatsActions";
+import { getStatsAction as getStatsActionInternal } from "./adminStatsActions";
 import {
   getPaginatedTransactions,
   getTransactions,
@@ -25,7 +25,9 @@ import {
 
 const ADMIN_STATS_TAG = "admin-stats";
 
-export { getStatsAction };
+export async function getStatsAction() {
+  return getStatsActionInternal();
+}
 export type { GetPaginatedTransactionsParams };
 
 export async function getPaginatedTransactionsAction(
@@ -36,7 +38,7 @@ export async function getPaginatedTransactionsAction(
 
 // --- TRANSACTIONS ACTIONS ---
 
-export const addTransactionSchema = z.object({
+const addTransactionSchema = z.object({
   memberId: z.string().trim().min(1, "মেম্বার আইডি আবশ্যক।"),
   partnerId: z.string().trim().min(1, "পার্টনার আইডি আবশ্যক।"),
   amount: z.coerce.number().positive("সঠিক বিলের পরিমাণ ইনপুট দিন।"),
@@ -217,7 +219,7 @@ export async function addTransactionAction(
   }
 }
 
-export const updateTransactionSchema = z.object({
+const updateTransactionSchema = z.object({
   id: z.string().trim().min(1, "লেনদেন আইডি আবশ্যক।"),
   partnerId: z.string().trim().min(1, "পার্টনার আইডি আবশ্যক।"),
   memberId: z.string().trim().optional(),

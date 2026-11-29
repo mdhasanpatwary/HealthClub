@@ -309,7 +309,14 @@ export default async function RootLayout({
 
   return (
     <html lang="bn" suppressHydrationWarning data-scroll-behavior="smooth" className={`${theme} ${notoSansBengali.variable}`}>
-      <head suppressHydrationWarning />
+      <head suppressHydrationWarning>
+        {/* Google AdSense (Standard async script in head to prevent next/script 'data-nscript' attribute rejection) */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178"}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="font-sans antialiased bg-background text-foreground min-h-screen min-h-dvh flex flex-col">
         {/* Google Consent Mode v2 Default Signals (executed before tags fire) */}
         <Script
@@ -363,25 +370,23 @@ export default async function RootLayout({
             />
           </>
         )}
-        {/* Google AdSense (Deferred with lazyOnload to protect mobile LCP, FCP and main-thread execution) */}
-        <Script
-          id="google-adsense"
-          strategy="lazyOnload"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-3672381743272178"}`}
-          crossOrigin="anonymous"
-        />
-        {/* Google News Reader Revenue Manager / Subscribe with Google Basic (Deferred with lazyOnload to protect mobile LCP & main-thread execution) */}
-        <Script
-          src="https://news.google.com/swg/js/v1/swg-basic.js"
-          strategy="lazyOnload"
-        />
-        <Script
-          id="swg-basic-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `try{(self.SWG_BASIC=self.SWG_BASIC||[]).push(function(b){try{b.init({type:"NewsArticle",isPartOfType:["Product"],isPartOfProductId:"${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",clientOptions:{theme:"light",lang:"bn"}})}catch(e){}})}catch(e){}`,
-          }}
-        />
+
+        {/* Google News Reader Revenue Manager / Subscribe with Google Basic (Production only — Publisher Center rejects localhost with 403/CORS) */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              src="https://news.google.com/swg/js/v1/swg-basic.js"
+              strategy="lazyOnload"
+            />
+            <Script
+              id="swg-basic-init"
+              strategy="lazyOnload"
+              dangerouslySetInnerHTML={{
+                __html: `try{(self.SWG_BASIC=self.SWG_BASIC||[]).push(function(b){try{b.init({type:"NewsArticle",isPartOfType:["Product"],isPartOfProductId:"${process.env.NEXT_PUBLIC_GOOGLE_NEWS_PRODUCT_ID || "CAowyq_IDA:openaccess"}",clientOptions:{theme:"light",lang:"bn"}})}catch(e){}})}catch(e){}`,
+              }}
+            />
+          </>
+        )}
         {process.env.NODE_ENV === "development" && (
           <Script
             id="dev-sw-cache-clear"

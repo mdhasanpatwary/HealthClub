@@ -176,7 +176,7 @@ function revalidatePartnerCaches(slugOrId?: string, category?: string) {
 
 // --- PARTNERS ACTIONS ---
 
-export const getPartnersAction = async (): Promise<Partner[]> => {
+export async function getPartnersAction(): Promise<Partner[]> {
   try {
     return await withMemoryCache(
       "partners-list",

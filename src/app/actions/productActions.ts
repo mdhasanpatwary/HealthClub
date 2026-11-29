@@ -143,7 +143,7 @@ export async function getProductsAction(options?: {
 /**
  * Fetch a single product by its unique slug
  */
-export const getProductBySlugAction = cache(
+const getCachedProductBySlug = cache(
   async (slug: string): Promise<ProductItem | null> => {
     if (!slug) return null;
     let decoded = slug;
@@ -155,6 +155,10 @@ export const getProductBySlugAction = cache(
     return fetchCachedProductBySlug(decoded.trim().toLowerCase());
   }
 );
+
+export async function getProductBySlugAction(slug: string): Promise<ProductItem | null> {
+  return getCachedProductBySlug(slug);
+}
 
 /**
  * Fetch all product slugs for static params generation and sitemap

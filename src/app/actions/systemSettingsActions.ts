@@ -277,7 +277,7 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
  * High-performance layout reader with memory shielding.
  * Serves repeat requests from active container memory with 0 Vercel Data Cache reads (0 ISR Read units).
  */
-export const getCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
+export async function getCachedLayoutSettings(): Promise<PublicLayoutSettings> {
   const now = Date.now();
   if (inMemoryLayoutSettings && inMemoryLayoutSettings.expiresAt > now) {
     return inMemoryLayoutSettings.data;
@@ -285,17 +285,17 @@ export const getCachedLayoutSettings = async (): Promise<PublicLayoutSettings> =
   const data = await fetchCachedLayoutSettings();
   inMemoryLayoutSettings = { data, expiresAt: now + IN_MEMORY_CACHE_TTL_MS };
   return data;
-};
+}
 
-export const getCachedNoticeSetting = async (): Promise<GlobalNoticeSetting> => {
+export async function getCachedNoticeSetting(): Promise<GlobalNoticeSetting> {
   const { notice } = await getCachedLayoutSettings();
   return notice;
-};
+}
 
-export const getCachedCallRoutingSettings = async (): Promise<CallRoutingSettings> => {
+export async function getCachedCallRoutingSettings(): Promise<CallRoutingSettings> {
   const { callRouting } = await getCachedLayoutSettings();
   return callRouting;
-};
+}
 
 export async function getPublicCallRoutingSettingsAction(): Promise<CallRoutingSettings> {
   return getCachedCallRoutingSettings();
@@ -370,8 +370,8 @@ export interface PublicPaymentSettings {
   paymentInstructions: string;
 }
 
-export const getCachedPaymentSettings = async (): Promise<PublicPaymentSettings> =>
-  withMemoryCache(
+export async function getCachedPaymentSettings(): Promise<PublicPaymentSettings> {
+  return withMemoryCache(
     "public_payment_settings",
     async (): Promise<PublicPaymentSettings> => {
       try {
@@ -416,6 +416,7 @@ export const getCachedPaymentSettings = async (): Promise<PublicPaymentSettings>
     },
     { ttlMs: 5 * 60 * 1000, tags: [SYSTEM_SETTINGS_TAG] }
   );
+}
 
 export async function getPublicPaymentSettingsAction(): Promise<PublicPaymentSettings> {
   return getCachedPaymentSettings();
@@ -446,7 +447,7 @@ export interface PublicContactSettings {
   linkedinUrl: string;
 }
 
-export const getCachedContactSettings = async (): Promise<PublicContactSettings> => {
+export async function getCachedContactSettings(): Promise<PublicContactSettings> {
   const { contact } = await getCachedLayoutSettings();
   return contact;
 };

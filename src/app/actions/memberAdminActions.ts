@@ -264,7 +264,7 @@ export async function updateMemberAction(
   }
 }
 
-export const updateMemberTierAction = createAdminAction(
+const updateMemberTierActionInternal = createAdminAction(
   "updateMemberTierAction",
   async (_ctx, id: string, targetTier: "free" | "premium"): Promise<ActionResult<{ success: true }>> => {
     const member = await prisma.member.findUnique({
@@ -328,7 +328,14 @@ export const updateMemberTierAction = createAdminAction(
   { permission: "manage_members" }
 );
 
-export const deleteMemberAction = createAdminAction(
+export async function updateMemberTierAction(
+  id: string,
+  targetTier: "free" | "premium"
+): Promise<ActionResult<{ success: true }>> {
+  return updateMemberTierActionInternal(id, targetTier);
+}
+
+const deleteMemberActionInternal = createAdminAction(
   "deleteMemberAction",
   async (_ctx, id: string): Promise<ActionResult<{ success: true }>> => {
     const txCount = await prisma.transaction.count({
@@ -353,6 +360,12 @@ export const deleteMemberAction = createAdminAction(
   },
   { permission: "manage_members" }
 );
+
+export async function deleteMemberAction(
+  id: string
+): Promise<ActionResult<{ success: true }>> {
+  return deleteMemberActionInternal(id);
+}
 
 
 

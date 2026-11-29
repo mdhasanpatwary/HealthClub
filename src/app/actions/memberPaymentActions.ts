@@ -27,7 +27,7 @@ export interface MemberPaymentInfo {
 
 const BD_PHONE_REGEX = /^(01)[3-9]\d{8}$/;
 
-export const bkashPaymentInputSchema = z.object({
+const bkashPaymentInputSchema = z.object({
   bkashSender: z
     .string()
     .trim()
@@ -109,7 +109,7 @@ export async function getMemberForPaymentAction(memberId?: string): Promise<Memb
   }
 }
 
-export const submitBkashPaymentAction = createAuthAction(
+const submitBkashPaymentActionInternal = createAuthAction(
   "submitBkashPaymentAction",
   async (
     { session, clientIp },
@@ -214,7 +214,15 @@ export const submitBkashPaymentAction = createAuthAction(
   }
 );
 
-export const requestRenewalAction = createAuthAction(
+export async function submitBkashPaymentAction(
+  memberId: string,
+  bkashSender: string,
+  bkashTxnId: string
+): Promise<ActionResult<{ success: true }>> {
+  return submitBkashPaymentActionInternal(memberId, bkashSender, bkashTxnId);
+}
+
+const requestRenewalActionInternal = createAuthAction(
   "requestRenewalAction",
   async (
     { session },
@@ -297,7 +305,15 @@ export const requestRenewalAction = createAuthAction(
   }
 );
 
-export const requestTierUpgradeAction = createAuthAction(
+export async function requestRenewalAction(
+  bkashSender: string,
+  bkashTxnId: string,
+  profession?: string
+): Promise<ActionResult<{ success: true; message: string }>> {
+  return requestRenewalActionInternal(bkashSender, bkashTxnId, profession);
+}
+
+const requestTierUpgradeActionInternal = createAuthAction(
   "requestTierUpgradeAction",
   async (
     { session },
@@ -407,11 +423,19 @@ export const requestTierUpgradeAction = createAuthAction(
   }
 );
 
+export async function requestTierUpgradeAction(
+  bkashSender: string,
+  bkashTxnId: string,
+  profession?: string
+): Promise<ActionResult<{ success: true; message: string }>> {
+  return requestTierUpgradeActionInternal(bkashSender, bkashTxnId, profession);
+}
+
 /**
  * Allows a user who signed up for premium (or was pending payment) to immediately
  * activate the 100% Lifetime Free Card without any payment or waiting.
  */
-export const switchToFreeCardAction = createAuthAction(
+const switchToFreeCardActionInternal = createAuthAction(
   "switchToFreeCardAction",
   async ({ session }, targetMemberId?: string): Promise<ActionResult<{ success: true; message?: string }>> => {
     const cleanId = (targetMemberId || "").trim() || session.userId;
@@ -476,3 +500,9 @@ export const switchToFreeCardAction = createAuthAction(
     };
   }
 );
+
+export async function switchToFreeCardAction(
+  targetMemberId?: string
+): Promise<ActionResult<{ success: true; message?: string }>> {
+  return switchToFreeCardActionInternal(targetMemberId);
+}

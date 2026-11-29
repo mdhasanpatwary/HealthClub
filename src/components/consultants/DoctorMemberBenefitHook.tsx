@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, ShieldCheck, ArrowRight, Building2, Stethoscope } from "lucide-react";
+import { Sparkles, ShieldCheck, ArrowRight, Building2, Stethoscope, Crown } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 interface DoctorMemberBenefitHookProps {
@@ -72,7 +72,7 @@ export function DoctorMemberBenefitHook({
         </div>
 
         {/* Action Buttons */}
-        <div className="pt-1 flex flex-col sm:flex-row gap-2">
+        <div className="pt-1 flex flex-col gap-2">
           <Link
             prefetch={false}
             href={`/register?plan=free&ref=${encodeURIComponent(doctorName || "doctor_profile")}`}
@@ -84,26 +84,28 @@ export function DoctorMemberBenefitHook({
                   : `doctor_sidebar_${doctorName || "profile"}`,
               });
             }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm font-bold transition-all shadow-md shadow-primary/20 hover:shadow-primary/30 text-center"
           >
             <span>১ মিনিটে ফ্রি কার্ড নিন (৳০)</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </Link>
 
           <Link
             prefetch={false}
             href={`/register?plan=premium&ref=${encodeURIComponent(doctorName || "doctor_profile")}`}
-            className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-bold text-amber-800 dark:text-amber-300 transition-colors text-center"
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-bold text-amber-800 dark:text-amber-300 transition-colors text-center"
           >
-            প্রিমিয়াম প্রায়োরিটি (৳৫০০)
+            <Crown className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span>প্রিমিয়াম প্রায়োরিটি (৳৫০০)</span>
           </Link>
 
           <Link
             prefetch={false}
             href="/partner-hospitals"
-            className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-border bg-background/80 hover:bg-muted text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors text-center"
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-border bg-background/80 hover:bg-muted text-xs font-semibold text-foreground/80 hover:text-foreground transition-colors text-center"
           >
-            পার্টনার তালিকা
+            <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <span>পার্টনার তালিকা</span>
           </Link>
         </div>
 

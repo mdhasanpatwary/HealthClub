@@ -109,24 +109,60 @@ export default function AdSenseUnit({
     }
   };
 
-  // Push ad to Google AdSense client queue once mounted
+  // Push ad to Google AdSense client queue once mounted and container has adequate width
   useEffect(() => {
     if (typeof window === "undefined" || !mounted || pushedRef.current) return;
 
-    try {
+    const el = adRef.current;
+    if (!el) return;
+
+    const pushAd = (): boolean => {
+      if (pushedRef.current || !adRef.current) return false;
+
+      // Google AdSense responsive slots require at least 250px available width.
+      // Calling push() with a smaller or collapsed width causes "TagError: adsbygoogle.push() error: No slot size for availableWidth"
+      const width = adRef.current.offsetWidth || adRef.current.clientWidth;
+      if (width < 250) {
+        return false;
+      }
+
       if (
-        adRef.current &&
         !adRef.current.getAttribute("data-adsbygoogle-status") &&
         adRef.current.innerHTML === ""
       ) {
-        const win = window as unknown as { adsbygoogle?: unknown[] };
-        win.adsbygoogle = win.adsbygoogle || [];
-        win.adsbygoogle.push({});
-        pushedRef.current = true;
+        try {
+          const win = window as unknown as { adsbygoogle?: unknown[] };
+          win.adsbygoogle = win.adsbygoogle || [];
+          win.adsbygoogle.push({});
+          pushedRef.current = true;
+          return true;
+        } catch {
+          // Ignore adsbygoogle errors (e.g. ad blockers or duplicate requests)
+        }
       }
-    } catch {
-      // Ignore adsbygoogle errors (e.g. ad blockers or duplicate requests)
+      return false;
+    };
+
+    // If container already has computed width >= 250px, push immediately
+    if (pushAd()) return;
+
+    // Otherwise, observe until element expands to adequate width (e.g. after layout/styles settle)
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => {
+        if (pushAd() && resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        }
+      });
+      resizeObserver.observe(el);
     }
+
+    return () => {
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
+    };
   }, [mounted]);
 
   // Monitor ad status & auto-collapse if no ad fills

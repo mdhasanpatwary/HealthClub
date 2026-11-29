@@ -151,6 +151,45 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
         {/* In-Funnel Member Savings Smart Prompt */}
         <DoctorModalMemberPrompt doctorId={doctor.id} onClose={onClose} />
 
+        {/* Primary WhatsApp Action Button (Top & In Focus) */}
+        <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-transparent border-2 border-emerald-500/30 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-extrabold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>দ্রুততম সিরিয়াল বুকিং</span>
+            </span>
+            <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">
+              ফ্রি সার্ভিস
+            </span>
+          </div>
+          <a
+            href={getDoctorSerialWhatsAppUrl(conciergeOptions, isEnabled ? whatsapp : undefined)}
+            onClick={(e) => {
+              e.preventDefault();
+              trackEvent("doctor_serial_click", {
+                doctor_id: doctor.id,
+                doctor_name: doctor.name,
+                specialty: doctor.specialty,
+                hospital: doctor.chamberName,
+                phone: isEnabled ? whatsapp : "whatsapp_concierge",
+                channel: "whatsapp",
+                source_component: "DoctorSerialModal:whatsapp",
+              });
+              openDoctorSerialWhatsApp(conciergeOptions, isEnabled ? whatsapp : undefined);
+              onClose();
+            }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-heading font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all cursor-pointer ring-2 ring-emerald-500/20"
+          >
+            <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+            <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল নিন</span>
+          </a>
+          <p className="text-[10px] text-muted-foreground text-center">
+            * ওয়ান-ক্লিকে ডাক্তারের তথ্যসহ প্রি-ফিল্ড মেসেজে সিরিয়াল নিশ্চিত করুন
+          </p>
+        </div>
+
         {/* Multi-Chamber List with Specific Calling Hotlines or Central Concierge */}
         {isEnabled ? (
           <div className="space-y-2.5">
@@ -418,36 +457,6 @@ export function DoctorSerialModal({ doctor, onClose }: DoctorSerialModalProps) {
             ))}
           </div>
         )}
-
-        {/* Direct WhatsApp Concierge Button */}
-        <div className="space-y-1.5 pt-1">
-          <a
-            href={getDoctorSerialWhatsAppUrl(conciergeOptions, isEnabled ? whatsapp : undefined)}
-            onClick={(e) => {
-              e.preventDefault();
-              trackEvent("doctor_serial_click", {
-                doctor_id: doctor.id,
-                doctor_name: doctor.name,
-                specialty: doctor.specialty,
-                hospital: doctor.chamberName,
-                phone: isEnabled ? whatsapp : "whatsapp_concierge",
-                channel: "whatsapp",
-                source_component: "DoctorSerialModal:whatsapp",
-              });
-              openDoctorSerialWhatsApp(conciergeOptions, isEnabled ? whatsapp : undefined);
-              onClose();
-            }}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
-          >
-            <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল সহায়তা</span>
-          </a>
-          <p className="text-[10px] text-muted-foreground text-center">
-            * হেলথ ক্লাব কনসিয়ার্জ টিমের মাধ্যমে বিনামূল্যে সিরিয়াল সহায়তা
-          </p>
-        </div>
 
         <Button
           variant="outline"

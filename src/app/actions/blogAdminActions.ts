@@ -33,8 +33,8 @@ async function verifyAdmin(): Promise<boolean> {
  * Loads ONLY essential card projection columns via Prisma select.
  * Cached in-memory with TTL to eliminate Vercel Data Cache writes.
  */
-export const getAllBlogPostCardsAction = async (): Promise<BlogPostCardItem[]> =>
-  withMemoryCache(
+export async function getAllBlogPostCardsAction(): Promise<BlogPostCardItem[]> {
+  return withMemoryCache(
     "all-blog-post-cards-v5",
     async (): Promise<BlogPostCardItem[]> => {
       try {
@@ -60,12 +60,13 @@ export const getAllBlogPostCardsAction = async (): Promise<BlogPostCardItem[]> =
     },
     { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
   );
+}
 
 /**
  * Fetch all slugs for SSG generateStaticParams.
  */
-export const getAllBlogSlugsAction = async (): Promise<string[]> =>
-  withMemoryCache(
+export async function getAllBlogSlugsAction(): Promise<string[]> {
+  return withMemoryCache(
     "all-blog-slugs-v3",
     async (): Promise<string[]> => {
       try {
@@ -89,6 +90,7 @@ export const getAllBlogSlugsAction = async (): Promise<string[]> =>
     },
     { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG] }
   );
+}
 
 const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
   withMemoryCache(
@@ -119,7 +121,7 @@ const fetchDbBlogPostBySlug = (normalizedSlug: string) =>
  * Memoized with React cache to eliminate duplicate queries between
  * generateMetadata and the page component during the same render pass.
  */
-export const getBlogPostBySlugAction = cache(
+const getCachedBlogPostBySlug = cache(
   async (slug: string): Promise<BlogPost | null> => {
     const raw = decodeURIComponent(slug).toLowerCase().trim();
     const normalized = raw.replace(/^[—–\s-]+|[—–\s-]+$/g, "");
@@ -146,6 +148,10 @@ export const getBlogPostBySlugAction = cache(
     );
   }
 );
+
+export async function getBlogPostBySlugAction(slug: string): Promise<BlogPost | null> {
+  return getCachedBlogPostBySlug(slug);
+}
 
 /**
  * Direct reader for all full blog posts for admin panel.

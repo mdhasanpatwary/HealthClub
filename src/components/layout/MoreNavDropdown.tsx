@@ -5,10 +5,10 @@ import {
   ChevronDown,
   ShoppingBag,
   Globe2,
-  CreditCard,
   Handshake,
   Stethoscope,
   Info,
+  BookOpen,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -19,10 +19,20 @@ import {
 
 const MORE_NAV_ITEMS = [
   {
-    href: "/membership",
-    title: "মেম্বারশিপ প্ল্যান",
-    description: "ফ্রি ও প্রিমিয়াম সুবিধার তুলনা",
-    icon: CreditCard,
+    href: "/shop",
+    title: "মেডিকেল প্রোডাক্ট শপ",
+    description: "বিপি মেশিন, ডায়াবেটিস স্ট্রিপ ও কিট",
+    icon: ShoppingBag,
+    iconBg: "bg-teal-500/15 dark:bg-teal-500/25",
+    iconColor: "text-teal-600 dark:text-teal-400",
+    hoverBg: "hover:bg-teal-500/10 dark:hover:bg-teal-950/40",
+    hoverText: "group-hover:text-teal-600 dark:group-hover:text-teal-400",
+  },
+  {
+    href: "/blog",
+    title: "স্বাস্থ্য ব্লগ ও গাইড",
+    description: "রোগ, চিকিৎসা ও স্বাস্থ্য সচেতনতা",
+    icon: BookOpen,
     iconBg: "bg-emerald-500/15 dark:bg-emerald-500/25",
     iconColor: "text-emerald-600 dark:text-emerald-400",
     hoverBg: "hover:bg-emerald-500/10 dark:hover:bg-emerald-950/40",
@@ -37,16 +47,6 @@ const MORE_NAV_ITEMS = [
     iconColor: "text-sky-600 dark:text-sky-400",
     hoverBg: "hover:bg-sky-500/10 dark:hover:bg-sky-950/40",
     hoverText: "group-hover:text-sky-600 dark:group-hover:text-sky-400",
-  },
-  {
-    href: "/shop",
-    title: "মেডিকেল প্রোডাক্ট শপ",
-    description: "বিপি মেশিন, ডায়াবেটিস স্ট্রিপ ও কিট",
-    icon: ShoppingBag,
-    iconBg: "bg-teal-500/15 dark:bg-teal-500/25",
-    iconColor: "text-teal-600 dark:text-teal-400",
-    hoverBg: "hover:bg-teal-500/10 dark:hover:bg-teal-950/40",
-    hoverText: "group-hover:text-teal-600 dark:group-hover:text-teal-400",
   },
   {
     href: "/become-partner",

@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   PhoneCall,
   Phone,
-  Sparkles,
   ShieldCheck,
   Copy,
   Check,
@@ -203,11 +202,55 @@ export function DoctorSerialCtaCard({
         )}
       </div>
 
+      {/* Primary Focused WhatsApp Concierge (Top & In Focus) */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-transparent border-2 border-emerald-500/40 shadow-sm space-y-3 relative z-10">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+              দ্রুততম সিরিয়াল ও বুকিং সহায়তা
+            </span>
+          </div>
+          <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">
+            ১ ক্লিকে হোয়াটসঅ্যাপ • ফ্রি
+          </span>
+        </div>
+
+        {/* Primary WhatsApp Action Button - Focused & Prominent */}
+        <a
+          href={whatsappUniversalUrl}
+          onClick={handleWhatsAppClick}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-heading font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all cursor-pointer group ring-2 ring-emerald-500/20"
+        >
+          <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110" />
+          <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল নিন</span>
+        </a>
+
+        {/* Toggle for Member Discount Inquiry */}
+        <label className="flex items-start gap-2.5 p-2 rounded-xl bg-background/80 border border-emerald-500/20 cursor-pointer select-none text-[11px] sm:text-xs text-foreground/90">
+          <input
+            type="checkbox"
+            checked={includeDiscount}
+            onChange={(e) => setIncludeDiscount(e.target.checked)}
+            className="mt-0.5 h-3.5 w-3.5 rounded text-primary focus:ring-primary border-border cursor-pointer"
+          />
+          <span className="leading-snug">
+            সিরিয়াল রিকোয়েস্টে <strong className="text-primary font-bold">১০-৩০% মেম্বার ছাড়</strong> সুবিধার তথ্য অন্তর্ভুক্ত রাখুন
+          </span>
+        </label>
+
+        <p className="text-[10px] sm:text-[11px] text-muted-foreground text-center leading-relaxed">
+          * ওয়ান-ক্লিকে ডাক্তারের নাম, শিডিউল ও ভিজিট ফিসহ স্বয়ংক্রিয় মেসেজ সেন্ড হবে।
+        </p>
+      </div>
+
       {/* Official Direct Hotlines or Central Concierge */}
-      <div className="space-y-2.5 relative z-10">
+      <div className="space-y-2.5 relative z-10 pt-1 border-t border-border/70">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="font-bold text-foreground">
-            {isEnabled ? "হেলথ ক্লাব সিরিয়াল হটলাইন:" : "সরাসরি চেম্বার সিরিয়াল হটলাইন:"}
+            {isEnabled ? "অথবা হেলথ ক্লাব সিরিয়াল হটলাইন:" : "অথবা সরাসরি চেম্বারে ফোন করে সিরিয়াল নিন:"}
           </span>
           <span className="text-[11px]">এক ক্লিকে ডায়াল</span>
         </div>
@@ -331,44 +374,8 @@ export function DoctorSerialCtaCard({
         )}
       </div>
 
-      {/* WhatsApp Concierge Integration */}
-      <div className="space-y-3 pt-2 border-t border-border/70 relative z-10">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>হেলথ ক্লাব কনসিয়ার্জ সহায়তা:</span>
-          </span>
-          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-            ফ্রি সার্ভিস
-          </span>
-        </div>
-
-        {/* Toggle for Member Discount Inquiry */}
-        <label className="flex items-start gap-2.5 p-2.5 rounded-xl bg-muted/40 border border-border/50 cursor-pointer select-none text-xs text-foreground/90">
-          <input
-            type="checkbox"
-            checked={includeDiscount}
-            onChange={(e) => setIncludeDiscount(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded text-primary focus:ring-primary border-border cursor-pointer"
-          />
-          <span className="leading-snug">
-            সিরিয়াল রিকোয়েস্টে <strong className="text-primary font-bold">১০-৩০% মেম্বার ছাড়</strong> সুবিধার তথ্য অন্তর্ভুক্ত রাখুন
-          </span>
-        </label>
-
-        {/* Primary WhatsApp Action Button */}
-        <a
-          href={whatsappUniversalUrl}
-          onClick={handleWhatsAppClick}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all cursor-pointer group"
-        >
-          <WhatsAppIcon className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-          <span>হোয়াটসঅ্যাপে সরাসরি সিরিয়াল সহায়তা নিন</span>
-        </a>
-
-        {/* 1-Tap Callback Request Lead Button */}
+      {/* 1-Tap Callback Request Lead Button */}
+      <div className="pt-1 relative z-10">
         <button
           type="button"
           onClick={() => setIsCallbackModalOpen(true)}
@@ -377,10 +384,6 @@ export function DoctorSerialCtaCard({
           <PhoneCall className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>ফোন ব্যস্ত বা সিরিয়ালে সমস্যা? কল ব্যাক রিকোয়েস্ট পাঠান</span>
         </button>
-
-        <p className="text-[11px] text-muted-foreground text-center leading-relaxed">
-          * ওয়ান-ক্লিকে ডাক্তারের নাম, শিডিউল ও ভিজিট ফিসহ স্বয়ংক্রিয় মেসেজ সেন্ড হবে।
-        </p>
       </div>
 
       {/* Member Discount Transparency Reassurance & Probashi Desk */}
