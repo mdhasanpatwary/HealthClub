@@ -418,6 +418,27 @@ const rawStaticRedirects: NextRedirectList = [
     destination: "/og-image.png",
     permanent: true,
   },
+  // Medical Measurement Unit Scraper Phantom Crawl Fallbacks (prevents external crawler 4xx errors)
+  {
+    source: "/mcL",
+    destination: "/tests/cbc-blood-test",
+    permanent: true,
+  },
+  {
+    source: "/mcl",
+    destination: "/tests/cbc-blood-test",
+    permanent: true,
+  },
+  {
+    source: "/HPF",
+    destination: "/tests/urine-routine-microscopic-rme",
+    permanent: true,
+  },
+  {
+    source: "/hpf",
+    destination: "/tests/urine-routine-microscopic-rme",
+    permanent: true,
+  },
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
   // Static Edge-level Blog Image Aliases (pruned duplicates)

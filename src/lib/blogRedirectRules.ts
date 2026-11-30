@@ -102,6 +102,8 @@ export const BLOG_ALIASES_MAP: Record<string, string> = {
   "best-10-hospitals-feni": "best-10-hospitals-in-feni",
   "best-surgeons-feni": "best-surgeons-in-feni",
   "best-eye-specialists-feni": "best-eye-specialists-in-feni",
+  "best-eye-specialists-in-feni-441": "best-eye-specialists-in-feni",
+  "best-eye-specialists-feni-441": "best-eye-specialists-in-feni",
   "best-physiotherapy-feni": "best-physiotherapy-centers-in-feni",
   "best-physiotherapy-in-feni": "best-physiotherapy-centers-in-feni",
   "best-skin-specialists-feni": "best-skin-specialists-in-feni",
