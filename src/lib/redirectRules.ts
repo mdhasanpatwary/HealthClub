@@ -439,6 +439,16 @@ const rawStaticRedirects: NextRedirectList = [
     destination: "/tests/urine-routine-microscopic-rme",
     permanent: true,
   },
+  {
+    source: "/doctor-appointment",
+    destination: "/appointment",
+    permanent: true,
+  },
+  {
+    source: "/serial",
+    destination: "/appointment",
+    permanent: true,
+  },
   // Static Edge-level Blog Aliases
   ...blogStaticRedirects,
   // Static Edge-level Blog Image Aliases (pruned duplicates)

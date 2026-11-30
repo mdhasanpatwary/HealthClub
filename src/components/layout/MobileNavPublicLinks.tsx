@@ -19,6 +19,7 @@ import {
   PhoneCall,
   Siren,
   Globe2,
+  CalendarCheck,
 } from "lucide-react";
 
 interface MobileNavPublicLinksProps {
@@ -71,6 +72,26 @@ export function MobileNavPublicLinks({
         >
           <UserCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>ডাক্তার ও কনসালট্যান্টস</span>
+        </Link>
+
+        {/* Doctor Appointment & Serial Booking Desk */}
+        <Link
+          href="/appointment"
+          prefetch={false}
+          onClick={onClose}
+          className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+            isActive("/appointment")
+              ? "bg-primary/10 text-primary font-bold"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <CalendarCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <span>সিরিয়াল ও বুকিং</span>
+          </div>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary">
+            ৩-স্টেপ
+          </span>
         </Link>
 
         {/* Partner Hospitals (Direct High-Intent Link) */}

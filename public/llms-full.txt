@@ -49,7 +49,8 @@ Health Club's medical network, emergency response system, ambulance directory, a
 - **Voluntary Blood Donor Network**: Verified registry of local blood donors covering all 8 blood groups (A+, A-, B+, B-, O+, O-, AB+, AB-) with Upazila filtering and real-time availability status.
 - **Emergency Helplines**: Quick-dial access to National Emergency (999), National Health Hotline (16263), Feni Sadar Hospital Emergency, and Fire Service.
 
-### 3. Specialist Doctors Directory (`/consultants`)
+### 3. Specialist Doctors Directory & 3-Step Appointment Desk (`/consultants`, `/appointment`)
+- **Interactive Appointment Booking Concierge (`/appointment`)**: 3-step interactive doctor serial booking wizard for 260+ specialist doctors in Feni Sadar with instant WhatsApp concierge, official chamber hotline dialer, and callback assistance.
 - Verified directory of 260+ specialist doctors filterable by specialty (Medicine, Cardiology, Gynecology, Pediatrics, Orthopedics, ENT, Dermatology, Eye, Surgery, Gastroenterology, Neurology, Urology, etc.) and Upazila.
 - Detailed BMDC degrees, hospital affiliations, chamber addresses, visiting days/hours, and direct serial appointment phone numbers.
 

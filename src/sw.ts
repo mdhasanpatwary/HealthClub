@@ -29,10 +29,36 @@ declare const self: ServiceWorkerGlobalScope;
 const HTML_PAGES_CACHE = "hc-critical-html-pages-v3";
 const RSC_PAYLOADS_CACHE = "hc-critical-rsc-payloads-v3";
 
+// Resilient fallback plugin for NetworkOnly routes:
+// 1. If full document navigation fails (user is offline / network dropped), return precached /offline
+// 2. For aborted fetches, canceled RSC payloads, or network dropouts, return synthetic Response.error()
+// This completely eliminates Workbox/Serwist 'no-response' uncaught promise rejections.
+const gracefulNetworkOnlyPlugin = {
+  handlerDidError: async ({ request }: { request: Request }) => {
+    if (request.destination === "document" || request.mode === "navigate") {
+      try {
+        const offlineMatch =
+          (await self.caches.match("/offline")) ||
+          (await self.caches.match("/offline.html"));
+        if (offlineMatch) {
+          return offlineMatch;
+        }
+      } catch {
+        // Ignore cache lookup error
+      }
+    }
+    return Response.error();
+  },
+};
+
+const gracefulNetworkOnly = new NetworkOnly({
+  plugins: [gracefulNetworkOnlyPlugin],
+});
+
 const customOfflineCache: RuntimeCaching[] = [
   // 0. MANDATORY: NetworkOnly for Administrative, Partner, and Auth Routes
   // Strictly prevent SW from ever intercepting or caching /admin, /partner, /login,
-  // /register, /forgot-password, or auth endpoints. This completely eliminates RSC payload leaks and auth redirection issues.
+  // /register, /doctor-registration, /become-partner, /forgot-password, or auth endpoints.
   {
     matcher: ({ url: { pathname } }) =>
       pathname === "/admin" ||
@@ -43,10 +69,14 @@ const customOfflineCache: RuntimeCaching[] = [
       pathname.startsWith("/login/") ||
       pathname === "/register" ||
       pathname.startsWith("/register/") ||
+      pathname === "/doctor-registration" ||
+      pathname.startsWith("/doctor-registration/") ||
+      pathname === "/become-partner" ||
+      pathname.startsWith("/become-partner/") ||
       pathname === "/forgot-password" ||
       pathname.startsWith("/forgot-password/") ||
       pathname.startsWith("/api/auth"),
-    handler: new NetworkOnly(),
+    handler: gracefulNetworkOnly,
   },
 
   // 1. Next.js Static JS Chunks (immutable hashes) - Cache First with 30-day TTL
@@ -149,11 +179,12 @@ const customOfflineCache: RuntimeCaching[] = [
     }),
   },
 
-  // 5. Public Dynamic Route Navigations and RSC Requests -> NetworkOnly
+  // 5. Public Dynamic Route Navigations and RSC Requests -> NetworkOnly with graceful error fallback
   // Routes like /blog, /consultants, /tests, /symptoms, /medicines, /shop etc. MUST bypass
   // generic Service Worker caching to eliminate deployment skew (ChunkLoadError / System Alert)
   // and prevent RSC payload corruption on mobile. When offline, document navigations cleanly
-  // fallback to /offline via Serwist fallbacks configuration.
+  // fallback to /offline. Aborted fetches or RSC cancellations resolve with Response.error()
+  // cleanly without throwing unhandled "no-response" promise rejections in console.
   {
     matcher: ({ request, url: { pathname }, sameOrigin }) =>
       sameOrigin &&
@@ -165,7 +196,7 @@ const customOfflineCache: RuntimeCaching[] = [
       pathname !== "/emergency" &&
       !pathname.startsWith("/emergency/") &&
       pathname !== "/offline",
-    handler: new NetworkOnly(),
+    handler: gracefulNetworkOnly,
   },
 
   // 6. Member Card QR Code Generator Service - Cache First with long TTL
@@ -272,6 +303,28 @@ const serwist = new Serwist({
       },
     ],
   },
+});
+
+// Global catch handler for Serwist router:
+// Catches network dropouts, aborted navigations, or uncaught strategy errors
+// and gracefully degrades without throwing "Uncaught (in promise) no-response" in browser console.
+serwist.setCatchHandler(async ({ request }) => {
+  if (request.destination === "document" || request.mode === "navigate") {
+    try {
+      const offlineMatch =
+        (await serwist.matchPrecache("/offline")) ||
+        (await self.caches.match("/offline")) ||
+        (await self.caches.match("/offline.html"));
+      if (offlineMatch) {
+        return offlineMatch;
+      }
+    } catch {
+      // Ignore cache match error
+    }
+  }
+
+  // Gracefully fulfill with synthetic network error instead of rejecting the fetch event promise
+  return Response.error();
 });
 
 serwist.addEventListeners();

@@ -170,6 +170,8 @@ const nextConfig: NextConfig = {
       "/editorial-policy",
       "/privacy-policy",
       "/terms-conditions",
+      "/appointment",
+      "/appointment/:path*",
       "/probashi",
       "/probashi/:path*",
       "/offline",

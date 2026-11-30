@@ -8,6 +8,7 @@ Health Club Feni operates a verified specialist doctors directory (260+ consulta
 - [Full Knowledge Base - llms-full.txt](https://www.healthclubfeni.com/llms-full.txt): Comprehensive database containing complete doctor rosters, partner facilities, 60+ diagnostic test preparation rules, emergency ambulance fleet, and clinical triage protocols.
 
 ## Core Healthcare Services & Portals
+- [Doctor Appointment & Serial Booking Desk](https://www.healthclubfeni.com/appointment): 3-step interactive booking concierge for 260+ specialist doctors with instant WhatsApp confirmation and official chamber hotlines.
 - [Digital Healthcare Membership](https://www.healthclubfeni.com/membership): Digital health card offering 10% to 30% discount on hospital admissions, diagnostic investigations, and medicines at partner facilities in Feni Sadar.
 - [Verified Partner Facilities in Feni Sadar](https://www.healthclubfeni.com/partner-hospitals): Directory of contracted partner hospitals, clinics, diagnostic centers, and model pharmacies honoring 10-30% member discounts in Feni Sadar.
 - [Specialist Doctors Directory](https://www.healthclubfeni.com/consultants): Verified directory of 260+ specialist doctors in Feni Sadar with chamber schedules, visiting hours, and direct serial numbers.

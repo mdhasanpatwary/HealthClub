@@ -9,6 +9,7 @@ import {
   Stethoscope,
   Info,
   BookOpen,
+  CalendarCheck,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -18,6 +19,16 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const MORE_NAV_ITEMS = [
+  {
+    href: "/appointment",
+    title: "ডাক্তার সিরিয়াল ও বুকিং",
+    description: "৩-ধাপে দ্রুত চেম্বার সিরিয়াল নিশ্চিতকরণ",
+    icon: CalendarCheck,
+    iconBg: "bg-emerald-500/15 dark:bg-emerald-500/25",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    hoverBg: "hover:bg-emerald-500/10 dark:hover:bg-emerald-950/40",
+    hoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
+  },
   {
     href: "/shop",
     title: "মেডিকেল প্রোডাক্ট শপ",

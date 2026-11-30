@@ -16,7 +16,7 @@ import {
   getBangladeshDayInfo,
 } from "@/lib/doctorAvailability";
 import Link from "next/link";
-import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight, Sparkles } from "lucide-react";
+import { Stethoscope, ShieldCheck, HeartHandshake, PhoneCall, UserPlus, ArrowRight, Sparkles, CalendarCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
@@ -175,6 +175,15 @@ export default async function ConsultantsPage() {
             ফেনীর সকল হাসপাতালের বিশেষজ্ঞ ডাক্তারদের তালিকা, চেম্বার শিডিউল, রোগী দেখার সময়সূচী এবং সরাসরি সিরিয়াল নাম্বার ও অ্যাপয়েন্টমেন্ট তথ্য।
           </p>
           <div className="pt-0.5 sm:pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <Link
+              prefetch={false}
+              href="/appointment"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-600 text-xs sm:text-sm font-bold transition-all shadow-xs hover:shadow-sm group cursor-pointer"
+            >
+              <CalendarCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:scale-110" />
+              <span>৩-ধাপে ডাক্তার সিরিয়াল নিন (Appointment Desk)</span>
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
             <Link
               prefetch={false}
               href="/consultants/friday"
