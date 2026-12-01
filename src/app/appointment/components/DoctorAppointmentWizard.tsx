@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
+import { useState, useMemo, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Doctor } from "@/services/db";
 import { DepartmentOption } from "@/data/departments";
@@ -38,19 +38,29 @@ function DoctorAppointmentWizardInner({
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(
     initialDoctor ? 3 : initialDept ? 2 : 1
   );
+  const wizardRef = useRef<HTMLDivElement>(null);
+
+  const scrollToWizard = () => {
+    requestAnimationFrame(() => {
+      wizardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
 
   // Handle department selection -> Move to step 2
   const handleSelectDepartment = (deptValue: string) => {
     setSelectedDept(deptValue);
     setCurrentStep(2);
-    window.scrollTo({ top: 120, behavior: "smooth" });
+    scrollToWizard();
   };
 
   // Handle doctor selection -> Move to step 3
   const handleSelectDoctor = (doctor: Doctor) => {
     setSelectedDoctor(doctor);
     setCurrentStep(3);
-    window.scrollTo({ top: 120, behavior: "smooth" });
+    scrollToWizard();
   };
 
   // Step indicator navigation
@@ -65,7 +75,11 @@ function DoctorAppointmentWizardInner({
   };
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div
+      ref={wizardRef}
+      id="appointment-wizard"
+      className="space-y-6 sm:space-y-8 scroll-mt-20 min-[992px]:scroll-mt-24"
+    >
       {/* 3-Step Visual Indicator */}
       <AppointmentStepIndicator
         currentStep={currentStep}
@@ -91,14 +105,20 @@ function DoctorAppointmentWizardInner({
           departmentOptions={departments}
           selectedDoctor={selectedDoctor}
           onSelectDoctor={handleSelectDoctor}
-          onBackToDept={() => setCurrentStep(1)}
+          onBackToDept={() => {
+            setCurrentStep(1);
+            scrollToWizard();
+          }}
         />
       )}
 
       {currentStep === 3 && selectedDoctor && (
         <AppointmentStepConfirm
           doctor={selectedDoctor}
-          onBackToDoctorList={() => setCurrentStep(2)}
+          onBackToDoctorList={() => {
+            setCurrentStep(2);
+            scrollToWizard();
+          }}
         />
       )}
     </div>
