@@ -37,7 +37,7 @@ export function DoctorDepartmentFaq({
               {doctor.name} সম্পর্কিত সাধারণ প্রশ্নোত্তর (FAQs)
             </h2>
             <p className="text-xs text-muted-foreground">
-              চেম্বার শিডিউল, সিরিয়াল বুকিং ও চিকিৎসা সংক্রান্ত তথ্য
+              ফেনী চেম্বার সিরিয়াল (Doctor Serial Feni), ভিজিট ফি ও রোগী দেখার সময়সূচী
             </p>
           </div>
         </div>

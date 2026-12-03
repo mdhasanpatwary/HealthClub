@@ -5,6 +5,7 @@ import { logger } from "@/lib/logger";
 import { updateTag, revalidatePath } from "next/cache";
 import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { SymptomItem, SYMPTOMS_DATA, getSymptomBySlug } from "@/data/symptomsData";
+import { SYMPTOMS_EN_MAP } from "@/data/symptoms/symptomsEnMap";
 import { hasAdminPermission } from "@/lib/permissions";
 
 const SYMPTOMS_CACHE_TAG = "symptoms-data";
@@ -35,6 +36,7 @@ function formatSymptomFromDb(record: {
   faqs: unknown;
 }): SymptomItem {
   const staticItem = getSymptomBySlug(record.slug);
+  const enOverlay = SYMPTOMS_EN_MAP[record.slug] ?? staticItem;
   return {
     id: record.id,
     slug: record.slug,
@@ -63,6 +65,11 @@ function formatSymptomFromDb(record: {
       ? (record.redFlagsBn as string[])
       : [],
     emergencyActionTextBn: record.emergencyActionTextBn,
+    blufAnswerEn: enOverlay?.blufAnswerEn,
+    possibleCausesEn: enOverlay?.possibleCausesEn,
+    initialActionsEn: enOverlay?.initialActionsEn,
+    redFlagsEn: enOverlay?.redFlagsEn,
+    emergencyActionTextEn: enOverlay?.emergencyActionTextEn,
     relatedTests: Array.isArray(record.relatedTests)
       ? (record.relatedTests as SymptomItem["relatedTests"])
       : [],

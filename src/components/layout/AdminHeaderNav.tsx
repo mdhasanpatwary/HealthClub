@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, ChevronDown, ShoppingBag, ExternalLink } from "lucide-react";
 import { AdminRole } from "@/services/db";
-import { useAdminCounts } from "@/app/admin/hooks/useAdminCounts";
+import { useAdminCounts } from "@/app/(bn)/admin/hooks/useAdminCounts";
 import {
   DropdownMenu,
   DropdownMenuContent,

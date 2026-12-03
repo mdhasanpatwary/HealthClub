@@ -11,6 +11,7 @@ interface PartnerCallButtonProps {
   partnerSlug?: string | null;
   partnerCategory: string;
   phone: string;
+  locale?: "bn" | "en";
   className?: string;
 }
 
@@ -20,8 +21,10 @@ export function PartnerCallButton({
   partnerSlug,
   partnerCategory,
   phone,
+  locale = "bn",
   className,
 }: PartnerCallButtonProps) {
+  const isEn = locale === "en";
   const { isEnabled, hotline, resolveDialable } = useCallRouting();
   const dialablePhone = resolveDialable(phone);
 
@@ -39,7 +42,7 @@ export function PartnerCallButton({
           sourceComponent: "PartnerCard",
         });
       }}
-      aria-label={`কল করুন - ${partnerName}`}
+      aria-label={`${isEn ? "Call" : "কল করুন"} - ${partnerName}`}
       className={buttonVariants({
         variant: "default",
         size: "sm",
@@ -49,7 +52,15 @@ export function PartnerCallButton({
       })}
     >
       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-      <span>{isEnabled ? "হেলথ ক্লাবে কল" : "কল করুন"}</span>
+      <span>
+        {isEnabled
+          ? isEn
+            ? "Call Health Club"
+            : "হেলথ ক্লাবে কল"
+          : isEn
+            ? "Call Now"
+            : "কল করুন"}
+      </span>
     </a>
   );
 }

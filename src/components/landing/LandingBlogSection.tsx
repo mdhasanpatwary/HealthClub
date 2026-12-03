@@ -10,14 +10,31 @@ import { BlogPost, BlogPostCardItem } from "@/types/blog";
 interface LandingBlogSectionProps {
   posts: (BlogPost | BlogPostCardItem)[];
   limit?: number;
+  locale?: "bn" | "en";
+}
+
+function formatEnDate(dateStr?: string): string {
+  if (!dateStr) return "2026";
+  const parsed = new Date(dateStr);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  return dateStr;
 }
 
 export function LandingBlogSection({
   posts,
   limit = 3,
+  locale = "bn",
 }: LandingBlogSectionProps) {
   if (!posts || posts.length === 0) return null;
 
+  const isEn = locale === "en";
+  const blogBase = isEn ? "/en/blog" : "/blog";
   const displayPosts = posts.slice(0, limit);
 
   return (
@@ -30,25 +47,29 @@ export function LandingBlogSection({
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-1.5 sm:space-y-2 text-center sm:text-left">
             <span className="section-label">
-              স্বাস্থ্য ব্লগ ও হাসপাতাল গাইড
+              {isEn ? "Health Blog & Hospital Guides" : "স্বাস্থ্য ব্লগ ও হাসপাতাল গাইড"}
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-secondary dark:text-white mt-1">
-              ফেনীর সেরা হাসপাতাল ও স্বাস্থ্য গাইড
+              {isEn
+                ? "Top Hospitals & Healthcare Guides in Feni"
+                : "ফেনীর সেরা হাসপাতাল ও স্বাস্থ্য গাইড"}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-              ফেনী জেলার শীর্ষ হাসপাতাল, বিশেষজ্ঞ ডাক্তার, ডায়াগনস্টিক খরচ ও মেম্বার ডিসকাউন্টের তথ্যবহুল গাইড।
+              {isEn
+                ? "In-depth directories on leading Feni hospitals, specialist doctors, diagnostic costs, and member discounts."
+                : "ফেনী জেলার শীর্ষ হাসপাতাল, বিশেষজ্ঞ ডাক্তার, ডায়াগনস্টিক খরচ ও মেম্বার ডিসকাউন্টের তথ্যবহুল গাইড।"}
             </p>
           </div>
 
           <Link
-            href="/blog"
+            href={blogBase}
             prefetch={false}
             className={cn(
               buttonVariants({ variant: "outline" }),
               "border-primary/40 text-primary hover:bg-primary/5 shrink-0 self-center sm:self-end text-xs sm:text-sm hidden sm:inline-flex"
             )}
           >
-            সকল ব্লগ পড়ুন
+            {isEn ? "Read All Guides" : "সকল ব্লগ পড়ুন"}
             <ArrowRight className="h-4 w-4 ml-1.5" />
           </Link>
         </div>
@@ -56,12 +77,20 @@ export function LandingBlogSection({
         {/* 3-Column Responsive Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {displayPosts.map((post) => {
-            const title = post.titleBn || post.titleEn;
-            const excerpt = post.excerptBn || post.excerptEn;
-            const categoryName = post.categoryNameBn || post.categoryNameEn;
-            const readTime = post.readTimeBn || post.readTimeEn;
-            const authorName = post.author.nameBn || post.author.nameEn;
-            const dateStr = formatArticleDate(post.publishedDate);
+            const title = isEn ? post.titleEn || post.titleBn : post.titleBn || post.titleEn;
+            const excerpt = isEn ? post.excerptEn || post.excerptBn : post.excerptBn || post.excerptEn;
+            const categoryName = isEn
+              ? post.categoryNameEn || post.categoryNameBn
+              : post.categoryNameBn || post.categoryNameEn;
+            const readTime = isEn
+              ? post.readTimeEn || post.readTimeBn
+              : post.readTimeBn || post.readTimeEn;
+            const authorName = isEn
+              ? post.author.nameEn || post.author.nameBn
+              : post.author.nameBn || post.author.nameEn;
+            const dateStr = isEn
+              ? formatEnDate(post.publishedDate)
+              : formatArticleDate(post.publishedDate);
 
             const facilityCount =
               ("facilityCount" in post && post.facilityCount !== undefined)
@@ -120,7 +149,7 @@ export function LandingBlogSection({
 
                     {/* Title */}
                     <h3 className="font-heading text-base sm:text-lg font-bold tracking-tight text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-                      <Link href={`/blog/${post.slug}`} prefetch={false} className="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg">
+                      <Link href={`${blogBase}/${post.slug}`} prefetch={false} className="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg">
                         <span className="absolute inset-0" aria-hidden="true" />
                         {title}
                       </Link>
@@ -135,13 +164,15 @@ export function LandingBlogSection({
                   {/* Action Footer */}
                   <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
                     <span className="flex items-center gap-1 group-hover:gap-2 transition-all">
-                      সম্পূর্ণ গাইড পড়ুন
+                      {isEn ? "Read Full Guide" : "সম্পূর্ণ গাইড পড়ুন"}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
 
                     {facilityCount > 0 && (
                       <span className="text-[11px] font-normal text-muted-foreground bg-muted/80 px-2 py-0.5 rounded-md">
-                        {`${toBanglaNums(facilityCount)}টি তালিকাভুক্ত`}
+                        {isEn
+                          ? `${facilityCount} Listed`
+                          : `${toBanglaNums(facilityCount)}টি তালিকাভুক্ত`}
                       </span>
                     )}
                   </div>
@@ -154,14 +185,14 @@ export function LandingBlogSection({
         {/* Mobile View All Button */}
         <div className="pt-2 sm:hidden">
           <Link
-            href="/blog"
+            href={blogBase}
             prefetch={false}
             className={cn(
               buttonVariants({ variant: "outline" }),
               "w-full border-primary/40 text-primary hover:bg-primary/5 py-2.5 text-xs font-semibold justify-center flex items-center gap-1.5"
             )}
           >
-            সকল স্বাস্থ্য ও হাসপাতাল ব্লগ পড়ুন
+            {isEn ? "Read All Health & Hospital Guides" : "সকল স্বাস্থ্য ও হাসপাতাল ব্লগ পড়ুন"}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node -e \"['public/sw.js','public/sw.js.map'].forEach(f=>{try{require('fs').unlinkSync(f)}catch(e){}})\" && next dev",
+    "prebuild": "prisma generate && npx tsx scripts/generate-llms-txt.ts",
     "build": "prisma generate && next build --webpack",
     "postinstall": "prisma generate",
     "start": "next start",
@@ -19,6 +20,7 @@
     "db:pull-products": "npx tsx scripts/sync-products-from-supabase.ts",
     "llms:generate": "DOTENV_CONFIG_PATH=.env.local npx tsx -r dotenv/config scripts/generate-llms-txt.ts",
     "seo:audit": "node scripts/verify-sitemap.mjs",
+    "seo:gsc-loop": "node scripts/gsc-monthly-ctr-loop.mjs",
     "audit:geo": "node scripts/audit-seo-aeo-geo.mjs"
   },
   "dependencies": {

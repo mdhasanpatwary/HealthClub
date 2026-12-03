@@ -6,11 +6,17 @@ import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
 
 interface LandingProbashiSpotlightProps {
   hotline?: string;
+  locale?: "bn" | "en";
 }
 
-export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingProbashiSpotlightProps) {
-  const defaultMsg =
-    "আসসালামু আলাইকুম। আমি প্রবাস থেকে পরিবারের চিকিৎসার জন্য হেলথ ক্লাবের ডাক্তার সিরিয়াল ও পার্টনার ছাড়ের সেবা নিতে চাচ্ছি।";
+export function LandingProbashiSpotlight({
+  hotline = "01886763849",
+  locale = "bn",
+}: LandingProbashiSpotlightProps) {
+  const isEn = locale === "en";
+  const defaultMsg = isEn
+    ? "Assalamu Alaikum. I am contacting from abroad to arrange a doctor serial and partner discount for my family in Feni through Health Club."
+    : "আসসালামু আলাইকুম। আমি প্রবাস থেকে পরিবারের চিকিৎসার জন্য হেলথ ক্লাবের ডাক্তার সিরিয়াল ও পার্টনার ছাড়ের সেবা নিতে চাচ্ছি।";
   const whatsappUrl = getWhatsAppUniversalUrl(hotline, defaultMsg);
 
   return (
@@ -24,27 +30,43 @@ export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingPro
           <div className="space-y-3 text-center md:text-left max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold mb-2 sm:mb-2.5">
               <Globe2 className="h-3.5 w-3.5" />
-              <span>প্রবাসী পরিবার স্পেশাল কেয়ার (Probashi Care Desk)</span>
+              <span>
+                {isEn
+                  ? "Expatriate Family Special Care (Probashi Care Desk)"
+                  : "প্রবাসী পরিবার স্পেশাল কেয়ার (Probashi Care Desk)"}
+              </span>
             </div>
             <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-secondary dark:text-white leading-tight">
-              প্রবাসে আপনি, দেশে পরিবারের <br className="hidden sm:inline" />
-              <span className="text-sky-600 dark:text-sky-400">চিকিৎসা সেবায় হেলথ ক্লাব</span>
+              {isEn ? (
+                <>
+                  Living Abroad? Care for Your Family&apos;s{" "}
+                  <br className="hidden sm:inline" />
+                  <span className="text-sky-600 dark:text-sky-400">Healthcare with Health Club</span>
+                </>
+              ) : (
+                <>
+                  প্রবাসে আপনি, দেশে পরিবারের <br className="hidden sm:inline" />
+                  <span className="text-sky-600 dark:text-sky-400">চিকিৎসা সেবায় হেলথ ক্লাব</span>
+                </>
+              )}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              সৌদি আরব, আমিরাত, কাতার বা বিশ্বের যেকোনো প্রান্ত থেকে আপনার পিতা-মাতা ও পরিবারের জন্য ফেনী সদরের বিশেষজ্ঞ ডাক্তার সিরিয়াল, পার্টনার ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় এবং অগ্রাধিকার সেবা নিশ্চিত করুন।
+              {isEn
+                ? "From Saudi Arabia, UAE, Qatar, or anywhere worldwide, arrange specialist doctor serials in Feni Sadar, 10-30% partner lab discounts, and priority care for your parents and family."
+                : "সৌদি আরব, আমিরাত, কাতার বা বিশ্বের যেকোনো প্রান্ত থেকে আপনার পিতা-মাতা ও পরিবারের জন্য ফেনী সদরের বিশেষজ্ঞ ডাক্তার সিরিয়াল, পার্টনার ল্যাব টেস্টে ১০-৩০% মেম্বার ছাড় এবং অগ্রাধিকার সেবা নিশ্চিত করুন।"}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
             <Link
-              href="/probashi"
+              href={isEn ? "/en/probashi" : "/probashi"}
               prefetch={false}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 rounded-2xl shadow-xs"
               )}
             >
-              <span>প্রবাসী ডেস্ক দেখুন</span>
+              <span>{isEn ? "Explore Probashi Desk" : "প্রবাসী ডেস্ক দেখুন"}</span>
               <ArrowRight className="h-4 w-4 ml-1.5" />
             </Link>
 
@@ -58,7 +80,7 @@ export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingPro
               )}
             >
               <MessageCircle className="h-4 w-4 mr-1.5 fill-current" />
-              <span>হোয়াটসঅ্যাপে সিরিয়াল</span>
+              <span>{isEn ? "Book via WhatsApp" : "হোয়াটসঅ্যাপে সিরিয়াল"}</span>
             </a>
           </div>
         </div>
@@ -70,10 +92,12 @@ export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingPro
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h3 className="font-heading text-lg font-bold text-secondary dark:text-white">
-              দালালমুক্ত অফিসিয়াল সিরিয়াল
+              {isEn ? "Broker-Free Official Serials" : "দালালমুক্ত অফিসিয়াল সিরিয়াল"}
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              প্রবাস থেকে তথ্য পাঠালে আমাদের টিম ফেনী সদরের সঠিক বিশেষজ্ঞ ডাক্তারের চেম্বারে যোগাযোগ করে কনফার্ম সিরিয়াল টোকেন সংগ্রহ করে দেয়।
+              {isEn
+                ? "Send patient details from abroad and our team coordinates directly with Feni Sadar specialist chambers to confirm an official serial token."
+                : "প্রবাস থেকে তথ্য পাঠালে আমাদের টিম ফেনী সদরের সঠিক বিশেষজ্ঞ ডাক্তারের চেম্বারে যোগাযোগ করে কনফার্ম সিরিয়াল টোকেন সংগ্রহ করে দেয়।"}
             </p>
           </div>
 
@@ -82,10 +106,12 @@ export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingPro
               <BadgePercent className="h-5 w-5" />
             </div>
             <h3 className="font-heading text-lg font-bold text-secondary dark:text-white">
-              ১০-৩০% মেম্বার ছাড় (ফেনী সদর)
+              {isEn ? "10-30% Member Discount (Feni Sadar)" : "১০-৩০% মেম্বার ছাড় (ফেনী সদর)"}
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              চুক্তিবদ্ধ পার্টনার ডায়াগনস্টিক ল্যাব ও হাসপাতালে সব ধরনের টেস্টে সরাসরি ১০-৩০% মেম্বার ছাড়ের সুবিধা পায় প্রবাসী পরিবার।
+              {isEn
+                ? "Expatriate families receive direct 10-30% member discounts on diagnostic tests and hospital bills at contracted Feni Sadar partner facilities."
+                : "চুক্তিবদ্ধ পার্টনার ডায়াগনস্টিক ল্যাব ও হাসপাতালে সব ধরনের টেস্টে সরাসরি ১০-৩০% মেম্বার ছাড়ের সুবিধা পায় প্রবাসী পরিবার।"}
             </p>
           </div>
 
@@ -94,10 +120,12 @@ export function LandingProbashiSpotlight({ hotline = "01886763849" }: LandingPro
               <Users className="h-5 w-5" />
             </div>
             <h3 className="font-heading text-lg font-bold text-secondary dark:text-white">
-              অগ্রাধিকার কেয়ার ও আপডেট
+              {isEn ? "Priority Care & Updates" : "অগ্রাধিকার কেয়ার ও আপডেট"}
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              বয়স্ক পিতা-মাতা যাতে হাসপাতালে একা গিয়ে হয়রানির শিকার না হন এবং ডাক্তার দেখানো শেষে ব্যবস্থাপত্র ও টেস্ট রিপোর্ট প্রবাসে জানানো হয়।
+              {isEn
+                ? "Prevent elderly parents from facing hospital hassles alone, with prescription and lab report updates shared directly with you abroad."
+                : "বয়স্ক পিতা-মাতা যাতে হাসপাতালে একা গিয়ে হয়রানির শিকার না হন এবং ডাক্তার দেখানো শেষে ব্যবস্থাপত্র ও টেস্ট রিপোর্ট প্রবাসে জানানো হয়।"}
             </p>
           </div>
         </div>

@@ -65,14 +65,107 @@ export function convertBnDigitsToEn(str: string): string {
 }
 
 /**
- * Normalizes Bangladeshi phone numbers into Google & schema standard +880 format
+ * Normalizes Bangladeshi phone numbers into Google & schema standard +880 E.164 format.
+ * Handles Bengali numerals, hyphens/spaces, multi-number strings, mobile (`01...`),
+ * and landline numbers (`0331-...`, `02-...`).
  */
 export function formatBangladeshiPhoneIntl(phone: string): string {
-  const digits = phone.replace(/[^\d+]/g, "");
+  const firstSegment = (phone || "").split(/[,/|]+/)[0] || "";
+  const ascii = convertBnDigitsToEn(firstSegment);
+  const digits = ascii.replace(/[^\d+]/g, "");
+  if (!digits) return "";
   if (digits.startsWith("+880")) return digits;
   if (digits.startsWith("880")) return `+${digits}`;
-  if (digits.startsWith("01")) return `+88${digits}`;
-  return phone.trim();
+  if (/^0\d{7,10}$/.test(digits)) return `+88${digits}`;
+  return firstSegment.trim();
+}
+
+const VERIFIED_MEDICAL_INSTITUTION_RULES: ReadonlyArray<{
+  pattern: RegExp;
+  name: string;
+}> = [
+  {
+    pattern: /(?:ঢাকা\s*মেডিক[্যাে]ল\s*কলেজ|dhaka\s*medical\s*college|\bDMC\b)/i,
+    name: "Dhaka Medical College (ঢাকা মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:চট্?ট?গ্রাম\s*মেডিক[্যাে]ল\s*কলেজ|chit+agong\s*medical\s*college|chattogram\s*medical\s*college|\bCMC\b|সিএমসি)/i,
+    name: "Chittagong Medical College (চট্টগ্রাম মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:কুমিল্লা\s*মেডিক[্যাে]ল\s*কলেজ|comilla\s*medical\s*college|cumilla\s*medical\s*college|\bCoMC\b)/i,
+    name: "Cumilla Medical College (কুমিল্লা মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:স্যার\s*সলিমুল্লাহ\s*মেডিক[্যাে]ল\s*কলেজ|sir\s*salimullah\s*medical\s*college|\bSSMC\b)/i,
+    name: "Sir Salimullah Medical College (স্যার সলিমুল্লাহ মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:শহীদ\s*সোহরাওয়ার্দী\s*মেডিক[্যাে]ল\s*কলেজ|shaheed\s*suhrawardy\s*medical\s*college|\bShSMC\b)/i,
+    name: "Shaheed Suhrawardy Medical College (শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:ময়মনসিংহ\s*মেডিক[্যাে]ল\s*কলেজ|ময়মনসিংহ\s*মেডিক[্যাে]ল\s*কলেজ|mymensingh\s*medical\s*college|\bMMC\b)/i,
+    name: "Mymensingh Medical College (ময়মনসিংহ মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:রাজশাহী\s*মেডিক[্যাে]ল\s*কলেজ|rajshahi\s*medical\s*college|\bRMC\b)/i,
+    name: "Rajshahi Medical College (রাজশাহী মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:ওসমানী\s*মেডিক[্যাে]ল\s*কলেজ|osmani\s*medical\s*college|\bSOMC\b)/i,
+    name: "Sylhet M.A.G. Osmani Medical College (সিলেট ওসমানী মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:শেরে\s*বাংলা\s*মেডিক[্যাে]ল\s*কলেজ|শের-ই-বাংলা\s*মেডিক[্যাে]ল\s*কলেজ|sher-?e-?bangla\s*medical\s*college|\bSBMC\b)/i,
+    name: "Sher-e-Bangla Medical College (শেরেবাংলা মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:রংপুর\s*মেডিক[্যাে]ল\s*কলেজ|rangpur\s*medical\s*college|\bRpMC\b)/i,
+    name: "Rangpur Medical College (রংপুর মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:মুগদা\s*মেডিক[্যাে]ল\s*কলেজ|mugda\s*medical\s*college)/i,
+    name: "Mugda Medical College (মুগদা মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:নোয়াখালী\s*মেডিক[্যাে]ল\s*কলেজ|আব্দুল\s*মালেক\s*উকিল\s*মেডিক[্যাে]ল\s*কলেজ|abdul\s*malek\s*ukil\s*medical\s*college|noakhali\s*medical\s*college)/i,
+    name: "Abdul Malek Ukil Medical College (নোয়াখালী মেডিকেল কলেজ)",
+  },
+  {
+    pattern: /(?:বঙ্গবন্ধু\s*শেখ\s*মুজিব\s*মেডিক[্যাে]ল\s*বিশ্ববিদ্যাল[য়য]|বাংলাদেশ\s*মেডিক[্যাে]ল\s*বিশ্ববিদ্যাল[য়য]|bangabandhu\s*sheikh\s*mujib\s*medical\s*university|\bBSMMU\b|বিএসএম\s*এম[,\s]*ইউ|বিএমইউ|\bBMU\b|\bIPGMR\b|পিজি\s*হাসপাতাল)/i,
+    name: "Bangabandhu Sheikh Mujib Medical University (BSMMU)",
+  },
+  {
+    pattern: /(?:বারডেম|BIRDEM)/i,
+    name: "BIRDEM Academy (বারডেম একাডেমি)",
+  },
+];
+
+/**
+ * Extracts verified academic medical institution entities from degree/designation text.
+ * Returns `undefined` when only raw degree acronyms (e.g. "MBBS, FCPS") exist without an
+ * identifiable medical college or university, avoiding invalid EducationalOrganization nodes.
+ */
+export function extractVerifiedMedicalInstitutions(
+  degrees?: string | null,
+  designation?: string | null
+): Array<{ "@type": "CollegeOrUniversity"; name: string }> | undefined {
+  const combined = `${degrees || ""} ${designation || ""}`.trim();
+  if (!combined) return undefined;
+
+  const matchedNames = new Set<string>();
+  for (const rule of VERIFIED_MEDICAL_INSTITUTION_RULES) {
+    if (rule.pattern.test(combined)) {
+      matchedNames.add(rule.name);
+    }
+  }
+
+  if (matchedNames.size === 0) return undefined;
+  return Array.from(matchedNames).map((name) => ({
+    "@type": "CollegeOrUniversity" as const,
+    name,
+  }));
 }
 
 /**

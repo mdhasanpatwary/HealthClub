@@ -4,16 +4,25 @@ export interface MedicineDosageGuideline {
   frequencyBn: string; // e.g., "প্রতি ৪ থেকে ৬ ঘণ্টা পরপর (প্রয়োজনে)"
   maxDailyDoseBn: string; // e.g., "২৪ ঘণ্টায় সর্বোচ্চ ৪,০০০ মিগ্রা"
   specialNoteBn?: string; // e.g., "খাবারের পরে খাওয়া ভালো"
+  targetGroupEn?: string;
+  standardDoseEn?: string;
+  frequencyEn?: string;
+  maxDailyDoseEn?: string;
+  specialNoteEn?: string;
 }
 
 export interface MedicineSideEffects {
   commonBn: string[]; // সাধারণ বা মৃদু পার্শ্বপ্রতিক্রিয়া
   rareOrSevereBn: string[]; // জরুরি বা মারাত্মক পার্শ্বপ্রতিক্রিয়া (যখন ডাক্তার দেখাতে হবে)
+  commonEn?: string[];
+  rareOrSevereEn?: string[];
 }
 
 export interface MedicineFaq {
   questionBn: string;
   answerBn: string;
+  questionEn?: string;
+  answerEn?: string;
 }
 
 /**
@@ -74,7 +83,9 @@ export interface MedicineGuideItem {
   publishedDate: string;
   lastUpdatedDate: string;
   blufAnswerBn: string; // 40-60 words concise answer for GEO/AEO snippet
+  blufAnswerEn?: string;
   indicationsBn: string[];
+  indicationsEn?: string[];
   dosageGuidelines: MedicineDosageGuideline[];
   administrationRulesBn: string[];
   missedDoseGuidanceBn: string;

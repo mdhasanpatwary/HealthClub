@@ -3,7 +3,7 @@
 import { Doctor } from "@/services/db";
 import { getSessionUser } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
 import { invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { broadcastAdminAlert } from "@/lib/realtimeEmitter";
 import {
@@ -58,8 +58,6 @@ function revalidateDoctorCaches(doctorSlug?: string) {
     invalidateMemoryCacheByTag("admin-stats");
     updateTag(DOCTORS_TAG);
     updateTag("admin-stats");
-    revalidateTag(DOCTORS_TAG, "max");
-    revalidateTag("admin-stats", "max");
     revalidatePath("/consultants");
     revalidatePath("/api/doctors-cards");
     revalidatePath("/partner/dashboard");

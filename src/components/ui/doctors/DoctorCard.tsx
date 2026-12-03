@@ -12,19 +12,46 @@ import { DoctorAvailabilityBadge, DoctorNoticeBanner } from "./DoctorAvailabilit
 import { getUpazilaLabel } from "@/data/feniLocations";
 import type { DoctorRatingStats } from "@/lib/seo/doctorRatingUtils";
 import { toBanglaNums } from "@/lib/utils";
+import { resolveDoctorEnglishName } from "@/lib/seo/doctorTransliteration";
+import { resolveDepartmentEnglishLabel } from "@/data/departments";
+import { translateBengaliProfileTextToEn, toAsciiDigits } from "@/lib/seo/bilingualProfileHelper";
 
 interface DoctorCardProps {
   doctor: Doctor & { resolvedUpazila?: string; ratingStats?: DoctorRatingStats | null };
   variant?: "directory" | "partner-roster";
   onDetailsClick?: (doc: Doctor) => void;
   onSerialClick: (doc: Doctor) => void;
+  locale?: "bn" | "en";
 }
 
 function DoctorCardComponent({
   doctor: doc,
   onSerialClick,
+  locale = "bn",
 }: DoctorCardProps) {
-  const profileUrl = `/consultants/${encodeURIComponent(doc.slug || doc.id)}`;
+  const isEn = locale === "en";
+  const profileUrl = isEn
+    ? `/en/consultants/${encodeURIComponent(doc.slug || doc.id)}`
+    : `/consultants/${encodeURIComponent(doc.slug || doc.id)}`;
+  const docName = isEn ? resolveDoctorEnglishName(doc.name, doc.nameEn) || doc.name : doc.name;
+  const docSpecialty = isEn
+    ? resolveDepartmentEnglishLabel(doc.department) || doc.specialty
+    : doc.specialty;
+  const docDegrees = isEn
+    ? translateBengaliProfileTextToEn(doc.degrees) || doc.degrees
+    : doc.degrees;
+  const docDesignation = isEn
+    ? translateBengaliProfileTextToEn(doc.designation) || doc.designation
+    : doc.designation;
+  const docChamber = isEn
+    ? translateBengaliProfileTextToEn(doc.chamberName) || doc.chamberName
+    : doc.chamberName;
+  const docDays = isEn
+    ? translateBengaliProfileTextToEn(doc.visitingDays) || doc.visitingDays
+    : doc.visitingDays;
+  const docHours = isEn
+    ? translateBengaliProfileTextToEn(doc.visitingHours) || doc.visitingHours
+    : doc.visitingHours;
 
   return (
     <Card className="h-full flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card hover:border-primary/50 hover:shadow-md transition-all duration-200 group">
@@ -40,7 +67,7 @@ function DoctorCardComponent({
           >
             <DoctorAvatar
               src={doc.imageUrl}
-              alt={`${doc.name} (${doc.nameEn || "Doctor in Feni"}) - ${doc.specialty} ফেনী`}
+              alt={`${docName} (${doc.nameEn || "Doctor in Feni"}) - ${docSpecialty} Feni`}
               className="h-16 w-16 sm:h-18 sm:w-18 rounded-2xl shadow-2xs"
             />
           </Link>
@@ -49,21 +76,21 @@ function DoctorCardComponent({
               href={profileUrl}
               prefetch={false}
               className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white leading-snug line-clamp-1 hover:text-primary transition-colors block"
-              title={doc.name}
+              title={docName}
             >
-              {doc.name}
+              {docName}
             </Link>
-            <p className="text-xs font-bold text-primary leading-tight line-clamp-1" title={doc.specialty}>
-              {doc.specialty}
+            <p className="text-xs font-bold text-primary leading-tight line-clamp-1" title={docSpecialty}>
+              {docSpecialty}
             </p>
-            {doc.degrees && (
-              <p className="text-xs text-muted-foreground leading-tight line-clamp-1" title={doc.degrees}>
-                {doc.degrees}
+            {docDegrees && (
+              <p className="text-xs text-muted-foreground leading-tight line-clamp-1" title={docDegrees}>
+                {docDegrees}
               </p>
             )}
-            {doc.designation && (
-              <p className="text-xs text-foreground/80 font-medium leading-tight line-clamp-1 pt-0.5" title={doc.designation}>
-                {doc.designation}
+            {docDesignation && (
+              <p className="text-xs text-foreground/80 font-medium leading-tight line-clamp-1 pt-0.5" title={docDesignation}>
+                {docDesignation}
               </p>
             )}
           </div>
@@ -76,23 +103,31 @@ function DoctorCardComponent({
             {doc.ratingStats && doc.ratingStats.reviewCount > 0 && (
               <span
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0"
-                title={`রোগী সন্তুষ্টি রেটিং: ${doc.ratingStats.ratingFormattedBn}/৫ (${doc.ratingStats.reviewCountFormattedBn}টি ভেরিফাইড রিভিউ)`}
+                title={
+                  isEn
+                    ? `Patient rating: ${toAsciiDigits(doc.ratingStats.ratingFormattedBn)}/5 (${doc.ratingStats.reviewCount} verified reviews)`
+                    : `রোগী সন্তুষ্টি রেটিং: ${doc.ratingStats.ratingFormattedBn}/৫ (${doc.ratingStats.reviewCountFormattedBn}টি ভেরিফাইড রিভিউ)`
+                }
               >
                 <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-                <span>{doc.ratingStats.ratingFormattedBn}</span>
-                <span className="text-[10px] text-muted-foreground/80 font-normal">({doc.ratingStats.reviewCountFormattedBn})</span>
+                <span>
+                  {isEn ? toAsciiDigits(doc.ratingStats.ratingFormattedBn) : doc.ratingStats.ratingFormattedBn}
+                </span>
+                <span className="text-[10px] text-muted-foreground/80 font-normal">
+                  ({isEn ? doc.ratingStats.reviewCount : doc.ratingStats.reviewCountFormattedBn})
+                </span>
               </span>
             )}
             {doc.partnerId && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 <SpriteIcon name="shield-check" className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>পার্টনার চেম্বার</span>
+                <span>{isEn ? "Partner Chamber" : "পার্টনার চেম্বার"}</span>
               </span>
             )}
           </div>
           {doc.roomNo && (
             <span className="inline-flex items-center text-xs font-semibold text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-md border border-border/60 shrink-0">
-              {`রুম #${doc.roomNo}`}
+              {isEn ? `Room #${toAsciiDigits(doc.roomNo)}` : `রুম #${doc.roomNo}`}
             </span>
           )}
         </div>
@@ -107,15 +142,21 @@ function DoctorCardComponent({
           <div className="flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-1.5 min-w-0 flex-1 text-foreground font-semibold">
               <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span className="truncate" title={doc.chamberName}>
-                {doc.chamberName}
+              <span className="truncate" title={docChamber}>
+                {docChamber}
               </span>
               {doc.chambers && doc.chambers.length > 1 && (
                 <span
-                  title={`${doc.name}-এর মোট ${doc.chambers.length}টি চেম্বার রয়েছে`}
+                  title={
+                    isEn
+                      ? `${docName} has ${doc.chambers.length} chambers`
+                      : `${doc.name}-এর মোট ${doc.chambers.length}টি চেম্বার রয়েছে`
+                  }
                   className="inline-flex items-center text-xs font-bold text-primary bg-primary/10 border border-primary/25 px-1.5 py-0.2 rounded shrink-0"
                 >
-                  +{toBanglaNums(doc.chambers.length - 1)} চেম্বার
+                  {isEn
+                    ? `+${doc.chambers.length - 1} Chambers`
+                    : `+${toBanglaNums(doc.chambers.length - 1)} চেম্বার`}
                 </span>
               )}
             </div>
@@ -130,21 +171,21 @@ function DoctorCardComponent({
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40 text-xs">
             <div className="flex items-center gap-1.5 text-foreground/85 min-w-0 flex-1 truncate">
               <SpriteIcon name="calendar" className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span className="truncate" title={doc.visitingDays}>
-                {doc.visitingDays}
+              <span className="truncate" title={docDays}>
+                {docDays}
               </span>
             </div>
             {doc.consultationFee && (
               <span className="shrink-0 font-bold text-primary font-mono text-xs bg-primary/10 px-2 py-0.5 rounded">
-                {doc.consultationFee}
+                {isEn ? `৳${toAsciiDigits(String(doc.consultationFee))}` : doc.consultationFee}
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground truncate">
             <SpriteIcon name="clock" className="h-3.5 w-3.5 text-muted-foreground/70 shrink-0" />
-            <span className="truncate" title={doc.visitingHours}>
-              {doc.visitingHours}
+            <span className="truncate" title={docHours}>
+              {docHours}
             </span>
           </div>
         </div>
@@ -155,20 +196,20 @@ function DoctorCardComponent({
         <Link
           href={profileUrl}
           prefetch={false}
-          aria-label={`প্রোফাইল দেখুন - ${doc.name}`}
+          aria-label={isEn ? `View profile - ${docName}` : `প্রোফাইল দেখুন - ${doc.name}`}
           className="inline-flex items-center justify-center gap-1.5 min-h-[44px] text-xs font-bold rounded-xl border border-border/80 bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
         >
-          <span>প্রোফাইল দেখুন</span>
+          <span>{isEn ? "View Profile" : "প্রোফাইল দেখুন"}</span>
           <ChevronRight className="h-4 w-4 text-muted-foreground" />
         </Link>
         <Button
           size="sm"
           onClick={() => onSerialClick(doc)}
-          aria-label={`সিরিয়াল কল - ${doc.name}`}
+          aria-label={isEn ? `Call for serial - ${docName}` : `সিরিয়াল কল - ${doc.name}`}
           className="min-h-[44px] text-xs font-bold rounded-xl bg-primary hover:bg-primary-dark text-white shadow-xs cursor-pointer"
         >
           <SpriteIcon name="phone" className="h-4 w-4 mr-1.5" />
-          সিরিয়াল কল
+          {isEn ? "Book Serial" : "সিরিয়াল কল"}
         </Button>
       </div>
     </Card>

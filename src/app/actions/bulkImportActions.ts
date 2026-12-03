@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { assertAdminPermission } from "@/lib/session";
 import { logger } from "@/lib/logger";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
 import {
   doctorImportSchema,
   partnerImportSchema,
@@ -94,7 +94,6 @@ export async function bulkImportDoctorsAction(
 
     updateTag(DOCTORS_TAG);
     updateTag("admin-stats");
-    revalidateTag(DOCTORS_TAG, "max");
     revalidatePath("/consultants");
     revalidatePath("/api/doctors-cards");
     revalidatePath("/admin");
@@ -189,7 +188,6 @@ export async function bulkImportPartnersAction(
 
     updateTag(PARTNERS_TAG);
     updateTag("admin-stats");
-    revalidateTag(PARTNERS_TAG, "max");
     revalidatePath("/partner-hospitals");
     revalidatePath("/admin");
     revalidatePath("/admin/partners");

@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { EN_HOMEPAGE_FAQS } from "@/lib/seo/homepageSchema";
 
 
 const FAQS = [
@@ -63,10 +64,12 @@ const FAQS = [
  * Server-rendered, accessible FAQ accordion using semantic HTML5 <details>/<summary>.
  * Requires zero JavaScript on the client side, eliminating script parsing & execution overhead.
  */
-export default function FAQSection() {
+export default function FAQSection({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const items = locale === "en" ? EN_HOMEPAGE_FAQS : FAQS;
+
   return (
     <div className="w-full max-w-3xl mx-auto space-y-4">
-      {FAQS.map((faq, idx) => (
+      {items.map((faq, idx) => (
         <details
           key={idx}
           className="group border border-border rounded-xl bg-background hover:bg-muted/30 transition-colors overflow-hidden"

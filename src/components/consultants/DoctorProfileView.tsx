@@ -25,6 +25,14 @@ import { DoctorPatientReviewsCard } from "./DoctorPatientReviewsCard";
 import { getDoctorClinicalScope, getDoctorSymptomKeywords } from "@/data/doctorSeoData";
 import { isDoctorFridaySpecialist } from "@/lib/doctorChamberUtils";
 import { getDoctorBmdcRegistrationNumber } from "@/lib/seo/doctorSchemaHelpers";
+import { resolveDoctorEnglishName } from "@/lib/seo/doctorTransliteration";
+import { SCHEMA_SPECIALTY_MAP } from "@/lib/seo/medicalEntityGraph";
+import {
+  translateBengaliProfileTextToEn,
+  toAsciiDigits,
+} from "@/lib/seo/bilingualProfileHelper";
+import { resolveDepartmentEnglishLabel } from "@/data/departments";
+import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
 import {
   BmdcVerificationBadge,
   BmdcDoctorCredentialCard,
@@ -39,6 +47,7 @@ interface DoctorProfileViewProps {
   relatedArticles?: BlogPostCardItem[];
   deptDoctorCount?: number;
   reviewStats?: DoctorRatingStats | null;
+  locale?: "bn" | "en";
 }
 
 export default function DoctorProfileView({
@@ -47,32 +56,63 @@ export default function DoctorProfileView({
   relatedArticles = [],
   deptDoctorCount = 0,
   reviewStats = null,
+  locale = "bn",
 }: DoctorProfileViewProps) {
+  const isEn = locale === "en";
   const DeptIcon = DEPT_ICONS[doctor.department] || Stethoscope;
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
-  const deptLabel = DEPT_LABEL_MAP[doctor.department] || doctor.department || doctor.specialty;
+  const deptLabel = isEn
+    ? resolveDepartmentEnglishLabel(doctor.department)
+    : DEPT_LABEL_MAP[doctor.department] || doctor.department || doctor.specialty;
+  const displayNameEn = resolveDoctorEnglishName(doctor.name, doctor.nameEn);
+  const displayName = isEn ? displayNameEn || doctor.name : doctor.name;
+  const specialtyEn = (SCHEMA_SPECIALTY_MAP[doctor.department] || SCHEMA_SPECIALTY_MAP.other).nameEn;
+  const chamberNameEn = translateBengaliProfileTextToEn(doctor.chamberName);
+  const chamberAddressEn = translateBengaliProfileTextToEn(doctor.chamberAddress);
+  const designationEn = translateBengaliProfileTextToEn(doctor.designation);
+  const degreesEn = translateBengaliProfileTextToEn(doctor.degrees);
   const clinicalScopeTags = getDoctorClinicalScope(doctor);
   const symptomKeywords = getDoctorSymptomKeywords(doctor);
   const isFridaySpecialist = isDoctorFridaySpecialist(doctor);
   const bmdcNumber = getDoctorBmdcRegistrationNumber(doctor);
+  const doctorSlugEncoded = encodeURIComponent(doctor.slug || doctor.id);
 
   return (
     <div className="bg-background min-h-screen py-4 sm:py-10 pb-20 sm:pb-12">
       {/* Breadcrumb Navigation */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4 sm:mb-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3">
         <Breadcrumbs
-          items={[
-            { label: "হোম", href: "/" },
-            { label: "বিশেষজ্ঞ ডাক্তার", href: "/consultants" },
-            {
-              label: deptLabel,
-              href:
-                doctor.department && doctor.department !== "other" && doctor.department !== "all"
-                  ? `/consultants/department/${doctor.department}`
-                  : "/consultants",
-            },
-            { label: doctor.name },
-          ]}
+          items={
+            isEn
+              ? [
+                  { label: "Home", href: "/en" },
+                  { label: "Specialist Doctors", href: "/en/consultants" },
+                  {
+                    label: deptLabel,
+                    href:
+                      doctor.department && doctor.department !== "other" && doctor.department !== "all"
+                        ? `/en/consultants/department/${doctor.department}`
+                        : "/en/consultants",
+                  },
+                  { label: displayName },
+                ]
+              : [
+                  { label: "হোম", href: "/" },
+                  { label: "বিশেষজ্ঞ ডাক্তার", href: "/consultants" },
+                  {
+                    label: deptLabel,
+                    href:
+                      doctor.department && doctor.department !== "other" && doctor.department !== "all"
+                        ? `/consultants/department/${doctor.department}`
+                        : "/consultants",
+                  },
+                  { label: doctor.name },
+                ]
+          }
+        />
+        <InlineLanguageLink
+          href={isEn ? `/consultants/${doctorSlugEncoded}` : `/en/consultants/${doctorSlugEncoded}`}
+          targetLocale={isEn ? "bn" : "en"}
         />
       </div>
 
@@ -84,7 +124,7 @@ export default function DoctorProfileView({
             <div className="relative shrink-0 mx-auto md:mx-0">
               <DoctorAvatar
                 src={doctor.imageUrl}
-                alt={`${doctor.name} (${doctor.nameEn || "Doctor in Feni"}) - ${doctor.specialty} ফেনী`}
+                alt={`${doctor.name} (${displayNameEn || "Doctor in Feni"}) - ${doctor.specialty} ফেনী`}
                 priority={Boolean(doctor.imageUrl)}
                 sizes="(max-width: 640px) 112px, 144px"
                 className="h-28 w-28 sm:h-36 sm:w-36 rounded-3xl shadow-sm border-2 border-primary/20"
@@ -99,13 +139,21 @@ export default function DoctorProfileView({
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                 {doctor.department && doctor.department !== "other" && doctor.department !== "all" ? (
                   <Link
-                    href={`/consultants/department/${doctor.department}`}
+                    href={
+                      isEn
+                        ? `/en/consultants/department/${doctor.department}`
+                        : `/consultants/department/${doctor.department}`
+                    }
                     prefetch={false}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 text-xs font-bold transition-all hover:scale-[1.02] shadow-2xs group"
-                    title={`ফেনীর ${deptLabel} বিশেষজ্ঞ ডাক্তার তালিকা দেখুন`}
+                    title={
+                      isEn
+                        ? `View ${deptLabel} specialists in Feni`
+                        : `ফেনীর ${deptLabel} বিশেষজ্ঞ ডাক্তার তালিকা দেখুন`
+                    }
                   >
                     <DeptIcon className="h-3.5 w-3.5" />
-                    <span>{deptLabel} বিভাগ</span>
+                    <span>{isEn ? `${deptLabel} Dept.` : `${deptLabel} বিভাগ`}</span>
                     <span className="text-[10px] text-primary/70 group-hover:translate-x-0.5 transition-transform">→</span>
                   </Link>
                 ) : (
@@ -118,53 +166,66 @@ export default function DoctorProfileView({
                 {isFridaySpecialist && (
                   <Badge variant="outline" className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 rounded-full gap-1">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
-                    <span>শুক্রবার বিশেষজ্ঞ</span>
+                    <span>{isEn ? "Friday Specialist" : "শুক্রবার বিশেষজ্ঞ"}</span>
                   </Badge>
                 )}
                 {bmdcNumber ? (
                   <BmdcVerificationBadge
                     bmdcNumber={bmdcNumber}
-                    doctorName={doctor.name}
+                    doctorName={displayName}
                     variant="profile"
                   />
                 ) : (
                   <Badge variant="outline" className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 px-2.5 py-0.5 rounded-full gap-1">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>ভেরিফাইড বিশেষজ্ঞ</span>
+                    <span>{isEn ? "Verified Specialist" : "ভেরিফাইড বিশেষজ্ঞ"}</span>
                   </Badge>
                 )}
                 {reviewStats && reviewStats.reviewCount > 0 && (
                   <div
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-bold shadow-2xs"
-                    title={`রোগী সন্তুষ্টি রেটিং: ${reviewStats.ratingFormattedBn}/৫ (${reviewStats.reviewCountFormattedBn} জন রোগীর মতামত)`}
+                    title={
+                      isEn
+                        ? `Patient satisfaction rating: ${toAsciiDigits(reviewStats.ratingFormattedBn)}/5 (${reviewStats.reviewCount} reviews)`
+                        : `রোগী সন্তুষ্টি রেটিং: ${reviewStats.ratingFormattedBn}/৫ (${reviewStats.reviewCountFormattedBn} জন রোগীর মতামত)`
+                    }
                   >
                     <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500 shrink-0" />
-                    <span>{reviewStats.ratingFormattedBn}</span>
-                    <span className="text-muted-foreground/85 font-normal text-[11px]">({reviewStats.reviewCountFormattedBn}+ রিভিউ)</span>
+                    <span>{isEn ? toAsciiDigits(reviewStats.ratingFormattedBn) : reviewStats.ratingFormattedBn}</span>
+                    <span className="text-muted-foreground/85 font-normal text-[11px]">
+                      {isEn
+                        ? `(${reviewStats.reviewCount}+ Reviews)`
+                        : `(${reviewStats.reviewCountFormattedBn}+ রিভিউ)`}
+                    </span>
                     <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold border-l border-amber-500/30 pl-1.5">
-                      {reviewStats.satisfactionRateBn} সন্তুষ্টি
+                      {isEn
+                        ? `${toAsciiDigits(reviewStats.satisfactionRateBn)} Satisfaction`
+                        : `${reviewStats.satisfactionRateBn} সন্তুষ্টি`}
                     </span>
                   </div>
                 )}
               </div>
 
               <h1 id="doctor-profile-header" className="font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-secondary dark:text-white tracking-tight leading-tight">
-                {doctor.name}
+                {displayName}
               </h1>
 
-              {doctor.nameEn && (
+              {!isEn && displayNameEn && (
                 <p className="text-xs sm:text-sm font-semibold text-muted-foreground/85 tracking-wide font-sans -mt-1 sm:-mt-1.5">
-                  {doctor.nameEn}
+                  {displayNameEn}
                 </p>
               )}
 
               <p className="text-sm sm:text-base font-bold text-primary">
-                {doctor.specialty}
+                {isEn ? specialtyEn : doctor.specialty}
+                <span className="block text-xs font-medium text-muted-foreground mt-0.5">
+                  {specialtyEn} • Feni Sadar, Bangladesh
+                </span>
               </p>
 
               {/* Quick Clinical Scope Pills */}
               {clinicalScopeTags.length > 0 && (
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5" aria-label="প্রধান চিকিৎসা পরিধি">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 pt-0.5" aria-label={isEn ? "Primary clinical scope" : "প্রধান চিকিৎসা পরিধি"}>
                   {clinicalScopeTags.slice(0, 4).map((tag, idx) => (
                     <span
                       key={idx}
@@ -179,15 +240,17 @@ export default function DoctorProfileView({
 
               <div className="bg-muted/40 p-3 sm:p-4 rounded-2xl text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed max-w-3xl">
                 <span className="font-bold text-muted-foreground block mb-0.5 text-[11px] uppercase tracking-wider">
-                  শিক্ষাগত যোগ্যতা ও ডিগ্রি
+                  {isEn
+                    ? "Degrees & Qualifications"
+                    : "শিক্ষাগত যোগ্যতা ও ডিগ্রি (Degrees & Qualifications)"}
                 </span>
-                {doctor.degrees}
+                {isEn ? degreesEn || doctor.degrees : doctor.degrees}
               </div>
 
               {doctor.designation && (
                 <div className="flex items-center justify-center md:justify-start gap-2 text-xs sm:text-sm text-muted-foreground font-medium">
                   <Building2 className="h-4 w-4 text-primary shrink-0" />
-                  <span>{doctor.designation}</span>
+                  <span>{isEn ? designationEn || doctor.designation : doctor.designation}</span>
                 </div>
               )}
 
@@ -195,12 +258,27 @@ export default function DoctorProfileView({
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-0.5 text-xs">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-muted/60 border border-border/50 text-foreground font-semibold">
                   <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>{doctor.chamberName}{doctor.roomNo ? ` (${doctor.roomNo})` : ""}</span>
+                  <span>
+                    {isEn ? chamberNameEn || doctor.chamberName : doctor.chamberName}
+                    {!isEn && chamberNameEn && chamberNameEn !== doctor.chamberName
+                      ? ` (${chamberNameEn})`
+                      : ""}
+                    {doctor.roomNo ? ` (${isEn ? toAsciiDigits(doctor.roomNo) : doctor.roomNo})` : ""}
+                  </span>
                 </span>
+                {chamberAddressEn && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-muted/40 border border-border/40 text-muted-foreground font-medium">
+                    {chamberAddressEn}
+                  </span>
+                )}
                 {doctor.consultationFee && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-300 font-bold">
-                    <span>ভিজিট ফি:</span>
-                    <span>{doctor.consultationFee}</span>
+                    <span>{isEn ? "Consultation Fee:" : "ভিজিট ফি (Fee):"}</span>
+                    <span>
+                      {isEn
+                        ? `BDT ${toAsciiDigits(String(doctor.consultationFee))}`
+                        : doctor.consultationFee}
+                    </span>
                   </span>
                 )}
               </div>
@@ -251,18 +329,27 @@ export default function DoctorProfileView({
                 </div>
                 <div>
                   <h2 id="clinical-expertise-heading" className="font-heading font-bold text-base sm:text-lg text-foreground">
-                    বিশেষায়িত চিকিৎসাসেবা ও পারদর্শিতা
+                    {isEn
+                      ? `Specialized Care & Clinical Expertise (${specialtyEn})`
+                      : `বিশেষায়িত চিকিৎসাসেবা ও পারদর্শিতা (${specialtyEn})`}
                   </h2>
                   <p className="text-xs text-muted-foreground" itemProp="name">
-                    {doctor.specialty}
+                    {isEn ? specialtyEn : doctor.specialty}
                   </p>
                 </div>
               </div>
 
               {/* Direct BLUF Clinical Overview */}
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed" itemProp="description">
-                {clinicalFocus.bn}
-              </p>
+              <div className="space-y-1.5" itemProp="description">
+                {!isEn && (
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {clinicalFocus.bn}
+                  </p>
+                )}
+                <p className="text-xs text-muted-foreground/90 leading-relaxed font-sans">
+                  {clinicalFocus.en}
+                </p>
+              </div>
 
               {/* Structured Clinical Scope Points */}
               {clinicalScopeTags.length > 0 && (
@@ -291,7 +378,7 @@ export default function DoctorProfileView({
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <h3 className="font-heading font-bold text-xs sm:text-sm text-foreground flex items-center gap-2">
                       <Activity className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span>যেসব উপসর্গ বা লক্ষণ দেখা দিলে পরামর্শ নেবেন</span>
+                      <span>যেসব উপসর্গ বা লক্ষণ দেখা দিলে পরামর্শ নেবেন (Symptoms &amp; Conditions)</span>
                     </h3>
                     {doctor.department && doctor.department !== "other" && doctor.department !== "all" && (
                       <Link
@@ -373,43 +460,57 @@ export default function DoctorProfileView({
               <Card className="rounded-3xl border-border/80 bg-card p-5 sm:p-6 shadow-xs space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-border/60">
                   <h3 className="font-heading font-bold text-sm text-foreground">
-                    এই বিভাগের অন্যান্য বিশেষজ্ঞ ডাক্তার
+                    {isEn ? "Other Specialists in This Department" : "এই বিভাগের অন্যান্য বিশেষজ্ঞ ডাক্তার"}
                   </h3>
                   <Link
-                    href="/consultants"
+                    href={isEn ? "/en/consultants" : "/consultants"}
                     prefetch={false}
                     className="text-[11px] font-bold text-primary hover:underline"
                   >
-                    সকল দেখুন
+                    {isEn ? "View All" : "সকল দেখুন"}
                   </Link>
                 </div>
 
                 <div className="space-y-3">
-                  {relatedDoctors.map((relDoc) => (
-                    <Link
-                      key={relDoc.id}
-                      href={`/consultants/${encodeURIComponent(relDoc.slug || relDoc.id)}`}
-                      prefetch={false}
-                      className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-muted/60 transition-colors border border-border/50 group"
-                    >
-                      <DoctorAvatar
-                        src={relDoc.imageUrl}
-                        alt={`${relDoc.name} (${relDoc.nameEn || "Doctor in Feni"}) - ${relDoc.specialty} ফেনী`}
-                        className="h-12 w-12 rounded-xl shrink-0"
-                      />
-                      <div className="min-w-0 flex-1 space-y-0.5">
-                        <h4 className="font-heading font-bold text-xs text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                          {relDoc.name}
-                        </h4>
-                        <p className="text-[11px] font-semibold text-primary line-clamp-2 break-words">
-                          {relDoc.specialty}
-                        </p>
-                        <p className="text-[10px] text-muted-foreground line-clamp-1">
-                          {relDoc.chamberName}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
+                  {relatedDoctors.map((relDoc) => {
+                    const relName = isEn
+                      ? resolveDoctorEnglishName(relDoc.name, relDoc.nameEn) || relDoc.name
+                      : relDoc.name;
+                    const relChamber = isEn
+                      ? translateBengaliProfileTextToEn(relDoc.chamberName) || relDoc.chamberName
+                      : relDoc.chamberName;
+                    return (
+                      <Link
+                        key={relDoc.id}
+                        href={
+                          isEn
+                            ? `/en/consultants/${encodeURIComponent(relDoc.slug || relDoc.id)}`
+                            : `/consultants/${encodeURIComponent(relDoc.slug || relDoc.id)}`
+                        }
+                        prefetch={false}
+                        className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-muted/60 transition-colors border border-border/50 group"
+                      >
+                        <DoctorAvatar
+                          src={relDoc.imageUrl}
+                          alt={`${relName} (${relDoc.nameEn || "Doctor in Feni"}) - ${relDoc.specialty} Feni`}
+                          className="h-12 w-12 rounded-xl shrink-0"
+                        />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <h4 className="font-heading font-bold text-xs text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                            {relName}
+                          </h4>
+                          <p className="text-[11px] font-semibold text-primary line-clamp-2 break-words">
+                            {isEn
+                              ? resolveDepartmentEnglishLabel(relDoc.department)
+                              : relDoc.specialty}
+                          </p>
+                          <p className="text-[10px] text-muted-foreground line-clamp-1">
+                            {relChamber}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </Card>
             )}
@@ -420,12 +521,12 @@ export default function DoctorProfileView({
             {/* Back to Directory Button */}
             <div className="pt-2">
               <Link
-                href="/consultants"
+                href={isEn ? "/en/consultants" : "/consultants"}
                 prefetch={false}
                 className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span>সকল ডাক্তার তালিকায় ফিরুন</span>
+                <span>{isEn ? "Back to All Doctors" : "সকল ডাক্তার তালিকায় ফিরুন"}</span>
               </Link>
             </div>
           </div>

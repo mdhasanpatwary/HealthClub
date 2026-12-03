@@ -10,7 +10,9 @@ export type FirstAidSeverityLevel = "critical" | "high" | "urgent";
 export interface FirstAidStep {
   stepNumber: number;
   titleBn: string;
+  titleEn?: string;
   descriptionBn: string;
+  descriptionEn?: string;
   isCritical?: boolean;
 }
 
@@ -49,7 +51,9 @@ export interface FirstAidProtocolItem {
   blufAnswerEn: string;
   immediateActions: FirstAidStep[];
   prohibitedActions: string[];
+  prohibitedActionsEn?: string[];
   redFlagSymptoms: string[];
+  redFlagSymptomsEn?: string[];
   localFacilityGuidance: FirstAidLocalFacility;
   quickTableRows: QuickTableRow[];
   faqs: FirstAidFaq[];

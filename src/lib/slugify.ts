@@ -3,7 +3,7 @@
  * with clean English ASCII formatting and intelligent Bengali transliteration.
  */
 
-import { generateCleanAsciiSlug, transliterateBengaliToEnglish } from "@/lib/transliteration";
+import { generateCleanAsciiSlug, transliterateBengaliToEnglish } from "./transliteration";
 
 export { transliterateBengaliToEnglish, generateCleanAsciiSlug };
 

@@ -6,6 +6,7 @@ export interface UseDirectoryFiltersOptions {
   initialVisibleCount?: number;
   pageSize?: number;
   limit?: number;
+  initialSearchQuery?: string;
 }
 
 export interface UseDirectoryFiltersReturn {
@@ -29,23 +30,31 @@ export function useDirectoryFilters({
   initialVisibleCount = 18,
   pageSize = 18,
   limit,
+  initialSearchQuery = "",
 }: UseDirectoryFiltersOptions = {}): UseDirectoryFiltersReturn {
-  const [searchQuery, setSearchQueryState] = useState("");
+  const [searchOverride, setSearchOverride] = useState<{
+    base: string;
+    value: string;
+  } | null>(null);
+  const searchQuery =
+    searchOverride && searchOverride.base === initialSearchQuery
+      ? searchOverride.value
+      : initialSearchQuery;
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [visibleCount, setVisibleCount] = useState(initialVisibleCount);
 
   const setSearchQuery = useCallback(
     (query: string) => {
-      setSearchQueryState(query);
+      setSearchOverride({ base: initialSearchQuery, value: query });
       setVisibleCount(initialVisibleCount);
     },
-    [initialVisibleCount]
+    [initialSearchQuery, initialVisibleCount]
   );
 
   const clearSearch = useCallback(() => {
-    setSearchQueryState("");
+    setSearchOverride({ base: initialSearchQuery, value: "" });
     setVisibleCount(initialVisibleCount);
-  }, [initialVisibleCount]);
+  }, [initialSearchQuery, initialVisibleCount]);
 
   const resetPagination = useCallback(() => {
     setVisibleCount(initialVisibleCount);

@@ -11,6 +11,8 @@ export function getHomepageJsonLd() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: "ফেনীর জরুরি স্বাস্থ্য সেবা ও মেডিকেল ডিরেক্টরি",
+      alternateName: "Feni Emergency Healthcare Services & Specialist Medical Directory",
+      inLanguage: ["bn-BD", "en-BD"],
       itemListElement: [
         {
           "@type": "ListItem",
@@ -61,6 +63,7 @@ export function getHomepageJsonLd() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      inLanguage: ["bn-BD", "en-BD"],
       mainEntity: [
         {
           "@type": "Question",
@@ -199,6 +202,134 @@ export function getHomepageJsonLd() {
           },
         },
       ],
+    },
+  ];
+}
+
+export interface EnHomepageFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const EN_HOMEPAGE_FAQS: readonly EnHomepageFaqItem[] = [
+  {
+    question: "What is Health Club Feni and is it a healthcare service?",
+    answer:
+      "Health Club Feni (healthclubfeni.com) is a digital healthcare membership platform and medical directory in Feni Sadar, Bangladesh. It connects families with BMDC-registered specialist doctors, partner diagnostic centers, and partner hospitals in Feni Sadar for 10-30% verified member discounts, plus 24/7 emergency ambulance and blood donor contacts. It is strictly a healthcare service and not a fitness gym.",
+  },
+  {
+    question: "How do Health Club members receive the 10-30% medical discount?",
+    answer:
+      "Show your active Health Club digital membership card (or QR verification ID) at the billing counter of any contracted partner hospital, clinic, or diagnostic center located in Feni Sadar. Billing staff scan the QR code to verify membership and apply the 10-30% discount directly.",
+  },
+  {
+    question: "Are Health Club partner discounts valid across all upazilas or only in Feni Sadar?",
+    answer:
+      "Contracted partner hospital and diagnostic center discounts (10-30%) apply strictly at verified partner facilities located inside Feni Sadar. Patients traveling from Daganbhuiyan, Chhagalnaiya, Sonagazi, Parshuram, or Fulgazi can use their membership card when referred to contracted facilities in Feni Sadar.",
+  },
+  {
+    question: "What is the difference between Free Membership and Premium Membership?",
+    answer:
+      "Free Membership (BDT 0 lifetime with no renewal fees) includes an instant digital family card and 10-25% discounts at partner facilities in Feni Sadar. Premium Priority Membership (BDT 500/year with no auto-debit) increases savings up to 15-30% and adds priority specialist chamber serial support and dedicated WhatsApp concierge help.",
+  },
+  {
+    question: "Can one Health Club card cover parents and family members?",
+    answer:
+      "Yes. One Health Club membership card covers the member, parents, spouse, children, and relatives when paying diagnostic or partner hospital bills in Feni Sadar—no separate fee is required per family member.",
+  },
+];
+
+/**
+ * Structured Schema.org JSON-LD graph for the English Homepage (`/en`).
+ * Global `Organization`, `LocalBusiness`, `MedicalBusiness`, and `WebSite` entities
+ * are automatically emitted by `AppRootShell` via `buildGlobalJsonLd("en", ...)`.
+ */
+export function getEnHomepageJsonLd() {
+  const enUrl = `${SITE_URL}/en`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      "@id": `${enUrl}#webpage`,
+      url: enUrl,
+      name: "Health Club Feni (English Edition) — Specialist Doctors, Diagnostics & 10-30% Member Discounts",
+      description:
+        "Digital healthcare membership & clinical directory in Feni Sadar, Bangladesh offering 10-30% member discounts at partner labs and hospitals, test normal ranges, medicine dosage guides, and emergency care.",
+      inLanguage: "en-BD",
+      isPartOf: { "@id": `${SITE_URL}/en#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      reviewedBy: {
+        "@type": "Organization",
+        name: "Health Club Editorial Team",
+        url: `${SITE_URL}/about-us`,
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["#en-home-quick-summary", "#en-faq-section"],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Health Club Feni English Medical Directories & Services",
+      inLanguage: "en-BD",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Diagnostic Lab Tests & Normal Ranges (EN)",
+          url: `${SITE_URL}/en/tests`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Medicine Uses, Dosage & Side Effects (EN)",
+          url: `${SITE_URL}/en/medicines`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Clinical Symptom Checker & Red Flags (EN)",
+          url: `${SITE_URL}/en/symptoms`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "Medical Calculators & Health Tools (EN)",
+          url: `${SITE_URL}/en/health-tools`,
+        },
+        {
+          "@type": "ListItem",
+          position: 5,
+          name: "Feni Specialist Doctors & Hospitals Guides (EN)",
+          url: `${SITE_URL}/en/blog`,
+        },
+        {
+          "@type": "ListItem",
+          position: 6,
+          name: "Specialist Doctor Chambers in Feni",
+          url: `${SITE_URL}/consultants`,
+        },
+        {
+          "@type": "ListItem",
+          position: 7,
+          name: "Contracted Partner Hospitals & Diagnostic Centers in Feni Sadar",
+          url: `${SITE_URL}/partner-hospitals`,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: "en-BD",
+      mainEntity: EN_HOMEPAGE_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ];
 }

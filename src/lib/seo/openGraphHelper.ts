@@ -162,21 +162,40 @@ export interface BuildDiscoverArticleMetadataParams {
   locale?: string;
 }
 
+export interface CanonicalAlternateUrls {
+  bnUrl?: string;
+  enUrl?: string;
+}
+
 /**
  * Standardized Canonical & Hreflang Alternates builder.
- * Ensures consistent Bangladesh regional geotargeting (bn-BD) and universal fallback (x-default)
- * without being stripped by Next.js metadata shallow merging.
+ * Supports single-URL Bangladesh geotargeting (bn-BD + x-default) as well as
+ * bidirectional Bengali/English hreflang alternates (bn-BD, en-BD, en, x-default).
  */
-export function buildCanonicalAlternates(canonicalUrl: string): NonNullable<Metadata["alternates"]> {
-  const cleanUrl = canonicalUrl.startsWith("http")
-    ? canonicalUrl
-    : `${SITE_URL}${canonicalUrl.startsWith("/") ? "" : "/"}${canonicalUrl}`;
+export function buildCanonicalAlternates(
+  canonicalUrl: string,
+  alternates?: CanonicalAlternateUrls
+): NonNullable<Metadata["alternates"]> {
+  const normalizeUrl = (raw: string) =>
+    raw.startsWith("http") ? raw : `${SITE_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
+
+  const cleanUrl = normalizeUrl(canonicalUrl);
+  const bnUrl = alternates?.bnUrl ? normalizeUrl(alternates.bnUrl) : cleanUrl;
+  const enUrl = alternates?.enUrl ? normalizeUrl(alternates.enUrl) : undefined;
+
   return {
     canonical: cleanUrl,
-    languages: {
-      "bn-BD": cleanUrl,
-      "x-default": cleanUrl,
-    },
+    languages: enUrl
+      ? {
+          "bn-BD": bnUrl,
+          "en-BD": enUrl,
+          en: enUrl,
+          "x-default": bnUrl,
+        }
+      : {
+          "bn-BD": bnUrl,
+          "x-default": bnUrl,
+        },
   };
 }
 
@@ -207,7 +226,7 @@ export function buildDiscoverArticleMetadata(
       url: canonicalUrl,
       type: "article",
       locale: params.locale || "bn_BD",
-      alternateLocale: ["en_US"],
+      alternateLocale: ["en_BD"],
       publishedTime: params.publishedTime,
       modifiedTime: params.modifiedTime,
       siteName: "হেলথ ক্লাব (Health Club)",
@@ -220,4 +239,79 @@ export function buildDiscoverArticleMetadata(
       images: twitterImages,
     },
   };
+}
+
+export interface LocaleSwitchPaths {
+  bnHref: string;
+  enHref: string;
+  hasExactCounterpart: boolean;
+}
+
+const EXACT_MIRRORED_ROUTES = new Set([
+  "/about-us",
+  "/appointment",
+  "/become-partner",
+  "/contact",
+  "/doctor-registration",
+  "/editorial-policy",
+  "/emergency",
+  "/emergency/ambulances",
+  "/emergency/blood-donors",
+  "/emergency/hotlines",
+  "/membership",
+  "/privacy-policy",
+  "/probashi",
+  "/terms-conditions",
+  "/tools/test-calculator",
+]);
+
+const EXACT_MIRRORED_PREFIXES = [
+  "/blog",
+  "/consultants",
+  "/emergency/first-aid",
+  "/health-tips",
+  "/health-tools",
+  "/medicines",
+  "/partner-hospitals",
+  "/shop",
+  "/symptoms",
+  "/tests",
+];
+
+/**
+ * Maps any current public pathname to its exact Bengali and English route counterparts
+ * without ever pointing users or crawlers to non-existent /en/* 404 paths.
+ */
+export function resolveLocaleSwitchPaths(rawPathname?: string | null): LocaleSwitchPaths {
+  const cleanPath = (rawPathname || "/").split("?")[0].trim() || "/";
+  const normalized = cleanPath !== "/" && cleanPath.endsWith("/") ? cleanPath.slice(0, -1) : cleanPath;
+
+  if (normalized === "/" || normalized === "/en") {
+    return { bnHref: "/", enHref: "/en", hasExactCounterpart: true };
+  }
+
+  if (normalized.startsWith("/en/")) {
+    const bnPath = normalized.slice(3) || "/";
+    return { bnHref: bnPath, enHref: normalized, hasExactCounterpart: true };
+  }
+
+  if (
+    EXACT_MIRRORED_ROUTES.has(normalized) ||
+    EXACT_MIRRORED_PREFIXES.some(
+      (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
+    )
+  ) {
+    return { bnHref: normalized, enHref: `/en${normalized}`, hasExactCounterpart: true };
+  }
+
+  if (normalized === "/emergency/ambulances/register") {
+    return { bnHref: normalized, enHref: "/en/emergency/ambulances", hasExactCounterpart: false };
+  }
+
+  if (normalized === "/emergency/blood-donors/register") {
+    return { bnHref: normalized, enHref: "/en/emergency/blood-donors", hasExactCounterpart: false };
+  }
+
+  // Fallback for Bengali-only authenticated or utility routes (dashboard, login, register, etc.)
+  return { bnHref: normalized, enHref: "/en", hasExactCounterpart: false };
 }

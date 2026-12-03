@@ -10,11 +10,11 @@ import { Truck, Heart, Building2, PhoneCall, ArrowRight, ShieldCheck, Sparkles, 
 import { cn, toBanglaNums } from "@/lib/utils";
 
 const BloodDonorRegisterDialog = dynamic(
-  () => import("@/app/emergency/components/BloodDonorRegisterDialog").then((m) => m.BloodDonorRegisterDialog)
+  () => import("@/app/(bn)/emergency/components/BloodDonorRegisterDialog").then((m) => m.BloodDonorRegisterDialog)
 );
 
 const AmbulanceRegisterDialog = dynamic(
-  () => import("@/app/emergency/components/AmbulanceRegisterDialog").then((m) => m.AmbulanceRegisterDialog)
+  () => import("@/app/(bn)/emergency/components/AmbulanceRegisterDialog").then((m) => m.AmbulanceRegisterDialog)
 );
 
 interface CommunityNetworkCTAProps {

@@ -6,6 +6,7 @@ import { Doctor } from "@/services/db";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
 import { trackEvent } from "@/lib/analytics";
+import { useDirectorySearchTelemetry } from "@/hooks/useDirectorySearchTelemetry";
 import { useDirectoryFilters } from "@/hooks/useDirectoryFilters";
 import {
   enrichDoctorForDirectory,
@@ -24,6 +25,7 @@ import {
   extractDoctorDayIntent,
 } from "@/lib/dateUtils";
 import { matchDoctorQuery } from "@/data/doctorSearchSynonyms";
+import { scoreBilingualSearch } from "@/lib/search/bilingualSearchMatcher";
 
 export interface UseDoctorFiltersOptions {
   doctors?: Doctor[];
@@ -72,6 +74,7 @@ export function useDoctorFilters({
 }: UseDoctorFiltersOptions) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const urlSearchQuery = (searchParams?.get("search") || searchParams?.get("q") || "").trim();
   const chamberQueryParam =
     searchParams?.get("chamber") || searchParams?.get("hospital") || initialChamber || "all";
   const dayQueryParam = parseDoctorDayFilterParam(searchParams?.get("day"));
@@ -100,11 +103,13 @@ export function useDoctorFilters({
     visibleCount,
     setVisibleCount,
     resetPagination,
+    updateUrlParams,
     getDisplayedItems,
   } = useDirectoryFilters({
     initialVisibleCount: INITIAL_VISIBLE_COUNT,
     pageSize: 9,
     limit,
+    initialSearchQuery: urlSearchQuery,
   });
 
   const [selectedDeptOverride, setSelectedDeptOverride] = useState<string | null>(null);
@@ -195,8 +200,23 @@ export function useDoctorFilters({
     return promise;
   }, [hasLoadedAll, lazyFetchUrl]);
 
+  useEffect(() => {
+    if (!urlSearchQuery || hasLoadedAll || !lazyFetchUrl) return;
+    const timer = window.setTimeout(() => {
+      void ensureAllDoctorsLoaded();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [urlSearchQuery, hasLoadedAll, lazyFetchUrl, ensureAllDoctorsLoaded]);
+
   const effectiveDoctors = lazyFetchUrl && hasLoadedAll ? loadedDoctors : doctors;
   const todayInfo = useMemo(() => getBangladeshDayInfo(), []);
+
+  const handleClearSearch = useCallback(() => {
+    clearSearch();
+    if (urlSearchQuery) {
+      updateUrlParams({ search: null, q: null });
+    }
+  }, [clearSearch, urlSearchQuery, updateUrlParams]);
 
   const handleDeptChange = useCallback((deptId: string) => {
     if (deptId === "all" || deptId === "other") {
@@ -248,7 +268,7 @@ export function useDoctorFilters({
     if (isDepartmentPage) {
       setSelectedUpazila("all");
       setSelectedChamber("all");
-      clearSearch();
+      handleClearSearch();
       return;
     }
     if (isLocationPage) {
@@ -258,8 +278,8 @@ export function useDoctorFilters({
     setSelectedUpazila("all");
     setSelectedDept("all");
     setSelectedChamber("all");
-    clearSearch();
-  }, [isFridayPage, isDepartmentPage, isLocationPage, router, setSelectedDay, setSelectedUpazila, setSelectedChamber, setSelectedDept, clearSearch]);
+    handleClearSearch();
+  }, [isFridayPage, isDepartmentPage, isLocationPage, router, setSelectedDay, setSelectedUpazila, setSelectedChamber, setSelectedDept, handleClearSearch]);
 
   // Precompute upazila, search index, and real-time today availability for each doctor
   const doctorsWithUpazila: EnrichedDoctor[] = useMemo(() => {
@@ -292,10 +312,12 @@ export function useDoctorFilters({
         if (!matchesDay) return false;
       }
 
-      // 2. Search query check
+      // 2. Search query check (Banglish synonyms + Unicode NFC + Levenshtein-1 typo tolerance)
       let matchesSearch = true;
       if (q) {
-        matchesSearch = matchDoctorQuery(doc.searchIndex, q);
+        matchesSearch =
+          matchDoctorQuery(doc.searchIndex, q) ||
+          scoreBilingualSearch(doc.bilingualIndex, cleanedQuery) > 0;
       }
 
       // 3. Department check
@@ -331,6 +353,14 @@ export function useDoctorFilters({
     }
   }, [deferredSearchQuery, selectedDept, selectedUpazila, filteredDoctors.length]);
 
+  useDirectorySearchTelemetry({
+    directory: "doctor",
+    locale: "bn",
+    query: deferredSearchQuery,
+    resultCount: filteredDoctors.length,
+    enabled: !isLoadingAll,
+  });
+
   const deptSeo = getDepartmentSeoConfig(selectedDept);
 
   const activeDeptLabel = useMemo(
@@ -349,7 +379,7 @@ export function useDoctorFilters({
         setDirectorySearchQuery(val);
         if (val.trim()) void ensureAllDoctorsLoaded();
       },
-      onClearSearch: clearSearch,
+      onClearSearch: handleClearSearch,
       selectedDept,
       selectedUpazila,
       selectedChamber,
@@ -417,7 +447,7 @@ export function useDoctorFilters({
       isFridayPage,
       setSelectedChamber,
       setDirectorySearchQuery,
-      clearSearch,
+      handleClearSearch,
       resetPagination,
       ensureAllDoctorsLoaded,
       handleDeptChange,

@@ -10,6 +10,7 @@ import { SYMPTOM_CATEGORIES } from "./symptoms/categories";
 import { chestSymptoms } from "./symptoms/chestSymptoms";
 import { abdomenSymptoms } from "./symptoms/abdomenSymptoms";
 import { urinarySymptoms } from "./symptoms/urinarySymptoms";
+import { SYMPTOMS_EN_MAP } from "./symptoms/symptomsEnMap";
 import { headNeuroSymptoms } from "./symptoms/headNeuroSymptoms";
 import { pediatricSymptoms } from "./symptoms/pediatricSymptoms";
 import { bonesJointsSymptoms } from "./symptoms/bonesJointsSymptoms";
@@ -27,7 +28,7 @@ export type {
 };
 export { SYMPTOM_CATEGORIES, toSymptomCardItem };
 
-export const SYMPTOMS_DATA: SymptomItem[] = [
+const RAW_SYMPTOMS_DATA: SymptomItem[] = [
   ...chestSymptoms,
   ...abdomenSymptoms,
   ...urinarySymptoms,
@@ -39,6 +40,11 @@ export const SYMPTOMS_DATA: SymptomItem[] = [
   ...entEyeSymptoms,
   ...generalEndocrineSymptoms,
 ];
+
+export const SYMPTOMS_DATA: SymptomItem[] = RAW_SYMPTOMS_DATA.map((item) => {
+  const overlay = SYMPTOMS_EN_MAP[item.slug];
+  return overlay ? { ...item, ...overlay } : item;
+});
 
 export function getSymptomBySlug(slug: string): SymptomItem | undefined {
   return SYMPTOMS_DATA.find((item) => item.slug === slug);

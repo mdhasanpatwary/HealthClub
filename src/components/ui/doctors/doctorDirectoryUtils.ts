@@ -4,15 +4,14 @@ import { transliterateBengaliToEnglish, getSpecialtySearchAliases, getChamberSea
 import { getDoctorSearchSynonyms } from "@/data/doctorSearchSynonyms";
 import { getDoctorDiseaseKeywords } from "@/components/consultants/consultantData";
 import { isDoctorAvailableToday, isAvailableOnDay } from "@/lib/doctorAvailability";
+import {
+  buildBilingualSearchIndex,
+  normalizeBilingualText,
+  type BilingualSearchIndex,
+} from "@/lib/search/bilingualSearchMatcher";
 
 export function normalizeBengaliQuery(str: string): string {
-  return str
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/[\u200B-\u200D\uFEFF]/g, "")
-    .replace(/\u09AF\u09BC/g, "য়")
-    .replace(/\u09A1\u09BC/g, "ড়")
-    .replace(/\u09A2\u09BC/g, "ঢ়");
+  return normalizeBilingualText(str);
 }
 
 export function isDiabetesDoctor(doc: Doctor): boolean {
@@ -23,6 +22,7 @@ export function isDiabetesDoctor(doc: Doctor): boolean {
 export interface EnrichedDoctor extends Doctor {
   resolvedUpazila: string;
   searchIndex: string;
+  bilingualIndex: BilingualSearchIndex;
   isAvailableToday: boolean;
   isFridaySpecialist: boolean;
 }
@@ -40,6 +40,24 @@ export function enrichDoctorForDirectory(doc: Doctor, todayIndex: number): Enric
     : "";
   const rawSearchable = `${doc.name} ${transliteratedName} ${doc.nameEn || ""} ${doc.slug || ""} ${doc.specialty} ${specialtyAliases} ${searchSynonyms} ${doc.degrees || ""} ${doc.designation || ""} ${doc.chamberName} ${doc.chamberAddress} ${multiChamberSearchText} ${chamberAliases} ${diseaseKeywords}`;
   const searchIndex = normalizeBengaliQuery(rawSearchable);
+  const bilingualIndex = buildBilingualSearchIndex({
+    primary: [doc.name, doc.nameEn || "", transliteratedName],
+    aliases: [
+      doc.slug || "",
+      doc.specialty,
+      specialtyAliases,
+      searchSynonyms,
+      chamberAliases,
+      diseaseKeywords,
+    ],
+    secondary: [
+      doc.degrees || "",
+      doc.designation || "",
+      doc.chamberName,
+      doc.chamberAddress,
+      multiChamberSearchText,
+    ],
+  });
   const isAvailableToday =
     isDoctorAvailableToday(doc) ||
     Boolean(
@@ -54,6 +72,7 @@ export function enrichDoctorForDirectory(doc: Doctor, todayIndex: number): Enric
     ...doc,
     resolvedUpazila,
     searchIndex,
+    bilingualIndex,
     isAvailableToday,
     isFridaySpecialist,
   };

@@ -3,11 +3,14 @@ import { Building2, ArrowRight, ShieldCheck, Tag, Stethoscope, MapPin } from "lu
 import { FENI_HOSPITALS_DIRECTORY, FeniHospitalDirectoryItem } from "@/data/feniHospitalsData";
 import { cn, toBanglaNums } from "@/lib/utils";
 
+import { translateBengaliProfileTextToEn } from "@/lib/seo/bilingualProfileHelper";
+
 interface HospitalDoctorQuickLinksProps {
   variant?: "grid" | "landing" | "compact";
   className?: string;
   showHeading?: boolean;
   limit?: number;
+  locale?: "bn" | "en";
 }
 
 export default function HospitalDoctorQuickLinks({
@@ -15,7 +18,10 @@ export default function HospitalDoctorQuickLinks({
   className,
   showHeading = true,
   limit,
+  locale = "bn",
 }: HospitalDoctorQuickLinksProps) {
+  const isEn = locale === "en";
+  const consultantsHref = isEn ? "/en/consultants" : "/consultants";
   const displayedHospitals = limit
     ? FENI_HOSPITALS_DIRECTORY.slice(0, limit)
     : FENI_HOSPITALS_DIRECTORY;
@@ -28,18 +34,24 @@ export default function HospitalDoctorQuickLinks({
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-secondary dark:text-white uppercase tracking-wider flex items-center gap-2">
                 <Building2 className="h-4 w-4 text-primary" />
-                <span>হাসপাতাল ও চেম্বার অনুযায়ী ডাক্তার তালিকা</span>
+                <span>
+                  {isEn
+                    ? "Doctors by Hospital & Chamber"
+                    : "হাসপাতাল ও চেম্বার অনুযায়ী ডাক্তার তালিকা"}
+                </span>
               </h3>
               <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">
-                ফেনীর শীর্ষ হাসপাতাল ও ক্লিনিকের বিশেষজ্ঞ ডাক্তারদের তালিকা ও চেম্বার শিডিউল
+                {isEn
+                  ? "Specialist doctor lists and chamber schedules across top hospitals & clinics in Feni"
+                  : "ফেনীর শীর্ষ হাসপাতাল ও ক্লিনিকের বিশেষজ্ঞ ডাক্তারদের তালিকা ও চেম্বার শিডিউল"}
               </p>
             </div>
             <Link
-              href="/consultants"
+              href={consultantsHref}
               prefetch={false}
               className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              <span>সকল ডাক্তার দেখুন</span>
+              <span>{isEn ? "View All Doctors" : "সকল ডাক্তার দেখুন"}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -49,7 +61,16 @@ export default function HospitalDoctorQuickLinks({
           {displayedHospitals.slice(0, 8).map((hospital: FeniHospitalDirectoryItem) => {
             const href = hospital.partnerSlug
               ? `/partner-hospitals/${hospital.partnerSlug}`
-              : `/consultants?chamber=${hospital.id}`;
+              : `${consultantsHref}?chamber=${hospital.id}`;
+            const categoryLabel = isEn
+              ? hospital.partnerSlug
+                ? "Partner Center"
+                : "Hospital & Chamber"
+              : hospital.categoryBn;
+            const hospitalName = isEn ? hospital.nameEn : hospital.nameBn;
+            const address = isEn
+              ? translateBengaliProfileTextToEn(hospital.addressBn) || "Feni Sadar, Bangladesh"
+              : hospital.addressBn;
 
             return (
               <Link
@@ -66,25 +87,25 @@ export default function HospitalDoctorQuickLinks({
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground">
-                      {hospital.categoryBn}
+                      {categoryLabel}
                     </span>
                     {hospital.isPartner && (
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-primary/15 text-primary flex items-center gap-0.5 shrink-0">
                         <Tag className="h-2.5 w-2.5" />
-                        <span>মেম্বার ছাড়</span>
+                        <span>{isEn ? "Member Off" : "মেম্বার ছাড়"}</span>
                       </span>
                     )}
                   </div>
                   <h4 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                    {hospital.nameBn}
+                    {hospitalName}
                   </h4>
                   <p className="text-[11px] text-muted-foreground line-clamp-1">
-                    {hospital.addressBn}
+                    {address}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-primary">
-                  <span>ডাক্তার তালিকা</span>
+                  <span>{isEn ? "Doctor List" : "ডাক্তার তালিকা"}</span>
                   <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </Link>
@@ -148,17 +169,23 @@ export default function HospitalDoctorQuickLinks({
         <div className="space-y-2 text-center sm:text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
             <Building2 className="h-3.5 w-3.5" />
-            <span>হাসপাতাল অনুযায়ী ডাক্তার ডিরেক্টরি</span>
+            <span>
+              {isEn ? "Doctors by Hospital & Clinic" : "হাসপাতাল অনুযায়ী ডাক্তার ডিরেক্টরি"}
+            </span>
           </div>
           <h2
             id="hospital-doctors-hub-heading"
             className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-secondary dark:text-white font-heading tracking-tight"
           >
-            ফেনীর হাসপাতাল ও ক্লিনিক অনুযায়ী ডাক্তার তালিকা
+            {isEn
+              ? "Specialist Doctor Rosters by Feni Hospital & Clinic"
+              : "ফেনীর হাসপাতাল ও ক্লিনিক অনুযায়ী ডাক্তার তালিকা"}
           </h2>
           {/* Direct Answer Capsule (BLUF - Answer Engine Optimization) */}
           <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-            ফেনী সদর উপজেলার ইউনাইটেড মেডিকেল সেন্টার, কনসেপ্ট প্লাস, ফেনী ক্লিনিক, ডিডি ল্যাব, লাইফ কেয়ার, ফেনী কেয়ার এবং আল-আকসা হাসপাতাল সহ প্রধান প্রধান স্বাস্থ্য প্রতিষ্ঠানে রোগী দেখার চেম্বার শিডিউল ও বিশেষজ্ঞ চিকিৎসকদের বিস্তারিত তথ্য।
+            {isEn
+              ? "Chamber schedules and specialist doctor lists across Feni Sadar hospitals and clinics including United Medical Center, Concept Plus, Feni Clinic, DD Lab, Life Care, Feni Care, and Al-Aqsa Hospital."
+              : "ফেনী সদর উপজেলার ইউনাইটেড মেডিকেল সেন্টার, কনসেপ্ট প্লাস, ফেনী ক্লিনিক, ডিডি ল্যাব, লাইফ কেয়ার, ফেনী কেয়ার এবং আল-আকসা হাসপাতাল সহ প্রধান প্রধান স্বাস্থ্য প্রতিষ্ঠানে রোগী দেখার চেম্বার শিডিউল ও বিশেষজ্ঞ চিকিৎসকদের বিস্তারিত তথ্য।"}
           </p>
         </div>
       )}
@@ -168,7 +195,10 @@ export default function HospitalDoctorQuickLinks({
         {displayedHospitals.map((hospital) => {
           const href = hospital.partnerSlug
             ? `/partner-hospitals/${hospital.partnerSlug}`
-            : `/consultants?chamber=${hospital.id}`;
+            : `${consultantsHref}?chamber=${hospital.id}`;
+          const address = isEn
+            ? translateBengaliProfileTextToEn(hospital.addressBn) || "Feni Sadar, Bangladesh"
+            : hospital.addressBn;
 
           return (
             <article
@@ -184,32 +214,42 @@ export default function HospitalDoctorQuickLinks({
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
                     <Building2 className="h-3 w-3 text-primary" />
-                    <span>{hospital.categoryBn}</span>
+                    <span>
+                      {isEn
+                        ? hospital.isPartner
+                          ? "Partner Facility"
+                          : "Hospital & Chamber"
+                        : hospital.categoryBn}
+                    </span>
                   </span>
                   {hospital.isPartner ? (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/25">
                       <ShieldCheck className="h-3 w-3" />
-                      <span>{hospital.memberDiscountBn || "১০-৩০% মেম্বার ছাড়"}</span>
+                      <span>
+                        {isEn
+                          ? "10-30% Member Discount"
+                          : hospital.memberDiscountBn || "১০-৩০% মেম্বার ছাড়"}
+                      </span>
                     </span>
                   ) : (
                     <span className="text-[10px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                      ফেনী সদর
+                      {isEn ? "Feni Sadar" : "ফেনী সদর"}
                     </span>
                   )}
                 </div>
 
                 <div>
                   <h3 className="font-heading text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-                    {hospital.nameBn}
+                    {isEn ? hospital.nameEn : hospital.nameBn}
                   </h3>
                   <p className="text-[11px] text-muted-foreground/80 font-mono mt-0.5">
-                    {hospital.nameEn}
+                    {isEn ? hospital.nameBn : hospital.nameEn}
                   </p>
                 </div>
 
                 <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-0.5" />
-                  <span className="line-clamp-2 text-[11px] sm:text-xs">{hospital.addressBn}</span>
+                  <span className="line-clamp-2 text-[11px] sm:text-xs">{address}</span>
                 </div>
               </div>
 
@@ -221,7 +261,15 @@ export default function HospitalDoctorQuickLinks({
                 >
                   <span className="flex items-center gap-1.5">
                     <Stethoscope className="h-3.5 w-3.5" />
-                    <span>{hospital.isPartner ? "হাসপাতাল ও ডাক্তার শিডিউল" : "ডাক্তার তালিকা দেখুন"}</span>
+                    <span>
+                      {isEn
+                        ? hospital.isPartner
+                          ? "Hospital & Doctor Schedule"
+                          : "View Doctor Roster"
+                        : hospital.isPartner
+                          ? "হাসপাতাল ও ডাক্তার শিডিউল"
+                          : "ডাক্তার তালিকা দেখুন"}
+                    </span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>

@@ -88,6 +88,18 @@ const fetchDoctorsByDepartmentCached = async (department: string): Promise<Docto
               { specialty: { contains: "endocrin", mode: "insensitive" } },
             ],
           };
+        } else if (canonicalDept === "physical-medicine" || normalizedDept === "physical-medicine") {
+          whereClause = {
+            isActive: true,
+            OR: [
+              { department: "physical-medicine" },
+              { specialty: { contains: "ফিজিক্যাল মেডিসিন" } },
+              { specialty: { contains: "physical medicine", mode: "insensitive" } },
+              { specialty: { contains: "রিহ্যাবিলিটেশন মেডিসিন" } },
+              { specialty: { contains: "রিজেনারেটিভ মেডিসিন" } },
+              { degrees: { contains: "ফিজিক্যাল মেডিসিন" } },
+            ],
+          };
         } else if (canonicalDept !== normalizedDept) {
           whereClause = {
             isActive: true,
@@ -404,4 +416,50 @@ export async function searchDoctors(
   });
 
   return options?.limit ? filtered.slice(0, options.limit) : filtered;
+}
+
+export type AppointmentDoctorItem = Pick<
+  Doctor,
+  | "id"
+  | "slug"
+  | "name"
+  | "nameEn"
+  | "department"
+  | "specialty"
+  | "degrees"
+  | "chamberName"
+  | "chamberAddress"
+  | "roomNo"
+  | "visitingDays"
+  | "visitingHours"
+  | "consultationFee"
+  | "partnerId"
+  | "upazila"
+  | "chambers"
+>;
+
+/**
+ * Lightweight doctor projection for /appointment and /en/appointment wizards.
+ * Strips bio, qualifications, image URLs, and admin metadata to minimize RSC payload & ISR Read Units.
+ */
+export async function getAppointmentDoctors(): Promise<AppointmentDoctorItem[]> {
+  const doctors = await getDoctors();
+  return doctors.map((d) => ({
+    id: d.id,
+    slug: d.slug,
+    name: d.name,
+    nameEn: d.nameEn,
+    department: d.department,
+    specialty: d.specialty,
+    degrees: d.degrees,
+    chamberName: d.chamberName,
+    chamberAddress: d.chamberAddress,
+    roomNo: d.roomNo,
+    visitingDays: d.visitingDays,
+    visitingHours: d.visitingHours,
+    consultationFee: d.consultationFee,
+    partnerId: d.partnerId,
+    upazila: d.upazila,
+    chambers: d.chambers,
+  }));
 }

@@ -43,12 +43,12 @@ const FENI_SADAR_PARTNER_LABS = [
   },
   {
     "@type": "DiagnosticLab",
-    name: "ডিডি ল্যাব ফেনী (DD Lab, Feni)",
-    alternateName: "DD Lab",
-    url: `${SITE_URL}/partner-hospitals/dd-lab-feni`,
+    name: "ফেনী ম্যাক্স ডায়াগনস্টিক সেন্টার (Feni Max Diagnostic Centre, Feni)",
+    alternateName: "Feni Max Diagnostic Centre",
+    url: `${SITE_URL}/partner-hospitals/feni-max-diagnostic-centre`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "হাসপাতাল রোড",
+      streetAddress: "ট্রাঙ্ক রোড",
       addressLocality: "ফেনী সদর",
       addressRegion: "ফেনী",
       addressCountry: "BD",
@@ -114,20 +114,24 @@ export function generateTestReportMetadata(slug: string): Metadata {
     ? candidate5
     : fitMetaTitle(`${bnBase} খরচ কত ২০২৬`, 60);
 
-  // Raw description containing all high-intent power phrases
+  // Concise bilingual description strictly within 140-155 chars so English search intent is never truncated
   const rawDesc = report
-    ? `${bnBase} (${cleanEnName} Price in Bangladesh & Feni): সরকারি ও বেসরকারি হাসপাতালে টেস্ট খরচ, স্বাভাবিক মান, ফলাফল বোঝার নিয়ম ও ল্যাব রেট। সরাসরি সিরিয়াল: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`
-    : `${bnBase} (${cleanEnName} Price in Bangladesh & Feni): সরকারি ও বেসরকারি ল্যাবে টেস্ট খরচ, ডায়াগনস্টিক পরীক্ষার প্রস্তুতি ও রিপোর্ট নির্দেশিকা। সরাসরি সিরিয়াল: 01886-763849। মেম্বার হলে ১০-৩০% ডিসকাউন্ট।`;
+    ? `${bnBase} (${cleanEnName} Cost & Normal Range in BD): স্বাভাবিক মান, প্রস্তুতি ও রিপোর্ট গাইড। সিরিয়াল: 01886-763849। ১০-৩০% ছাড়।`
+    : `${bnBase} (${cleanEnName} Price & Prep in Bangladesh/Feni): টেস্ট খরচ, প্রস্তুতি ও রিপোর্ট। সিরিয়াল: 01886-763849। ১০-৩০% ছাড়।`;
 
   // Strict 140-155 character constraint via fitMetaDescription
   const description = fitMetaDescription(rawDesc, 140, 155);
 
   const canonicalUrl = `${SITE_URL}/tests/${slug}`;
+  const enUrl = `${SITE_URL}/en/tests/${slug}`;
 
   return {
     title,
     description,
-    alternates: buildCanonicalAlternates(canonicalUrl),
+    alternates: buildCanonicalAlternates(canonicalUrl, {
+      bnUrl: canonicalUrl,
+      enUrl,
+    }),
     openGraph: {
       title,
       description,
@@ -261,9 +265,9 @@ export function generateTestReportJsonLd(slug: string) {
         "@id": pageUrl,
         url: pageUrl,
         name: `${nameBn} নরমাল রেঞ্জ ও রিপোর্ট ইন্টারপ্রিটেশন নির্দেশিকা`,
-        alternateName: `${nameEn} Normal Range & Report Interpretation Guide`,
+        alternateName: `${nameEn} Normal Range, Cost & Report Interpretation Guide`,
         description: report?.blufBn || indication,
-        inLanguage: "bn-BD",
+        inLanguage: ["bn-BD", "en-BD"],
         reviewedBy: reviewedByOrg,
         about: {
           "@type": "MedicalTest",

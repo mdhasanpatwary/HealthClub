@@ -122,7 +122,7 @@ export default function HospitalDiscountsSection({ partner }: HospitalDiscountsS
             {categoryDiscountTitle}
           </h2>
           <p className="text-xs text-muted-foreground">
-            হেলথ ক্লাব মেম্বার কার্ডধারীদের জন্য নির্ধারিত নিশ্চিত সাশ্রয়ী ছাড়
+            হেলথ ক্লাব মেম্বার কার্ডে টেস্ট ও হাসপাতাল বিলে ১০-৩০% ছাড় (Member Test Discount Feni)
           </p>
         </div>
         <Badge

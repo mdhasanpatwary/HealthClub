@@ -66,6 +66,13 @@ export const BLOG_POSTS: BlogPost[] = new Proxy([] as BlogPost[], {
 });
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
+  "best-medicine-doctors-in-feni": "best-medicine-doctor-in-feni", "best-medicine-doctors-feni": "best-medicine-doctor-in-feni", "feni-medicine-doctor-list": "best-medicine-doctor-in-feni", "medicine-specialist-in-feni": "best-medicine-doctor-in-feni", "medicine-doctor-in-feni": "best-medicine-doctor-in-feni", "feni-medicine-specialist": "best-medicine-doctor-in-feni",
+  "physical-medicine-doctor-in-feni": "best-physical-medicine-doctors-in-feni", "physical-medicine-in-feni": "best-physical-medicine-doctors-in-feni", "feni-physical-medicine-doctor": "best-physical-medicine-doctors-in-feni", "best-physical-medicine-doctor-in-feni": "best-physical-medicine-doctors-in-feni",
+  "dd-lab-feni-doctors": "dd-lab-feni-doctor-list", "dd-lab-doctor-list-feni": "dd-lab-feni-doctor-list", "dd-lab-feni-chamber": "dd-lab-feni-doctor-list",
+  "thyroid-doctor-in-feni": "best-thyroid-doctor-in-feni", "best-thyroid-doctors-in-feni": "best-thyroid-doctor-in-feni", "feni-thyroid-doctor-list": "best-thyroid-doctor-in-feni",
+  "best-surgery-doctor-in-feni": "best-surgeons-in-feni", "surgery-doctor-in-feni": "best-surgeons-in-feni", "feni-surgery-doctor-list": "best-surgeons-in-feni",
+  "best-hospital-in-feni": "best-10-hospitals-in-feni", "feni-best-hospital": "best-10-hospitals-in-feni", "best-hospitals-in-feni": "best-10-hospitals-in-feni",
+  "piles-doctor-in-feni": "piles-fissure-bleeding-colorectal-surgeon-laser-guide", "best-piles-doctor-in-feni": "piles-fissure-bleeding-colorectal-surgeon-laser-guide",
   "blood-donors-in-feni": "feni-blood-bank-and-donors-guide", "blood-donors-in-feni-guide": "feni-blood-bank-and-donors-guide", "feni-blood-donors": "feni-blood-bank-and-donors-guide",
   "ambulance-in-feni": "feni-ambulance-and-oxygen-service-guide", "feni-ambulance-service": "feni-ambulance-and-oxygen-service-guide",
   "joruri-sheba-feni": "feni-emergency-services-guide", "first-aid-in-feni": "feni-emergency-first-aid-guide",

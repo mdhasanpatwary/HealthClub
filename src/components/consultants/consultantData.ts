@@ -14,6 +14,7 @@ export const DEPT_ICONS: Record<string, typeof Stethoscope> = {
   surgery: Sparkles,
   pediatrics: Baby,
   rheumatology: Bone,
+  "physical-medicine": Activity,
   nutrition: Apple,
   dermatology: Sparkles,
   ent: Info,
@@ -88,6 +89,10 @@ export const CLINICAL_FOCUS_MAP: Record<string, { bn: string; en: string }> = {
     bn: "রিউমাটয়েড আর্থ্রাইটিস, গাউট, এঙ্কাইলোজিং স্পন্ডিলাইটিস ও দীর্ঘমেয়াদী জয়েন্ট ব্যথার আধুনিক চিকিৎসা।",
     en: "Rheumatoid arthritis, gout, ankylosing spondylitis, lupus & chronic joint and muscle care.",
   },
+  "physical-medicine": {
+    bn: "অপারেশন ছাড়া হাঁটু-কোমর-ঘাড় ব্যথা, পিএলআইডি (PLID), স্ট্রোক প্যারালাইসিস ও ইন্টারভেনশনাল পেইন চিকিৎসা।",
+    en: "Non-surgical back, neck and knee pain, PLID, stroke paralysis rehabilitation & interventional pain care.",
+  },
   other: {
     bn: "বিশেষায়িত চিকিৎসা সেবা, রোগ নির্ণয় এবং প্রয়োজনীয় স্বাস্থ্য ও রেফারেল পরামর্শ।",
     en: "Specialized clinical consultations, diagnostics, and patient referral services.",
@@ -110,6 +115,7 @@ export const DEPT_LABEL_MAP: Record<string, string> = {
   hepatology: "লিভার রোগ",
   surgery: "জেনারেল ও ল্যাপারোস্কপিক সার্জারি",
   rheumatology: "বাত ও রিউমাটোলজি",
+  "physical-medicine": "ফিজিক্যাল মেডিসিন ও রিহ্যাব",
   nutrition: "পুষ্টি ও ডায়েট",
   dental: "দন্তরোগ ও ডেন্টাল সার্জারি",
   other: "অন্যান্য বিশেষজ্ঞ",
@@ -131,6 +137,7 @@ export const DEPARTMENTS = [
   { id: "hepatology", labelKey: "consultants.filter.hepatology", labelBn: "লিভার রোগ", icon: ShieldCheck },
   { id: "surgery", labelKey: "consultants.filter.surgery", labelBn: "জেনারেল ও ল্যাপারোস্কপিক সার্জারি", icon: Sparkles },
   { id: "rheumatology", labelKey: "consultants.filter.rheumatology", labelBn: "বাত ও রিউমাটোলজি", icon: Bone },
+  { id: "physical-medicine", labelKey: "consultants.filter.physicalMedicine", labelBn: "ফিজিক্যাল মেডিসিন ও রিহ্যাব", icon: Activity },
   { id: "nutrition", labelKey: "consultants.filter.nutrition", labelBn: "পুষ্টি ও ডায়েট", icon: Apple },
   { id: "dental", labelKey: "consultants.filter.dental", labelBn: "দন্তরোগ ও ডেন্টাল সার্জারি", icon: Smile },
   { id: "other", labelKey: "consultants.filter.other", labelBn: "অন্যান্য বিশেষজ্ঞ", icon: Sparkles },
@@ -181,6 +188,8 @@ export const DEPARTMENT_DISEASE_KEYWORDS_MAP: Record<string, string> = {
     "হাড় bone হাড় ভাঙা fracture ফ্র্যাকচার জোড়া জয়েন্ট joint বাত gout arthritis আর্থ্রাইটিস বাত ব্যথা বাতের ব্যথা কোমর ব্যথা back pain পিঠ ব্যথা স্পাইন spine মেরুদণ্ড মেরুদণ্ডের সমস্যা ঘাড় ব্যথা neck pain হাঁটু ব্যথা knee pain গোড়ালি ব্যথা লিগামেন্ট ইনজুরি ligament injury স্পোর্টস ইনজুরি প্লাস্টার অপারেশন হাড়ের ক্ষয় osteoporosis ডিস্ক প্রোল্যাপ্স plid ট্রমা হাড়ের জোড়া স্থানচ্যুতি",
   rheumatology:
     "বাত arthritis রিউমাটয়েড রিউমাটোলজি rheumatology রিউমাটয়েড আর্থ্রাইটিস rheumatoid arthritis গাউট gout ইউরিক এসিড uric acid গিঁটে ব্যথা সন্ধিব্যথা বাতের ব্যথা বাত-ব্যথা জয়েন্টে ফোলা স্টিফনেস সকালে হাত শক্ত হয়ে যাওয়া এঙ্কাইলোজিং স্পন্ডিলাইটিস ankylosing spondylitis লুপাস lupus এসএলই sle অটোইমিউন autoimmune ক্রনিক ব্যথা মায়োসাইটিস ফাইব্রোমায়ালজিয়া",
+  "physical-medicine":
+    "ফিজিক্যাল মেডিসিন physical medicine রিহ্যাবিলিটেশন rehabilitation পেইন pain বাত ব্যথা কোমর ব্যথা ঘাড় ব্যথা হাঁটু ব্যথা পিএলআইডি plid সায়াটিকা sciatica স্ট্রোক প্যারালাইসিস stroke paralysis ফ্রোজেন শোল্ডার frozen shoulder আর্থ্রাইটিস পিআরপি prp ফিজিওথেরাপি physiotherapy",
   psychiatry:
     "মানসিক মন মনোরোগ psychiatry মানসিক সমস্যা ডিপ্রেশন depression বিষণ্ণতা মন খারাপ অবসাদ anxiety উদ্বেগ দুশ্চিন্তা প্যানিক অ্যাটাক panic attack অনিদ্রা insomnia ঘুমের সমস্যা ফোবিয়া phobia ভয় মাদকাসক্তি addiction মাদক কাউন্সেলিং counseling হিস্টিরিয়া সিজোফ্রেনিয়া schizophrenia বাইপোলার bipolar ওসিডি ocd স্মৃতিশক্তি হ্রাস ডিমেনশিয়া রাগ নিয়ন্ত্রণ মাথাব্যথা মাথা ভার",
   nephrology:

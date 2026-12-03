@@ -34,6 +34,7 @@ function getServerSnapshot() {
 
 export default function GlobalNoticeBanner({ notice }: GlobalNoticeBannerProps) {
   const pathname = usePathname();
+  const isEn = pathname === "/en" || pathname.startsWith("/en/");
   const dismissedText = useSyncExternalStore(subscribe, getDismissedText, getServerSnapshot);
 
   // Hide announcement banner inside admin panel
@@ -78,8 +79,8 @@ export default function GlobalNoticeBanner({ notice }: GlobalNoticeBannerProps) 
           type="button"
           onClick={handleDismiss}
           className="inline-flex items-center justify-center size-8 sm:size-8 rounded-lg p-1.5 text-white/80 hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/80"
-          aria-label="বিজ্ঞপ্তিটি বন্ধ করুন"
-          title="বিজ্ঞপ্তিটি বন্ধ করুন"
+          aria-label={isEn ? "Dismiss announcement" : "বিজ্ঞপ্তিটি বন্ধ করুন"}
+          title={isEn ? "Dismiss announcement" : "বিজ্ঞপ্তিটি বন্ধ করুন"}
         >
           <X className="size-4" />
         </button>

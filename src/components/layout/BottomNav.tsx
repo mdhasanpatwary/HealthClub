@@ -16,24 +16,27 @@ import {
 } from "@/components/ui/dialog";
 import { useMobileMenu } from "./MobileMenuContext";
 import { trackEvent } from "@/lib/analytics";
+import type { SiteLocale } from "@/lib/seo/rootLayoutConfig";
 
 const MemberCard = dynamic(() => import("@/components/ui/MemberCard"), { ssr: false });
 
-export default function BottomNav() {
+export default function BottomNav({ locale }: { locale?: SiteLocale }) {
   const pathname = usePathname();
+  const isEn =
+    (locale ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "bn")) === "en";
   const { user, partner } = useSession();
   const { openMenu } = useMobileMenu();
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
 
   const isActive = (path: string) => {
-    if (path === "/") return pathname === "/";
-    return pathname.startsWith(path);
+    if (path === "/") return isEn ? pathname === "/en" : pathname === "/";
+    return pathname.startsWith(path) || pathname.startsWith(`/en${path}`);
   };
 
   const getCardPath = () => {
     if (user) return "/dashboard";
     if (partner) return "/partner/dashboard";
-    return "/membership";
+    return isEn ? "/en/membership" : "/membership";
   };
 
   const getProfilePath = () => {
@@ -61,19 +64,19 @@ export default function BottomNav() {
     <>
       <nav
         data-bottom-nav
-        aria-label="মোবাইল বটম নেভিগেশন"
+        aria-label={isEn ? "Mobile bottom navigation" : "মোবাইল বটম নেভিগেশন"}
         className="fixed bottom-0 left-0 right-0 z-40 min-[992px]:hidden bg-background border-t border-border/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-all duration-300"
       >
         <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2 pb-[var(--safe-area-bottom,env(safe-area-inset-bottom,0px))]">
           {/* 1. Home Tab */}
           <Link
-            href="/"
+            href={isEn ? "/en" : "/"}
             prefetch={false}
             onClick={() =>
               trackEvent("cta_click", {
                 cta_name: "bottom_nav_home",
                 cta_location: "bottom_nav",
-                destination_url: "/",
+                destination_url: isEn ? "/en" : "/",
               })
             }
             aria-current={isActive("/") && !isCardActive && !isProfileActive ? "page" : undefined}
@@ -90,19 +93,19 @@ export default function BottomNav() {
               )}
             </div>
             <span className="mt-1 text-xs tracking-tight">
-              হোম
+              {isEn ? "Home" : "হোম"}
             </span>
           </Link>
 
           {/* 2. Partner Hospitals Tab */}
           <Link
-            href="/partner-hospitals"
+            href={isEn ? "/en/partner-hospitals" : "/partner-hospitals"}
             prefetch={false}
             onClick={() =>
               trackEvent("cta_click", {
                 cta_name: "bottom_nav_hospitals",
                 cta_location: "bottom_nav",
-                destination_url: "/partner-hospitals",
+                destination_url: isEn ? "/en/partner-hospitals" : "/partner-hospitals",
               })
             }
             aria-current={isActive("/partner-hospitals") ? "page" : undefined}
@@ -119,7 +122,7 @@ export default function BottomNav() {
               )}
             </div>
             <span className="mt-1 text-xs tracking-tight">
-              হাসপাতাল
+              {isEn ? "Hospitals" : "হাসপাতাল"}
             </span>
           </Link>
 
@@ -135,7 +138,7 @@ export default function BottomNav() {
                 destination_url: getCardPath(),
               });
             }}
-            aria-label="ডিজিটাল কার্ড"
+            aria-label={isEn ? "Digital Card" : "ডিজিটাল কার্ড"}
             className="flex flex-1 flex-col items-center justify-center min-h-[48px] -mt-4 touch-active group"
           >
             <div
@@ -155,7 +158,7 @@ export default function BottomNav() {
                 isCardActive || isCardModalOpen ? "text-primary" : "text-foreground"
               }`}
             >
-              ডিজিটাল কার্ড
+              {isEn ? "Member Card" : "ডিজিটাল কার্ড"}
             </span>
           </Link>
 
@@ -184,7 +187,7 @@ export default function BottomNav() {
               )}
             </div>
             <span className="mt-1 text-xs tracking-tight">
-              প্রোফাইল
+              {isEn ? "Account" : "প্রোফাইল"}
             </span>
           </Link>
 
@@ -192,11 +195,11 @@ export default function BottomNav() {
           <button
             onClick={handleOpenMenu}
             className="flex flex-1 flex-col items-center justify-center min-h-[48px] py-1 text-muted-foreground hover:text-foreground touch-active transition-colors cursor-pointer"
-            aria-label="নেভিগেশন মেনু খুলুন"
+            aria-label={isEn ? "Open navigation menu" : "নেভিগেশন মেনু খুলুন"}
           >
             <Menu className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
             <span className="mt-1 text-xs tracking-tight">
-              মেনু
+              {isEn ? "Menu" : "মেনু"}
             </span>
           </button>
         </div>
@@ -207,10 +210,12 @@ export default function BottomNav() {
         <DialogContent className="w-[calc(100%-2rem)] max-w-lg p-5 sm:p-6 rounded-3xl border border-border bg-background dark:bg-slate-900 shadow-2xl">
           <DialogHeader className="text-left space-y-1">
             <DialogTitle className="font-heading text-lg font-bold text-foreground">
-              ডিজিটাল কার্ড
+              {isEn ? "Digital Member Card" : "ডিজিটাল কার্ড"}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              হাসপাতালে ডিসকাউন্টের জন্য এই কিউআর কোডটি দেখান
+              {isEn
+                ? "Show this QR code at contracted Feni Sadar partner hospitals for 10-30% savings"
+                : "হাসপাতালে ডিসকাউন্টের জন্য এই কিউআর কোডটি দেখান"}
             </DialogDescription>
           </DialogHeader>
 
@@ -231,7 +236,7 @@ export default function BottomNav() {
                 className: "flex-1 bg-primary hover:bg-primary-dark text-white font-semibold gap-1.5 shadow-md",
               })}
             >
-              <span>ড্যাশবোর্ড</span>
+              <span>{isEn ? "Dashboard" : "ড্যাশবোর্ড"}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Button
@@ -239,7 +244,7 @@ export default function BottomNav() {
               onClick={() => setIsCardModalOpen(false)}
               className="px-5 border-border cursor-pointer"
             >
-              বন্ধ করুন
+              {isEn ? "Close" : "বন্ধ করুন"}
             </Button>
           </div>
         </DialogContent>

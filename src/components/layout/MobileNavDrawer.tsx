@@ -17,17 +17,20 @@ import { authStore } from "@/services/authStore";
 import { useSession } from "@/components/auth/SessionProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useTheme } from "@/components/layout/ThemeProvider";
-import { useAdminCounts } from "@/app/admin/hooks/useAdminCounts";
+import { useAdminCounts } from "@/app/(bn)/admin/hooks/useAdminCounts";
 import { isAdminUser } from "@/lib/permissions";
 import { MobileNavAdminLinks } from "./MobileNavAdminLinks";
 import { MobileNavPublicLinks } from "./MobileNavPublicLinks";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ClearCacheButton } from "@/components/pwa/ClearCacheButton";
+import type { SiteLocale } from "@/lib/seo/rootLayoutConfig";
 
 interface MobileNavDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   user: Member | null;
   partner: Partner | null;
+  locale?: SiteLocale;
 }
 
 export default function MobileNavDrawer({
@@ -35,8 +38,12 @@ export default function MobileNavDrawer({
   onClose,
   user,
   partner,
+  locale,
 }: MobileNavDrawerProps) {
   const pathname = usePathname();
+  const activeLocale: SiteLocale =
+    locale ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "bn");
+  const isEn = activeLocale === "en";
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const {
@@ -153,7 +160,7 @@ export default function MobileNavDrawer({
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="মোবাইল নেভিগেশন মেনু"
+        aria-label={isEn ? "Mobile navigation menu" : "মোবাইল নেভিগেশন মেনু"}
         className={`fixed inset-0 z-50 min-[992px]:hidden flex flex-col bg-background/98 backdrop-blur-xl pt-[var(--safe-area-top,env(safe-area-inset-top,0px))] transition-all duration-300 ease-in-out ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -171,7 +178,7 @@ export default function MobileNavDrawer({
           >
             <Image
               src="/images/member-card-logo.webp"
-              alt="Health Club Logo"
+              alt={isEn ? "Health Club Feni Logo" : "হেলথ ক্লাব ফেনী লোগো"}
               width={32}
               height={32}
               sizes="32px"
@@ -179,17 +186,24 @@ export default function MobileNavDrawer({
               className="h-8 w-8 object-contain drop-shadow-[0_2px_8px_rgba(34,197,94,0.3)] shrink-0"
             />
             <span className="font-heading text-lg font-bold tracking-tight text-secondary dark:text-white">
-              হেলথ{" "}
-              <span className="gradient-text">ক্লাব</span>
+              {isEn ? (
+                <>
+                  Health <span className="gradient-text">Club</span>
+                </>
+              ) : (
+                <>
+                  হেলথ <span className="gradient-text">ক্লাব</span>
+                </>
+              )}
             </span>
           </Link>
           <button
             onClick={onClose}
             className="inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            aria-label="মেনু বন্ধ করুন"
+            aria-label={isEn ? "Close menu" : "মেনু বন্ধ করুন"}
           >
             <X className="h-6 w-6" />
-            <span className="sr-only">মেনু বন্ধ করুন</span>
+            <span className="sr-only">{isEn ? "Close menu" : "মেনু বন্ধ করুন"}</span>
           </button>
         </div>
 
@@ -211,11 +225,19 @@ export default function MobileNavDrawer({
             <MobileNavPublicLinks
               pathname={pathname}
               onClose={onClose}
+              locale={activeLocale}
             />
           )}
 
-          {/* Footer controls: Theme & Auth */}
+          {/* Footer controls: Language, Theme & Auth */}
           <div className="border-t border-border/60 pt-4 space-y-3">
+            {!isAdminMode && (
+              <LanguageSwitcher
+                locale={activeLocale}
+                variant="drawer"
+                onNavigate={onClose}
+              />
+            )}
             {/* Theme Switcher */}
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
@@ -224,7 +246,7 @@ export default function MobileNavDrawer({
                 ) : (
                   <Sun className="h-4 w-4 text-amber-400" />
                 )}
-                ডার্ক মোড
+                {isEn ? "Dark Mode" : "ডার্ক মোড"}
               </span>
               <Button
                 variant="outline"
@@ -233,7 +255,13 @@ export default function MobileNavDrawer({
                 className="text-xs h-8 border-border px-3 rounded-lg font-bold"
               >
                 <span>
-                  {theme === "light" ? "চালু করুন" : "বন্ধ করুন"}
+                  {theme === "light"
+                    ? isEn
+                      ? "Enable"
+                      : "চালু করুন"
+                    : isEn
+                      ? "Disable"
+                      : "বন্ধ করুন"}
                 </span>
               </Button>
             </div>
@@ -257,7 +285,7 @@ export default function MobileNavDrawer({
                     })}
                   >
                     <LayoutDashboard className="h-4 w-4 mr-2" />
-                    <span>এডমিন প্যানেল</span>
+                    <span>{isEn ? "Admin Panel" : "এডমিন প্যানেল"}</span>
                   </a>
                 ) : (
                   <>
@@ -277,7 +305,7 @@ export default function MobileNavDrawer({
                       })}
                     >
                       <LayoutDashboard className="h-4 w-4 mr-2" />
-                      <span>ড্যাশবোর্ড</span>
+                      <span>{isEn ? "Dashboard" : "ড্যাশবোর্ড"}</span>
                     </Link>
                     <Link
                       prefetch={false}
@@ -294,7 +322,7 @@ export default function MobileNavDrawer({
                       })}
                     >
                       <Settings className="h-4 w-4 mr-2 text-primary" />
-                      <span>প্রোফাইল সেটিংস</span>
+                      <span>{isEn ? "Profile Settings" : "প্রোফাইল সেটিংস"}</span>
                     </Link>
                   </>
                 )}
@@ -304,7 +332,7 @@ export default function MobileNavDrawer({
                   className="w-full justify-start text-xs text-destructive hover:bg-destructive/10"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
-                  লগআউট
+                  {isEn ? "Logout" : "লগআউট"}
                 </Button>
               </div>
             ) : partner ? (
@@ -319,7 +347,7 @@ export default function MobileNavDrawer({
                   })}
                 >
                   <LayoutDashboard className="h-4 w-4 mr-2" />
-                  <span>ড্যাশবোর্ড</span>
+                  <span>{isEn ? "Dashboard" : "ড্যাশবোর্ড"}</span>
                 </Link>
                 <Button
                   variant="ghost"
@@ -327,7 +355,7 @@ export default function MobileNavDrawer({
                   className="w-full justify-start text-xs text-destructive hover:bg-destructive/10"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
-                  লগআউট
+                  {isEn ? "Logout" : "লগআউট"}
                 </Button>
               </div>
             ) : isAdminMode ? (
@@ -352,7 +380,7 @@ export default function MobileNavDrawer({
                     className: "w-full text-xs font-semibold",
                   })}
                 >
-                  লগইন
+                  {isEn ? "Login" : "লগইন"}
                 </Link>
                 <Link
                   prefetch={false}
@@ -362,7 +390,7 @@ export default function MobileNavDrawer({
                     className: "w-full text-xs font-bold",
                   })}
                 >
-                  ফ্রি কার্ড নিন
+                  {isEn ? "Get Free Card" : "ফ্রি কার্ড নিন"}
                 </Link>
               </div>
             )}
@@ -375,7 +403,9 @@ export default function MobileNavDrawer({
                     Health Club PWA
                   </span>
                   <span className="text-[11px] text-muted-foreground">
-                    নতুন আপডেট পেতে ক্যাশ মুছুন
+                    {isEn
+                      ? "Clear cache to load fresh updates"
+                      : "নতুন আপডেট পেতে ক্যাশ মুছুন"}
                   </span>
                 </div>
                 <ClearCacheButton

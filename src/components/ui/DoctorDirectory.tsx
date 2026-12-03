@@ -36,6 +36,7 @@ export interface DoctorDirectoryProps {
   isDepartmentPage?: boolean;
   isLocationPage?: boolean;
   isFridayPage?: boolean;
+  locale?: "bn" | "en";
 }
 
 export default function DoctorDirectory(props: DoctorDirectoryProps) {
@@ -43,7 +44,9 @@ export default function DoctorDirectory(props: DoctorDirectoryProps) {
     limit,
     isDepartmentPage = false,
     isLocationPage = false,
+    locale = "bn",
   } = props;
+  const isEn = locale === "en";
 
   const {
     contextValue,
@@ -117,6 +120,7 @@ export default function DoctorDirectory(props: DoctorDirectoryProps) {
                   key={doc.id}
                   doctor={doc}
                   onSerialClick={setActiveSerialDoctor}
+                  locale={locale}
                 />
               ))}
             </div>
@@ -138,19 +142,33 @@ export default function DoctorDirectory(props: DoctorDirectoryProps) {
                     className="px-6 py-2.5 rounded-xl text-sm font-semibold border-border hover:bg-muted cursor-pointer shadow-xs"
                   >
                     {isLoadingAll
-                      ? "ডাক্তার তালিকা লোড হচ্ছে..."
-                      : `আরও ডাক্তার দেখুন (${toBanglaNums(
-                          Math.max(
+                      ? isEn
+                        ? "Loading doctors..."
+                        : "ডাক্তার তালিকা লোড হচ্ছে..."
+                      : isEn
+                        ? `Load More Doctors (${Math.max(
                             0,
                             (hasLoadedAll
                               ? filteredDoctors.length
                               : (initialTotalDoctorsCount ?? filteredDoctors.length)) -
                               displayedDoctors.length
-                          )
-                        )} জন বাকি)`}
+                          )} remaining)`
+                        : `আরও ডাক্তার দেখুন (${toBanglaNums(
+                            Math.max(
+                              0,
+                              (hasLoadedAll
+                                ? filteredDoctors.length
+                                : (initialTotalDoctorsCount ?? filteredDoctors.length)) -
+                                displayedDoctors.length
+                            )
+                          )} জন বাকি)`}
                   </Button>
                 </div>
               )}
+          </div>
+        ) : isLoadingAll ? (
+          <div className="py-12 text-center text-sm text-muted-foreground rounded-2xl border border-border/60 bg-card/50 animate-pulse">
+            {isEn ? "Searching doctors..." : "ডাক্তারদের তালিকা খোঁজা হচ্ছে..."}
           </div>
         ) : (
           <DoctorDirectoryEmptyState

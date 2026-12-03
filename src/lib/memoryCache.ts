@@ -200,12 +200,12 @@ export function surgicallyRevalidateCache(options: SurgicalRevalidationOptions):
       try {
         updateTag(tag);
       } catch {
-        // Safe fallback in non-request contexts
-      }
-      try {
-        revalidateTag(tag, "max");
-      } catch {
-        // Safe fallback
+        // Fallback to revalidateTag when called outside a Server Action context
+        try {
+          revalidateTag(tag, "max");
+        } catch {
+          // Safe fallback
+        }
       }
     }
   }

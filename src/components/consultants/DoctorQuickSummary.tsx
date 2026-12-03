@@ -1,6 +1,7 @@
 import { Doctor, Partner } from "@/services/db";
 import { Sparkles, MapPin, Calendar, Phone, Percent, ShieldCheck, CreditCard } from "lucide-react";
 import { generateDoctorQuickSummary } from "@/data/doctorFaqData";
+import { generateDoctorQuickSummaryEn } from "@/lib/seo/bilingualProfileHelper";
 
 interface DoctorQuickSummaryProps {
   doctor: Doctor & { partner?: Partner | null };
@@ -13,6 +14,7 @@ interface DoctorQuickSummaryProps {
  */
 export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
   const summaryText = generateDoctorQuickSummary(doctor);
+  const summaryEnText = generateDoctorQuickSummaryEn(doctor);
 
   return (
     <section
@@ -32,9 +34,12 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         </div>
       </div>
 
-      {/* 40-60 Word Direct Answer Capsule for AI & Voice Search */}
+      {/* 40-60 Word Direct Answer Capsule for AI & Voice Search (Bilingual BN + EN) */}
       <p className="text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed sm:leading-loose">
         {summaryText}
+      </p>
+      <p className="text-xs text-muted-foreground leading-relaxed font-sans border-l-2 border-emerald-500/40 pl-3">
+        {summaryEnText}
       </p>
 
       {/* Quick Signal Feature Badges */}
@@ -42,7 +47,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         <div className="flex items-center gap-2 p-2 rounded-xl bg-background/80 border border-border/50">
           <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-muted-foreground block">চেম্বার লোকেশন</span>
+            <span className="text-[10px] text-muted-foreground block">চেম্বার / Chamber</span>
             <span className="text-[11px] font-bold text-foreground truncate block">
               {doctor.chamberName}
             </span>
@@ -52,7 +57,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         <div className="flex items-center gap-2 p-2 rounded-xl bg-background/80 border border-border/50">
           <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-muted-foreground block">ভিজিটিং দিন</span>
+            <span className="text-[10px] text-muted-foreground block">ভিজিটিং দিন / Days</span>
             <span className="text-[11px] font-bold text-foreground truncate block">
               {doctor.visitingDays}
             </span>
@@ -62,7 +67,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         <div className="flex items-center gap-2 p-2 rounded-xl bg-amber-500/10 border border-amber-500/25">
           <CreditCard className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-amber-800 dark:text-amber-300 block">ভিজিট ফি</span>
+            <span className="text-[10px] text-amber-800 dark:text-amber-300 block">ভিজিট ফি / Fee</span>
             <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 truncate block">
               {doctor.consultationFee || "চেম্বারের নিয়মিত ফি"}
             </span>
@@ -72,7 +77,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         <div className="flex items-center gap-2 p-2 rounded-xl bg-background/80 border border-border/50">
           <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-muted-foreground block">সিরিয়াল হটলাইন</span>
+            <span className="text-[10px] text-muted-foreground block">সিরিয়াল / Serial</span>
             <span className="text-[11px] font-bold text-foreground truncate block font-mono">
               {doctor.serialPhone.split(/[,/|]+/)[0]?.trim() || doctor.serialPhone}
             </span>
@@ -82,7 +87,7 @@ export function DoctorQuickSummary({ doctor }: DoctorQuickSummaryProps) {
         <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 col-span-2 sm:col-span-1">
           <Percent className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <div className="min-w-0">
-            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 block">টেস্ট ডিসকাউন্ট</span>
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-300 block">টেস্ট ছাড় / Discount</span>
             <span className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 truncate block">
               ১০-৩০% মেম্বার ছাড়
             </span>

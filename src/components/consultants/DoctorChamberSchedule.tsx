@@ -70,8 +70,8 @@ export function DoctorChamberSchedule({
             )}
           </div>
           <div>
-            <h2 className="font-heading font-bold text-base sm:text-lg text-foreground flex items-center gap-2">
-              <span>চেম্বার ও রোগী দেখার সময়সূচী</span>
+            <h2 className="font-heading font-bold text-base sm:text-lg text-foreground flex items-center gap-2 flex-wrap">
+              <span>চেম্বার সিরিয়াল ও ভিজিটিং সময় (Chamber Serial &amp; Visiting Hours)</span>
               {isMultiChamber && (
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                   {toBanglaNums(displayChambers.length)}টি চেম্বার

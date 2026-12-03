@@ -27,6 +27,8 @@ export const ANALYTICS_EVENT_NAMES = [
   "doctor_serial_click",
   "phone_copy_click",
   "hospital_search",
+  "directory_search",
+  "search_zero_results",
   "hospital_contact_click",
   "partner_social_click",
   "health_tool_used",
@@ -102,6 +104,19 @@ export interface AnalyticsEventParams {
     upazila?: string;
     category?: string;
     result_count?: number;
+  };
+  directory_search: {
+    directory: "doctor" | "test" | "medicine" | "symptom" | "blog" | "partner" | "first_aid";
+    locale: "bn" | "en";
+    query: string;
+    query_language: "Bangla" | "English" | "Banglish" | "Mixed";
+    result_count: number;
+  };
+  search_zero_results: {
+    directory: "doctor" | "test" | "medicine" | "symptom" | "blog" | "partner" | "first_aid";
+    locale: "bn" | "en";
+    query: string;
+    query_language: "Bangla" | "English" | "Banglish" | "Mixed";
   };
   hospital_contact_click: {
     partner_id: string;

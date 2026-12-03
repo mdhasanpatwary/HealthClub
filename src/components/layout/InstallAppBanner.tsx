@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { X, Download, Share2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -71,6 +72,8 @@ function isPromptDismissed(): boolean {
 }
 
 export default function InstallAppBanner() {
+  const pathname = usePathname();
+  const isEn = pathname === "/en" || pathname?.startsWith("/en/");
   const deferredPromptRef = useRef<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [showIosTip, setShowIosTip] = useState(false);
@@ -336,7 +339,7 @@ export default function InstallAppBanner() {
           <div className="relative size-10 shrink-0 rounded-xl bg-white border border-emerald-500/40 p-1 flex items-center justify-center shadow-md overflow-hidden">
             <Image
               src="/images/member-card-logo.webp"
-              alt="Health Club Logo"
+              alt={isEn ? "Health Club Feni Logo" : "হেলথ ক্লাব ফেনী লোগো"}
               width={32}
               height={32}
               sizes="32px"

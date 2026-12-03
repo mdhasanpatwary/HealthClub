@@ -5,17 +5,34 @@ import { Partner } from "@/services/db";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDiscount, cn } from "@/lib/utils";
-import { getUpazilaLabel } from "@/data/feniLocations";
+import { FENI_UPAZILAS, getUpazilaLabel } from "@/data/feniLocations";
 import PartnerCardBanner from "@/components/ui/PartnerCardBanner";
 import { PartnerCallButton } from "@/components/ui/PartnerCallButton";
+import {
+  resolvePartnerEnglishName,
+  translateBengaliProfileTextToEn,
+} from "@/lib/seo/bilingualProfileHelper";
 
 interface PartnerCardProps {
   partner: Partner & { resolvedUpazila?: string };
+  locale?: "bn" | "en";
   t?: (key: string) => string;
   className?: string;
 }
 
-function PartnerCardComponent({ partner, className }: PartnerCardProps) {
+function PartnerCardComponent({ partner, locale = "bn", className }: PartnerCardProps) {
+  const isEn = locale === "en";
+  const displayName = isEn ? resolvePartnerEnglishName(partner) : partner.name;
+  const displayAddress = isEn
+    ? translateBengaliProfileTextToEn(partner.address) || "Feni Sadar, Bangladesh"
+    : partner.address;
+  const displayHours = isEn
+    ? translateBengaliProfileTextToEn(partner.workingHours) || partner.workingHours
+    : partner.workingHours;
+  const displayUpazila = isEn
+    ? FENI_UPAZILAS.find((u) => u.id === partner.resolvedUpazila)?.nameEn || "Feni Sadar"
+    : getUpazilaLabel(partner.resolvedUpazila);
+
   const getCategoryFallbackImage = (category: string) => {
     switch (category) {
       case "hospital":
@@ -43,6 +60,18 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
   };
 
   const getCategoryLabel = (category: string) => {
+    if (isEn) {
+      switch (category) {
+        case "hospital":
+          return "Hospital";
+        case "diagnostic":
+          return "Diagnostic";
+        case "pharmacy":
+          return "Pharmacy";
+        default:
+          return "Healthcare";
+      }
+    }
     switch (category) {
       case "hospital":
         return "হাসপাতাল";
@@ -55,10 +84,14 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
     }
   };
 
+  const detailHref = isEn
+    ? `/en/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`
+    : `/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`;
+
   const mapUrl =
     partner.mapLink ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${partner.name}, ${partner.address}`
+      `${displayName}, ${displayAddress}`
     )}`;
 
   return (
@@ -77,7 +110,7 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
         <div className="absolute top-3 left-3 z-10">
           <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-white border border-white/20 shadow-xs flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-            {getUpazilaLabel(partner.resolvedUpazila)}
+            {displayUpazila}
           </span>
         </div>
 
@@ -93,9 +126,9 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
       {/* 2. Card Content Body (Clear Contrast, Standalone from Image) */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
         <div className="space-y-1.5">
-          <Link href={`/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`} prefetch={false} className="block group-hover:text-primary transition-colors">
+          <Link href={detailHref} prefetch={false} className="block group-hover:text-primary transition-colors">
             <h3 className="font-heading text-base sm:text-lg font-bold text-foreground leading-snug line-clamp-2">
-              {partner.name}
+              {displayName}
             </h3>
           </Link>
 
@@ -104,17 +137,17 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${partner.address} - ${partner.name}`}
+              aria-label={`${displayAddress} - ${displayName}`}
               className="flex items-start gap-1.5 text-muted-foreground hover:text-primary transition-colors w-fit leading-relaxed"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
-              <span className="line-clamp-2">{partner.address}</span>
+              <span className="line-clamp-2">{displayAddress}</span>
             </a>
 
-            {partner.workingHours && (
+            {displayHours && (
               <div className="flex items-center gap-1.5 text-muted-foreground/90 font-medium">
                 <Clock className="h-3.5 w-3.5 shrink-0 text-primary" />
-                <span>{partner.workingHours}</span>
+                <span>{displayHours}</span>
               </div>
             )}
           </div>
@@ -125,18 +158,18 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
       <div className="p-3.5 sm:p-4 bg-muted/25 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2 border-t border-border/60">
         <div className="shrink-0">
           <p className="text-xs text-muted-foreground uppercase font-mono tracking-wider">
-            মেম্বার ছাড়
+            {isEn ? "Member Discount" : "মেম্বার ছাড়"}
           </p>
           <p className="text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400 font-heading">
-            {formatDiscount(partner.discount)}
+            {isEn ? "10-30% Off" : formatDiscount(partner.discount)}
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            href={`/partner-hospitals/${encodeURIComponent(partner.slug || partner.id)}`}
+            href={detailHref}
             prefetch={false}
-            aria-label={`বিস্তারিত - ${partner.name}`}
+            aria-label={`${isEn ? "Details" : "বিস্তারিত"} - ${displayName}`}
             className={buttonVariants({
               variant: "outline",
               size: "sm",
@@ -144,7 +177,7 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
                 "min-h-[44px] px-3 text-xs font-semibold rounded-xl border-border/80 hover:bg-muted text-foreground gap-1.5",
             })}
           >
-            <span>বিস্তারিত</span>
+            <span>{isEn ? "Details" : "বিস্তারিত"}</span>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
@@ -158,18 +191,19 @@ function PartnerCardComponent({ partner, className }: PartnerCardProps) {
               className:
                 "min-h-[44px] min-w-[44px] text-muted-foreground hover:text-emerald-500 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/30",
             })}
-            title={`${partner.name} - Google Map`}
-            aria-label={`${partner.name} - Google Map Location`}
+            title={`${displayName} - Google Map`}
+            aria-label={`${displayName} - Google Map Location`}
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
           </a>
 
           <PartnerCallButton
             partnerId={partner.id}
-            partnerName={partner.name}
+            partnerName={displayName}
             partnerSlug={partner.slug}
             partnerCategory={partner.category}
             phone={partner.phone}
+            locale={locale}
             className="min-h-[44px] px-3.5 text-xs bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl gap-1.5 shadow-2xs cursor-pointer"
           />
         </div>

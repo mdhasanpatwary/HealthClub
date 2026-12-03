@@ -12,6 +12,8 @@ import {
   LinkedInIcon,
 } from "@/components/ui/SocialBrandIcons";
 import { getWhatsAppUniversalUrl } from "@/lib/whatsapp";
+import { SITE_NAP, formatBdPhoneE164 } from "@/lib/siteConfig";
+import type { SiteLocale } from "@/lib/seo/rootLayoutConfig";
 
 function formatSocialUrl(url?: string): string {
   if (!url || !url.trim()) return "";
@@ -79,13 +81,63 @@ const FOOTER_CATEGORIES: FooterCategory[] = [
   },
 ];
 
-export default async function Footer() {
+const FOOTER_CATEGORIES_EN: FooterCategory[] = [
+  {
+    title: "Healthcare & Doctors",
+    links: [
+      { href: "/en/consultants", label: "Specialist Doctors" },
+      { href: "/en/appointment", label: "Book Chamber Serial" },
+      { href: "/en/probashi", label: "Probashi Family Care Desk" },
+      { href: "/en/symptoms", label: "Symptom Checker" },
+      { href: "/en/tests", label: "Diagnostic Test Directory" },
+      { href: "/en/consultants/department/dental", label: "Dental Specialists" },
+      { href: "/en/partner-hospitals", label: "Partner Hospitals" },
+    ],
+  },
+  {
+    title: "Emergency Care 24/7",
+    links: [
+      { href: "/en/emergency", label: "Emergency Directory" },
+      { href: "/en/emergency/blood-donors", label: "Voluntary Blood Donors" },
+      { href: "/en/emergency/ambulances", label: "24/7 Ambulance Service" },
+      { href: "/en/emergency/first-aid", label: "Emergency First Aid" },
+      { href: "/en/emergency/hotlines", label: "Emergency Medical Hotlines" },
+      { href: "/emergency/blood-donors/register", label: "Register as Blood Donor" },
+    ],
+  },
+  {
+    title: "Medical Guides & Tools",
+    links: [
+      { href: "/en/blog", label: "Healthcare Blog & Guides" },
+      { href: "/en/health-tips", label: "Daily Health Tips" },
+      { href: "/en/medicines", label: "Medicine Index & Dosage" },
+      { href: "/en/health-tools", label: "Free Health Calculators" },
+      { href: "/en/shop", label: "Medical Devices Shop" },
+    ],
+  },
+  {
+    title: "Platform & Membership",
+    links: [
+      { href: "/en/membership", label: "Membership Plans" },
+      { href: "/en/become-partner", label: "Become a Partner" },
+      { href: "/login/partner", label: "Partner Portal Login" },
+      { href: "/en/doctor-registration", label: "Doctor Registration" },
+      { href: "/en/about-us", label: "About Health Club" },
+      { href: "/en/contact", label: "Contact Support" },
+    ],
+  },
+];
+
+export default async function Footer({ locale = "bn" }: { locale?: SiteLocale }) {
+  const isEn = locale === "en";
   const contact = await getCachedContactSettings();
 
-  const rawHotline = contact.hotline.replace(/[^0-9]/g, "");
-  const normalizedHotline = rawHotline.replace(/^(880|88|0)/, "");
-  const hotlineTel = `+880${normalizedHotline}`;
-  const hotlineDisplay = toBanglaNums(`+880 ${normalizedHotline}`);
+  const hotlineTel = formatBdPhoneE164(contact.hotline);
+  const hotlineDigits = hotlineTel.slice(4);
+  const hotlineDisplay = isEn
+    ? `+880 ${hotlineDigits}`
+    : toBanglaNums(`+880 ${hotlineDigits}`);
+  const categories = isEn ? FOOTER_CATEGORIES_EN : FOOTER_CATEGORIES;
 
   const rawWhatsapp = contact.whatsapp.replace(/[^0-9]/g, "");
   const normalizedWhatsapp = rawWhatsapp.replace(/^(880|88|0)/, "");
@@ -148,10 +200,10 @@ export default async function Footer() {
         {/* Top Bar: Brand, Quick Contact & Socials */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-12 sm:pb-20 lg:pb-20 border-b border-slate-800/80">
           <div className="space-y-3 max-w-xl">
-            <Link href="/" prefetch={false} className="flex items-center space-x-2.5 group">
+            <Link href={isEn ? "/en" : "/"} prefetch={false} className="flex items-center space-x-2.5 group">
               <Image
                 src="/images/member-card-logo.webp"
-                alt="Health Club Logo"
+                alt={isEn ? "Health Club Feni Logo" : "হেলথ ক্লাব ফেনী লোগো"}
                 width={36}
                 height={36}
                 sizes="36px"
@@ -160,12 +212,21 @@ export default async function Footer() {
                 className="h-8 w-8 sm:h-9 sm:w-9 object-contain drop-shadow-[0_2px_8px_rgba(34,197,94,0.3)] transition-transform duration-300 group-hover:scale-110 shrink-0"
               />
               <span className="font-heading text-xl font-bold tracking-tight text-white">
-                হেলথ{" "}
-                <span className="gradient-text">ক্লাব</span>
+                {isEn ? (
+                  <>
+                    Health <span className="gradient-text">Club</span>
+                  </>
+                ) : (
+                  <>
+                    হেলথ <span className="gradient-text">ক্লাব</span>
+                  </>
+                )}
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
-              স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী। হেলথ ক্লাব মেম্বারশিপের সাথে পান নির্ধারিত পার্টনার হাসপাতালে বিশেষ সুবিধা ও ডিসকাউন্ট।
+              {isEn
+                ? "Accessible and affordable healthcare across Feni Sadar. Get 10-30% verified member discounts at contracted partner hospitals and diagnostic labs."
+                : "স্বাস্থ্য সেবা হোক সহজ ও সাশ্রয়ী। হেলথ ক্লাব মেম্বারশিপের সাথে পান নির্ধারিত পার্টনার হাসপাতালে বিশেষ সুবিধা ও ডিসকাউন্ট।"}
             </p>
           </div>
 
@@ -174,7 +235,9 @@ export default async function Footer() {
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <address className="not-italic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
                 <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                <span>মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০</span>
+                <span>
+                  {isEn ? SITE_NAP.fullAddressEn : SITE_NAP.fullAddressBn}
+                </span>
               </address>
               <a
                 href={`tel:${hotlineTel}`}
@@ -214,7 +277,7 @@ export default async function Footer() {
 
         {/* Full Width 4-Column Links Section */}
         <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 py-12 sm:py-16">
-          {FOOTER_CATEGORIES.map((category) => (
+          {categories.map((category) => (
             <div key={category.title} className="space-y-4">
               <h2 className="text-xs font-semibold text-white/90 tracking-wider uppercase">
                 {category.title}
@@ -240,17 +303,20 @@ export default async function Footer() {
         {/* Bottom Bar: Copyright & Legal */}
         <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-slate-400">
-            &copy; {new Date().getFullYear()} হেলথ ক্লাব। সর্বস্বত্ব সংরক্ষিত।
+            &copy; {new Date().getFullYear()}{" "}
+            {isEn
+              ? "Health Club. All rights reserved."
+              : "হেলথ ক্লাব। সর্বস্বত্ব সংরক্ষিত।"}
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-            <Link href="/editorial-policy" prefetch={false} className="hover:text-white transition-colors">
-              এডিটোরিয়াল নীতিমালা
+            <Link href={isEn ? "/en/editorial-policy" : "/editorial-policy"} prefetch={false} className="hover:text-white transition-colors">
+              {isEn ? "Editorial Policy" : "এডিটোরিয়াল নীতিমালা"}
             </Link>
-            <Link href="/privacy-policy" prefetch={false} className="hover:text-white transition-colors">
-              গোপনীয়তা নীতি
+            <Link href={isEn ? "/en/privacy-policy" : "/privacy-policy"} prefetch={false} className="hover:text-white transition-colors">
+              {isEn ? "Privacy Policy" : "গোপনীয়তা নীতি"}
             </Link>
-            <Link href="/terms-conditions" prefetch={false} className="hover:text-white transition-colors">
-              শর্তাবলী ও নিয়ম
+            <Link href={isEn ? "/en/terms-conditions" : "/terms-conditions"} prefetch={false} className="hover:text-white transition-colors">
+              {isEn ? "Terms & Conditions" : "শর্তাবলী ও নিয়ম"}
             </Link>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Doctor, Partner } from "@/services/db";
-import { SITE_URL } from "@/lib/siteConfig";
+import { SITE_URL, SITE_NAP } from "@/lib/siteConfig";
 import { CLINICAL_FOCUS_MAP } from "@/components/consultants/consultantData";
 import {
   generateDoctorProfileFaqs,
@@ -10,9 +10,11 @@ import {
   SCHEMA_SPECIALTY_MAP,
   getSemanticKnowledgeGraphForDoctor,
 } from "./medicalEntityGraph";
-import { generateDoctorSeoAliases } from "./doctorTransliteration";
+import { generateDoctorSeoAliases, resolveDoctorEnglishName } from "./doctorTransliteration";
+import { generateDoctorQuickSummaryEn } from "./bilingualProfileHelper";
 import {
   formatBangladeshiPhoneIntl,
+  extractVerifiedMedicalInstitutions,
   getDoctorBmdcRegistrationNumber,
   buildDoctorOpeningHoursSpecifications,
   buildDoctorSpecialOpeningHours,
@@ -34,7 +36,9 @@ export function generateDoctorJsonLd(
   const specialtyInfo = SCHEMA_SPECIALTY_MAP[doctor.department] || SCHEMA_SPECIALTY_MAP.other;
   const clinicalFocus = CLINICAL_FOCUS_MAP[doctor.department] || CLINICAL_FOCUS_MAP.other;
   const semanticGraph = getSemanticKnowledgeGraphForDoctor(doctor);
-  const transliterationAliases = generateDoctorSeoAliases(doctor.name, doctor.nameEn);
+  const resolvedNameEn = resolveDoctorEnglishName(doctor.name, doctor.nameEn);
+  const doctorWithResolvedEn = resolvedNameEn ? { ...doctor, nameEn: resolvedNameEn } : doctor;
+  const transliterationAliases = generateDoctorSeoAliases(doctor.name, resolvedNameEn);
 
   // Format absolute image URL
   const rawImage = doctor.imageUrl?.trim();
@@ -44,24 +48,20 @@ export function generateDoctorJsonLd(
       : `${SITE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`
     : `${SITE_URL}/og-image.png`;
 
-  // Parse phone numbers with international prefix
-  const phoneList = (doctor.serialPhone || "01898221111")
+  // Parse phone numbers with international prefix (falls back to official Health Club hotline, never lab-specific numbers)
+  const phoneList = (doctor.serialPhone || SITE_NAP.hotlineLocal)
     .split(/[,/|]+/)
     .map((p: string) => p.trim())
     .filter(Boolean);
-  const primaryPhoneIntl = formatBangladeshiPhoneIntl(phoneList[0] || "01898221111");
+  const primaryPhoneIntl = formatBangladeshiPhoneIntl(phoneList[0] || SITE_NAP.hotlineLocal);
   const allPhonesIntl = phoneList.map(formatBangladeshiPhoneIntl);
 
   const hospitalAffiliationName = doctor.partner?.name || doctor.chamberName || "ফেনী স্বাস্থ্যসেবা প্রতিষ্ঠান";
 
-  const alumniOfValue = doctor.degrees
-    ? [
-        {
-          "@type": "CollegeOrUniversity",
-          name: `Medical education credentials: ${doctor.degrees}`,
-        },
-      ]
-    : undefined;
+  const alumniOfValue = extractVerifiedMedicalInstitutions(
+    doctor.degrees,
+    doctor.designation
+  );
 
   // Parse consultation fee for numerical price offer
   const numericFeeMatch = doctor.consultationFee?.match(/(\d+[\d,]*)/);
@@ -135,7 +135,7 @@ export function generateDoctorJsonLd(
             {
               "@type": "ListItem",
               position: 4,
-              name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
+              name: resolvedNameEn ? `${doctor.name} (${resolvedNameEn})` : doctor.name,
               item: profileUrl,
             },
           ]
@@ -143,7 +143,7 @@ export function generateDoctorJsonLd(
             {
               "@type": "ListItem",
               position: 3,
-              name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
+              name: resolvedNameEn ? `${doctor.name} (${resolvedNameEn})` : doctor.name,
               item: profileUrl,
             },
           ]),
@@ -155,12 +155,12 @@ export function generateDoctorJsonLd(
     "@context": "https://schema.org",
     "@type": "Physician",
     "@id": `${profileUrl}#physician`,
-    name: doctor.nameEn ? `${doctor.name} (${doctor.nameEn})` : doctor.name,
+    name: resolvedNameEn ? `${doctor.name} (${resolvedNameEn})` : doctor.name,
     alternateName: Array.from(
       new Set(
         [
           doctor.name,
-          ...(doctor.nameEn ? [doctor.nameEn] : []),
+          ...(resolvedNameEn ? [resolvedNameEn] : []),
           ...transliterationAliases,
         ].filter((item): item is string => Boolean(item && item.trim().length > 0))
       )
@@ -169,7 +169,7 @@ export function generateDoctorJsonLd(
     image: imageUrl,
     telephone: primaryPhoneIntl,
     jobTitle: doctor.designation || doctor.specialty,
-    description: generateDoctorQuickSummary(doctor),
+    description: `${generateDoctorQuickSummary(doctorWithResolvedEn)} ${generateDoctorQuickSummaryEn(doctorWithResolvedEn)}`,
     priceRange: doctor.consultationFee || "৳৳",
     feesAndCommissionsSpecification: doctor.consultationFee
       ? `নতুন রোগী ও ফলোআপ কনসালটেশন ফি: ${doctor.consultationFee}`
@@ -360,8 +360,10 @@ export function generateDoctorJsonLd(
     "@id": profileUrl,
     url: profileUrl,
     image: imageUrl,
-    name: `${doctor.name} - ${doctor.specialty} (Feni) | Health Club`,
-    description: generateDoctorQuickSummary(doctor),
+    name: `${doctor.name}${resolvedNameEn ? ` (${resolvedNameEn})` : ""} - ${doctor.specialty} (Feni) | Health Club`,
+    alternateName: resolvedNameEn ? `${resolvedNameEn} — ${specialtyInfo.nameEn} Chamber in Feni` : undefined,
+    inLanguage: ["bn-BD", "en-BD"],
+    description: `${generateDoctorQuickSummary(doctorWithResolvedEn)} ${generateDoctorQuickSummaryEn(doctorWithResolvedEn)}`,
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: [
@@ -393,6 +395,7 @@ export function generateDoctorJsonLd(
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: ["bn-BD", "en-BD"],
     mainEntity: doctorFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,

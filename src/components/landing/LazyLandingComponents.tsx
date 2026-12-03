@@ -25,10 +25,10 @@ export function LazySavingsCalculatorSection() {
   );
 }
 
-export function LazyTestimonialsSection() {
+export function LazyTestimonialsSection({ locale = "bn" }: { locale?: "bn" | "en" }) {
   return (
     <LazyHydrate fallback={<TestimonialSkeleton />}>
-      <TestimonialCarousel />
+      <TestimonialCarousel locale={locale} />
     </LazyHydrate>
   );
 }

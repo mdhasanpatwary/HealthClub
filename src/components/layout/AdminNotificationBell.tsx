@@ -23,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toBanglaNums } from "@/lib/utils";
-import { useAdminNotifications } from "@/app/admin/hooks/useAdminNotifications";
+import { useAdminNotifications } from "@/app/(bn)/admin/hooks/useAdminNotifications";
 import {
   isNotificationSoundEnabled,
   setNotificationSoundEnabled,

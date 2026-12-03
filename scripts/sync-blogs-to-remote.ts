@@ -182,6 +182,11 @@ async function main() {
             ...(post.reviewedBy ? { reviewedBy: post.reviewedBy } : {}),
             ...(post.clinicalSources ? { clinicalSources: post.clinicalSources } : {}),
             ...(post.doctorGroups ? { doctorGroups: post.doctorGroups } : {}),
+            ...(Array.isArray(post.introParagraphsEn) && post.introParagraphsEn.length > 0
+              ? { introParagraphsEn: post.introParagraphsEn }
+              : {}),
+            ...(post.bookingGuideEn ? { bookingGuideEn: post.bookingGuideEn } : {}),
+            ...(post.selectionGuideEn ? { selectionGuideEn: post.selectionGuideEn } : {}),
           };
 
           const contentPayload = JSON.stringify(mergedPayload);
@@ -239,6 +244,21 @@ async function main() {
     console.log(`🎉 Sync Completed Successfully!`);
     console.log(`📊 Final Remote blog_posts count: ${postRes.rows[0].count}`);
     console.log("=================================================================");
+
+    // Single surgical cache invalidation after batch upsert (never inside loop)
+    const revalidateSecret = process.env.REVALIDATE_SECRET;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.healthclubfeni.com";
+    if (revalidateSecret) {
+      try {
+        const res = await fetch(`${siteUrl.replace(/\/$/, "")}/api/revalidate?tag=blog-posts-data`, {
+          method: "POST",
+          headers: { "x-revalidate-token": revalidateSecret },
+        });
+        console.log(`🔄 Triggered single 'blog-posts-data' tag revalidation (HTTP ${res.status}).`);
+      } catch (revalErr) {
+        console.warn("⚠️ Revalidation call skipped/failed:", (revalErr as Error).message);
+      }
+    }
   } catch (err) {
     console.error("❌ Migration failed:", err);
     process.exit(1);

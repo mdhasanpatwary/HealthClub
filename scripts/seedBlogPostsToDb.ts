@@ -5,7 +5,7 @@ dotenv.config({ path: ".env.local", override: true });
 import fs from "fs";
 import path from "path";
 import { BLOG_POSTS } from "../src/data/blog/blogPosts";
-import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
+import { getPostFacilityMeta } from "../src/app/(bn)/blog/utils/blogPagination";
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma");

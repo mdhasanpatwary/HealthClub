@@ -62,19 +62,19 @@ export function getPartnerFaqItems(partner: Partner, doctors: Doctor[] = []): Pa
 
   return [
     {
-      question: `${partner.name}-এ হেলথ ক্লাব মেম্বাররা কত শতাংশ ছাড় বা ডিসকাউন্ট পান?`,
+      question: `${partner.name}-এ হেলথ ক্লাব মেম্বাররা কত শতাংশ টেস্ট ডিসকাউন্ট ও ছাড় (Test Discount) পান?`,
       answer: `${partner.name}-এ হেলথ ক্লাব কার্ডধারী মেম্বাররা ${discountScopeText} ${partner.discount} পর্যন্ত আকর্ষণীয় ছাড় পেয়ে থাকেন। বিলিং বা ক্যাশ কাউন্টারে মেম্বার কার্ড বা মোবাইল নম্বর দেখালেই তাত্ক্ষণিক ছাড় প্রযোজ্য হয়।`,
     },
     {
-      question: `${partner.name}-এর ঠিকানা কোথায় এবং যোগাযোগের ফোন নম্বর কী?`,
+      question: `${partner.name}-এর ঠিকানা, ফোন ও সিরিয়াল নম্বর (Address & Serial Number) কী?`,
       answer: `${partner.name}-এর ঠিকানা: ${partner.address}, ফেনী। যেকোনো তথ্য ও সিরিয়ালের জন্য যোগাযোগ করুন: ${partner.phone}${partner.emergencyPhone ? ` (জরুরি হটলাইন: ${partner.emergencyPhone})` : ""}।`,
     },
     {
-      question: `${partner.name}-এ কি বিশেষজ্ঞ ডাক্তারদের চেম্বার ও সিরিয়াল সেবা রয়েছে?`,
+      question: `${partner.name}-এ বিশেষজ্ঞ ডাক্তার তালিকা ও চেম্বার সিরিয়াল (Doctor List & Serial) কীভাবে পাবেন?`,
       answer: doctorAnswerText,
     },
     {
-      question: `${partner.name}-এর সেবা প্রদানের সময়সূচী ও জরুরি সেবা কী?`,
+      question: `${partner.name}-এর রোগী দেখার সময়সূচী ও জরুরি সেবা (Visiting Hours & Emergency) কখন চালু থাকে?`,
       answer: hoursText,
     },
     specificQ5,

@@ -7,6 +7,7 @@ import { updateTag } from "next/cache";
 import { withMemoryCache, invalidateMemoryCacheByTag } from "@/lib/memoryCache";
 import { hasAdminPermission } from "@/lib/permissions";
 import { systemSettingsSchema } from "@/lib/validations/settings";
+import { SITE_NAP } from "@/lib/siteConfig";
 
 const SYSTEM_SETTINGS_TAG = "system-settings";
 
@@ -194,13 +195,13 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
         map["hotline_phone"] ||
         process.env.NEXT_PUBLIC_HOTLINE_PHONE ||
         process.env.HOTLINE_PHONE ||
-        "01886763849";
+        SITE_NAP.hotlineLocal;
       const defaultWhatsapp =
         map["contact_whatsapp"] ||
         map["whatsapp_phone"] ||
         process.env.NEXT_PUBLIC_WHATSAPP_PHONE ||
         process.env.WHATSAPP_PHONE ||
-        "01886763849";
+        SITE_NAP.whatsappLocal;
 
       return {
         notice: {
@@ -216,11 +217,11 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
             process.env.NEXT_PUBLIC_OFFICIAL_EMAIL ||
             process.env.OFFICIAL_EMAIL ||
             process.env.NEXT_PUBLIC_ADMIN_EMAIL ||
-            "healthclubfeni@gmail.com",
+            SITE_NAP.email,
           facebookUrl:
             map["facebook_url"] ||
             process.env.NEXT_PUBLIC_FACEBOOK_URL ||
-            "https://www.facebook.com/profile.php?id=61591616953090",
+            SITE_NAP.facebookUrl,
           youtubeUrl:
             map["youtube_url"] ||
             process.env.NEXT_PUBLIC_YOUTUBE_URL ||
@@ -249,15 +250,15 @@ const fetchCachedLayoutSettings = async (): Promise<PublicLayoutSettings> => {
       };
     } catch (error) {
       logger.error("Error fetching layout settings:", error);
-      const fallbackHotline = process.env.NEXT_PUBLIC_HOTLINE_PHONE || process.env.HOTLINE_PHONE || "01886763849";
-      const fallbackWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || process.env.WHATSAPP_PHONE || "01886763849";
+      const fallbackHotline = process.env.NEXT_PUBLIC_HOTLINE_PHONE || process.env.HOTLINE_PHONE || SITE_NAP.hotlineLocal;
+      const fallbackWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || process.env.WHATSAPP_PHONE || SITE_NAP.whatsappLocal;
       return {
         notice: { enabled: false, text: "" },
         contact: {
           hotline: fallbackHotline,
           whatsapp: fallbackWhatsapp,
-          email: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || process.env.OFFICIAL_EMAIL || process.env.NEXT_PUBLIC_ADMIN_EMAIL || "healthclubfeni@gmail.com",
-          facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/profile.php?id=61591616953090",
+          email: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || process.env.OFFICIAL_EMAIL || process.env.NEXT_PUBLIC_ADMIN_EMAIL || SITE_NAP.email,
+          facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL || SITE_NAP.facebookUrl,
           youtubeUrl: "",
           instagramUrl: "",
           xUrl: "",

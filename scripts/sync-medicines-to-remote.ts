@@ -38,7 +38,9 @@ CREATE TABLE IF NOT EXISTS "medicines" (
     "published_date" TEXT NOT NULL,
     "last_updated_date" TEXT NOT NULL,
     "bluf_answer_bn" TEXT NOT NULL,
+    "bluf_answer_en" TEXT,
     "indications_bn" JSONB NOT NULL,
+    "indications_en" JSONB,
     "dosage_guidelines" JSONB NOT NULL,
     "administration_rules_bn" JSONB NOT NULL,
     "missed_dose_guidance_bn" TEXT NOT NULL,
@@ -65,6 +67,8 @@ CREATE INDEX IF NOT EXISTS "medicines_slug_idx" ON "medicines"("slug");
 CREATE INDEX IF NOT EXISTS "medicines_category_idx" ON "medicines"("category");
 CREATE INDEX IF NOT EXISTS "medicines_is_active_idx" ON "medicines"("is_active");
 CREATE INDEX IF NOT EXISTS "medicines_order_idx" ON "medicines"("order");
+ALTER TABLE "medicines" ADD COLUMN IF NOT EXISTS "bluf_answer_en" TEXT;
+ALTER TABLE "medicines" ADD COLUMN IF NOT EXISTS "indications_en" JSONB;
 `;
 
 async function main() {
@@ -93,7 +97,7 @@ async function main() {
         "category", "category_name_bn", "food_timing_bn", "therapeutic_class_bn", "therapeutic_class_en",
         "available_forms_bn", "prescription_required", "otc_status_bn", "pregnancy_category",
         "pregnancy_lactation_safety_bn", "read_time_bn", "published_date", "last_updated_date",
-        "bluf_answer_bn", "indications_bn", "dosage_guidelines", "administration_rules_bn",
+        "bluf_answer_bn", "bluf_answer_en", "indications_bn", "indications_en", "dosage_guidelines", "administration_rules_bn",
         "missed_dose_guidance_bn", "overdose_warning_bn", "side_effects", "safety_warnings_bn",
         "mandatory_medical_warning_bn", "contraindications_bn", "drug_interactions_bn",
         "storage_instructions_bn", "faqs", "reviewer_bn", "reviewer_role_bn",
@@ -103,11 +107,11 @@ async function main() {
         $7, $8, $9, $10, $11,
         $12, $13, $14, $15,
         $16, $17, $18, $19,
-        $20, $21, $22, $23,
-        $24, $25, $26, $27,
-        $28, $29, $30,
-        $31, $32, $33, $34,
-        $35, $36, CURRENT_TIMESTAMP
+        $20, $21, $22, $23, $24,
+        $25, $26, $27, $28,
+        $29, $30, $31,
+        $32, $33, $34, $35,
+        $36, $37, $38, CURRENT_TIMESTAMP
       )
       ON CONFLICT ("slug") DO UPDATE SET
         "generic_name_bn" = EXCLUDED."generic_name_bn",
@@ -128,7 +132,9 @@ async function main() {
         "published_date" = EXCLUDED."published_date",
         "last_updated_date" = EXCLUDED."last_updated_date",
         "bluf_answer_bn" = EXCLUDED."bluf_answer_bn",
+        "bluf_answer_en" = EXCLUDED."bluf_answer_en",
         "indications_bn" = EXCLUDED."indications_bn",
+        "indications_en" = EXCLUDED."indications_en",
         "dosage_guidelines" = EXCLUDED."dosage_guidelines",
         "administration_rules_bn" = EXCLUDED."administration_rules_bn",
         "missed_dose_guidance_bn" = EXCLUDED."missed_dose_guidance_bn",
@@ -170,7 +176,9 @@ async function main() {
         med.publishedDate,
         med.lastUpdatedDate,
         med.blufAnswerBn,
+        med.blufAnswerEn ?? null,
         JSON.stringify(med.indicationsBn || []),
+        JSON.stringify(med.indicationsEn || []),
         JSON.stringify(med.dosageGuidelines || []),
         JSON.stringify(med.administrationRulesBn || []),
         med.missedDoseGuidanceBn,

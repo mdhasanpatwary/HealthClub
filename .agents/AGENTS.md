@@ -27,8 +27,7 @@ These rules apply specifically to coding the **Health Club (হেলথ ক্�
 ## 2. Design & Branding Guides
 
 ### Typography Rules
-- **English**: Use `Inter` font.
-- **Bangla**: Use `Noto Sans Bengali` font.
+- **English & Bangla**: Use `Noto Sans Bengali` font (with `bengali` and `latin` subsets).
 - Apply high font weights for titles (700-800) and normal weights for body (400-500).
 - Set a readable line-height (e.g., `leading-relaxed` or `leading-loose`).
 - Restrict maximum content width to `max-w-7xl` (1280px) and center page sections.

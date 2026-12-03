@@ -472,6 +472,7 @@ export interface BlogPostCardItem {
   facilityLabelEn?: string;
   tags?: string[];
   metaKeywords?: string[];
+  searchIndex?: string;
 }
 
 export * from "./pharmacyBlog";

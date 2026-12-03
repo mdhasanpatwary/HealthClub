@@ -7,8 +7,53 @@ import type { NextConfig } from "next";
 import { blogStaticRedirects } from "./blogRedirectRules";
 import { blogImageStaticRedirects } from "./blogImageRedirectRules";
 import { KNOWN_PARTNER_ALIASES } from "../data/partnerSlugAliases";
+import {
+  DOCTOR_SLUG_ALIASES,
+  DEPARTMENT_SLUG_ALIASES,
+} from "../data/doctorSlugAliases";
 
 export type NextRedirectList = Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>;
+
+/**
+ * Escapes path-to-regexp metacharacters inside static alias source paths
+ * (e.g., parentheses in Bengali doctor slugs) so Next.js route compilation never throws.
+ */
+function escapeRedirectSourcePath(rawPath: string): string {
+  return rawPath.replace(/[()?*+[\]]/g, "\\$&");
+}
+
+function buildAliasRedirects(
+  aliasMap: Record<string, string>,
+  basePrefix: string
+): NextRedirectList {
+  return Object.entries(aliasMap)
+    .filter(([alias, target]) => alias !== target)
+    .flatMap(([alias, target]) => {
+      const cleanPrefix = basePrefix.endsWith("/")
+        ? basePrefix.slice(0, -1)
+        : basePrefix;
+      const destination = target.startsWith("/")
+        ? target
+        : `${cleanPrefix}/${target}`;
+      const rawSource = `${cleanPrefix}/${alias}`;
+      const list: NextRedirectList = [
+        {
+          source: escapeRedirectSourcePath(rawSource),
+          destination,
+          permanent: true,
+        },
+      ];
+      const encoded = encodeURI(rawSource);
+      if (encoded !== rawSource) {
+        list.push({
+          source: escapeRedirectSourcePath(encoded),
+          destination,
+          permanent: true,
+        });
+      }
+      return list;
+    });
+}
 
 const legacyDoctorPairs: [string, string][] = [
   ["/consultants/doc_a6446d15", "/consultants/asst-prof-dr-mohammad-abdul-mtin"],
@@ -126,26 +171,20 @@ const legacyPartnerPairs: [string, string][] = [
   ["/partner-hospitals/mazumder-dental-care", "/partner-hospitals/mazumder-dental-clinic"],
 ];
 
-const partnerAliasRedirects: NextRedirectList = Object.entries(KNOWN_PARTNER_ALIASES)
-  .filter(([alias, target]) => alias !== target)
-  .flatMap(([alias, target]) => {
-    const list: NextRedirectList = [
-      {
-        source: `/partner-hospitals/${alias}`,
-        destination: `/partner-hospitals/${target}`,
-        permanent: true,
-      },
-    ];
-    const encoded = encodeURI(alias);
-    if (encoded !== alias) {
-      list.push({
-        source: `/partner-hospitals/${encoded}`,
-        destination: `/partner-hospitals/${target}`,
-        permanent: true,
-      });
-    }
-    return list;
-  });
+const partnerAliasRedirects: NextRedirectList = buildAliasRedirects(
+  KNOWN_PARTNER_ALIASES,
+  "/partner-hospitals"
+);
+
+const doctorAliasRedirects: NextRedirectList = buildAliasRedirects(
+  DOCTOR_SLUG_ALIASES,
+  "/consultants"
+);
+
+const departmentAliasRedirects: NextRedirectList = buildAliasRedirects(
+  DEPARTMENT_SLUG_ALIASES,
+  "/consultants/department"
+);
 
 const rawStaticRedirects: NextRedirectList = [
   // 0. Primary Domain & Host Canonicalization:
@@ -196,12 +235,16 @@ const rawStaticRedirects: NextRedirectList = [
     destination,
     permanent: true,
   })),
+  // Known doctor slug aliases (English & Bengali variants -> edge 308 permanent redirect)
+  ...doctorAliasRedirects,
   // Legacy department routes
   ...legacyDepartmentPairs.map(([source, destination]) => ({
     source,
     destination,
     permanent: true,
   })),
+  // Known department slug aliases (English & Bengali variants -> edge 308 permanent redirect)
+  ...departmentAliasRedirects,
   // Legacy partner routes
   ...legacyPartnerPairs.map(([source, destination]) => ({
     source,

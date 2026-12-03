@@ -10,9 +10,9 @@ import {
   FENI_CHAMBER_BRANDS_MAP,
 } from "./doctorPhoneticTokens";
 
-// Common honorific prefixes in Bengali
+// Common honorific prefixes in Bengali (match longer/punctuated forms first so "ডাক্তার" doesn't leave "ক্তার")
 const BANGLA_PREFIX_REGEX =
-  /^(?:(?:সহকারী|সহযোগী|অধ্যাপক|প্রফেসর|মেজর|কর্নেল|ব্রিগেডিয়ার|কনসালট্যান্ট|কনসালটেন্ট|সিনিয়র|জুনিয়র)\s+)*(?:ডা\.|ডাঃ|ডা:|ডাক্তার|প্রফেসর|অধ্যাপক|কনসালট্যান্ট|কনসালটেন্ট)\s*/gi;
+  /^(?:(?:সহকারী|সহকারি|সহযোগী|সহ:|অধ্যাপক|অধ্যাপিকা|প্রফেসর|মেজর|কর্নেল|ব্রিগেডিয়ার|কনসালট্যান্ট|কনসালটেন্ট|সিনিয়র|জুনিয়র)[\s:,.-]*)*(?:\(?ডাক্তার\)?|\(?ডাঃ\)?|\(?ডা:\)?|\(?ডা\.\)?|\(?ডা\)?|প্রফেসর|অধ্যাপক|অধ্যাপিকা|কনসালট্যান্ট|কনসালটেন্ট)[\s:,.-]*/gi;
 
 // Common honorific prefixes in English
 const ENGLISH_PREFIX_REGEX =
@@ -246,6 +246,74 @@ export function generateDoctorSeoAliases(
   }
 
   return Array.from(aliases).filter((item) => item.length >= 3);
+}
+
+/**
+ * Resolves a clean displayable English doctor name from existing `nameEn` or
+ * Bengali phonetic transliteration (preserving academic titles & nicknames).
+ */
+export function resolveDoctorEnglishName(nameBn: string, existingNameEn?: string | null): string {
+  const existing = (existingNameEn || "").trim();
+  if (existing && !/[\u0980-\u09FF]/.test(existing)) {
+    return existing;
+  }
+
+  const rawBn = (nameBn || "").replace(/[।,]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!rawBn) return "";
+
+  // Already pure English
+  if (!/[\u0980-\u09FF]/.test(rawBn)) {
+    return rawBn.replace(/^Asst\s+Prof\s+/i, "Asst. Prof. ");
+  }
+
+  const prefixes: string[] = [];
+  if (/^(?:সহকারী|সহকারি|সহ:)\s*(?:অধ্যাপক|অধ্যাপিকা)/i.test(rawBn)) {
+    prefixes.push("Asst. Prof.");
+  } else if (/^সহযোগী\s*(?:অধ্যাপক|অধ্যাপিকা)/i.test(rawBn)) {
+    prefixes.push("Assoc. Prof.");
+  } else if (/^(?:অধ্যাপক|প্রফেসর)/i.test(rawBn)) {
+    prefixes.push("Prof.");
+  }
+  if (/ডাঃ|ডা\.|ডা:|ডাক্তার/.test(rawBn)) {
+    prefixes.push("Dr.");
+  }
+
+  // Strip outer academic/medical prefixes before mapping tokens
+  let coreBn = rawBn
+    .replace(/^(?:সহকারী|সহকারি|সহযোগী|সহ:)\s*(?:অধ্যাপক|অধ্যাপিকা)\s*/i, "")
+    .replace(/^(?:অধ্যাপক|প্রফেসর)\s*/i, "")
+    .replace(/\(?ডাঃ\)?|\(?ডা\.\)?|\(?ডা:\)?|\(?ডাক্তার\)?/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Extract trailing "(Retd.)" / "(অবঃ)"
+  const isRetired = /\(অবঃ\)|অবঃ/.test(coreBn);
+  coreBn = coreBn.replace(/\(অবঃ\)|অবঃ/g, " ").replace(/\s+/g, " ").trim();
+
+  // Preserve parenthetical nickname tokens
+  const mappedTokens = coreBn.split(/\s+/).filter(Boolean).map((tok) => {
+    const parenMatch = tok.match(/^\((.+)\)$/);
+    const inner = parenMatch ? parenMatch[1].trim() : tok;
+    // Handle comma-separated initial clusters like এ,কে,এম or আ.স.
+    const cleanInner = inner.replace(/,/g, ".").replace(/^[-]+/, "");
+    const mapped =
+      BN_TO_EN_TOKEN_MAP[inner]?.[0] ||
+      BN_TO_EN_TOKEN_MAP[cleanInner]?.[0] ||
+      BN_TO_EN_TOKEN_MAP[`-${inner}`]?.[0] ||
+      inner;
+    return parenMatch ? `(${mapped})` : mapped;
+  });
+
+  const joined = [
+    ...prefixes,
+    ...mappedTokens,
+    ...(isRetired ? ["(Retd.)"] : []),
+  ]
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return joined;
 }
 
 /**

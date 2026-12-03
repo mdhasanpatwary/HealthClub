@@ -305,6 +305,20 @@ export function formatCanonicalRoutesSection(blogPosts: LlmsBlogPostItem[], isFu
   md += `- [LLM Summary](https://www.healthclubfeni.com/llms.txt): Specification-compliant curated markdown index\n`;
   md += `- [LLM Full Knowledge Base](https://www.healthclubfeni.com/llms-full.txt): Comprehensive deep retrieval database\n\n`;
 
+  md += `### English Healthcare Edition Routes (\`/en/*\`)\n\n`;
+  md += `- [English Homepage](https://www.healthclubfeni.com/en): English portal for Feni specialist doctors, diagnostics & 10-30% member discounts\n`;
+  md += `- [Specialist Doctors Directory (EN)](https://www.healthclubfeni.com/en/consultants): Searchable English directory of 260+ BMDC specialist doctors in Feni\n`;
+  md += `- [Partner Hospitals in Feni Sadar (EN)](https://www.healthclubfeni.com/en/partner-hospitals): Contracted partner hospitals, labs & pharmacies in Feni Sadar\n`;
+  md += `- [Diagnostic Tests Hub (EN)](https://www.healthclubfeni.com/en/tests): 60+ lab & radiology test prices, fasting rules & report guides\n`;
+  md += `- [Bangladesh Medicine Library (EN)](https://www.healthclubfeni.com/en/medicines): Generic & brand medicine guides with dosing & safety warnings\n`;
+  md += `- [Symptom Checker & Triage (EN)](https://www.healthclubfeni.com/en/symptoms): 100 clinical symptoms mapped to red flags & specialists\n`;
+  md += `- [Clinical Health Calculators (EN)](https://www.healthclubfeni.com/en/health-tools): 9 interactive calculators (BMI, BP, Blood Sugar, EDD, Calorie)\n`;
+  md += `- [Diagnostic Cost Estimator (EN)](https://www.healthclubfeni.com/en/tools/test-calculator): Interactive lab test cost & 10-30% member discount estimator\n`;
+  md += `- [Emergency First Aid Protocols (EN)](https://www.healthclubfeni.com/en/emergency/first-aid): Snakebite, burn, drowning & trauma first-aid protocols\n`;
+  md += `- [Digital Membership Plans (EN)](https://www.healthclubfeni.com/en/membership): Free & Premium digital health cards for 10-30% Feni Sadar discounts\n`;
+  md += `- [Probashi Family Health Concierge (EN)](https://www.healthclubfeni.com/en/probashi): Expatriate family healthcare coordination & priority booking in Feni\n`;
+  md += `- [Medical Directories & Guides (EN)](https://www.healthclubfeni.com/en/blog): Complete English library of verified medical & hospital guides\n\n`;
+
   md += `### Published Medical & Facility Guides (${blogPosts.length} Guides)\n\n`;
 
   const displayPosts = isFull ? blogPosts : blogPosts.slice(0, 20);
@@ -359,6 +373,28 @@ export function formatStrictLlmsTxt(data: LlmsKnowledgeData): string {
   md += `- [Common Medicine & Generic Information Library](https://www.healthclubfeni.com/medicines): Doctor-reviewed information sheets for 100+ daily medications in Bangladesh with safety warnings and dose guidelines.\n`;
   md += `- [Health Tips & Preventative Care](https://www.healthclubfeni.com/health-tips): Preventive health guides, seasonal alerts for Dengue and winter care, and wellness advice.\n`;
   md += `- [Healthcare Blog & Medical Guides](https://www.healthclubfeni.com/blog): In-depth doctor-reviewed guides, surgical overviews, and healthcare directories in Feni.\n\n`;
+
+  md += `## English Healthcare Editions\n`;
+  md += `- [Health Club Feni Homepage (English)](https://www.healthclubfeni.com/en): Pure-English healthcare portal for Feni Sadar partner hospitals, BMDC specialist doctors, diagnostic test prices, and 10-30% member discounts.\n`;
+  md += `- [Specialist Doctors Directory (English)](https://www.healthclubfeni.com/en/consultants): Searchable English directory of 260+ specialist doctors in Feni with chamber schedules, visiting hours, and serial booking numbers.\n`;
+  md += `- [Friday Specialist Doctors in Feni (English)](https://www.healthclubfeni.com/en/consultants/friday): Visiting Friday specialist doctors from Dhaka & Chattogram with Feni Sadar chamber schedules.\n`;
+  md += `- [3-Step Doctor Appointment Desk (English)](https://www.healthclubfeni.com/en/appointment): Interactive English 3-step doctor serial booking concierge for Feni specialists.\n`;
+  md += `- [Partner Hospitals & Diagnostic Centers (English)](https://www.healthclubfeni.com/en/partner-hospitals): Verified contracted partner hospitals, clinics, diagnostic labs, and pharmacies in Feni Sadar offering 10-30% member discounts.\n`;
+  md += `- [Diagnostic Test Directory (English)](https://www.healthclubfeni.com/en/tests): Pure-English directory of 60+ laboratory and imaging tests with normal ranges, fasting rules, and 10-30% member discounts in Feni Sadar.\n`;
+  md += `- [Bangladesh Medicine Library (English)](https://www.healthclubfeni.com/en/medicines): Pure-English generic and brand medicine guides covering indications, dosing, side effects, and pregnancy categories.\n`;
+  md += `- [Symptom Checker & Specialist Triage (English)](https://www.healthclubfeni.com/en/symptoms): Pure-English clinical triage for 100 symptoms with causes, emergency red flags, and specialist referrals.\n`;
+  md += `- [Free Clinical Health Calculators (English)](https://www.healthclubfeni.com/en/health-tools): 9 English interactive medical calculators including South Asian BMI, BP/sugar evaluator, HbA1c converter, and Pregnancy EDD.\n`;
+  md += `- [Diagnostic Test Cost & Discount Estimator (English)](https://www.healthclubfeni.com/en/tools/test-calculator): Interactive English calculator estimating Feni Sadar lab test costs and 10-30% Health Club member savings.\n`;
+  md += `- [24/7 Emergency Services Hub (English)](https://www.healthclubfeni.com/en/emergency): Central English emergency portal linking Feni ambulances, voluntary blood donors, hospital hotlines, and first-aid protocols.\n`;
+  md += `- [24/7 Ambulance Service Directory (English)](https://www.healthclubfeni.com/en/emergency/ambulances): Direct driver contacts for AC, Non-AC, ICU, and freezer ambulances in Feni.\n`;
+  md += `- [Voluntary Blood Donors Directory (English)](https://www.healthclubfeni.com/en/emergency/blood-donors): Verified blood donor contacts across all 8 blood groups in Feni.\n`;
+  md += `- [Emergency Hotlines & Oxygen Support (English)](https://www.healthclubfeni.com/en/emergency/hotlines): 24/7 emergency phone numbers for Feni Sadar Hospital, medical oxygen, Red Crescent, and 999.\n`;
+  md += `- [Emergency First Aid Protocols (English)](https://www.healthclubfeni.com/en/emergency/first-aid): Evidence-based English first-aid protocols for snakebites, burns, drowning, poisoning, and trauma in Feni.\n`;
+  md += `- [Digital Healthcare Membership (English)](https://www.healthclubfeni.com/en/membership): English overview of Free and Premium digital health cards providing 10-30% discounts at Feni Sadar partner centers.\n`;
+  md += `- [Probashi Expatriate Family Health Concierge (English)](https://www.healthclubfeni.com/en/probashi): Dedicated healthcare coordination, diagnostic home collection, and priority doctor serials for expatriate families in Feni.\n`;
+  md += `- [Feni Medical Directories & Guides (English)](https://www.healthclubfeni.com/en/blog): Complete verified English library of hospital comparisons, doctor rosters, and diagnostic price guides in Feni & Bangladesh.\n`;
+  md += `- [Disease Prevention & Health Tips (English)](https://www.healthclubfeni.com/en/health-tips): Doctor-reviewed English health tips and disease prevention guides.\n`;
+  md += `- [Medical Equipment Shop (English)](https://www.healthclubfeni.com/en/shop): Home healthcare devices (BP monitors, glucometers, nebulizers) with Cash on Delivery.\n\n`;
 
   md += `## Medical Specialties in Feni Sadar\n`;
   md += `- [Internal Medicine & Diabetes](https://www.healthclubfeni.com/consultants?department=medicine): Specialist doctors treating chronic fever, hypertension, complicated diabetes, and internal diseases.\n`;

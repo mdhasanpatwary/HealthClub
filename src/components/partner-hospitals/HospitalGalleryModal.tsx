@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
 import { Partner, parsePartnerGallery } from "@/services/db";
 import { toBanglaNums } from "@/lib/utils";
+import { resolvePartnerEnglishName } from "@/lib/seo/bilingualProfileHelper";
 import {
   Dialog,
   DialogContent,
@@ -121,7 +122,7 @@ export default function HospitalGalleryModal({
         <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-black/40 border border-border/40 flex items-center justify-center">
           <Image
             src={currentImg.src}
-            alt={currentImg.caption || `${partner.name} (${partner.logoText || "Hospital in Feni"}) - ফটো গ্যালারি`}
+            alt={currentImg.caption || `${partner.name} (${resolvePartnerEnglishName(partner)}) - ফটো গ্যালারি`}
             fill
             sizes="(max-width: 1024px) 100vw, 896px"
             className="object-contain"

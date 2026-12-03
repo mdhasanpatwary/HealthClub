@@ -382,7 +382,7 @@ export function getDepartmentDiagnosticData(departmentId?: string | null): Depar
   if (normalized === "hepatology") {
     return DEPARTMENT_DIAGNOSTIC_GUIDES_MAP.medicine || DEFAULT_DIAGNOSTIC_OVERVIEW;
   }
-  if (normalized === "rheumatology") {
+  if (normalized === "rheumatology" || normalized === "physical-medicine") {
     return DEPARTMENT_DIAGNOSTIC_GUIDES_MAP.orthopedics || DEFAULT_DIAGNOSTIC_OVERVIEW;
   }
   if (normalized === "psychiatry") {

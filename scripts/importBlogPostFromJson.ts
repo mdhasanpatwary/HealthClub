@@ -2,7 +2,7 @@ import "dotenv/config";
 import fs from "fs";
 import path from "path";
 import { prisma } from "../src/lib/prisma";
-import { getPostFacilityMeta } from "../src/app/blog/utils/blogPagination";
+import { getPostFacilityMeta } from "../src/app/(bn)/blog/utils/blogPagination";
 import { BlogPost } from "../src/types/blog";
 
 /**

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Partner } from "@/services/db";
+import { resolvePartnerEnglishName } from "@/lib/seo/bilingualProfileHelper";
 
 interface PartnerCardBannerProps {
   partner: Partner;
@@ -28,13 +29,8 @@ export default function PartnerCardBanner({
       : partner.category === "diagnostic"
       ? "ডায়াগনস্টিক সেন্টার"
       : "ফার্মেসি";
-  const categoryLabelEn =
-    partner.category === "hospital"
-      ? "Hospital"
-      : partner.category === "diagnostic"
-      ? "Diagnostic Center"
-      : "Pharmacy";
-  const semanticAlt = `${partner.name} (${partner.logoText || `${categoryLabelEn} in Feni`}) - ${categoryLabel} ফেনী`;
+  const nameEn = resolvePartnerEnglishName(partner);
+  const semanticAlt = `${partner.name} (${nameEn}) - ${categoryLabel} ফেনী`;
 
   return (
     <Image

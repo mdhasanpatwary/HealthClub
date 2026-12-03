@@ -10,11 +10,11 @@ import { BlogPost, BlogPostCardItem } from "@/types/blog";
 import { BLOG_POSTS, BLOG_SLUG_ALIASES, getRelatedBlogPosts } from "@/data/blog/blogPosts";
 import { PaginatedResult } from "@/types/pagination";
 import { blogPostSchema } from "@/lib/validations/blog";
-import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
+import { getPostFacilityMeta } from "@/app/(bn)/blog/utils/blogPagination";
 import {
   mapStaticPostsToCards, mapSingleStaticPostToCard, mapDbRowToBlogPost,
-  mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs,
-  BLOG_CARD_SELECT_FIELDS, BLOG_FULL_SELECT_FIELDS, BLOG_ADMIN_LIST_SELECT_FIELDS,
+  mapDbCardRowToItem, getBackupBlogPostBySlug, getAllBackupBlogSlugs, mergeDbAndBackupPost,
+  BLOG_CARD_SELECT_FIELDS, BLOG_CARD_SEARCH_SELECT_FIELDS, BLOG_FULL_SELECT_FIELDS, BLOG_ADMIN_LIST_SELECT_FIELDS,
 } from "./blogAdminMappers";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 import { notifyBlogUpdatedToIndexNow, submitUrlsToIndexNow, notifyBatchUrlsToIndexNow } from "@/lib/seo/indexNowHelper";
@@ -55,6 +55,40 @@ export async function getAllBlogPostCardsAction(): Promise<BlogPostCardItem[]> {
         return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
       } catch (err) {
         logger.error("Error in getAllBlogPostCardsAction:", err);
+        return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
+      }
+    },
+    { ttlMs: BLOG_CACHE_TTL_MS, tags: [BLOG_POSTS_TAG, BLOG_CARDS_TAG] }
+  );
+}
+
+/**
+ * Edge manifest query for `/api/blog-cards` including lightweight `tags` & `metaKeywords`
+ * so client-side blog search can index English, Bengali, Banglish, and derived search tokens
+ * without embedding large rich-text bodies or increasing `/blog` RSC payload.
+ */
+export async function getBlogCardsSearchManifestAction(): Promise<BlogPostCardItem[]> {
+  return withMemoryCache(
+    "blog-cards-search-manifest-v1",
+    async (): Promise<BlogPostCardItem[]> => {
+      try {
+        const posts = await withDbRetry(() =>
+          prisma.blogPost.findMany({
+            select: BLOG_CARD_SEARCH_SELECT_FIELDS,
+            orderBy: { publishedDate: "desc" },
+          })
+        );
+
+        if (posts && posts.length > 0) {
+          const dbSlugs = new Set(posts.map((p) => p.slug));
+          const staticMissing = mapStaticPostsToCards().filter((c) => !dbSlugs.has(c.slug));
+          const cards: BlogPostCardItem[] = [...posts.map(mapDbCardRowToItem), ...staticMissing];
+          return sortBlogPostsByFamousOrder(cards);
+        }
+
+        return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
+      } catch (err) {
+        logger.error("Error in getBlogCardsSearchManifestAction:", err);
         return sortBlogPostsByFamousOrder(mapStaticPostsToCards());
       }
     },
@@ -130,12 +164,15 @@ const getCachedBlogPostBySlug = cache(
       BLOG_SLUG_ALIASES[normalized] || BLOG_SLUG_ALIASES[raw] || normalized;
 
     const dbPost = await fetchDbBlogPostBySlug(targetSlug);
-    if (dbPost) return dbPost;
-
     const backupPost =
       getBackupBlogPostBySlug(targetSlug) ||
       getBackupBlogPostBySlug(normalized) ||
       getBackupBlogPostBySlug(raw);
+
+    if (dbPost) {
+      return backupPost ? mergeDbAndBackupPost(dbPost, backupPost) : dbPost;
+    }
+
     if (backupPost) return backupPost;
 
     return (
@@ -192,14 +229,19 @@ export async function getRelatedBlogPostCardsAction(
       const candidates: BlogPostCardItem[] = [];
       const seen = new Set<string>([currentSlug]);
 
-      // 1. Curated relatedSlugs (DB + static unified in cached cards)
+      // 1. Curated relatedSlugs (DB + static unified in cached cards, resolving aliases)
       if (relatedSlugs && relatedSlugs.length > 0) {
-        for (const slug of relatedSlugs) {
-          if (!seen.has(slug)) {
-            const match = allCards.find((c) => c.slug === slug);
+        for (const rawSlug of relatedSlugs) {
+          const normSlug = rawSlug.toLowerCase().trim();
+          const resolvedSlug = BLOG_SLUG_ALIASES[normSlug] || normSlug;
+          if (!seen.has(resolvedSlug)) {
+            const match =
+              allCards.find((c) => c.slug === resolvedSlug) ||
+              allCards.find((c) => c.slug === normSlug);
             if (match) {
               candidates.push(match);
-              seen.add(slug);
+              seen.add(match.slug);
+              seen.add(resolvedSlug);
               if (candidates.length >= limit) return candidates;
             }
           }

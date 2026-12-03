@@ -3,13 +3,14 @@ import PartnerCard from "@/components/ui/PartnerCard";
 
 interface HomepagePartnerGridProps {
   partners: Partner[];
+  locale?: "bn" | "en";
 }
 
 /**
  * Server-rendered partner preview grid for the landing page.
  * Renders verified contracted partners with zero client-side JavaScript overhead.
  */
-export function HomepagePartnerGrid({ partners }: HomepagePartnerGridProps) {
+export function HomepagePartnerGrid({ partners, locale = "bn" }: HomepagePartnerGridProps) {
   if (!partners || partners.length === 0) {
     return null;
   }
@@ -22,6 +23,7 @@ export function HomepagePartnerGrid({ partners }: HomepagePartnerGridProps) {
         <PartnerCard
           key={partner.id}
           partner={partner}
+          locale={locale}
           className={index >= 3 ? "hidden sm:flex" : undefined}
         />
       ))}

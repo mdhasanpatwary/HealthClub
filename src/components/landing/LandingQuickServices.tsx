@@ -17,25 +17,36 @@ interface LandingQuickServicesProps {
   doctorCount?: number;
   bloodDonorCount?: number;
   ambulanceCount?: number;
+  locale?: "bn" | "en";
 }
 
 export function LandingQuickServices({
   doctorCount = 0,
   bloodDonorCount = 0,
   ambulanceCount = 0,
+  locale = "bn",
 }: LandingQuickServicesProps) {
+  const isEn = locale === "en";
+  const formatNum = (val: number) => (isEn ? String(val) : toBanglaNums(val));
+
   const services = [
     {
       id: "doctor",
-      badge: "বিশেষজ্ঞ চিকিৎসক",
+      badge: isEn ? "Specialist Doctors" : "বিশেষজ্ঞ চিকিৎসক",
       countBadge:
         doctorCount > 0
-          ? `${toBanglaNums(doctorCount)}+ ডাক্তার`
-          : "ভেরিফাইড",
-      title: "ডাক্তার ও চেম্বার শিডিউল",
-      description: "ফেনীর শীর্ষ বিশেষজ্ঞ ডাক্তারদের তালিকা, ভিজিটিং আওয়ার ও সরাসরি সিরিয়াল বুকিং হেল্পলাইন।",
-      actionText: "ডাক্তার খুঁজুন",
-      href: "/consultants",
+          ? isEn
+            ? `${formatNum(doctorCount)}+ Doctors`
+            : `${formatNum(doctorCount)}+ ডাক্তার`
+          : isEn
+            ? "Verified"
+            : "ভেরিফাইড",
+      title: isEn ? "Doctors & Chamber Schedules" : "ডাক্তার ও চেম্বার শিডিউল",
+      description: isEn
+        ? "Browse top specialist doctors in Feni, visiting hours, and direct serial booking helplines."
+        : "ফেনীর শীর্ষ বিশেষজ্ঞ ডাক্তারদের তালিকা, ভিজিটিং আওয়ার ও সরাসরি সিরিয়াল বুকিং হেল্পলাইন।",
+      actionText: isEn ? "Find Doctors" : "ডাক্তার খুঁজুন",
+      href: isEn ? "/en/consultants" : "/consultants",
       icon: Stethoscope,
       color: {
         bg: "bg-emerald-500/10 dark:bg-emerald-500/15",
@@ -48,14 +59,20 @@ export function LandingQuickServices({
     },
     {
       id: "blood",
-      badge: "স্বেচ্ছাসেবী রক্তদাতা",
+      badge: isEn ? "Voluntary Blood Donors" : "স্বেচ্ছাসেবী রক্তদাতা",
       countBadge:
         bloodDonorCount > 0
-          ? `${toBanglaNums(bloodDonorCount)}+ রক্তদাতা`
-          : "সব গ্রুপ",
-      title: "জরুরি রক্তদাতা খুঁজুন",
-      description: "A+, B+, O+, AB+ সহ সকল গ্রুপের ভেরিফাইড রক্তদাতাদের সাথে তাৎক্ষণিক যোগাযোগের তালিকা।",
-      actionText: "রক্তদাতা খুঁজুন",
+          ? isEn
+            ? `${formatNum(bloodDonorCount)}+ Donors`
+            : `${formatNum(bloodDonorCount)}+ রক্তদাতা`
+          : isEn
+            ? "All Groups"
+            : "সব গ্রুপ",
+      title: isEn ? "Find Emergency Blood Donors" : "জরুরি রক্তদাতা খুঁজুন",
+      description: isEn
+        ? "Verified voluntary blood donor contacts across A+, B+, O+, AB+ and all blood groups in Feni."
+        : "A+, B+, O+, AB+ সহ সকল গ্রুপের ভেরিফাইড রক্তদাতাদের সাথে তাৎক্ষণিক যোগাযোগের তালিকা।",
+      actionText: isEn ? "Find Blood Donors" : "রক্তদাতা খুঁজুন",
       href: "/emergency/blood-donors",
       icon: Heart,
       color: {
@@ -69,14 +86,20 @@ export function LandingQuickServices({
     },
     {
       id: "ambulance",
-      badge: "২৪/৭ অ্যাম্বুলেন্স",
+      badge: isEn ? "24/7 Ambulance" : "২৪/৭ অ্যাম্বুলেন্স",
       countBadge:
         ambulanceCount > 0
-          ? `${toBanglaNums(ambulanceCount)}+ অ্যাম্বুলেন্স`
-          : "২৪/৭ প্রস্তুত",
-      title: "জরুরি অ্যাম্বুলেন্স সেবা",
-      description: "ফেনী জেলা ও ঢাকা-চট্টগ্রাম রুটে জরুরি এসি, নন-এসি ও আইসিইউ (ICU) অ্যাম্বুলেন্স সার্ভিস।",
-      actionText: "অ্যাম্বুলেন্স খুঁজুন",
+          ? isEn
+            ? `${formatNum(ambulanceCount)}+ Ambulances`
+            : `${formatNum(ambulanceCount)}+ অ্যাম্বুলেন্স`
+          : isEn
+            ? "24/7 Ready"
+            : "২৪/৭ প্রস্তুত",
+      title: isEn ? "Emergency Ambulance Service" : "জরুরি অ্যাম্বুলেন্স সেবা",
+      description: isEn
+        ? "Emergency AC, Non-AC & ICU ambulance services across Feni and Dhaka-Chattogram highways."
+        : "ফেনী জেলা ও ঢাকা-চট্টগ্রাম রুটে জরুরি এসি, নন-এসি ও আইসিইউ (ICU) অ্যাম্বুলেন্স সার্ভিস।",
+      actionText: isEn ? "Find Ambulance" : "অ্যাম্বুলেন্স খুঁজুন",
       href: "/emergency/ambulances",
       icon: Truck,
       color: {
@@ -90,11 +113,13 @@ export function LandingQuickServices({
     },
     {
       id: "hotline",
-      badge: "জরুরি হটলাইন",
-      countBadge: "হটলাইন ও অক্সিজেন",
-      title: "হাসপাতাল ও অক্সিজেন সেবা",
-      description: "ফেনী সদর হাসপাতাল ইমার্জেন্সি, জরুরি অক্সিজেন সিলিন্ডার হোম ডেলিভারি ও রেড ক্রিসেন্ট হেল্পলাইন।",
-      actionText: "জরুরি সেবা দেখুন",
+      badge: isEn ? "Emergency Hotlines" : "জরুরি হটলাইন",
+      countBadge: isEn ? "Hotlines & Oxygen" : "হটলাইন ও অক্সিজেন",
+      title: isEn ? "Hospital & Oxygen Support" : "হাসপাতাল ও অক্সিজেন সেবা",
+      description: isEn
+        ? "Feni Sadar Hospital emergency, urgent oxygen cylinder home delivery & Red Crescent helpline."
+        : "ফেনী সদর হাসপাতাল ইমার্জেন্সি, জরুরি অক্সিজেন সিলিন্ডার হোম ডেলিভারি ও রেড ক্রিসেন্ট হেল্পলাইন।",
+      actionText: isEn ? "View Emergency Info" : "জরুরি সেবা দেখুন",
       href: "/emergency/hotlines",
       icon: PhoneCall,
       color: {
@@ -108,6 +133,28 @@ export function LandingQuickServices({
     },
   ];
 
+  const popularTopics = isEn
+    ? [
+        { href: "/en/consultants/department/dental", label: "🦷 Dental & Tooth Specialists", badge: "Serial & Chamber" },
+        { href: "/partner-hospitals/category/diagnostic", label: "🔬 Diagnostic & Lab Tests", badge: "10-30% Off" },
+        { href: "/partner-hospitals/category/hospital", label: "🏥 Partner Hospitals", badge: "Cabin & Admission" },
+        { href: "/en/consultants/department/medicine", label: "🩺 Medicine Specialists", badge: "Chamber Schedule" },
+        { href: "/en/consultants/department/gynecology", label: "🤰 Gynecology & Obstetrics", badge: "Lady Doctors" },
+        { href: "/en/consultants/department/pediatrics", label: "👶 Child & Pediatrics", badge: "Feni Sadar" },
+        { href: "/en/consultants/department/orthopedics", label: "🦴 Orthopedic Surgeons", badge: "Bone & Joint" },
+        { href: "/emergency/ambulances", label: "🚑 Feni Ambulances", badge: "24/7 Emergency" },
+      ]
+    : [
+        { href: "/consultants/department/dental", label: "🦷 ডেন্টাল ও দাঁতের ডাক্তার", badge: "সিরিয়াল ও চেম্বার" },
+        { href: "/partner-hospitals/category/diagnostic", label: "🔬 ডায়াগনস্টিক ও ল্যাব টেস্ট", badge: "১০-৩০% ছাড়" },
+        { href: "/partner-hospitals/category/hospital", label: "🏥 পার্টনার হাসপাতাল", badge: "কেবিন ও ভর্তি ছাড়" },
+        { href: "/consultants/department/medicine", label: "🩺 মেডিসিন বিশেষজ্ঞ", badge: "চেম্বার শিডিউল" },
+        { href: "/consultants/department/gynecology", label: "🤰 গাইনী ও প্রসূতি বিশেষজ্ঞ", badge: "লেডি ডাক্তার" },
+        { href: "/consultants/department/pediatrics", label: "👶 শিশু বিশেষজ্ঞ", badge: "ফেনী সদর" },
+        { href: "/consultants/department/orthopedics", label: "🦴 অর্থোপেডিক সার্জন", badge: "হাড় ও জয়েন্ট" },
+        { href: "/emergency/ambulances", label: "🚑 ফেনী অ্যাম্বুলেন্স", badge: "২৪/৭ জরুরি" },
+      ];
+
   return (
     <section
       aria-labelledby="services-hub-heading"
@@ -118,18 +165,20 @@ export function LandingQuickServices({
         <div className="text-center space-y-2.5 sm:space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-xs font-bold uppercase tracking-wider">
             <Siren className="h-3.5 w-3.5 text-primary animate-pulse" />
-            <span>২৪/৭ জরুরি ও প্রয়োজনীয় সেবা</span>
+            <span>{isEn ? "24/7 Emergency & Essential Services" : "২৪/৭ জরুরি ও প্রয়োজনীয় সেবা"}</span>
           </div>
           <h2
             id="services-hub-heading"
             className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-secondary dark:text-white tracking-tight"
           >
-            ফেনীর জরুরি স্বাস্থ্য সেবা ও ডিরেক্টরি
+            {isEn ? "Feni Emergency Healthcare & Directory" : "ফেনীর জরুরি স্বাস্থ্য সেবা ও ডিরেক্টরি"}
           </h2>
           <p
             className="text-xs sm:text-base text-muted-foreground leading-relaxed"
           >
-            জরুরি প্রয়োজনে যেকোনো সময় বিশেষজ্ঞ ডাক্তার, রক্তদাতা, অ্যাম্বুলেন্স ও হাসপাতালের হেল্পলাইনে সরাসরি যোগাযোগ করুন।
+            {isEn
+              ? "Connect directly with verified specialist doctors, blood donors, ambulances, and hospital helplines anytime."
+              : "জরুরি প্রয়োজনে যেকোনো সময় বিশেষজ্ঞ ডাক্তার, রক্তদাতা, অ্যাম্বুলেন্স ও হাসপাতালের হেল্পলাইনে সরাসরি যোগাযোগ করুন।"}
           </p>
         </div>
 
@@ -214,7 +263,7 @@ export function LandingQuickServices({
 
         {/* Doctors by Hospital Hub - Capture Hospital-Wise Search Intent */}
         <div className="pt-2 sm:pt-4 border-t border-border/40">
-          <HospitalDoctorQuickLinks variant="landing" />
+          <HospitalDoctorQuickLinks variant="landing" locale={locale} />
         </div>
 
         {/* Local Intent Quick Search Cluster */}
@@ -222,21 +271,16 @@ export function LandingQuickServices({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <h3 className="text-xs sm:text-sm font-bold text-secondary dark:text-white uppercase tracking-wider flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-primary" />
-              ফেনীর জনপ্রিয় স্বাস্থ্য সেবা ও ডাক্তার ডিপার্টমেন্ট
+              {isEn
+                ? "Popular Healthcare Services & Doctor Departments in Feni"
+                : "ফেনীর জনপ্রিয় স্বাস্থ্য সেবা ও ডাক্তার ডিপার্টমেন্ট"}
             </h3>
-            <span className="text-xs text-muted-foreground">সরাসরি চেম্বার তথ্য ও মেম্বার ছাড়</span>
+            <span className="text-xs text-muted-foreground">
+              {isEn ? "Direct chamber info & member discounts" : "সরাসরি চেম্বার তথ্য ও মেম্বার ছাড়"}
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            {[
-              { href: "/consultants/department/dental", label: "🦷 ডেন্টাল ও দাঁতের ডাক্তার", badge: "সিরিয়াল ও চেম্বার" },
-              { href: "/partner-hospitals/category/diagnostic", label: "🔬 ডায়াগনস্টিক ও ল্যাব টেস্ট", badge: "১০-৩০% ছাড়" },
-              { href: "/partner-hospitals/category/hospital", label: "🏥 পার্টনার হাসপাতাল", badge: "কেবিন ও ভর্তি ছাড়" },
-              { href: "/consultants/department/medicine", label: "🩺 মেডিসিন বিশেষজ্ঞ", badge: "চেম্বার শিডিউল" },
-              { href: "/consultants/department/gynecology", label: "🤰 গাইনী ও প্রসূতি বিশেষজ্ঞ", badge: "লেডি ডাক্তার" },
-              { href: "/consultants/department/pediatrics", label: "👶 শিশু বিশেষজ্ঞ", badge: "ফেনী সদর" },
-              { href: "/consultants/department/orthopedics", label: "🦴 অর্থোপেডিক সার্জন", badge: "হাড় ও জয়েন্ট" },
-              { href: "/emergency/ambulances", label: "🚑 ফেনী অ্যাম্বুলেন্স", badge: "২৪/৭ জরুরি" },
-            ].map((topic) => (
+            {popularTopics.map((topic) => (
               <Link
                 key={topic.href}
                 href={topic.href}
@@ -256,15 +300,15 @@ export function LandingQuickServices({
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-1 text-xs sm:text-sm text-muted-foreground">
           <div className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-            <span>সম্পূর্ণ ফ্রি জনসেবা ডিরেক্টরি</span>
+            <span>{isEn ? "100% Free Public Directory" : "সম্পূর্ণ ফ্রি জনসেবা ডিরেক্টরি"}</span>
           </div>
           <div className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-            <span>যাচাইকৃত যোগাযোগ নম্বর</span>
+            <span>{isEn ? "Verified Contact Numbers" : "যাচাইকৃত যোগাযোগ নম্বর"}</span>
           </div>
           <div className="inline-flex items-center gap-1.5">
             <PhoneCall className="h-4 w-4 text-primary shrink-0" />
-            <span>সরাসরি ওয়ান-ট্যাপ কলিং</span>
+            <span>{isEn ? "Direct One-Tap Calling" : "সরাসরি ওয়ান-ট্যাপ কলিং"}</span>
           </div>
         </div>
       </div>

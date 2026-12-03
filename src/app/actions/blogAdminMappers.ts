@@ -1,6 +1,6 @@
 import { BlogPost, BlogPostCardItem, BlogAuthor, BlogFAQItem } from "@/types/blog";
 import { BLOG_POSTS } from "@/data/blog/blogPosts";
-import { getPostFacilityMeta } from "@/app/blog/utils/blogPagination";
+import { getPostFacilityMeta } from "@/app/(bn)/blog/utils/blogPagination";
 import { sortBlogPostsByFamousOrder } from "@/data/blog/famousBlogRanking";
 
 export const BLOG_CARD_SELECT_FIELDS = {
@@ -22,6 +22,16 @@ export const BLOG_CARD_SELECT_FIELDS = {
   facilityCount: true,
   facilityLabelBn: true,
   facilityLabelEn: true,
+} as const;
+
+/**
+ * Minimal card + search metadata projection for /api/blog-cards edge manifest.
+ * Selects compact tags/metaKeywords without large rich-text content columns.
+ */
+export const BLOG_CARD_SEARCH_SELECT_FIELDS = {
+  ...BLOG_CARD_SELECT_FIELDS,
+  tags: true,
+  metaKeywords: true,
 } as const;
 
 export const BLOG_ADMIN_LIST_SELECT_FIELDS = {
@@ -110,6 +120,13 @@ export type DbCardRow = {
 
 export function mapDbCardRowToItem(p: DbCardRow): BlogPostCardItem {
   const authorObj = p.author as { nameBn?: string; nameEn?: string } | null;
+  const tags = Array.isArray(p.tags)
+    ? p.tags.filter((t): t is string => typeof t === "string")
+    : undefined;
+  const metaKeywords = Array.isArray(p.metaKeywords)
+    ? p.metaKeywords.filter((k): k is string => typeof k === "string")
+    : undefined;
+
   return {
     slug: p.slug,
     titleBn: p.titleBn,
@@ -132,6 +149,8 @@ export function mapDbCardRowToItem(p: DbCardRow): BlogPostCardItem {
     facilityCount: p.facilityCount,
     facilityLabelBn: p.facilityLabelBn || undefined,
     facilityLabelEn: p.facilityLabelEn || undefined,
+    ...(tags?.length ? { tags } : {}),
+    ...(metaKeywords?.length ? { metaKeywords } : {}),
   };
 }
 
@@ -159,6 +178,8 @@ export function mapSingleStaticPostToCard(post: BlogPost): BlogPostCardItem {
     facilityCount: facilityMeta.count,
     facilityLabelBn: facilityMeta.labelBn,
     facilityLabelEn: facilityMeta.labelEn,
+    ...(post.tags?.length ? { tags: post.tags } : {}),
+    ...(post.metaKeywords?.length ? { metaKeywords: post.metaKeywords } : {}),
   };
 }
 
@@ -456,5 +477,26 @@ export function getBackupBlogPostBySlug(slug: string): BlogPost | null {
   }
 
   return post || null;
+}
+
+/**
+ * Merges a database BlogPost row with the static/backup BlogPost record so rich
+ * structured fields stored outside Prisma scalar columns (e.g., doctorGroups,
+ * chamberHubsBn, hospitals, geoAnswerCapsule, metaTitle, metaDescription) are
+ * never lost when content_payload is omitted from SELECT projections.
+ */
+export function mergeDbAndBackupPost(dbPost: BlogPost, backupPost: BlogPost): BlogPost {
+  const merged: BlogPost = { ...backupPost };
+
+  for (const [key, val] of Object.entries(dbPost)) {
+    if (val === undefined || val === null) continue;
+    if (Array.isArray(val) && val.length === 0 && Array.isArray((backupPost as unknown as Record<string, unknown>)[key])) {
+      continue;
+    }
+    if (typeof val === "string" && val.trim() === "") continue;
+    (merged as unknown as Record<string, unknown>)[key] = val;
+  }
+
+  return merged;
 }
 

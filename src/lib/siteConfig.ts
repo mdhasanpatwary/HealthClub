@@ -20,6 +20,61 @@ const getProductionSiteUrl = () => {
 export const SITE_URL = getProductionSiteUrl().replace(/\/$/, "");
 
 /**
+ * Canonical Bilingual Locale & Region Configuration (Bangladesh).
+ * Unifies HTTP `Content-Language`, `<html lang>`, `hreflang`, OpenGraph `og:locale`,
+ * and Schema.org `inLanguage` across `(bn)` and `(en)` routes.
+ */
+export const SITE_LOCALE_CONFIG = {
+  bn: {
+    htmlLang: "bn-BD",
+    hrefLang: "bn-BD",
+    contentLanguage: "bn-BD",
+    ogLocale: "bn_BD",
+    schemaInLanguage: "bn-BD",
+  },
+  en: {
+    htmlLang: "en-BD",
+    hrefLang: "en-BD",
+    contentLanguage: "en-BD",
+    ogLocale: "en_BD",
+    schemaInLanguage: "en-BD",
+  },
+} as const;
+
+export const BILINGUAL_SCHEMA_LANGUAGES = ["bn-BD", "en-BD"] as const;
+
+/**
+ * Canonical Organization NAP (Name, Address, Phone) — Single Source of Truth.
+ * Consumed by Organization/Emergency JSON-LD schemas, Footer, Contact, and Hotline fallbacks.
+ */
+export const SITE_NAP = {
+  nameEn: "Health Club Feni",
+  nameBn: "হেলথ ক্লাব ফেনী",
+  streetAddressEn: "Mizan Road, Feni Sadar",
+  streetAddressBn: "মিজান রোড, ফেনী সদর",
+  fullAddressEn: "Mizan Road, Feni Sadar, Feni - 3900",
+  fullAddressBn: "মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০",
+  addressLocality: "Feni Sadar",
+  addressRegion: "Chittagong Division",
+  postalCode: "3900",
+  addressCountry: "BD",
+  hotlineLocal: "01886763849",
+  hotlineE164: "+8801886763849",
+  whatsappLocal: "01886763849",
+  email: "healthclubfeni@gmail.com",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61591616953090",
+} as const;
+
+/**
+ * Normalizes any Bangladesh phone number into canonical E.164 format (+880XXXXXXXXXX).
+ */
+export function formatBdPhoneE164(raw?: string | null, fallback: string = SITE_NAP.hotlineLocal): string {
+  const digits = (raw || "").replace(/[^0-9]/g, "");
+  const target = digits || fallback.replace(/[^0-9]/g, "");
+  return `+880${target.replace(/^(880|88|0)/, "")}`;
+}
+
+/**
  * Standardized High-Resolution 1200x630 OpenGraph and Social Card Images
  */
 export const DEFAULT_OG_IMAGES = [

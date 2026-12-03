@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Review, ReviewStatus, PartnerReviewStats, AdminRole } from "@/services/db";
 import { hasAdminPermission } from "@/lib/permissions";
-import { updateTag, revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
 import { withMemoryCache } from "@/lib/memoryCache";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
@@ -13,7 +13,6 @@ export function revalidatePartnerReviewCache(partnerId?: string | null) {
     updateTag(PARTNERS_TAG);
     updateTag("homepage-partners");
     updateTag("admin-stats");
-    revalidateTag(PARTNERS_TAG, "max");
     revalidatePath("/partner-hospitals");
     if (partnerId) revalidatePath(`/partner-hospitals/${partnerId}`);
     revalidatePath("/admin/reviews");

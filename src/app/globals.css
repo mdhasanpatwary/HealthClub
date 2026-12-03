@@ -151,6 +151,10 @@
   html {
     @apply font-sans;
   }
+
+  [lang|="en"] {
+    font-family: var(--font-sans);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

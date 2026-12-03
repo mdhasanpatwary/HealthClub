@@ -143,6 +143,7 @@ const nextConfig: NextConfig = {
       "/partner-hospitals",
       "/partner-hospitals/:path*",
       "/blog",
+      "/blog/category/:path*",
       "/blog/:path*",
       "/emergency",
       "/emergency/:path*",
@@ -166,6 +167,8 @@ const nextConfig: NextConfig = {
       "/symptoms/:path*",
       "/tests",
       "/tests/:path*",
+      "/en",
+      "/en/:path*",
       "/verify/:path*",
       "/editorial-policy",
       "/privacy-policy",
@@ -343,6 +346,22 @@ const nextConfig: NextConfig = {
         source,
         headers: publicEdgeCacheHeaders,
       })),
+      // Language signal for Bengali public routes (bn-BD) matching HTML lang & hreflang
+      ...publicRouteSources
+        .filter((source) => source !== "/en" && source !== "/en/:path*")
+        .map((source) => ({
+          source,
+          headers: [{ key: "Content-Language", value: "bn-BD" }],
+        })),
+      // Language signal for pure-English /en routes (both /en hub and /en/* subpages)
+      {
+        source: "/en",
+        headers: [{ key: "Content-Language", value: "en-BD" }],
+      },
+      {
+        source: "/en/:path*",
+        headers: [{ key: "Content-Language", value: "en-BD" }],
+      },
       // Static feeds and SEO metadata files cached at Cloudflare edge to eliminate bot ISR read units
       ...staticFeedSources.map((source) => ({
         source,

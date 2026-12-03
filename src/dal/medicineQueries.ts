@@ -27,7 +27,9 @@ function formatMedicineFromDb(record: {
   publishedDate: string;
   lastUpdatedDate: string;
   blufAnswerBn: string;
+  blufAnswerEn?: string | null;
   indicationsBn: unknown;
+  indicationsEn?: unknown;
   dosageGuidelines: unknown;
   administrationRulesBn: unknown;
   missedDoseGuidanceBn: string;
@@ -64,7 +66,9 @@ function formatMedicineFromDb(record: {
     publishedDate: record.publishedDate,
     lastUpdatedDate: record.lastUpdatedDate,
     blufAnswerBn: record.blufAnswerBn,
+    blufAnswerEn: record.blufAnswerEn ?? undefined,
     indicationsBn: Array.isArray(record.indicationsBn) ? (record.indicationsBn as string[]) : [],
+    indicationsEn: Array.isArray(record.indicationsEn) ? (record.indicationsEn as string[]) : undefined,
     dosageGuidelines: Array.isArray(record.dosageGuidelines)
       ? (record.dosageGuidelines as MedicineGuideItem["dosageGuidelines"])
       : [],
@@ -94,6 +98,8 @@ function formatMedicineFromDb(record: {
   };
 }
 
+let cachedSeedMap: Map<string, MedicineGuideItem> | null = null;
+
 async function getFallbackSeedData(): Promise<MedicineGuideItem[]> {
   try {
     const json = await import("@/data/medicinesSeedData.json");
@@ -101,6 +107,41 @@ async function getFallbackSeedData(): Promise<MedicineGuideItem[]> {
   } catch {
     return [];
   }
+}
+
+async function getSeedMedicineBySlug(slug: string): Promise<MedicineGuideItem | undefined> {
+  if (!cachedSeedMap) {
+    const list = await getFallbackSeedData();
+    cachedSeedMap = new Map(list.map((m) => [m.slug, m]));
+  }
+  return cachedSeedMap.get(slug);
+}
+
+/**
+ * Enriches a DB medicine record with static English clinical fields when DB JSON/columns
+ * have not yet been synced after a deploy (zero-downtime fallback).
+ */
+function mergeEnglishClinicalFields(
+  dbItem: MedicineGuideItem,
+  seedItem?: MedicineGuideItem
+): MedicineGuideItem {
+  if (!seedItem) return dbItem;
+
+  const hasDosageEn = dbItem.dosageGuidelines.some((d) => Boolean(d.targetGroupEn));
+  const hasSideEffectsEn = Boolean(dbItem.sideEffects?.commonEn?.length);
+  const hasFaqsEn = dbItem.faqs.some((f) => Boolean(f.questionEn && f.answerEn));
+
+  return {
+    ...dbItem,
+    blufAnswerEn: dbItem.blufAnswerEn || seedItem.blufAnswerEn,
+    indicationsEn:
+      dbItem.indicationsEn && dbItem.indicationsEn.length > 0
+        ? dbItem.indicationsEn
+        : seedItem.indicationsEn,
+    dosageGuidelines: hasDosageEn ? dbItem.dosageGuidelines : seedItem.dosageGuidelines,
+    sideEffects: hasSideEffectsEn ? dbItem.sideEffects : seedItem.sideEffects,
+    faqs: hasFaqsEn ? dbItem.faqs : seedItem.faqs,
+  };
 }
 
 const fetchCachedMedicineSlugs = async (): Promise<string[]> =>
@@ -160,7 +201,7 @@ export async function getMedicineSitemapEntries(): Promise<
   return fetchCachedMedicineSitemapEntries();
 }
 
-const MEDICINE_FULL_SELECT_FIELDS = {
+const MEDICINE_SAFE_SELECT_FIELDS = {
   slug: true,
   genericNameBn: true,
   genericNameEn: true,
@@ -194,6 +235,12 @@ const MEDICINE_FULL_SELECT_FIELDS = {
   faqs: true,
   reviewerBn: true,
   reviewerRoleBn: true,
+} as const;
+
+const MEDICINE_FULL_SELECT_FIELDS = {
+  ...MEDICINE_SAFE_SELECT_FIELDS,
+  blufAnswerEn: true,
+  indicationsEn: true,
 } as const;
 
 const MEDICINE_CARD_SELECT_FIELDS = {
@@ -278,19 +325,30 @@ export async function getAllMedicines(): Promise<MedicineCardItem[]> {
 
 const fetchCachedMedicineBySlug = async (targetSlug: string): Promise<MedicineGuideItem | null> =>
   withMemoryCache(
-    `medicine-by-slug-v3-${targetSlug}`,
+    `medicine-by-slug-v4-${targetSlug}`,
     async (): Promise<MedicineGuideItem | null> => {
+      const seedItem = await getSeedMedicineBySlug(targetSlug);
       try {
         const record = await prisma.medicine.findUnique({
           where: { slug: targetSlug, isActive: true },
           select: MEDICINE_FULL_SELECT_FIELDS,
         });
-        if (record) return formatMedicineFromDb(record);
-      } catch (error) {
-        logger.error(`[MedicineDAL] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, error);
+        if (record) return mergeEnglishClinicalFields(formatMedicineFromDb(record), seedItem);
+      } catch {
+        // Fallback safely to legacy columns if remote DB schema has not run ALTER TABLE yet
+        try {
+          const legacyRecord = await prisma.medicine.findUnique({
+            where: { slug: targetSlug, isActive: true },
+            select: MEDICINE_SAFE_SELECT_FIELDS,
+          });
+          if (legacyRecord) {
+            return mergeEnglishClinicalFields(formatMedicineFromDb(legacyRecord), seedItem);
+          }
+        } catch (innerErr) {
+          logger.error(`[MedicineDAL] Failed to fetch medicine by slug "${targetSlug}", checking fallback:`, innerErr);
+        }
       }
-      const fallback = await getFallbackSeedData();
-      return fallback.find((m) => m.slug === targetSlug) ?? null;
+      return seedItem ?? null;
     },
     { tags: [MEDICINES_CACHE_TAG], ttlMs: 10 * 60 * 1000 }
   );

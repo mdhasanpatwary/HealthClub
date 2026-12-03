@@ -40,10 +40,15 @@ export interface SymptomItem {
   specialtyNameEn: string;
   alternativeSpecialtySlug?: string;
   alternativeSpecialtyNameBn?: string;
+  blufAnswerEn?: string;
   possibleCausesBn: string[];
+  possibleCausesEn?: string[];
   initialActionsBn: string[];
+  initialActionsEn?: string[];
   redFlagsBn: string[];
+  redFlagsEn?: string[];
   emergencyActionTextBn: string;
+  emergencyActionTextEn?: string;
   relatedTests: SymptomDiagnosticTest[];
   faqs: SymptomFaq[];
 }
@@ -60,6 +65,7 @@ export interface SymptomCardItem {
   titleBn: string;
   titleEn: string;
   popularQueryBn: string;
+  queryAliases: string[];
   bodyPartBn: string;
   bodyPartCategory: SymptomItem["bodyPartCategory"];
   blufAnswerBn: string;
@@ -74,6 +80,7 @@ export function toSymptomCardItem(item: SymptomItem): SymptomCardItem {
     titleBn: item.titleBn,
     titleEn: item.titleEn,
     popularQueryBn: item.popularQueryBn,
+    queryAliases: item.queryAliases || [],
     bodyPartBn: item.bodyPartBn,
     bodyPartCategory: item.bodyPartCategory,
     blufAnswerBn:

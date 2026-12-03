@@ -10,6 +10,7 @@ import {
 import { FIRST_AID_CATEGORIES } from "./firstAid/categories";
 import { acuteProtocols } from "./firstAid/acuteProtocols";
 import { traumaProtocols } from "./firstAid/traumaProtocols";
+import { FIRST_AID_EN_MAP } from "./firstAid/firstAidEnMap";
 
 export type {
   FirstAidProtocolItem,
@@ -22,10 +23,28 @@ export type {
 };
 export { FIRST_AID_CATEGORIES };
 
-export const FIRST_AID_PROTOCOLS: FirstAidProtocolItem[] = [
+const RAW_FIRST_AID_PROTOCOLS: FirstAidProtocolItem[] = [
   ...acuteProtocols,
   ...traumaProtocols,
 ];
+
+export const FIRST_AID_PROTOCOLS: FirstAidProtocolItem[] =
+  RAW_FIRST_AID_PROTOCOLS.map((protocol) => {
+    const overlay = FIRST_AID_EN_MAP[protocol.slug];
+    if (!overlay) return protocol;
+    const stepByNum = new Map(overlay.stepsEn.map((s) => [s.stepNumber, s]));
+    return {
+      ...protocol,
+      immediateActions: protocol.immediateActions.map((step) => {
+        const en = stepByNum.get(step.stepNumber);
+        return en
+          ? { ...step, titleEn: en.titleEn, descriptionEn: en.descriptionEn }
+          : step;
+      }),
+      prohibitedActionsEn: overlay.prohibitedActionsEn,
+      redFlagSymptomsEn: overlay.redFlagSymptomsEn,
+    };
+  });
 
 export function getProtocolById(id: string): FirstAidProtocolItem | undefined {
   return FIRST_AID_PROTOCOLS.find((p) => p.id === id);

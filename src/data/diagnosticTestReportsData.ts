@@ -2,6 +2,9 @@ import { DiagnosticTestReport, ReportParameter } from "./diagnosticReports/types
 import { BLOOD_REPORTS } from "./diagnosticReports/bloodReports";
 import { BIOCHEM_REPORTS } from "./diagnosticReports/biochemReports";
 import { SPECIAL_REPORTS } from "./diagnosticReports/specialReports";
+import { CARDIAC_ENDOCRINE_REPORTS } from "./diagnosticReports/cardiacEndocrineReports";
+import { METABOLIC_HEMATOLOGY_REPORTS } from "./diagnosticReports/metabolicHematologyReports";
+import { INFECTION_NUTRITION_REPORTS } from "./diagnosticReports/infectionNutritionReports";
 
 export type { DiagnosticTestReport, ReportParameter };
 
@@ -9,6 +12,9 @@ export const ALL_DIAGNOSTIC_REPORTS: DiagnosticTestReport[] = [
   ...BLOOD_REPORTS,
   ...BIOCHEM_REPORTS,
   ...SPECIAL_REPORTS,
+  ...CARDIAC_ENDOCRINE_REPORTS,
+  ...METABOLIC_HEMATOLOGY_REPORTS,
+  ...INFECTION_NUTRITION_REPORTS,
 ];
 
 /**
@@ -28,7 +34,7 @@ export function getAllReportSlugs(): string[] {
 }
 
 /**
- * Checks whether a given slug is one of the top 10 nationwide interpretation reports.
+ * Checks whether a given slug belongs to the expanded detailed diagnostic test report explainer set (28+ tests).
  */
 export function isPillarLabReport(slug: string): boolean {
   return ALL_DIAGNOSTIC_REPORTS.some(

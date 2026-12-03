@@ -2,6 +2,7 @@ import { Partner, Doctor, DepartmentDiscount, Review, PartnerReviewStats, parseP
 import { SITE_URL } from "@/lib/siteConfig";
 import { getSemanticKnowledgeGraphForPartner } from "./medicalEntityGraph";
 import { generatePartnerFaqSchema } from "./partnerFaqSchema";
+import { formatBangladeshiPhoneIntl } from "./doctorSchemaHelpers";
 import { FENI_HOSPITALS_DIRECTORY } from "@/data/feniHospitalsData";
 
 export interface PartnerJsonLdOptions {
@@ -208,21 +209,26 @@ export function generatePartnerJsonLd({
     ],
   };
 
+  const canonicalPartnerPhone = formatBangladeshiPhoneIntl(partner.phone);
+  const canonicalEmergencyPhone = partner.emergencyPhone
+    ? formatBangladeshiPhoneIntl(partner.emergencyPhone)
+    : undefined;
+
   // Contact points: Support + Emergency Hotline
   const contactPoints = [
     {
       "@type": "ContactPoint",
-      telephone: partner.phone,
+      telephone: canonicalPartnerPhone,
       contactType: "customer support and serial appointments",
       areaServed: "Feni, Bangladesh",
       availableLanguage: ["bn", "en"],
     },
   ];
 
-  if (partner.emergencyPhone) {
+  if (canonicalEmergencyPhone) {
     contactPoints.push({
       "@type": "ContactPoint",
-      telephone: partner.emergencyPhone,
+      telephone: canonicalEmergencyPhone,
       contactType: "24/7 emergency medical hotline",
       areaServed: "Feni, Bangladesh",
       availableLanguage: ["bn", "en"],
@@ -246,7 +252,7 @@ export function generatePartnerJsonLd({
     url: profileUrl,
     image: imageUrl,
     logo: imageUrl,
-    telephone: partner.phone,
+    telephone: canonicalPartnerPhone,
     ...(partner.email ? { email: partner.email } : {}),
     description: `${partner.name} ফেনীর ${partner.address}-এ অবস্থিত হেলথ ক্লাবের একটি নিবন্ধিত পার্টনার ${categoryConfig.nameBn}। হেলথ ক্লাব মেম্বার কার্ডধারী ব্যক্তিরা পাচ্ছেন ${partner.discount} পর্যন্ত বিশেষ স্বাস্থ্যসেবা ছাড়।`,
     priceRange: partner.discount || "৳৳",
@@ -327,14 +333,17 @@ export function generatePartnerJsonLd({
           medicalSpecialty: Array.from(
             new Set(doctors.map((d) => d.specialty).filter(Boolean))
           ),
-          employee: doctors.map((doc) => ({
-            "@type": "Person",
-            name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
-            jobTitle: doc.specialty,
-            url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
-            telephone: doc.serialPhone,
-            ...(doc.degrees ? { hasCredential: doc.degrees } : {}),
-          })),
+          employee: doctors.map((doc) => {
+            const docTel = doc.serialPhone ? formatBangladeshiPhoneIntl(doc.serialPhone) : "";
+            return {
+              "@type": "Person",
+              name: doc.nameEn ? `${doc.name} (${doc.nameEn})` : doc.name,
+              jobTitle: doc.specialty,
+              url: `${SITE_URL}/consultants/${encodeURIComponent(doc.slug || doc.id)}`,
+              ...(docTel ? { telephone: docTel } : {}),
+              ...(doc.degrees ? { hasCredential: doc.degrees } : {}),
+            };
+          }),
         }
       : {}),
     recognizingAuthority: [semanticGraph.recognizingAuthority],

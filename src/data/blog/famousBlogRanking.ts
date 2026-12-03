@@ -30,6 +30,9 @@ export const FAMOUS_BLOG_SLUGS_ORDER: readonly string[] = [
   "full-body-health-checkup-packages-in-feni",
   "best-orthopedic-doctors-in-feni",
   "best-diabetes-doctors-in-feni",
+  "best-thyroid-doctor-in-feni",
+  "best-physical-medicine-doctors-in-feni",
+  "dd-lab-feni-doctor-list",
 
   // 19-27: Critical Procedures, Maternity & Specialized Disciplines
   "feni-normal-delivery-and-cesarean-cost-guide",

@@ -42,6 +42,7 @@ const ALLOWED_PATHS = [
   "/partner-hospitals",
   "/blog",
   "/tests",
+  "/en",
   "/medicines",
   "/symptoms",
   "/emergency",

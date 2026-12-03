@@ -325,10 +325,23 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "endocrinology": "diabetes",
   "diabetes-endocrinology": "diabetes",
   "diabetes-hormone": "diabetes",
+  "thyroid": "diabetes",
+  "thyroid-doctor": "diabetes",
+  "thyroid-specialist": "diabetes",
   "ডায়াবেটিস": "diabetes",
   "ডায়াবেটিস": "diabetes",
   "থাইরয়েড": "diabetes",
+  "থাইরয়েড": "diabetes",
   "হরমোন": "diabetes",
+
+  // Physical Medicine & Rehabilitation
+  "physical-medicine-rehabilitation": "physical-medicine",
+  "physical-medicine-doctor-in-feni": "physical-medicine",
+  "physical-medicine-feni": "physical-medicine",
+  "rehabilitation": "physical-medicine",
+  "pain-medicine": "physical-medicine",
+  "ফিজিক্যাল-মেডিসিন": "physical-medicine",
+  "বাত-ব্যথা-ও-ফিজিক্যাল-মেডিসিন": "physical-medicine",
 
   // Psychiatry
   "psychiatry-mental": "psychiatry",
@@ -341,7 +354,7 @@ export const DEPARTMENT_SLUG_ALIASES: Record<string, string> = {
   "ডায়েট": "nutrition",
 };
 
-import { generateDoctorSlug } from "@/lib/slugify";
+import { generateDoctorSlug } from "../lib/slugify";
 
 /**
  * Resolves a requested doctor slug (which may be a legacy alias, Bengali-encoded string,

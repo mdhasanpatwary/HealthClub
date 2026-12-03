@@ -70,7 +70,57 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export default function TestimonialCarousel() {
+const TESTIMONIALS_EN: Testimonial[] = [
+  {
+    id: 1,
+    name: "Md. Ashraful Alam",
+    location: "Mohipal, Feni Sadar",
+    saved: "10-30% Member Discount",
+    facility: "Al-Aqsa Hospital Ltd. Feni",
+    facilityLocation: "Khajuria Court Building, Trunk Road, Feni",
+    facilityType: "Official Partner Hospital",
+    facilityLogo: "/images/partners/al-aqsa-hospital.webp",
+    memberId: "HC-1042",
+    story: "When my father fell suddenly ill, we admitted him to Al-Aqsa Hospital. Showing our Health Club digital member card gave us a direct 10-30% member discount on admission and diagnostic bills. Such savings during an emergency was a huge relief for our family.",
+    avatar: "A",
+    image: "/images/testimonials/ashraful-alam.webp",
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: "Begum Sufia Khatun",
+    location: "Rampur, Feni Sadar",
+    saved: "10-30% Lab Test Discount",
+    facility: "Life Care Diagnostic Center",
+    facilityLocation: "Grand Trunk Road (East of Boro Jame Mosque), Feni",
+    facilityType: "Official Diagnostic Partner",
+    facilityLogo: "/images/partners/life-care-diagnostic.webp",
+    memberId: "HC-2189",
+    story: "Due to diabetes and thyroid monitoring, I need regular blood tests every month. At Life Care Diagnostic Center, I get a 10-30% discount every time with my Health Club card. Reports are accurate and fast, helping us save significantly every month.",
+    avatar: "S",
+    image: "/images/testimonials/sufia-khatun.webp",
+    rating: 5,
+  },
+  {
+    id: 3,
+    name: "Md. Sakibul Islam",
+    location: "Mizan Road, Feni Sadar",
+    saved: "10-30% Test Discount",
+    facility: "Pacific Health Care Centre",
+    facilityLocation: "Zero Point, Shahidullah Kaiser Road, Feni",
+    facilityType: "Official Diagnostic Partner",
+    facilityLogo: "/images/partners/pacific-health-care.webp",
+    memberId: "HC-3504",
+    story: "When dengue symptoms appeared suddenly, the doctor advised urgent blood tests. At Pacific Health Care Centre near Zero Point, showing my digital member card unlocked an instant 10-30% discount. Fast reporting and helpful staff made the experience seamless.",
+    avatar: "S",
+    image: "/images/testimonials/sakibul-islam.webp",
+    rating: 5,
+  },
+];
+
+export default function TestimonialCarousel({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const items = isEn ? TESTIMONIALS_EN : TESTIMONIALS;
   const [imgError, setImgError] = useState<Record<number, boolean>>({});
   const [logoError, setLogoError] = useState<Record<number, boolean>>({});
 
@@ -78,7 +128,7 @@ export default function TestimonialCarousel() {
     <div className="w-full">
       {/* 3-Card Responsive Grid matching Blog Layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {TESTIMONIALS.map((item) => {
+        {items.map((item) => {
           const hasCustomImage = item.image && !imgError[item.id];
           const hasLogo = item.facilityLogo && !logoError[item.id];
 
@@ -141,7 +191,7 @@ export default function TestimonialCarousel() {
 
                       <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 ml-1">
                         <CheckCircle2 className="h-3 w-3" />
-                        ভেরিফাইড
+                        {isEn ? "Verified" : "ভেরিফাইড"}
                       </span>
                     </div>
 
@@ -192,7 +242,7 @@ export default function TestimonialCarousel() {
                             variant="outline"
                             className="text-[9px] px-1.5 py-0 border-primary/30 text-primary shrink-0 bg-primary/5"
                           >
-                            অফিসিয়াল পার্টনার
+                            {isEn ? "Official Partner" : "অফিসিয়াল পার্টনার"}
                           </Badge>
                         </div>
                         <p className="text-[11px] text-muted-foreground leading-snug">

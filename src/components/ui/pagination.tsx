@@ -189,6 +189,7 @@ export function Pagination({
           <Link
             prefetch={false}
             scroll={false}
+            rel="prev"
             href={getPageUrl(safeCurrentPage - 1)}
             onClick={(e) => {
               if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
@@ -312,6 +313,7 @@ export function Pagination({
           <Link
             prefetch={false}
             scroll={false}
+            rel="next"
             href={getPageUrl(safeCurrentPage + 1)}
             onClick={(e) => {
               if (onPageChange && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
