@@ -8,8 +8,9 @@
 /scratch/
 
 # Offline database sync, disaster recovery, and audit scripts (~2.9 MB)
-# (Root scripts/ is offline-only; public/scripts/ is preserved for PWA client runtime)
-/scripts/
+# (Root scripts/ is offline-only except generate-llms-txt.ts needed by prebuild; public/scripts/ is preserved for PWA client runtime)
+/scripts/*
+!/scripts/generate-llms-txt.ts
 
 # Documentation and project planning markdown files (~2+ MB)
 *.md
