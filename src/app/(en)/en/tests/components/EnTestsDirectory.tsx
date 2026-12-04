@@ -1,18 +1,25 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useDeferredValue } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
   X,
+  Sparkles,
   AlertCircle,
   CheckCircle2,
   RotateCcw,
+  Clock,
+  Flame,
+  Layers,
+  Calculator,
+  BookOpen,
+  Stethoscope,
+  Building2,
+  ArrowRight,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useDirectoryFilters } from "@/hooks/useDirectoryFilters";
 import { useDirectorySearchTelemetry } from "@/hooks/useDirectorySearchTelemetry";
 import {
   buildBilingualSearchIndex,
@@ -20,6 +27,7 @@ import {
 } from "@/lib/search/bilingualSearchMatcher";
 import type { DiagnosticTestCategory } from "@/data/diagnosticTestsCatalog";
 import type { EnDiagnosticTestCardItem } from "@/lib/seo/enTestReportSeo";
+import { resolveCanonicalEnDepartmentSlug } from "@/lib/seo/enCrossLinkMesh";
 
 export interface EnTestCategoryOption {
   id: DiagnosticTestCategory;
@@ -31,92 +39,205 @@ interface EnTestsDirectoryProps {
   categories: EnTestCategoryOption[];
 }
 
+const INITIAL_VISIBLE_TESTS = 18;
+
 function buildTestSearchIndex(test: EnDiagnosticTestCardItem) {
   return buildBilingualSearchIndex({
     primary: [test.nameEn, test.nameBn],
     aliases: [test.slug.replace(/-/g, " "), ...test.aliases],
-    secondary: [test.categoryNameEn, test.indicationEn],
+    secondary: [test.categoryNameEn, test.indicationEn, test.preparationEn],
   });
 }
 
 function EnTestCard({ test }: { test: EnDiagnosticTestCardItem }) {
+  const deptSlug = resolveCanonicalEnDepartmentSlug(test.relevantDepartmentSlug);
+
   return (
-    <Link
-      href={`/en/tests/${test.slug}`}
-      prefetch={false}
-      className="group rounded-2xl border border-border/80 bg-card hover:border-primary/40 hover:shadow-xs p-5 flex flex-col justify-between gap-4 transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+    <article
+      id={`test-${test.slug}`}
+      className="group rounded-2xl border border-border/70 bg-card hover:border-primary/50 transition-all duration-200 shadow-2xs hover:shadow-md p-4 sm:p-5 flex flex-col justify-between space-y-4"
     >
-      <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-medium">
-            {test.categoryNameEn}
-          </span>
-          {test.fastingRequired ? (
-            <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 font-semibold">
-              <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              Fasting Required
+      {/* Header Badges & Popular Indicator */}
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">
+              {test.categoryNameEn}
             </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              No Fasting
-            </span>
-          )}
+          </div>
+
+          <div className="flex items-center gap-1">
+            {test.popular && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                <Sparkles className="h-3 w-3" />
+                <span>Popular Test</span>
+              </span>
+            )}
+          </div>
         </div>
 
-        <h3 className="font-heading text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-          {test.nameEn}
-        </h3>
-        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-          {test.indicationEn}
+        {/* Test Name */}
+        <div>
+          <Link href={`/en/tests/${test.slug}`} prefetch={false} className="block group/title">
+            <h3 className="text-base sm:text-lg font-bold text-foreground group-hover/title:text-primary transition-colors leading-snug">
+              {test.nameEn}
+            </h3>
+          </Link>
+          <p className="text-xs text-muted-foreground font-mono mt-0.5">
+            {test.nameBn}
+          </p>
+        </div>
+      </div>
+
+      {/* Clinical Indication */}
+      <div className="text-xs text-muted-foreground leading-relaxed space-y-1">
+        <span className="font-semibold text-foreground">Clinical Purpose:</span>
+        <p>{test.indicationEn}</p>
+      </div>
+
+      {/* Patient Preparation Callout */}
+      <div
+        className={`rounded-xl p-3 border text-xs space-y-1.5 ${
+          test.fastingRequired
+            ? "border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 text-foreground"
+            : "border-emerald-500/25 bg-emerald-500/5 dark:bg-emerald-950/20 text-foreground"
+        }`}
+      >
+        <div className="flex items-center gap-1.5 font-bold">
+          {test.fastingRequired ? (
+            <>
+              <AlertCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span className="text-amber-700 dark:text-amber-400">
+                Preparation: Fasting Required
+              </span>
+            </>
+          ) : (
+            <>
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="text-emerald-700 dark:text-emerald-400">
+                Preparation: Standard (No Fasting)
+              </span>
+            </>
+          )}
+        </div>
+        <p className="text-[11px] text-muted-foreground leading-normal">
+          {test.preparationEn}
         </p>
       </div>
 
-      <div className="pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs">
-        <div>
-          <span className="text-xs text-muted-foreground block">Regular Rate (Feni)</span>
-          <span className="font-mono font-bold text-foreground">
+      {/* Pricing & Benefit Section */}
+      <div className="pt-2 border-t border-border/60 space-y-2">
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-muted-foreground">Regular Rate (Feni Sadar):</span>
+          <span className="font-bold text-foreground font-mono text-sm">
             {test.regularPriceEn}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-bold text-xs">
-          10-30% Member Discount
-        </span>
+
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">Health Club Benefit:</span>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs">
+            10-30% Member Discount
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-0.5">
+          <span className="inline-flex items-center gap-1">
+            <Clock className="h-3 w-3 text-primary" />
+            <span>Same-Day / 24h Report</span>
+          </span>
+          <span className="truncate max-w-[150px]">Feni Sadar Partner Labs</span>
+        </div>
       </div>
-    </Link>
+
+      {/* Direct Linking & Actions */}
+      <div className="space-y-2 pt-1">
+        <Link
+          href={`/en/tests/${test.slug}`}
+          prefetch={false}
+          className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 font-bold text-xs transition-colors group/report"
+          title={`${test.nameEn} Normal Range & Report Guide`}
+        >
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <Calculator className="h-3.5 w-3.5 shrink-0 text-primary" />
+            <span className="truncate">Normal Range &amp; Report Guide</span>
+          </span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover/report:translate-x-0.5 transition-transform" />
+        </Link>
+
+        {test.guideSlug && (
+          <Link
+            href={`/blog/${test.guideSlug}`}
+            prefetch={false}
+            className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25 font-bold text-xs transition-colors group/guide"
+            title={`Read ${test.nameEn} Interpretation Guide`}
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span className="truncate">Read Interpretation Guide</span>
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 group-hover/guide:translate-x-0.5 transition-transform" />
+          </Link>
+        )}
+
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <Link
+            href={`/en/consultants/department/${deptSlug}`}
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors text-center"
+          >
+            <Stethoscope className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Consult Specialist</span>
+          </Link>
+
+          <Link
+            href="/en/partner-hospitals"
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl border border-border/80 hover:bg-muted text-foreground font-semibold transition-colors text-center"
+          >
+            <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate">Partner Labs</span>
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }
 
 /**
- * Interactive diagnostic test directory for `/en/tests` supporting `?search=` & `?q=` URL queries,
- * category filters, fasting filter, and bilingual/transliterated matching.
+ * Interactive diagnostic test directory for `/en/tests` matching the `(bn)` TestDirectory layout:
+ * search bar, category pills, quick attribute toggles, and a 3-column card grid with pagination.
  */
 export function EnTestsDirectory({ tests, categories }: EnTestsDirectoryProps) {
   const searchParams = useSearchParams();
   const urlSearchQuery = (searchParams?.get("search") || searchParams?.get("q") || "").trim();
 
-  const {
-    searchQuery,
-    setSearchQuery,
-    clearSearch,
-    deferredSearchQuery,
-    updateUrlParams,
-  } = useDirectoryFilters({
-    initialVisibleCount: tests.length,
-    pageSize: tests.length,
-    initialSearchQuery: urlSearchQuery,
-  });
-
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState(urlSearchQuery);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const [activeCategory, setActiveCategory] = useState("all");
   const [onlyFasting, setOnlyFasting] = useState(false);
+  const [onlyPopular, setOnlyPopular] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_TESTS);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: tests.length };
+    for (const t of tests) {
+      counts[t.category] = (counts[t.category] || 0) + 1;
+    }
+    return counts;
+  }, [tests]);
 
   const indexedTests = useMemo(
-    () => tests.map((test) => ({ test, searchIndex: buildTestSearchIndex(test) })),
+    () =>
+      tests.map((test) => ({
+        test,
+        searchIndex: buildTestSearchIndex(test),
+      })),
     [tests]
   );
 
   const filteredTests = useMemo(() => {
-    const trimmed = deferredSearchQuery.trim();
+    const query = deferredSearchQuery.trim();
     const matched: Array<{ test: EnDiagnosticTestCardItem; score: number }> = [];
 
     for (const { test, searchIndex } of indexedTests) {
@@ -126,23 +247,26 @@ export function EnTestsDirectory({ tests, categories }: EnTestsDirectoryProps) {
       if (onlyFasting && !test.fastingRequired) {
         continue;
       }
-      if (!trimmed) {
+      if (onlyPopular && !test.popular) {
+        continue;
+      }
+      if (!query) {
         matched.push({ test, score: 1 });
         continue;
       }
 
-      const score = scoreBilingualSearch(searchIndex, trimmed);
+      const score = scoreBilingualSearch(searchIndex, query);
       if (score > 0) {
         matched.push({ test, score });
       }
     }
 
-    if (trimmed) {
+    if (query) {
       matched.sort((a, b) => b.score - a.score);
     }
 
     return matched.map((entry) => entry.test);
-  }, [indexedTests, deferredSearchQuery, activeCategory, onlyFasting]);
+  }, [indexedTests, deferredSearchQuery, activeCategory, onlyFasting, onlyPopular]);
 
   useDirectorySearchTelemetry({
     directory: "test",
@@ -151,30 +275,30 @@ export function EnTestsDirectory({ tests, categories }: EnTestsDirectoryProps) {
     resultCount: filteredTests.length,
   });
 
-  const handleClearSearch = useCallback(() => {
-    clearSearch();
-    if (urlSearchQuery) {
-      updateUrlParams({ search: null, q: null });
-    }
-  }, [clearSearch, urlSearchQuery, updateUrlParams]);
-
-  const handleResetAll = useCallback(() => {
+  const handleResetFilters = useCallback(() => {
+    setSearchQuery("");
     setActiveCategory("all");
     setOnlyFasting(false);
-    handleClearSearch();
-  }, [handleClearSearch]);
+    setOnlyPopular(false);
+    setVisibleCount(INITIAL_VISIBLE_TESTS);
+  }, [setSearchQuery, setActiveCategory, setOnlyFasting]);
 
   const hasActiveFilters =
-    searchQuery.trim() !== "" || activeCategory !== "all" || onlyFasting;
+    searchQuery.trim() !== "" ||
+    activeCategory !== "all" ||
+    onlyFasting ||
+    onlyPopular;
+
+  const displayedTests = filteredTests.slice(
+    0,
+    hasActiveFilters ? Math.max(visibleCount, INITIAL_VISIBLE_TESTS) : visibleCount
+  );
 
   return (
-    <div className="space-y-8">
-      <div aria-live="polite" role="status" aria-atomic="true" className="sr-only">
-        {`${filteredTests.length} diagnostic tests shown`}
-      </div>
-
-      {/* Search & Filter Control Box */}
-      <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="space-y-6">
+      {/* Search and Filter Control Box */}
+      <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-6 shadow-xs space-y-4">
+        {/* Search Input */}
         <div className="relative">
           <Search
             className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
@@ -191,136 +315,180 @@ export function EnTestsDirectory({ tests, categories }: EnTestsDirectoryProps) {
           {searchQuery && (
             <button
               type="button"
-              onClick={handleClearSearch}
+              onClick={() => setSearchQuery("")}
               aria-label="Clear search query"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-md cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Category & Prep Filters */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={activeCategory === "all"}
-            onClick={() => setActiveCategory("all")}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
-              activeCategory === "all"
-                ? "bg-primary text-primary-foreground border-primary"
-                : "border-border/80 bg-background hover:border-primary/40 hover:text-primary text-foreground"
-            }`}
-          >
-            All Categories ({tests.length})
-          </button>
+        {/* Category Pills Filter */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+            <Layers className="h-3.5 w-3.5 text-primary" />
+            <span>Filter by Category:</span>
+          </div>
 
-          {categories.map((cat) => (
+          <div
+            role="tablist"
+            aria-label="Diagnostic test categories"
+            className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+          >
             <button
-              key={cat.id}
               type="button"
-              aria-pressed={activeCategory === cat.id}
-              onClick={() =>
-                setActiveCategory((prev) => (prev === cat.id ? "all" : cat.id))
-              }
-              className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
-                activeCategory === cat.id
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "border-border/80 bg-background hover:border-primary/40 hover:text-primary text-foreground"
+              role="tab"
+              aria-selected={activeCategory === "all"}
+              onClick={() => setActiveCategory("all")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeCategory === "all"
+                  ? "bg-primary text-primary-foreground shadow-xs scale-102"
+                  : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
               }`}
             >
-              {cat.labelEn}
+              <span>All Tests</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                  activeCategory === "all"
+                    ? "bg-white/20 text-white"
+                    : "bg-background/80 text-foreground"
+                }`}
+              >
+                {categoryCounts.all || 0}
+              </span>
             </button>
-          ))}
+
+            {categories.map((cat) => {
+              const isSelected = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCategory(isSelected ? "all" : cat.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-primary text-primary-foreground shadow-xs scale-102"
+                      : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
+                  }`}
+                >
+                  <span>{cat.labelEn}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-background/80 text-foreground"
+                    }`}
+                  >
+                    {categoryCounts[cat.id] || 0}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Quick Attribute Toggles */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/50 text-xs">
+          <span className="text-muted-foreground font-semibold">
+            Quick Filters:
+          </span>
 
           <button
             type="button"
-            aria-pressed={onlyFasting}
-            onClick={() => setOnlyFasting((prev) => !prev)}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
-              onlyFasting
-                ? "bg-amber-600 text-white border-amber-600"
-                : "border-border/80 bg-background hover:border-amber-500/40 text-foreground"
+            onClick={() => setOnlyPopular(!onlyPopular)}
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+              onlyPopular
+                ? "bg-amber-500 text-white shadow-2xs"
+                : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
             }`}
           >
-            Fasting Only
+            <Flame className="h-3.5 w-3.5" />
+            <span>Popular Tests</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setOnlyFasting(!onlyFasting)}
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+              onlyFasting
+                ? "bg-amber-600 text-white shadow-2xs"
+                : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
+            }`}
+          >
+            <Clock className="h-3.5 w-3.5" />
+            <span>Fasting Required</span>
           </button>
 
           {hasActiveFilters && (
-            <Button
+            <button
               type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleResetAll}
-              className="h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors ml-auto cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-              Reset
-            </Button>
+              <RotateCcw className="h-3 w-3" />
+              <span>Reset Filters</span>
+            </button>
           )}
+        </div>
+
+        {/* Result Counter */}
+        <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
+          <div className="flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>
+              Showing <strong className="text-foreground">{filteredTests.length}</strong> of{" "}
+              <strong>{tests.length}</strong> diagnostic tests
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Filtered View vs Full Categorized View */}
-      {hasActiveFilters ? (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
-            <h2 className="font-heading text-lg sm:text-xl font-bold text-foreground">
-              {searchQuery.trim()
-                ? `Search Results for "${searchQuery.trim()}"`
-                : "Filtered Diagnostic Tests"}
-            </h2>
-            <span className="text-xs font-medium text-muted-foreground">
-              {filteredTests.length} {filteredTests.length === 1 ? "test" : "tests"} found
-            </span>
+      {/* Test Cards Grid */}
+      {filteredTests.length > 0 ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {displayedTests.map((test) => (
+              <EnTestCard key={test.id} test={test} />
+            ))}
           </div>
 
-          {filteredTests.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredTests.map((test) => (
-                <EnTestCard key={test.id} test={test} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-border/80 bg-card p-8 text-center space-y-3">
-              <p className="text-sm font-semibold text-foreground">
-                No diagnostic tests matched your search query.
+          {filteredTests.length > displayedTests.length && (
+            <div className="flex flex-col items-center justify-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE_TESTS)}
+                className="inline-flex items-center gap-2 rounded-2xl border border-primary/30 bg-card px-6 py-2.5 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-colors shadow-2xs cursor-pointer"
+              >
+                Show More Tests ({filteredTests.length - displayedTests.length} remaining)
+              </button>
+              <p className="text-xs text-muted-foreground">
+                Showing {displayedTests.length} of {filteredTests.length} tests
               </p>
-              <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                Try searching by short test code (CBC, TSH, HbA1c, ECG, MRI) or reset active filters to browse all {tests.length} tests.
-              </p>
-              <Button type="button" variant="outline" size="sm" onClick={handleResetAll}>
-                <RotateCcw className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                Reset Search &amp; Filters
-              </Button>
             </div>
           )}
-        </section>
+        </div>
       ) : (
-        <div className="space-y-10">
-          {categories.map((cat) => {
-            const catTests = tests.filter((t) => t.category === cat.id);
-            if (catTests.length === 0) return null;
-
-            return (
-              <section key={cat.id} id={`cat-${cat.id}`} className="scroll-mt-24 space-y-4">
-                <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
-                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-foreground">
-                    {cat.labelEn}
-                  </h2>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {catTests.length} tests
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {catTests.map((test) => (
-                    <EnTestCard key={test.id} test={test} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+        <div className="rounded-2xl border border-dashed border-border p-8 text-center space-y-3 bg-card">
+          <div className="h-12 w-12 rounded-2xl bg-muted flex items-center justify-center mx-auto text-muted-foreground">
+            <AlertCircle className="h-6 w-6" />
+          </div>
+          <h3 className="text-base font-bold text-foreground">
+            No Diagnostic Tests Found
+          </h3>
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
+            Try searching by short test code (CBC, TSH, HbA1c, ECG, MRI) or reset your active filters to browse all {tests.length} tests.
+          </p>
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-colors cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Show All Tests</span>
+          </button>
         </div>
       )}
     </div>

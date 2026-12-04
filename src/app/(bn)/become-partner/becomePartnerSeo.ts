@@ -32,6 +32,86 @@ export const BECOME_PARTNER_FAQS: BecomePartnerFaqItem[] = [
   },
 ];
 
+export const EN_BECOME_PARTNER_FAQS: BecomePartnerFaqItem[] = [
+  {
+    question: "How long does the agreement and onboarding process take?",
+    answer:
+      "After you submit the online application, Health Club's partnership relations team contacts you within 24 to 48 hours for a brief verification. Once your license and 10-30% member discount terms are finalized, we sign a bilateral MoU and activate your listing immediately.",
+  },
+  {
+    question: "Do partners receive a dedicated digital dashboard and QR scanner?",
+    answer:
+      "Yes. Every contracted partner facility receives access to the Partner Portal (/partner/dashboard), where staff can scan a patient's Health Club Digital Member Card QR code using any smartphone or webcam to verify validity in 1 second.",
+  },
+  {
+    question: "Can facilities outside Feni Sadar (e.g., Daganbhuiyan, Chhagalnaiya) become partners?",
+    answer:
+      "Under Health Club's current policy, official partner contracts apply strictly to licensed hospitals, diagnostic labs, and model pharmacies located within Feni Sadar. Patients from all 6 upazilas of Feni district visit our Feni Sadar partner centers to enjoy 10-30% member discounts.",
+  },
+  {
+    question: "What is the standard member discount policy?",
+    answer:
+      "Partners commit to a 10% to 30% member discount structure (e.g., 20-25% on pathology blood tests, 15-20% on radiology/CT/MRI, 10-15% on indoor beds/cabins, and special discounts on prescription medicines). Discounts are always communicated as percentages rather than fixed Taka amounts.",
+  },
+  {
+    question: "What documents are required to join the partner network?",
+    answer:
+      "Facilities need an up-to-date Trade License, DGHS registration (or Drug License for pharmacies), and the authorized director's NID and official seal/signature.",
+  },
+  {
+    question: "Is there any registration fee or monthly commission?",
+    answer:
+      "No. Partnering with Health Club is 100% free — there is zero registration fee, zero monthly subscription, and zero platform commission.",
+  },
+];
+
+export function buildEnBecomePartnerJsonLd(canonicalUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: "Become a Healthcare Partner in Feni Sadar | Health Club",
+        description:
+          "Official Health Club onboarding portal for licensed private hospitals, diagnostic centers, pathology labs, and model pharmacies in Feni Sadar.",
+        inLanguage: "en-BD",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          url: SITE_URL,
+          name: "Health Club",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Partner Hospitals",
+            item: `${SITE_URL}/en/partner-hospitals`,
+          },
+          { "@type": "ListItem", position: 3, name: "Become a Partner", item: canonicalUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: EN_BECOME_PARTNER_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 export function buildBecomePartnerJsonLd(canonicalUrl: string) {
   return {
     "@context": "https://schema.org",

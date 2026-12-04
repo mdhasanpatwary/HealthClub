@@ -1,7 +1,47 @@
 import { MessageSquareText, CalendarCheck2, BadgePercent, CheckCircle2 } from "lucide-react";
 
-export function ProbashiWorkflow() {
-  const steps = [
+export function ProbashiWorkflow({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const steps = isEn
+    ? [
+        {
+          step: "1",
+          title: "Send Details from Abroad",
+          subtitle: "WhatsApp or Online Form",
+          desc: "From Saudi Arabia, UAE, or any country, share your parent's or family member's symptoms and preferred specialist via WhatsApp or this form.",
+          icon: MessageSquareText,
+          badge: "Easy Contact",
+          color: "text-sky-600 bg-sky-500/10 border-sky-500/20",
+        },
+        {
+          step: "2",
+          title: "Doctor Serial Confirmed",
+          subtitle: "Right Chamber & Schedule",
+          desc: "Our local Feni team coordinates directly with the specialist doctor's chamber in Feni Sadar and sends you the official serial token.",
+          icon: CalendarCheck2,
+          badge: "Broker-Free Serial",
+          color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+        },
+        {
+          step: "3",
+          title: "Priority & 10-30% Discount",
+          subtitle: "At Feni Sadar Partner Labs",
+          desc: "When your family visits contracted partner centers in Feni Sadar, they receive priority assistance and 10-30% member discounts on tests.",
+          icon: BadgePercent,
+          badge: "10-30% Member Discount",
+          color: "text-amber-600 bg-amber-500/10 border-amber-500/20",
+        },
+        {
+          step: "4",
+          title: "Live Updates Abroad",
+          subtitle: "Reports & Prescriptions",
+          desc: "After the consultation and lab tests, prescription and diagnostic report updates are shared directly to your WhatsApp for full peace of mind.",
+          icon: CheckCircle2,
+          badge: "Complete Peace of Mind",
+          color: "text-primary bg-primary/10 border-primary/20",
+        },
+      ]
+    : [
     {
       step: "১",
       title: "প্রবাস থেকে তথ্য পাঠান",
@@ -45,13 +85,17 @@ export function ProbashiWorkflow() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="inline-block text-xs font-bold text-primary tracking-widest uppercase bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20 mb-2 sm:mb-2.5">
-            কীভাবে কাজ করে (Process)
+            {isEn ? "How It Works (Process)" : "কীভাবে কাজ করে (Process)"}
           </span>
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-secondary dark:text-white">
-            প্রবাস থেকে পরিবারের সেবা নেওয়ার ৪টি সহজ ধাপ
+            {isEn
+              ? "4 Simple Steps to Care for Family from Abroad"
+              : "প্রবাস থেকে পরিবারের সেবা নেওয়ার ৪টি সহজ ধাপ"}
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            দূর পরবাসে থেকেও আপনি যাতে পরিবারের চিকিৎসা সেবা নিয়ে সম্পূর্ণ নিশ্চিন্ত থাকতে পারেন, হেলথ ক্লাব প্রতিটি ধাপে স্বজনদের পাশে থাকে।
+            {isEn
+              ? "Even from thousands of miles away, Health Club stands beside your loved ones at every step of their medical care in Feni."
+              : "দূর পরবাসে থেকেও আপনি যাতে পরিবারের চিকিৎসা সেবা নিয়ে সম্পূর্ণ নিশ্চিন্ত থাকতে পারেন, হেলথ ক্লাব প্রতিটি ধাপে স্বজনদের পাশে থাকে।"}
           </p>
         </div>
 

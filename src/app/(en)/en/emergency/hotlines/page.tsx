@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
-import { PhoneForwarded, PhoneCall, ShieldAlert, HelpCircle } from "lucide-react";
+import {
+  PhoneForwarded,
+  PhoneCall,
+  ShieldAlert,
+  Building2,
+  Wind,
+} from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Badge } from "@/components/ui/badge";
 import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { EmergencyTabsNav } from "@/app/(bn)/emergency/components/EmergencyTabsNav";
+import { HotlineDirectory } from "@/app/(bn)/emergency/components/HotlineDirectory";
+import { EmergencyHubHowItWorks } from "@/app/(bn)/emergency/components/EmergencyHubHowItWorks";
+import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
+import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
-import { toAsciiDigits } from "@/lib/seo/bilingualProfileHelper";
+import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import {
   SITE_URL,
   SITE_LOCALE_CONFIG,
   DEFAULT_OG_IMAGES,
   DEFAULT_TWITTER_IMAGES,
-  formatBdPhoneE164,
 } from "@/lib/siteConfig";
 import { buildCanonicalAlternates } from "@/lib/seo/openGraphHelper";
 
@@ -33,6 +41,14 @@ export const metadata: Metadata = {
     bnUrl: BN_URL,
     enUrl: PAGE_URL,
   }),
+  keywords: [
+    "feni emergency hotlines",
+    "feni hospital emergency number",
+    "feni sadar hospital phone number",
+    "feni emergency oxygen cylinder",
+    "feni fire service phone number",
+    "red crescent feni contact",
+  ],
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESC,
@@ -51,23 +67,39 @@ export const metadata: Metadata = {
   },
 };
 
-const EN_HOTLINE_FAQS = [
+const EN_HOTLINE_FAQS: FAQItem[] = [
   {
-    q: "What is Feni 250-Bed General Hospital's 24/7 emergency number?",
-    a: "Call 0331-74011 directly for the 24/7 emergency department at Feni 250-Bed General Hospital.",
+    question: "What is Feni 250-Bed General Hospital's 24/7 emergency number?",
+    answer:
+      "Call 0331-74011 directly for the 24/7 emergency department at Feni 250-Bed General Hospital, where medical officers and emergency staff are on duty around the clock.",
   },
   {
-    q: "How can I get emergency medical oxygen cylinders in Feni?",
-    a: "Call the Feni Oxygen Cylinder helpline (01815-998877) for fast refilling, flow-meter setup, and home delivery.",
+    question: "How can I get emergency medical oxygen cylinders in Feni?",
+    answer:
+      "Call the Feni Oxygen Cylinder helpline (01815-998877) for fast refilling, flow-meter setup, regulator masks, and rapid home delivery in Feni town and nearby areas.",
   },
   {
-    q: "What are the national toll-free emergency & health numbers?",
-    a: "Dial 999 for national police, ambulance, and fire emergencies, and 16263 for Bangladesh Government Shastho Batayon 24/7 telemedicine.",
+    question: "What are the national toll-free emergency 999 and health helpline 16263?",
+    answer:
+      "Dial 999 toll-free 24/7 for national police, government ambulance, and fire service emergencies. Dial 16263 (Shastho Batayon) for 24/7 government telemedicine doctor advice.",
+  },
+  {
+    question: "What is the emergency number for Red Crescent Blood Center Feni?",
+    answer:
+      "Call 01819-887766 to reach Bangladesh Red Crescent Society Blood Center (Hospital Road, Feni Sadar) for blood reserves and cross-matching.",
+  },
+  {
+    question: "What is the Feni Fire Service & Civil Defence emergency number?",
+    answer:
+      "Call 01730-336644 to reach the 24/7 Feni Fire Station control room for fire emergencies or rescue operations.",
   },
 ];
 
 export default async function EnglishEmergencyHotlinesPage() {
-  const { hotlines } = await getEmergencyDataAction();
+  const [{ hotlines }, contactSettings] = await Promise.all([
+    getEmergencyDataAction(),
+    getCachedContactSettings(),
+  ]);
 
   const jsonLd = [
     {
@@ -76,8 +108,46 @@ export default async function EnglishEmergencyHotlinesPage() {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` },
         { "@type": "ListItem", position: 2, name: "Emergency", item: `${SITE_URL}/en/emergency` },
-        { "@type": "ListItem", position: 3, name: "Hotlines", item: PAGE_URL },
+        { "@type": "ListItem", position: 3, name: "Emergency Hotlines", item: PAGE_URL },
       ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalWebPage", "CollectionPage"],
+      "@id": `${PAGE_URL}#webpage`,
+      name: PAGE_TITLE,
+      url: PAGE_URL,
+      description: PAGE_DESC,
+      inLanguage: SITE_LOCALE_CONFIG.en.schemaInLanguage,
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      reviewedBy: {
+        "@type": "Organization",
+        name: "Health Club Editorial Team",
+        url: `${SITE_URL}/about-us`,
+      },
+      about: {
+        "@type": "Service",
+        name: "Emergency Medical Hotlines & Hospital Helplines in Feni",
+        serviceType: "Emergency Helpdesk",
+        areaServed: "Feni, Bangladesh",
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["#hotlines-summary", "#hotlines-bluf", "#emergency-faq-heading"],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Emergency Hotlines & Hospital Helplines in Feni",
+      itemListElement: hotlines.map((hotline, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: hotline.titleEn || hotline.titleBn,
+        description: hotline.descriptionEn || `${hotline.titleEn} - Hotline: ${hotline.phone}`,
+      })),
     },
     {
       "@context": "https://schema.org",
@@ -85,96 +155,110 @@ export default async function EnglishEmergencyHotlinesPage() {
       inLanguage: SITE_LOCALE_CONFIG.en.schemaInLanguage,
       mainEntity: EN_HOTLINE_FAQS.map((faq) => ({
         "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: { "@type": "Answer", text: faq.a },
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-background py-8 sm:py-12">
+    <div className="min-h-screen bg-background text-foreground">
       <JsonLd data={jsonLd} />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/en" },
-              { label: "Emergency", href: "/en/emergency" },
-              { label: "Emergency Hotlines" },
-            ]}
-          />
-          <InlineLanguageLink href="/emergency/hotlines" targetLocale="bn" />
-        </div>
-
-        <header className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-xs font-bold uppercase tracking-wider">
-            <PhoneForwarded className="h-3.5 w-3.5" />
-            <span>Verified Emergency Hotlines • Feni</span>
+      {/* Hero Header Section (matches BN layout) */}
+      <header className="relative overflow-hidden border-b border-border/40 bg-linear-to-b from-amber-500/5 via-background to-background py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/en" },
+                { label: "Emergency", href: "/en/emergency" },
+                { label: "Emergency Hotlines" },
+              ]}
+            />
+            <InlineLanguageLink href="/emergency/hotlines" targetLocale="bn" />
           </div>
-          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Emergency Hotlines, Hospitals &amp; Oxygen Support in Feni
-          </h1>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Direct 24/7 contact numbers for Feni Sadar Hospital, medical oxygen cylinder supply, Red Crescent blood center, fire service, and national helplines.
-          </p>
-        </header>
 
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-bold border border-amber-500/20 shadow-2xs">
+              <ShieldAlert className="h-3.5 w-3.5 animate-pulse text-amber-600" />
+              <span>24/7 Feni Emergency Helplines</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
+              Emergency Hotlines &amp; Helplines in <span className="text-amber-600 dark:text-amber-400">Feni</span>
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
+              One-tap direct calling to Feni Sadar Hospital ER, medical oxygen cylinder delivery, Fire Service, Police, and national health helplines.
+            </p>
+
+            {/* Direct Answer Capsule (BLUF) */}
+            <div
+              id="hotlines-bluf"
+              className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-left space-y-2.5 shadow-xs"
+            >
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                <PhoneCall className="h-3.5 w-3.5" />
+                <span>Quick Answer &amp; Verified Hotlines:</span>
+              </div>
+              <p id="hotlines-summary" className="text-xs sm:text-sm text-foreground leading-relaxed font-medium">
+                Looking for verified <strong>emergency hotlines in Feni</strong>? Dial <strong>999</strong> for national police and fire services, <strong>16263</strong> for free government telemedicine advice, <strong>0331-74011</strong> for 250-Bed Feni Sadar Hospital ER, and <strong>01815-998877</strong> for rapid medical oxygen cylinder delivery.
+              </p>
+            </div>
+
+            {/* Feature Badges */}
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <Building2 className="h-3.5 w-3.5 text-primary" />
+                Hospital Emergency Rooms
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <Wind className="h-3.5 w-3.5 text-cyan-600" />
+                Oxygen Cylinder Delivery
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <PhoneForwarded className="h-3.5 w-3.5 text-amber-600" />
+                100% Direct Calling
+              </span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Area (matches BN layout) */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-12 sm:space-y-16">
         <EmergencyTabsNav activeTab="hotlines" locale="en" />
 
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {hotlines.map((item) => {
-            const titleEn = item.titleEn || item.titleBn;
-            const catEn = item.category.replace("_", " ").toUpperCase();
-            const descEn = item.descriptionEn || item.descriptionBn || "24/7 Emergency Support";
-            const phoneDisplay = toAsciiDigits(item.phone);
-            const telHref =
-              item.phone.replace(/[^0-9]/g, "").length <= 5
-                ? `tel:${toAsciiDigits(item.phone).replace(/[^0-9]/g, "")}`
-                : `tel:${formatBdPhoneE164(item.phone)}`;
-
-            return (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-border/80 bg-card p-5 flex flex-col justify-between gap-4 shadow-xs"
-              >
-                <div className="space-y-2">
-                  <Badge variant="outline" className="text-xs font-semibold">
-                    <ShieldAlert className="h-3 w-3 mr-1 text-amber-600" />
-                    {catEn}
-                  </Badge>
-                  <h2 className="font-heading text-base font-bold text-foreground">{titleEn}</h2>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{descEn}</p>
-                </div>
-
-                <a
-                  href={telHref}
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition-colors"
-                >
-                  <PhoneCall className="h-3.5 w-3.5" />
-                  <span>Call: {phoneDisplay}</span>
-                </a>
-              </article>
-            );
-          })}
+        <section aria-labelledby="hotlines-directory-heading" className="space-y-4">
+          <div className="space-y-1">
+            <h2
+              id="hotlines-directory-heading"
+              className="text-xl sm:text-2xl font-bold font-heading text-foreground"
+            >
+              Emergency Hotlines &amp; Public Helplines in Feni
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Filter by category or search hospitals, oxygen suppliers, fire service, and police numbers.
+            </p>
+          </div>
+          <HotlineDirectory initialHotlines={hotlines} locale="en" />
         </section>
 
         <AdSenseUnit variant="banner" format="horizontal" />
 
-        <section className="rounded-3xl border border-border bg-muted/20 p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-amber-600" />
-            <h2 className="text-xl font-bold text-foreground">Hotline FAQs</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {EN_HOTLINE_FAQS.map((faq) => (
-              <div key={faq.q} className="rounded-2xl border border-border bg-card p-4 space-y-1.5">
-                <h3 className="font-bold text-sm text-foreground">{faq.q}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <EmergencyHubHowItWorks locale="en" />
+
+        <EmergencyFAQ
+          hotline={contactSettings.hotline}
+          items={EN_HOTLINE_FAQS}
+          title="Feni Emergency Hotlines & Helplines FAQs"
+          subtitle="Hospital ER numbers, oxygen cylinder delivery, Red Crescent blood bank, and national toll-free helplines."
+          badgeText="Hotline FAQ"
+          locale="en"
+        />
+
+        <CommunityNetworkCTA hotline={contactSettings.hotline} locale="en" />
       </div>
     </div>
   );

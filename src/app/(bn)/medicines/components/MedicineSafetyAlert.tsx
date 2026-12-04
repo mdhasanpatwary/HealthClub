@@ -7,6 +7,7 @@ interface MedicineSafetyAlertProps {
   otcStatus: string;
   pregnancyCategory: string;
   pregnancySafety: string;
+  locale?: "bn" | "en";
 }
 
 export function MedicineSafetyAlert({
@@ -15,7 +16,9 @@ export function MedicineSafetyAlert({
   otcStatus,
   pregnancyCategory,
   pregnancySafety,
+  locale = "bn",
 }: MedicineSafetyAlertProps) {
+  const isEn = locale === "en";
   return (
     <div className="space-y-4 my-6">
       {/* Primary Mandatory Medical Warning Banner */}
@@ -27,13 +30,21 @@ export function MedicineSafetyAlert({
           <div className="space-y-1.5 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-heading text-base sm:text-lg font-bold text-red-700 dark:text-red-400">
-                জরুরি স্বাস্থ্য ও প্রেসক্রিপশন সতর্কতা
+                {isEn
+                  ? "Urgent Health & Prescription Warning"
+                  : "জরুরি স্বাস্থ্য ও প্রেসক্রিপশন সতর্কতা"}
               </h3>
               <Badge
                 variant={prescriptionRequired ? "destructive" : "secondary"}
                 className="text-xs font-medium"
               >
-                {prescriptionRequired ? "প্রেসক্রিপশন অনলি (Rx)" : "ওটিসি (OTC)"}
+                {isEn
+                  ? prescriptionRequired
+                    ? "Prescription Only (Rx)"
+                    : "OTC / Physician Guidance"
+                  : prescriptionRequired
+                  ? "প্রেসক্রিপশন অনলি (Rx)"
+                  : "ওটিসি (OTC)"}
               </Badge>
             </div>
             <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
@@ -53,10 +64,12 @@ export function MedicineSafetyAlert({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
-                গর্ভাবস্থা ও স্তন্যদানকালীন নিরাপত্তা
+                {isEn
+                  ? "Pregnancy & Lactation Safety"
+                  : "গর্ভাবস্থা ও স্তন্যদানকালীন নিরাপত্তা"}
               </span>
               <Badge variant="outline" className="text-xs border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10">
-                FDA ক্যাটাগরি {pregnancyCategory}
+                {isEn ? `FDA Category ${pregnancyCategory}` : `FDA ক্যাটাগরি ${pregnancyCategory}`}
               </Badge>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">

@@ -16,8 +16,17 @@ export interface EnSymptomCardItem {
   blufAnswerEn?: string;
 }
 
+export function resolveSymptomBlufEn(item: SymptomItem): string {
+  const existing = item.blufAnswerEn?.trim();
+  if (existing) return existing;
+  if (item.possibleCausesEn && item.possibleCausesEn.length > 0) {
+    return `${item.titleEn}: common causes include ${item.possibleCausesEn.slice(0, 2).join(", ")}. Consult a ${item.specialtyNameEn} specialist for evaluation and treatment.`;
+  }
+  return `${item.titleEn}: check common medical causes, emergency red flags, recommended diagnostic tests, and when to consult a ${item.specialtyNameEn} specialist in Feni, Bangladesh.`;
+}
+
 export function toEnSymptomCardItem(item: SymptomItem): EnSymptomCardItem {
-  const rawBluf = item.blufAnswerEn;
+  const rawBluf = resolveSymptomBlufEn(item);
   return {
     id: item.id,
     slug: item.slug,
@@ -28,7 +37,7 @@ export function toEnSymptomCardItem(item: SymptomItem): EnSymptomCardItem {
     bodyPartCategory: item.bodyPartCategory,
     specialtyNameEn: item.specialtyNameEn,
     blufAnswerEn:
-      rawBluf && rawBluf.length > 180 ? `${rawBluf.slice(0, 177).trimEnd()}...` : rawBluf,
+      rawBluf.length > 180 ? `${rawBluf.slice(0, 177).trimEnd()}...` : rawBluf,
   };
 }
 

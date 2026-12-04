@@ -79,16 +79,74 @@ const SERVICES = [
   "জরুরি রোগী / অন্যান্য",
 ];
 
+const EN_COUNTRIES = [
+  { value: "Saudi Arabia 🇸🇦", label: "Saudi Arabia (🇸🇦)" },
+  { value: "UAE / Dubai 🇦🇪", label: "United Arab Emirates / Dubai (🇦🇪)" },
+  { value: "Qatar 🇶🇦", label: "Qatar (🇶🇦)" },
+  { value: "Oman 🇴🇲", label: "Oman (🇴🇲)" },
+  { value: "Kuwait 🇰🇼", label: "Kuwait (🇰🇼)" },
+  { value: "Bahrain 🇧🇭", label: "Bahrain (🇧🇭)" },
+  { value: "Malaysia 🇲🇾", label: "Malaysia (🇲🇾)" },
+  { value: "Singapore 🇸🇬", label: "Singapore (🇸🇬)" },
+  { value: "Italy 🇮🇹", label: "Italy (🇮🇹)" },
+  { value: "United Kingdom 🇬🇧", label: "United Kingdom (🇬🇧)" },
+  { value: "United States 🇺🇸", label: "United States (🇺🇸)" },
+  { value: "Other Country 🌍", label: "Other Country (🌍)" },
+];
+
+const EN_RELATIONS = [
+  "Father",
+  "Mother",
+  "Spouse",
+  "Child",
+  "Sibling",
+  "Grandparent",
+  "In-Laws",
+  "Other Relative",
+];
+
+const EN_AREAS = [
+  "Feni Sadar",
+  "Daganbhuiyan",
+  "Sonagazi",
+  "Chhagalnaiya",
+  "Parshuram",
+  "Fulgazi",
+  "Nearby Area",
+];
+
+const EN_SERVICES = [
+  "Medicine & General Health",
+  "Cardiology / Heart Care",
+  "Gynecology & Obstetrics",
+  "Diabetes & Endocrinology",
+  "Orthopedics & Bone Care",
+  "Pediatrics / Child Specialist",
+  "Kidney & Urology",
+  "Ophthalmology / Eye Care",
+  "ENT (Ear, Nose & Throat)",
+  "Ultrasound / CT / MRI Scan",
+  "Blood & Lab Tests (10-30% Discount)",
+  "Emergency / Other",
+];
+
 interface ProbashiConciergeFormProps {
   hotline: string;
+  locale?: "bn" | "en";
 }
 
-export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
+export function ProbashiConciergeForm({ hotline, locale = "bn" }: ProbashiConciergeFormProps) {
+  const isEn = locale === "en";
   const [submittedData, setSubmittedData] = useState<{
     probashiName: string;
     probashiWhatsApp: string;
     formattedMessage: string;
   } | null>(null);
+
+  const countriesList = isEn ? EN_COUNTRIES : COUNTRIES;
+  const relationsList = isEn ? EN_RELATIONS : RELATIONS;
+  const areasList = isEn ? EN_AREAS : AREAS;
+  const servicesList = isEn ? EN_SERVICES : SERVICES;
 
   const {
     register,
@@ -98,10 +156,10 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
   } = useForm<ProbashiFormValues>({
     resolver: zodResolver(probashiFormSchema),
     defaultValues: {
-      probashiCountry: "সৌদি আরব 🇸🇦",
-      patientRelation: "বাবা",
-      patientArea: "ফেনী সদর",
-      serviceType: "মেডিসিন ও সাধারণ স্বাস্থ্য",
+      probashiCountry: isEn ? "Saudi Arabia 🇸🇦" : "সৌদি আরব 🇸🇦",
+      patientRelation: isEn ? "Father" : "বাবা",
+      patientArea: isEn ? "Feni Sadar" : "ফেনী সদর",
+      serviceType: isEn ? "Medicine & General Health" : "মেডিসিন ও সাধারণ স্বাস্থ্য",
       preferredDoctor: "",
       medicalDetails: "",
     },
@@ -168,13 +226,25 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
         </div>
         <div className="space-y-2 max-w-md mx-auto">
           <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-            অনুরোধ সফলভাবে জমা হয়েছে
+            {isEn ? "Request Submitted Successfully" : "অনুরোধ সফলভাবে জমা হয়েছে"}
           </span>
           <h3 className="font-heading text-2xl font-bold text-secondary dark:text-white">
-            ধন্যবাদ, {submittedData.probashiName}!
+            {isEn ? `Thank you, ${submittedData.probashiName}!` : `ধন্যবাদ, ${submittedData.probashiName}!`}
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            আপনার পরিবারের সিরিয়াল ও ছাড়ের তথ্য হেলথ ক্লাব অ্যাডমিন প্যানেলে সফলভাবে পৌঁছেছে। আমাদের প্রতিনিধি অনতিবিলম্বে আপনার হোয়াটসঅ্যাপ নম্বরে (<span className="font-mono font-semibold text-foreground">{submittedData.probashiWhatsApp}</span>) যোগাযোগ করে সিরিয়াল নিশ্চিত করবেন।
+            {isEn ? (
+              <>
+                Your family&apos;s serial and discount request has reached our team. Our coordinator will message you shortly on WhatsApp (
+                <span className="font-mono font-semibold text-foreground">{submittedData.probashiWhatsApp}</span>
+                ) to confirm the appointment.
+              </>
+            ) : (
+              <>
+                আপনার পরিবারের সিরিয়াল ও ছাড়ের তথ্য হেলথ ক্লাব অ্যাডমিন প্যানেলে সফলভাবে পৌঁছেছে। আমাদের প্রতিনিধি অনতিবিলম্বে আপনার হোয়াটসঅ্যাপ নম্বরে (
+                <span className="font-mono font-semibold text-foreground">{submittedData.probashiWhatsApp}</span>
+                ) যোগাযোগ করে সিরিয়াল নিশ্চিত করবেন।
+              </>
+            )}
           </p>
         </div>
 
@@ -190,7 +260,7 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
             className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-2 px-6 py-6 rounded-2xl shadow-md text-sm"
           >
             <MessageCircle className="h-5 w-5 fill-current" />
-            <span>হোয়াটসঅ্যাপেও এখনই ওপেন করুন</span>
+            <span>{isEn ? "Open in WhatsApp Now" : "হোয়াটসঅ্যাপেও এখনই ওপেন করুন"}</span>
           </Button>
 
           <Button
@@ -199,7 +269,7 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
             onClick={() => setSubmittedData(null)}
             className="w-full sm:w-auto px-6 py-6 rounded-2xl text-sm"
           >
-            <span>নতুন আরেকটি অনুরোধ পাঠান</span>
+            <span>{isEn ? "Send Another Request" : "নতুন আরেকটি অনুরোধ পাঠান"}</span>
           </Button>
         </div>
       </div>
@@ -211,15 +281,20 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
       <div className="space-y-2 mb-6 border-b border-border/60 pb-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <span className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4" /> ফ্রি কনসিয়ার্জ সিরিয়াল রিকোয়েস্ট
+            <ShieldCheck className="h-4 w-4" />{" "}
+            {isEn ? "Free Concierge Serial Request" : "ফ্রি কনসিয়ার্জ সিরিয়াল রিকোয়েস্ট"}
           </span>
-          <span className="text-xs text-muted-foreground">গোপনীয়তা ও অগ্রাধিকার নিশ্চিত</span>
+          <span className="text-xs text-muted-foreground">
+            {isEn ? "Privacy & Priority Guaranteed" : "গোপনীয়তা ও অগ্রাধিকার নিশ্চিত"}
+          </span>
         </div>
         <h3 className="font-heading text-xl sm:text-2xl font-bold text-secondary dark:text-white">
-          প্রবাস থেকে পরিবারের তথ্য পাঠান
+          {isEn ? "Send Family Details from Abroad" : "প্রবাস থেকে পরিবারের তথ্য পাঠান"}
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground">
-          নিচের তথ্যগুলো পূরণ করে সাবমিট করুন। অ্যাডমিন প্যানেলে তথ্য পৌঁছানোর সাথে সাথে আমাদের টিম আপনার সাথে যোগাযোগ করবে।
+          {isEn
+            ? "Fill in the details below and submit. Our local Feni team will contact you promptly on WhatsApp."
+            : "নিচের তথ্যগুলো পূরণ করে সাবমিট করুন। অ্যাডমিন প্যানেলে তথ্য পৌঁছানোর সাথে সাথে আমাদের টিম আপনার সাথে যোগাযোগ করবে।"}
         </p>
       </div>
 
@@ -227,17 +302,17 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
         {/* Section 1: Expatriate Info */}
         <div className="space-y-4">
           <h4 className="text-xs font-bold text-foreground/80 uppercase tracking-wide border-l-2 border-primary pl-2">
-            ১. প্রবাসীর তথ্য (Sender Abroad)
+            {isEn ? "1. Expatriate Info (Sender Abroad)" : "১. প্রবাসীর তথ্য (Sender Abroad)"}
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="probashiName" className="text-xs font-semibold">
-                আপনার নাম <span className="text-destructive">*</span>
+                {isEn ? "Your Name" : "আপনার নাম"} <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="probashiName"
-                placeholder="যেমন: মোঃ জসিম উদ্দিন"
+                placeholder={isEn ? "e.g. Md. Jasim Uddin" : "যেমন: মোঃ জসিম উদ্দিন"}
                 {...register("probashiName")}
               />
               {errors.probashiName && (
@@ -247,14 +322,14 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
             <div className="space-y-1.5">
               <Label htmlFor="probashiCountry" className="text-xs font-semibold">
-                বর্তমান দেশ <span className="text-destructive">*</span>
+                {isEn ? "Current Country" : "বর্তমান দেশ"} <span className="text-destructive">*</span>
               </Label>
               <select
                 id="probashiCountry"
                 className="w-full h-9 rounded-md border border-input bg-background px-3 text-xs sm:text-sm shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 {...register("probashiCountry")}
               >
-                {COUNTRIES.map((c) => (
+                {countriesList.map((c) => (
                   <option key={c.value} value={c.value}>
                     {c.label}
                   </option>
@@ -267,11 +342,11 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
             <div className="space-y-1.5">
               <Label htmlFor="probashiWhatsApp" className="text-xs font-semibold">
-                আপনার হোয়াটসঅ্যাপ নম্বর <span className="text-destructive">*</span>
+                {isEn ? "Your WhatsApp Number" : "আপনার হোয়াটসঅ্যাপ নম্বর"} <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="probashiWhatsApp"
-                placeholder="কান্ট্রি কোড সহ (যেমন: +966...)"
+                placeholder={isEn ? "With country code (e.g. +966...)" : "কান্ট্রি কোড সহ (যেমন: +966...)"}
                 {...register("probashiWhatsApp")}
               />
               {errors.probashiWhatsApp && (
@@ -284,17 +359,17 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
         {/* Section 2: Patient Info */}
         <div className="space-y-4 pt-2">
           <h4 className="text-xs font-bold text-foreground/80 uppercase tracking-wide border-l-2 border-emerald-600 pl-2">
-            ২. রোগীর তথ্য (দেশে অবস্থানরত পরিবার)
+            {isEn ? "2. Patient Info (Family in Feni)" : "২. রোগীর তথ্য (দেশে অবস্থানরত পরিবার)"}
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="patientName" className="text-xs font-semibold">
-                রোগীর নাম <span className="text-destructive">*</span>
+                {isEn ? "Patient Name" : "রোগীর নাম"} <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="patientName"
-                placeholder="যেমন: রাশেদা বেগম"
+                placeholder={isEn ? "e.g. Rasheda Begum" : "যেমন: রাশেদা বেগম"}
                 {...register("patientName")}
               />
               {errors.patientName && (
@@ -304,14 +379,14 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
             <div className="space-y-1.5">
               <Label htmlFor="patientRelation" className="text-xs font-semibold">
-                রোগীর সাথে সম্পর্ক <span className="text-destructive">*</span>
+                {isEn ? "Relation to Patient" : "রোগীর সাথে সম্পর্ক"} <span className="text-destructive">*</span>
               </Label>
               <select
                 id="patientRelation"
                 className="w-full h-9 rounded-md border border-input bg-background px-3 text-xs sm:text-sm shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 {...register("patientRelation")}
               >
-                {RELATIONS.map((r) => (
+                {relationsList.map((r) => (
                   <option key={r} value={r}>
                     {r}
                   </option>
@@ -324,14 +399,14 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
             <div className="space-y-1.5">
               <Label htmlFor="patientArea" className="text-xs font-semibold">
-                রোগীর উপজেলা/এলাকা <span className="text-destructive">*</span>
+                {isEn ? "Patient Area / Upazila" : "রোগীর উপজেলা/এলাকা"} <span className="text-destructive">*</span>
               </Label>
               <select
                 id="patientArea"
                 className="w-full h-9 rounded-md border border-input bg-background px-3 text-xs sm:text-sm shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 {...register("patientArea")}
               >
-                {AREAS.map((a) => (
+                {areasList.map((a) => (
                   <option key={a} value={a}>
                     {a}
                   </option>
@@ -347,20 +422,20 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
         {/* Section 3: Medical Department & Doctor */}
         <div className="space-y-4 pt-2">
           <h4 className="text-xs font-bold text-foreground/80 uppercase tracking-wide border-l-2 border-sky-600 pl-2">
-            ৩. কাঙ্ক্ষিত বিভাগ ও ডাক্তারের তথ্য
+            {isEn ? "3. Department & Doctor Details" : "৩. কাঙ্ক্ষিত বিভাগ ও ডাক্তারের তথ্য"}
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="serviceType" className="text-xs font-semibold">
-                বিভাগ বা সেবার ধরন <span className="text-destructive">*</span>
+                {isEn ? "Department or Service Type" : "বিভাগ বা সেবার ধরন"} <span className="text-destructive">*</span>
               </Label>
               <select
                 id="serviceType"
                 className="w-full h-9 rounded-md border border-input bg-background px-3 text-xs sm:text-sm shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 {...register("serviceType")}
               >
-                {SERVICES.map((s) => (
+                {servicesList.map((s) => (
                   <option key={s} value={s}>
                     {s}
                   </option>
@@ -373,11 +448,11 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
             <div className="space-y-1.5">
               <Label htmlFor="preferredDoctor" className="text-xs font-semibold">
-                নির্দিষ্ট কোনো পছন্দের ডাক্তার (যদি থাকে)
+                {isEn ? "Preferred Doctor (Optional)" : "নির্দিষ্ট কোনো পছন্দের ডাক্তার (যদি থাকে)"}
               </Label>
               <Input
                 id="preferredDoctor"
-                placeholder="যেমন: ডা. রফিকুল ইসলাম (ঐচ্ছিক)"
+                placeholder={isEn ? "e.g. Dr. Rafiqul Islam (Optional)" : "যেমন: ডা. রফিকুল ইসলাম (ঐচ্ছিক)"}
                 {...register("preferredDoctor")}
               />
             </div>
@@ -385,12 +460,16 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
 
           <div className="space-y-1.5">
             <Label htmlFor="medicalDetails" className="text-xs font-semibold">
-              রোগের লক্ষণ বা শারীরিক সমস্যা (ঐচ্ছিক)
+              {isEn ? "Symptoms or Medical Notes (Optional)" : "রোগের লক্ষণ বা শারীরিক সমস্যা (ঐচ্ছিক)"}
             </Label>
             <Textarea
               id="medicalDetails"
               rows={2}
-              placeholder="কবে থেকে সমস্যা, আগে কোনো টেস্ট করা আছে কিনা বা বিশেষ কোনো নির্দেশনা থাকলে লিখুন..."
+              placeholder={
+                isEn
+                  ? "Describe symptoms, duration, any previous tests, or special instructions..."
+                  : "কবে থেকে সমস্যা, আগে কোনো টেস্ট করা আছে কিনা বা বিশেষ কোনো নির্দেশনা থাকলে লিখুন..."
+              }
               {...register("medicalDetails")}
             />
           </div>
@@ -406,12 +485,12 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>অনুরোধ জমা হচ্ছে...</span>
+                <span>{isEn ? "Submitting..." : "অনুরোধ জমা হচ্ছে..."}</span>
               </>
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                <span>অনুরোধ জমা দিন (Submit Request)</span>
+                <span>{isEn ? "Submit Request" : "অনুরোধ জমা দিন (Submit Request)"}</span>
               </>
             )}
           </Button>
@@ -421,21 +500,24 @@ export function ProbashiConciergeForm({ hotline }: ProbashiConciergeFormProps) {
             onClick={() => {
               openWhatsApp({
                 phone: hotline,
-                message:
-                  "আসসালামু আলাইকুম। আমি প্রবাস থেকে ফেনীতে আমার পরিবারের জন্য ডাক্তার সিরিয়াল ও পার্টনার ডায়াগনস্টিক্সে ছাড় সংক্রান্ত বিষয়ে কথা বলতে চাই।",
+                message: isEn
+                  ? "Hello Health Club Probashi Desk, I am living abroad and would like to arrange a doctor serial and partner diagnostic discount for my family in Feni."
+                  : "আসসালামু আলাইকুম। আমি প্রবাস থেকে ফেনীতে আমার পরিবারের জন্য ডাক্তার সিরিয়াল ও পার্টনার ডায়াগনস্টিক্সে ছাড় সংক্রান্ত বিষয়ে কথা বলতে চাই।",
               });
             }}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-colors cursor-pointer"
           >
             <MessageCircle className="h-4 w-4 text-emerald-600" />
-            <span>সরাসরি হোয়াটসঅ্যাপে কথা বলুন</span>
+            <span>{isEn ? "Chat Directly on WhatsApp" : "সরাসরি হোয়াটসঅ্যাপে কথা বলুন"}</span>
           </button>
         </div>
 
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground pt-1">
           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
           <span>
-            তথ্য সাবমিট করলে আমাদের অ্যাডমিন টিমের কাছে তাৎক্ষণিক নোটিফিকেশন পৌঁছে যাবে এবং তারা আপনাকে হোয়াটসঅ্যাপে নক করবে।
+            {isEn
+              ? "Once submitted, our local team receives an instant notification and will reach out to you via WhatsApp."
+              : "তথ্য সাবমিট করলে আমাদের অ্যাডমিন টিমের কাছে তাৎক্ষণিক নোটিফিকেশন পৌঁছে যাবে এবং তারা আপনাকে হোয়াটসঅ্যাপে নক করবে।"}
           </span>
         </div>
       </form>

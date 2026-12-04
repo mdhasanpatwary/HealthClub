@@ -17,6 +17,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
+import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
 import BloodDonorRegistrationForm from "./BloodDonorRegistrationForm";
 import { WhatsAppIcon } from "@/components/ui/SocialBrandIcons";
 import { SITE_URL, DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/siteConfig";
@@ -39,7 +40,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "স্বেচ্ছাসেবী রক্তদাতা নিবন্ধন ফরম | ফেনী ব্লাড ডোনার নেটওয়ার্ক",
     description: "ফেনী সদর ও সকল উপজেলার রক্তদাতাদের জন্য ১০০% ফ্রি ব্লাড ডোনার তালিকাভুক্তি পোর্টাল। A+, B+, AB+, O+ গ্রুপের স্বেচ্ছাসেবী রক্তদাতাদের ফোন নম্বর ও এলাকা যুক্ত করুন।",
-    alternates: buildCanonicalAlternates(canonicalUrl),
+    alternates: buildCanonicalAlternates(canonicalUrl, {
+      bnUrl: canonicalUrl,
+      enUrl: `${SITE_URL}/en/emergency/blood-donors/register`,
+    }),
     keywords: [
       "blood donor registration feni",
       "ফেনী রক্তদাতা নিবন্ধন",
@@ -84,24 +88,28 @@ export default async function BloodDonorRegistrationPage() {
       <JsonLd data={jsonLdData} />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-          <ol className="flex items-center gap-1.5 flex-wrap">
-            <li>
-              <Link prefetch={false} href="/" className="hover:text-primary transition-colors">হোম</Link>
-            </li>
-            <li>/</li>
-            <li>
-              <Link prefetch={false} href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
-            </li>
-            <li>/</li>
-            <li>
-              <Link prefetch={false} href="/emergency/blood-donors" className="hover:text-rose-600 transition-colors">রক্তদাতা ডিরেক্টরি</Link>
-            </li>
-            <li>/</li>
-            <li className="text-foreground font-semibold">রক্তদাতা নিবন্ধন</li>
-          </ol>
-        </nav>
+        {/* Breadcrumb Navigation + Language Switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+            <ol className="flex items-center gap-1.5 flex-wrap">
+              <li>
+                <Link prefetch={false} href="/" className="hover:text-primary transition-colors">হোম</Link>
+              </li>
+              <li>/</li>
+              <li>
+                <Link prefetch={false} href="/emergency" className="hover:text-primary transition-colors">জরুরি সেবা</Link>
+              </li>
+              <li>/</li>
+              <li>
+                <Link prefetch={false} href="/emergency/blood-donors" className="hover:text-rose-600 transition-colors">রক্তদাতা ডিরেক্টরি</Link>
+              </li>
+              <li>/</li>
+              <li className="text-foreground font-semibold">রক্তদাতা নিবন্ধন</li>
+            </ol>
+          </nav>
+
+          <InlineLanguageLink href="/en/emergency/blood-donors/register" targetLocale="en" />
+        </div>
 
         {/* Hero Section */}
         <div className="text-center space-y-3 sm:space-y-4 max-w-3xl mx-auto">

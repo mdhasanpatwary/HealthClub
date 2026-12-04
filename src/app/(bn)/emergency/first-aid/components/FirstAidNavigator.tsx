@@ -15,9 +15,11 @@ import { Search, X, ShieldAlert, HeartPulse, Flame, Skull, Bandage } from "lucid
 
 interface FirstAidNavigatorProps {
   initialProtocols: FirstAidProtocolItem[];
+  locale?: "bn" | "en";
 }
 
-export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) {
+export function FirstAidNavigator({ initialProtocols, locale = "bn" }: FirstAidNavigatorProps) {
+  const isEn = locale === "en";
   const [selectedCategory, setSelectedCategory] = useState<FirstAidCategoryType>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -88,15 +90,19 @@ export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) 
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="জরুরি দুর্ঘটনা বা আঘাত খুঁজুন (যেমন: সাপে কাটা, পোড়া, বিষক্রিয়া, সিপিআর, কুকুরে কামড়)..."
+            placeholder={
+              isEn
+                ? "Search emergencies or injuries (e.g. snakebite, burn, poisoning, CPR, dog bite)..."
+                : "জরুরি দুর্ঘটনা বা আঘাত খুঁজুন (যেমন: সাপে কাটা, পোড়া, বিষক্রিয়া, সিপিআর, কুকুরে কামড়)..."
+            }
             className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-            aria-label="জরুরি ফার্স্ট এইড প্রটোকল খুঁজুন"
+            aria-label={isEn ? "Search emergency first-aid protocols" : "জরুরি ফার্স্ট এইড প্রটোকল খুঁজুন"}
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
               className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5 rounded-md"
-              aria-label="অনুসন্ধান মুছুন"
+              aria-label={isEn ? "Clear search" : "অনুসন্ধান মুছুন"}
             >
               <X className="h-4 w-4" />
             </button>
@@ -118,7 +124,7 @@ export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) 
                 }`}
               >
                 {getCategoryIcon(cat.iconName)}
-                <span>{cat.labelBn}</span>
+                <span>{isEn ? cat.labelEn : cat.labelBn}</span>
               </button>
             );
           })}
@@ -128,14 +134,20 @@ export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) 
         <div className="text-xs text-muted-foreground flex items-center justify-between pt-1 border-t border-border/50">
           <span>
             {filteredProtocols.length === 0 ? (
-              <span className="text-rose-600 font-semibold">কোনো ফলাফল পাওয়া যায়নি</span>
+              <span className="text-rose-600 font-semibold">
+                {isEn ? "No results found" : "কোনো ফলাফল পাওয়া যায়নি"}
+              </span>
             ) : (
-              <span>মোট {filteredProtocols.length}টি জরুরি প্রটোকল প্রদর্শিত হচ্ছে</span>
+              <span>
+                {isEn
+                  ? `Showing ${filteredProtocols.length} emergency protocols`
+                  : `মোট ${filteredProtocols.length}টি জরুরি প্রটোকল প্রদর্শিত হচ্ছে`}
+              </span>
             )}
           </span>
           {searchQuery && (
             <span className="text-xs text-primary font-medium">
-              &ldquo;{searchQuery}&rdquo; এর ফলাফল
+              {isEn ? `Results for "${searchQuery}"` : `“${searchQuery}” এর ফলাফল`}
             </span>
           )}
         </div>
@@ -144,17 +156,21 @@ export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) 
       {/* Protocol Cards List */}
       <div id="protocol-quick-answers" className="space-y-6">
         {filteredProtocols.map((protocol) => (
-          <FirstAidProtocolCard key={protocol.id} protocol={protocol} />
+          <FirstAidProtocolCard key={protocol.id} protocol={protocol} locale={locale} />
         ))}
 
         {filteredProtocols.length === 0 && (
           <div className="text-center py-12 px-4 rounded-3xl border border-dashed border-border/80 bg-muted/20 space-y-3">
             <ShieldAlert className="h-8 w-8 mx-auto text-muted-foreground/60" />
             <h3 className="text-base font-bold text-foreground">
-              আপনার অনুসন্ধানের সাথে কোনো জরুরি প্রটোকল মিলছে না
+              {isEn
+                ? "No emergency protocol matched your search"
+                : "আপনার অনুসন্ধানের সাথে কোনো জরুরি প্রটোকল মিলছে না"}
             </h3>
             <p className="text-xs text-muted-foreground max-w-md mx-auto">
-              সঠিক শব্দ দিয়ে অনুসন্ধান করুন অথবা নিচের সরাসরি জরুরি হটলাইনে কল দিন।
+              {isEn
+                ? "Try another keyword or call the emergency hotlines directly."
+                : "সঠিক শব্দ দিয়ে অনুসন্ধান করুন অথবা নিচের সরাসরি জরুরি হটলাইনে কল দিন।"}
             </p>
             <button
               onClick={() => {
@@ -163,7 +179,7 @@ export function FirstAidNavigator({ initialProtocols }: FirstAidNavigatorProps) 
               }}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90 transition-all"
             >
-              সব প্রটোকল দেখুন
+              {isEn ? "Show All Protocols" : "সব প্রটোকল দেখুন"}
             </button>
           </div>
         )}

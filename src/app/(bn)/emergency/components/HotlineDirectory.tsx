@@ -6,21 +6,25 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ShieldAlert, PhoneCall, Search, Building2, Wind, Droplets, Siren } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { toAsciiDigits } from "@/lib/seo/bilingualProfileHelper";
+import { formatBdPhoneE164 } from "@/lib/siteConfig";
 
 interface HotlineDirectoryProps {
   initialHotlines?: EmergencyHotline[];
+  locale?: "bn" | "en";
 }
 
-const CATEGORY_MAP: Record<string, { labelBn: string; icon: typeof ShieldAlert }> = {
-  hospital: { labelBn: "হাসপাতাল", icon: Building2 },
-  oxygen: { labelBn: "অক্সিজেন সেবা", icon: Wind },
-  blood_bank: { labelBn: "রক্ত কেন্দ্র", icon: Droplets },
-  fire_service: { labelBn: "ফায়ার সার্ভিস", icon: Siren },
-  police: { labelBn: "পুলিশ / নিরাপত্তা", icon: ShieldAlert },
-  government: { labelBn: "সরকারি হেল্পলাইন", icon: ShieldAlert },
+const CATEGORY_MAP: Record<string, { labelBn: string; labelEn: string; icon: typeof ShieldAlert }> = {
+  hospital: { labelBn: "হাসপাতাল", labelEn: "Hospital", icon: Building2 },
+  oxygen: { labelBn: "অক্সিজেন সেবা", labelEn: "Oxygen Service", icon: Wind },
+  blood_bank: { labelBn: "রক্ত কেন্দ্র", labelEn: "Blood Bank", icon: Droplets },
+  fire_service: { labelBn: "ফায়ার সার্ভিস", labelEn: "Fire Service", icon: Siren },
+  police: { labelBn: "পুলিশ / নিরাপত্তা", labelEn: "Police / Security", icon: ShieldAlert },
+  government: { labelBn: "সরকারি হেল্পলাইন", labelEn: "Govt. Helpline", icon: ShieldAlert },
 };
 
-export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps) {
+export function HotlineDirectory({ initialHotlines = [], locale = "bn" }: HotlineDirectoryProps) {
+  const isEn = locale === "en";
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -43,7 +47,8 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
         (h.titleBn && h.titleBn.toLowerCase().includes(q)) ||
         (h.titleEn && h.titleEn.toLowerCase().includes(q)) ||
         (h.phone && h.phone.includes(q)) ||
-        (h.descriptionBn && h.descriptionBn.toLowerCase().includes(q));
+        (h.descriptionBn && h.descriptionBn.toLowerCase().includes(q)) ||
+        (h.descriptionEn && h.descriptionEn.toLowerCase().includes(q));
 
       return matchCat && matchSearch;
     });
@@ -53,20 +58,30 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
     <div className="space-y-4">
       {/* Screen Reader Live Announcement */}
       <div aria-live="polite" role="status" aria-atomic="true" className="sr-only">
-        {filteredHotlines.length}টি জরুরি হটলাইন নম্বর পাওয়া গেছে
+        {isEn
+          ? `${filteredHotlines.length} emergency hotlines found`
+          : `${filteredHotlines.length}টি জরুরি হটলাইন নম্বর পাওয়া গেছে`}
       </div>
 
       {/* Header Info Banner */}
       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 space-y-1">
         <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white flex items-center gap-2">
           <PhoneCall className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-          <span>ফেনীর জরুরি হটলাইন ও মেডিকেল হেল্পলাইন নম্বর</span>
-          <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 hidden sm:inline">
-            (Emergency Hotlines in Feni)
-          </span>
+          {isEn ? (
+            <span>Emergency Hotlines &amp; Medical Helplines in Feni</span>
+          ) : (
+            <>
+              <span>ফেনীর জরুরি হটলাইন ও মেডিকেল হেল্পলাইন নম্বর</span>
+              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 hidden sm:inline">
+                (Emergency Hotlines in Feni)
+              </span>
+            </>
+          )}
         </h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          হাসপাতাল জরুরি বিভাগ, অক্সিজেন সিলিন্ডার হোম ডেলিভারি, ফায়ার সার্ভিস, পুলিশ ও সরকারি স্বাস্থ্য বাতায়ন নম্বরে এক ক্লিকে সরাসরি কল করুন।
+          {isEn
+            ? "One-tap direct calling to hospital emergency rooms, oxygen cylinder delivery, fire service, police, and government health helplines."
+            : "হাসপাতাল জরুরি বিভাগ, অক্সিজেন সিলিন্ডার হোম ডেলিভারি, ফায়ার সার্ভিস, পুলিশ ও সরকারি স্বাস্থ্য বাতায়ন নম্বরে এক ক্লিকে সরাসরি কল করুন।"}
         </p>
       </div>
 
@@ -85,11 +100,11 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
                 : "bg-muted text-muted-foreground hover:text-foreground border border-border/50"
             }`}
           >
-            সব হটলাইন ({hotlinesList.length})
+            {isEn ? `All Hotlines (${hotlinesList.length})` : `সব হটলাইন (${hotlinesList.length})`}
           </button>
           {categories.map((cat) => {
             const catMeta = CATEGORY_MAP[cat];
-            const label = catMeta?.labelBn || cat.replace("_", " ");
+            const label = (isEn ? catMeta?.labelEn : catMeta?.labelBn) || cat.replace("_", " ");
             const isSelected = selectedCategory === cat;
             return (
               <button
@@ -114,8 +129,16 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            aria-label="হাসপাতাল, অক্সিজেন, ফায়ার সার্ভিস বা জরুরি নম্বর দিয়ে খুঁজুন"
-            placeholder="হাসপাতাল, অক্সিজেন, ফায়ার সার্ভিস বা জরুরি নম্বর দিয়ে খুঁজুন..."
+            aria-label={
+              isEn
+                ? "Search by hospital, oxygen, fire service, or phone number"
+                : "হাসপাতাল, অক্সিজেন, ফায়ার সার্ভিস বা জরুরি নম্বর দিয়ে খুঁজুন"
+            }
+            placeholder={
+              isEn
+                ? "Search by hospital, oxygen, fire service, or phone number..."
+                : "হাসপাতাল, অক্সিজেন, ফায়ার সার্ভিস বা জরুরি নম্বর দিয়ে খুঁজুন..."
+            }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9.5 h-10 bg-background text-sm rounded-xl border-border"
@@ -126,7 +149,9 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
       {/* Count Info */}
       <div className="flex items-center justify-between px-1">
         <p className="text-xs font-semibold text-muted-foreground">
-          মোট {filteredHotlines.length}টি জরুরি হেল্পলাইন নম্বর প্রদর্শিত
+          {isEn
+            ? `Showing ${filteredHotlines.length} emergency helpline numbers`
+            : `মোট ${filteredHotlines.length}টি জরুরি হেল্পলাইন নম্বর প্রদর্শিত`}
         </p>
       </div>
 
@@ -136,7 +161,18 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
           {filteredHotlines.map((hotline) => {
             const catMeta = CATEGORY_MAP[hotline.category];
             const CatIcon = catMeta?.icon || ShieldAlert;
-            const catLabel = catMeta?.labelBn || hotline.category.replace("_", " ");
+            const catLabel =
+              (isEn ? catMeta?.labelEn : catMeta?.labelBn) || hotline.category.replace("_", " ");
+            const title = isEn ? hotline.titleEn || hotline.titleBn : hotline.titleBn || hotline.titleEn;
+            const desc = isEn
+              ? hotline.descriptionEn || hotline.descriptionBn
+              : hotline.descriptionBn || hotline.descriptionEn;
+            const phoneDisplay = isEn ? toAsciiDigits(hotline.phone) : hotline.phone;
+            const telHref = isEn
+              ? hotline.phone.replace(/[^0-9]/g, "").length <= 5
+                ? `tel:${toAsciiDigits(hotline.phone).replace(/[^0-9]/g, "")}`
+                : `tel:${formatBdPhoneE164(hotline.phone)}`
+              : `tel:${hotline.phone}`;
 
             return (
               <Card
@@ -150,27 +186,27 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
                       <span>{catLabel}</span>
                     </div>
                     <h4 className="font-heading font-bold text-sm sm:text-base text-secondary dark:text-white">
-                      {hotline.titleBn || hotline.titleEn}
+                      {title}
                     </h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      {hotline.descriptionBn || hotline.descriptionEn}
+                      {desc}
                     </p>
                   </div>
 
                   <a
-                    href={`tel:${hotline.phone}`}
+                    href={telHref}
                     onClick={() => {
                       trackEvent("emergency_dial", {
                         service_type: "hotline",
-                        target_name: hotline.titleBn || hotline.titleEn,
+                        target_name: title,
                         phone: hotline.phone,
                       });
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-[0.98]"
-                    aria-label={`কল করুন: ${hotline.titleBn || hotline.titleEn} (${hotline.phone})`}
+                    aria-label={isEn ? `Call: ${title} (${phoneDisplay})` : `কল করুন: ${title} (${phoneDisplay})`}
                   >
                     <PhoneCall className="h-4 w-4" />
-                    <span>কল করুন: {hotline.phone}</span>
+                    <span>{isEn ? `Call: ${phoneDisplay}` : `কল করুন: ${hotline.phone}`}</span>
                   </a>
                 </CardContent>
               </Card>
@@ -181,7 +217,9 @@ export function HotlineDirectory({ initialHotlines = [] }: HotlineDirectoryProps
         <div className="p-8 text-center bg-muted/40 rounded-2xl border border-dashed border-border space-y-2">
           <PhoneCall className="h-8 w-8 text-muted-foreground mx-auto" />
           <p className="text-sm font-semibold text-muted-foreground">
-            আপনার অনুসন্ধানের সাথে মিলে এমন কোনো হটলাইন নম্বর পাওয়া যায়নি।
+            {isEn
+              ? "No emergency hotlines matched your search."
+              : "আপনার অনুসন্ধানের সাথে মিলে এমন কোনো হটলাইন নম্বর পাওয়া যায়নি।"}
           </p>
         </div>
       )}

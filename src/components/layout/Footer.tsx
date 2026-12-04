@@ -102,7 +102,7 @@ const FOOTER_CATEGORIES_EN: FooterCategory[] = [
       { href: "/en/emergency/ambulances", label: "24/7 Ambulance Service" },
       { href: "/en/emergency/first-aid", label: "Emergency First Aid" },
       { href: "/en/emergency/hotlines", label: "Emergency Medical Hotlines" },
-      { href: "/emergency/blood-donors/register", label: "Register as Blood Donor" },
+      { href: "/en/emergency/blood-donors/register", label: "Register as Blood Donor" },
     ],
   },
   {

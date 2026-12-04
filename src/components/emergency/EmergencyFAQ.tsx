@@ -15,6 +15,7 @@ interface EmergencyFAQProps {
   title?: string;
   subtitle?: string;
   badgeText?: string;
+  locale?: "bn" | "en";
 }
 
 export default function EmergencyFAQ({
@@ -23,13 +24,15 @@ export default function EmergencyFAQ({
   title = "ফেনী রক্তদাতা, অ্যাম্বুলেন্স ও জরুরি স্বাস্থ্য সেবা সম্পর্কিত প্রশ্নোত্তর",
   subtitle = "ফেনীতে রক্তদাতা সন্ধান, ব্লাড ব্যাংক কন্টাক্ট নম্বর, অ্যাম্বুলেন্স সেবা, অক্সিজেন সিলিন্ডার ও জরুরি মেডিকেল হটলাইন সম্পর্কিত তথ্যাবলি।",
   badgeText = "সাধারণ জরুরি জিজ্ঞাসা (FAQ)",
+  locale = "bn",
 }: EmergencyFAQProps) {
+  const isEn = locale === "en";
   const [openIndex, setOpenIndex] = useState<number | null>(0); // First FAQ open by default
 
   const rawHotline = (hotline || process.env.NEXT_PUBLIC_HOTLINE_PHONE || "01886763849").replace(/[^0-9]/g, "");
   const normalizedHotline = rawHotline.replace(/^(880|88|0)/, "");
   const hotlineTel = `+880${normalizedHotline}`;
-  const hotlineDisplay = toBanglaNums(`+880 ${normalizedHotline}`);
+  const hotlineDisplay = isEn ? `+880 ${normalizedHotline}` : toBanglaNums(`+880 ${normalizedHotline}`);
 
   const defaultFaqs: FAQItem[] = [
     {
@@ -136,10 +139,14 @@ export default function EmergencyFAQ({
       <div className="rounded-2xl border border-border/70 bg-muted/30 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
         <div>
           <h4 className="text-xs sm:text-sm font-bold text-foreground">
-            জরুরি কোনো তথ্য জানতে বা সহায়তা প্রয়োজন?
+            {isEn
+              ? "Need urgent information or assistance?"
+              : "জরুরি কোনো তথ্য জানতে বা সহায়তা প্রয়োজন?"}
           </h4>
           <p className="text-[11px] sm:text-xs text-muted-foreground">
-            হেলথ ক্লাবের সেন্ট্রাল হেল্পলাইনে সার্বক্ষণিক কল করতে পারেন।
+            {isEn
+              ? "You can call Health Club's central helpline 24/7."
+              : "হেলথ ক্লাবের সেন্ট্রাল হেল্পলাইনে সার্বক্ষণিক কল করতে পারেন।"}
           </p>
         </div>
         <a

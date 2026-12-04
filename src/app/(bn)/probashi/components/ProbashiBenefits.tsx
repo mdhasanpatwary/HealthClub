@@ -1,7 +1,53 @@
 import { ShieldCheck, BadgePercent, Users, PhoneCall, FileText, CheckCircle2 } from "lucide-react";
 
-export function ProbashiBenefits() {
-  const benefits = [
+export function ProbashiBenefits({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const benefits = isEn
+    ? [
+        {
+          title: "Broker-Free Official Chamber Serial",
+          description:
+            "Official serial booking at top specialist chambers in Feni Sadar with transparent doctor fees and zero hidden commissions or middlemen.",
+          icon: ShieldCheck,
+          color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
+        },
+        {
+          title: "10-30% Member Discount (Feni Sadar Partners)",
+          description:
+            "Guaranteed 10-30% member savings on pathology, biochemistry, X-Ray, USG, and diagnostic tests at contracted partner centers in Feni Sadar.",
+          icon: BadgePercent,
+          color: "text-primary bg-primary/10 border-primary/20",
+        },
+        {
+          title: "Priority Desk for Elderly Parents",
+          description:
+            "Dedicated coordination at partner desks so senior citizens visiting alone face shorter queues and smoother test completion.",
+          icon: Users,
+          color: "text-sky-600 bg-sky-500/10 border-sky-500/20",
+        },
+        {
+          title: "24/7 Emergency Blood & Ambulance Desk",
+          description:
+            "Rapid coordination with Feni's verified blood donor directory and 24/7 ambulance network during sudden family medical emergencies.",
+          icon: PhoneCall,
+          color: "text-rose-600 bg-rose-500/10 border-rose-500/20",
+        },
+        {
+          title: "Reports & Prescription Summary Abroad",
+          description:
+            "Photos and summaries of doctor prescriptions and diagnostic lab reports are sent directly to your WhatsApp so you can track recovery.",
+          icon: FileText,
+          color: "text-amber-600 bg-amber-500/10 border-amber-500/20",
+        },
+        {
+          title: "Specialist Doctor Selection Guidance",
+          description:
+            "Unbiased clinical guidance to help match symptoms with the right specialist (Medicine, Cardiology, Gynecology, or Orthopedics).",
+          icon: CheckCircle2,
+          color: "text-indigo-600 bg-indigo-500/10 border-indigo-500/20",
+        },
+      ]
+    : [
     {
       title: "দালালমুক্ত অফিসিয়াল চেম্বার সিরিয়াল",
       description:
@@ -51,13 +97,17 @@ export function ProbashiBenefits() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="inline-block text-xs font-bold text-emerald-600 tracking-widest uppercase bg-emerald-500/10 px-3.5 py-1 rounded-full border border-emerald-500/20 mb-2 sm:mb-2.5">
-            প্রবাসী প্রিভিলেজ ও সুবিধা
+            {isEn ? "Probashi Privileges & Benefits" : "প্রবাসী প্রিভিলেজ ও সুবিধা"}
           </span>
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-secondary dark:text-white">
-            কেন প্রবাসীরা হেলথ ক্লাবের ওপর আস্থা রাখেন?
+            {isEn
+              ? "Why Expatriates Trust Health Club"
+              : "কেন প্রবাসীরা হেলথ ক্লাবের ওপর আস্থা রাখেন?"}
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            দূরত্ব যাতে চিকিৎসার প্রতিবন্ধকতা না হয় — আপনার পরিবারের পাশে একজন বিশ্বস্ত স্বাস্থ্য সহযোগীর মতো হেলথ ক্লাব দায়িত্ব পালন করে।
+            {isEn
+              ? "So distance never becomes a barrier to healthcare — Health Club serves as a trusted health companion for your family in Feni."
+              : "দূরত্ব যাতে চিকিৎসার প্রতিবন্ধকতা না হয় — আপনার পরিবারের পাশে একজন বিশ্বস্ত স্বাস্থ্য সহযোগীর মতো হেলথ ক্লাব দায়িত্ব পালন করে।"}
           </p>
         </div>
 

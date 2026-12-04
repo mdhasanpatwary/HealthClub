@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ShieldCheck, Calendar, ArrowRight, Stethoscope } from "lucide-react";
+import {
+  Clock,
+  User,
+  Calendar,
+  ChevronLeft,
+  CheckCircle2,
+  Stethoscope,
+  ArrowRight,
+  Sparkles,
+  BookOpen,
+} from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
+import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
+import { ArticleReactions } from "@/components/health-tips/ArticleReactions";
+import { MedicalDisclaimer } from "@/app/(bn)/health-tips/components/MedicalDisclaimer";
 import { isMalformedSlug } from "@/lib/slugValidation";
 import {
   getHealthTipBySlugAction,
   getAllHealthTipsAction,
+  getArticleReactionsAction,
 } from "@/app/actions/healthTipsAdminActions";
 import { HEALTH_TIPS_ARTICLES } from "@/data/healthTipsData";
 import { SITE_URL, SITE_LOCALE_CONFIG } from "@/lib/siteConfig";
@@ -91,103 +108,252 @@ export default async function EnglishHealthTipDetailPage({ params }: EnHealthTip
   const { slug } = await params;
   if (isMalformedSlug(slug)) notFound();
 
-  const article = await getHealthTipBySlugAction(slug);
+  const [article, allArticles, reactionStats] = await Promise.all([
+    getHealthTipBySlugAction(slug),
+    getAllHealthTipsAction(),
+    getArticleReactionsAction(slug),
+  ]);
   if (!article || !hasFullEnglishHealthTip(article)) notFound();
 
   const enUrl = `${SITE_URL}/en/health-tips/${article.slug}`;
   const isoDate = getArticleIsoDate(article.publishedDate);
+  const wordCount = article.contentEn.join(" ").split(/\s+/).filter(Boolean).length;
+  const readMinutes = Math.max(2, Math.ceil(wordCount / 180));
+  const keyTakeaways = article.keyTakeawaysEn || [];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    headline: article.titleEn,
-    description: article.excerptEn,
-    url: enUrl,
-    inLanguage: SITE_LOCALE_CONFIG.en.schemaInLanguage,
-    datePublished: isoDate,
-    dateModified: isoDate,
-    reviewedBy: {
-      "@type": "Organization",
-      name: "Health Club Editorial Team",
-      url: `${SITE_URL}/en/about-us`,
+  const relatedArticles = allArticles
+    .filter(
+      (a) =>
+        a.slug !== article.slug &&
+        a.category === article.category &&
+        hasFullEnglishHealthTip(a)
+    )
+    .slice(0, 2);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` },
+        { "@type": "ListItem", position: 2, name: "Health Tips", item: `${SITE_URL}/en/health-tips` },
+        { "@type": "ListItem", position: 3, name: article.titleEn, item: enUrl },
+      ],
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      headline: article.titleEn,
+      description: article.excerptEn,
+      url: enUrl,
+      inLanguage: SITE_LOCALE_CONFIG.en.schemaInLanguage,
+      datePublished: isoDate,
+      dateModified: isoDate,
+      reviewedBy: {
+        "@type": "Organization",
+        name: "Health Club Editorial Team",
+        url: `${SITE_URL}/en/about-us`,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Health Club",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/member-card-logo.webp`,
+        },
+      },
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-background py-8 sm:py-12">
+    <div className="bg-background min-h-screen pb-16">
       <JsonLd data={jsonLd} />
+      <ContentEngagementTracker
+        contentType="health_tip"
+        slug={article.slug}
+        title={article.titleEn}
+        category={article.category}
+      />
 
-      <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/en" },
-              { label: "Health Tips", href: "/en/health-tips" },
-              { label: article.titleEn },
-            ]}
-          />
-          <InlineLanguageLink href={`/health-tips/${article.slug}`} targetLocale="bn" />
-        </div>
+      {/* Header Container (matches BN layout) */}
+      <div className="border-b border-border/60 bg-muted/20 py-6 sm:py-10">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/en" },
+                { label: "Health Tips", href: "/en/health-tips" },
+                { label: article.titleEn },
+              ]}
+            />
+            <InlineLanguageLink href={`/health-tips/${article.slug}`} targetLocale="bn" />
+          </div>
 
-        <header className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <Badge className="bg-primary/10 text-primary border border-primary/20">
+          <Link
+            prefetch={false}
+            href="/en/health-tips"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            <span>Back to all health tips</span>
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Badge className="bg-primary text-white font-bold text-xs">
               {article.categoryNameEn || article.category}
             </Badge>
-            <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5 text-primary" />
-              {isoDate.slice(0, 10)}
-            </span>
+            <div className="flex items-center gap-1 text-xs text-muted-foreground font-medium">
+              <Clock className="h-3.5 w-3.5" />
+              <span>{readMinutes} min read</span>
+            </div>
+            <div className="flex items-center gap-1 text-xs text-muted-foreground font-medium">
+              <Calendar className="h-3.5 w-3.5" />
+              <span>{isoDate.slice(0, 10)}</span>
+            </div>
           </div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-foreground leading-tight">
+
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-secondary dark:text-white leading-tight">
             {article.titleEn}
           </h1>
-          <p className="text-base text-muted-foreground leading-relaxed">{article.excerptEn}</p>
-        </header>
 
-        <section className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-foreground/90 leading-relaxed">
-          {article.contentEn.map((para, idx) => (
-            <p key={idx}>{para}</p>
+          <div className="flex items-center gap-3 pt-2">
+            <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">
+              <User className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-foreground">
+                {article.authorEn || "Health Club Editorial Team"}
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Medically Reviewed &amp; Published by Health Club
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content Area (matches BN layout) */}
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {article.coverImage && (
+          <div className="relative aspect-16/9 w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-muted shadow-xs">
+            <Image
+              src={article.coverImage}
+              alt={article.titleEn}
+              fill
+              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              quality={70}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 896px"
+              className="object-cover"
+            />
+          </div>
+        )}
+
+        {/* Key Takeaways Box */}
+        {keyTakeaways.length > 0 && (
+          <div className="p-5 sm:p-6 rounded-3xl bg-primary/5 border border-primary/20 space-y-3">
+            <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base font-heading">
+              <Sparkles className="h-4 w-4" />
+              <span>Key Clinical Takeaways</span>
+            </div>
+            <ul className="space-y-2 text-xs sm:text-sm text-foreground/90">
+              {keyTakeaways.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Article Body */}
+        <article className="prose prose-slate dark:prose-invert max-w-none space-y-6 text-sm sm:text-base leading-relaxed text-secondary/90 dark:text-slate-200">
+          {article.contentEn.map((block, idx) => (
+            <div
+              key={idx}
+              className="p-5 sm:p-6 rounded-2xl bg-card border border-border/70 shadow-xs space-y-2 whitespace-pre-line"
+            >
+              {block}
+            </div>
           ))}
-        </section>
+        </article>
+
+        {/* Reader Feedback Reactions */}
+        <ArticleReactions
+          slug={article.slug}
+          initialHelpful={reactionStats.helpful}
+          initialNotHelpful={reactionStats.notHelpful}
+        />
+
+        {/* Related Health Guides */}
+        {relatedArticles.length > 0 && (
+          <div className="space-y-4 pt-4 border-t border-border/80">
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-primary" />
+              <h3 className="font-heading font-bold text-base sm:text-lg text-foreground">
+                Related Health Guides
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {relatedArticles.map((rel) => (
+                <Card
+                  key={rel.slug}
+                  className="border border-border/80 bg-card hover:border-primary/40 transition-all rounded-2xl group"
+                >
+                  <CardContent className="p-4 space-y-2.5">
+                    <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-[10px]">
+                      {rel.categoryNameEn || rel.category}
+                    </Badge>
+                    <Link prefetch={false} href={`/en/health-tips/${rel.slug}`}>
+                      <h4 className="font-heading font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                        {rel.titleEn}
+                      </h4>
+                    </Link>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2">
+                      {rel.excerptEn}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
 
         <AdSenseUnit variant="banner" format="horizontal" />
 
-        <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-              <Stethoscope className="h-4 w-4" />
-              <span>Consult a Specialist in Feni</span>
+        {/* Specialist Doctor Call to Action */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-primary/5 to-transparent border border-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div className="h-12 w-12 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0 shadow-md">
+              <Stethoscope className="h-6 w-6" />
             </div>
-            <p className="text-sm text-muted-foreground">
-              Find verified doctors and get 10-30% member discounts on prescribed lab tests in Feni Sadar.
-            </p>
+            <div className="space-y-1">
+              <h4 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white">
+                Book a Specialist Doctor Consultation
+              </h4>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Browse verified specialist doctor chamber schedules in Feni and enjoy 10–30% member discounts at partner facilities in Feni Sadar.
+              </p>
+            </div>
           </div>
           <Link
-            href="/en/consultants"
             prefetch={false}
-            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors"
+            href="/en/consultants"
+            className={buttonVariants({
+              className: "shrink-0 w-full sm:w-auto font-bold cursor-pointer",
+            })}
           >
             <span>Find Doctors</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
-        </section>
+        </div>
 
-        <footer className="pt-4 border-t border-border/80 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-primary" />
-            <span>
-              Medically Reviewed by{" "}
-              <Link href="/en/about-us" prefetch={false} className="font-bold text-foreground underline">
-                Health Club Editorial Team
-              </Link>
-            </span>
-          </span>
-          <Link href="/en/editorial-policy" prefetch={false} className="hover:underline text-primary font-semibold">
-            Editorial Policy
-          </Link>
-        </footer>
-      </article>
+        <MedicalDisclaimer locale="en" />
+      </div>
     </div>
   );
 }

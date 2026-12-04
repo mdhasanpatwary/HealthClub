@@ -9,14 +9,21 @@ import {
   PhoneForwarded,
   ArrowRight,
   HeartPulse,
-  HelpCircle,
+  HeartHandshake,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { EmergencyTabsNav } from "@/app/(bn)/emergency/components/EmergencyTabsNav";
+import { InstantEmergencyDial } from "@/app/(bn)/emergency/components/InstantEmergencyDial";
+import { EmergencyHubHowItWorks } from "@/app/(bn)/emergency/components/EmergencyHubHowItWorks";
+import EmergencyGuide from "@/components/emergency/EmergencyGuide";
+import EmergencyProtocol from "@/components/emergency/EmergencyProtocol";
+import EmergencyFAQ, { FAQItem } from "@/components/emergency/EmergencyFAQ";
+import CommunityNetworkCTA from "@/components/common/CommunityNetworkCTA";
 import { getEmergencyDataAction } from "@/app/actions/emergencyAdminActions";
+import { getCachedContactSettings } from "@/app/actions/systemSettingsActions";
 import {
   SITE_URL,
   SITE_LOCALE_CONFIG,
@@ -59,23 +66,39 @@ export const metadata: Metadata = {
   },
 };
 
-const EN_EMERGENCY_FAQS = [
+const EN_EMERGENCY_FAQS: FAQItem[] = [
   {
-    q: "How do I find an ICU or AC ambulance in Feni at night?",
-    a: "Open our 24/7 Ambulance Directory to call verified AC, Non-AC, ICU, and freezer ambulance drivers directly in Feni Sadar and along the Dhaka-Chattogram highway.",
+    question: "How do I find an urgent blood donor or blood bank in Feni?",
+    answer:
+      "Go to the Blood Donors directory, select your required blood group (A+, B+, O+, AB-, etc.) and upazila, and tap 'Call Now' or 'WhatsApp' to contact verified donors directly. You can also call Feni Red Crescent Blood Center at 01819-887766.",
   },
   {
-    q: "How can I contact voluntary blood donors in Feni?",
-    a: "Use our Blood Donors Directory to find verified donors by blood group (A+, B+, O+, AB+, and Rh-negative) and upazila with one-tap calling.",
+    question: "How do I book a 24/7 ICU or AC ambulance in Feni?",
+    answer:
+      "Open the 24/7 Ambulance Directory to call verified AC, Non-AC, ICU ventilator, and freezer ambulance drivers directly in Feni Sadar and along the Dhaka-Chattogram highway.",
   },
   {
-    q: "What is the Feni General Hospital emergency hotline?",
-    a: "The 250-Bed General Hospital Feni emergency department operates 24/7 at 0331-74011. National emergency service 999 and health helpline 16263 are also available toll-free.",
+    question: "How can I get 24/7 emergency medical oxygen cylinders in Feni?",
+    answer:
+      "Call the Feni Emergency Oxygen Cylinder helpline (01815-998877) for instant refilling, flow-meter setup, and rapid home delivery across Feni town and nearby upazilas.",
+  },
+  {
+    question: "What is the Feni Sadar Hospital emergency hotline and national health helpline?",
+    answer:
+      "The 250-Bed General Hospital Feni emergency department operates 24/7 at 0331-74011. National emergency service 999 and government telemedicine helpline 16263 are also available toll-free 24/7.",
+  },
+  {
+    question: "Does Health Club charge any fee to use the emergency directory?",
+    answer:
+      "No. Health Club's emergency directory is 100% free and public—connect directly with donors, ambulance drivers, oxygen suppliers, and hospitals with zero brokerage fees.",
   },
 ];
 
 export default async function EnglishEmergencyHubPage() {
-  const { bloodDonors, ambulances, hotlines } = await getEmergencyDataAction();
+  const [{ bloodDonors, ambulances, hotlines }, contactSettings] = await Promise.all([
+    getEmergencyDataAction(),
+    getCachedContactSettings(),
+  ]);
   const donorCount = bloodDonors.filter((d) => d.status !== "pending").length;
   const ambulanceCount = ambulances.filter((a) => a.status !== "pending").length;
   const hotlineCount = hotlines.length;
@@ -108,143 +131,197 @@ export default async function EnglishEmergencyHubPage() {
       inLanguage: SITE_LOCALE_CONFIG.en.schemaInLanguage,
       mainEntity: EN_EMERGENCY_FAQS.map((faq) => ({
         "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: { "@type": "Answer", text: faq.a },
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
   ];
 
-  const hubs = [
-    {
-      title: "Voluntary Blood Donors",
-      count: `${donorCount}+ Verified Donors`,
-      desc: "Direct phone & WhatsApp contacts for A+, B+, O+, AB+ and rare negative blood groups across Feni.",
-      href: "/en/emergency/blood-donors",
-      icon: Heart,
-      color: "text-rose-600 bg-rose-500/10 border-rose-500/20",
-    },
-    {
-      title: "24/7 Ambulance Service",
-      count: `${ambulanceCount}+ Ambulances`,
-      desc: "AC, Non-AC, ICU ventilator & freezer ambulances for Feni Sadar and Dhaka-Chattogram transfers.",
-      href: "/en/emergency/ambulances",
-      icon: Truck,
-      color: "text-primary bg-primary/10 border-primary/20",
-    },
-    {
-      title: "Emergency Hotlines & Oxygen",
-      count: `${hotlineCount}+ Verified Numbers`,
-      desc: "Feni Sadar Hospital 24/7 emergency, medical oxygen cylinders, Red Crescent & 999.",
-      href: "/en/emergency/hotlines",
-      icon: PhoneForwarded,
-      color: "text-amber-600 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      title: "First Aid & Triage Guides",
-      count: "Clinical Protocols",
-      desc: "Step-by-step emergency response for chest pain, stroke, snakebite, burns, and choking.",
-      href: "/en/emergency/first-aid",
-      icon: HeartPulse,
-      color: "text-emerald-600 bg-emerald-500/10 border-emerald-500/20",
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-background py-8 sm:py-12">
+    <div className="min-h-screen bg-background text-foreground">
       <JsonLd data={jsonLd} />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/en" },
-              { label: "Emergency Services" },
-            ]}
-          />
-          <InlineLanguageLink href="/emergency" targetLocale="bn" />
+      {/* Hero Header Section (matches BN layout) */}
+      <header className="relative overflow-hidden border-b border-border/40 bg-linear-to-b from-primary/5 via-background to-background py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/en" },
+                { label: "Emergency Services" },
+              ]}
+            />
+            <InlineLanguageLink href="/emergency" targetLocale="bn" />
+          </div>
+
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-bold border border-rose-500/20 shadow-2xs">
+              <Siren className="h-3.5 w-3.5 animate-pulse text-rose-600" />
+              <span>24/7 Feni Emergency Healthcare Support</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-heading">
+              Feni 24/7 Emergency Services, Ambulances &amp; Blood Donors
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
+              Instant direct access to verified voluntary blood donors, 24/7 ICU &amp; AC ambulances, medical oxygen cylinders, and hospital emergency hotlines across Feni.
+            </p>
+
+            {/* Quick Highlight Feature Badges */}
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                Verified Blood Donors
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <PhoneCall className="h-3.5 w-3.5 text-rose-600" />
+                24/7 Direct Call
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-card border border-border/70 shadow-2xs">
+                <HeartHandshake className="h-3.5 w-3.5 text-amber-600" />
+                100% Broker-Free
+              </span>
+            </div>
+          </div>
         </div>
+      </header>
 
-        <header className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 text-xs font-bold uppercase tracking-wider">
-            <Siren className="h-3.5 w-3.5 animate-pulse" />
-            <span>24/7 Emergency Healthcare Directory • Feni</span>
-          </div>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-            Feni 24/7 Emergency Services, Ambulances &amp; Blood Donors
-          </h1>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Instant access to verified Feni ambulances, voluntary blood donors, oxygen cylinder home delivery, and hospital emergency hotlines — completely free public directory.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a
-              href="tel:999"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition-colors"
-            >
-              <PhoneCall className="h-4 w-4" />
-              <span>National Emergency: 999</span>
-            </a>
-            <a
-              href="tel:033174011"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-foreground font-bold text-sm transition-colors"
-            >
-              <ShieldCheck className="h-4 w-4 text-primary" />
-              <span>Feni Sadar Hospital: 0331-74011</span>
-            </a>
-          </div>
-        </header>
-
+      {/* Main Content Area (matches BN layout) */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-10 sm:space-y-14">
         <EmergencyTabsNav activeTab="overview" locale="en" />
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {hubs.map((hub) => {
-            const Icon = hub.icon;
-            return (
-              <Link
-                key={hub.href}
-                href={hub.href}
-                prefetch={false}
-                className="group rounded-3xl border border-border/80 bg-card hover:border-primary/40 p-6 flex flex-col justify-between gap-4 transition-all shadow-xs"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className={`h-11 w-11 rounded-2xl border flex items-center justify-center ${hub.color}`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
-                      {hub.count}
-                    </span>
-                  </div>
-                  <h2 className="font-heading text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {hub.title}
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{hub.desc}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  <span>Open Directory</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        {/* 4 Quick Action Pathway Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <Link
+            href="/en/emergency/blood-donors"
+            prefetch={false}
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-rose-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                  <Heart className="h-5 w-5 fill-rose-500/20" />
                 </span>
-              </Link>
-            );
-          })}
-        </section>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600">
+                  {donorCount} Donors
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-base text-foreground group-hover:text-rose-600 transition-colors">
+                Voluntary Blood Donors
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Direct phone &amp; WhatsApp contacts across 8 blood groups and all 6 upazilas of Feni.
+              </p>
+            </div>
+            <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-rose-600">
+              <span>View Blood Donors</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/en/emergency/ambulances"
+            prefetch={false}
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-primary/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-xl bg-primary/10 text-primary">
+                  <Truck className="h-5 w-5" />
+                </span>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                  {ambulanceCount} Ambulances
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-base text-foreground group-hover:text-primary transition-colors">
+                24/7 Ambulance Fleet
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Direct driver &amp; dispatch numbers for ICU, AC, Non-AC, and freezing ambulances.
+              </p>
+            </div>
+            <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-primary">
+              <span>Open Ambulance Directory</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/en/emergency/hotlines"
+            prefetch={false}
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-amber-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <PhoneForwarded className="h-5 w-5" />
+                </span>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600">
+                  {hotlineCount} Hotlines
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-base text-foreground group-hover:text-amber-600 transition-colors">
+                Hotlines &amp; Oxygen Support
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Sadar Hospital ER, oxygen cylinder home delivery, fire service &amp; 999 helpline.
+              </p>
+            </div>
+            <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-amber-600">
+              <span>All Emergency Hotlines</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/en/emergency/first-aid"
+            prefetch={false}
+            className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-emerald-500/40 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+          >
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <HeartPulse className="h-5 w-5" />
+                </span>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+                  10 Protocols
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-base text-foreground group-hover:text-emerald-600 transition-colors">
+                First Aid &amp; Poisoning
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Clinical first-aid guides for snakebite, burns, drowning CPR, and poisoning.
+              </p>
+            </div>
+            <div className="pt-3 mt-2 border-t border-border/50 flex items-center justify-between text-xs font-bold text-emerald-600">
+              <span>View First-Aid Guides</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </div>
+
+        <InstantEmergencyDial locale="en" />
+
+        <EmergencyGuide locale="en" />
+
+        <EmergencyProtocol locale="en" />
+
+        <EmergencyHubHowItWorks locale="en" />
 
         <AdSenseUnit variant="banner" format="horizontal" />
 
-        <section className="rounded-3xl border border-border bg-muted/20 p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-bold text-foreground">Emergency FAQs</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {EN_EMERGENCY_FAQS.map((faq) => (
-              <div key={faq.q} className="rounded-2xl border border-border bg-card p-4 space-y-1.5">
-                <h3 className="font-bold text-sm text-foreground">{faq.q}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <EmergencyFAQ
+          hotline={contactSettings.hotline}
+          items={EN_EMERGENCY_FAQS}
+          title="Feni Emergency Services, Blood Donors & Ambulance FAQs"
+          subtitle="Quick answers on finding blood donors, 24/7 ICU ambulances, oxygen cylinders, and hospital emergency numbers."
+          badgeText="Emergency FAQ"
+          locale="en"
+        />
+
+        <CommunityNetworkCTA hotline={contactSettings.hotline} locale="en" />
       </div>
     </div>
   );

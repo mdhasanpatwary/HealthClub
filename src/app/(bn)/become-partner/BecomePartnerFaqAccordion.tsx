@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { ChevronDown, HelpCircle, CheckCircle } from "lucide-react";
-import { BECOME_PARTNER_FAQS } from "./becomePartnerSeo";
+import { BECOME_PARTNER_FAQS, EN_BECOME_PARTNER_FAQS } from "./becomePartnerSeo";
 
-export default function BecomePartnerFaqAccordion() {
+export default function BecomePartnerFaqAccordion({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const faqs = isEn ? EN_BECOME_PARTNER_FAQS : BECOME_PARTNER_FAQS;
   const [openIndex, setOpenIndex] = useState<number | null>(0); // First item open by default
 
   const toggleFAQ = (index: number) => {
@@ -21,25 +23,35 @@ export default function BecomePartnerFaqAccordion() {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-emerald-800 dark:text-emerald-300 border border-primary/20 text-xs font-bold uppercase tracking-wider">
           <HelpCircle className="h-3.5 w-3.5" />
-          <span>অনবোর্ডিং ও পার্টনারশিপ জিজ্ঞাসা</span>
+          <span>{isEn ? "Onboarding & Partnership FAQs" : "অনবোর্ডিং ও পার্টনারশিপ জিজ্ঞাসা"}</span>
         </div>
         <h2
           id="partner-onboarding-faq-heading"
           className="font-heading text-xl sm:text-3xl md:text-4xl font-bold text-secondary dark:text-white tracking-tight"
         >
-          পার্টনারশিপ সংক্রান্ত সাধারণ প্রশ্ন ও উত্তর (FAQ)
+          {isEn
+            ? "Partnership Frequently Asked Questions (FAQ)"
+            : "পার্টনারশিপ সংক্রান্ত সাধারণ প্রশ্ন ও উত্তর (FAQ)"}
         </h2>
         {/* Direct Answer Capsule (BLUF) */}
         <div className="p-4 rounded-2xl bg-primary/10 border border-primary/25 text-left max-w-3xl mx-auto shadow-2xs space-y-1">
           <p className="text-xs sm:text-sm text-foreground leading-relaxed">
-            <strong className="text-emerald-800 dark:text-emerald-300 font-bold">সংক্ষিপ্ত সারসংক্ষেপ:</strong> হেলথ ক্লাব প্রাতিষ্ঠানিক পার্টনারশিপ সম্পূর্ণ ফ্রি এবং চুক্তিটি বর্তমানে কেবল <strong>ফেনী সদর (Feni Sadar)</strong> এর হাসপাতাল, ল্যাব ও ফার্মেসির জন্য প্রযোজ্য। আবেদন জমার পর ২৪-৪৮ ঘণ্টার মধ্যে লাইসেন্স যাচাই ও সমঝোতা স্মারক (MoU) স্বাক্ষরিত হয় এবং প্রতিটি পার্টনারকে পৃথক ডিজিটাল ড্যাশবোর্ড ও কিউআর স্ক্যানার প্রদান করা হয়।
+            {isEn ? (
+              <>
+                <strong className="text-emerald-800 dark:text-emerald-300 font-bold">Quick Summary:</strong> Health Club institutional partnership is 100% free and applies strictly to licensed hospitals, labs, and pharmacies in <strong>Feni Sadar</strong>. After license verification and MoU signing within 24-48 hours, every partner receives a dedicated digital dashboard and QR scanner.
+              </>
+            ) : (
+              <>
+                <strong className="text-emerald-800 dark:text-emerald-300 font-bold">সংক্ষিপ্ত সারসংক্ষেপ:</strong> হেলথ ক্লাব প্রাতিষ্ঠানিক পার্টনারশিপ সম্পূর্ণ ফ্রি এবং চুক্তিটি বর্তমানে কেবল <strong>ফেনী সদর (Feni Sadar)</strong> এর হাসপাতাল, ল্যাব ও ফার্মেসির জন্য প্রযোজ্য। আবেদন জমার পর ২৪-৪৮ ঘণ্টার মধ্যে লাইসেন্স যাচাই ও সমঝোতা স্মারক (MoU) স্বাক্ষরিত হয় এবং প্রতিটি পার্টনারকে পৃথক ডিজিটাল ড্যাশবোর্ড ও কিউআর স্ক্যানার প্রদান করা হয়।
+              </>
+            )}
           </p>
         </div>
       </div>
 
       {/* Accordion List */}
       <div className="space-y-3">
-        {BECOME_PARTNER_FAQS.map((faq, idx) => {
+        {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           const btnId = `partner-faq-btn-${idx}`;
           const panelId = `partner-faq-ans-${idx}`;

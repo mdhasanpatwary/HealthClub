@@ -5,12 +5,15 @@ import { AlertCircle, Baby } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { toBanglaNums } from "@/lib/utils";
+import { toAsciiDigits } from "@/lib/seo/bilingualProfileHelper";
 
-export function PediatricDoseCalculator() {
-  const [weightKg, setWeightKg] = useState<string>("১০");
+export function PediatricDoseCalculator({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const [weightKg, setWeightKg] = useState<string>(isEn ? "10" : "১০");
 
-  const parsedWeight = parseFloat(weightKg);
+  const parsedWeight = parseFloat(toAsciiDigits(weightKg));
   const isValid = !isNaN(parsedWeight) && parsedWeight >= 3 && parsedWeight <= 40;
+  const fmt = (val: string | number) => (isEn ? String(val) : toBanglaNums(val));
 
   // WHO / BNF Pediatric Paracetamol formula: 10 to 15 mg/kg per dose (mean 12.5 mg/kg)
   // Standard BD Syrup: 120 mg / 5 ml = 24 mg per ml
@@ -39,15 +42,19 @@ export function PediatricDoseCalculator() {
             </div>
             <div>
               <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100">
-                শিশুর ওজন অনুযায়ী প্যারাসিটামল সিরাপ ডোজ ক্যালকুলেটর
+                {isEn
+                  ? "Pediatric Paracetamol Syrup Dose Calculator (by Weight)"
+                  : "শিশুর ওজন অনুযায়ী প্যারাসিটামল সিরাপ ডোজ ক্যালকুলেটর"}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                ১২০ মিগ্রা / ৫ মিলি সিরাপের (নাপা, এইস সিরাপ) বিশ্ব স্বাস্থ্য সংস্থা অনুমোদিত ক্লিনিক্যাল ফর্মুলা
+                {isEn
+                  ? "WHO-approved clinical formula for 120 mg / 5 ml syrup (Napa, Ace)"
+                  : "১২০ মিগ্রা / ৫ মিলি সিরাপের (নাপা, এইস সিরাপ) বিশ্ব স্বাস্থ্য সংস্থা অনুমোদিত ক্লিনিক্যাল ফর্মুলা"}
               </p>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0 self-start sm:self-auto">
-            ১০-১৫ মিগ্রা/কেজি/ডোজ
+            {isEn ? "10–15 mg/kg/dose" : "১০-১৫ মিগ্রা/কেজি/ডোজ"}
           </span>
         </div>
 
@@ -55,7 +62,7 @@ export function PediatricDoseCalculator() {
           {/* Input side */}
           <div className="space-y-2 md:col-span-1">
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              শিশুর সঠিক ওজন (কেজি / kg):
+              {isEn ? "Child's Weight (kg):" : "শিশুর সঠিক ওজন (কেজি / kg):"}
             </label>
             <div className="relative">
               <Input
@@ -65,15 +72,15 @@ export function PediatricDoseCalculator() {
                 step="0.5"
                 value={weightKg}
                 onChange={(e) => setWeightKg(e.target.value)}
-                placeholder="যেমন: ১০"
+                placeholder={isEn ? "e.g. 10" : "যেমন: ১০"}
                 className="text-lg font-bold pr-12 rounded-xl border-slate-300 dark:border-slate-700"
               />
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
-                কেজি (kg)
+                {isEn ? "kg" : "কেজি (kg)"}
               </span>
             </div>
             <p className="text-[11px] text-slate-500">
-              ৩ থেকে ৪০ কেজির মধ্যে ওজন প্রদান করুন।
+              {isEn ? "Enter weight between 3 and 40 kg." : "৩ থেকে ৪০ কেজির মধ্যে ওজন প্রদান করুন।"}
             </p>
           </div>
 
@@ -82,36 +89,58 @@ export function PediatricDoseCalculator() {
             {isValid ? (
               <>
                 <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                  <span>প্রতিটি একক ডোজের নিরাপদ মাত্রা (একবারে):</span>
-                  <span className="font-semibold text-primary">প্রতি ৪-৬ ঘণ্টা অন্তর</span>
+                  <span>
+                    {isEn ? "Safe single dose:" : "প্রতিটি একক ডোজের নিরাপদ মাত্রা (একবারে):"}
+                  </span>
+                  <span className="font-semibold text-primary">
+                    {isEn ? "Every 4–6 hours" : "প্রতি ৪-৬ ঘণ্টা অন্তর"}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="bg-card p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
-                    <span className="text-xs text-slate-500 block">সিরাপের পরিমাণ (মিলি)</span>
+                    <span className="text-xs text-slate-500 block">
+                      {isEn ? "Syrup Volume (ml)" : "সিরাপের পরিমাণ (মিলি)"}
+                    </span>
                     <strong className="text-xl font-heading text-primary font-black">
-                      {toBanglaNums(minMl)} - {toBanglaNums(maxMl)} মিলি
+                      {fmt(minMl)} - {fmt(maxMl)} {isEn ? "ml" : "মিলি"}
                     </strong>
-                    <span className="text-[11px] text-slate-500 block">({toBanglaNums(minMg)}-{toBanglaNums(maxMg)} মিগ্রা)</span>
+                    <span className="text-[11px] text-slate-500 block">
+                      ({fmt(minMg)}-{fmt(maxMg)} {isEn ? "mg" : "মিগ্রা"})
+                    </span>
                   </div>
 
                   <div className="bg-card p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
-                    <span className="text-xs text-slate-500 block">চা চামচে পরিমাণ (৫ মিলি চামচ)</span>
+                    <span className="text-xs text-slate-500 block">
+                      {isEn ? "Teaspoons (5 ml spoon)" : "চা চামচে পরিমাণ (৫ মিলি চামচ)"}
+                    </span>
                     <strong className="text-xl font-heading text-slate-900 dark:text-slate-100 font-black">
-                      {toBanglaNums(minTsp)} - {toBanglaNums(maxTsp)} চামচ
+                      {fmt(minTsp)} - {fmt(maxTsp)} {isEn ? "tsp" : "চামচ"}
                     </strong>
-                    <span className="text-[11px] text-slate-500 block">(পরিমাপক ক্যাপ ব্যবহার শ্রেয়)</span>
+                    <span className="text-[11px] text-slate-500 block">
+                      {isEn ? "(Measuring cup preferred)" : "(পরিমাপক ক্যাপ ব্যবহার শ্রেয়)"}
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1 border-t border-primary/20">
-                  <span>২৪ ঘণ্টায় সর্বোচ্চ নিরাপদ মাত্রা: <strong>{toBanglaNums(maxDailyMl)} মিলি</strong> (বা ৪ বার)</span>
-                  <span className="text-amber-700 dark:text-amber-400 font-semibold">৪ ঘণ্টার পূর্বে পুনরাবৃত্তি নিষেধ</span>
+                  <span>
+                    {isEn ? (
+                      <>Max 24h safe limit: <strong>{fmt(maxDailyMl)} ml</strong> (max 4 doses)</>
+                    ) : (
+                      <>২৪ ঘণ্টায় সর্বোচ্চ নিরাপদ মাত্রা: <strong>{toBanglaNums(maxDailyMl)} মিলি</strong> (বা ৪ বার)</>
+                    )}
+                  </span>
+                  <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                    {isEn ? "Do not repeat before 4 hours" : "৪ ঘণ্টার পূর্বে পুনরাবৃত্তি নিষেধ"}
+                  </span>
                 </div>
               </>
             ) : (
               <div className="text-center py-4 text-xs text-slate-500">
-                সঠিক ডোজ দেখতে শিশুর ওজন ৩ থেকে ৪০ কেজির মধ্যে লিখুন।
+                {isEn
+                  ? "Enter a child's weight between 3 and 40 kg to calculate the dose."
+                  : "সঠিক ডোজ দেখতে শিশুর ওজন ৩ থেকে ৪০ কেজির মধ্যে লিখুন।"}
               </div>
             )}
           </div>
@@ -120,7 +149,15 @@ export function PediatricDoseCalculator() {
         <div className="rounded-xl bg-slate-100 dark:bg-slate-900 p-3 flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
           <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong>জরুরি শিশু সতর্কতা:</strong> শিশুর বয়স ৩ মাসের কম হলে ডাক্তারের প্রেসক্রিপশন ছাড়া কখনোই কোনো ওষুধ দেবেন না। শিশুর জ্বর ১০২° ফারেনহাইটের বেশি হলে বা ৩ দিনের বেশি স্থায়ী হলে অবিলম্বে শিশু বিশেষজ্ঞ দেখান।
+            {isEn ? (
+              <>
+                <strong>Pediatric Safety Warning:</strong> Never give any medication to infants under 3 months without a doctor&apos;s prescription. Consult a pediatrician immediately if fever exceeds 102°F or lasts more than 3 days.
+              </>
+            ) : (
+              <>
+                <strong>জরুরি শিশু সতর্কতা:</strong> শিশুর বয়স ৩ মাসের কম হলে ডাক্তারের প্রেসক্রিপশন ছাড়া কখনোই কোনো ওষুধ দেবেন না। শিশুর জ্বর ১০২° ফারেনহাইটের বেশি হলে বা ৩ দিনের বেশি স্থায়ী হলে অবিলম্বে শিশু বিশেষজ্ঞ দেখান।
+              </>
+            )}
           </p>
         </div>
       </CardContent>

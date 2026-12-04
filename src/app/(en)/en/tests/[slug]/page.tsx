@@ -11,10 +11,12 @@ import {
   ArrowRight,
   Stethoscope,
   Languages,
+  BookOpen,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import {
   Table,
   TableBody,
@@ -197,6 +199,19 @@ export default async function EnglishTestDetailPage({ params }: EnTestDetailPage
                 </Link>
               </div>
             </div>
+
+            {catalogItem?.guideSlug && (
+              <div className="pt-2">
+                <Link
+                  prefetch={false}
+                  href={`/blog/${catalogItem.guideSlug}`}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  <span>Read Detailed Interpretation Guide &amp; Lab Comparison &rarr;</span>
+                </Link>
+              </div>
+            )}
           </header>
 
           {/* Direct Answer Capsule (BLUF) */}
@@ -294,6 +309,29 @@ export default async function EnglishTestDetailPage({ params }: EnTestDetailPage
             title={`Symptoms, Health Calculators, Medicines & Guides for ${nameEn}`}
             links={crossLinks}
           />
+
+          {/* Specialist Doctor Referral Card */}
+          <div className="rounded-2xl border border-border/80 bg-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-sm font-bold text-foreground">
+                Looking for a specialist doctor in Feni Sadar?
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                If your {nameEn} report shows abnormal values, consult a BMDC-registered specialist in Feni.
+              </p>
+            </div>
+            <Link
+              prefetch={false}
+              href={`/en/consultants/department/${canonicalDeptSlug}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-colors shrink-0"
+            >
+              <Stethoscope className="h-4 w-4" />
+              <span>View Specialist Doctors</span>
+            </Link>
+          </div>
+
+          {/* Sponsored Ad Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* FAQs */}
           {allFaqs.length > 0 && (

@@ -21,11 +21,15 @@ import {
 
 interface HealthTipsDirectoryProps {
   initialArticles?: HealthTipCardItem[];
+  locale?: "bn" | "en";
 }
 
 export function HealthTipsDirectory({
   initialArticles = [],
+  locale = "bn",
 }: HealthTipsDirectoryProps) {
+  const isEn = locale === "en";
+  const basePath = isEn ? "/en/health-tips" : "/health-tips";
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
@@ -86,7 +90,9 @@ export function HealthTipsDirectory({
     <div className="space-y-8">
       {/* Screen Reader Live Announcement */}
       <div aria-live="polite" role="status" aria-atomic="true" className="sr-only">
-        {filteredArticles.length}টি স্বাস্থ্য গাইড পাওয়া গেছে
+        {isEn
+          ? `${filteredArticles.length} health guides found`
+          : `${filteredArticles.length}টি স্বাস্থ্য গাইড পাওয়া গেছে`}
       </div>
 
       {/* Search & Category Filter */}
@@ -96,8 +102,16 @@ export function HealthTipsDirectory({
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              aria-label="রোগ, লক্ষণ বা স্বাস্থ্য বিষয়ে খুঁজুন"
-              placeholder="রোগ, লক্ষণ বা স্বাস্থ্য বিষয়ে খুঁজুন..."
+              aria-label={
+                isEn
+                  ? "Search by disease, symptom, or health topic"
+                  : "রোগ, লক্ষণ বা স্বাস্থ্য বিষয়ে খুঁজুন"
+              }
+              placeholder={
+                isEn
+                  ? "Search by disease, symptom, or health topic..."
+                  : "রোগ, লক্ষণ বা স্বাস্থ্য বিষয়ে খুঁজুন..."
+              }
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -110,7 +124,7 @@ export function HealthTipsDirectory({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                aria-label="অনুসন্ধান মুছুন"
+                aria-label={isEn ? "Clear search" : "অনুসন্ধান মুছুন"}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -118,7 +132,9 @@ export function HealthTipsDirectory({
           </div>
 
           <div className="text-xs text-muted-foreground font-medium self-end sm:self-center">
-            মোট {filteredArticles.length} টি স্বাস্থ্য গাইড
+            {isEn
+              ? `Total ${filteredArticles.length} health guides`
+              : `মোট ${filteredArticles.length} টি স্বাস্থ্য গাইড`}
           </div>
         </div>
 
@@ -129,7 +145,7 @@ export function HealthTipsDirectory({
               <Filter className="h-3.5 w-3.5 text-primary" />
             </div>
             <select
-              aria-label="ক্যাটাগরি অনুযায়ী ফিল্টার"
+              aria-label={isEn ? "Filter by category" : "ক্যাটাগরি অনুযায়ী ফিল্টার"}
               value={selectedCategory}
               onChange={(e) => handleCategoryChange(e.target.value)}
               className="w-full h-11 pl-9 pr-10 text-xs font-bold rounded-xl border border-border/80 bg-card text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/20 appearance-none shadow-xs cursor-pointer"
@@ -139,7 +155,7 @@ export function HealthTipsDirectory({
                 if (cat.id !== "all" && count === 0) return null;
                 return (
                   <option key={cat.id} value={cat.id}>
-                    {`${cat.nameBn} (${count}টি)`}
+                    {isEn ? `${cat.nameEn} (${count})` : `${cat.nameBn} (${count}টি)`}
                   </option>
                 );
               })}
@@ -168,7 +184,7 @@ export function HealthTipsDirectory({
                     : "bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 border border-border/60"
                 }`}
               >
-                <span>{cat.nameBn}</span>
+                <span>{isEn ? cat.nameEn : cat.nameBn}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                     active ? "bg-white/20 text-white" : "bg-background text-muted-foreground"
@@ -186,66 +202,78 @@ export function HealthTipsDirectory({
       {displayedArticles.length > 0 ? (
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-            {displayedArticles.map((article) => (
-              <Card
-                key={article.slug}
-                className="border border-border/80 bg-card hover:border-primary/50 transition-all duration-300 shadow-xs flex flex-col justify-between group overflow-hidden rounded-3xl"
-              >
-                <CardContent className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    {/* Category & Read Time */}
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge
-                        variant="outline"
-                        className="bg-primary/10 text-primary border-primary/20 text-[11px] font-bold px-2.5 py-0.5"
+            {displayedArticles.map((article) => {
+              const catMeta = HEALTH_CATEGORIES.find((c) => c.id === article.category);
+              const catLabel = isEn
+                ? catMeta?.nameEn || article.category
+                : article.categoryNameBn;
+              const readTime = isEn ? "5 min read" : article.readTimeBn;
+              const title = isEn ? article.titleEn : article.titleBn;
+              const excerpt = isEn ? article.excerptEn : article.excerptBn;
+              const author = isEn ? article.authorEn : article.authorBn;
+              const articleHref = `${basePath}/${article.slug}`;
+
+              return (
+                <Card
+                  key={article.slug}
+                  className="border border-border/80 bg-card hover:border-primary/50 transition-all duration-300 shadow-xs flex flex-col justify-between group overflow-hidden rounded-3xl"
+                >
+                  <CardContent className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      {/* Category & Read Time */}
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge
+                          variant="outline"
+                          className="bg-primary/10 text-primary border-primary/20 text-[11px] font-bold px-2.5 py-0.5"
+                        >
+                          {catLabel}
+                        </Badge>
+                        <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium">
+                          <Clock className="h-3 w-3" />
+                          <span>{readTime}</span>
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <Link prefetch={false} href={articleHref}>
+                        <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                          {title}
+                        </h3>
+                      </Link>
+
+                      {/* Excerpt */}
+                      <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                        {excerpt}
+                      </p>
+                    </div>
+
+                    {/* Footer: Author & Read More */}
+                    <div className="pt-3.5 border-t border-border/60 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                          <User className="h-3 w-3" />
+                        </div>
+                        <span className="truncate max-w-[130px] font-medium text-[11px]">
+                          {author}
+                        </span>
+                      </div>
+
+                      <Link
+                        prefetch={false}
+                        href={articleHref}
+                        className={cn(
+                          buttonVariants({ variant: "ghost", size: "sm" }),
+                          "text-primary group-hover:bg-primary group-hover:text-white font-bold gap-1 rounded-xl text-xs h-8 px-2.5 transition-all cursor-pointer"
+                        )}
                       >
-                        {article.categoryNameBn}
-                      </Badge>
-                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium">
-                        <Clock className="h-3 w-3" />
-                        <span>{article.readTimeBn}</span>
-                      </div>
+                        <span>{isEn ? "Read" : "পড়ুন"}</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
                     </div>
-
-                    {/* Title */}
-                    <Link prefetch={false} href={`/health-tips/${article.slug}`}>
-                      <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                        {article.titleBn}
-                      </h3>
-                    </Link>
-
-                    {/* Excerpt */}
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                      {article.excerptBn}
-                    </p>
-                  </div>
-
-                  {/* Footer: Author & Read More */}
-                  <div className="pt-3.5 border-t border-border/60 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                        <User className="h-3 w-3" />
-                      </div>
-                      <span className="truncate max-w-[130px] font-medium text-[11px]">
-                        {article.authorBn}
-                      </span>
-                    </div>
-
-                    <Link
-                      prefetch={false}
-                      href={`/health-tips/${article.slug}`}
-                      className={cn(
-                        buttonVariants({ variant: "ghost", size: "sm" }),
-                        "text-primary group-hover:bg-primary group-hover:text-white font-bold gap-1 rounded-xl text-xs h-8 px-2.5 transition-all cursor-pointer"
-                      )}
-                    >
-                      <span>পড়ুন</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
 
           {/* Load More Button */}
@@ -257,10 +285,14 @@ export function HealthTipsDirectory({
                 onClick={() => setVisibleCount((prev) => prev + 12)}
                 className="rounded-2xl px-8 border-primary/30 text-primary hover:bg-primary hover:text-white font-semibold transition-all shadow-xs cursor-pointer"
               >
-                {`আরো গাইড দেখুন (বাকি ${filteredArticles.length - visibleCount} টি)`}
+                {isEn
+                  ? `Load More Guides (${filteredArticles.length - visibleCount} remaining)`
+                  : `আরো গাইড দেখুন (বাকি ${filteredArticles.length - visibleCount} টি)`}
               </Button>
               <p className="text-xs text-muted-foreground">
-                {`মোট ${filteredArticles.length} টির মধ্যে ${Math.min(visibleCount, filteredArticles.length)} টি প্রদর্শিত হচ্ছে`}
+                {isEn
+                  ? `Showing ${Math.min(visibleCount, filteredArticles.length)} of ${filteredArticles.length} guides`
+                  : `মোট ${filteredArticles.length} টির মধ্যে ${Math.min(visibleCount, filteredArticles.length)} টি প্রদর্শিত হচ্ছে`}
               </p>
             </div>
           )}
@@ -270,10 +302,12 @@ export function HealthTipsDirectory({
           <BookOpen className="h-10 w-10 text-muted-foreground mx-auto" />
           <div className="space-y-1">
             <h4 className="font-heading font-bold text-base text-foreground">
-              কোনো স্বাস্থ্য গাইড পাওয়া যায়নি
+              {isEn ? "No health guides found" : "কোনো স্বাস্থ্য গাইড পাওয়া যায়নি"}
             </h4>
             <p className="text-xs text-muted-foreground">
-              &apos;ডায়াবেটিস&apos;, &apos;ডেঙ্গু&apos;, &apos;হার্ট&apos;, বা &apos;রক্তচাপ&apos; লিখে সার্চ করুন।
+              {isEn
+                ? "Try searching for 'diabetes', 'dengue', 'heart', or 'blood pressure'."
+                : "'ডায়াবেটিস', 'ডেঙ্গু', 'হার্ট', বা 'রক্তচাপ' লিখে সার্চ করুন।"}
             </p>
           </div>
         </div>

@@ -23,6 +23,7 @@ export interface PaginationProps {
   className?: string;
   disabled?: boolean;
   getPageUrl?: (page: number) => string;
+  locale?: "bn" | "en";
 }
 
 export function Pagination({
@@ -37,7 +38,10 @@ export function Pagination({
   className,
   disabled = false,
   getPageUrl,
+  locale = "bn",
 }: PaginationProps) {
+  const isEn = locale === "en";
+  const fmt = (n: number) => (isEn ? String(n) : toBanglaNums(n));
   const safeTotalPages = Math.max(1, totalPages);
   const safeCurrentPage = Math.min(Math.max(1, currentPage), safeTotalPages);
 
@@ -89,36 +93,48 @@ export function Pagination({
       {/* Left: Summary text & Page Size Selector */}
       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 w-full sm:w-auto text-muted-foreground">
         <div>
-          <span>
-            মোট{" "}
-            <span className="font-semibold text-foreground">
-              {toBanglaNums(totalItems)}
-            </span>{" "}
-            {itemLabel || "টি এন্ট্রি"} এর মধ্যে{" "}
-            <span className="font-semibold text-foreground">
-              {toBanglaNums(startItem)}
+          {isEn ? (
+            <span>
+              Showing{" "}
+              <span className="font-semibold text-foreground">{fmt(startItem)}</span>
+              {" – "}
+              <span className="font-semibold text-foreground">{fmt(endItem)}</span>{" "}
+              of{" "}
+              <span className="font-semibold text-foreground">{fmt(totalItems)}</span>{" "}
+              {itemLabel || "entries"}
             </span>
-            –
-            <span className="font-semibold text-foreground">
-              {toBanglaNums(endItem)}
-            </span>{" "}
-            দেখাচ্ছে
-          </span>
+          ) : (
+            <span>
+              মোট{" "}
+              <span className="font-semibold text-foreground">
+                {toBanglaNums(totalItems)}
+              </span>{" "}
+              {itemLabel || "টি এন্ট্রি"} এর মধ্যে{" "}
+              <span className="font-semibold text-foreground">
+                {toBanglaNums(startItem)}
+              </span>
+              –
+              <span className="font-semibold text-foreground">
+                {toBanglaNums(endItem)}
+              </span>{" "}
+              দেখাচ্ছে
+            </span>
+          )}
         </div>
 
         {onPageSizeChange && (
           <div className="flex items-center gap-1.5 pl-2 sm:border-l border-border">
-            <span className="text-xs">প্রতি পেজে:</span>
+            <span className="text-xs">{isEn ? "Per page:" : "প্রতি পেজে:"}</span>
             <select
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               disabled={disabled}
-              aria-label="প্রতি পেজে"
+              aria-label={isEn ? "Per page" : "প্রতি পেজে"}
               className="h-8 px-2 rounded-lg border border-border bg-background text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer disabled:opacity-50"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
-                  {toBanglaNums(opt)}
+                  {fmt(opt)}
                 </option>
               ))}
             </select>
@@ -134,8 +150,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             disabled
-            aria-label="প্রথম পেজ"
-            title="প্রথম পেজ"
+            aria-label={isEn ? "First page" : "প্রথম পেজ"}
+            title={isEn ? "First page" : "প্রথম পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground opacity-40 cursor-not-allowed"
           >
             <ChevronsLeft className="h-4 w-4" />
@@ -151,8 +167,8 @@ export function Pagination({
                 onPageChange(1);
               }
             }}
-            aria-label="প্রথম পেজ"
-            title="প্রথম পেজ"
+            aria-label={isEn ? "First page" : "প্রথম পেজ"}
+            title={isEn ? "First page" : "প্রথম পেজ"}
             className={cn(
               buttonVariants({ variant: "outline", size: "icon-xs" }),
               "h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
@@ -165,8 +181,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             onClick={() => onPageChange?.(1)}
-            aria-label="প্রথম পেজ"
-            title="প্রথম পেজ"
+            aria-label={isEn ? "First page" : "প্রথম পেজ"}
+            title={isEn ? "First page" : "প্রথম পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
           >
             <ChevronsLeft className="h-4 w-4" />
@@ -179,8 +195,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             disabled
-            aria-label="পূর্ববর্তী পেজ"
-            title="পূর্ববর্তী পেজ"
+            aria-label={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
+            title={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground opacity-40 cursor-not-allowed"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -197,8 +213,8 @@ export function Pagination({
                 onPageChange(safeCurrentPage - 1);
               }
             }}
-            aria-label="পূর্ববর্তী পেজ"
-            title="পূর্ববর্তী পেজ"
+            aria-label={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
+            title={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
             className={cn(
               buttonVariants({ variant: "outline", size: "icon-xs" }),
               "h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
@@ -211,8 +227,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             onClick={() => onPageChange?.(safeCurrentPage - 1)}
-            aria-label="পূর্ববর্তী পেজ"
-            title="পূর্ববর্তী পেজ"
+            aria-label={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
+            title={isEn ? "Previous page" : "পূর্ববর্তী পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -221,12 +237,12 @@ export function Pagination({
 
         {/* Mobile Compact Page Indicator */}
         <div className="flex sm:hidden items-center px-2 font-medium text-xs text-foreground">
-          <span>পেজ</span>&nbsp;
+          <span>{isEn ? "Page" : "পেজ"}</span>&nbsp;
           <span className="font-bold text-primary">
-            {toBanglaNums(safeCurrentPage)}
+            {fmt(safeCurrentPage)}
           </span>
           &nbsp;/&nbsp;
-          <span>{toBanglaNums(safeTotalPages)}</span>
+          <span>{fmt(safeTotalPages)}</span>
         </div>
 
         {/* Desktop Page Numbers */}
@@ -270,7 +286,7 @@ export function Pagination({
                       : "border-border text-foreground hover:bg-muted"
                   )}
                 >
-                  {toBanglaNums(page)}
+                  {fmt(page)}
                 </Link>
               );
             }
@@ -291,7 +307,7 @@ export function Pagination({
                   disabled && "opacity-50 cursor-not-allowed"
                 )}
               >
-                {toBanglaNums(page)}
+                {fmt(page)}
               </Button>
             );
           })}
@@ -303,8 +319,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             disabled
-            aria-label="পরবর্তী পেজ"
-            title="পরবর্তী পেজ"
+            aria-label={isEn ? "Next page" : "পরবর্তী পেজ"}
+            title={isEn ? "Next page" : "পরবর্তী পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground opacity-40 cursor-not-allowed"
           >
             <ChevronRight className="h-4 w-4" />
@@ -321,8 +337,8 @@ export function Pagination({
                 onPageChange(safeCurrentPage + 1);
               }
             }}
-            aria-label="পরবর্তী পেজ"
-            title="পরবর্তী পেজ"
+            aria-label={isEn ? "Next page" : "পরবর্তী পেজ"}
+            title={isEn ? "Next page" : "পরবর্তী পেজ"}
             className={cn(
               buttonVariants({ variant: "outline", size: "icon-xs" }),
               "h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
@@ -335,8 +351,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             onClick={() => onPageChange?.(safeCurrentPage + 1)}
-            aria-label="পরবর্তী পেজ"
-            title="পরবর্তী পেজ"
+            aria-label={isEn ? "Next page" : "পরবর্তী পেজ"}
+            title={isEn ? "Next page" : "পরবর্তী পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
           >
             <ChevronRight className="h-4 w-4" />
@@ -349,8 +365,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             disabled
-            aria-label="শেষ পেজ"
-            title="শেষ পেজ"
+            aria-label={isEn ? "Last page" : "শেষ পেজ"}
+            title={isEn ? "Last page" : "শেষ পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground opacity-40 cursor-not-allowed"
           >
             <ChevronsRight className="h-4 w-4" />
@@ -366,8 +382,8 @@ export function Pagination({
                 onPageChange(safeTotalPages);
               }
             }}
-            aria-label="শেষ পেজ"
-            title="শেষ পেজ"
+            aria-label={isEn ? "Last page" : "শেষ পেজ"}
+            title={isEn ? "Last page" : "শেষ পেজ"}
             className={cn(
               buttonVariants({ variant: "outline", size: "icon-xs" }),
               "h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
@@ -380,8 +396,8 @@ export function Pagination({
             variant="outline"
             size="icon-xs"
             onClick={() => onPageChange?.(safeTotalPages)}
-            aria-label="শেষ পেজ"
-            title="শেষ পেজ"
+            aria-label={isEn ? "Last page" : "শেষ পেজ"}
+            title={isEn ? "Last page" : "শেষ পেজ"}
             className="h-8 w-8 rounded-lg shrink-0 border-border text-muted-foreground hover:text-foreground"
           >
             <ChevronsRight className="h-4 w-4" />

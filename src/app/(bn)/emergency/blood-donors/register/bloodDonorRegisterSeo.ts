@@ -32,6 +32,143 @@ export const BLOOD_DONOR_REGISTER_FAQS: BloodDonorRegisterFaqItem[] = [
   },
 ];
 
+export const EN_BLOOD_DONOR_REGISTER_FAQS: BloodDonorRegisterFaqItem[] = [
+  {
+    question: "What are the medical eligibility criteria for blood donation?",
+    answer:
+      "Healthy adults aged 18 to 60 years can donate blood. Minimum body weight should be 50 kg (45-50 kg is acceptable for women), blood pressure and pulse must be normal, and the donor must be free from hepatitis, malaria, or major infectious diseases.",
+  },
+  {
+    question: "How frequently can a healthy person safely donate blood?",
+    answer:
+      "Healthy men can safely donate every 3 months (90 days) and healthy women every 4 months (120 days). Regular donation does not harm the body; instead, it stimulates the bone marrow to produce fresh red blood cells.",
+  },
+  {
+    question: "Is there any registration fee to join the Health Club blood donor list?",
+    answer:
+      "No, it is a 100% free humanitarian initiative. No fee or commission is charged to either blood donors or patients in Feni.",
+  },
+  {
+    question: "Why are Rh-Negative (O-, A-, B-, AB-) donors so critical?",
+    answer:
+      "Negative blood groups like O-, A-, B-, and AB- are rare and often hard to find during urgent surgeries, C-sections, and thalassemia emergencies. If you have a negative blood group, please register right away.",
+  },
+  {
+    question: "How soon after submitting the form will my profile appear in the directory?",
+    answer:
+      "After submitting the online form or messaging on WhatsApp, our volunteer team verifies your basic details by phone and publishes your listing within 12 to 24 hours.",
+  },
+  {
+    question: "How is a donor's phone number used and protected?",
+    answer:
+      "Donor phone numbers are strictly reserved for emergency contact by patients' families and hospital staff. Numbers are never shared for marketing, spam, or unauthorized purposes.",
+  },
+];
+
+export function buildEnBloodDonorRegisterJsonLd(canonicalUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["WebPage", "MedicalWebPage"],
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: "Voluntary Blood Donor Registration Form | Feni Blood Donor Network — Health Club",
+        description:
+          "100% free and secure voluntary blood donor registration portal for Feni Sadar and all 6 upazilas of Feni district.",
+        inLanguage: "en-BD",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          url: SITE_URL,
+          name: "Health Club",
+        },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: [
+            "#blood-donor-register-summary",
+            "#blood-donor-register-bluf",
+            "#blood-donor-reg-faq",
+          ],
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` },
+          { "@type": "ListItem", position: 2, name: "Emergency", item: `${SITE_URL}/en/emergency` },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Blood Donors",
+            item: `${SITE_URL}/en/emergency/blood-donors`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: "Donor Registration",
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        "@type": "EmergencyService",
+        name: "Health Club Feni Voluntary Blood Donor Network",
+        url: canonicalUrl,
+        serviceArea: {
+          "@type": "AdministrativeArea",
+          name: "Feni District, Bangladesh",
+        },
+        provider: {
+          "@type": "Organization",
+          name: "Health Club",
+          url: SITE_URL,
+        },
+        priceRange: "Free / Voluntary Public Service",
+        description:
+          "Platform for joining Feni's 24/7 voluntary blood donor network across all 8 blood groups (A+, B+, O+, AB+ and negative groups).",
+      },
+      {
+        "@type": "HowTo",
+        name: "How to Register as a Blood Donor on Health Club Feni",
+        description:
+          "Simple 3-step guide to list your name and blood group for free in the Health Club Feni emergency donor directory.",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Fill in the Online Form",
+            text: "Provide your name, blood group (A+/B+/O+/AB+), mobile number, and upazila in Feni.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Quick Phone Verification",
+            text: "Our emergency volunteer team will call to verify your basic details and blood group.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Published 24/7 in Directory",
+            text: "Within 12 to 24 hours, your donor listing goes live so patients' families can reach you directly in emergencies.",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: EN_BLOOD_DONOR_REGISTER_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 export function buildBloodDonorRegisterJsonLd(canonicalUrl: string) {
   return {
     "@context": "https://schema.org",

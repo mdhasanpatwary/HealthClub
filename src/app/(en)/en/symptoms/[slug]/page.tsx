@@ -33,6 +33,7 @@ import {
   getBodyPartLabelEn,
   buildEnSymptomMetadata,
   buildEnSymptomJsonLd,
+  resolveSymptomBlufEn,
 } from "@/lib/seo/enSymptomSeo";
 import {
   resolveCanonicalEnDepartmentSlug,
@@ -131,20 +132,18 @@ export default async function EnglishSingleSymptomPage({
           </header>
 
           {/* BLUF Answer */}
-          {symptom.blufAnswerEn && (
-            <section
-              id="overview"
-              className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2"
-            >
-              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
-                <Sparkles className="h-4 w-4 shrink-0" />
-                <span>Direct Clinical Answer (BLUF)</span>
-              </div>
-              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-                {symptom.blufAnswerEn}
-              </p>
-            </section>
-          )}
+          <section
+            id="overview"
+            className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2"
+          >
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>Direct Clinical Answer (BLUF)</span>
+            </div>
+            <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+              {resolveSymptomBlufEn(symptom)}
+            </p>
+          </section>
 
           {/* Recommended Specialist CTA */}
           <section className="rounded-2xl border border-primary/30 bg-primary/5 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

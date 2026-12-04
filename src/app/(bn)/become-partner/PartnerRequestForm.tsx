@@ -32,9 +32,10 @@ import { trackEvent } from "@/lib/analytics";
 
 interface PartnerRequestFormProps {
   hotline?: string;
+  locale?: "bn" | "en";
 }
 
-const DEFAULT_PARTNER_REQUEST_VALUES: PartnerRequestFormValues = {
+const DEFAULT_PARTNER_REQUEST_VALUES_BN: PartnerRequestFormValues = {
   orgName: "",
   category: "hospital",
   address: "",
@@ -45,17 +46,30 @@ const DEFAULT_PARTNER_REQUEST_VALUES: PartnerRequestFormValues = {
   upazilaConsent: true,
 };
 
+const DEFAULT_PARTNER_REQUEST_VALUES_EN: PartnerRequestFormValues = {
+  orgName: "",
+  category: "hospital",
+  address: "",
+  discount: "20% discount on pathology & lab tests, 15% on bed rent",
+  contactName: "",
+  phone: "",
+  email: "",
+  upazilaConsent: true,
+};
+
 const CATEGORIES = [
-  { id: "hospital", label: "হাসপাতাল ও ক্লিনিক", icon: Building2 },
-  { id: "diagnostic", label: "ডায়াগনস্টিক ও ল্যাব", icon: Activity },
-  { id: "pharmacy", label: "মডেল ফার্মেসি", icon: Pill },
+  { id: "hospital", labelBn: "হাসপাতাল ও ক্লিনিক", labelEn: "Hospital & Clinic", icon: Building2 },
+  { id: "diagnostic", labelBn: "ডায়াগনস্টিক ও ল্যাব", labelEn: "Diagnostic & Lab", icon: Activity },
+  { id: "pharmacy", labelBn: "মডেল ফার্মেসি", labelEn: "Model Pharmacy", icon: Pill },
 ] as const;
 
-export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps) {
+export default function PartnerRequestForm({ hotline, locale = "bn" }: PartnerRequestFormProps) {
+  const isEn = locale === "en";
   const [submitted, setSubmitted] = useState(false);
   const [submittedOrgName, setSubmittedOrgName] = useState("");
 
   const effectiveHotline = (hotline || "01886763849").replace(/[^0-9]/g, "");
+  const defaultValues = isEn ? DEFAULT_PARTNER_REQUEST_VALUES_EN : DEFAULT_PARTNER_REQUEST_VALUES_BN;
 
   const {
     register,
@@ -67,14 +81,14 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
     formState: { errors, isSubmitting },
   } = useForm<PartnerRequestFormValues>({
     resolver: zodResolver(partnerRequestSchema),
-    defaultValues: DEFAULT_PARTNER_REQUEST_VALUES,
+    defaultValues,
   });
 
   const { clearDraft, isDraftSaved } = useFormAutoSave<PartnerRequestFormValues>({
-    formKey: "partner_request",
+    formKey: isEn ? "partner_request_en" : "partner_request",
     watch,
     reset,
-    defaultValues: DEFAULT_PARTNER_REQUEST_VALUES,
+    defaultValues,
   });
 
   const selectedCategory = useWatch({ control, name: "category" });
@@ -92,7 +106,9 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
       });
 
       if (!result?.success) {
-        const errMsg = result?.error || "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+        const errMsg =
+          result?.error ||
+          (isEn ? "Something went wrong. Please try again." : "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।");
         trackEvent("lead_form_submit", { form_name: "become_partner", status: "error", entity_name: values.orgName.trim() });
         trackEvent("form_error", { form_name: "become_partner", error_message: errMsg });
         toast.error(errMsg);
@@ -104,9 +120,18 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
       setSubmitted(true);
       clearDraft();
       reset();
-      toast.success("আবেদনটি সফলভাবে জমা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।");
+      toast.success(
+        isEn
+          ? "Application submitted successfully! Our team will contact you shortly."
+          : "আবেদনটি সফলভাবে জমা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।"
+      );
     } catch (error: unknown) {
-      const errMsg = error instanceof Error ? error.message : "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+      const errMsg =
+        error instanceof Error
+          ? error.message
+          : isEn
+            ? "Something went wrong. Please try again."
+            : "একটি সমস্যা হয়েছে, আবার চেষ্টা করুন।";
       trackEvent("lead_form_submit", { form_name: "become_partner", status: "error", entity_name: values.orgName.trim() });
       trackEvent("form_error", { form_name: "become_partner", error_message: errMsg });
       toast.error(errMsg);
@@ -115,7 +140,9 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
 
   const whatsappFastTrackUrl = getWhatsAppUniversalUrl(
     effectiveHotline,
-    "আমি একজন স্বাস্থ্যসেবা প্রতিষ্ঠানের কর্মকর্তা। হেলথ ক্লাব ফেনী পার্টনার নেটওয়ার্কে আমাদের হাসপাতাল/ল্যাব যুক্ত করার জন্য প্রতিষ্ঠানের তথ্য ও লাইসেন্স পাঠাতে চাই।"
+    isEn
+      ? "Hello, I represent a healthcare facility in Feni Sadar and would like to join the Health Club Partner Network."
+      : "আমি একজন স্বাস্থ্যসেবা প্রতিষ্ঠানের কর্মকর্তা। হেলথ ক্লাব ফেনী পার্টনার নেটওয়ার্কে আমাদের হাসপাতাল/ল্যাব যুক্ত করার জন্য প্রতিষ্ঠানের তথ্য ও লাইসেন্স পাঠাতে চাই।"
   );
 
   return (
@@ -128,13 +155,17 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             </div>
             <div className="space-y-2">
               <span className="text-xs font-bold text-primary uppercase tracking-wider font-mono">
-                আবেদন গৃহীত হয়েছে
+                {isEn ? "Application Received" : "আবেদন গৃহীত হয়েছে"}
               </span>
               <h2 className="font-heading text-2xl font-bold text-secondary dark:text-white">
-                {submittedOrgName || "আপনার প্রতিষ্ঠান"} এর আবেদন সফলভাবে জমা হয়েছে!
+                {isEn
+                  ? `Application for ${submittedOrgName || "Your Facility"} Submitted!`
+                  : `${submittedOrgName || "আপনার প্রতিষ্ঠান"} এর আবেদন সফলভাবে জমা হয়েছে!`}
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-                আমাদের পার্টনারশিপ রিলেশন প্রতিনিধি আগামী ২৪ ঘণ্টার মধ্যে আপনার সাথে যোগাযোগ করে ট্রেড লাইসেন্স ও সমঝোতা চুক্তি (MoU) স্বাক্ষর প্রক্রিয়া সম্পন্ন করবেন। এরপরই ডেডিকেটেড ডিজিটাল পার্টনার ড্যাশবোর্ড ও কিউআর স্ক্যানার বুঝিয়ে দেওয়া হবে।
+                {isEn
+                  ? "Our partnership relations team will contact you within 24 hours to verify your trade/DGHS license and complete the MoU. Once signed, you will receive your dedicated digital partner dashboard and QR scanner."
+                  : "আমাদের পার্টনারশিপ রিলেশন প্রতিনিধি আগামী ২৪ ঘণ্টার মধ্যে আপনার সাথে যোগাযোগ করে ট্রেড লাইসেন্স ও সমঝোতা চুক্তি (MoU) স্বাক্ষর প্রক্রিয়া সম্পন্ন করবেন। এরপরই ডেডিকেটেড ডিজিটাল পার্টনার ড্যাশবোর্ড ও কিউআর স্ক্যানার বুঝিয়ে দেওয়া হবে।"}
               </p>
             </div>
 
@@ -144,7 +175,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
                 variant="outline"
                 className="rounded-xl border-primary/30 text-primary hover:bg-primary/10 cursor-pointer font-bold text-xs"
               >
-                আরেকটি আবেদন করুন
+                {isEn ? "Submit Another Application" : "আরেকটি আবেদন করুন"}
               </Button>
               <a
                 href={whatsappFastTrackUrl}
@@ -153,7 +184,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs"
               >
                 <WhatsAppIcon className="h-4 w-4 fill-white" />
-                <span>জরুরি WhatsApp যোগাযোগ</span>
+                <span>{isEn ? "Urgent WhatsApp Contact" : "জরুরি WhatsApp যোগাযোগ"}</span>
               </a>
             </div>
           </div>
@@ -162,15 +193,17 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             <div className="space-y-1">
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-secondary dark:text-white flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-primary shrink-0" />
-                <span>পার্টনারশিপ আবেদন ফরম</span>
+                <span>{isEn ? "Partnership Application Form" : "পার্টনারশিপ আবেদন ফরম"}</span>
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                ফেনী সদরের লাইসেন্সপ্রাপ্ত বেসরকারি হাসপাতাল, ডায়াগনস্টিক ও ফার্মেসির জন্য সম্পূর্ণ ফ্রি তালিকাভুক্তি।
+                {isEn
+                  ? "100% free listing for licensed private hospitals, diagnostic centers, and pharmacies in Feni Sadar."
+                  : "ফেনী সদরের লাইসেন্সপ্রাপ্ত বেসরকারি হাসপাতাল, ডায়াগনস্টিক ও ফার্মেসির জন্য সম্পূর্ণ ফ্রি তালিকাভুক্তি।"}
               </p>
               {isDraftSaved && (
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)</span>
+                  <span>{isEn ? "Draft saved (auto-save active)" : "খসড়া সংরক্ষিত (অটো-ড্রাফট সক্রিয়)"}</span>
                 </div>
               )}
             </div>
@@ -178,7 +211,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             {/* Category Selector Chips */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-secondary dark:text-white flex items-center gap-1.5">
-                <span>প্রতিষ্ঠানের ধরণ / ক্যাটাগরি *</span>
+                <span>{isEn ? "Facility Type / Category *" : "প্রতিষ্ঠানের ধরণ / ক্যাটাগরি *"}</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {CATEGORIES.map((cat) => {
@@ -196,7 +229,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{cat.label}</span>
+                      <span className="truncate">{isEn ? cat.labelEn : cat.labelBn}</span>
                     </button>
                   );
                 })}
@@ -210,12 +243,20 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             <div className="space-y-1.5">
               <label htmlFor="partner-orgName" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>হাসপাতাল / ল্যাব / ফার্মেসির সম্পূর্ণ নাম *</span>
+                <span>
+                  {isEn
+                    ? "Full Name of Hospital / Lab / Pharmacy *"
+                    : "হাসপাতাল / ল্যাব / ফার্মেসির সম্পূর্ণ নাম *"}
+                </span>
               </label>
               <Input
                 id="partner-orgName"
                 {...register("orgName")}
-                placeholder="যেমন: কনসেপ্ট হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার"
+                placeholder={
+                  isEn
+                    ? "e.g. Concept Hospital & Diagnostic Center"
+                    : "যেমন: কনসেপ্ট হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার"
+                }
                 className="rounded-xl border-border bg-background/50 h-11 text-xs sm:text-sm"
               />
               {errors.orgName && (
@@ -227,12 +268,18 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             <div className="space-y-1.5">
               <label htmlFor="partner-address" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>প্রতিষ্ঠানের পূর্ণ ঠিকানা (ফেনী সদর) *</span>
+                <span>
+                  {isEn ? "Full Address (Feni Sadar) *" : "প্রতিষ্ঠানের পূর্ণ ঠিকানা (ফেনী সদর) *"}
+                </span>
               </label>
               <Input
                 id="partner-address"
                 {...register("address")}
-                placeholder="যেমন: এসএসকে রোড (সদর হাসপাতালের বিপরীতে), ফেনী সদর"
+                placeholder={
+                  isEn
+                    ? "e.g. SSK Road (Opposite Sadar Hospital), Feni Sadar"
+                    : "যেমন: এসএসকে রোড (সদর হাসপাতালের বিপরীতে), ফেনী সদর"
+                }
                 className="rounded-xl border-border bg-background/50 h-11 text-xs sm:text-sm"
               />
               {errors.address && (
@@ -244,16 +291,26 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             <div className="space-y-1.5">
               <label htmlFor="partner-discount" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                 <Tag className="h-3.5 w-3.5 text-primary" />
-                <span>মেম্বারদের জন্য প্রস্তাবিত ডিসকাউন্ট রেঞ্জ (১০-৩০% মেম্বার ছাড়) *</span>
+                <span>
+                  {isEn
+                    ? "Proposed Member Discount Range (10-30% Member Discount) *"
+                    : "মেম্বারদের জন্য প্রস্তাবিত ডিসকাউন্ট রেঞ্জ (১০-৩০% মেম্বার ছাড়) *"}
+                </span>
               </label>
               <Input
                 id="partner-discount"
                 {...register("discount")}
-                placeholder="যেমন: প্যাথলজিতে ২৫%, এক্স-রে/ইউএসজিতে ২০% ও বেড ভাড়ায় ১৫% ছাড়"
+                placeholder={
+                  isEn
+                    ? "e.g. 25% on pathology, 20% on X-Ray/USG & 15% on bed rent"
+                    : "যেমন: প্যাথলজিতে ২৫%, এক্স-রে/ইউএসজিতে ২০% ও বেড ভাড়ায় ১৫% ছাড়"
+                }
                 className="rounded-xl border-border bg-background/50 h-11 text-xs sm:text-sm"
               />
               <p className="text-[11px] text-muted-foreground">
-                হেলথ ক্লাব নীতি অনুযায়ী নির্দিষ্ট টাকার অঙ্ক নয়, ১০-৩০% শতকরা মেম্বার ছাড় প্রদর্শিত হয়।
+                {isEn
+                  ? "Per Health Club policy, percentage savings (10-30% Member Discount) are displayed rather than fixed Taka amounts."
+                  : "হেলথ ক্লাব নীতি অনুযায়ী নির্দিষ্ট টাকার অঙ্ক নয়, ১০-৩০% শতকরা মেম্বার ছাড় প্রদর্শিত হয়।"}
               </p>
               {errors.discount && (
                 <p className="text-2xs text-rose-600 font-medium">{errors.discount.message}</p>
@@ -264,12 +321,20 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             <div className="space-y-1.5">
               <label htmlFor="partner-contactName" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>যোগাযোগকারী কর্মকর্তা বা প্রতিনিধির নাম ও পদবী *</span>
+                <span>
+                  {isEn
+                    ? "Contact Person Name & Designation *"
+                    : "যোগাযোগকারী কর্মকর্তা বা প্রতিনিধির নাম ও পদবী *"}
+                </span>
               </label>
               <Input
                 id="partner-contactName"
                 {...register("contactName")}
-                placeholder="যেমন: মোঃ আশরাফুল কবির (ম্যানেজিং ডিরেক্টর / অ্যাডমিন)"
+                placeholder={
+                  isEn
+                    ? "e.g. Md. Ashraful Kabir (Managing Director / Admin)"
+                    : "যেমন: মোঃ আশরাফুল কবির (ম্যানেজিং ডিরেক্টর / অ্যাডমিন)"
+                }
                 className="rounded-xl border-border bg-background/50 h-11 text-xs sm:text-sm"
               />
               {errors.contactName && (
@@ -282,7 +347,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
               <div className="space-y-1.5">
                 <label htmlFor="partner-phone" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                   <PhoneCall className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span>অফিসিয়াল মোবাইল নম্বর *</span>
+                  <span>{isEn ? "Official Mobile Number *" : "অফিসিয়াল মোবাইল নম্বর *"}</span>
                 </label>
                 <Input
                   id="partner-phone"
@@ -299,7 +364,7 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
               <div className="space-y-1.5">
                 <label htmlFor="partner-email" className="text-xs font-semibold text-secondary dark:text-white cursor-pointer flex items-center gap-1.5">
                   <Mail className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span>অফিসিয়াল ইমেইল অ্যাড্রেস *</span>
+                  <span>{isEn ? "Official Email Address *" : "অফিসিয়াল ইমেইল অ্যাড্রেস *"}</span>
                 </label>
                 <Input
                   id="partner-email"
@@ -323,7 +388,15 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
                   className="mt-0.5 rounded border-border text-primary focus:ring-primary size-4 shrink-0 cursor-pointer"
                 />
                 <span>
-                  আমাদের প্রতিষ্ঠানটি <strong>ফেনী সদর</strong> সীমানায় অবস্থিত এবং সরকারের স্বাস্থ্য অধিদপ্তর (DGHS) বা সংশ্লিষ্ট কর্তৃপক্ষের যথাযথ লাইসেন্স রয়েছে।
+                  {isEn ? (
+                    <>
+                      Our facility is located within <strong>Feni Sadar</strong> and holds valid registration/licenses from DGHS or relevant authorities.
+                    </>
+                  ) : (
+                    <>
+                      আমাদের প্রতিষ্ঠানটি <strong>ফেনী সদর</strong> সীমানায় অবস্থিত এবং সরকারের স্বাস্থ্য অধিদপ্তর (DGHS) বা সংশ্লিষ্ট কর্তৃপক্ষের যথাযথ লাইসেন্স রয়েছে।
+                    </>
+                  )}
                 </span>
               </label>
               {errors.upazilaConsent && (
@@ -340,12 +413,12 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  <span>আবেদন জমা দেওয়া হচ্ছে...</span>
+                  <span>{isEn ? "Submitting Application..." : "আবেদন জমা দেওয়া হচ্ছে..."}</span>
                 </>
               ) : (
                 <>
                   <Send className="mr-2 h-4 w-4" />
-                  <span>পার্টনার আবেদন জমা দিন</span>
+                  <span>{isEn ? "Submit Partner Application" : "পার্টনার আবেদন জমা দিন"}</span>
                 </>
               )}
             </Button>
@@ -353,7 +426,9 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
             {/* WhatsApp Alternative */}
             <div className="pt-2 text-center space-y-2">
               <p className="text-2xs text-muted-foreground">
-                অনলাইন ফরম পূরণের সময় না থাকলে সরাসরি WhatsApp-এ ভিজিটিং কার্ড পাঠান:
+                {isEn
+                  ? "Prefer a quicker option? Send your visiting card or license directly on WhatsApp:"
+                  : "অনলাইন ফরম পূরণের সময় না থাকলে সরাসরি WhatsApp-এ ভিজিটিং কার্ড পাঠান:"}
               </p>
               <a
                 href={whatsappFastTrackUrl}
@@ -362,7 +437,11 @@ export default function PartnerRequestForm({ hotline }: PartnerRequestFormProps)
                 className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 <WhatsAppIcon className="h-4 w-4 fill-emerald-600" />
-                <span>WhatsApp-এ কার্ড বা লাইসেন্স ছবি পাঠান (+880 {effectiveHotline.replace(/^0/, "")})</span>
+                <span>
+                  {isEn
+                    ? `Send Card or License on WhatsApp (+880 ${effectiveHotline.replace(/^0/, "")})`
+                    : `WhatsApp-এ কার্ড বা লাইসেন্স ছবি পাঠান (+880 ${effectiveHotline.replace(/^0/, "")})`}
+                </span>
               </a>
             </div>
           </form>

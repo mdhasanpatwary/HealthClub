@@ -33,24 +33,64 @@ export const PROBASHI_FAQS = [
   },
 ];
 
-export function ProbashiFaqSection() {
+export const EN_PROBASHI_FAQS = [
+  {
+    question: "How can I book a specialist doctor serial for my family from abroad?",
+    answer:
+      "It is very simple. Message our dedicated WhatsApp desk (+8801886763849) or fill out the concierge form on this page with the patient's name, age, and symptoms. Our local team will coordinate with the specialist's chamber in Feni Sadar and send the confirmed serial token on WhatsApp.",
+  },
+  {
+    question: "Does Health Club charge any extra fee for managing doctor serials?",
+    answer:
+      "No, Health Club does not charge any extra service fee or hidden commission for doctor serial booking. The patient pays the standard chamber consultation fee directly at the counter.",
+  },
+  {
+    question: "How is the 10-30% member discount applied at partner hospitals & labs?",
+    answer:
+      "When the patient or family member presents their Health Club Digital Member Card at contracted partner diagnostic centers in Feni Sadar, they receive a guaranteed 10-30% discount on blood tests, X-Ray, USG, and other lab investigations.",
+  },
+  {
+    question: "Can patients from Daganbhuiyan, Sonagazi, or other upazilas use this service?",
+    answer:
+      "Yes. No matter which upazila of Feni district your family resides in, you can book serials from abroad. Contracted partner hospitals and diagnostic discounts apply when patients visit our partner facilities located in Feni Sadar.",
+  },
+  {
+    question: "What priority support do elderly parents get when visiting alone?",
+    answer:
+      "Our team coordinates in advance with the partner center's helpdesk so elderly parents visiting alone face minimal waiting and receive respectful, priority assistance during tests or consultations.",
+  },
+  {
+    question: "How will I view lab test reports and prescriptions while living abroad?",
+    answer:
+      "After the consultation and tests, photos and summaries of the prescription and diagnostic reports are shared directly to your WhatsApp number so you can monitor your family's health progress.",
+  },
+];
+
+export function ProbashiFaqSection({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
+  const faqs = isEn ? EN_PROBASHI_FAQS : PROBASHI_FAQS;
+
   return (
     <section id="probashi-faq" className="py-12 sm:py-16 bg-muted/20 border-b border-border/50">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
           <span className="inline-block text-xs font-bold text-primary tracking-widest uppercase bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20 mb-2 sm:mb-2.5">
-            জিজ্ঞাসা ও উত্তর
+            {isEn ? "Questions & Answers" : "জিজ্ঞাসা ও উত্তর"}
           </span>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-secondary dark:text-white">
-            প্রবাসী সেবা সংক্রান্ত সাধারণ প্রশ্নোত্তর (FAQ)
+            {isEn
+              ? "Probashi Care Frequently Asked Questions (FAQ)"
+              : "প্রবাসী সেবা সংক্রান্ত সাধারণ প্রশ্নোত্তর (FAQ)"}
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            প্রবাস থেকে পরিবারের চিকিৎসা সমন্বয় সম্পর্কে সচরাচর জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট উত্তর নিচে দেওয়া হলো।
+            {isEn
+              ? "Clear answers to common questions about coordinating family medical care in Feni from abroad."
+              : "প্রবাস থেকে পরিবারের চিকিৎসা সমন্বয় সম্পর্কে সচরাচর জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট উত্তর নিচে দেওয়া হলো।"}
           </p>
         </div>
 
         <div className="space-y-4">
-          {PROBASHI_FAQS.map((faq, idx) => (
+          {faqs.map((faq, idx) => (
             <details
               key={idx}
               className="group border border-border/80 rounded-2xl bg-card hover:bg-muted/30 transition-colors overflow-hidden"

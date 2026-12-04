@@ -13,50 +13,96 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-export function AmbulanceHowItWorks() {
-  const steps = [
-    {
-      step: "০১",
-      icon: Truck,
-      title: "গাড়ির ধরন নির্বাচন",
-      desc: "রোগীর অবস্থা অনুযায়ী স্ট্যান্ডার্ড নন-এসি, প্রিমিয়াম এসি, লাইফ সাপোর্ট আইসিইউ (ICU) বা লাশবাহী ফ্রিজিং অ্যাম্বুলেন্স এবং উপজেলা নির্বাচন করুন।",
-    },
-    {
-      step: "০২",
-      icon: PhoneCall,
-      title: "সরাসরি চালককে কল",
-      desc: "হাসপাতালের গেটের দালাল ছাড়াই সরাসরি ড্রাইভার বা সার্ভিস ওনারের নম্বরে কল করুন। গন্তব্য ও রোগীর বিস্তারিত জানিয়ে দ্রুত পিকআপ কনফার্ম করুন।",
-    },
-    {
-      step: "০৩",
-      icon: Clock,
-      title: "নিরাপদ ও দ্রুত স্থানান্তর",
-      desc: "আইসিইউ রোগীর ক্ষেত্রে ভেন্টিলেটর, অক্সিজেন সিলিন্ডার ও প্রশিক্ষিত প্যারামেডিক উপস্থিত রয়েছে কি না নিশ্চিত করে গন্তব্যে রওনা দিন।",
-    },
-  ];
+export function AmbulanceHowItWorks({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  const isEn = locale === "en";
 
-  const purposes = [
-    {
-      icon: ShieldCheck,
-      title: "দালালমুক্ত ন্যায্য ভাড়া",
-      desc: "হাসপাতাল চত্বরের মধ্যস্বত্বভোগী সিন্ডিকেট নির্মূল করে রোগী ও ড্রাইভারের মধ্যে সরাসরি ন্যায্য মূল্যে সেবা নিশ্চিত করা।",
-    },
-    {
-      icon: Activity,
-      title: "২৪/৭ আইসিইউ লাইফ সাপোর্ট নিশ্চয়তা",
-      desc: "স্ট্রোক, হার্ট অ্যাটাক বা ট্রমা রোগীদের জরুরি ভিত্তিতে ঢাকা বা চট্টগ্রাম নেওয়ার জন্য পোর্টেবল ভেন্টিলেটরযুক্ত আইসিইউ অ্যাম্বুলেন্স দ্রুত পৌঁছে দেওয়া।",
-    },
-    {
-      icon: MapPin,
-      title: "ফেনীর সব উপজেলায় কভারেজ",
-      desc: "ফেনী সদর ছাড়াও মহিপাল, দাগনভূঞা, ছাগলনাইয়া, পরশুরাম, ফুলগাজী ও সোনাগাজীতে অন-কল অ্যাম্বুলেন্স নেটওয়ার্ক সচল রাখা।",
-    },
-    {
-      icon: Clock,
-      title: "জরুরি রেসপন্স ও সার্বক্ষণিক মনিটরিং",
-      desc: "গভীর রাতে বা দূরপাল্লার হাইওয়েতে জরুরি প্রয়োজনে রোগী যেন আটকে না পড়েন, তার সার্বক্ষণিক তথ্য সরবরাহ।",
-    },
-  ];
+  const steps = isEn
+    ? [
+        {
+          step: "01",
+          icon: Truck,
+          title: "Select Vehicle Type",
+          desc: "Choose between standard Non-AC, premium AC, life-support ICU ventilator, or freezing mortuary ambulance based on the patient's condition.",
+        },
+        {
+          step: "02",
+          icon: PhoneCall,
+          title: "Call Driver Directly",
+          desc: "Call the driver or service owner directly without hospital-gate brokers. Share the destination and patient details for immediate dispatch.",
+        },
+        {
+          step: "03",
+          icon: Clock,
+          title: "Safe & Fast Transfer",
+          desc: "For ICU transfers, confirm the availability of a ventilator, oxygen cylinder, and trained paramedic before departure.",
+        },
+      ]
+    : [
+        {
+          step: "০১",
+          icon: Truck,
+          title: "গাড়ির ধরন নির্বাচন",
+          desc: "রোগীর অবস্থা অনুযায়ী স্ট্যান্ডার্ড নন-এসি, প্রিমিয়াম এসি, লাইফ সাপোর্ট আইসিইউ (ICU) বা লাশবাহী ফ্রিজিং অ্যাম্বুলেন্স এবং উপজেলা নির্বাচন করুন।",
+        },
+        {
+          step: "০২",
+          icon: PhoneCall,
+          title: "সরাসরি চালককে কল",
+          desc: "হাসপাতালের গেটের দালাল ছাড়াই সরাসরি ড্রাইভার বা সার্ভিস ওনারের নম্বরে কল করুন। গন্তব্য ও রোগীর বিস্তারিত জানিয়ে দ্রুত পিকআপ কনফার্ম করুন।",
+        },
+        {
+          step: "০৩",
+          icon: Clock,
+          title: "নিরাপদ ও দ্রুত স্থানান্তর",
+          desc: "আইসিইউ রোগীর ক্ষেত্রে ভেন্টিলেটর, অক্সিজেন সিলিন্ডার ও প্রশিক্ষিত প্যারামেডিক উপস্থিত রয়েছে কি না নিশ্চিত করে গন্তব্যে রওনা দিন।",
+        },
+      ];
+
+  const purposes = isEn
+    ? [
+        {
+          icon: ShieldCheck,
+          title: "Broker-Free Fair Fares",
+          desc: "Eliminate middlemen syndicates around hospitals and ensure fair, transparent pricing directly between patients and drivers.",
+        },
+        {
+          icon: Activity,
+          title: "24/7 ICU Life Support Readiness",
+          desc: "Rapidly dispatch portable ventilator-equipped ICU ambulances for stroke, heart attack, or trauma transfers to Dhaka or Chattogram.",
+        },
+        {
+          icon: MapPin,
+          title: "Coverage Across All Feni Upazilas",
+          desc: "Keep on-call ambulance networks active across Feni Sadar, Mohipal, Daganbhuiyan, Chhagalnaiya, Parshuram, Fulgazi, and Sonagazi.",
+        },
+        {
+          icon: Clock,
+          title: "Late-Night & Highway Response",
+          desc: "Ensure patients never get stranded during late-night emergencies or along the Dhaka-Chattogram highway.",
+        },
+      ]
+    : [
+        {
+          icon: ShieldCheck,
+          title: "দালালমুক্ত ন্যায্য ভাড়া",
+          desc: "হাসপাতাল চত্বরের মধ্যস্বত্বভোগী সিন্ডিকেট নির্মূল করে রোগী ও ড্রাইভারের মধ্যে সরাসরি ন্যায্য মূল্যে সেবা নিশ্চিত করা।",
+        },
+        {
+          icon: Activity,
+          title: "২৪/৭ আইসিইউ লাইফ সাপোর্ট নিশ্চয়তা",
+          desc: "স্ট্রোক, হার্ট অ্যাটাক বা ট্রমা রোগীদের জরুরি ভিত্তিতে ঢাকা বা চট্টগ্রাম নেওয়ার জন্য পোর্টেবল ভেন্টিলেটরযুক্ত আইসিইউ অ্যাম্বুলেন্স দ্রুত পৌঁছে দেওয়া।",
+        },
+        {
+          icon: MapPin,
+          title: "ফেনীর সব উপজেলায় কভারেজ",
+          desc: "ফেনী সদর ছাড়াও মহিপাল, দাগনভূঞা, ছাগলনাইয়া, পরশুরাম, ফুলগাজী ও সোনাগাজীতে অন-কল অ্যাম্বুলেন্স নেটওয়ার্ক সচল রাখা।",
+        },
+        {
+          icon: Clock,
+          title: "জরুরি রেসপন্স ও সার্বক্ষণিক মনিটরিং",
+          desc: "গভীর রাতে বা দূরপাল্লার হাইওয়েতে জরুরি প্রয়োজনে রোগী যেন আটকে না পড়েন, তার সার্বক্ষণিক তথ্য সরবরাহ।",
+        },
+      ];
 
   return (
     <section
@@ -67,19 +113,31 @@ export function AmbulanceHowItWorks() {
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20">
           <HelpCircle className="h-3.5 w-3.5" />
-          <span>কার্যপ্রণালী ও উদ্দেশ্য</span>
+          <span>{isEn ? "How It Works & Purpose" : "কার্যপ্রণালী ও উদ্দেশ্য"}</span>
         </div>
         <h2
           id="ambulance-how-it-works-heading"
           className="text-2xl sm:text-3xl font-extrabold text-foreground font-heading tracking-tight"
         >
-          ফেনী অ্যাম্বুলেন্স ডিরেক্টরি <span className="text-primary">কীভাবে কাজ করে</span> ও আমাদের উদ্দেশ্য কী?
+          {isEn ? (
+            <>
+              How the Feni Ambulance Directory <span className="text-primary">Works</span> & Our Purpose
+            </>
+          ) : (
+            <>
+              ফেনী অ্যাম্বুলেন্স ডিরেক্টরি <span className="text-primary">কীভাবে কাজ করে</span> ও আমাদের উদ্দেশ্য কী?
+            </>
+          )}
         </h2>
-        <p className="text-xs font-semibold text-primary">
-          How 24/7 Emergency Ambulance Service in Feni Works
-        </p>
+        {!isEn && (
+          <p className="text-xs font-semibold text-primary">
+            How 24/7 Emergency Ambulance Service in Feni Works
+          </p>
+        )}
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          জরুরি মুহূর্তে মুমূর্ষু রোগীকে হাসপাতালে স্থানান্তরে সময় অপচয় রোধে হেলথ ক্লাব ফেনীর যাচাইকৃত অ্যাম্বুলেন্স চালক ও মালিকদের সরাসরি তথ্য সরবরাহ করে।
+          {isEn
+            ? "To prevent delays during critical medical transfers, Health Club provides verified direct contact numbers for ambulance drivers and operators in Feni."
+            : "জরুরি মুহূর্তে মুমূর্ষু রোগীকে হাসপাতালে স্থানান্তরে সময় অপচয় রোধে হেলথ ক্লাব ফেনীর যাচাইকৃত অ্যাম্বুলেন্স চালক ও মালিকদের সরাসরি তথ্য সরবরাহ করে।"}
         </p>
       </div>
 
@@ -87,7 +145,7 @@ export function AmbulanceHowItWorks() {
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" />
-          <span>অ্যাম্বুলেন্স ডাকার ৩টি সহজ ধাপ:</span>
+          <span>{isEn ? "3 Simple Steps to Book an Ambulance:" : "অ্যাম্বুলেন্স ডাকার ৩টি সহজ ধাপ:"}</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {steps.map((st) => {
@@ -117,7 +175,7 @@ export function AmbulanceHowItWorks() {
       <div className="space-y-4 pt-4 border-t border-border/50">
         <h3 className="text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
           <Target className="h-4 w-4 text-primary" />
-          <span>আমাদের উদ্দেশ্য ও মূল লক্ষ্য:</span>
+          <span>{isEn ? "Our Purpose & Core Goals:" : "আমাদের উদ্দেশ্য ও মূল লক্ষ্য:"}</span>
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {purposes.map((p, idx) => {
@@ -146,21 +204,29 @@ export function AmbulanceHowItWorks() {
           <AlertCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="text-xs sm:text-sm font-bold text-foreground">
-              ঢাকা ও চট্টগ্রাম রুটের ভাড়ার স্বচ্ছতা
+              {isEn
+                ? "Dhaka & Chattogram Route Fare Transparency"
+                : "ঢাকা ও চট্টগ্রাম রুটের ভাড়ার স্বচ্ছতা"}
             </h4>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
-              ফেনী থেকে ঢাকা এসি অ্যাম্বুলেন্স সাধারণত ৫,৫০০-৭,০০০ টাকা এবং আইসিইউ ভেন্টিলেটর অ্যাম্বুলেন্স ১২,০০০-১৮,০০০ টাকা। বিস্তারিত ভাড়া তালিকা ও গাইড পড়তে আমাদের মূল ব্লগ পোস্টটি দেখুন।
+              {isEn
+                ? "Standard AC ambulance fares from Feni to Dhaka typically range around BDT 8,000–12,000 (Chattogram BDT 4,000–6,000), while ICU ventilator ambulances range BDT 12,000–18,000. Read our full guide for route details."
+                : "ফেনী থেকে ঢাকা এসি অ্যাম্বুলেন্স সাধারণত ৫,৫০০-৭,০০০ টাকা এবং আইসিইউ ভেন্টিলেটর অ্যাম্বুলেন্স ১২,০০০-১৮,০০০ টাকা। বিস্তারিত ভাড়া তালিকা ও গাইড পড়তে আমাদের মূল ব্লগ পোস্টটি দেখুন।"}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            href="/blog/feni-ambulance-and-oxygen-service-guide"
+            href={
+              isEn
+                ? "/en/blog/feni-ambulance-and-oxygen-service-guide"
+                : "/blog/feni-ambulance-and-oxygen-service-guide"
+            }
             prefetch={false}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs transition-colors shadow-xs"
           >
-            <span>সম্পূর্ণ অ্যাম্বুলেন্স গাইড</span>
+            <span>{isEn ? "Full Ambulance Guide" : "সম্পূর্ণ অ্যাম্বুলেন্স গাইড"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
@@ -169,7 +235,7 @@ export function AmbulanceHowItWorks() {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-card hover:bg-muted text-foreground border border-border font-bold text-xs transition-colors shadow-2xs"
           >
             <PlusCircle className="h-3.5 w-3.5 text-primary" />
-            <span>অ্যাম্বুলেন্স যুক্ত করুন</span>
+            <span>{isEn ? "Register Ambulance" : "অ্যাম্বুলেন্স যুক্ত করুন"}</span>
           </Link>
         </div>
       </div>

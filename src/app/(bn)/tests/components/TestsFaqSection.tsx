@@ -1,6 +1,79 @@
 import { HelpCircle, CheckCircle2 } from "lucide-react";
 
-export function TestsFaqSection() {
+const EN_TESTS_FAQS = [
+  {
+    q: "Do I need to fast (empty stomach) for a CBC blood test?",
+    a: "No, fasting is not required for a Complete Blood Count (CBC) test. You can give a blood sample anytime after normal meals. However, if Fasting Blood Sugar (FBS) or Lipid Profile is ordered alongside CBC, 8-12 hours of fasting is mandatory.",
+  },
+  {
+    q: "Why are metal objects prohibited during an MRI scan?",
+    a: "A 1.5 Tesla MRI machine generates a powerful magnetic field. Pacemakers, metallic implants, watches, or belts can be pulled by the magnet, creating serious safety hazards and distorting image clarity.",
+  },
+  {
+    q: "Which diagnostic centers accept Health Club card member discounts?",
+    a: "Contracted partner diagnostic centers and hospitals in Feni Sadar (including Life Care, Imperial NeuroCare, Niramoy Diagnostic, Feni Max, and Pacific Health Care) offer a guaranteed 10-30% member discount on pathology and radiology tests.",
+  },
+  {
+    q: "Why should antibiotics be paused before a Urine Culture test?",
+    a: "Taking a urine sample while on antibiotics can kill or suppress bacterial growth in the lab culture plate, leading to a false-negative report and delayed targeted treatment.",
+  },
+  {
+    q: "How much does an EEG test cost and what preparation is needed?",
+    a: "In Feni Sadar, regular market rates for a digital EEG test typically range from BDT 1,800 to 2,800. Health Club members receive a 10-30% discount with their digital card. Wash hair with shampoo the night before and avoid hair oil.",
+  },
+  {
+    q: "How much do Serum Creatinine, eGFR, and Cholesterol tests cost?",
+    a: "In Feni, Serum Creatinine costs BDT 350-500, eGFR costs BDT 400-600, and Lipid Profile / Cholesterol costs BDT 1,000-1,500. Health Club members save 10-30% at contracted Feni Sadar partner labs.",
+  },
+  {
+    q: "What are the costs for 2D Echo, Histopathology, and BMD DEXA scans?",
+    a: "A 2D Color Doppler Echocardiogram typically costs BDT 1,800-2,800, Histopathology biopsy BDT 1,500-3,000, and BMD DEXA scan BDT 2,000-3,200. Health Club members get 10-30% discounts at Feni Sadar partner centers.",
+  },
+  {
+    q: "Which diagnostic tests strictly require fasting?",
+    a: "Fasting Blood Sugar (FBS), Lipid Profile (10-12 hours fasting), Abdominal Ultrasound (6 hours fasting), Video Endoscopy (8 hours fasting), and Contrast CT scans require an empty stomach. Routine CBC, ECG, and Dengue tests do not require fasting.",
+  },
+  {
+    q: "Why is a full bladder needed before an abdominal/pelvic ultrasound?",
+    a: "A fluid-filled urinary bladder acts as an acoustic window for ultrasound waves, allowing clear visualization of the bladder wall, uterus, ovaries, or prostate.",
+  },
+  {
+    q: "How quickly are diagnostic lab test reports delivered?",
+    a: "Routine CBC, Blood Sugar, Creatinine, and ECG reports are usually ready within 1 to 4 hours. Culture & Sensitivity and Histopathology biopsy reports require 48 hours and 5-7 days respectively.",
+  },
+];
+
+export function TestsFaqSection({ locale = "bn" }: { locale?: "bn" | "en" }) {
+  if (locale === "en") {
+    return (
+      <section id="tests-faq-section" aria-label="Frequently Asked Questions" className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-primary" />
+            <span>Diagnostic Tests &amp; Preparation FAQs</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Evidence-based clinical answers on lab test preparation, fasting rules, and 10-30% member discounts in Feni Sadar.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {EN_TESTS_FAQS.map((item, idx) => (
+            <div key={idx} className="rounded-2xl border border-border/80 bg-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-foreground flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <span>{item.q}</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="tests-faq-section" aria-label="সাধারণ প্রশ্নোত্তর" className="space-y-4">
       <div className="space-y-1">

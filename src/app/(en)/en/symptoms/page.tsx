@@ -8,6 +8,9 @@ import {
   HelpCircle,
   ArrowRight,
   PhoneCall,
+  Building2,
+  CheckCircle,
+  Calendar,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -67,6 +70,7 @@ export default async function EnglishSymptomsHubPage() {
   const symptoms = await getAllSymptomsAction();
   const jsonLd = buildEnSymptomsHubJsonLd(symptoms);
   const enSymptomCards = symptoms.map(toEnSymptomCardItem);
+  const lastUpdatedEn = new Date().toISOString().slice(0, 10);
 
   const countByCat = new Map<SymptomItem["bodyPartCategory"], number>();
   for (const s of symptoms) {
@@ -86,33 +90,51 @@ export default async function EnglishSymptomsHubPage() {
     <>
       <JsonLd data={jsonLd} />
 
-      <main className="min-h-screen bg-background py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <main className="min-h-screen bg-background py-6 sm:py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          {/* Breadcrumbs */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/en" },
-                { label: "Symptoms Guide" },
+                { label: "Symptom Checker & Specialist Triage" },
               ]}
             />
             <InlineLanguageLink href="/symptoms" targetLocale="bn" />
           </div>
 
-          <header className="text-center max-w-3xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider">
-              <Stethoscope className="h-3.5 w-3.5" />
-              <span>Symptom-to-Specialist Triage (English Edition)</span>
-            </div>
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-              Clinical Symptom Checker &amp; Specialist Doctor Guide
-            </h1>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Evidence-based clinical reference covering {symptoms.length} symptoms: possible medical causes, first steps, red-flag emergency warning signs, and which specialist doctor to consult in Feni &amp; Bangladesh.
-            </p>
-          </header>
+          {/* Hero Section with BLUF Answer Capsule (matches BN layout) */}
+          <section className="space-y-4">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                <Stethoscope className="h-3.5 w-3.5" />
+                <span>Clinical Symptom-to-Specialist Navigator</span>
+              </div>
 
-          {/* Emergency Warning Strip (matching /symptoms) */}
-          <section aria-label="Emergency warning">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground font-heading">
+                Clinical Symptom Checker &amp; Specialist Doctor Guide
+              </h1>
+
+              <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+                Find out which specialist doctor to consult for any symptom, when home care is safe, and when to rush to an emergency hospital without delay—covering {symptoms.length} clinical symptoms.
+              </p>
+            </div>
+
+            {/* Direct Answer Capsule (BLUF) */}
+            <div
+              id="overview"
+              className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2 shadow-2xs"
+            >
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
+                <Sparkles className="h-4 w-4 shrink-0" />
+                <span>Direct Answer (BLUF — Bottom Line Up Front):</span>
+              </div>
+              <p className="text-sm sm:text-base font-medium text-foreground/90 leading-relaxed">
+                Consulting the right medical specialist saves critical time and unnecessary tests: see a Cardiologist for chest pressure, a General Surgeon for severe right lower abdominal pain, an Orthopedic Spine Specialist for radiating back pain, and a Nephrologist for painful urination or kidney flank pain. For sudden breathlessness, stroke signs, or seizures, seek emergency hospital care immediately (999 or Feni General Hospital ER: 0331-74011).
+              </p>
+            </div>
+
+            {/* Emergency Red-Flag Banner */}
             <div
               id="emergency-red-flags-summary"
               className="rounded-2xl border border-rose-500/30 bg-rose-500/10 dark:bg-rose-950/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs"
@@ -141,7 +163,7 @@ export default async function EnglishSymptomsHubPage() {
                 </a>
                 <Link
                   prefetch={false}
-                  href="/emergency/ambulances"
+                  href="/en/emergency/ambulances"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-background text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
                 >
                   <span>Emergency Ambulance</span>
@@ -150,71 +172,46 @@ export default async function EnglishSymptomsHubPage() {
             </div>
           </section>
 
-          {/* BLUF Answer Capsule */}
-          <section
-            id="overview"
-            className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2"
-          >
-            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
-              <Sparkles className="h-4 w-4 shrink-0" />
-              <span>Quick Triage Summary (BLUF)</span>
-            </div>
-            <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-              Consulting the right medical specialist saves critical time and unnecessary tests: see a Cardiologist for chest pressure, a General Surgeon for severe right lower abdominal pain, an Orthopedic Specialist for radiating spine pain, and a Nephrologist for painful urination or kidney flank pain. For sudden breathlessness, stroke signs, or seizures, seek emergency hospital care immediately (999 or Feni General Hospital Emergency: 0331-74011).
-            </p>
-          </section>
-
-          {/* Body System Jump Chips */}
-          <nav aria-label="Symptom categories" className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <a
-                key={cat.id}
-                href={`#cat-${cat.id}`}
-                className="px-3 py-1.5 rounded-xl border border-border/80 bg-card hover:border-primary/40 hover:text-primary text-xs font-semibold text-foreground transition-colors"
-              >
-                {cat.labelEn}
-              </a>
-            ))}
-          </nav>
-
-          {/* Bilingual / Banglish Search & Categorized Symptom Cards */}
-          <Suspense
-            fallback={
-              <div className="rounded-2xl border border-border/80 bg-card p-6 text-sm text-muted-foreground">
-                Loading clinical symptoms directory...
-              </div>
-            }
-          >
-            <EnSymptomsDirectory
-              symptoms={enSymptomCards}
-              categories={categories}
-              categoryLabels={SYMPTOM_BODY_PART_LABELS_EN}
-            />
-          </Suspense>
-
-          <AdSenseUnit variant="banner" format="horizontal" />
-
-          {/* Emergency Disclaimer */}
-          <section className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-400 text-xs font-bold uppercase tracking-wider">
-                <ShieldAlert className="h-4 w-4" />
-                <span>24/7 Emergency Red-Flag Alert</span>
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                For severe chest pain, breathing distress, stroke signs, unconsciousness, or heavy bleeding, call{" "}
-                <strong className="text-foreground">999</strong>, <strong className="text-foreground">16263</strong>, or Feni 250-Bed General Hospital Emergency (<strong className="text-foreground">0331-74011</strong>).
-              </p>
-            </div>
-            <Link
-              href="/emergency"
-              prefetch={false}
-              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors"
+          {/* Interactive Search & Categorized Symptom Cards */}
+          <section aria-label="Search symptoms and directory">
+            <Suspense
+              fallback={
+                <div className="rounded-2xl border border-border/70 bg-card p-6 text-sm text-muted-foreground">
+                  Loading clinical symptoms directory...
+                </div>
+              }
             >
-              <span>Emergency Directory</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              <EnSymptomsDirectory
+                symptoms={enSymptomCards}
+                categories={categories}
+                categoryLabels={SYMPTOM_BODY_PART_LABELS_EN}
+              />
+            </Suspense>
           </section>
+
+          {/* Partner Facility & Geographic Scope Notice (matches BN layout) */}
+          <section className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6 space-y-3">
+            <div className="flex items-center gap-2 text-primary font-bold text-sm sm:text-base">
+              <Building2 className="h-5 w-5" />
+              <span>Contracted Partner Diagnostic Benefits &amp; Geographic Scope (Feni Sadar)</span>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-medium">
+              Health Club currently maintains contracted partner hospitals, clinics, and diagnostic centers strictly within <strong>Feni Sadar</strong>. There are no contracted partner facilities in Daganbhuiyan, Chhagalnaiya, Sonagazi, Parshuram, or Fulgazi; however, all members visiting contracted Feni Sadar partner centers receive a verified <strong>10-30% member discount</strong>.
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <Link
+                prefetch={false}
+                href="/en/partner-hospitals"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
+              >
+                <span>View Partner Hospitals &amp; Diagnostic Centers in Feni Sadar</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </section>
+
+          {/* High-Viewability Sponsored Banner Unit */}
+          <AdSenseUnit variant="banner" format="horizontal" />
 
           {/* FAQs */}
           <section id="faq-section" className="space-y-4">
@@ -233,6 +230,40 @@ export default async function EnglishSymptomsHubPage() {
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Medical E-E-A-T Reviewer Badge & Editorial Policy (matches BN layout) */}
+          <section className="rounded-2xl border border-border/80 bg-muted/30 p-5 sm:p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-foreground">
+                <CheckCircle className="h-4 w-4 text-emerald-600" />
+                <span>Medical Review &amp; Clinical Reliability (Medical E-E-A-T Attribution)</span>
+              </div>
+              <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+                <Calendar className="h-3 w-3" />
+                <span>Last Updated: {lastUpdatedEn}</span>
+              </div>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              All clinical triage information in this directory is prepared in accordance with Bangladesh Medical &amp; Dental Council (BMDC) guidelines and World Health Organization (WHO) clinical protocols, reviewed by the{" "}
+              <strong className="text-foreground">Health Club Editorial Team</strong>.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+              <Link
+                prefetch={false}
+                href="/en/editorial-policy"
+                className="font-bold text-primary hover:underline flex items-center gap-1"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+                <span>Read our Editorial &amp; Fact-Checking Policy</span>
+              </Link>
+              <span className="text-muted-foreground">•</span>
+              <span className="text-muted-foreground">
+                Not a substitute for emergency medical care; visit a hospital immediately for severe symptoms.
+              </span>
             </div>
           </section>
         </div>

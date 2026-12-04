@@ -19,16 +19,18 @@ const AmbulanceRegisterDialog = dynamic(
 
 interface CommunityNetworkCTAProps {
   hotline?: string;
+  locale?: "bn" | "en";
 }
 
-export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProps) {
+export default function CommunityNetworkCTA({ hotline, locale = "bn" }: CommunityNetworkCTAProps) {
+  const isEn = locale === "en";
   const [isDonorModalOpen, setIsDonorModalOpen] = useState(false);
   const [isAmbulanceModalOpen, setIsAmbulanceModalOpen] = useState(false);
 
   const rawHotline = (hotline || process.env.NEXT_PUBLIC_HOTLINE_PHONE || "01886763849").replace(/[^0-9]/g, "");
   const normalizedHotline = rawHotline.replace(/^(880|88|0)/, "");
   const hotlineTel = `+880${normalizedHotline}`;
-  const hotlineDisplay = toBanglaNums(`+880 ${normalizedHotline}`);
+  const hotlineDisplay = isEn ? `+880 ${normalizedHotline}` : toBanglaNums(`+880 ${normalizedHotline}`);
 
   return (
     <section
@@ -42,16 +44,20 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
           className="bg-primary/10 text-emerald-800 dark:text-emerald-300 border-primary/20 font-bold px-3 py-1 text-xs"
         >
           <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-          জরুরি স্বাস্থ্য সহায়তা নেটওয়ার্ক
+          {isEn ? "Emergency Healthcare Support Network" : "জরুরি স্বাস্থ্য সহায়তা নেটওয়ার্ক"}
         </Badge>
         <h2
           id="community-network-heading"
           className="font-heading text-xl sm:text-3xl md:text-4xl font-bold text-secondary dark:text-white"
         >
-          ফেনীর জরুরি স্বাস্থ্য নেটওয়ার্কে অংশীদার হোন
+          {isEn
+            ? "Join Feni's Emergency Healthcare Network"
+            : "ফেনীর জরুরি স্বাস্থ্য নেটওয়ার্কে অংশীদার হোন"}
         </h2>
         <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
-          আপনি অ্যাম্বুলেন্স চালক, রক্তদাতা কিংবা স্বাস্থ্যসেবা প্রতিষ্ঠান যাই হোন না কেন—সবার জন্য রয়েছে আলাদা ডেডিকেটেড যুক্ত হওয়ার সুবিধা।
+          {isEn
+            ? "Whether you are an ambulance driver, voluntary blood donor, or healthcare facility—join our dedicated network to serve patients."
+            : "আপনি অ্যাম্বুলেন্স চালক, রক্তদাতা কিংবা স্বাস্থ্যসেবা প্রতিষ্ঠান যাই হোন না কেন—সবার জন্য রয়েছে আলাদা ডেডিকেটেড যুক্ত হওয়ার সুবিধা।"}
         </p>
       </div>
 
@@ -66,27 +72,29 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
                   <Truck className="h-6 w-6" />
                 </div>
                 <Badge variant="outline" className="text-2xs font-bold text-primary border-primary/30">
-                  অ্যাম্বুলেন্স চালক/মালিক
+                  {isEn ? "Ambulance Driver / Owner" : "অ্যাম্বুলেন্স চালক/মালিক"}
                 </Badge>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-heading text-lg sm:text-xl font-bold text-secondary dark:text-white">
-                  অ্যাম্বুলেন্স তালিকাভুক্ত করুন
+                  {isEn ? "List Your Ambulance" : "অ্যাম্বুলেন্স তালিকাভুক্ত করুন"}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  ফেনীর ২৪/৭ জরুরি অ্যাম্বুলেন্স তালিকায় আপনার গাড়ির ধরন, স্ট্যান্ড ও ফোন নম্বর যুক্ত করুন।
+                  {isEn
+                    ? "Add your vehicle type, stand location, and phone number to Feni's 24/7 emergency ambulance directory."
+                    : "ফেনীর ২৪/৭ জরুরি অ্যাম্বুলেন্স তালিকায় আপনার গাড়ির ধরন, স্ট্যান্ড ও ফোন নম্বর যুক্ত করুন।"}
                 </p>
               </div>
 
               <ul className="text-2xs sm:text-xs text-muted-foreground space-y-1.5 pt-1">
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>সম্পূর্ণ ফ্রি তালিকাভুক্তি</span>
+                  <span>{isEn ? "100% Free Listing" : "সম্পূর্ণ ফ্রি তালিকাভুক্তি"}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>দালালমুক্ত সরাসরি রোগীর কল</span>
+                  <span>{isEn ? "Direct Broker-Free Patient Calls" : "দালালমুক্ত সরাসরি রোগীর কল"}</span>
                 </li>
               </ul>
             </div>
@@ -100,7 +108,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
               )}
             >
               <Truck className="mr-2 h-4 w-4" />
-              অ্যাম্বুলেন্স যুক্ত করুন
+              {isEn ? "Register Ambulance" : "অ্যাম্বুলেন্স যুক্ত করুন"}
             </Link>
           </CardContent>
         </Card>
@@ -114,41 +122,43 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
                   <Heart className="h-6 w-6 fill-rose-500/20" />
                 </div>
                 <Badge variant="outline" className="text-2xs font-bold text-rose-600 border-rose-500/30">
-                  রক্তদাতা / ব্লাড ব্যাংক
+                  {isEn ? "Blood Donor / Blood Bank" : "রক্তদাতা / ব্লাড ব্যাংক"}
                 </Badge>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-heading text-lg sm:text-xl font-bold text-secondary dark:text-white">
-                  রক্তদাতা নেটওয়ার্কে যোগ দিন
+                  {isEn ? "Join Blood Donor Network" : "রক্তদাতা নেটওয়ার্কে যোগ দিন"}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  জরুরি রক্তের প্রয়োজনে মুমূর্ষু রোগীর পাশে দাঁড়াতে রক্তদাতা হিসেবে নাম ও রক্তের গ্রুপ নিবন্ধন করুন।
+                  {isEn
+                    ? "Register your name and blood group to stand beside critical patients during urgent blood needs."
+                    : "জরুরি রক্তের প্রয়োজনে মুমূর্ষু রোগীর পাশে দাঁড়াতে রক্তদাতা হিসেবে নাম ও রক্তের গ্রুপ নিবন্ধন করুন।"}
                 </p>
               </div>
 
               <ul className="text-2xs sm:text-xs text-muted-foreground space-y-1.5 pt-1">
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-rose-600 shrink-0" />
-                  <span>উপজেলা অনুযায়ী দ্রুত কল পাওয়া</span>
+                  <span>{isEn ? "Fast Upazila-Based Matching" : "উপজেলা অনুযায়ী দ্রুত কল পাওয়া"}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-rose-600 shrink-0" />
-                  <span>১০০% মানবিক ও সেবামূলক</span>
+                  <span>{isEn ? "100% Voluntary & Humanitarian" : "১০০% মানবিক ও সেবামূলক"}</span>
                 </li>
               </ul>
             </div>
 
             <Link
               prefetch={false}
-              href="/emergency/blood-donors/register"
+              href={isEn ? "/en/emergency/blood-donors/register" : "/emergency/blood-donors/register"}
               className={cn(
                 buttonVariants({ variant: "default" }),
                 "w-full bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl mt-2 cursor-pointer shadow-xs"
               )}
             >
               <Heart className="mr-2 h-4 w-4 fill-white" />
-              রক্তদাতা হিসেবে যুক্ত হোন
+              {isEn ? "Register as Blood Donor" : "রক্তদাতা হিসেবে যুক্ত হোন"}
             </Link>
           </CardContent>
         </Card>
@@ -162,40 +172,42 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
                   <Building2 className="h-6 w-6" />
                 </div>
                 <Badge variant="outline" className="text-2xs font-bold text-blue-600 border-blue-500/30">
-                  হাসপাতাল / ল্যাব / ফার্মেসি
+                  {isEn ? "Hospital / Lab / Pharmacy" : "হাসপাতাল / ল্যাব / ফার্মেসি"}
                 </Badge>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-heading text-lg sm:text-xl font-bold text-secondary dark:text-white">
-                  অফিসিয়াল পার্টনার হোন
+                  {isEn ? "Become an Official Partner" : "অফিসিয়াল পার্টনার হোন"}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  হেলথ ক্লাবের পার্টনার নেটওয়ার্কে যুক্ত হয়ে ক্লাবের মেম্বারদের বিশেষ ছাড় ও সেবা প্রদান করুন।
+                  {isEn
+                    ? "Join Health Club's partner network to offer verified member discounts and priority healthcare services."
+                    : "হেলথ ক্লাবের পার্টনার নেটওয়ার্কে যুক্ত হয়ে ক্লাবের মেম্বারদের বিশেষ ছাড় ও সেবা প্রদান করুন।"}
                 </p>
               </div>
 
               <ul className="text-2xs sm:text-xs text-muted-foreground space-y-1.5 pt-1">
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-blue-600 shrink-0" />
-                  <span>ভেরিফাইড মেম্বার ও পরিবারগুলোর কাছে প্রচার</span>
+                  <span>{isEn ? "Visibility to Verified Members" : "ভেরিফাইড মেম্বার ও পরিবারগুলোর কাছে প্রচার"}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-blue-600 shrink-0" />
-                  <span>ডিজিটাল কিউআর কার্ড ভেরিফিকেশন</span>
+                  <span>{isEn ? "Digital QR Card Verification" : "ডিজিটাল কিউআর কার্ড ভেরিফিকেশন"}</span>
                 </li>
               </ul>
             </div>
 
             <Link
               prefetch={false}
-              href="/become-partner"
+              href={isEn ? "/en/become-partner" : "/become-partner"}
               className={cn(
                 buttonVariants({ variant: "secondary" }),
                 "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl mt-2 cursor-pointer shadow-md"
               )}
             >
-              <span>পার্টনার আবেদন ফরম</span>
+              <span>{isEn ? "Partner Application Form" : "পার্টনার আবেদন ফরম"}</span>
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </CardContent>
@@ -206,10 +218,12 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
       <div className="p-4 sm:p-5 rounded-2xl bg-muted/60 border border-border/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left mx-4">
         <div className="space-y-0.5">
           <p className="text-xs sm:text-sm font-bold text-secondary dark:text-white">
-            অন্য কোনো সহায়তা বা তথ্য প্রয়োজন?
+            {isEn ? "Need any other help or information?" : "অন্য কোনো সহায়তা বা তথ্য প্রয়োজন?"}
           </p>
           <p className="text-2xs sm:text-xs text-muted-foreground">
-            আমাদের জরুরি সমন্বয়ক টিমের সাথে সরাসরি কথা বলতে পারেন।
+            {isEn
+              ? "Speak directly with our emergency coordination team."
+              : "আমাদের জরুরি সমন্বয়ক টিমের সাথে সরাসরি কথা বলতে পারেন।"}
           </p>
         </div>
 
@@ -220,15 +234,15 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs font-bold transition-colors cursor-pointer"
           >
             <Truck className="h-3.5 w-3.5 text-primary" />
-            <span>অ্যাম্বুলেন্স নিবন্ধন (ফ্রি)</span>
+            <span>{isEn ? "Register Ambulance (Free)" : "অ্যাম্বুলেন্স নিবন্ধন (ফ্রি)"}</span>
           </Link>
           <Link
             prefetch={false}
-            href="/emergency/blood-donors/register"
+            href={isEn ? "/en/emergency/blood-donors/register" : "/emergency/blood-donors/register"}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-500/30 text-xs font-bold transition-colors cursor-pointer"
           >
             <Heart className="h-3.5 w-3.5 text-rose-600" />
-            <span>রক্তদাতা নিবন্ধন (ফ্রি)</span>
+            <span>{isEn ? "Register Donor (Free)" : "রক্তদাতা নিবন্ধন (ফ্রি)"}</span>
           </Link>
           <Link
             prefetch={false}
@@ -236,7 +250,7 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-emerald-800 dark:text-emerald-300 border border-primary/30 text-xs font-bold transition-colors cursor-pointer"
           >
             <Stethoscope className="h-3.5 w-3.5 text-primary" />
-            <span>ডাক্তার চেম্বার নিবন্ধন (ফ্রি)</span>
+            <span>{isEn ? "Doctor Chamber Listing (Free)" : "ডাক্তার চেম্বার নিবন্ধন (ফ্রি)"}</span>
           </Link>
           <a
             href={`tel:${hotlineTel}`}
@@ -247,14 +261,14 @@ export default function CommunityNetworkCTA({ hotline }: CommunityNetworkCTAProp
           </a>
           <Link
             prefetch={false}
-            href="/contact"
+            href={isEn ? "/en/contact" : "/contact"}
             className={buttonVariants({
               variant: "ghost",
               size: "sm",
               className: "text-xs font-semibold rounded-xl",
             })}
           >
-            যোগাযোগ পেইজ
+            {isEn ? "Contact Page" : "যোগাযোগ পেইজ"}
           </Link>
         </div>
       </div>

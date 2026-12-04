@@ -3,27 +3,24 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
   Pill,
-  ShieldCheck,
-  AlertTriangle,
+  ChevronRight,
+  ChevronLeft,
   CheckCircle2,
-  HelpCircle,
   Sparkles,
-  ArrowRight,
+  HelpCircle,
   Stethoscope,
-  Languages,
+  ArrowRight,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import { ContentEngagementTracker } from "@/components/analytics/ContentEngagementTracker";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { InlineLanguageLink } from "@/components/seo/InlineLanguageLink";
+import { MedicineSafetyAlert } from "@/app/(bn)/medicines/components/MedicineSafetyAlert";
+import { MedicineDosageTable } from "@/app/(bn)/medicines/components/MedicineDosageTable";
+import { MedicineSideEffectsSection } from "@/app/(bn)/medicines/components/MedicineSideEffectsSection";
+import { MedicineQuickFacts } from "@/app/(bn)/medicines/components/MedicineQuickFacts";
 import {
   getAllMedicineSlugs,
   getMedicineBySlug,
@@ -42,6 +39,7 @@ import {
 import { getEnCrossLinksForMedicine } from "@/lib/seo/enCrossLinkMesh";
 import { EnCrossLinkSection } from "@/components/seo/EnCrossLinkSection";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
+import { translateBengaliProfileTextToEn } from "@/lib/seo/bilingualProfileHelper";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -91,8 +89,6 @@ export default async function EnglishMedicineDetailPage({
   const pregnancySummaryEn = getPregnancySafetySummaryEn(medicine.pregnancyCategory);
   const cleanGenericEn = medicine.genericNameEn.split("(")[0]?.trim();
   const indicationsEn = medicine.indicationsEn || [];
-  const commonSideEffectsEn = medicine.sideEffects.commonEn || [];
-  const severeSideEffectsEn = medicine.sideEffects.rareOrSevereEn || [];
   const enFaqs = medicine.faqs.filter((f) => f.questionEn && f.answerEn);
   const crossLinks = getEnCrossLinksForMedicine(medicine);
   const consultantHref =
@@ -100,8 +96,19 @@ export default async function EnglishMedicineDetailPage({
     "/en/consultants";
   const jsonLd = buildEnMedicineJsonLd(medicine);
 
+  const mandatoryWarningEn = medicine.prescriptionRequired
+    ? "Do not take this prescription medicine without consulting a registered doctor. Improper dosage or self-medication can cause serious adverse effects."
+    : "Follow standard dosage guidelines carefully. Consult a registered physician if symptoms persist or worsen.";
+  const otcStatusEn = medicine.prescriptionRequired
+    ? "Prescription Only (Rx) — requires a registered doctor's prescription in Bangladesh."
+    : "OTC / Physician Guidance — available over the counter for short-term symptom relief.";
+
+  const availableFormsEn = medicine.availableFormsBn
+    .map((f) => translateBengaliProfileTextToEn(f))
+    .filter((f) => f && !/[\u0980-\u09FF]/.test(f));
+
   return (
-    <>
+    <article className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <JsonLd data={jsonLd} />
       <ContentEngagementTracker
         contentType="medicine"
@@ -110,291 +117,274 @@ export default async function EnglishMedicineDetailPage({
         category={medicine.category}
       />
 
-      <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-6 sm:py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/en" },
-                { label: "Medicine Guide (EN)", href: "/en/medicines" },
-                { label: cleanGenericEn },
-              ]}
-            />
-            <Link
-              href={`/medicines/${medicine.slug}`}
-              prefetch={false}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/80 bg-card hover:bg-muted text-xs font-semibold text-foreground transition-colors"
-            >
-              <Languages className="h-3.5 w-3.5 text-primary" />
-              <span>বাংলায় পড়ুন</span>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+        {/* Navigation Breadcrumb (matches BN layout) */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
+            <Link prefetch={false} href="/en" className="hover:text-primary transition-colors">
+              Home
             </Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link prefetch={false} href="/en/medicines" className="hover:text-primary transition-colors">
+              Medicine Guide
+            </Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-slate-900 dark:text-slate-100 font-medium truncate max-w-[200px] sm:max-w-none">
+              {cleanGenericEn}
+            </span>
+          </nav>
+          <InlineLanguageLink
+            href={`/medicines/${medicine.slug}`}
+            targetLocale="bn"
+          />
+        </div>
+
+        {/* Header Section (matches BN layout) */}
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="text-xs border-primary/40 text-primary bg-primary/5">
+              {categoryLabelEn}
+            </Badge>
+            <Badge
+              variant={medicine.prescriptionRequired ? "destructive" : "secondary"}
+              className="text-xs font-medium"
+            >
+              {medicine.prescriptionRequired ? "Prescription Only (Rx)" : "OTC / Guidance"}
+            </Badge>
+            <Badge
+              variant="outline"
+              className="text-xs text-amber-700 dark:text-amber-400 border-amber-500/40 bg-amber-500/5"
+            >
+              Pregnancy Category {medicine.pregnancyCategory}
+            </Badge>
           </div>
 
-          {/* Header Card */}
-          <header className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 space-y-5 shadow-2xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-primary/10 text-primary border border-primary/20">
-                {categoryLabelEn}
-              </Badge>
-              <Badge variant="outline">
-                {medicine.prescriptionRequired ? "Prescription Only (Rx)" : "OTC / Physician Guidance"}
-              </Badge>
-              <Badge variant="outline">Pregnancy Cat: {medicine.pregnancyCategory}</Badge>
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
+            {cleanGenericEn} — Uses, Dosage, Side Effects &amp; Safety
+          </h1>
+          <p className="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
+            {medicine.therapeuticClassEn}
+            {medicine.brandNamesEn[0] ? ` • Common Brand: ${medicine.brandNamesEn[0]}` : ""}
+          </p>
+
+          {/* Popular Brands Tags */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Popular Brands in Bangladesh:
+            </span>
+            {medicine.brandNamesEn.map((brand, idx) => (
+              <span
+                key={idx}
+                className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80"
+              >
+                {brand}
+              </span>
+            ))}
+          </div>
+        </header>
+
+        {/* Mandatory Medical Safety Alert Banner (matches BN layout) */}
+        <MedicineSafetyAlert
+          mandatoryWarning={mandatoryWarningEn}
+          prescriptionRequired={medicine.prescriptionRequired}
+          otcStatus={otcStatusEn}
+          pregnancyCategory={medicine.pregnancyCategory}
+          pregnancySafety={pregnancySummaryEn}
+          locale="en"
+        />
+
+        {/* GEO BLUF Direct Answer Capsule (matches BN layout) */}
+        {medicine.blufAnswerEn && (
+          <section
+            id="overview"
+            aria-label="Quick medicine overview"
+            className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6 space-y-2 shadow-xs"
+          >
+            <div className="flex items-center gap-2 font-bold text-xs sm:text-sm uppercase tracking-wider text-primary">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>Direct Clinical Answer Capsule (BLUF)</span>
             </div>
-
-            <div className="space-y-2">
-              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
-                {cleanGenericEn} — Uses, Dosage, Side Effects &amp; Safety
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                <strong className="text-foreground">Therapeutic Class:</strong>{" "}
-                {medicine.therapeuticClassEn} &middot;{" "}
-                <strong className="text-foreground">Common Brands (BD):</strong>{" "}
-                {medicine.brandNamesEn.join(", ")}
-              </p>
+            <p className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+              {medicine.blufAnswerEn}
+            </p>
+            <div className="pt-2 border-t border-primary/15 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-slate-600 dark:text-slate-400">
+                Generic: <strong className="text-slate-900 dark:text-slate-100">{medicine.genericNameEn}</strong> ({medicine.therapeuticClassEn})
+              </span>
+              <InlineLanguageLink
+                href={`/medicines/${medicine.slug}`}
+                targetLocale="bn"
+                label="বাংলায় পড়ুন"
+              />
             </div>
-          </header>
+          </section>
+        )}
 
-          {/* BLUF Answer Capsule */}
-          {medicine.blufAnswerEn && (
-            <section
-              id="overview"
-              className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/25 p-5 sm:p-6 space-y-2"
-            >
-              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider">
-                <Sparkles className="h-4 w-4 shrink-0" />
-                <span>Quick Clinical Answer</span>
-              </div>
-              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-                {medicine.blufAnswerEn}
-              </p>
-            </section>
-          )}
-
-          {/* Main Grid: Content (Left 2 cols) & Quick Facts Sidebar (Right 1 col) */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-8">
-              {/* Indications */}
-              {indicationsEn.length > 0 && (
-                <section className="rounded-2xl border border-border/70 bg-card p-6 space-y-4">
-                  <h2 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-                    <Pill className="h-5 w-5 text-primary" />
-                    <span>Approved Clinical Uses &amp; Indications</span>
-                  </h2>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-muted-foreground">
-                    {indicationsEn.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {/* Dosage Table */}
+        {/* Main Grid: Content (Left 2 cols) & Quick Specs Sidebar (Right 1 col) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-8">
+            {/* Indications Section (matches BN layout) */}
+            {indicationsEn.length > 0 && (
               <section className="space-y-3">
-                <h2 className="font-heading text-xl font-bold text-foreground">
-                  Standard Dosage Guidelines (By Age Group)
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+                  Approved Clinical Uses &amp; Indications
                 </h2>
-                <div className="rounded-2xl border border-border/80 bg-card overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Patient Group</TableHead>
-                        <TableHead>Standard Dose</TableHead>
-                        <TableHead>Frequency</TableHead>
-                        <TableHead>Max Daily Limit</TableHead>
-                        <TableHead>Administration Note</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {medicine.dosageGuidelines.map((row, idx) => (
-                        <TableRow key={idx}>
-                          <TableCell className="font-semibold text-foreground">
-                            {row.targetGroupEn || "Adult"}
-                          </TableCell>
-                          <TableCell>{row.standardDoseEn || "-"}</TableCell>
-                          <TableCell>{row.frequencyEn || "-"}</TableCell>
-                          <TableCell>{row.maxDailyDoseEn || "-"}</TableCell>
-                          <TableCell className="text-muted-foreground text-xs">
-                            {row.specialNoteEn || "Take as directed by your physician."}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {indicationsEn.map((ind, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-card text-xs sm:text-sm text-slate-800 dark:text-slate-200"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{ind}</span>
+                    </div>
+                  ))}
                 </div>
               </section>
+            )}
 
-              {/* Side Effects & Pregnancy Safety */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <section className="rounded-2xl border border-border/70 bg-card p-6 space-y-3">
-                  <h2 className="font-heading text-lg font-bold text-foreground">
-                    Possible Side Effects
-                  </h2>
-                  {commonSideEffectsEn.length > 0 && (
-                    <div className="space-y-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Common / Mild
-                      </p>
-                      <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
-                        {commonSideEffectsEn.map((s, i) => (
-                          <li key={i}>{s}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {severeSideEffectsEn.length > 0 && (
-                    <div className="space-y-1.5 pt-2 border-t border-border/60">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                        Seek Urgent Medical Care If You Experience
-                      </p>
-                      <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
-                        {severeSideEffectsEn.map((s, i) => (
-                          <li key={i}>{s}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </section>
-
-                <section className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 space-y-3">
-                  <h2 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
-                    <AlertTriangle className="h-5 w-5 text-amber-600" />
-                    <span>Pregnancy &amp; Safety Precautions</span>
-                  </h2>
-                  <p className="text-sm text-foreground/90 leading-relaxed">
-                    {pregnancySummaryEn}
-                  </p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Never adjust prescription strength, stop antibiotics midway, or combine multiple drugs without consulting a BMDC-registered doctor. Health Club member discounts apply strictly at contracted partner facilities and partner pharmacies in Feni Sadar.
-                  </p>
-                  <div className="pt-2 flex flex-wrap gap-2">
-                    <Link
-                      href={consultantHref}
-                      prefetch={false}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors"
-                    >
-                      <Stethoscope className="h-3.5 w-3.5" />
-                      <span>Find a Specialist Doctor</span>
-                    </Link>
-                  </div>
-                </section>
-              </div>
-
-              {/* FAQs */}
-              {enFaqs.length > 0 && (
-                <section id="faq-section" className="space-y-4">
-                  <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">
-                    <HelpCircle className="h-4 w-4" />
-                    <span>Frequently Asked Questions</span>
-                  </div>
-                  <div className="space-y-3">
-                    {enFaqs.map((faq, idx) => (
-                      <div key={idx} className="rounded-2xl border border-border/70 bg-card p-5 space-y-1.5">
-                        <h3 className="font-heading text-base font-bold text-foreground">
-                          {faq.questionEn}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {faq.answerEn}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* Bidirectional Internal Cross-Linking Mesh */}
-              <EnCrossLinkSection
-                title={`Related Symptoms, Diagnostic Tests & Calculators for ${cleanGenericEn}`}
-                links={crossLinks}
+            {/* Dosage Guidelines Table (matches BN layout) */}
+            <div id="medicine-dosage-section">
+              <MedicineDosageTable
+                guidelines={medicine.dosageGuidelines}
+                administrationRules={[]}
+                missedDose="If you miss a dose, take it as soon as you remember. Skip it if it is almost time for your next scheduled dose—never double the dose."
+                overdoseWarning="In case of accidental overdose or severe symptoms, stop taking the medicine and seek immediate emergency hospital care."
+                locale="en"
               />
             </div>
 
-            {/* Right Sidebar (1 Col) */}
-            <aside className="lg:col-span-1 lg:sticky lg:top-24 space-y-6">
-              <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-4 shadow-2xs">
-                <h2 className="font-heading text-base font-bold text-foreground border-b border-border/60 pb-2.5">
-                  Medicine Quick Facts
-                </h2>
-                <dl className="space-y-3 text-xs">
-                  <div>
-                    <dt className="text-muted-foreground">Generic Name</dt>
-                    <dd className="font-semibold text-foreground mt-0.5">{cleanGenericEn}</dd>
+            {/* Side Effects & Risk Management (matches BN layout) */}
+            <MedicineSideEffectsSection
+              sideEffects={medicine.sideEffects}
+              contraindications={[]}
+              drugInteractions={[]}
+              locale="en"
+            />
+
+            {/* Doctor Consultation CTA (matches BN layout) */}
+            <div className="rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h3 className="font-heading text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <Stethoscope className="h-5 w-5 text-primary" />
+                  Consult a Specialist Doctor for Accurate Diagnosis
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Do not rely on self-medication. Health Club members receive a <strong>10-30% member discount</strong> at contracted partner facilities in Feni Sadar.
+                </p>
+              </div>
+              <Link prefetch={false} href={consultantHref} className="shrink-0">
+                <Button className="rounded-xl font-semibold gap-1.5 shadow-xs">
+                  <span>Find Specialist Doctors</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+
+            {/* Conversational FAQs Section (matches BN layout) */}
+            {enFaqs.length > 0 && (
+              <section id="faq-section" className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-xl sm:text-2xl">
+                    <HelpCircle className="h-5 w-5 text-primary" />
+                    <h2>Uses, Dosage &amp; Safety FAQs</h2>
                   </div>
-                  <div>
-                    <dt className="text-muted-foreground">Therapeutic Class</dt>
-                    <dd className="font-semibold text-foreground mt-0.5">{medicine.therapeuticClassEn}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Dispensing Status</dt>
-                    <dd className="font-semibold text-foreground mt-0.5">
-                      {medicine.prescriptionRequired ? "Prescription Only (Rx)" : "OTC / Physician Guidance"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Pregnancy Category</dt>
-                    <dd className="font-semibold text-foreground mt-0.5">FDA Category {medicine.pregnancyCategory}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">Common Brands (BD)</dt>
-                    <dd className="font-medium text-foreground/90 mt-0.5">{medicine.brandNamesEn.join(", ")}</dd>
-                  </div>
-                </dl>
-                <div className="pt-2 border-t border-border/60">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {medicine.genericNameEn} ({medicine.brandNamesEn[0] || medicine.genericNameEn}) uses, dosage rules &amp; side effects in Bangladesh
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  {enFaqs.map((faq, idx) => (
+                    <Card key={idx} className="border border-slate-200 dark:border-slate-800 bg-card">
+                      <CardContent className="p-4 sm:p-5 space-y-2">
+                        <h3 className="font-heading text-base font-bold text-slate-900 dark:text-slate-100 flex items-start gap-2">
+                          <span className="text-primary font-bold">Q.</span>
+                          <span>{faq.questionEn}</span>
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-5">
+                          {faq.answerEn}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Bidirectional Internal Cross-Linking Mesh */}
+            <EnCrossLinkSection
+              title={`Related Symptoms, Diagnostic Tests & Calculators for ${cleanGenericEn}`}
+              links={crossLinks}
+            />
+          </div>
+
+          {/* Quick Specs Sidebar (Right) (matches BN layout) */}
+          <div className="space-y-6">
+            <MedicineQuickFacts
+              therapeuticClassBn={medicine.therapeuticClassBn}
+              therapeuticClassEn={medicine.therapeuticClassEn}
+              brandNamesBn={medicine.brandNamesEn}
+              availableFormsBn={availableFormsEn}
+              storageInstructionsBn="Store in a cool, dry place below 25°C away from direct sunlight and out of reach of children."
+              lastUpdatedDate={medicine.lastUpdatedDate}
+              reviewerBn="Health Club Editorial Team"
+              reviewerRoleBn="Clinical Pharmacology & Public Health Review Board"
+              locale="en"
+            />
+
+            {/* Related Medicines (matches BN layout) */}
+            {relatedMedicines.length > 0 && (
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-card p-5 space-y-3">
+                <h3 className="font-heading text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <Pill className="h-4 w-4 text-primary" />
+                  <span>Related Medicine Guides</span>
+                </h3>
+                <div className="space-y-2">
+                  {relatedMedicines.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/en/medicines/${rel.slug}`}
+                      prefetch={false}
+                      className="block p-2.5 rounded-xl border border-slate-100 dark:border-slate-800/60 hover:bg-muted/50 transition-colors group"
+                    >
+                      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">
+                        {rel.genericNameEn}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {rel.brandNamesEn.slice(0, 3).join(", ")}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+                <div className="pt-2 text-center">
                   <Link
-                    href="/en/membership"
                     prefetch={false}
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-colors"
+                    href="/en/medicines"
+                    className="text-xs text-primary font-semibold hover:underline inline-flex items-center gap-1"
                   >
-                    <span>10-30% Partner Pharmacy Discount</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>View All Medicines</span>
+                    <ChevronRight className="h-3 w-3" />
                   </Link>
                 </div>
               </div>
+            )}
 
-              <AdSenseUnit variant="sidebar" format="rectangle" />
-            </aside>
+            <AdSenseUnit variant="sidebar" format="rectangle" />
           </div>
-
-          {/* Editorial Review & Related Medicines */}
-          <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-primary" />
-              Medical Information Reviewed By:{" "}
-              <strong className="text-foreground">Health Club Editorial Team</strong>
-            </span>
-            <span>Last Updated: {medicine.lastUpdatedDate}</span>
-          </div>
-
-          {relatedMedicines.length > 0 && (
-            <section className="space-y-4">
-              <h2 className="font-heading text-lg font-bold text-foreground">
-                Related Medicine Guides
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {relatedMedicines.map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/en/medicines/${rel.slug}`}
-                    prefetch={false}
-                    className="rounded-2xl border border-border/80 bg-card hover:border-primary/40 p-4 space-y-1.5 transition-all"
-                  >
-                    <p className="font-bold text-sm text-foreground">{rel.genericNameEn}</p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">
-                      {rel.brandNamesEn.slice(0, 3).join(", ")}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                      Read Guide <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
         </div>
-      </main>
-    </>
+
+        {/* Back Link (matches BN layout) */}
+        <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+          <Link
+            prefetch={false}
+            href="/en/medicines"
+            className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors font-medium"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            <span>Back to Medicine Guide directory</span>
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }

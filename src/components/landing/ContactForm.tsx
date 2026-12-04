@@ -24,6 +24,7 @@ import { trackEvent } from "@/lib/analytics";
 
 interface ContactFormProps {
   initialSettings?: PublicContactSettings;
+  locale?: "bn" | "en";
 }
 
 const DEFAULT_CONTACT_SETTINGS: PublicContactSettings = {
@@ -48,7 +49,8 @@ const DEFAULT_CONTACT_SETTINGS: PublicContactSettings = {
     "",
 };
 
-export default function ContactForm({ initialSettings }: ContactFormProps) {
+export default function ContactForm({ initialSettings, locale = "bn" }: ContactFormProps) {
+  const isEn = locale === "en";
   const [settings, setSettings] = useState<PublicContactSettings>(
     initialSettings || DEFAULT_CONTACT_SETTINGS
   );
@@ -78,16 +80,24 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
   const rawHotline = settings.hotline.replace(/[^0-9]/g, "");
   const normalizedHotline = rawHotline.replace(/^(880|88|0)/, "");
   const hotlineTel = `+880${normalizedHotline}`;
-  const hotlineDisplay = toBanglaNums(`+880 ${normalizedHotline}`);
+  const hotlineDisplay = isEn
+    ? `+880 ${normalizedHotline}`
+    : toBanglaNums(`+880 ${normalizedHotline}`);
 
   const rawWhatsapp = settings.whatsapp.replace(/[^0-9]/g, "");
   const normalizedWhatsapp = rawWhatsapp.replace(/^(880|88|0)/, "");
   const whatsappUrl = getWhatsAppUniversalUrl(normalizedWhatsapp);
-  const whatsappDisplay = toBanglaNums(`+880 ${normalizedWhatsapp}`);
+  const whatsappDisplay = isEn
+    ? `+880 ${normalizedWhatsapp}`
+    : toBanglaNums(`+880 ${normalizedWhatsapp}`);
 
   const onSubmit = async (data: ContactMessageInput) => {
     if (typeof window !== "undefined" && !navigator.onLine) {
-      toast.error("ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে সংযোগ চেক করুন।");
+      toast.error(
+        isEn
+          ? "No internet connection. Please check your network."
+          : "ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে সংযোগ চেক করুন।"
+      );
       return;
     }
 
@@ -97,9 +107,14 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
         trackEvent("lead_form_submit", { form_name: "contact", status: "success", entity_name: data.name.trim() });
         setSubmitted(true);
         reset();
-        toast.success("আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে!");
+        toast.success(
+          isEn
+            ? "Your message has been sent successfully!"
+            : "আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে!"
+        );
       } else {
-        const errMsg = res.error || "বার্তা পাঠাতে ব্যর্থ হয়েছে।";
+        const errMsg =
+          res.error || (isEn ? "Failed to send message." : "বার্তা পাঠাতে ব্যর্থ হয়েছে।");
         trackEvent("lead_form_submit", { form_name: "contact", status: "error", entity_name: data.name.trim() });
         trackEvent("form_error", { form_name: "contact", error_message: errMsg });
         toast.error(errMsg);
@@ -107,7 +122,11 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
     } catch {
       trackEvent("lead_form_submit", { form_name: "contact", status: "error", entity_name: data.name.trim() });
       trackEvent("form_error", { form_name: "contact", error_message: "server_error" });
-      toast.error("একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      toast.error(
+        isEn
+          ? "An error occurred. Please try again."
+          : "একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+      );
     }
   };
 
@@ -118,10 +137,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
         <div className="space-y-6">
           <div>
             <h2 className="font-heading text-xl font-bold text-secondary dark:text-white">
-              সরাসরি যোগাযোগ করুন
+              {isEn ? "Contact Us Directly" : "সরাসরি যোগাযোগ করুন"}
             </h2>
             <p className="text-sm text-muted-foreground mt-2">
-              আমাদের কাস্টমার কেয়ার প্রতিনিধি যেকোনো তথ্যের জন্য সার্বক্ষণিক প্রস্তুত।
+              {isEn
+                ? "Our customer care team is ready to assist you with any questions."
+                : "আমাদের কাস্টমার কেয়ার প্রতিনিধি যেকোনো তথ্যের জন্য সার্বক্ষণিক প্রস্তুত।"}
             </p>
           </div>
 
@@ -136,7 +157,7 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">
-                  হটলাইন নম্বর
+                  {isEn ? "Hotline Number" : "হটলাইন নম্বর"}
                 </p>
                 <p className="text-base font-bold text-secondary dark:text-white font-mono">
                   {hotlineDisplay}
@@ -161,7 +182,7 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">
-                  হোয়াটসঅ্যাপ চ্যাট
+                  {isEn ? "WhatsApp Chat" : "হোয়াটসঅ্যাপ চ্যাট"}
                 </p>
                 <p className="text-base font-bold text-secondary dark:text-white font-mono">
                   {whatsappDisplay}
@@ -176,10 +197,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">
-                  অফিস ঠিকানা
+                  {isEn ? "Office Address" : "অফিস ঠিকানা"}
                 </p>
                 <address className="not-italic text-sm font-semibold text-secondary dark:text-white">
-                  মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০, বাংলাদেশ
+                  {isEn
+                    ? "Mizan Road, Feni Sadar, Feni - 3900, Bangladesh"
+                    : "মিজান রোড, ফেনী সদর, ফেনী - ৩৯০০, বাংলাদেশ"}
                 </address>
               </div>
             </div>
@@ -196,7 +219,7 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               className="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#1877F2] hover:bg-[#166fe5] text-white transition-all duration-200 shadow-sm hover:shadow hover:-translate-y-0.5 group cursor-pointer"
             >
               <FacebookIcon className="h-4 w-4 fill-white shrink-0 group-hover:scale-110 transition-transform" />
-              <span>ফেসবুক পেজ দেখুন</span>
+              <span>{isEn ? "Visit Facebook Page" : "ফেসবুক পেজ দেখুন"}</span>
               <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
             </a>
           </div>
@@ -212,10 +235,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                 <CheckCircle className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-bold text-secondary dark:text-white">
-                বার্তা সফলভাবে পাঠানো হয়েছে!
+                {isEn ? "Message Sent Successfully!" : "বার্তা সফলভাবে পাঠানো হয়েছে!"}
               </h3>
               <p className="text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                আমরা আপনার বার্তা পেয়েছি। দ্রুততম সময়ের মধ্যে আমাদের টিম আপনার সাথে যোগাযোগ করবে।
+                {isEn
+                  ? "We have received your message. Our team will get back to you as soon as possible."
+                  : "আমরা আপনার বার্তা পেয়েছি। দ্রুততম সময়ের মধ্যে আমাদের টিম আপনার সাথে যোগাযোগ করবে।"}
               </p>
               <Button
                 variant="outline"
@@ -223,13 +248,13 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                 onClick={() => setSubmitted(false)}
                 className="mt-2"
               >
-                আরেকটি বার্তা পাঠান
+                {isEn ? "Send Another Message" : "আরেকটি বার্তা পাঠান"}
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <h3 className="font-heading text-lg font-bold text-secondary dark:text-white mb-2">
-                আমাদের বার্তা পাঠান
+                {isEn ? "Send Us a Message" : "আমাদের বার্তা পাঠান"}
               </h3>
 
               <div className="space-y-1.5">
@@ -237,11 +262,11 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                   htmlFor="contact-name"
                   className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
                 >
-                  আপনার নাম
+                  {isEn ? "Your Name" : "আপনার নাম"}
                 </label>
                 <Input
                   id="contact-name"
-                  placeholder="যেমন: মোঃ আব্দুর রহমান"
+                  placeholder={isEn ? "e.g. Md. Abdur Rahman" : "যেমন: মোঃ আব্দুর রহমান"}
                   className="border-border bg-background"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
@@ -258,12 +283,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                     htmlFor="contact-phone"
                     className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
                   >
-                    মোবাইল নম্বর
+                    {isEn ? "Mobile Number" : "মোবাইল নম্বর"}
                   </label>
                   <Input
                     id="contact-phone"
                     type="tel"
-                    placeholder="যেমন: 018XXXXXXXX"
+                    placeholder={isEn ? "e.g. 018XXXXXXXX" : "যেমন: 018XXXXXXXX"}
                     className="border-border bg-background"
                     aria-invalid={Boolean(errors.phone)}
                     aria-describedby={errors.phone ? "contact-phone-error" : undefined}
@@ -279,12 +304,12 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                     htmlFor="contact-email"
                     className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
                   >
-                    ইমেইল অ্যাড্রেস
+                    {isEn ? "Email Address" : "ইমেইল অ্যাড্রেস"}
                   </label>
                   <Input
                     id="contact-email"
                     type="email"
-                    placeholder="যেমন: info@example.com"
+                    placeholder={isEn ? "e.g. info@example.com" : "যেমন: info@example.com"}
                     className="border-border bg-background"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
@@ -301,12 +326,16 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
                   htmlFor="contact-message"
                   className="text-xs font-semibold text-secondary dark:text-white cursor-pointer"
                 >
-                  আপনার বার্তা
+                  {isEn ? "Your Message" : "আপনার বার্তা"}
                 </label>
                 <textarea
                   id="contact-message"
                   rows={4}
-                  placeholder="কী বিষয়ে জানতে চান বিস্তারিত লিখুন..."
+                  placeholder={
+                    isEn
+                      ? "Write your inquiry or feedback in detail..."
+                      : "কী বিষয়ে জানতে চান বিস্তারিত লিখুন..."
+                  }
                   className="w-full rounded-md border border-border bg-background p-3 text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary"
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
@@ -318,7 +347,13 @@ export default function ContactForm({ initialSettings }: ContactFormProps) {
               </div>
 
               <Button type="submit" disabled={isSubmitting} className="w-full">
-                {isSubmitting ? "পাঠানো হচ্ছে..." : "বার্তা পাঠান"}
+                {isSubmitting
+                  ? isEn
+                    ? "Sending..."
+                    : "পাঠানো হচ্ছে..."
+                  : isEn
+                    ? "Send Message"
+                    : "বার্তা পাঠান"}
               </Button>
             </form>
           )}

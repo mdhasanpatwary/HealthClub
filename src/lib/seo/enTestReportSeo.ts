@@ -42,9 +42,12 @@ export interface EnDiagnosticTestCardItem {
   category: DiagnosticTestItem["category"];
   categoryNameEn: string;
   indicationEn: string;
+  preparationEn: string;
   fastingRequired: boolean;
   regularPriceEn: string;
+  relevantDepartmentSlug: string;
   popular: boolean;
+  guideSlug?: string;
 }
 
 /**
@@ -56,6 +59,10 @@ export function toEnDiagnosticTestCardItem(test: DiagnosticTestItem): EnDiagnost
     test.indicationEn.length > 155
       ? `${test.indicationEn.slice(0, 152).trimEnd()}...`
       : test.indicationEn;
+  const clampedPreparation =
+    test.preparationEn.length > 160
+      ? `${test.preparationEn.slice(0, 157).trimEnd()}...`
+      : test.preparationEn;
   return {
     id: test.id,
     slug: test.slug,
@@ -65,9 +72,12 @@ export function toEnDiagnosticTestCardItem(test: DiagnosticTestItem): EnDiagnost
     category: test.category,
     categoryNameEn: test.categoryNameEn,
     indicationEn: clampedIndication,
+    preparationEn: clampedPreparation,
     fastingRequired: test.fastingRequired,
     regularPriceEn: formatBdtRangeEn(test.regularPriceRangeBn),
+    relevantDepartmentSlug: test.relevantDepartmentSlug,
     popular: test.popular,
+    guideSlug: test.guideSlug,
   };
 }
 

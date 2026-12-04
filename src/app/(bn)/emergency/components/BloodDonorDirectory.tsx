@@ -22,13 +22,17 @@ interface BloodDonorDirectoryProps {
   donors?: BloodDonor[];
   initialBloodDonors?: BloodDonor[];
   pageSize?: number;
+  locale?: "bn" | "en";
 }
 
 export function BloodDonorDirectory({
   donors: passedDonors,
   initialBloodDonors,
   pageSize = DEFAULT_DONOR_PAGE_SIZE,
+  locale = "bn",
 }: BloodDonorDirectoryProps) {
+  const isEn = locale === "en";
+  const basePath = isEn ? "/en/emergency/blood-donors" : "/emergency/blood-donors";
   const containerRef = useRef<HTMLDivElement>(null);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const allDonors = useMemo(
@@ -72,14 +76,14 @@ export function BloodDonorDirectory({
         if (u && u !== "all") cleanParams.set("upazila", u);
         if (q && q.trim()) cleanParams.set("search", q.trim());
         const qs = cleanParams.toString();
-        window.history.replaceState(null, "", `/emergency/blood-donors${qs ? `?${qs}` : ""}`);
+        window.history.replaceState(null, "", `${basePath}${qs ? `?${qs}` : ""}`);
       }
     };
 
     queueMicrotask(syncFromUrl);
     window.addEventListener("popstate", syncFromUrl);
     return () => window.removeEventListener("popstate", syncFromUrl);
-  }, []);
+  }, [basePath]);
 
   const paginatedResult = useMemo(() => {
     return paginateBloodDonors(allDonors, {
@@ -104,9 +108,9 @@ export function BloodDonorDirectory({
     if (u && u !== "all") params.set("upazila", u);
     if (q.trim()) params.set("search", q.trim());
     const qs = params.toString();
-    const newPath = `/emergency/blood-donors${qs ? `?${qs}` : ""}`;
+    const newPath = `${basePath}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", newPath);
-  }, []);
+  }, [basePath]);
 
   const getPageUrl = useCallback(
     (page: number) => {
@@ -116,9 +120,9 @@ export function BloodDonorDirectory({
       if (selectedUpazila && selectedUpazila !== "all") params.set("upazila", selectedUpazila);
       if (searchQuery.trim()) params.set("search", searchQuery.trim());
       const qs = params.toString();
-      return `/emergency/blood-donors${qs ? `?${qs}` : ""}`;
+      return `${basePath}${qs ? `?${qs}` : ""}`;
     },
-    [selectedGroup, selectedUpazila, searchQuery]
+    [basePath, selectedGroup, selectedUpazila, searchQuery]
   );
 
   const handleGroupSelect = (group: string) => {
@@ -164,20 +168,33 @@ export function BloodDonorDirectory({
   };
 
   const handleShareDirectory = async () => {
-    const groupText = selectedGroup !== "all" ? `(${selectedGroup} গ্রুপ)` : "";
-    const shareUrl = `${SITE_URL}/emergency/blood-donors${
+    const groupText =
+      selectedGroup !== "all"
+        ? isEn
+          ? `(${selectedGroup} Group)`
+          : `(${selectedGroup} গ্রুপ)`
+        : "";
+    const shareUrl = `${SITE_URL}${basePath}${
       selectedGroup !== "all" ? `?group=${encodeURIComponent(selectedGroup)}` : ""
     }`;
-    const shareText = `জরুরি রক্তের প্রয়োজন? ফেনী রক্তদাতা ডিরেক্টরি ${groupText} থেকে সরাসরি কল করে রক্ত সংগ্রহ করুন:\n${shareUrl}`;
+    const shareText = isEn
+      ? `Urgent blood needed? Find verified voluntary blood donors in Feni ${groupText} and call directly:\n${shareUrl}`
+      : `জরুরি রক্তের প্রয়োজন? ফেনী রক্তদাতা ডিরেক্টরি ${groupText} থেকে সরাসরি কল করে রক্ত সংগ্রহ করুন:\n${shareUrl}`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: "ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ - হেলথ ক্লাব",
+          title: isEn
+            ? "Feni Blood Donor Directory - Health Club"
+            : "ফেনী রক্তদাতা ডিরেক্টরি ২০২৬ - হেলথ ক্লাব",
           text: shareText,
           url: shareUrl,
         });
-        toast.success("রক্তদাতা ডিরেক্টরি সফলভাবে শেয়ার করা হয়েছে");
+        toast.success(
+          isEn
+            ? "Blood donor directory shared successfully"
+            : "রক্তদাতা ডিরেক্টরি সফলভাবে শেয়ার করা হয়েছে"
+        );
         return;
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
@@ -186,7 +203,9 @@ export function BloodDonorDirectory({
 
     const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
     window.open(waShareUrl, "_blank", "noopener,noreferrer");
-    toast.success("হোয়াটসঅ্যাপে শেয়ারের জন্য খোলা হচ্ছে...");
+    toast.success(
+      isEn ? "Opening WhatsApp to share..." : "হোয়াটসঅ্যাপে শেয়ারের জন্য খোলা হচ্ছে..."
+    );
   };
 
   const startItem = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
@@ -197,7 +216,7 @@ export function BloodDonorDirectory({
     <div ref={containerRef} className="space-y-6 scroll-mt-20">
       {/* Screen Reader Live Announcement */}
       <div aria-live="polite" role="status" aria-atomic="true" className="sr-only">
-        মোট {totalItems} জন রক্তদাতা পাওয়া গেছে
+        {isEn ? `Total ${totalItems} blood donors found` : `মোট ${totalItems} জন রক্তদাতা পাওয়া গেছে`}
       </div>
 
       {/* Header Action Banner */}
@@ -205,20 +224,31 @@ export function BloodDonorDirectory({
         <div className="space-y-1">
           <h3 className="font-heading font-bold text-base sm:text-lg text-secondary dark:text-white flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-rose-500" />
-            ফেনী স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি <span className="text-xs font-medium text-rose-600 dark:text-rose-400 block sm:inline font-sans">(Blood Donors in Feni)</span>
+            {isEn ? (
+              <span>Feni Voluntary Blood Donors Directory</span>
+            ) : (
+              <>
+                ফেনী স্বেচ্ছাসেবী রক্তদাতা ডিরেক্টরি{" "}
+                <span className="text-xs font-medium text-rose-600 dark:text-rose-400 block sm:inline font-sans">
+                  (Blood Donors in Feni)
+                </span>
+              </>
+            )}
           </h3>
           <p className="text-xs text-muted-foreground">
-            ফেনীর সকল উপজেলার রক্তের গ্রুপভিত্তিক যাচাইকৃত রক্তদাতাদের তালিকা থেকে সরাসরি যোগাযোগ করুন।
+            {isEn
+              ? "Connect directly with verified voluntary blood donors by blood group across all 6 upazilas of Feni."
+              : "ফেনীর সকল উপজেলার রক্তের গ্রুপভিত্তিক যাচাইকৃত রক্তদাতাদের তালিকা থেকে সরাসরি যোগাযোগ করুন।"}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link
             prefetch={false}
-            href="/emergency/blood-donors/register"
+            href={isEn ? "/en/emergency/blood-donors/register" : "/emergency/blood-donors/register"}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
           >
             <PlusCircle className="h-3.5 w-3.5" />
-            <span>রক্তদাতা হতে যুক্ত হোন</span>
+            <span>{isEn ? "Register as Donor" : "রক্তদাতা হতে যুক্ত হোন"}</span>
           </Link>
           <Button
             variant="outline"
@@ -226,7 +256,7 @@ export function BloodDonorDirectory({
             className="text-xs font-semibold rounded-xl cursor-pointer"
             size="sm"
           >
-            দ্রুত ফরম
+            {isEn ? "Quick Form" : "দ্রুত ফরম"}
           </Button>
         </div>
       </div>
@@ -236,7 +266,9 @@ export function BloodDonorDirectory({
         <div className="flex items-center gap-2">
           <MessageCircle className="h-4 w-4 text-rose-600 shrink-0" />
           <span className="font-medium">
-            জরুরি রক্তের প্রয়োজনে রক্তের গ্রুপসহ এই ডিরেক্টরি সরাসরি আপনার WhatsApp গ্রুপ বা আত্মীয়স্বজনদের পাঠান।
+            {isEn
+              ? "For urgent blood needs, share this directory with the selected blood group directly to your WhatsApp group or family."
+              : "জরুরি রক্তের প্রয়োজনে রক্তের গ্রুপসহ এই ডিরেক্টরি সরাসরি আপনার WhatsApp গ্রুপ বা আত্মীয়স্বজনদের পাঠান।"}
           </span>
         </div>
         <button
@@ -245,7 +277,7 @@ export function BloodDonorDirectory({
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0 transition-colors cursor-pointer shadow-2xs"
         >
           <Share2 className="h-3.5 w-3.5" />
-          <span>WhatsApp-এ শেয়ার করুন</span>
+          <span>{isEn ? "Share on WhatsApp" : "WhatsApp-এ শেয়ার করুন"}</span>
         </button>
       </div>
 
@@ -264,7 +296,7 @@ export function BloodDonorDirectory({
                 : "bg-muted text-muted-foreground hover:text-foreground"
             }`}
           >
-            সব গ্রুপ
+            {isEn ? "All Groups" : "সব গ্রুপ"}
           </button>
           {BLOOD_GROUPS.map((bg) => {
             const isSelected = selectedGroup === bg;
@@ -293,8 +325,8 @@ export function BloodDonorDirectory({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               type="search"
-              aria-label="নাম বা ফোন দিয়ে রক্তদাতা খুঁজুন"
-              placeholder="নাম বা ফোন দিয়ে রক্তদাতা খুঁজুন..."
+              aria-label={isEn ? "Search donor by name or phone" : "নাম বা ফোন দিয়ে রক্তদাতা খুঁজুন"}
+              placeholder={isEn ? "Search donor by name or phone..." : "নাম বা ফোন দিয়ে রক্তদাতা খুঁজুন..."}
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="pl-9 pr-9 bg-background"
@@ -303,7 +335,7 @@ export function BloodDonorDirectory({
               <button
                 type="button"
                 onClick={handleClearSearch}
-                aria-label="সার্চ মুছুন"
+                aria-label={isEn ? "Clear search" : "সার্চ মুছুন"}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer p-0.5 rounded-full hover:bg-muted transition-colors"
               >
                 <X className="h-4 w-4" />
@@ -311,14 +343,14 @@ export function BloodDonorDirectory({
             )}
           </div>
           <select
-            aria-label="উপজেলা অনুযায়ী রক্তদাতা ফিল্টার"
+            aria-label={isEn ? "Filter donors by upazila" : "উপজেলা অনুযায়ী রক্তদাতা ফিল্টার"}
             value={selectedUpazila}
             onChange={(e) => handleUpazilaChange(e.target.value)}
             className="h-10 px-3 rounded-lg border border-border bg-background text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/20 cursor-pointer"
           >
             {UPAZILAS_FENI.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.nameBn}
+                {isEn ? u.nameEn : u.nameBn}
               </option>
             ))}
           </select>
@@ -329,13 +361,23 @@ export function BloodDonorDirectory({
       <div className="flex items-center justify-between px-1 text-xs">
         <div className="flex items-center gap-2 text-muted-foreground font-semibold">
           <span>
-            মোট {toBanglaNums(totalItems)} জন সক্রিয় রক্তদাতার মধ্যে{" "}
-            {totalItems > 0 ? (
-              <>
-                {toBanglaNums(startItem)}–{toBanglaNums(endItem)} জন প্রদর্শিত
-              </>
+            {isEn ? (
+              totalItems > 0 ? (
+                <>Showing {startItem}–{endItem} of {totalItems} active donors</>
+              ) : (
+                "0 active donors found"
+              )
             ) : (
-              "০ জন"
+              <>
+                মোট {toBanglaNums(totalItems)} জন সক্রিয় রক্তদাতার মধ্যে{" "}
+                {totalItems > 0 ? (
+                  <>
+                    {toBanglaNums(startItem)}–{toBanglaNums(endItem)} জন প্রদর্শিত
+                  </>
+                ) : (
+                  "০ জন"
+                )}
+              </>
             )}
           </span>
         </div>
@@ -346,7 +388,7 @@ export function BloodDonorDirectory({
             onClick={handleResetFilters}
             className="text-rose-600 dark:text-rose-400 hover:underline font-bold cursor-pointer"
           >
-            ফিল্টার রিসেট করুন
+            {isEn ? "Reset Filters" : "ফিল্টার রিসেট করুন"}
           </button>
         )}
       </div>
@@ -357,15 +399,21 @@ export function BloodDonorDirectory({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
             {displayedDonors.map((donor) => {
               const upazilaObj = UPAZILAS_FENI.find(
-                (u) => u.id === donor.upazila || u.nameBn === donor.upazila
+                (u) =>
+                  u.id === donor.upazila ||
+                  u.nameBn === donor.upazila ||
+                  u.nameEn.toLowerCase() === donor.upazila.toLowerCase()
               );
-              const areaLabel = upazilaObj?.nameBn || donor.upazila || "ফেনী";
+              const areaLabel = isEn
+                ? upazilaObj?.nameEn || donor.upazila || "Feni"
+                : upazilaObj?.nameBn || donor.upazila || "ফেনী";
 
               return (
                 <BloodDonorCard
                   key={donor.id}
                   donor={donor}
                   areaLabel={areaLabel}
+                  locale={locale}
                 />
               );
             })}
@@ -374,10 +422,12 @@ export function BloodDonorDirectory({
           <div className="p-8 sm:p-12 text-center bg-muted/40 rounded-2xl border border-dashed border-border space-y-3">
             <Heart className="h-8 w-8 text-rose-500/60 mx-auto" />
             <h4 className="text-base font-bold text-foreground font-heading">
-              কোনো রক্তদাতা পাওয়া যায়নি
+              {isEn ? "No blood donors found" : "কোনো রক্তদাতা পাওয়া যায়নি"}
             </h4>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
-              এই মুহূর্তে নির্বাচিত ফিল্টারের কোনো সক্রিয় রক্তদাতা পাওয়া যায়নি। ভিন্ন রক্তের গ্রুপ বা উপজেলা নির্বাচন করে আবার চেষ্টা করুন।
+              {isEn
+                ? "No active donors match the selected filters right now. Try selecting a different blood group or upazila."
+                : "এই মুহূর্তে নির্বাচিত ফিল্টারের কোনো সক্রিয় রক্তদাতা পাওয়া যায়নি। ভিন্ন রক্তের গ্রুপ বা উপজেলা নির্বাচন করে আবার চেষ্টা করুন।"}
             </p>
             <div className="pt-2">
               <Button
@@ -386,7 +436,7 @@ export function BloodDonorDirectory({
                 onClick={handleResetFilters}
                 className="rounded-xl border-border/80 text-xs font-semibold cursor-pointer"
               >
-                সকল রক্তদাতা দেখুন
+                {isEn ? "Show All Donors" : "সকল রক্তদাতা দেখুন"}
               </Button>
             </div>
           </div>
@@ -403,7 +453,8 @@ export function BloodDonorDirectory({
             totalItems={totalItems}
             getPageUrl={getPageUrl}
             onPageChange={(page) => handlePageChange(page)}
-            itemLabel="জন রক্তদাতা"
+            itemLabel={isEn ? "blood donors" : "জন রক্তদাতা"}
+            locale={locale}
             className="rounded-2xl border border-border/70 bg-card shadow-xs"
           />
         </div>
